@@ -189,7 +189,7 @@ def test_customer_whose_own_request_is_built_is_not_still_waiting():
     health = {c: {"band": "red", "silent_decline": False} for c in customers}
     elig, excluded = pr.eligible_requests(reqs, customers, CFG)
     assert [r["request_id"] for r in elig] == ["a"]
-    assert excluded["already has it"] == 3
+    assert excluded["stage Sold"] == 1 and excluded["already has it"] == 2   # each request counted once, stage first
     row = pr.rollup(reqs, customers, health, SOLUTIONS, CFG)[0]
     assert row["customers"] == 1 and row["revenue_eur"] == 100000.0          # only C1 is still waiting
     assert row["have_it_customers"] == 2 and row["have_it_revenue_eur"] == 80000.0
@@ -311,3 +311,19 @@ def test_churned_customers_are_excluded_from_ranking_and_scores():
     assert ranked[0]["customers"] == 1
     elig, _ = pr.eligible_requests(reqs, CUSTOMERS, CFG)
     assert [r["request_id"] for r in elig] == ["a"]
+
+
+def test_left_out_breakdown_adds_up_to_all_requests_and_counts_each_once():
+    reqs = [req("a", "C1", "S1", 4, 3, "Open", 2),
+            req("b", "C2", "S1", 5, 4, "Built", 2),          # has it
+            req("c", "C3", "S1", 3, 3, "Sold", 2),           # stage Sold (also makes C3 "have it")
+            req("d", "C3", "S1", 3, 3, "Open", 2),           # already has it
+            req("e", "C1", "S2", 3, 3, "Declined", 2),
+            req("f", "C4", "S2", 3, 3, "Declined", 2),       # churned and Declined: counted once, as Declined
+            req("g", "C4", "S2", 3, 3, "Open", 2)]           # churned, live stage
+    customers = {"C1": CUSTOMERS["C1"], "C2": CUSTOMERS["C2"], "C3": {"status": "active", "arr_current_eur": 30000.0},
+                 "C4": CUSTOMERS["C4"]}
+    elig, ex = pr.eligible_requests(reqs, customers, CFG)
+    assert [r["request_id"] for r in elig] == ["a"]
+    assert dict(ex) == {"stage Sold": 1, "already has it": 2, "stage Declined": 2, "churned customer": 1}
+    assert sum(ex.values()) + len(elig) == len(reqs)

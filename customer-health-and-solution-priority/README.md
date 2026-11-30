@@ -9,7 +9,7 @@ It runs on synthetic data and claims no real-world result.
 - The data is synthetic. A fictional company (Nethbrook, B2B SaaS, EUR) has 131 customers, 955 customer-months and 220 solution requests. Behaviours were planted in the data on purpose.
 - The analysis was written without consulting the answer key. This cannot be proven from the git history, because the key was already in the repository. `VALIDATION.md` compares the two and lists what was missed.
 - An independent review found problems after the first version. They were fixed one at a time. `CHANGELOG.md` has the before and after numbers for each.
-- Not connected to a CRM. Samples are small: 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
+- Not connected to a CRM. Nothing writes stages back. Samples are small: 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
 
 ## Workflow
 
@@ -21,15 +21,21 @@ flowchart TD
   C --> E["At-risk list: open alerts first"]
   D --> E
   F["Requests with three scores and a stage"] --> G["Join health and contract revenue"]
+  C --> W["Watch list: amber customers on no alert list"]
   C --> G
   D --> G
   G --> H["Retention lens and expansion lens"]
   H --> I["Roll up per solution, revenue counted once"]
   I --> J["Ranked lists and bubble chart"]
   J --> K{"Decision"}
-  K -->|build now or next| L["Stage: Committed"]
-  K -->|sell what is released| M["Stage: Sold"]
-  K -->|decline or validate| N["Stage: Declined"]
+  K -->|"build now or next"| L["Planned, not built: set stage to Committed"]
+  K -->|"sell what is released"| M["Sales offers it to waiting customers"]
+  K -->|"verify release status"| P["Product confirms whether it shipped"]
+  K -->|"validate with the account owner"| N["Account owner confirms, then decides"]
+  K -->|"decline"| O["Planned, not built: set stage to Declined"]
+  K -->|"backlog"| Q["Stays in the tracker"]
+  L -.-> R["Stage write-back to the CRM: planned, not built"]
+  O -.-> R
 ```
 
 ## The health score
@@ -49,7 +55,7 @@ The band cut points were first 65/45 and were changed once, to 70/55, after the 
 
 Missing data is left out and the other weights are rescaled. A fill of 50 would pull good customers down and bad ones up. What is handled: a missing survey, no ticket baseline, a stale survey. What is not: a customer in its first 3 months, or with data for under 50% of the weight, is "too new to score". It gets no band, is left out of band counts and heatmap colours, and is listed on its own with what is known so far. A customer past that point with a thin history is still scored on fewer components, so its band is less certain.
 
-The "second opinion for large accounts" is a separate check, not part of the score. A large account is in the top quarter of customers by revenue, worked out from the data each month (EUR 40,128 or more in 2026-11). It is flagged when usage share over the last 3 months is at least 12% below its own earlier average, with 6 months of history. It does not change the band. It flags 4 customers now and one of them, C0052, is not already red. False alarms cannot be measured on this data. It will fire on rollouts that settle and on seasonal dips. Its definition was changed after the review, with knowledge of the answer key (see `CHANGELOG.md`, R9).
+The "second opinion for large accounts" is a separate check, not part of the score. A large account is in the top quarter of customers under contract by current revenue (the same revenue the at-risk list and the lenses use), worked out from the data each month (EUR 40,128 or more in 2026-11). It is flagged when usage share over the last 3 months is at least 12% below its own earlier average, with 6 months of history. It does not change the band. It flags 4 customers now and one of them, C0052, is not already red. False alarms cannot be measured on this data. It will fire on rollouts that settle and on seasonal dips. Its definition was changed after the review, with knowledge of the answer key (see `CHANGELOG.md`, R9).
 
 ## The priority rule
 
@@ -79,7 +85,7 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 
 ## Results from this run
 
-- Health as of 2026-11-30: 120 customers under contract. 74 green, 6 amber, 15 red, 25 too new to score. The at-risk list has 16 customers holding EUR 365,224 of EUR 5.66 million ARR. Only 10 are open alerts with a renewal still ahead (EUR 233,465). 2 renewed and are red again, 4 already downgraded.
+- Health as of 2026-11-30: 120 customers under contract. 74 green, 6 amber, 15 red, 25 too new to score. The at-risk list has 16 customers holding EUR 365,224 of EUR 5.66 million ARR. Only 10 are open alerts with a renewal still ahead (EUR 233,465). 2 renewed and are red again, 4 already downgraded. A watch list shows the 5 other amber customers (EUR 165,076) that are on no alert list.
 - Three-way comparison, red one, two and three months before an event, with baselines matched on alert volume and no lookahead: composite 15 of 15, 12 of 14, 9 of 13. Usage alone 14, 10, 3. Usage plus trend 15, 14, 6.
 - Usage plus trend ties or beats the composite at one and two months. The composite's edge at three months is 3 customers. AUC is 0.95 (0.93 to 0.98) for the composite and 0.94 (0.90 to 0.97) for usage plus trend. The difference, -0.001 to +0.036, includes zero. On this data the composite's value is earlier warning at three months from late invoices and executive silence, on a very small sample. A team short on time could start with usage plus trend.
 - Alert volume: 8.2 red customers a month and 2.6 new reds a month on average. 26 customers were ever red: 15 ended in a churn or downgrade, 2 renewed, 9 are still open. 36 of 99 red customer-months (36%) were followed by a churn or downgrade within three months.
@@ -88,6 +94,7 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 - Cut points, events red at 1, 2, 3 months: 60/40 gives 15, 8, 2; 65/45 gives 15, 8, 6; 70/55 gives 15, 12, 9; 75/60 gives 15, 14, 10. The one-month result holds under every setting. The two and three month results move.
 - Build now: Offline mobile mode, Shift swap marketplace, Route optimisation. Next: Overtime and labour-law alerts. Only Shift swap marketplace is build now in all 12 sensitivity settings. Sell what is released: Customer SMS notifications, Single sign-on. Verify release status: Payroll export, Skills and certification tracking, Multi-language mobile app, Custom report builder. Validate with the account owner: Fleet telematics, Time-off calendar sync, Booking portal. Backlog: ERP connector, Custom branding themes. Decline: none.
 - Offline mobile mode: 6 of its 18 requests came from 5 churned customers (EUR 224,575 booked ARR), and 61% came from customers lost or at risk.
+- Requests: 170 of 220 are ranked. Each of the other 50 is counted once in a fixed order: Declined 15, Sold 6, churned customer 16, already has it 13.
 - Reports: [HEALTH_REPORT.md](reports/HEALTH_REPORT.md) for a Head of CS, [SOLUTION_PRIORITY.md](reports/SOLUTION_PRIORITY.md) for a product and CS meeting.
 
 ## What breaks, and how it was found
@@ -111,18 +118,20 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 
 ## CRM later
 
+Nothing writes back to a CRM today, and no code sets a request stage. The decision outcomes in the workflow diagram are a plan.
+
 A custom object for solution requests linked to companies, with the three scores, stage and date. Health score, band, flag and top reasons as company properties. A monthly job writes them. Reports: at-risk companies by CSM, requests by solution with revenue. No CRM calls are made here.
 
 ## How it is tested
 
-- 95 pytest tests in `tests/`. Unit tests use tiny hand-made fixtures with hand-computed values for every component, the score, banding, too-new customers, onboarding, the second opinion, both lenses, the release rule, the decline guards, the budget, the baselines and the at-risk statuses.
+- 101 pytest tests in `tests/`. Unit tests use tiny hand-made fixtures with hand-computed values for every component, the score, banding, too-new customers, onboarding, the second opinion, both lenses, the release rule, the decline guards, the budget, the baselines and the at-risk statuses.
 - No-lookahead checks: later rows do not change a score, and later months do not change a baseline band.
 - Regression tests pin headline numbers from the committed data and check that the reports keep the sections the review asked for.
-- Unit tests use their own fixed config, so tuning `config.yaml` does not break hand-computed values.
+- Unit tests use their own fixed config, so tuning `config.yaml` keeps them passing. Three regression tests pin headline numbers from the committed data (health bands and at-risk counts, backtest hits and AUC, priority actions) and fail on any weight or threshold change, by design. When a setting is changed on purpose, those pins and the numbers in the documents are updated on purpose too.
 
 ## Validation
 
-[VALIDATION.md](VALIDATION.md) compares the build with the planted patterns: what was found, what was partly found and what was missed. One change was made after it with knowledge of the key.
+[VALIDATION.md](VALIDATION.md) compares the build with the planted patterns: what was found, what was partly found and what was missed. `run.py` writes it, so its numbers follow the current run. One change was made after it with knowledge of the key.
 
 ## Run it yourself
 
@@ -132,6 +141,6 @@ python customer-health-and-solution-priority/run.py
 python -m pytest customer-health-and-solution-priority -q
 ```
 
-Every weight, threshold and hurdle is in `config.yaml`. Files: `health_priority/` (loader, health, backtest, atrisk, priority, charts, reports, pipeline), `DESIGN.md` with its decisions for the owner, `CHANGELOG.md`, `VALIDATION.md`, `reports/`.
+Every weight, threshold and hurdle is in `config.yaml`. Files: `health_priority/` (loader, health, backtest, atrisk, priority, charts, reports, validation, pipeline), `DESIGN.md` with its decisions for the owner, `CHANGELOG.md`, `VALIDATION.md`, `reports/`.
 
 Built with an AI coding assistant. The change log lists every change in order.

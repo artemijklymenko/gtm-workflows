@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from health_priority import charts, pipeline, reports  # noqa: E402
+from health_priority import charts, pipeline, reports, validation  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parent
 
@@ -28,13 +28,14 @@ def main():
     charts.grid_counts(R["requests"], chart_dir / "request_grid.png")
     (out / "HEALTH_REPORT.md").write_text(reports.health_report(R), encoding="utf-8")
     (out / "SOLUTION_PRIORITY.md").write_text(reports.solution_report(R), encoding="utf-8")
+    (PROJECT / "VALIDATION.md").write_text(validation.validation_md(R), encoding="utf-8")
     bt = R["backtest"]
     print(f"Customers scored: {len(R['scores'])}, months: {len(R['months'])}")
     print(f"At-risk list as of {R['cfg']['as_of_date']}: {len(R['at_risk'])} customers")
     print(f"Backtest: {len(bt['events'])} events, {len(bt['renewals'])} renewals; "
           f"red 1/2/3 months before: " + ", ".join(f"{bt['by_lead'][k]['composite']['events']['red']}/{bt['by_lead'][k]['composite']['events']['n_observed']}" for k in (1, 2, 3)))
     print(f"Solutions ranked: {len(R['rollup'])}; requests ranked: {len(R['eligible'])} of {len(R['requests'])}")
-    print(f"Wrote {out / 'HEALTH_REPORT.md'} and {out / 'SOLUTION_PRIORITY.md'}")
+    print(f"Wrote {out / 'HEALTH_REPORT.md'}, {out / 'SOLUTION_PRIORITY.md'} and {PROJECT / 'VALIDATION.md'}")
 
 
 if __name__ == "__main__":

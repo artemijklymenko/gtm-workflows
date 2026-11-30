@@ -192,7 +192,7 @@ def health_report(R, chart_dir="charts"):
              f"Customers past the window with data for {hc['too_new']['min_weight_available']:.0%} or more of the weight are scored on what they have. A customer with a thin but sufficient history (for example no survey and no ticket baseline) is therefore scored on fewer components, and its band is less certain.\n")
     L.append("## At-risk list\n")
     L.append("Open alerts come first: red customers (or second opinion flags) whose renewal is still ahead and who have not downgraded. "
-             "The second table is history: customers that already downgraded, or renewed and are red again.\n")
+             "The last table in this section is history: customers that already downgraded, or renewed and are red again.\n")
     head = ["Customer", "ID", "ARR", "Renewal", "CSM", "Band", "Score", "Top reasons", "Months of data"]
 
     def risk_row(r):
@@ -203,9 +203,17 @@ def health_report(R, chart_dir="charts"):
     done_rows = [r for r in at_risk if r["status"] != atrisk.OPEN]
     L.append(f"### Open alerts ({len(open_rows)}, {eur(sum(r['arr_eur'] for r in open_rows))} ARR)\n")
     L.append(table(head, [risk_row(r) for r in open_rows]) + "\n")
+    watch = R["watch"]
+    amber_min = hc["bands"]["amber_min"]
+    L.append(f"### Watch list: amber, not on the lists above ({len(watch)}, {eur(sum(r['arr_eur'] for r in watch))} ARR)\n")
+    L.append("Amber customers (score from {} to under {}) that are scored, have a renewal ahead and carry no second opinion flag. They are not alerts. A CSM can check them before the renewal conversation; the points-above-red column shows how far each is from the red line. "
+             "Amber customers with the second opinion flag are already in the open alerts.\n".format(amber_min, hc["bands"]["green_min"]))
+    L.append(table(["Customer", "ID", "ARR", "Renewal", "CSM", "Score", "Points above red", "Why amber", "Months of data"],
+                   [(r["name"], r["customer_id"], eur(r["arr_eur"]), r["renewal_date"], r["csm"], f"{r['score']:.1f}", f"{r['score'] - amber_min:.1f}",
+                     "; ".join(r["reasons"]) or "no single component under 70", r["months_of_history"]) for r in watch]) + "\n")
     L.append(f"### Already downgraded, or renewed and red again ({len(done_rows)}, {eur(sum(r['arr_eur'] for r in done_rows))} ARR)\n")
     L.append(table(["Status"] + head, [(r["status"],) + risk_row(r) for r in done_rows]) + "\n")
-    L.append("Sorted by ARR within each table. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date. "
+    L.append("Sorted by ARR within each table. The watch list does not count in the at-risk totals above. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date. "
              "Renewed means a renewal date has passed since the contract start; these customers may have been red before or after that renewal.\n")
     L.append("## Too new to score\n")
     L.append(f"These {len(tn)} customers are in their first {hc['onboarding_months']} months, or have too little data. They get no band, are left out of the band counts and show as hatched N cells in the heatmap. "
@@ -267,6 +275,18 @@ def health_report(R, chart_dir="charts"):
              + ("The gap is small." if abs(sv["usage_answered"] - sv["usage_missing"]) < 0.05 else "Non-response is not random: do not read a missing survey as neutral.") + " A missing survey is left out of the score, not scored.")
     L.append(f"- Customers that left or downgraded and their usage in the last month before leaving are visible in the heatmap rows marked (churned) and (downgraded).\n")
     return "\n".join(L)
+
+
+def leftout_rows(R):
+    """Rows (order, reason, count) that add up to the total number of requests, one reason per request."""
+    ex = R["excluded"]
+    rows = [(1, "Stage Declined (decided not to build)", ex["stage Declined"]),
+            (2, "Stage Sold (a customer has bought it)", ex["stage Sold"]),
+            (3, "Customer churned (live stage)", ex["churned customer"]),
+            (4, "Customer already has the solution (its own request is Built or Sold)", ex["already has it"]),
+            ("", "Ranked", len(R["eligible"])),
+            ("", "All requests", len(R["requests"]))]
+    return rows
 
 
 def solution_report(R, chart_dir="charts"):
@@ -368,7 +388,10 @@ def solution_report(R, chart_dir="charts"):
     L.append("## What is left out\n")
     ex = R["excluded"]
     churned_open = [r for r in R["requests"] if R["customers"][r["customer_id"]]["status"] == "churned" and r["stage"] in ("Open", "Qualified", "Committed")]
-    L.append(f"- {len(elig)} of {len(R['requests'])} requests are ranked. Left out: {ex['churned customer']} from churned customers ({len(churned_open)} of them still Open, Qualified or Committed and worth closing in the tracker), {ex['already has it']} from customers that already have the solution (their own request is Built or Sold), {ex['stage Declined']} Declined, {ex['stage Sold']} Sold.")
+    L.append(f"{len(elig)} of {len(R['requests'])} requests are ranked. Each of the other requests is counted once, under the first reason that applies, in the order of the table. "
+             "The stage counts are the same as in the stage chart below.\n")
+    L.append(table(["Order", "Reason left out", "Requests"], leftout_rows(R)) + "\n")
+    L.append(f"- Of the {ex['churned customer']} requests from churned customers, {len(churned_open)} were still Open, Qualified or Committed and are worth closing in the tracker.")
     L.append(f"- A solution counts as released only if at least {cfg['min_built_requests']} requests for it are at stage Built. Sold never counts, because a signed order does not mean the solution shipped. "
              "A solution with exactly one Built request is labelled \"verify release status\". In the data, stage sits on the request, so one solution has requests in several stages.")
     L.append(f"- Never declined automatically: a solution under the decline line is labelled \"validate with the account owner\" instead if a request for it is Committed, if a requesting customer holds {eur(cfg['recommend']['decline_large_customer_arr_eur'])} or more, or if its mix is within {cfg['recommend']['decline_margin']:.2f} of the line.")

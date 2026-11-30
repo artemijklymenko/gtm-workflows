@@ -95,7 +95,10 @@ def health_heatmap(scores, customers, accounts, rows, months, path, title="Custo
     for s in ax.spines.values():
         s.set_visible(False)
     ax.set_xlabel("")
-    ax.set_title(title, pad=34, loc="left")
+    ax.set_title(title, pad=50, loc="left")
+    ax.annotate("Synthetic data with strong planted signals: a real version should be expected to catch fewer leavers and raise more false alarms.",
+                xy=(0, 1), xycoords="axes fraction", xytext=(0, 26), textcoords="offset points",
+                fontsize=8, color=style.GREY, ha="left", va="bottom")
     g, a = bands["green_min"], bands["amber_min"]
     ax.legend(handles=[Patch(color=style.BAND_COLOURS["green"], label=f"G  healthy (score {g} and above)"),
                        Patch(color=style.BAND_COLOURS["amber"], label=f"A  watch (score {a} to {g - 1})"),

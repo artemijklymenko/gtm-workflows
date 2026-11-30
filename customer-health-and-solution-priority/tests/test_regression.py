@@ -84,3 +84,33 @@ def test_reports_keep_the_sections_the_review_asked_for(R):
                  "do not add up across rows", "Validate with the account owner", "ordinal 1 to 5 scale"):
         assert text.lower() in sol.lower(), text
     assert "leavers turn red months before" not in h.lower() and "never from churn outcomes" not in h.lower()
+
+
+def test_left_out_breakdown_sums_to_all_requests(R):
+    from collections import Counter
+    from health_priority import reports
+    ex = R["excluded"]
+    assert sum(ex.values()) + len(R["eligible"]) == len(R["requests"]) == 220
+    stages = Counter(r["stage"] for r in R["requests"])
+    assert ex["stage Declined"] == stages["Declined"] and ex["stage Sold"] == stages["Sold"]   # same counts as the stage chart
+    rows = reports.leftout_rows(R)
+    assert sum(r[2] for r in rows[:4]) + len(R["eligible"]) == rows[-1][2]
+
+
+def test_validation_file_is_generated_from_the_run_and_matches_the_reports(R):
+    from health_priority import validation, loader
+    text = validation.validation_md(R)
+    assert (loader.PROJECT_DIR / "VALIDATION.md").read_text(encoding="utf-8") == text   # committed file is not stale
+    bt = R["backtest"]["by_lead"]
+    assert f"false alarm rate of {bt[1]['composite']['renewed']['red_rate']:.0%}" in text
+    assert 'is "Decline"' not in text and "marked Decline" not in text   # no solution is labelled Decline
+    flagged_now = sorted(cid for cid, r in R["now"].items() if r["silent_decline"])
+    assert ", ".join(flagged_now) in text
+    assert "Changes made after the answer key was read" in text
+
+
+def test_watch_list_in_real_data(R):
+    assert [r["customer_id"] for r in R["watch"]] == ["C0074", "C0063", "C0067", "C0065", "C0068"]
+    assert not {r["customer_id"] for r in R["watch"]} & {r["customer_id"] for r in R["at_risk"]}
+    from health_priority import reports
+    assert "Watch list" in reports.health_report(R)

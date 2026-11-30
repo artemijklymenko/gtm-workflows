@@ -40,20 +40,24 @@ def have_it_pairs(requests, customers, cfg):
 def eligible_requests(requests, customers, cfg):
     """Requests that still count as demand. Returns (eligible, excluded_counts).
 
-    Left out: customers that churned, stages that are not live (Declined, Sold), and any customer that
-    already has the solution (its own request is Built or Sold). Those customers are not still waiting.
+    Every request is counted once, in this order, under the first reason that applies:
+      1. stage is not live (Declined, Sold): "stage Declined", "stage Sold", whoever the customer is;
+      2. the customer churned: "churned customer";
+      3. the customer already has the solution (its own request is Built or Sold): "already has it".
+    So the excluded counts plus the eligible requests add up to all requests, and the stage counts match
+    the stage chart.
     """
     live = set(cfg["live_stages"])
     have = have_it_pairs(requests, customers, cfg)
     out, excluded = [], Counter()
     for r in requests:
         c = customers[r["customer_id"]]
-        if c["status"] == "churned":
+        if r["stage"] not in live:
+            excluded["stage " + r["stage"]] += 1
+        elif c["status"] == "churned":
             excluded["churned customer"] += 1
         elif (r["customer_id"], r["solution_id"]) in have:
             excluded["already has it"] += 1
-        elif r["stage"] not in live:
-            excluded["stage " + r["stage"]] += 1
         else:
             out.append(r)
     return out, excluded

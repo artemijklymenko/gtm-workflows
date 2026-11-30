@@ -143,7 +143,18 @@ Revenue behind a solution is the current ARR of each customer that asked for it,
 
 ## What is left out
 
-- 170 of 220 requests are ranked. Left out: 19 from churned customers (15 of them still Open, Qualified or Committed and worth closing in the tracker), 17 from customers that already have the solution (their own request is Built or Sold), 14 Declined, 0 Sold.
+170 of 220 requests are ranked. Each of the other requests is counted once, under the first reason that applies, in the order of the table. The stage counts are the same as in the stage chart below.
+
+| Order | Reason left out | Requests |
+|---|---|---|
+| 1 | Stage Declined (decided not to build) | 15 |
+| 2 | Stage Sold (a customer has bought it) | 6 |
+| 3 | Customer churned (live stage) | 16 |
+| 4 | Customer already has the solution (its own request is Built or Sold) | 13 |
+|  | Ranked | 170 |
+|  | All requests | 220 |
+
+- Of the 16 requests from churned customers, 15 were still Open, Qualified or Committed and are worth closing in the tracker.
 - A solution counts as released only if at least 2 requests for it are at stage Built. Sold never counts, because a signed order does not mean the solution shipped. A solution with exactly one Built request is labelled "verify release status". In the data, stage sits on the request, so one solution has requests in several stages.
 - Never declined automatically: a solution under the decline line is labelled "validate with the account owner" instead if a request for it is Committed, if a requesting customer holds EUR 100,000 or more, or if its mix is within 0.05 of the line.
 - A customer whose own request is Built or Sold is not still waiting. It is removed from the demand scores for that solution and shown in the "Already have it" column.

@@ -25,7 +25,7 @@ health:
     green_min: 70                # score >= 70 is green
     amber_min: 55                # 55 to under 70 is amber, under 55 is red
   silent_decline:
-    top_share: 0.25              # large account = top quarter of customers under contract by revenue, worked out each month
+    top_share: 0.25              # large account = top quarter of customers under contract by current revenue, worked out each month
     min_history_months: 6
     recent_months: 3             # compared with the average of all earlier months
     min_relative_drop: 0.12

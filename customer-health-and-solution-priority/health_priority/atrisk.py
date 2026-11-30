@@ -78,3 +78,21 @@ def too_new_list(scores, customers, accounts, as_of_month):
                      "usage_share_raw": r["usage_share_raw"]})
     rows.sort(key=lambda x: -x["arr_eur"])
     return rows
+
+
+def watch_list(scores, customers, accounts, as_of_month, as_of_date):
+    """Amber customers that are not on the at-risk list: scored (not too new), renewal still ahead.
+
+    These are the customers nobody sees on the open alerts. An amber customer with the second opinion flag is
+    already on the at-risk list, so it is not repeated here. Largest revenue first, with the reasons for amber.
+    """
+    rows = []
+    for cid, r in current_results(scores, customers, as_of_month).items():
+        c = customers[cid]
+        if r["band"] != "amber" or r["silent_decline"] or r["too_new"] or c["renewal_date"] <= as_of_date:
+            continue
+        rows.append({"customer_id": cid, "name": accounts[c["account_id"]]["name"], "arr_eur": c["arr_current_eur"],
+                     "renewal_date": c["renewal_date"], "csm": c["csm_name"], "score": r["score"],
+                     "reasons": r["reasons"], "months_of_history": r["months_of_history"]})
+    rows.sort(key=lambda x: -x["arr_eur"])
+    return rows

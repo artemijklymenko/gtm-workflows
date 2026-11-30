@@ -31,7 +31,7 @@ Score is the weighted average of the components that have data, 0 to 100. Green 
 
 ## At-risk list
 
-Open alerts come first: red customers (or second opinion flags) whose renewal is still ahead and who have not downgraded. The second table is history: customers that already downgraded, or renewed and are red again.
+Open alerts come first: red customers (or second opinion flags) whose renewal is still ahead and who have not downgraded. The last table in this section is history: customers that already downgraded, or renewed and are red again.
 
 ### Open alerts (10, EUR 233,465 ARR)
 
@@ -48,6 +48,18 @@ Open alerts come first: red customers (or second opinion flags) whose renewal is
 | Valewood Technical Services | C0075 | EUR 4,990 | 2028-05-14 | Greta Lindholm | red | 14 | Low usage share; Falling usage; No recent executive contact | 7 |
 | Ambergate Yard Technical Services | C0048 | EUR 2,075 | 2027-01-30 | Rafael Costa | red | 7 | Low usage share; Falling usage; Tickets above own baseline | 11 |
 
+### Watch list: amber, not on the lists above (5, EUR 165,076 ARR)
+
+Amber customers (score from 55 to under 70) that are scored, have a renewal ahead and carry no second opinion flag. They are not alerts. A CSM can check them before the renewal conversation; the points-above-red column shows how far each is from the red line. Amber customers with the second opinion flag are already in the open alerts.
+
+| Customer | ID | ARR | Renewal | CSM | Score | Points above red | Why amber | Months of data |
+|---|---|---|---|---|---|---|---|---|
+| Larchmoor Line Installations | C0074 | EUR 83,175 | 2027-05-11 | Yusuf Demir | 63.9 | 8.9 | No recent executive contact; Tickets above own baseline; Falling usage | 7 |
+| Bellwether Reach Installations | C0063 | EUR 45,144 | 2027-04-13 | Yusuf Demir | 69.9 | 14.9 | Tickets above own baseline; Falling usage | 8 |
+| Windrush Line Maintenance | C0067 | EUR 18,194 | 2027-04-21 | Rafael Costa | 64.9 | 9.9 | Falling usage; No recent executive contact; Tickets above own baseline | 8 |
+| Lowmoor Installations | C0065 | EUR 13,087 | 2027-04-18 | Rafael Costa | 65.7 | 10.7 | No recent executive contact; Falling usage; Low survey score | 8 |
+| Umber Vale Distribution | C0068 | EUR 5,476 | 2027-04-27 | Rafael Costa | 69.7 | 14.7 | No recent executive contact; Falling usage; Tickets above own baseline | 8 |
+
 ### Already downgraded, or renewed and red again (6, EUR 131,759 ARR)
 
 | Status | Customer | ID | ARR | Renewal | CSM | Band | Score | Top reasons | Months of data |
@@ -59,7 +71,7 @@ Open alerts come first: red customers (or second opinion flags) whose renewal is
 | already downgraded | Everley Field Services | C0031 | EUR 3,456 | 2027-11-29 | Yusuf Demir | red | 23 | Low usage share; Falling usage; No recent executive contact | 12 |
 | already downgraded | Rowanbank Point Installations | C0027 | EUR 1,492 | 2027-11-14 | Greta Lindholm | red | 23 | Low usage share; Falling usage; No recent executive contact | 12 |
 
-Sorted by ARR within each table. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date. Renewed means a renewal date has passed since the contract start; these customers may have been red before or after that renewal.
+Sorted by ARR within each table. The watch list does not count in the at-risk totals above. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date. Renewed means a renewal date has passed since the contract start; these customers may have been red before or after that renewal.
 
 ## Too new to score
 
