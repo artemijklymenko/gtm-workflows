@@ -15,7 +15,7 @@ push:
 stalled:
   multiplier: 2.0               # stalled when days in stage > multiplier x typical
   typical_statistic: median     # typical = median days of completed forward stays
-  min_stays_for_split: 20       # use (stage, size band) typical only with this many stays
+  min_stays_for_split: 20       # use a more detailed typical (size band, then source) only with this many stays
   closeout_days: 90             # close-out candidate: stalled and this long in stage
   closeout_overdue_days: 60     # or: expected close date this many days in the past
 
