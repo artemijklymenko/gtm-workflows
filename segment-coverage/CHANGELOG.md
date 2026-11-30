@@ -115,3 +115,12 @@ Removed: `segcov/cycle.py` (67 lines) and the cycle-ratio columns, config keys (
 - Kept, because the argument needs them: the shrunk rate with its interval, the null test, the segment-level finding, the constraints, and the default of no move without evidence. The source-mix adjustment stays: it feeds the flags and the segment prediction.
 - Tests: 122 to 117 (5 cycle tests removed; 3 shrunk-rate tests folded into posterior-mean tests; one mix test file renamed).
 - Not done here: the `proposed` alias of the current map is still used by the coverage chart; it goes with the chart rewrite in entry 17.
+
+## 17. Review fix 8: charts
+Changed `segcov/charts.py`, `segcov/pipeline.py`, `tests/test_pipeline_reports.py`. Every PNG was opened before and after the change.
+- Heatmap: colour is the shrunk win rate; evidence is a separate bar under each cell (full width at 25 or more closed deals, red when thin), so a pale cell can no longer mean either a low rate or a thin sample. The 4 flagged cells (R05 and R06 in Field Services Mid-Market, R07 and R11 in Retail Mid-Market) have a thick outline, green above and vermilion below. Not-covered cells are dashed grey. Legend and footnote no longer overlap.
+- Scorecard: the values moved out of the bars into two right-hand columns (bookings per slot with won deals; win rate with won of closed) so no label crosses a bar or the company line. The title now reads "Healthcare Mid-Market books EUR 4k per slot, 4% of the company figure, from 1 won deal".
+- Coverage chart: now shows the default, not the removed exchange. No rep moves. The three Healthcare Mid-Market cells are outlined as "one of three leaves"; the header reads "3 AEs now, 2 recommended"; the two largest capacity gaps are marked; the footnote reads "Slots: 1 dropped, 1 added, 19 unchanged".
+- Impact chart: one row per optional line, with the median and both ends of the range labelled in the memo's EUR format, and a subtitle on scope and exclusions.
+- The `proposed` alias of the current map and `violations_proposed` are removed from the pipeline; the test now checks `violations_current`.
+- Tests: 117 to 121. Added: heatmap outlines equal the watch list; the coverage chart shows only the sunset segment leaving and the slot sentence matches; scorecard label position and order; impact rows equal the optional lines.

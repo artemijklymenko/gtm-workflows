@@ -25,7 +25,6 @@ def run_all(config_path, null_runs=None):
     load_ok = capacity.make_load_ok(current, demand, cap_per_ae, typical_cap, cfg)
 
     result = assign.propose_map(analysis, current, manager_of, largest, cfg, load_ok)
-    proposed = current                      # default: no rep moves this cycle
     cap_now = capacity.load_view(current, demand, cap_per_ae, typical_cap, cfg)
     dec = decision.build(analysis, current, result, rows, cfg, cap_now)
     for w in dec["watch"]:
@@ -33,10 +32,9 @@ def run_all(config_path, null_runs=None):
     return {
         "cfg": cfg, "tables": tables, "names": names, "seg_names": seg_names, "manager_of": manager_of,
         "current": current, "analysis": analysis, "raw_analysis": raw_analysis, "scorecard": rows,
-        "largest": largest, "result": result, "proposed": proposed, "decision": dec,
+        "largest": largest, "result": result, "decision": dec,
         "no_change": assign.no_change_cells(analysis, current, result, cfg),
         "violations_current": assign.check_constraints(current, manager_of, largest, cfg),
-        "violations_proposed": assign.check_constraints(proposed, manager_of, largest, cfg),
         "alternatives": {s: scorecard.cost_alternatives(r) for s, r in rows.items() if r["status"] == "sunset_candidate"},
         "impact": dec["optional"][0]["impact"] if dec["optional"] else None,
         "mature": checks.mature_cohort(tables, cfg, analysis), "k_scan": {"others": shrinkage.scan(analysis, cfg["shrinkage_scan"]),
