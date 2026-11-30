@@ -304,9 +304,9 @@ A shuffle produced as many 'below' flags as observed in 37% of runs. The watch l
 | Hugo Lambert | Logistics Mid-Market | above | none |
 | Hugo Lambert | Retail Mid-Market | none | below |
 
-## 10. Capacity and hiring
+## 10. Capacity (descriptive only)
 
-Capacity per AE is the 75th percentile of the AE's weekly open deals over 52 weeks; typical AE capacity 40.6 open deals. Demand is the average weekly open deals in the segment, all sources. Each AE's capacity is split evenly across the segments they cover. Because capacity is read from the same year, loads sit near 1 by construction; the differences between segments are the information.
+Capacity per AE is the 75th percentile of the AE's own weekly open deals over 52 weeks; typical AE capacity 40.6 open deals. Demand is the average weekly open deals in the segment, all sources. Each AE's capacity is split evenly across the segments they cover. Capacity is calibrated on each AE's own load in the same year, so loads sit near 1 by construction (here 0.57 to 1.10, average 0.89). An open small deal counts the same as an open large one. The table says where load differs between segments. It does not say whether to hire.
 
 | AE | Capacity (open deals) |
 |---|---|
@@ -319,16 +319,16 @@ Capacity per AE is the 75th percentile of the AE's weekly open deals over 52 wee
 | Alina Rusu | 44.5 |
 | Hugo Lambert | 42.2 |
 
-| Segment | Demand | Capacity now | Load now | Capacity proposed | Load proposed | AE gap proposed (+ short, - spare) |
-|---|---|---|---|---|---|---|
-| Field Services Mid-Market | 51.5 | 62.8 | 0.82 (balanced) | 62.8 | 0.82 (balanced) | -0.28 |
-| Field Services SMB | 37.8 | 44.8 | 0.84 (balanced) | 44.8 | 0.84 (balanced) | -0.17 |
-| Healthcare Mid-Market | 25.1 | 43.9 | 0.57 (spare) | 43.9 | 0.57 (spare) | -0.46 |
-| Logistics Enterprise | 56.2 | 51.8 | 1.08 (balanced) | 51.8 | 1.08 (balanced) | +0.11 |
-| Logistics Mid-Market | 57.7 | 52.2 | 1.10 (over) | 52.2 | 1.10 (over) | +0.13 |
-| Retail Mid-Market | 57.8 | 61.4 | 0.94 (balanced) | 61.4 | 0.94 (balanced) | -0.09 |
+| Segment | Demand (open deals) | Capacity | Load | Gap in AEs (+ demand above capacity, - spare) |
+|---|---|---|---|---|
+| Field Services Mid-Market | 51.5 | 62.8 | 0.82 (balanced) | -0.28 |
+| Field Services SMB | 37.8 | 44.8 | 0.84 (balanced) | -0.17 |
+| Healthcare Mid-Market | 25.1 | 43.9 | 0.57 (spare) | -0.46 |
+| Logistics Enterprise | 56.2 | 51.8 | 1.08 (balanced) | +0.11 |
+| Logistics Mid-Market | 57.7 | 52.2 | 1.10 (over) | +0.13 |
+| Retail Mid-Market | 57.8 | 61.4 | 0.94 (balanced) | -0.09 |
 
-Hire threshold: 0.5 AE short. Hire implied by the proposed map: none.
+What this model cannot say about hiring, and what it would need: a bookings plan and quotas to size capacity against, forward pipeline coverage rather than last year's open deals, workload weighted by deal size and stage, ramp time and attrition for the people already in seat, and cost per hire. None of these is in the data used here.
 
 ## 11. Settings used
 
@@ -424,7 +424,6 @@ capacity:
   load_percentile: 0.75
   over_load_ratio: 1.1
   spare_load_ratio: 0.6
-  hire_min_ae_shortfall: 0.5
 stability:
   cutoff_close_date: 2026-08-31
 ```

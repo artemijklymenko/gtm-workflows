@@ -1,4 +1,4 @@
-"""Capacity and hiring view: open deals an AE can hold, and load per segment."""
+"""Capacity view: open deals an AE can hold, and load per segment. Descriptive only; it supports no hiring call."""
 from collections import defaultdict
 
 from .stats import percentile
@@ -46,7 +46,7 @@ def segment_capacity(coverage, cap_per_ae):
 
 
 def load_view(coverage, demand, cap_per_ae, typical_cap, cfg):
-    """Per segment: demand, capacity, load ratio, status and AE-equivalent shortfall (positive) or spare (negative)."""
+    """Per segment: demand, capacity, load ratio, status and the gap in AE-equivalents (positive: demand above capacity, negative: spare)."""
     cap = segment_capacity(coverage, cap_per_ae)
     c = cfg["capacity"]
     out = {}
@@ -57,12 +57,6 @@ def load_view(coverage, demand, cap_per_ae, typical_cap, cfg):
         out[s] = {"demand": d, "capacity": k, "load_ratio": ratio, "status": status,
                   "ae_gap": (d - k) / typical_cap if typical_cap else 0.0}
     return out
-
-
-def hiring_view(view, cfg):
-    """Segments where the shortfall is at least the hiring threshold in AEs. Empty list means no hire."""
-    t = cfg["capacity"]["hire_min_ae_shortfall"]
-    return sorted([(s, v["ae_gap"]) for s, v in view.items() if v["ae_gap"] >= t], key=lambda x: -x[1])
 
 
 def make_load_ok(current, demand, cap_per_ae, typical_cap, cfg):

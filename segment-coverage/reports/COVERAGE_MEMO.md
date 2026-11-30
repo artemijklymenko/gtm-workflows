@@ -8,7 +8,6 @@ For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months t
 2. **Healthcare Mid-Market: reduce coverage from 3 AEs to 2, do not close it.** 1 win in 28 closed deals (3.6% against 14.7% that its source mix predicts). The anomaly is inbound conversion: 0 of 14 won, about 3 expected. Re-check after one more quarter.
 3. **Watch list.** 4 flagged cells, each with the same person's other cells next to it and the closed deals still needed (table below). Judge them on new deals only.
 4. **Optional, for managers:** Mateusz Krol in Field Services Mid-Market, Hugo Lambert in Retail Mid-Market is the removal-side finding. Managers may choose a replacement from AEs with direct history in the segment; the model does not pick one. Caveats are in the optional section.
-5. **No hire.** After the proposed map no segment is short by half an AE or more (largest gap +0.13 AE).
 
 ## Watch list
 
@@ -25,6 +24,15 @@ Probability: given a starting assumption worth 15 average deals, the chance that
 
 - Mateusz Krol in Field Services Mid-Market: 0 of 19, 96% likely to be below the segment's other reps. Replaced by an average AE the expected change is EUR 69,000 a year (80% range -EUR 23,000 to EUR 191,000). Replacement candidates with direct history: Jonas Weiler (2 of 9). No relocation satisfies the constraints on its own: break a constraint.
 - Hugo Lambert in Retail Mid-Market: 0 of 15, 95% likely to be below the segment's other reps. Replaced by an average AE the expected change is EUR 28,000 a year (80% range -EUR 11,000 to EUR 77,000). Replacement candidates with direct history: Alina Rusu (0 of 9). No relocation satisfies the constraints on its own: overload the segment.
+
+## Expected effect of the optional line
+
+- Mateusz Krol in Field Services Mid-Market replaced by an AE at the other reps' rate: point value EUR 76,645 a year, median EUR 68,727, 80% range -EUR 23,288 to EUR 191,062 (includes zero).
+- Hugo Lambert in Retail Mid-Market replaced by an AE at the other reps' rate: point value EUR 30,363 a year, median EUR 28,178, 80% range -EUR 10,782 to EUR 76,777 (includes zero).
+
+The point value (EUR 76,645) uses each cell's average rate; the median of 2,000 simulated draws (EUR 68,727) is lower because the rate estimates are skewed, so the middle draw sits away from the average.
+
+Not included: ramp time and hand-over cost for a new AE, differences in deal size between AEs (average won deal size per segment is used), the effect on the AE's other segments, and relationships. Flow is the closed deals of the last twelve months only; open deals will also close, so flow and the effect are understated.
 
 ![Coverage](charts/coverage_current_vs_proposed.png)
 
@@ -50,6 +58,10 @@ A cell is flagged with at least 12 closed deals and 90% probability of being bet
 A rep-level record is not evidence unless it holds without the rep's best cell. Sofie Dahl: 16 wins against 10.2 expected overall, 7 against 6.5 without Retail Mid-Market (9 of 23 wins there).
 
 ![Scorecard](charts/segment_scorecard.png)
+
+## Hiring: what this model cannot say
+
+The capacity table is descriptive. Capacity is calibrated on each AE's own open-deal load in the same year, so loads sit near 1 by construction, and a small deal counts the same as a large one. A hiring call would need: a bookings plan and quotas to size capacity against, forward pipeline coverage rather than last year's open deals, workload weighted by deal size and stage, ramp time and attrition for the people already in seat, and cost per hire. None of these is in the data used here.
 
 ## Risks
 

@@ -24,7 +24,6 @@ def main():
     print("closed deals:", len(res["analysis"]["closed"]), "| company win rate: %.1f%%" % (100 * res["analysis"]["company_rate"]))
     print("slot changes:", len(c["changes"]), "| unresolved supported drops:", len(c["unresolved"]))
     print("sunset candidates:", [s for s, r in res["scorecard"].items() if r["status"] == "sunset_candidate"])
-    print("hire implied:", res["capacity"]["hire_proposed"] or "none")
     print("wrote", os.path.join(out, "COVERAGE_MEMO.md"), "and PERFORMANCE_TABLES.md")
 
 

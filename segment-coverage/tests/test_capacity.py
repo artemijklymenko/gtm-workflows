@@ -29,16 +29,6 @@ def test_hand_computed_capacity_and_load():
     assert view["S1"]["ae_gap"] == pytest.approx(0.625 / 1.375)
 
 
-def test_hiring_threshold():
-    aw, sw, weeks = capacity.weekly_open_counts(SNAPS, DEALS)
-    per, typical = capacity.ae_capacity(aw, weeks, ["R1", "R2"], 0.75)
-    view = capacity.load_view(COV, capacity.segment_demand(sw, weeks), per, typical, CFG)
-    cfg = copy.deepcopy(CFG)
-    cfg["capacity"]["hire_min_ae_shortfall"] = 0.4
-    assert [s for s, _ in capacity.hiring_view(view, cfg)] == ["S1"]
-    assert capacity.hiring_view(view, CFG) == []      # 0.45 AE is under the half-AE bar
-
-
 def test_load_ok_blocks_a_map_that_overloads_a_segment():
     aw, sw, weeks = capacity.weekly_open_counts(SNAPS, DEALS)
     per, typical = capacity.ae_capacity(aw, weeks, ["R1", "R2"], 0.75)

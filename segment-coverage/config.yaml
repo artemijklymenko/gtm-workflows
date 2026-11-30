@@ -66,7 +66,6 @@ capacity:
   load_percentile: 0.75
   over_load_ratio: 1.10
   spare_load_ratio: 0.60
-  hire_min_ae_shortfall: 0.5
 
 stability:
   cutoff_close_date: 2026-08-31  # first three window quarters (Dec to Aug)

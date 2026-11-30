@@ -22,7 +22,7 @@ def test_headline_numbers_pinned(res):
     assert res["decision"]["rep_moves"] == 0
     assert res["result"]["changes"] == []                         # no relocation satisfies the constraints on its own
     assert [s for s, r in res["scorecard"].items() if r["status"] == "sunset_candidate"] == ["HC_MM"]
-    assert res["capacity"]["hire_proposed"] == []
+    assert "hire_proposed" not in res["capacity"]
     assert res["impact"]["eur_diff"]["lo"] < 0 < res["impact"]["eur_diff"]["hi"]
 
 
@@ -61,3 +61,21 @@ def test_every_chart_link_in_reports_points_at_a_real_file(res):
     for text in (report.memo_md(res), report.tables_md(res)):
         for link in re.findall(r"\]\((charts/[^)]+)\)", text):
             assert os.path.exists(os.path.join(base, link)), link
+
+
+def test_memo_makes_no_hiring_call_and_says_what_it_would_need(res):
+    memo = report.memo_md(res)
+    assert "No hire" not in memo and "hire is suggested" not in memo
+    assert "Hiring: what this model cannot say" in memo
+    assert "bookings plan" in memo and "calibrated on each AE's own open-deal load" in memo
+
+
+def test_impact_sentence_explains_why_point_and_median_differ(res):
+    o = res["decision"]["optional"][0]
+    text = report.impact_explanation(res, o)
+    assert "point value" in text and "median" in text and ("lower" in text or "higher" in text)
+    assert "open deals will also close" in report.NOT_INCLUDED
+
+
+def test_capacity_view_has_no_hiring_fields(res):
+    assert set(res["capacity"]) == {"per_ae", "typical", "demand", "weeks", "current"}

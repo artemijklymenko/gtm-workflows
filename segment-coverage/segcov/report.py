@@ -254,20 +254,20 @@ def tables_md(res):
                     for x in mt["calls"] if x["partial"] != "none" or x["full"] != "none"]))
     L.append("")
     cp = res["capacity"]
-    L += ["## 10. Capacity and hiring", "",
-          f"Capacity per AE is the {int(100 * cfg['capacity']['load_percentile'])}th percentile of the AE's weekly open deals over {cp['weeks']} weeks; "
+    ratios = [v["load_ratio"] for v in cp["current"].values()]
+    L += ["## 10. Capacity (descriptive only)", "",
+          f"Capacity per AE is the {int(100 * cfg['capacity']['load_percentile'])}th percentile of the AE's own weekly open deals over {cp['weeks']} weeks; "
           f"typical AE capacity {cp['typical']:.1f} open deals. Demand is the average weekly open deals in the segment, all sources. "
-          "Each AE's capacity is split evenly across the segments they cover. Because capacity is read from the same year, "
-          "loads sit near 1 by construction; the differences between segments are the information.", ""]
+          "Each AE's capacity is split evenly across the segments they cover. Capacity is calibrated on each AE's own load in the same year, "
+          f"so loads sit near 1 by construction (here {min(ratios):.2f} to {max(ratios):.2f}, average {sum(ratios) / len(ratios):.2f}). "
+          "An open small deal counts the same as an open large one. The table says where load differs between segments. It does not say whether to hire.", ""]
     L.append(table(["AE", "Capacity (open deals)"], [[res["names"][a_], f"{v:.1f}"] for a_, v in sorted(cp["per_ae"].items())]))
     rows = []
     for s in sorted(cp["current"]):
-        c0, c1 = cp["current"][s], cp["proposed"][s]
-        rows.append([res["seg_names"][s], f"{c0['demand']:.1f}", f"{c0['capacity']:.1f}", f"{c0['load_ratio']:.2f} ({c0['status']})",
-                     f"{c1['capacity']:.1f}", f"{c1['load_ratio']:.2f} ({c1['status']})", f"{c1['ae_gap']:+.2f}"])
-    L += ["", table(["Segment", "Demand", "Capacity now", "Load now", "Capacity proposed", "Load proposed", "AE gap proposed (+ short, - spare)"], rows), "",
-          f"Hire threshold: {cfg['capacity']['hire_min_ae_shortfall']} AE short. Hire implied by the proposed map: " +
-          (", ".join(f"{res['seg_names'][s]} ({g:.2f} AE)" for s, g in cp["hire_proposed"]) or "none") + ".", ""]
+        c0 = cp["current"][s]
+        rows.append([res["seg_names"][s], f"{c0['demand']:.1f}", f"{c0['capacity']:.1f}", f"{c0['load_ratio']:.2f} ({c0['status']})", f"{c0['ae_gap']:+.2f}"])
+    L += ["", table(["Segment", "Demand (open deals)", "Capacity", "Load", "Gap in AEs (+ demand above capacity, - spare)"], rows), "",
+          "What this model cannot say about hiring, and what it would need: " + HIRING_NEEDS, ""]
     L += ["## 11. Settings used", "", "All thresholds live in `config.yaml`:", "", "```"]
     import yaml
     shown = {k: v for k, v in cfg.items() if k not in ("data_dir_abs",)}
@@ -290,6 +290,11 @@ def colleague_text(res, w):
         return "-"
     verdict = "still flagged" if cc["still_flagged"] else "not flagged"
     return f"{verdict} ({pct(w['probability'], 0)} to {pct(cc['probability'], 0)}) without {res['names'][cc['colleague']]}"
+
+
+HIRING_NEEDS = ("a bookings plan and quotas to size capacity against, forward pipeline coverage rather than last year's open deals, "
+                "workload weighted by deal size and stage, ramp time and attrition for the people already in seat, and cost per hire. "
+                "None of these is in the data used here.")
 
 
 def watch_rows(res):
@@ -330,6 +335,21 @@ def shrinkage_note_md(res):
     return "\n".join(L)
 
 
+def impact_explanation(res, o):
+    """One sentence on why the point value and the median differ, and what the estimate leaves out."""
+    im = o["impact"]
+    point = im["point"]["eur_proposed"] - im["point"]["eur_current"]
+    med = im["eur_diff"]["median"]
+    direction = "lower" if med < point else "higher"
+    return (f"The point value ({eur(point)}) uses each cell's average rate; the median of {res['cfg']['impact']['draws']:,} simulated draws ({eur(med)}) is {direction} "
+            "because the rate estimates are skewed, so the middle draw sits away from the average.")
+
+
+NOT_INCLUDED = ("Not included: ramp time and hand-over cost for a new AE, differences in deal size between AEs (average won deal size per segment is used), "
+                "the effect on the AE's other segments, and relationships. Flow is the closed deals of the last twelve months only; "
+                "open deals will also close, so flow and the effect are understated.")
+
+
 def survival_counts(res):
     """How many flags hold without the helping colleague and on the mature cohort."""
     dec = res["decision"]
@@ -345,7 +365,6 @@ def memo_md(res):
     ev, dec, nl, k = cfg["evidence"], res["decision"], res["null"], res["analysis"]["k"]
     lab = counts_by_label(res)
     cand = [s for s, r in sc.items() if r["status"] == "sunset_candidate"]
-    cp = res["capacity"]
     n_cells = sorted(c["closed"] for c in a["cells"].values())
     L = ["# Segment coverage: decision memo", "",
          "For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months to 2026-11-30, new-business deals only. "
@@ -368,7 +387,6 @@ def memo_md(res):
         names = ", ".join(cell_label(res, x["cell"]["rep_id"], x["cell"]["segment_id"]) for x in dec["optional"])
         L.append(f"{n}. **Optional, for managers:** {names} is the removal-side finding. Managers may choose a replacement from AEs with direct history in the segment; the model does not pick one. Caveats are in the optional section.")
         n += 1
-    L.append(f"{n}. **No hire.** After the proposed map no segment is short by half an AE or more (largest gap {max(v['ae_gap'] for v in cp['proposed'].values()):+.2f} AE).")
     L += ["", "## Watch list", "", table(WATCH_HEADERS, watch_rows(res)), "",
           f"Probability: given a starting assumption worth {k} average deals, the chance that the person's true rate is above or below the rate of the segment's other reps by any margin. "
           "It describes the evidence, not the person.", ""]
@@ -383,7 +401,17 @@ def memo_md(res):
                     else f"{cap(o['blocked'] or 'no relocation was tested')}."))
     if not dec["optional"]:
         L.append("- No removal-side finding.")
-    L += ["", "![Coverage](charts/coverage_current_vs_proposed.png)", ""]
+    L += ["", "## Expected effect of the optional line", ""]
+    for o in dec["optional"]:
+        c, im = o["cell"], o["impact"]
+        d = im["eur_diff"]
+        L += [f"- {cell_label(res, c['rep_id'], c['segment_id'])} replaced by an AE at the other reps' rate: point value {eur(im['point']['eur_proposed'] - im['point']['eur_current'])} a year, "
+              f"median {eur(d['median'])}, 80% range {eur(d['lo'])} to {eur(d['hi'])}"
+              + (" (includes zero)" if d["lo"] < 0 < d["hi"] else "") + "."]
+    if dec["optional"]:
+        L += ["", impact_explanation(res, dec["optional"][0])]
+    L += ["", NOT_INCLUDED, ""]
+    L += ["![Coverage](charts/coverage_current_vs_proposed.png)", ""]
     for act in dec["segment_actions"]:
         s = act["segment_id"]
         r = sc[s]
@@ -437,6 +465,9 @@ def memo_md(res):
           + " ".join(f"{res['names'][r]}: {v['wins']} wins against {v['expected']:.1f} expected overall, {v['wins_ex_best']} against {v['expected_ex_best']:.1f} without {res['seg_names'][v['best_segment']]} ({v['best_wins']} of {v['best_closed']} wins there)."
                      for r, v in sorted(a["rep_index"].items()) if v["tail"] <= 1 - ev["bar_probability"]), "",
           "![Scorecard](charts/segment_scorecard.png)", ""]
+    L += ["## Hiring: what this model cannot say", "",
+          "The capacity table is descriptive. Capacity is calibrated on each AE's own open-deal load in the same year, so loads sit near 1 by construction, and a small deal counts the same as a large one. "
+          "A hiring call would need: " + HIRING_NEEDS, ""]
     L += ["## Risks", "",
           f"- **Small samples.** The largest cell has {n_cells[-1]} closed deals and the median cell {n_cells[len(n_cells)//2]}.",
           "- **Deal mix and best accounts.** Wins are adjusted for source mix. Account quality is not adjusted.",

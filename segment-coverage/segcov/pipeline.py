@@ -45,9 +45,5 @@ def run_all(config_path, null_runs=None):
         "sensitivity": sensitivity.grid(tables, cfg, (current, manager_of, largest, load_ok)),
         "stability": stability.stability_check(tables, cfg, current, manager_of, largest, load_ok, analysis, result),
         "null": nulltest.null_test(tables, cfg, runs=null_runs, rule=lambda a: assign.propose_map(a, current, manager_of, largest, cfg, load_ok)),
-        "capacity": {"per_ae": cap_per_ae, "typical": typical_cap, "demand": demand, "weeks": len(weeks),
-                     "current": capacity.load_view(current, demand, cap_per_ae, typical_cap, cfg),
-                     "proposed": capacity.load_view(proposed, demand, cap_per_ae, typical_cap, cfg),
-                     "hire_current": capacity.hiring_view(capacity.load_view(current, demand, cap_per_ae, typical_cap, cfg), cfg),
-                     "hire_proposed": capacity.hiring_view(capacity.load_view(proposed, demand, cap_per_ae, typical_cap, cfg), cfg)},
+        "capacity": {"per_ae": cap_per_ae, "typical": typical_cap, "demand": demand, "weeks": len(weeks), "current": cap_now},
     }
