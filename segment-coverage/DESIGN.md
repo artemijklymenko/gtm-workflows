@@ -1,0 +1,74 @@
+# Segment performance and coverage model: design
+
+Written before any code. Every threshold named here lives in `config.yaml`. Any change after the build is logged in `CHANGELOG.md`.
+
+## 1. The problem in three lines
+A VP Sales and a CEO ask once or twice a year: which AEs should cover which segments, which segments are not earning their coverage, and what that does to hiring.
+One AE in one segment closes 7 to 30 deals a year, so a raw win rate is mostly noise. Reassigning territories on raw rates makes confident, wrong calls.
+This model makes the call only where the evidence supports it, and says "keep and re-check next quarter" everywhere else.
+
+## 2. The workflow
+```mermaid
+flowchart TD
+  A[Closed deals and open pipeline] --> B[Rep-by-segment table with evidence strength]
+  B --> C[Mix-adjusted, shrunk rates]
+  C --> D[Segment scorecard and sunset test]
+  C --> E[Proposed coverage map under constraints]
+  D --> E
+  E --> F[Capacity and hiring view]
+  E --> G[Expected impact with a range]
+  E --> H[Stability check: first three quarters only]
+  F --> I[Decision memo]
+  G --> I
+  H --> I
+  I --> J[Review with the two sales managers]
+  J --> K[CRM changes: owner fields, routing rules, quotas]
+```
+
+## 3. Measures
+- **Which deals count.** `cohort = in_window` only. `pre_window` deals are survivors (lost deals before 2025-12-01 are missing), so they would inflate win rates. `legacy_customer` rows are single historic wins. Closed means won or lost. Open deals feed pipeline and capacity only.
+- **New business versus expansion.** Win rate, cycle and mix use new business (`inbound`, `outbound_sdr`, `partner`). Expansion deals win far more often and would flatter whoever owns the installed base. Expansion bookings are reported separately.
+- **Off-territory deals.** About 11 percent of deals sit with an AE who does not cover the segment. They count in that AE's cell for that segment. They are also the only direct evidence about an AE outside their current segments.
+- **Win rate.** Wins divided by closed deals, new business, by close date inside the window.
+- **Cycle ratio.** For each closed deal, time spent in each stage is compared with the median time in that stage for deals of the same size band (terciles of deal amount) and source. The ratio is actual days divided by typical days, summed over a rep's deals. 1.0 is typical. A rep working larger or slower deal types is compared with the same types.
+- **Average deal size.** Mean amount of won new-business deals.
+- **Bookings.** Sum of won amounts, new business, annual recurring EUR.
+- **Pipeline generated.** Amount at creation of new-business deals created in the window (first stage-history row). The data has no AE-sourced flag, so this is pipeline created in the cell, not pipeline the AE created. The memo says so.
+- **Mix adjustment.** Inbound deals win far more often than SDR outbound. Each deal gets an expected win probability: segment win rate times a source factor (source rate divided by company rate), rescaled so a segment's expected wins equal its actual wins. A rep's wins are scaled by (deals times segment rate) divided by expected wins, so the rep is judged as if they had the segment's average mix. Cost: three source types over a 20-deal cell means the source factor is estimated company-wide, not per segment, and the adjustment adds estimation noise. It is reported next to the unadjusted rate so the effect is visible.
+
+## 4. Evidence strength
+**Shrunk win rate.** The rep's rate is blended with the segment's rate as if the segment had contributed `k` extra deals at its own average. With k = 15, a rep with 15 closed deals gets half rep, half segment. With 45 deals, three quarters rep. With 5 deals, a quarter rep. A sales leader reads it as "how much would you trust this rate if you had seen 15 more average deals".
+**Interval.** The posterior from the same blend gives an interval and a probability that the rep's true rate is above (or below) the segment rate. Raw Wilson intervals are shown too.
+**Label.** Strong: 25 or more closed deals in the cell. Moderate: 12 to 24. Thin: under 12.
+**The bar for a move.** A cell needs at least 12 closed deals, and at least 80 percent probability that the rep is better (to be added) or worse (to be dropped) than the segment average after shrinkage. Moves into a segment where the AE has no direct history need rep-level evidence at 90 percent and are labelled "inferred". Anything below the bar is "keep and re-check next quarter". A thin cell can never trigger a move on its own (tested).
+
+## 5. Segment scorecard and sunset rule
+Per segment: pipeline share, coverage-slot share, shrunk win rate against the company, bookings, bookings per coverage slot, pipeline per slot, cycle ratio.
+**Candidate for reduction** only if both hold: win rate is below the company rate with 80 percent probability, and bookings per slot are under 60 percent of the company figure.
+**Starved, not bad:** low pipeline share but a win rate at or above company. The action is pipeline generation, not sunset.
+**Alternatives, costed in plain terms:** (a) full sunset: bookings forgone equal the segment's bookings, all slots freed; (b) inbound and partner only: keep the bookings from those sources, stop SDR outbound; (c) fewer AEs (one instead of three): bookings retained scale with capacity left, the rest of the slots freed. Costs use observed bookings, not forecasts.
+**Accounts and open deals:** open deals finish with their current owner. Customers stay with their CSM; expansion goes to a named AE. Prospects move to inbound routing or nurture. No account is orphaned.
+
+## 6. Constraints on the proposed map
+- Each AE covers 2 to 3 segments.
+- Each kept segment has at least 2 AEs.
+- No AE covers all three of the largest segments (by pipeline).
+- Manager teams stay balanced: coverage slots per team differ by at most 2.
+- Limit of 6 slot changes in total (one add or one drop is one change; a swap is two) and at most 2 changes per AE.
+
+Assignment is a plain greedy rule, explainable step by step: (1) list drop candidates that clear the bar, strongest first; (2) for each, find the best replacement that clears the bar and satisfies the constraints; (3) apply the pair if every constraint still holds; (4) stop at the move limit. Everything else goes to the "no change: evidence too thin" list.
+
+## 7. Expected impact
+Next year's deal flow is assumed equal to the last twelve months' closed new-business count per segment, split evenly among the segment's AEs. Expected wins are computed under the current and proposed maps using shrunk rates. The range comes from 2,000 draws from each cell's posterior (same draw for both maps). Reported as the median difference and an 80 percent interval, in wins and EUR. Assumptions: flat deal flow, equal split of deals, a newly added AE performs at the segment average unless evidence says otherwise, no ramp loss. Not a promise.
+
+## 8. Capacity and hiring
+Capacity per AE is the 75th percentile of open new-business deals held in the weekly snapshots (a load already shown to be workable). It is split evenly across the segments the AE covers. Segment demand is average open new-business deals across the 52 weeks. Load above 110 percent is over-covered demand (under-covered supply), below 60 percent is spare capacity. A hire is suggested for a segment only if the shortfall is at least half an AE after the proposed map. Otherwise "no hire".
+
+## 9. What breaks first, and how it is found
+Small samples (shrinkage, labels). Deal mix (adjustment, compare raw and adjusted). A strong rep handed the best accounts (check account size and tier mix of the cell). A new rep still ramping (start dates in the table; cells for reps under 12 months flagged). Segment definitions shifting (size band checked against employee counts). Survivorship (pre-window excluded). A segment small because starved of pipeline (starved test). Right-censoring: closing by a cutoff favours fast deals (stability check names it). The stability run and the sensitivity grid are the tools that show which calls are fragile.
+
+## 10. What was cut and why
+An optimisation solver: the constraints are few and a greedy rule can be explained to managers line by line. Machine learning: 463 closed deals cannot support it and nobody could defend its output. Account-level territory balancing: it is a different project (account scoring, geography) and would hide the AE-by-segment question. Also cut: a rep-level skill model pooled across segments (used only as the "inferred" evidence tier).
+
+## 11. Decisions for Artem to confirm
+Shrinkage k = 15. Labels 25 and 12. Bar 80 percent (90 percent inferred). Minimum 12 deals for a move. Sunset: 80 percent probability and 60 percent of company bookings per slot. Constraints in section 6, including the 6-change limit. Capacity percentile 75. Hire threshold half an AE. Stability cutoff after the third window quarter (close date on or before 2026-08-31). New business only for rates.
