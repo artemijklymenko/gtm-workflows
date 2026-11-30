@@ -43,7 +43,6 @@ All thresholds live in `config.yaml`.
 | Mix adjustment | Wins are scaled to what the rep would have won at the segment's average source mix. Cost: source effects are estimated company-wide, not per segment. |
 | Shrunk win rate | The rate is blended with the segment rate as if 15 average deals were added. A cell with 15 deals is half rep, half segment. |
 | Interval and probability | From the same blend: an exact Beta interval and the probability that the rep is better or worse than the segment's other reps (leave-one-out comparator). |
-| Cycle ratio | Time in each stage against the typical time for that stage, size band and source. |
 | Evidence label | Strong: 25 or more closed deals. Moderate: 12 to 24. Thin: under 12. |
 | Bar for a flag | At least 12 closed deals and 90 percent probability. A flag goes on the watch list; it does not move anyone. |
 | Sunset candidate | Probability of 80 percent or more that the segment is below the rate its source mix predicts, and bookings per coverage slot under 60 percent of the company figure. |
@@ -99,7 +98,7 @@ Findings from the build and the validation. The change log has the full list.
 
 ## Tests
 
-122 tests, pytest, in `tests/`.
+117 tests, pytest, in `tests/`.
 
 - Unit tests on tiny hand-made fixtures with hand-computed values: the shrunk rate, the Wilson interval, the mix adjustment, the cycle ratio, the scorecard, each constraint, the assignment (swap, exchange, outright drop, change limit), capacity and load, the impact estimate.
 - A test that a thin cell can never trigger a move, on its own or as a replacement.

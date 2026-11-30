@@ -2,11 +2,6 @@
 import math
 
 
-def shrunk_rate(wins, n, segment_rate, k):
-    """Blend the rep's rate with the segment rate as if k average deals were added."""
-    return (wins + k * segment_rate) / (n + k)
-
-
 def posterior_params(adj_wins, n, segment_rate, k):
     """Beta parameters (a, b) of the blended estimate: adjusted wins plus k segment-average deals."""
     a = adj_wins + k * segment_rate
@@ -105,11 +100,6 @@ def percentile(values, q):
     lo = int(math.floor(pos))
     hi = int(math.ceil(pos))
     return s[lo] + (s[hi] - s[lo]) * (pos - lo)
-
-
-def median(values):
-    """Median of a list. None when empty."""
-    return percentile(values, 0.5)
 
 
 def poisson_binomial_tail(wins, probs):

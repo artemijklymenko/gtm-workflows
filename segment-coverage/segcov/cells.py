@@ -1,10 +1,11 @@
-"""Rep-by-segment performance table with evidence strength."""
+"""Rep-by-segment performance table with evidence strength. Built in named steps:
+scope the deals, set the segment references, score each cell, then the rep-level record."""
 import copy
 import datetime as dt
 from collections import defaultdict
 
-from . import cycle, mix, stats
-from .load import ae_reps, current_map, deals_in_scope
+from . import mix, stats
+from .load import current_map, deals_in_scope
 
 
 def creation_amounts(history):
@@ -20,110 +21,107 @@ def months_between(start, end):
     return (end.year - start.year) * 12 + end.month - start.month - (1 if end.day < start.day else 0)
 
 
-def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True, leave_one_out=None, created_by=None):
-    """Build every cell metric. closed_by limits closed deals (and pipeline created) to a date.
-    k overrides the shrinkage strength (used by the sensitivity check).
-    adjust_mix=False skips the source-mix adjustment (used to show what the adjustment changes).
-    created_by keeps only deals created on or before a date (the mature-cohort check).
-    leave_one_out compares each rep with the segment's other reps (default from config); False compares with the whole segment."""
-    ev = cfg["evidence"]
-    k = ev["shrinkage_k"] if k is None else k
-    loo = ev["leave_one_out"] if leave_one_out is None else leave_one_out
-    as_of = dt.date.fromisoformat(str(cfg["as_of"]))
+def scope_deals(tables, cfg, closed_by=None, created_by=None):
+    """Step 1. Closed deals (the rates) and all new-business deals created in the window (the pipeline).
+    closed_by keeps deals closed on or before a date; created_by keeps deals created on or before a date."""
     closed = deals_in_scope(tables["deals"], cfg, closed_only=True) if closed_by is None \
         else deals_in_scope(tables["deals"], cfg, closed_by=closed_by)
-    created_scope = deals_in_scope(tables["deals"], cfg)
+    created = deals_in_scope(tables["deals"], cfg)
     if closed_by is not None:
-        created_scope = [d for d in created_scope if d["created_date"] <= closed_by]
+        created = [d for d in created if d["created_date"] <= closed_by]
     if created_by is not None:
         closed = [d for d in closed if d["created_date"] <= created_by]
-        created_scope = [d for d in created_scope if d["created_date"] <= created_by]
-    first_amt = creation_amounts(tables["history"])
+        created = [d for d in created if d["created_date"] <= created_by]
+    return closed, created
 
-    company_rate = mix.win_rate(closed)
-    seg_rate = mix.segment_rates(closed)
-    probs = mix.expected_win_probs(closed)
-    factors = mix.source_factors(closed)
 
-    edges = cycle.size_band_edges([d["amount_eur"] for d in closed], cfg["deals"]["size_band_quantiles"])
-    durations = cycle.stage_durations(tables["history"])
-    lookup = cycle.typical_days(closed, durations, edges)
-    cyc = {d["deal_id"]: cycle.deal_cycle(d, durations, edges, lookup) for d in closed}
-    avg_expected = sum(e for _, e in cyc.values()) / len(cyc)
+def segment_totals(closed, factors):
+    """Step 2. Per segment: closed deals, wins, and the sum of source factors. The comparator rate of every cell
+    is worked out from these, with or without the cell's own deals."""
+    n, w, f = defaultdict(int), defaultdict(int), defaultdict(float)
+    for d in closed:
+        n[d["segment_id"]] += 1
+        w[d["segment_id"]] += d["outcome"] == "won"
+        f[d["segment_id"]] += factors[d["source"]]
+    return n, w, f
 
+
+def average_won_size(closed):
+    """Average amount of won deals per segment, with the company average as the fallback for a segment with no wins."""
     seg_won = defaultdict(list)
     for d in closed:
         if d["outcome"] == "won":
             seg_won[d["segment_id"]].append(d["amount_eur"])
     all_won = [x for v in seg_won.values() for x in v]
-    overall_won = sum(all_won) / len(all_won) if all_won else 0.0
-    seg_avg_won = {s: (sum(seg_won[s]) / len(seg_won[s]) if seg_won.get(s) else overall_won) for s in seg_rate}
+    overall = sum(all_won) / len(all_won) if all_won else 0.0
+    return {s: (sum(seg_won[s]) / len(seg_won[s]) if seg_won.get(s) else overall) for s in {d["segment_id"] for d in closed}}
 
-    groups = defaultdict(list)
+
+def score_cell(ds, seg, totals, company_rate, factors, ev, k, loo, adjust_mix):
+    """Step 3, the statistics of one cell: the comparator rate, mix-adjusted wins, the shrunk rate and its exact Beta posterior."""
+    n = len(ds)
+    wins = sum(d["outcome"] == "won" for d in ds)
+    f_cell = sum(factors[d["source"]] for d in ds)
+    ref_rate, expected = mix.reference_for_cell(totals[0][seg], totals[1][seg], totals[2][seg], n, wins, f_cell,
+                                                company_rate, ev["min_prior_rate"], loo)
+    adj = mix.mix_adjusted_wins(wins, n, expected, ref_rate) if adjust_mix else float(wins)
+    a, b = stats.posterior_params(adj, n, ref_rate, k)
+    lo, hi = stats.credible_interval(a, b, ev["interval_level"])
+    p_above = stats.prob_above(a, b, ref_rate)
+    return {"closed": n, "wins": wins, "raw_rate": wins / n if n else None, "segment_rate": ref_rate,
+            "comparator": "other reps" if loo else "whole segment", "expected_wins": expected, "adj_wins": adj,
+            "shrunk_adj_rate": stats.beta_mean_sd(a, b)[0], "ci_lo": lo, "ci_hi": hi,
+            "p_above": p_above, "p_below": 1 - p_above, "post_a": a, "post_b": b,
+            "label": stats.evidence_label(n, ev["label_strong_min_deals"], ev["label_moderate_min_deals"])}
+
+
+def describe_cell(ds, ae, pipeline_amount, tenure_months, covers_now, ev):
+    """Step 4, the plain facts of one cell: bookings, deal size, source mix, pipeline, whether the rep is still ramping."""
+    won = [d["amount_eur"] for d in ds if d["outcome"] == "won"]
+    src = defaultdict(int)
+    for d in ds:
+        src[d["source"]] += 1
+    return {"covers_now": covers_now, "avg_won_size": sum(won) / len(won) if won else None, "bookings": sum(won),
+            "pipeline": pipeline_amount, "source_mix": {s: c / len(ds) for s, c in src.items()} if ds else {},
+            "ramping": tenure_months < ev["new_rep_months"]}
+
+
+def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True, leave_one_out=None, created_by=None):
+    """Build every cell metric from the steps above.
+    k overrides the shrinkage strength (sensitivity grid). adjust_mix=False skips the source-mix adjustment.
+    leave_one_out compares each rep with the segment's other reps (default from config); False uses the whole segment.
+    closed_by and created_by restrict the deals (stability and mature-cohort checks)."""
+    ev = cfg["evidence"]
+    k = ev["shrinkage_k"] if k is None else k
+    loo = ev["leave_one_out"] if leave_one_out is None else leave_one_out
+    as_of = dt.date.fromisoformat(str(cfg["as_of"]))
+    closed, created = scope_deals(tables, cfg, closed_by, created_by)
+    first_amt = creation_amounts(tables["history"])
+    company_rate = mix.win_rate(closed)
+    seg_rate = mix.segment_rates(closed)
+    probs = mix.expected_win_probs(closed)
+    factors = mix.source_factors(closed)
+    totals = segment_totals(closed, factors)
+    avg_won = average_won_size(closed)
+
+    groups, pipe = defaultdict(list), defaultdict(float)
     for d in closed:
         groups[(d["owner_ae_id"], d["segment_id"])].append(d)
-    pipe = defaultdict(float)
-    for d in created_scope:
+    for d in created:
         pipe[(d["owner_ae_id"], d["segment_id"])] += first_amt.get(d["deal_id"], d["amount_eur"])
 
-    seg_n, seg_w, seg_f = defaultdict(int), defaultdict(int), defaultdict(float)
-    for d in closed:
-        seg_n[d["segment_id"]] += 1
-        seg_w[d["segment_id"]] += d["outcome"] == "won"
-        seg_f[d["segment_id"]] += factors[d["source"]]
-
     covers = current_map(tables["reps"])
-    rep_by_id = {r["rep_id"]: r for r in tables["reps"]}
-    keys = set(groups) | {(a, s) for a, segs in covers.items() for s in segs}
+    start = {r["rep_id"]: r["start_date"] for r in tables["reps"]}
     cells = {}
-    for (ae, seg) in sorted(keys):
+    for (ae, seg) in sorted(set(groups) | {(a, s) for a, segs in covers.items() for s in segs}):
         ds = groups.get((ae, seg), [])
-        n = len(ds)
-        wins = sum(d["outcome"] == "won" for d in ds)
-        f_cell = sum(factors[d["source"]] for d in ds)
-        p_seg, e_wins = mix.reference_for_cell(seg_n[seg], seg_w[seg], seg_f[seg], n, wins, f_cell, company_rate,
-                                               ev["min_prior_rate"], loo)
-        adj = mix.mix_adjusted_wins(wins, n, e_wins, p_seg) if adjust_mix else float(wins)
-        a, b = stats.posterior_params(adj, n, p_seg, k)
-        mean, _ = stats.beta_mean_sd(a, b)
-        lo, hi = stats.credible_interval(a, b, ev["interval_level"])
-        won_amts = [d["amount_eur"] for d in ds if d["outcome"] == "won"]
-        m = ev["size_shrinkage_wins"]
-        size = (sum(won_amts) + m * seg_avg_won[seg]) / (len(won_amts) + m)
-        act = sum(cyc[d["deal_id"]][0] for d in ds)
-        exp = sum(cyc[d["deal_id"]][1] for d in ds)
-        src_count = defaultdict(int)
-        for d in ds:
-            src_count[d["source"]] += 1
-        tenure = months_between(rep_by_id[ae]["start_date"], as_of)
-        cells[(ae, seg)] = {
-            "rep_id": ae, "segment_id": seg, "covers_now": seg in covers.get(ae, set()),
-            "closed": n, "wins": wins, "raw_rate": wins / n if n else None,
-            "segment_rate": p_seg, "expected_wins": e_wins, "adj_wins": adj,
-            "adj_rate": adj / n if n else None,
-            "shrunk_rate": stats.shrunk_rate(wins, n, p_seg, k), "shrunk_adj_rate": mean,
-            "ci_lo": lo, "ci_hi": hi, "comparator": "other reps" if loo else "whole segment",
-            "p_above": stats.prob_above(a, b, p_seg), "p_below": 1 - stats.prob_above(a, b, p_seg),
-            "post_a": a, "post_b": b,
-            "cycle_ratio": act / exp if exp else None,
-            "cycle_ratio_shrunk": cycle.shrunk_cycle_ratio(act, exp, avg_expected, ev["cycle_shrinkage_deals"]),
-            "avg_won_size": sum(won_amts) / len(won_amts) if won_amts else None,
-            "avg_won_size_shrunk": size,
-            "bookings": sum(won_amts), "pipeline": pipe.get((ae, seg), 0.0),
-            "source_mix": {s: c / n for s, c in src_count.items()} if n else {},
-            "label": stats.evidence_label(n, ev["label_strong_min_deals"], ev["label_moderate_min_deals"]),
-            "rep_tenure_months": tenure, "ramping": tenure < ev["new_rep_months"],
-        }
-
-    reps = rep_index(closed, probs, ev["bar_probability"])
-    segs = {}
-    for s in seg_rate:
-        ds = [d for d in closed if d["segment_id"] == s]
-        segs[s] = {"closed": len(ds), "wins": sum(d["outcome"] == "won" for d in ds), "rate": seg_rate[s],
-                   "avg_won": seg_avg_won.get(s)}
-    return {"cells": cells, "closed": closed, "company_rate": company_rate, "segment_rate": seg_rate,
-            "segments": segs, "source_factors": factors, "probs": probs, "size_edges": edges,
-            "k": k, "rep_index": reps, "pipeline_deals": created_scope, "first_amount": first_amt}
+        cells[(ae, seg)] = {"rep_id": ae, "segment_id": seg,
+                            **score_cell(ds, seg, totals, company_rate, factors, ev, k, loo, adjust_mix),
+                            **describe_cell(ds, ae, pipe.get((ae, seg), 0.0), months_between(start[ae], as_of), seg in covers.get(ae, set()), ev)}
+    segs = {s: {"closed": totals[0][s], "wins": totals[1][s], "rate": seg_rate[s], "avg_won": avg_won.get(s)} for s in seg_rate}
+    return {"cells": cells, "closed": closed, "company_rate": company_rate, "segment_rate": seg_rate, "segments": segs,
+            "source_factors": factors, "k": k, "rep_index": rep_index(closed, probs, ev["bar_probability"]),
+            "pipeline_deals": created, "first_amount": first_amt}
 
 
 def rep_index(closed, probs, bar):

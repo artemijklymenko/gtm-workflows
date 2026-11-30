@@ -1,8 +1,6 @@
-import datetime as dt
-
 import pytest
 
-from segcov import cycle, mix
+from segcov import mix
 
 
 def mk(i, seg, src, won):
@@ -42,53 +40,6 @@ def test_mix_adjustment_gives_no_credit_for_easy_or_hard_mix():
 
 def test_mix_adjustment_with_zero_expected_leaves_wins():
     assert mix.mix_adjusted_wins(0, 0, 0.0, 0.2) == 0.0
-
-
-def t(day):
-    return dt.datetime(2026, 1, 1) + dt.timedelta(days=day)
-
-
-def h(did, seq, to, day):
-    return {"deal_id": did, "change_seq": seq, "to_stage": to, "changed_at": t(day), "amount_eur": 1.0}
-
-
-HIST = [h("d1", 1, "Discovery", 0), h("d1", 2, "Qualified", 10), h("d1", 3, "Closed Won", 30),
-        h("d2", 1, "Discovery", 0), h("d2", 2, "Qualified", 20), h("d2", 3, "Closed Lost", 30),
-        h("d3", 1, "Discovery", 0), h("d3", 2, "Qualified", 30), h("d3", 3, "Closed Lost", 60)]
-DEALS = [{"deal_id": x, "amount_eur": 100.0, "source": "inbound"} for x in ("d1", "d2", "d3")]
-
-
-def test_stage_durations():
-    dur = cycle.stage_durations(HIST)
-    assert dur["d1"] == [("Discovery", 10), ("Qualified", 20)]
-
-
-def test_cycle_ratio_per_deal_against_typical():
-    dur = cycle.stage_durations(HIST)
-    edges = [1000.0, 2000.0]
-    look = cycle.typical_days(DEALS, dur, edges, min_obs=1)
-    assert look("Discovery", 0, "inbound") == 20 and look("Qualified", 0, "inbound") == 20
-    a1, e1 = cycle.deal_cycle(DEALS[0], dur, edges, look)
-    a3, e3 = cycle.deal_cycle(DEALS[2], dur, edges, look)
-    assert (a1, e1) == (30, 40) and (a3, e3) == (60, 40)
-
-
-def test_shrunk_cycle_ratio_hand_computed():
-    # one deal 30 actual vs 40 expected, one pseudo deal of 40 typical days
-    assert cycle.shrunk_cycle_ratio(30, 40, 40, 1) == pytest.approx(70 / 80)
-
-
-def test_fallback_when_few_observations():
-    dur = cycle.stage_durations(HIST)
-    look = cycle.typical_days(DEALS, dur, [1000.0, 2000.0], min_obs=5)
-    assert look("Discovery", 0, "inbound") == 20     # falls back to the stage median
-    assert look("Discovery", 2, "partner") == 20
-
-
-def test_size_band_edges_and_band():
-    edges = cycle.size_band_edges([1, 2, 3, 4, 5, 6], [0.3333, 0.6667])
-    assert edges == [3, 5]
-    assert [cycle.size_band(x, edges) for x in (1, 3, 4, 5, 9)] == [0, 1, 1, 2, 2]
 
 
 def test_reference_for_cell_whole_segment_and_leave_one_out():

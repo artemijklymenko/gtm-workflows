@@ -104,13 +104,12 @@ def tables_md(res):
         rows.append([res["names"][ae], res["seg_names"][s], "yes" if c["covers_now"] else "no", c["closed"], c["wins"],
                      pct(c["raw_rate"]) if c["closed"] else "-",
                      f"{pct(c['shrunk_adj_rate'])} ({pct(c['ci_lo'], 0)} to {pct(c['ci_hi'], 0)})",
-                     pct(c["p_above"], 0), pct(c["p_below"], 0), f"{c['cycle_ratio_shrunk']:.2f}",
+                     pct(c["p_above"], 0), pct(c["p_below"], 0),
                      eur(c["avg_won_size"]) if c["avg_won_size"] else "-", eur(c["bookings"]), eur(c["pipeline"]), c["label"]
                      + (" (ramping)" if c["ramping"] else "")])
     L.append(table(["AE", "Segment", "Covers now", "Closed", "Won", "Raw win rate", "Shrunk, mix-adjusted (95% interval)",
-                    "P better", "P worse", "Cycle ratio", "Avg won deal", "Bookings", "Pipeline created", "Evidence"], rows))
-    L += ["", "Cycle ratio: actual stage time divided by the typical time for the same stage, size band and source, "
-          "shrunk toward 1.0 (above 1 is slower). Pipeline created is the amount at creation of all new-business deals created in the window, including open ones. "
+                    "P better", "P worse", "Avg won deal", "Bookings", "Pipeline created", "Evidence"], rows))
+    L += ["", "Pipeline created is the amount at creation of all new-business deals created in the window, including open ones. "
           "The data has no AE-sourced flag, so this is pipeline in the cell, not pipeline the AE generated.", ""]
     L += ["### Source mix and deal size", ""]
     rows = []

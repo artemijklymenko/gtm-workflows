@@ -40,12 +40,7 @@ def stability_check(tables, cfg, current, manager_of, largest, load_ok, full_ana
     part_rows = scorecard.segment_scorecard(part, tables, cfg, current)
     full_rows = scorecard.segment_scorecard(full_analysis, tables, cfg, current)
     return {"cutoff": cutoff, "analysis": part, "result": part_res,
-            "moves": compare_moves(part_res["changes"], full_res_changes(full_result)),
+            "moves": compare_moves(part_res["changes"], full_result["changes"]),
             "calls": compare_calls(part["cells"], full_analysis["cells"], cfg),
             "status": {s: (part_rows[s]["status"], full_rows[s]["status"]) for s in full_rows},
             "closed_partial": len(part["closed"]), "closed_full": len(full_analysis["closed"])}
-
-
-def full_res_changes(result):
-    """Slot changes of a result (kept as a function so tests can pass plain dicts)."""
-    return result["changes"]

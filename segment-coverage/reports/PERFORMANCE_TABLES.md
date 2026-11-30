@@ -6,37 +6,37 @@ Evidence label: strong is 25 or more closed deals, moderate 12 to 24, thin under
 
 ## 1. Rep-by-segment table
 
-| AE | Segment | Covers now | Closed | Won | Raw win rate | Shrunk, mix-adjusted (95% interval) | P better | P worse | Cycle ratio | Avg won deal | Bookings | Pipeline created | Evidence |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Mateusz Krol | Field Services Mid-Market | yes | 19 | 0 | 0.0% | 7.5% (1% to 18%) | 4% | 96% | 1.22 | - | EUR 0 | EUR 858,200 | moderate |
-| Lucia Ferrer | Field Services Mid-Market | yes | 18 | 5 | 27.8% | 19.7% (8% to 35%) | 97% | 3% | 0.93 | EUR 53,412 | EUR 267,058 | EUR 936,200 | moderate |
-| Niamh Gallagher | Field Services Mid-Market | yes | 18 | 2 | 11.1% | 12.3% (4% to 25%) | 38% | 62% | 0.98 | EUR 41,622 | EUR 83,243 | EUR 1,301,300 | moderate |
-| Alina Rusu | Field Services Mid-Market | yes | 14 | 1 | 7.1% | 10.6% (2% to 24%) | 24% | 76% | 1.25 | EUR 40,372 | EUR 40,372 | EUR 812,700 | moderate |
-| Jonas Weiler | Field Services Mid-Market | no | 9 | 2 | 22.2% | 15.7% (4% to 32%) | 68% | 32% | 0.93 | EUR 12,152 | EUR 24,305 | EUR 416,500 | thin |
-| Sofie Dahl | Field Services SMB | yes | 30 | 6 | 20.0% | 22.3% (12% to 35%) | 54% | 46% | 1.26 | EUR 3,266 | EUR 19,597 | EUR 144,300 | strong |
-| Mateusz Krol | Field Services SMB | yes | 28 | 8 | 28.6% | 21.5% (11% to 35%) | 73% | 27% | 0.85 | EUR 7,256 | EUR 58,044 | EUR 207,200 | strong |
-| Alina Rusu | Field Services SMB | yes | 24 | 3 | 12.5% | 18.4% (8% to 32%) | 18% | 82% | 0.97 | EUR 3,102 | EUR 9,307 | EUR 125,700 | moderate |
-| Pieter van Dalen | Field Services SMB | no | 5 | 2 | 40.0% | 21.8% (7% to 42%) | 55% | 45% | 0.95 | EUR 7,944 | EUR 15,888 | EUR 27,600 | thin |
-| Jonas Weiler | Field Services SMB | no | 4 | 0 | 0.0% | 17.2% (4% to 37%) | 27% | 73% | 0.98 | - | EUR 0 | EUR 25,700 | thin |
-| Alina Rusu | Healthcare Mid-Market | yes | 12 | 0 | 0.0% | 3.5% (0% to 13%) | 17% | 83% | 1.14 | - | EUR 0 | EUR 387,000 | moderate |
-| Hugo Lambert | Healthcare Mid-Market | yes | 7 | 0 | 0.0% | 3.2% (0% to 13%) | 24% | 76% | 1.13 | - | EUR 0 | EUR 420,600 | thin |
-| Sofie Dahl | Healthcare Mid-Market | yes | 6 | 0 | 0.0% | 3.2% (0% to 14%) | 25% | 75% | 1.12 | - | EUR 0 | EUR 522,600 | thin |
-| Pieter van Dalen | Healthcare Mid-Market | no | 3 | 1 | 33.3% | 6.4% (0% to 21%) | 89% | 11% | 1.05 | EUR 13,056 | EUR 13,056 | EUR 174,200 | thin |
-| Pieter van Dalen | Logistics Enterprise | yes | 14 | 1 | 7.1% | 5.9% (1% to 17%) | 34% | 66% | 1.19 | EUR 332,880 | EUR 332,880 | EUR 5,804,600 | moderate |
-| Jonas Weiler | Logistics Enterprise | yes | 13 | 0 | 0.0% | 5.2% (0% to 16%) | 13% | 87% | 1.21 | - | EUR 0 | EUR 5,053,600 | moderate |
-| Sofie Dahl | Logistics Enterprise | no | 10 | 1 | 10.0% | 8.2% (1% to 21%) | 60% | 40% | 1.23 | EUR 165,888 | EUR 165,888 | EUR 2,264,900 | thin |
-| Lucia Ferrer | Logistics Enterprise | yes | 7 | 1 | 14.3% | 6.5% (0% to 20%) | 49% | 51% | 1.44 | EUR 167,908 | EUR 167,908 | EUR 3,847,900 | thin |
-| Jonas Weiler | Logistics Mid-Market | yes | 32 | 6 | 18.8% | 21.1% (11% to 34%) | 71% | 29% | 1.06 | EUR 29,094 | EUR 174,562 | EUR 1,586,900 | strong |
-| Hugo Lambert | Logistics Mid-Market | yes | 28 | 7 | 25.0% | 18.8% (9% to 32%) | 74% | 26% | 1.15 | EUR 23,275 | EUR 162,928 | EUR 1,105,000 | strong |
-| Niamh Gallagher | Logistics Mid-Market | yes | 24 | 3 | 12.5% | 15.1% (6% to 28%) | 19% | 81% | 1.37 | EUR 70,198 | EUR 210,593 | EUR 1,413,000 | moderate |
-| Mateusz Krol | Logistics Mid-Market | no | 5 | 0 | 0.0% | 14.3% (3% to 32%) | 24% | 76% | 1.21 | - | EUR 0 | EUR 483,400 | thin |
-| Sofie Dahl | Retail Mid-Market | yes | 23 | 9 | 39.1% | 24.4% (12% to 39%) | 100% | 0% | 1.00 | EUR 19,852 | EUR 178,665 | EUR 990,400 | moderate |
-| Hugo Lambert | Retail Mid-Market | yes | 15 | 0 | 0.0% | 9.8% (2% to 23%) | 5% | 95% | 1.45 | - | EUR 0 | EUR 668,400 | moderate |
-| Lucia Ferrer | Retail Mid-Market | yes | 13 | 2 | 15.4% | 15.5% (5% to 31%) | 45% | 55% | 1.12 | EUR 6,461 | EUR 12,922 | EUR 535,000 | moderate |
-| Pieter van Dalen | Retail Mid-Market | yes | 11 | 0 | 0.0% | 10.6% (2% to 25%) | 11% | 89% | 1.22 | - | EUR 0 | EUR 393,000 | thin |
-| Alina Rusu | Retail Mid-Market | no | 9 | 0 | 0.0% | 11.1% (2% to 26%) | 14% | 86% | 0.98 | - | EUR 0 | EUR 456,800 | thin |
+| AE | Segment | Covers now | Closed | Won | Raw win rate | Shrunk, mix-adjusted (95% interval) | P better | P worse | Avg won deal | Bookings | Pipeline created | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mateusz Krol | Field Services Mid-Market | yes | 19 | 0 | 0.0% | 7.5% (1% to 18%) | 4% | 96% | - | EUR 0 | EUR 858,200 | moderate |
+| Lucia Ferrer | Field Services Mid-Market | yes | 18 | 5 | 27.8% | 19.7% (8% to 35%) | 97% | 3% | EUR 53,412 | EUR 267,058 | EUR 936,200 | moderate |
+| Niamh Gallagher | Field Services Mid-Market | yes | 18 | 2 | 11.1% | 12.3% (4% to 25%) | 38% | 62% | EUR 41,622 | EUR 83,243 | EUR 1,301,300 | moderate |
+| Alina Rusu | Field Services Mid-Market | yes | 14 | 1 | 7.1% | 10.6% (2% to 24%) | 24% | 76% | EUR 40,372 | EUR 40,372 | EUR 812,700 | moderate |
+| Jonas Weiler | Field Services Mid-Market | no | 9 | 2 | 22.2% | 15.7% (4% to 32%) | 68% | 32% | EUR 12,152 | EUR 24,305 | EUR 416,500 | thin |
+| Sofie Dahl | Field Services SMB | yes | 30 | 6 | 20.0% | 22.3% (12% to 35%) | 54% | 46% | EUR 3,266 | EUR 19,597 | EUR 144,300 | strong |
+| Mateusz Krol | Field Services SMB | yes | 28 | 8 | 28.6% | 21.5% (11% to 35%) | 73% | 27% | EUR 7,256 | EUR 58,044 | EUR 207,200 | strong |
+| Alina Rusu | Field Services SMB | yes | 24 | 3 | 12.5% | 18.4% (8% to 32%) | 18% | 82% | EUR 3,102 | EUR 9,307 | EUR 125,700 | moderate |
+| Pieter van Dalen | Field Services SMB | no | 5 | 2 | 40.0% | 21.8% (7% to 42%) | 55% | 45% | EUR 7,944 | EUR 15,888 | EUR 27,600 | thin |
+| Jonas Weiler | Field Services SMB | no | 4 | 0 | 0.0% | 17.2% (4% to 37%) | 27% | 73% | - | EUR 0 | EUR 25,700 | thin |
+| Alina Rusu | Healthcare Mid-Market | yes | 12 | 0 | 0.0% | 3.5% (0% to 13%) | 17% | 83% | - | EUR 0 | EUR 387,000 | moderate |
+| Hugo Lambert | Healthcare Mid-Market | yes | 7 | 0 | 0.0% | 3.2% (0% to 13%) | 24% | 76% | - | EUR 0 | EUR 420,600 | thin |
+| Sofie Dahl | Healthcare Mid-Market | yes | 6 | 0 | 0.0% | 3.2% (0% to 14%) | 25% | 75% | - | EUR 0 | EUR 522,600 | thin |
+| Pieter van Dalen | Healthcare Mid-Market | no | 3 | 1 | 33.3% | 6.4% (0% to 21%) | 89% | 11% | EUR 13,056 | EUR 13,056 | EUR 174,200 | thin |
+| Pieter van Dalen | Logistics Enterprise | yes | 14 | 1 | 7.1% | 5.9% (1% to 17%) | 34% | 66% | EUR 332,880 | EUR 332,880 | EUR 5,804,600 | moderate |
+| Jonas Weiler | Logistics Enterprise | yes | 13 | 0 | 0.0% | 5.2% (0% to 16%) | 13% | 87% | - | EUR 0 | EUR 5,053,600 | moderate |
+| Sofie Dahl | Logistics Enterprise | no | 10 | 1 | 10.0% | 8.2% (1% to 21%) | 60% | 40% | EUR 165,888 | EUR 165,888 | EUR 2,264,900 | thin |
+| Lucia Ferrer | Logistics Enterprise | yes | 7 | 1 | 14.3% | 6.5% (0% to 20%) | 49% | 51% | EUR 167,908 | EUR 167,908 | EUR 3,847,900 | thin |
+| Jonas Weiler | Logistics Mid-Market | yes | 32 | 6 | 18.8% | 21.1% (11% to 34%) | 71% | 29% | EUR 29,094 | EUR 174,562 | EUR 1,586,900 | strong |
+| Hugo Lambert | Logistics Mid-Market | yes | 28 | 7 | 25.0% | 18.8% (9% to 32%) | 74% | 26% | EUR 23,275 | EUR 162,928 | EUR 1,105,000 | strong |
+| Niamh Gallagher | Logistics Mid-Market | yes | 24 | 3 | 12.5% | 15.1% (6% to 28%) | 19% | 81% | EUR 70,198 | EUR 210,593 | EUR 1,413,000 | moderate |
+| Mateusz Krol | Logistics Mid-Market | no | 5 | 0 | 0.0% | 14.3% (3% to 32%) | 24% | 76% | - | EUR 0 | EUR 483,400 | thin |
+| Sofie Dahl | Retail Mid-Market | yes | 23 | 9 | 39.1% | 24.4% (12% to 39%) | 100% | 0% | EUR 19,852 | EUR 178,665 | EUR 990,400 | moderate |
+| Hugo Lambert | Retail Mid-Market | yes | 15 | 0 | 0.0% | 9.8% (2% to 23%) | 5% | 95% | - | EUR 0 | EUR 668,400 | moderate |
+| Lucia Ferrer | Retail Mid-Market | yes | 13 | 2 | 15.4% | 15.5% (5% to 31%) | 45% | 55% | EUR 6,461 | EUR 12,922 | EUR 535,000 | moderate |
+| Pieter van Dalen | Retail Mid-Market | yes | 11 | 0 | 0.0% | 10.6% (2% to 25%) | 11% | 89% | - | EUR 0 | EUR 393,000 | thin |
+| Alina Rusu | Retail Mid-Market | no | 9 | 0 | 0.0% | 11.1% (2% to 26%) | 14% | 86% | - | EUR 0 | EUR 456,800 | thin |
 
-Cycle ratio: actual stage time divided by the typical time for the same stage, size band and source, shrunk toward 1.0 (above 1 is slower). Pipeline created is the amount at creation of all new-business deals created in the window, including open ones. The data has no AE-sourced flag, so this is pipeline in the cell, not pipeline the AE generated.
+Pipeline created is the amount at creation of all new-business deals created in the window, including open ones. The data has no AE-sourced flag, so this is pipeline in the cell, not pipeline the AE generated.
 
 ### Source mix and deal size
 
@@ -344,13 +344,8 @@ deals:
   - inbound
   - outbound_sdr
   - partner
-  size_band_quantiles:
-  - 0.3333
-  - 0.6667
 evidence:
   shrinkage_k: 15
-  cycle_shrinkage_deals: 10
-  size_shrinkage_wins: 5
   label_strong_min_deals: 25
   label_moderate_min_deals: 12
   interval_level: 0.95

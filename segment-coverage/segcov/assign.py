@@ -73,55 +73,68 @@ def add_candidates(analysis, coverage, segment, cfg):
     return sorted(out, key=lambda x: -x[0])
 
 
+def is_valid(trial, current, manager_of, largest, cfg, load_ok):
+    """A trial map is valid when it meets every constraint, stays inside the change limits and keeps capacity."""
+    return (not check_constraints(trial, manager_of, largest, cfg) and within_change_limits(current, trial, cfg)
+            and (load_ok is None or load_ok(trial)))
+
+
+def swap_in_best_replacement(cell, proposed, candidates, ok, log):
+    """Step A: replace the dropped AE with the best candidate whose swap is valid. Returns (new map, move) or (None, None)."""
+    ae, seg = cell["rep_id"], cell["segment_id"]
+    for prob, new_ae, new_cell in candidates:
+        trial = copy.deepcopy(proposed)
+        trial[ae].discard(seg)
+        trial[new_ae].add(seg)
+        if not ok(trial):
+            log.append(f"Step 3: {new_ae} into {seg} blocked.")
+            continue
+        log.append(f"Step 3: {ae} out of {seg}, {new_ae} in (direct evidence, P better {prob:.0%}).")
+        return trial, {"segment_id": seg, "drop": cell, "add_ae": new_ae, "add_probability": prob, "add_cell": new_cell}
+    return None, None
+
+
+def why_blocked(trial, current, manager_of, largest, cfg, load_ok):
+    """Name what stops a trial map: a constraint, the change limit, or capacity."""
+    why = []
+    if check_constraints(trial, manager_of, largest, cfg):
+        why.append("break a constraint")
+    if not within_change_limits(current, trial, cfg):
+        why.append("exceed the change limit")
+    if load_ok is not None and not load_ok(trial):
+        why.append("overload the segment")
+    return why
+
+
 def propose_map(analysis, current, manager_of, largest, cfg, load_ok=None):
     """The relocation rule, strongest drop first. It is NOT the default recommendation: the default is that no rep moves.
     It answers one question: does any relocation satisfy every constraint on its own?
-    For each supported drop: (1) try the best direct-evidence replacement; (2) otherwise drop outright,
-    only when the segment keeps its capacity. Returns the map if applied, moves, unresolved drops, a log."""
+    For each supported drop: (A) swap in the best direct-evidence replacement, else (B) drop outright
+    when the segment keeps its capacity. Returns the map if applied, moves, unresolved drops, a log."""
     proposed = copy.deepcopy(current)
     moves, unresolved, log = [], [], []
     drops = drop_candidates(analysis, current, cfg)
     log.append("Step 1: %d covered cells clear the drop bar: %s" % (
         len(drops), ", ".join(f"{c['rep_id']}/{c['segment_id']} (P worse {c['p_below']:.0%})" for c in drops) or "none"))
-
-    def valid(trial):
-        return not check_constraints(trial, manager_of, largest, cfg) and within_change_limits(current, trial, cfg) \
-            and (load_ok is None or load_ok(trial))
-
+    ok = lambda trial: is_valid(trial, current, manager_of, largest, cfg, load_ok)
     for cell in drops:
         ae, seg = cell["rep_id"], cell["segment_id"]
         cands = add_candidates(analysis, proposed, seg, cfg)
         log.append(f"Step 2: {ae}/{seg}: {len(cands)} replacement(s) with direct evidence clear the bar: " +
                    (", ".join(f"{a} ({p:.0%})" for p, a, _ in cands) or "none"))
-        done = False
-        for prob, new_ae, new_cell in cands:
-            trial = copy.deepcopy(proposed)
-            trial[ae].discard(seg)
-            trial[new_ae].add(seg)
-            if not valid(trial):
-                log.append(f"Step 3: {new_ae} into {seg} blocked: {check_constraints(trial, manager_of, largest, cfg) or 'change limit or load'}")
-                continue
+        trial, move = swap_in_best_replacement(cell, proposed, cands, ok, log)
+        if trial is not None:
             proposed = trial
-            moves.append({"segment_id": seg, "drop": cell, "add_ae": new_ae, "add_probability": prob, "add_cell": new_cell})
-            log.append(f"Step 3: {ae} out of {seg}, {new_ae} in (direct evidence, P better {prob:.0%}).")
-            done = True
-            break
-        if done:
+            moves.append(move)
             continue
         trial = copy.deepcopy(proposed)
         trial[ae].discard(seg)
-        if valid(trial):
+        if ok(trial):                                                   # Step B: outright drop
             proposed = trial
             moves.append({"segment_id": seg, "drop": cell, "add_ae": None, "add_probability": None, "add_cell": None})
             log.append(f"Step 4: {ae} leaves {seg} outright; the segment keeps enough capacity.")
         else:
-            why = []
-            if check_constraints(trial, manager_of, largest, cfg):
-                why.append("break a constraint")
-            if not within_change_limits(current, trial, cfg):
-                why.append("exceed the change limit")
-            if load_ok is not None and not load_ok(trial):
-                why.append("overload the segment")
+            why = why_blocked(trial, current, manager_of, largest, cfg, load_ok)
             unresolved.append({"cell": cell, "reason": "no relocation satisfies the constraints on its own: " + " and ".join(why)})
             log.append(f"Step 4: {ae}/{seg} unchanged: no valid move ({', '.join(why)}).")
     return {"proposed": proposed, "moves": moves, "unresolved": unresolved, "log": log,

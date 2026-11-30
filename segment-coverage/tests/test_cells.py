@@ -15,8 +15,8 @@ def test_tiny_cells_hand_computed():
     r1, r2 = a["cells"][("R1", "S1")], a["cells"][("R2", "S1")]
     assert (r1["closed"], r1["wins"]) == (4, 2)
     assert r1["raw_rate"] == pytest.approx(0.5)
-    assert r1["shrunk_rate"] == pytest.approx((2 + 4.5) / 19)
-    assert r2["shrunk_rate"] == pytest.approx((1 + 4.5) / 21)
+    assert r1["shrunk_adj_rate"] == pytest.approx((2 + 4.5) / 19)      # one source, so the mix adjustment changes nothing
+    assert r2["shrunk_adj_rate"] == pytest.approx((1 + 4.5) / 21)
     assert r1["bookings"] == pytest.approx(100 + 200)
     assert r1["avg_won_size"] == pytest.approx(150)
     assert r1["label"] == "thin" and r2["label"] == "thin"
@@ -26,7 +26,7 @@ def test_single_source_means_mix_adjustment_changes_nothing():
     a = cells.analyse(tiny_tables(), CFG, k=15, leave_one_out=False)
     c = a["cells"][("R1", "S1")]
     assert c["adj_wins"] == pytest.approx(2.0)
-    assert c["shrunk_adj_rate"] == pytest.approx(c["shrunk_rate"])
+    assert c["shrunk_adj_rate"] == pytest.approx((2 + 4.5) / 19)
 
 
 def test_open_deal_counts_in_pipeline_not_in_rates():
@@ -37,8 +37,8 @@ def test_open_deal_counts_in_pipeline_not_in_rates():
 
 
 def test_larger_k_pulls_cell_closer_to_segment():
-    lo = cells.analyse(tiny_tables(), CFG, k=2, leave_one_out=False)["cells"][("R1", "S1")]["shrunk_rate"]
-    hi = cells.analyse(tiny_tables(), CFG, k=60, leave_one_out=False)["cells"][("R1", "S1")]["shrunk_rate"]
+    lo = cells.analyse(tiny_tables(), CFG, k=2, leave_one_out=False)["cells"][("R1", "S1")]["shrunk_adj_rate"]
+    hi = cells.analyse(tiny_tables(), CFG, k=60, leave_one_out=False)["cells"][("R1", "S1")]["shrunk_adj_rate"]
     assert abs(hi - 0.3) < abs(lo - 0.3)
 
 
@@ -124,8 +124,8 @@ def test_leave_one_out_compares_each_rep_with_the_other_reps_hand_computed():
     # R1 (2 of 4) is compared with R2's 1 of 6; R2 (1 of 6) with R1's 2 of 4
     assert r1["segment_rate"] == pytest.approx(1 / 6)
     assert r2["segment_rate"] == pytest.approx(0.5)
-    assert r1["shrunk_rate"] == pytest.approx((2 + 15 / 6) / 19)
-    assert r2["shrunk_rate"] == pytest.approx((1 + 7.5) / 21)
+    assert r1["shrunk_adj_rate"] == pytest.approx((2 + 15 / 6) / 19)
+    assert r2["shrunk_adj_rate"] == pytest.approx((1 + 7.5) / 21)
     assert r1["comparator"] == "other reps"
 
 

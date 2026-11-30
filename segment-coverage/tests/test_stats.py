@@ -3,21 +3,22 @@ import pytest
 from segcov import stats
 
 
-def test_shrunk_rate_hand_computed():
-    # (3 wins + 15 * 0.20) / (10 + 15) = 6 / 25
-    assert stats.shrunk_rate(3, 10, 0.20, 15) == pytest.approx(0.24)
+def test_shrinkage_weights_hand_computed():
+    # 3 wins in 10 deals, segment 20 percent, k = 15: (3 + 15 x 0.20) / (10 + 15) = 0.24, the mean of the posterior
+    a, b = stats.posterior_params(3, 10, 0.20, 15)
+    assert stats.beta_mean_sd(a, b)[0] == pytest.approx(0.24)
 
 
-def test_shrunk_rate_moves_towards_segment_with_fewer_deals():
+def test_a_rate_on_few_deals_moves_less_than_the_same_rate_on_many():
     seg = 0.20
-    small = stats.shrunk_rate(5, 5, seg, 15)     # raw 100 percent
-    large = stats.shrunk_rate(50, 50, seg, 15)   # raw 100 percent
+    small = stats.beta_mean_sd(*stats.posterior_params(5, 5, seg, 15))[0]       # raw 100 percent on 5 deals
+    large = stats.beta_mean_sd(*stats.posterior_params(50, 50, seg, 15))[0]     # raw 100 percent on 50 deals
     assert seg < small < large < 1.0
     assert small == pytest.approx((5 + 3) / 20)
 
 
-def test_shrunk_rate_with_no_deals_is_segment_rate():
-    assert stats.shrunk_rate(0, 0, 0.2, 15) == pytest.approx(0.2)
+def test_no_deals_gives_the_segment_rate():
+    assert stats.beta_mean_sd(*stats.posterior_params(0, 0, 0.2, 15))[0] == pytest.approx(0.2)
 
 
 def test_posterior_params_and_mean():
@@ -44,9 +45,8 @@ def test_evidence_label_boundaries():
 
 
 def test_percentile_and_median():
-    assert stats.median([1, 3, 2]) == 2
     assert stats.percentile([0, 10], 0.75) == pytest.approx(7.5)
-    assert stats.median([]) is None
+    assert stats.percentile([], 0.5) is None
 
 
 def test_prob_above_degenerate_posterior_does_not_divide_by_zero():
