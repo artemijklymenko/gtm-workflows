@@ -50,14 +50,14 @@ def test_over_long_brief_is_caught():
 
 def test_missing_field_is_caught():
     b = copy.deepcopy(GOOD)
-    del b["why_it_fits"]
+    del b["why_this_tier"]
     f = failing(b)
-    assert f == [{"check": "schema", "detail": "missing field: why_it_fits"}]
+    assert f == [{"check": "schema", "detail": "missing field: why_this_tier"}]
 
 
 def test_wrong_list_size_and_type_caught():
     assert any("2 to 3 items" in x["detail"] for x in failing(bad(questions_for_first_call=["Only one?"])))
-    assert any("must be a list" in x["detail"] for x in failing(bad(why_it_fits="a string")))
+    assert any("must be a list" in x["detail"] for x in failing(bad(why_this_tier="a string")))
 
 
 def test_contact_competitor_hype_and_exclamation_caught():

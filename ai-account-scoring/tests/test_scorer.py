@@ -46,3 +46,9 @@ def test_small_account_flag_and_unreviewed_flag():
 
 def test_same_input_same_output():
     assert score_account(acct(), RUBRIC, CFG) == score_account(acct(), RUBRIC, CFG)
+
+
+def test_existing_customer_is_flagged():
+    r = score_account(acct(is_customer="true"), RUBRIC, CFG)
+    assert any("already a customer" in f for f in r["flags"])
+    assert not any("already a customer" in f for f in score_account(acct(is_customer="false"), RUBRIC, CFG)["flags"])

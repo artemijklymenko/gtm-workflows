@@ -22,8 +22,8 @@ def render(status, p):
     out += [f"  - {r}" for r in s["reasons"]]
     out += [f"  flag: {x}" for x in s["flags"]]
     out += ["", f"BRIEF ({'OFFLINE STAND-IN' if b['_meta']['is_standin'] else b['_meta']['writer']})",
-            b["headline"], b["summary"], "Why it fits:"]
-    out += [f"  - {x}" for x in b["why_it_fits"]]
+            b["headline"], b["summary"], "Why this tier:"]
+    out += [f"  - {x}" for x in b["why_this_tier"]]
     out += ["Questions:"] + [f"  - {x}" for x in b["questions_for_first_call"]]
     out += [f"Signal to consider: {b['signal_to_consider']}", f"Missing facts: {b['missing_facts']}", "",
             f"CHECKS: {'PASSED' if p['checks']['passed'] else 'FAILED'} (attempts: {p['attempts']})"]

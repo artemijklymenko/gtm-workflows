@@ -1,0 +1,80 @@
+{
+  "account_id": "A0106",
+  "attempts": 1,
+  "brief": {
+    "_meta": {
+      "is_standin": true,
+      "model": null,
+      "prompt_version": "v0.1",
+      "writer": "offline_standin_template"
+    },
+    "headline": "Harbor Ridge Courier: tier C fit",
+    "missing_facts": [],
+    "questions_for_first_call": [
+      "What does the current scheduling software not do that you need?",
+      "Who decides on scheduling software, and what is the timeline?"
+    ],
+    "signal_to_consider": null,
+    "summary": "Harbor Ridge Courier is a Logistics Mid-Market company in Poland, working in Last-mile Delivery. It has 781 employees and 474 field workers. It runs 8 sites. Current tooling: legacy scheduling software.",
+    "why_this_tier": [
+      "current tooling: legacy scheduling software (-11 points)",
+      "field workers are 0.6-0.8 of headcount (-4 points)",
+      "200-999 field workers (-4 points)"
+    ]
+  },
+  "checks": {
+    "failures": [],
+    "passed": true
+  },
+  "decision": {
+    "action": "approve",
+    "reason": "reviewed in demo",
+    "reviewer": "mina.okafor",
+    "time": "2026-11-30T21:08:52+00:00"
+  },
+  "facts": {
+    "account_id": "A0106",
+    "company_name": "Harbor Ridge Courier",
+    "country": "Poland",
+    "current_tooling": "legacy scheduling software",
+    "employees": 781,
+    "facts_as_of": "2026-11-30",
+    "field_workers": 474,
+    "fit_score": -21,
+    "fit_tier": "C",
+    "hiring_field_staff": "no",
+    "industry": "Last-mile Delivery",
+    "number_of_sites": 8,
+    "score_flags": [
+      "rubric has not been reviewed by a person yet"
+    ],
+    "score_reasons": [
+      "current tooling: legacy scheduling software (-11 points)",
+      "field workers are 0.6-0.8 of headcount (-4 points)",
+      "200-999 field workers (-4 points)"
+    ],
+    "segment": "Logistics Mid-Market"
+  },
+  "fields_to_write": {
+    "account_brief": "Harbor Ridge Courier is a Logistics Mid-Market company in Poland, working in Last-mile Delivery. It has 781 employees and 474 field workers. It runs 8 sites. Current tooling: legacy scheduling software.\ncurrent tooling: legacy scheduling software (-11 points)\nfield workers are 0.6-0.8 of headcount (-4 points)\n200-999 field workers (-4 points)",
+    "fit_reasons": "current tooling: legacy scheduling software (-11 points); field workers are 0.6-0.8 of headcount (-4 points); 200-999 field workers (-4 points)",
+    "fit_score": -21,
+    "fit_tier": "C",
+    "review_status": "approved"
+  },
+  "prompt_version": "v0.1",
+  "proposal_id": "P-A0106",
+  "scored": {
+    "flags": [
+      "rubric has not been reviewed by a person yet"
+    ],
+    "reasons": [
+      "current tooling: legacy scheduling software (-11 points)",
+      "field workers are 0.6-0.8 of headcount (-4 points)",
+      "200-999 field workers (-4 points)"
+    ],
+    "score": -21,
+    "tier": "C"
+  },
+  "status": "approved"
+}

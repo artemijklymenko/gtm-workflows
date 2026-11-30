@@ -6,7 +6,7 @@ One entry per piece or fix, in order.
 DESIGN.md written and committed before any code. No tests (no code).
 
 ## 2. Piece a: config and loader
-Added config.yaml, `acctscore/config.py`, `acctscore/data.py`. Training history = closed (won or lost) new-business deals (inbound, outbound_sdr, partner) from the `in_window` cohort. Expansions are excluded because they are not new accounts. `pre_window` is excluded because deals lost before the window are not in the data, so its win rate would be too high. Result: 401 deals, 49 won. Tests: 1 passed. Learned: the history is small (about 12 percent win rate), so most attribute values will have few wins.
+Added config.yaml, `acctscore/config.py`, `acctscore/data.py`. Training history = closed (won or lost) new-business deals (inbound, outbound_sdr, partner) from the `in_window` cohort. Expansions are excluded because they are not new accounts. `pre_window` is excluded because deals lost before the window are not in the data, so its win rate would be too high. Result: 401 deals, 60 won. (An earlier draft of this line said 49 won; that was my mental sum. The loader count is 60.) Tests: 1 passed. Learned: the history is small (about 12 percent win rate), so most attribute values will have few wins.
 
 ## 3. Piece b: rubric derivation
 Added `features.py` (labels per account) and `rubric.py` (wins versus wins expected from the segment base rate, shrinkage, small-sample guard, noise floor, tier cut-offs). Tests: 7 hand-computed tests passed, including one where the label equals the segment and must score 0.
@@ -18,3 +18,30 @@ First real result (not tuned afterwards): the rubric shows no lift on later deal
 
 ## 5. Piece d: scorer
 Added `scorer.py` and `derive_rubric.py`. The shipped `rubric/rubric.yaml` is derived from the same pre-cut-off deals that were evaluated, so the tested rubric is the one that runs. Tests: 5 passed.
+
+## 6. Piece e: model interface, stand-in and prompts
+Added `model_interface.py` (facts builder, prompt renderer, offline stand-in, `get_writer` that refuses to return a live writer), `prompts/system.txt`, `prompts/brief.txt`, `prompts/README.md`. The stand-in is labelled in its output metadata (`is_standin: true`). Tests: 4 passed (deterministic, labelled, missing facts not guessed, prompts fill with no placeholders left, live writer raises).
+What broke: my first prompt test ended in `or True`, so it could not fail. Replaced with real checks on each placeholder.
+
+## 7. Piece f: output checks
+Added `checks.py` (schema, facts-only, limits, banned content) and `pipeline.py` (one retry, then the proposal still goes to review with failures shown). Tests: 11 passed. Bad briefs caught: invented number (85), invented person (Gonzalez), invented news ("recently announced"), over-long brief, missing field, wrong list size and type, email and phone, competitor claim, hype word, exclamation mark. A date in the facts is not mistaken for a phone number.
+Limits found while writing it: a name at the very start of a sentence is only checked if the next word is capitalised, and a fact reworded in different words is not detected. Both are stated in the code and README.
+Learned: the first phone regex would have matched the date 2026-11-30. Tightened to 9 or more digits before the test was written.
+
+## 8. Piece g: review queue and CLI
+Added `queue.py` and `review_cli.py`. Pending, approved and rejected folders, an append-only audit log, duplicate refusal, reviewer allow-list. Rules chosen while building: approval is refused while checks fail (edit until they pass, or reject); a reject needs a reason; edits change brief text only, never tier or score. Tests: 11 passed.
+
+## 9. Piece h: CRM stand-in writer
+Added `crm.py`. It takes only a proposal id and reads only from the approved folder; it also requires the file to say approved, an allowed approver, and a matching audit-log line. Tests: pending refused, rejected refused, a hand-copied or hand-edited file in approved/ refused (no audit line), approved written with the exact fields.
+
+## 10. Piece i: evaluation set
+Added `eval/accounts.yaml` (20 accounts: 4 clear A, 5 clear C, 5 borderline, 2 missing-field copies, 4 odd) and `eval/run_eval.py`. Result with the stand-in: tier agreement 20/20, checks passed 20/20. This is a regression check, not evidence that the tiers are right, because expected tiers were set from the rubric when the set was built. Learned while picking: 9 of the 20 hand-picked accounts were already customers, which led to a scorer flag ("already a customer"). Added in scorer.py with a test.
+Learned: an account with two blank fields lands on tier B (score 0) because missing values score nothing. That pulls unknown accounts toward the middle; the flags say the score is partial.
+
+## 11. Piece j: report
+Added `build_report.py`, `reports/RUBRIC_REPORT.md` and two charts. The report also shows other cut-off dates and the in-sample versus later-deal gap, so the 2026-07-01 choice cannot hide anything.
+What broke: the first version had a hard-coded verdict sentence. Replaced with a sentence computed from the interval.
+
+## 12. Demo, regression tests, field rename
+Added `run_demo.py`, `tests/test_regression.py` (pins 401/60 training deals, 200/201/37 split, A and C counts, gaps, AUCs, and that the shipped rubric equals a fresh derivation), `examples/`.
+What broke: the demo printed "Why it fits" above negative reasons on a tier C account, which reads wrong. Renamed the brief field `why_it_fits` to `why_this_tier` in schema, prompt, checks, stand-in, CLI and tests. Also removed `__pycache__` files that had been committed before `.gitignore` existed.

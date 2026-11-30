@@ -26,7 +26,7 @@ def fields_to_write(scored, brief):
         "fit_tier": scored["tier"],
         "fit_score": scored["score"],
         "fit_reasons": "; ".join(scored["reasons"]),
-        "account_brief": brief["summary"] + "\n" + "\n".join(brief["why_it_fits"]),
+        "account_brief": brief["summary"] + "\n" + "\n".join(brief["why_this_tier"]),
         "review_status": "approved",
     }
 

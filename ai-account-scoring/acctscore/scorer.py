@@ -39,6 +39,8 @@ def score_account(acct, rubric, cfg):
     fw = acct.get("field_workers")
     if fw is not None and fw < cfg["scorer"]["min_field_workers_for_qualified"]:
         flags.append(f"fewer than {cfg['scorer']['min_field_workers_for_qualified']} field workers: below the Qualified-stage minimum")
+    if str(acct.get("is_customer", "")).lower() == "true":
+        flags.append("already a customer: new-account scoring may not apply; route to account management")
     if not rubric.get("reviewed_by"):
         flags.append("rubric has not been reviewed by a person yet")
     score = score_from_points(labels, attrs)

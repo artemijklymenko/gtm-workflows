@@ -1,0 +1,17 @@
+{"action": "submitted", "from": null, "proposal_id": "P-A0166", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "submitted", "from": null, "proposal_id": "P-A0238", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "submitted", "from": null, "proposal_id": "P-A0106", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "submitted", "from": null, "proposal_id": "P-A0263", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "submitted", "from": null, "proposal_id": "P-A0026", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "submitted", "from": null, "proposal_id": "P-A0031", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "submitted", "from": null, "proposal_id": "P-A0163", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "submitted", "from": null, "proposal_id": "P-A0207", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "approved", "from": "pending", "proposal_id": "P-A0166", "reason": "reviewed in demo", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "approved"}
+{"action": "approved", "from": "pending", "proposal_id": "P-A0238", "reason": "reviewed in demo", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "approved"}
+{"action": "approved", "from": "pending", "proposal_id": "P-A0106", "reason": "reviewed in demo", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "approved"}
+{"action": "approved", "from": "pending", "proposal_id": "P-A0263", "reason": "reviewed in demo", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "approved"}
+{"action": "approved", "from": "pending", "proposal_id": "P-A0026", "reason": "reviewed in demo", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "approved"}
+{"action": "edited", "checks_passed_after": true, "from": "pending", "proposal_id": "P-A0031", "reason": "headline", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "pending"}
+{"action": "approved", "from": "pending", "proposal_id": "P-A0031", "reason": "edited headline", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "approved"}
+{"action": "rejected", "from": "pending", "proposal_id": "P-A0163", "reason": "demo: sits exactly on the C cut-off; wants a second look", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "rejected"}
+{"action": "rejected", "from": "pending", "proposal_id": "P-A0207", "reason": "demo: under 20 field workers, not ready for outreach", "reviewer": "mina.okafor", "time": "2026-11-30T21:08:52+00:00", "to": "rejected"}

@@ -10,7 +10,7 @@ from .config import ROOT
 from .pipeline import fields_to_write
 
 FOLDERS = ("pending", "approved", "rejected")
-EDITABLE = ("headline", "summary", "why_it_fits", "questions_for_first_call", "signal_to_consider", "missing_facts")
+EDITABLE = ("headline", "summary", "why_this_tier", "questions_for_first_call", "signal_to_consider", "missing_facts")
 
 
 class QueueError(Exception):

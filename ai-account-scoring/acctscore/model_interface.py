@@ -11,7 +11,7 @@ from .config import ROOT
 BRIEF_SCHEMA = {
     "headline": "string",
     "summary": "string",
-    "why_it_fits": "list of 1-3 strings",
+    "why_this_tier": "list of 1-3 strings",
     "questions_for_first_call": "list of 2-3 strings",
     "signal_to_consider": "string or null",
     "missing_facts": "list of strings",
@@ -88,7 +88,7 @@ def standin_writer(facts, cfg=None, retry_note=""):
     return {
         "headline": f"{f['company_name']}: tier {f['fit_tier']} fit",
         "summary": " ".join(parts),
-        "why_it_fits": list(f["score_reasons"][:3]),
+        "why_this_tier": list(f["score_reasons"][:3]),
         "questions_for_first_call": questions,
         "signal_to_consider": None,
         "missing_facts": missing,
