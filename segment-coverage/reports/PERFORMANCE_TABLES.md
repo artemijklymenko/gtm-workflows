@@ -185,24 +185,56 @@ Share of 2,000 simulated draws in which bookings rise: 81%. Assumptions: next ye
 
 ## 7. Sensitivity
 
-Slot changes proposed when the shrinkage strength and the evidence bar move. The bar applies to direct evidence; the inferred bar moves with it, staying 5 points higher.
+The whole flagging rule and the relocation rule were rerun for every combination of four settings: shrinkage strength k in [5, 15, 30, 60], evidence bar in ['80%', '90%', '95%'], minimum closed deals in [10, 12, 16], and the comparator (the other reps or the whole segment). That is 72 settings. Nothing else was varied. The settings of the main run are k = 15, bar 90%, minimum 12 deals, other reps as comparator.
 
-| k | Bar | Cells clearing the drop bar | Slot changes |
+How many of the settings flag each cell (in the same direction):
+
+| AE | Segment | Direction | Settings flagging it (of 72) |
 |---|---|---|---|
-| 5 | 80% | 7 | drop Alina Rusu Healthcare Mid-Market |
-| 5 | 90% | 4 | drop Alina Rusu Healthcare Mid-Market |
-| 5 | 95% | 2 | none |
-| 15 | 80% | 6 | drop Alina Rusu Healthcare Mid-Market |
-| 15 | 90% | 2 | none |
-| 15 | 95% | 1 | none |
-| 30 | 80% | 3 | none |
-| 30 | 90% | 1 | none |
-| 30 | 95% | 0 | none |
-| 60 | 80% | 2 | none |
-| 60 | 90% | 0 | none |
-| 60 | 95% | 0 | none |
+| Sofie Dahl | Retail Mid-Market | above | 69 |
+| Lucia Ferrer | Field Services Mid-Market | above | 51 |
+| Mateusz Krol | Field Services Mid-Market | below | 48 |
+| Hugo Lambert | Retail Mid-Market | below | 28 |
+| Jonas Weiler | Logistics Enterprise | below | 14 |
+| Alina Rusu | Healthcare Mid-Market | below | 12 |
+| Pieter van Dalen | Retail Mid-Market | below | 10 |
+| Alina Rusu | Field Services SMB | below | 9 |
+| Niamh Gallagher | Logistics Mid-Market | below | 6 |
+| Alina Rusu | Field Services Mid-Market | below | 2 |
 
-Settings proposing each change (of 12): drop Alina Rusu Healthcare Mid-Market: 3
+Settings in which the full rule proposes any slot change: 12 of 72.
+
+By shrinkage strength k:
+
+| Shrinkage strength k | Settings | Average cells flagged | Settings with a slot change |
+|---|---|---|---|
+| 5 | 18 | 5.3 | 8 |
+| 15 | 18 | 4.0 | 4 |
+| 30 | 18 | 2.6 | 0 |
+| 60 | 18 | 1.9 | 0 |
+
+By evidence bar:
+
+| Evidence bar | Settings | Average cells flagged | Settings with a slot change |
+|---|---|---|---|
+| 80% | 24 | 5.4 | 8 |
+| 90% | 24 | 3.1 | 4 |
+| 95% | 24 | 1.9 | 0 |
+
+By minimum closed deals:
+
+| Minimum closed deals | Settings | Average cells flagged | Settings with a slot change |
+|---|---|---|---|
+| 10 | 24 | 4.1 | 6 |
+| 12 | 24 | 3.7 | 6 |
+| 16 | 24 | 2.5 | 0 |
+
+By comparator:
+
+| Comparator | Settings | Average cells flagged | Settings with a slot change |
+|---|---|---|---|
+| whole segment | 36 | 2.9 | 6 |
+| other reps | 36 | 4.0 | 6 |
 
 ## 8. Stability: first three quarters versus the full year
 
@@ -367,6 +399,13 @@ sensitivity:
   - 0.8
   - 0.9
   - 0.95
+  min_deals_for_move:
+  - 10
+  - 12
+  - 16
+  leave_one_out:
+  - true
+  - false
 capacity:
   load_percentile: 0.75
   over_load_ratio: 1.1

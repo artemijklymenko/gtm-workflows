@@ -1,8 +1,7 @@
-"""Expected impact of a proposed map, with a range, and the sensitivity grid."""
+"""Expected impact of a replacement, with a range."""
 import random
 from collections import defaultdict
 
-from . import assign, cells as cells_mod
 from .stats import beta_mean_sd, percentile
 
 
@@ -82,28 +81,6 @@ def impact_estimate(analysis, current, proposed, cfg):
             "wins_diff": {"median": percentile(diffs_w, 0.5), "lo": percentile(diffs_w, lo_q), "hi": percentile(diffs_w, hi_q)},
             "eur_diff": {"median": percentile(diffs_e, 0.5), "lo": percentile(diffs_e, lo_q), "hi": percentile(diffs_e, hi_q)},
             "p_positive": sum(x > 0 for x in diffs_e) / len(diffs_e)}
-
-
-def move_signature(result):
-    """Frozenset of slot changes, for comparing runs."""
-    return frozenset(result["changes"])
-
-
-def sensitivity_grid(tables, cfg, current, manager_of, largest, load_ok, closed_by=None):
-    """Re-run the whole rule for each shrinkage strength and evidence bar. Returns a list of rows
-    with the moves proposed and how many settings propose each slot change."""
-    rows = []
-    for k in cfg["sensitivity"]["shrinkage_k"]:
-        for bar in cfg["sensitivity"]["bar_probability"]:
-            c = cells_mod.with_overrides(cfg, evidence={"bar_probability": bar})
-            a = cells_mod.analyse(tables, c, closed_by=closed_by, k=k)
-            res = assign.propose_map(a, current, manager_of, largest, c, load_ok)
-            rows.append({"k": k, "bar": bar, "changes": res["changes"], "n_drop_candidates": len(assign.drop_candidates(a, current, c))})
-    counts = defaultdict(int)
-    for r in rows:
-        for ch in r["changes"]:
-            counts[ch] += 1
-    return {"rows": rows, "counts": dict(counts), "settings": len(rows)}
 
 
 def replacement_impact(analysis, current, cell, cfg):

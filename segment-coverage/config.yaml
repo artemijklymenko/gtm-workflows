@@ -56,9 +56,11 @@ maturity:
 
 shrinkage_scan: [1, 2, 5, 10, 15, 20, 30, 50, 100, 200, 500, 1000]
 
-sensitivity:
+sensitivity:                     # settings varied in the grid (every combination is run)
   shrinkage_k: [5, 15, 30, 60]
   bar_probability: [0.80, 0.90, 0.95]
+  min_deals_for_move: [10, 12, 16]
+  leave_one_out: [true, false]
 
 capacity:
   load_percentile: 0.75

@@ -1,5 +1,5 @@
 """Run every piece in order and return one results dict."""
-from . import assign, capacity, cells as cells_mod, checks, decision, impact, load, nulltest, scorecard, shrinkage, stability
+from . import assign, capacity, cells as cells_mod, checks, decision, impact, load, nulltest, scorecard, sensitivity, shrinkage, stability
 
 
 def run_all(config_path, null_runs=None):
@@ -41,7 +41,7 @@ def run_all(config_path, null_runs=None):
         "mature": checks.mature_cohort(tables, cfg, analysis), "k_scan": {"others": shrinkage.scan(analysis, cfg["shrinkage_scan"]),
                    "whole": shrinkage.scan(cells_mod.analyse(tables, cfg, leave_one_out=False), cfg["shrinkage_scan"])},
         "open_new_business": sum(d["outcome"] == "open" for d in analysis["pipeline_deals"]),
-        "sensitivity": impact.sensitivity_grid(tables, cfg, current, manager_of, largest, load_ok),
+        "sensitivity": sensitivity.grid(tables, cfg, (current, manager_of, largest, load_ok)),
         "stability": stability.stability_check(tables, cfg, current, manager_of, largest, load_ok, analysis, result),
         "null": nulltest.null_test(tables, cfg, runs=null_runs, rule=lambda a: assign.propose_map(a, current, manager_of, largest, cfg, load_ok)),
         "capacity": {"per_ae": cap_per_ae, "typical": typical_cap, "demand": demand, "weeks": len(weeks),

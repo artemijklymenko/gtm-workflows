@@ -1,6 +1,7 @@
 """Markdown reports generated from the results dict. Every number comes from the run."""
 from collections import defaultdict
 
+from . import sensitivity as sensitivity_mod
 from .stability import cell_call
 
 
@@ -186,14 +187,24 @@ def tables_md(res):
               "average won deal size per segment unchanged. This is an estimate, not a promise.", ""]
     if not res["decision"]["optional"]:
         L += ["No cell is flagged on the removal side, so there is no optional line.", ""]
-    L += ["## 7. Sensitivity", "", "Slot changes proposed when the shrinkage strength and the evidence bar move. "
-          "The bar applies to direct evidence; the inferred bar moves with it, staying 5 points higher.", ""]
     sens = res["sensitivity"]
-    L.append(table(["k", "Bar", "Cells clearing the drop bar", "Slot changes"],
-                   [[r["k"], pct(r["bar"], 0), r["n_drop_candidates"],
-                     "; ".join(f"{x[0]} {res['names'][x[1]]} {res['seg_names'][x[2]]}" for x in r["changes"]) or "none"] for r in sens["rows"]]))
-    L += ["", "Settings proposing each change (of %d): " % sens["settings"] +
-          "; ".join(f"{k[0]} {res['names'][k[1]]} {res['seg_names'][k[2]]}: {v}" for k, v in sorted(sens["counts"].items(), key=lambda kv: -kv[1])), ""]
+    v = sens["varied"]
+    L += ["## 7. Sensitivity", "",
+          f"The whole flagging rule and the relocation rule were rerun for every combination of four settings: shrinkage strength k in {v['shrinkage_k']}, "
+          f"evidence bar in {[pct(x, 0) for x in v['bar_probability']]}, minimum closed deals in {v['min_deals_for_move']}, and the comparator "
+          f"({' or '.join('the other reps' if x else 'the whole segment' for x in v['leave_one_out'])}). That is {sens['settings']} settings. "
+          f"Nothing else was varied. The settings of the main run are k = {a['k']}, bar {pct(cfg['evidence']['bar_probability'], 0)}, "
+          f"minimum {cfg['evidence']['min_deals_for_move']} deals, other reps as comparator.", "",
+          "How many of the settings flag each cell (in the same direction):", ""]
+    L.append(table(["AE", "Segment", "Direction", f"Settings flagging it (of {sens['settings']})"],
+                   [[res["names"][k_[0]], res["seg_names"][k_[1]], k_[2], n_] for k_, n_ in sorted(sens["flag_counts"].items(), key=lambda kv: -kv[1])]))
+    L += ["", f"Settings in which the full rule proposes any slot change: {sens['settings_with_any_move']} of {sens['settings']}.", ""]
+    for name, key in (("Shrinkage strength k", "k"), ("Evidence bar", "bar"), ("Minimum closed deals", "min_deals"), ("Comparator", "leave_one_out")):
+        rows = []
+        for value, x in sensitivity_mod.by_factor(sens, key).items():
+            label = (pct(value, 0) if key == "bar" else ("other reps" if value else "whole segment") if key == "leave_one_out" else value)
+            rows.append([label, x["settings"], f"{x['mean_flags']:.1f}", x["with_move"]])
+        L += [f"By {name.lower()}:", "", table([name, "Settings", "Average cells flagged", "Settings with a slot change"], rows), ""]
     st = res["stability"]
     L += ["## 8. Stability: first three quarters versus the full year", "",
           f"Deals closed on or before {st['cutoff']}: {st['closed_partial']} of {st['closed_full']}. "

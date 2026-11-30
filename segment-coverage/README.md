@@ -10,7 +10,7 @@ On the synthetic data the default recommendation is that no rep moves this cycle
 
 - The company, Nethbrook, is fictional. The data is synthetic, generated with behaviours planted on purpose.
 - This is a planning model that runs once on a CSV export. It is not a live system and it claims no real-world result.
-- The model was built blind. The file that documents the planted behaviours was opened only after the model was built, tested and committed. `VALIDATION.md` compares the two.
+- The model was written without consulting the answer key (`data/PLANTED_PATTERNS.md`). That cannot be proven from the git history, because the key was already in the repository when the build started. `config.yaml` did not change between the validation commit and the end of the first build; every later change is in the change log. `VALIDATION.md` compares the model with the key.
 - Written to be Python 3.12-compatible (run here on 3.13). Standard library plus PyYAML, matplotlib and pytest.
 
 ## Workflow
@@ -84,10 +84,10 @@ The memo is `reports/COVERAGE_MEMO.md`. The detail is in `reports/PERFORMANCE_TA
 Findings from the build and the validation. The change log has the full list.
 
 - The first assignment rule found no valid move. A stronger AE was already at three segments and the weaker AE would have been left with one. The exchange step fixed it.
-- The evidence bar was too loose. A permutation test (shuffle deal owners within each segment, which removes any rep effect) showed that at an 80 percent bar the rule flagged about 3 cells by chance and at least one cell in 95 percent of shuffles. At 90 percent it flags 0.7 below and 0.15 above on average (200 shuffles) against 2 and 1 observed. The bar was raised before the answer key was opened.
+- The first evidence bar was too loose (first method: normal approximation, whole-segment comparator). A permutation test (shuffle deal owners within each segment, which removes any rep effect) showed that at an 80 percent bar the rule flagged about 3 cells by chance and at least one cell in 95 percent of shuffles. At 90 percent it flags 0.7 below and 0.15 above on average (200 shuffles) against 2 and 1 observed. The bar was raised before the answer key was opened.
 - The starved-segment test used EUR pipeline and flagged a small-deal segment as starved. It now uses the share of deals created.
-- Stability. On the first three quarters (275 deals) the rule proposed no changes, so the exchange is not stable. The sunset flag also covered Retail Mid-Market and Logistics Enterprise on three quarters. Only Healthcare Mid-Market held.
-- Sensitivity. The exchange appears in 9 of 12 settings of shrinkage strength and bar. It disappears in 3 (strong shrinkage with a high bar). At the loosest setting (k = 5, 80 percent) the rule proposes 6 changes, which shows how much the bar matters.
+- Stability. On the first three quarters (275 deals) the sunset flag covered Healthcare Mid-Market and Logistics Enterprise. Only Healthcare Mid-Market held in the full year; Logistics Enterprise became a watch segment. (An earlier version of this README and of change log entry 5 named Retail Mid-Market as well. That was wrong and is annotated.)
+- Sensitivity. The grid reruns the flagging rule for 72 combinations of shrinkage strength, evidence bar, minimum deals and comparator. Sofie Dahl in Retail Mid-Market is flagged in 69 of 72, Lucia Ferrer in Field Services Mid-Market in 51, Mateusz Krol in 48, Hugo Lambert in 28. The full rule proposes any slot change in 12 of 72 settings.
 - The validation found two weaknesses. The "inferred" evidence tier assumes skill carries across segments, and in the planted data it does not. The segment test compared raw win rates and called Logistics Enterprise weak partly because of its cold-outbound mix. The second was fixed after validation and logged as such. The first stays, labelled, and is a decision for Artem.
 
 ## What was cut
@@ -99,7 +99,7 @@ Findings from the build and the validation. The change log has the full list.
 
 ## Tests
 
-96 tests, pytest, in `tests/`.
+100 tests, pytest, in `tests/`.
 
 - Unit tests on tiny hand-made fixtures with hand-computed values: the shrunk rate, the Wilson interval, the mix adjustment, the cycle ratio, the scorecard, each constraint, the assignment (swap, exchange, outright drop, change limit), capacity and load, the impact estimate.
 - A test that a thin cell can never trigger a move, on its own or as a replacement.
