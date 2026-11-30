@@ -130,6 +130,61 @@ def baseline_band_fn(scores, flagged_bands):
     return band
 
 
+def months_apart(earlier, later):
+    """Whole months from one 'YYYY-MM-01' string to a later one."""
+    return (int(later[:4]) - int(earlier[:4])) * 12 + int(later[5:7]) - int(earlier[5:7])
+
+
+def alert_volume(scores, customers, events, renewals, horizon=3):
+    """What a CSM team would face: how many customers are red each month, and how the red ones ended.
+
+    red per month and new reds per month are counted over every month that has scores.
+    A new red is a red month whose previous month was not red. The first month of the window is left
+    out of the new-red average, because every red there would count as new.
+    followed_share is the share of red customer-months where the customer's churn or downgrade
+    happened 1 to `horizon` months later.
+    """
+    months = sorted({m for v in scores.values() for m in v})
+    red_per_month = {m: 0 for m in months}
+    new_per_month = {m: 0 for m in months}
+    ever_red = set()
+    red_months = followed = 0
+    event_month = {cid: m for cid, m, _ in events}
+    for cid, by_month in scores.items():
+        for m, r in by_month.items():
+            if r["band"] != "red":
+                continue
+            ever_red.add(cid)
+            red_per_month[m] += 1
+            prev = by_month.get(add_months(m, -1))
+            if prev is None or prev["band"] != "red":
+                new_per_month[m] += 1
+            red_months += 1
+            if cid in event_month and 1 <= months_apart(m, event_month[cid]) <= horizon:
+                followed += 1
+    renewed_ids = {cid for cid, _, _ in renewals}
+    ended_event = sorted(c for c in ever_red if c in event_month)
+    renewed = sorted(c for c in ever_red if c in renewed_ids)
+    still_open = sorted(c for c in ever_red if customers[c]["status"] == "active" and c not in renewed_ids)
+    n = len(months)
+    return {"months": months, "red_per_month": red_per_month, "new_per_month": new_per_month,
+            "avg_red": sum(red_per_month.values()) / n, "avg_new": sum(new_per_month[m] for m in months[1:]) / max(1, n - 1),
+            "max_red": max(red_per_month.values()), "max_new": max(new_per_month[m] for m in months[1:]),
+            "ever_red": len(ever_red), "ended_event": len(ended_event), "renewed": len(renewed),
+            "still_open": len(still_open), "red_months": red_months, "followed": followed,
+            "followed_share": followed / red_months if red_months else None, "horizon": horizon,
+            "customers_scored": len(scores)}
+
+
+def score_ranges(scores, events, renewals, k):
+    """Lowest and highest composite score k months before, for event customers and for renewed customers."""
+    def vals(points):
+        got = [scores[cid][add_months(m, -k)]["score"] for cid, m, _ in points
+               if scores.get(cid, {}).get(add_months(m, -k))]
+        return (min(got), max(got)) if got else (None, None)
+    return {"events": vals(events), "renewed": vals(renewals)}
+
+
 def run_backtest(scores, customers, cfg, as_of_date):
     """Everything the health report needs from the backtest."""
     bt = cfg["backtest"]
@@ -146,6 +201,8 @@ def run_backtest(scores, customers, cfg, as_of_date):
             "composite_renewed": rates_at_lead(renewals, scores, k, fb),
             "baseline_renewed": rates_at_lead(renewals, scores, k, fb, base),
         }
+    out["score_ranges"] = score_ranges(scores, events, renewals, 1)
+    out["volume"] = alert_volume(scores, customers, events, renewals)
     out["lead_composite"] = lead_times(events, scores, bt["first_red_lookback_months"])
     out["lead_baseline"] = lead_times(events, scores, bt["first_red_lookback_months"], base)
     event_ids = {e[0] for e in events}

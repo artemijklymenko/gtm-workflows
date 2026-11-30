@@ -42,7 +42,7 @@ def pick_heatmap_rows(scores, customers, cfg_hm, as_of_month):
     return sorted(chosen, key=lambda c: -arr(c))
 
 
-def health_heatmap(scores, customers, accounts, rows, months, path):
+def health_heatmap(scores, customers, accounts, rows, months, path, title="Customer health by month"):
     """Customers by month, coloured by band, with a letter in each cell and * for silent decline."""
     style.apply_style()
     fig, ax = plt.subplots(figsize=(10.5, 0.26 * len(rows) + 2.6))
@@ -74,7 +74,7 @@ def health_heatmap(scores, customers, accounts, rows, months, path):
     for s in ax.spines.values():
         s.set_visible(False)
     ax.set_xlabel("")
-    ax.set_title("Health turns red months before customers leave", pad=34)
+    ax.set_title(title, pad=34, loc="left")
     ax.legend(handles=[Patch(color=style.BAND_COLOURS["green"], label="G  green (70+)"),
                        Patch(color=style.BAND_COLOURS["amber"], label="A  amber (55-69)"),
                        Patch(color=style.BAND_COLOURS["red"], label="R  red (under 55)"),

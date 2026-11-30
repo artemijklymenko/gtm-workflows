@@ -18,7 +18,11 @@ def main():
     chart_dir = out / "charts"
     chart_dir.mkdir(parents=True, exist_ok=True)
     rows = charts.pick_heatmap_rows(R["scores"], R["customers"], R["cfg"]["heatmap"], R["cfg"]["as_of_month"])
-    charts.health_heatmap(R["scores"], R["customers"], R["accounts"], rows, R["months"], chart_dir / "health_heatmap.png")
+    cb = R["backtest"]["by_lead"][1]["composite_events"]
+    title = (f"In this data, {cb['red']} of {cb['n_observed']} customers that left or downgraded "
+             f"were red the month before")
+    charts.health_heatmap(R["scores"], R["customers"], R["accounts"], rows, R["months"],
+                          chart_dir / "health_heatmap.png", title)
     charts.bubble_chart(R["rollup"], chart_dir / "solution_bubbles.png")
     charts.stage_funnel(R["rollup"], chart_dir / "stage_funnel.png")
     charts.grid_counts(R["requests"], chart_dir / "request_grid.png")

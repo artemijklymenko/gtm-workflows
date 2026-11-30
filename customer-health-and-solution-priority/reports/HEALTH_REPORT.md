@@ -7,7 +7,7 @@ As of 2026-11-30. Synthetic data for a fictional company (Nethbrook). Generated 
 - 120 customers under contract: 97 green, 7 amber, 16 red.
 - 16 customers are on the at-risk list (16 red, 0 more with a silent decline flag). Together they hold EUR 328,839 of EUR 5,661,294 ARR (6%).
 - 6 of them are above EUR 25,000: Cobalt Maintenance (EUR 55,526), Drummond Field Services (EUR 45,058), Saltmarsh Freight (EUR 40,128), Stonebrook Works Distribution (EUR 39,168), Thornbury Bridge Installations (EUR 30,940), Clearwell Grocers (EUR 27,936).
-- Backtest: 15 of 15 customers that churned or downgraded had been red at some point in the six months before, a median of 3 months ahead. Sample is small, see the caveats.
+- Backtest: 15 of 15 customers that churned or downgraded had been red at some point in the six months before, a median of 3 months ahead. Sample is small and the data is easy, see the caveats.
 
 ## The heatmap
 
@@ -53,6 +53,8 @@ Sorted by ARR. Reasons are the components that cost the most points. Renewal dat
 
 ## Did the score flag customers before they left?
 
+**Why this is easier than real life.** The data is synthetic and the warning signals are strong and clean by construction. One month before an event, event customers score 9 to 37 and renewed customers 53 to 91, with no overlap. Real signals are noisier. The renewed comparison group is only 16 customers, and it is a survivor group: customers whose renewal falls after the data window are not in it. A real version should be expected to catch fewer leavers and to raise more false alarms. Read the hit rates below as what happened in this data, not as a measure of how the score would perform elsewhere.
+
 Test on 15 customers that churned or downgraded and 16 that renewed. For each, the band is read 1, 2 and 3 months before the event month using only data up to that month. Events early in the data window have fewer than 3 months of history, so the count differs by row.
 
 | When | Composite: red (hit) | Composite: amber or red | Baseline: red | Renewed, composite: red (false alarm) | Renewed, composite: amber or red | Renewed, baseline: red |
@@ -64,6 +66,20 @@ Test on 15 customers that churned or downgraded and 16 that renewed. For each, t
 - Lead time: the composite was red at some point in the 6 months before the event for 15 of 15 events, first red a median of 3 months ahead (mean 2.7). The baseline managed 14 of 15, median 2.0.
 - Baseline: usage share alone, with onboarding handled the same way and cut points chosen to raise as many red and amber months as the composite (red below 61% usage, amber below 66%).
 - Ranking quality (AUC, 0.5 is chance, 1.0 is perfect): composite 0.95, baseline 0.90.
+
+What a CSM team would face. A hit rate says nothing about how many alerts it takes to get the hits:
+
+| Alert volume and outcome | Value |
+|---|---|
+| Red customers per month (average, highest) | 8.6, 19 |
+| New reds per month (average, highest) | 2.8, 9 |
+| Customers ever red | 27 of 131 |
+| ... of those, ended in a churn or downgrade | 15 |
+| ... of those, renewed | 2 |
+| ... of those, still open (no renewal date passed yet) | 10 |
+| Red customer-months followed by a churn or downgrade within 3 months | 36 of 103 (35%) |
+
+Red counts include customers in their last months before leaving. New reds exclude the first month of the data, where every red would count as new.
 
 Does the composite earn its complexity? Yes, for early warning. One month ahead the two are close (100% against 93% red), because usage has already collapsed by then. Three months ahead the composite catches 69% against 46% for usage share alone, at the same number of alarms. AUC is 0.95 against 0.90.
 

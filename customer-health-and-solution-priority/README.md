@@ -60,7 +60,7 @@ Risk weight: red 1.0, amber 0.4, green 0, silent decline at least 0.6. Healthy w
 
 ![Health heatmap](reports/charts/health_heatmap.png)
 
-Customers by month, coloured and lettered by band. Leavers turn red months before they go.
+Customers by month, coloured and lettered by band. The title states what this data shows, not a general rule.
 
 ![Solution bubbles](reports/charts/solution_bubbles.png)
 
@@ -71,6 +71,8 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 - Health as of 2026-11-30: 120 customers under contract, 97 green, 7 amber, 16 red. The 16 red hold EUR 328,839 of EUR 5.66 million ARR (6%).
 - Backtest (band read before the event, no lookahead): red one month before for 15 of 15 events, two months before 12 of 14, three months before 9 of 13. First red came a median of 3 months ahead.
 - Against usage share alone, matched on the number of alarms: 14, 11 and 6 hits at the same distances. AUC 0.95 against 0.90. The composite wins, mostly at three months, where late invoices and executive silence move before usage does. At one month the two are close.
+- Alert volume a CSM team would face: on average 8.6 red customers per month and 2.8 new reds per month. 27 customers were ever red: 15 ended in a churn or downgrade, 2 renewed, 10 are still open. 36 of 103 red customer-months (35%) were followed by a churn or downgrade within three months.
+- Why this is easier than real life: the signals are strong and clean by construction (one month before an event, event scores are 9 to 37 and renewed scores 53 to 91, no overlap). The renewed group is only 16 customers and is a survivor group, because customers whose renewal falls after the window are not in it. A real version should catch fewer and raise more false alarms.
 - False alarms: 1 of 16 renewed customers was red the month before renewal (4 of 16 amber or red).
 - Recommended: build now Offline mobile mode, Shift swap marketplace, Route optimisation, Overtime and labour-law alerts. Sell what is built: Payroll export, Customer SMS notifications, Single sign-on, Custom report builder, Multi-language mobile app, Skills and certification tracking. Backlog: Custom branding themes. Decline: ERP connector, Fleet telematics, Time-off calendar sync, Booking portal.
 - Reports: [HEALTH_REPORT.md](reports/HEALTH_REPORT.md) for a Head of CS, [SOLUTION_PRIORITY.md](reports/SOLUTION_PRIORITY.md) for a product and CS meeting.

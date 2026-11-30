@@ -38,3 +38,12 @@ Added the bubble chart (one bubble per solution), the stage funnel, a request-co
 Opened `data/PLANTED_PATTERNS.md` after the build was committed and wrote VALIDATION.md and README.md. No code or config was changed after reading the key.
 - Learned from the key: the silent decline flag never fired for a customer who was not already red, and the EUR 50,000 floor sits above the start of the top ARR quarter (EUR 40,128). An experiment with a EUR 40,000 floor (not committed) flags one more amber customer, C0052, and no green customer. The floor stays at 50,000 and is listed as a decision.
 - Learned from the key: revenue at risk per solution leaves out churned customers, which understates Offline mobile mode (20% shown against 61% of requests from at-risk customers).
+
+# Changes after the independent review
+
+An independent review of the finished build led to the fixes below. Each is one commit. Numbers come from a run after that fix.
+
+## R1. The backtest is no longer presented as proof
+- Added a "Why this is easier than real life" paragraph to HEALTH_REPORT.md and the README (planted signals, 16-customer survivor group, expect fewer catches and more false alarms). The score ranges in it are computed in code.
+- Removed the general claim "Health turns red months before customers leave" and "Leavers turn red months before they go". The heatmap title is now computed: "In this data, 15 of 15 customers that left or downgraded were red the month before".
+- Added alert volume next to the hit rate (before: not shown). Now: 8.6 red customers per month on average (highest 19), 2.8 new reds per month (highest 9), 27 of 131 customers ever red, of which 15 ended in a churn or downgrade, 2 renewed and 10 are still open. 36 of 103 red customer-months (35%) were followed by a churn or downgrade within three months. Hit rates are unchanged (15/15, 12/14, 9/13).

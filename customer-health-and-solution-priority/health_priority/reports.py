@@ -82,6 +82,34 @@ def verdict(bt):
     return text
 
 
+def easier_than_real(bt):
+    """The 'why this is easier than real life' paragraph, with the score ranges from this run."""
+    ev_lo, ev_hi = bt["score_ranges"]["events"]
+    rn_lo, rn_hi = bt["score_ranges"]["renewed"]
+    gap = ("with no overlap" if ev_hi < rn_lo else "with some overlap")
+    return (
+        "**Why this is easier than real life.** The data is synthetic and the warning signals are strong and clean by construction. "
+        f"One month before an event, event customers score {ev_lo:.0f} to {ev_hi:.0f} and renewed customers {rn_lo:.0f} to {rn_hi:.0f}, {gap}. Real signals are noisier. "
+        f"The renewed comparison group is only {len(bt['renewals'])} customers, and it is a survivor group: customers whose renewal falls after the data window are not in it. "
+        "A real version should be expected to catch fewer leavers and to raise more false alarms. Read the hit rates below as what happened in this data, not as a measure of how the score would perform elsewhere.\n")
+
+
+def alert_volume_text(bt):
+    """Alert volume and outcomes of red customers, written from backtest['volume']."""
+    v = bt["volume"]
+    rows = [("Red customers per month (average, highest)", f"{v['avg_red']:.1f}, {v['max_red']}"),
+            ("New reds per month (average, highest)", f"{v['avg_new']:.1f}, {v['max_new']}"),
+            ("Customers ever red", f"{v['ever_red']} of {v['customers_scored']}"),
+            ("... of those, ended in a churn or downgrade", v["ended_event"]),
+            ("... of those, renewed", v["renewed"]),
+            ("... of those, still open (no renewal date passed yet)", v["still_open"]),
+            (f"Red customer-months followed by a churn or downgrade within {v['horizon']} months",
+             f"{v['followed']} of {v['red_months']} ({pct(v['followed_share'])})")]
+    return ("What a CSM team would face. A hit rate says nothing about how many alerts it takes to get the hits:\n\n"
+            + table(["Alert volume and outcome", "Value"], rows)
+            + "\n\nRed counts include customers in their last months before leaving. New reds exclude the first month of the data, where every red would count as new.\n")
+
+
 def health_report(R, chart_dir="charts"):
     """HEALTH_REPORT.md for a Head of CS."""
     cfg, bt = R["cfg"], R["backtest"]
@@ -105,7 +133,7 @@ def health_report(R, chart_dir="charts"):
     L.append(f"- {len(at_risk)} customers are on the at-risk list ({bands['red'][0]} red, {sum(1 for r in at_risk if r['silent_decline'] and r['band'] != 'red')} more with a silent decline flag). Together they hold {eur(ar_arr)} of {eur(total_arr)} ARR ({ar_arr / total_arr:.0%}).")
     big_risk = [r for r in at_risk if r["arr_eur"] >= 25000]
     L.append(f"- {len(big_risk)} of them are above EUR 25,000: " + ", ".join(f"{r['name']} ({eur(r['arr_eur'])})" for r in big_risk[:6]) + ".")
-    L.append(f"- Backtest: {ev and bt['lead_composite']['events_with_red']} of {bt['lead_composite']['events_with_history']} customers that churned or downgraded had been red at some point in the six months before, a median of {bt['lead_composite']['median_lead']:.0f} months ahead. Sample is small, see the caveats.\n")
+    L.append(f"- Backtest: {ev and bt['lead_composite']['events_with_red']} of {bt['lead_composite']['events_with_history']} customers that churned or downgraded had been red at some point in the six months before, a median of {bt['lead_composite']['median_lead']:.0f} months ahead. Sample is small and the data is easy, see the caveats.\n")
     L.append("## The heatmap\n")
     L.append(f"![Health heatmap]({chart_dir}/health_heatmap.png)\n")
     L.append("Each row is a customer, each column a month. Letters repeat the colour so the chart works without colour vision. Grey means no data: not yet a customer, or already gone. `*` marks a silent decline flag.\n")
@@ -127,6 +155,7 @@ def health_report(R, chart_dir="charts"):
     L.append(table(["Customer", "ID", "ARR", "Renewal", "CSM", "Band", "Score", "Top reasons", "Months of data"], rows) + "\n")
     L.append("Sorted by ARR. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date.\n")
     L.append("## Did the score flag customers before they left?\n")
+    L.append(easier_than_real(bt))
     L.append(f"Test on {len(ev)} customers that churned or downgraded and {len(rn)} that renewed. For each, the band is read 1, 2 and 3 months before the event month using only data up to that month. "
              f"Events early in the data window have fewer than 3 months of history, so the count differs by row.\n")
     rows = []
@@ -141,6 +170,7 @@ def health_report(R, chart_dir="charts"):
     L.append(f"- Lead time: the composite was red at some point in the 6 months before the event for {lc['events_with_red']} of {lc['events_with_history']} events, first red a median of {lc['median_lead']:.0f} months ahead (mean {lc['mean_lead']:.1f}). The baseline managed {lb['events_with_red']} of {lb['events_with_history']}, median {lb['median_lead'] if lb['median_lead'] is not None else 'n/a'}.")
     L.append(f"- Baseline: usage share alone, with onboarding handled the same way and cut points chosen to raise as many red and amber months as the composite (red below {bt['baseline_cuts']['red_below']:.0%} usage, amber below {bt['baseline_cuts']['amber_below']:.0%}).")
     L.append(f"- Ranking quality (AUC, 0.5 is chance, 1.0 is perfect): composite {bt['auc']['composite']:.2f}, baseline {bt['auc']['baseline']:.2f}.\n")
+    L.append(alert_volume_text(bt))
     L.append(f"Does the composite earn its complexity? {verdict(bt)}\n")
     L.append(f"Caveats. This is {len(ev)} events and {len(rn)} renewals, so one customer moves a rate by 6 to 7 points. {anniv} of the {n_ev} churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The thresholds were set from the spread of scores, not tuned to these outcomes, but the onboarding rule was added after looking at the data (see CHANGELOG.md).\n")
     L.append("## Silent decline: large customers sliding quietly\n")
