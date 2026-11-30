@@ -57,3 +57,8 @@ def test_percentile_and_median():
     assert stats.median([1, 3, 2]) == 2
     assert stats.percentile([0, 10], 0.75) == pytest.approx(7.5)
     assert stats.median([]) is None
+
+
+def test_prob_above_degenerate_posterior_does_not_divide_by_zero():
+    assert stats.prob_above(0.0, 25.0, 0.0) == pytest.approx(0.5)
+    assert stats.prob_above(0.0, 25.0, 0.1) == 0.0

@@ -49,7 +49,9 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True):
     for d in closed:
         if d["outcome"] == "won":
             seg_won[d["segment_id"]].append(d["amount_eur"])
-    seg_avg_won = {s: sum(v) / len(v) for s, v in seg_won.items()}
+    all_won = [x for v in seg_won.values() for x in v]
+    overall_won = sum(all_won) / len(all_won)
+    seg_avg_won = {s: (sum(seg_won[s]) / len(seg_won[s]) if seg_won.get(s) else overall_won) for s in seg_rate}
 
     groups = defaultdict(list)
     for d in closed:
@@ -66,7 +68,7 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True):
         ds = groups.get((ae, seg), [])
         n = len(ds)
         wins = sum(d["outcome"] == "won" for d in ds)
-        p_seg = seg_rate[seg]
+        p_seg = max(seg_rate[seg], ev["min_prior_rate"])
         e_wins = sum(probs[d["deal_id"]] for d in ds)
         adj = mix.mix_adjusted_wins(wins, n, e_wins, p_seg) if adjust_mix else float(wins)
         a, b = stats.posterior_params(adj, n, p_seg, k)

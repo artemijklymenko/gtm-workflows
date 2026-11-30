@@ -45,6 +45,8 @@ def normal_cdf(x):
 def prob_above(a, b, threshold):
     """Approximate P(true rate > threshold) for Beta(a, b), using a normal approximation."""
     mean, sd = beta_mean_sd(a, b)
+    if sd == 0:
+        return 0.5 if mean == threshold else float(mean > threshold)
     return 1 - normal_cdf((threshold - mean) / sd)
 
 

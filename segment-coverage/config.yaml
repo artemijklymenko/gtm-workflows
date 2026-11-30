@@ -15,6 +15,7 @@ evidence:
   label_strong_min_deals: 25
   label_moderate_min_deals: 12
   interval_z: 1.96               # 95 percent interval
+  min_prior_rate: 0.01           # floor for the segment rate used as the shrinkage target (a segment with no wins)
   min_deals_for_move: 12
   bar_probability: 0.80          # P(rep better/worse than segment) needed for a direct move
   bar_probability_inferred: 0.90 # same, for a move into a segment with no history (rep-level evidence)
@@ -23,7 +24,7 @@ evidence:
 sunset:
   win_rate_probability: 0.80     # P(segment rate below company rate)
   bookings_per_slot_ratio: 0.60  # of company bookings per coverage slot
-  starved_pipeline_share_ratio: 0.70   # pipeline share / slot share below this = low pipeline
+  starved_pipeline_share_ratio: 0.70   # share of deals created / slot share below this = low pipeline
   alternative_inbound_sources: [inbound, partner]
 
 constraints:

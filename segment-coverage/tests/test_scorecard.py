@@ -1,0 +1,55 @@
+import pytest
+
+from fixtures import history_for, make_deal, rep
+from segcov import cells, load, scorecard
+import os
+
+CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
+
+
+def fixture():
+    ds = []
+    ds += [make_deal(f"A{i}", "R1" if i % 2 else "R3", "A", "won" if i < 6 else "lost") for i in range(20)]
+    ds += [make_deal(f"B{i}", "R1" if i % 2 else "R2", "B", "won" if i < 3 else "lost") for i in range(10)]
+    ds += [make_deal(f"C{i}", "R2" if i % 2 else "R3", "C", "lost") for i in range(20)]
+    reps = [rep("R1", ["A", "B"]), rep("R2", ["B", "C"]), rep("R3", ["C", "A"])]
+    return {"deals": ds, "history": history_for(ds), "snapshots": [], "reps": reps,
+            "segments": [], "accounts": []}
+
+
+def test_scorecard_statuses_hand_computed():
+    t = fixture()
+    a = cells.analyse(t, CFG, k=15)
+    cov = load.current_map(t["reps"])
+    rows = scorecard.segment_scorecard(a, t, CFG, cov)
+    assert a["company_rate"] == pytest.approx(9 / 50)
+    assert rows["A"]["slots"] == rows["B"]["slots"] == rows["C"]["slots"] == 2
+    assert rows["A"]["bookings_per_slot"] == pytest.approx(300)
+    assert rows["B"]["deal_count_ratio"] == pytest.approx(0.2 / (1 / 3))
+    assert rows["C"]["p_below_company"] == pytest.approx(0.9897, abs=2e-3)
+    assert rows["A"]["status"] == "keep"
+    assert rows["B"]["status"] == "starved"
+    assert rows["C"]["status"] == "sunset_candidate"
+
+
+def test_alternatives_costed():
+    row = {"slots": 3, "bookings": 900.0, "bookings_inbound_partner": 600.0, "open_pipeline": 50.0}
+    full, inbound, one = scorecard.cost_alternatives(row)
+    assert full["bookings_forgone"] == 900 and full["slots_freed"] == 3
+    assert inbound["bookings_forgone"] == 300 and inbound["slots_freed"] == 2
+    assert one["bookings_forgone"] == pytest.approx(600) and one["slots_freed"] == 2
+    assert one["option"] == "One AE instead of 3"
+
+
+def test_slot_counts():
+    assert scorecard.slot_counts({"R1": {"A", "B"}, "R2": {"B"}}) == {"A": 1, "B": 2}
+
+
+def test_regression_committed_data_scorecard():
+    t = load.load_tables(CFG["data_dir_abs"])
+    a = cells.analyse(t, CFG)
+    rows = scorecard.segment_scorecard(a, t, CFG, load.current_map(t["reps"]))
+    assert [s for s, r in rows.items() if r["status"] == "sunset_candidate"] == ["HC_MM"]
+    assert rows["HC_MM"]["wins"] == 1 and rows["HC_MM"]["closed"] == 28
+    assert rows["LOG_ENT"]["status"] == "watch"        # low win rate, but large deals carry the bookings
+    assert sum(r["slots"] for r in rows.values()) == 20
