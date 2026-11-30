@@ -99,7 +99,7 @@ Findings from the build and the validation. The change log has the full list.
 
 ## Tests
 
-105 tests, pytest, in `tests/`.
+122 tests, pytest, in `tests/`.
 
 - Unit tests on tiny hand-made fixtures with hand-computed values: the shrunk rate, the Wilson interval, the mix adjustment, the cycle ratio, the scorecard, each constraint, the assignment (swap, exchange, outright drop, change limit), capacity and load, the impact estimate.
 - A test that a thin cell can never trigger a move, on its own or as a replacement.

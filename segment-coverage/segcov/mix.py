@@ -21,6 +21,8 @@ def source_factors(closed):
     by = defaultdict(list)
     for d in closed:
         by[d["source"]].append(d)
+    if overall == 0:                      # no wins anywhere: no source stands out
+        return {src: 1.0 for src in by}
     return {src: win_rate(v) / overall for src, v in by.items()}
 
 

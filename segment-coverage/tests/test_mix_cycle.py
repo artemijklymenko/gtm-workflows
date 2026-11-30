@@ -104,3 +104,8 @@ def test_reference_for_cell_floor_and_empty_rest_of_segment():
     assert rate == 0.01
     rate, exp = mix.reference_for_cell(10, 3, 10.0, 10, 3, 10.0, 0.15, 0.01, leave_one_out=True)   # no other reps
     assert rate == 0.15 and exp == 0.0
+
+
+def test_source_factors_with_no_wins_at_all_are_neutral():
+    none = [mk(f"x{n}", "S", "inbound" if n % 2 else "outbound_sdr", False) for n in range(6)]
+    assert mix.source_factors(none) == {"inbound": 1.0, "outbound_sdr": 1.0}

@@ -56,7 +56,7 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True, leave_one_out=
         if d["outcome"] == "won":
             seg_won[d["segment_id"]].append(d["amount_eur"])
     all_won = [x for v in seg_won.values() for x in v]
-    overall_won = sum(all_won) / len(all_won)
+    overall_won = sum(all_won) / len(all_won) if all_won else 0.0
     seg_avg_won = {s: (sum(seg_won[s]) / len(seg_won[s]) if seg_won.get(s) else overall_won) for s in seg_rate}
 
     groups = defaultdict(list)
@@ -115,7 +115,7 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True, leave_one_out=
             "rep_tenure_months": tenure, "ramping": tenure < ev["new_rep_months"],
         }
 
-    reps = rep_index(closed, probs, company_rate, k, ev["bar_probability"])
+    reps = rep_index(closed, probs, ev["bar_probability"])
     segs = {}
     for s in seg_rate:
         ds = [d for d in closed if d["segment_id"] == s]
@@ -126,7 +126,7 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True, leave_one_out=
             "k": k, "rep_index": reps, "pipeline_deals": created_scope, "first_amount": first_amt}
 
 
-def rep_index(closed, probs, company_rate, k, bar):
+def rep_index(closed, probs, bar):
     """Rep-level record across all segments: wins against the wins the deals' own segment and source predict.
     Shown for context only; no recommendation rests on it. The check that matters is the second one:
     the same record without the rep's best cell (the cell with the most wins above expectation).
@@ -135,7 +135,6 @@ def rep_index(closed, probs, company_rate, k, bar):
     by_rep = defaultdict(lambda: defaultdict(list))
     for d in closed:
         by_rep[d["owner_ae_id"]][d["segment_id"]].append(d)
-    pad = k * company_rate
     for rep, segs in by_rep.items():
         per_seg = {}
         for seg, ds in segs.items():
@@ -150,8 +149,7 @@ def rep_index(closed, probs, company_rate, k, bar):
         tail = stats.poisson_binomial_tail(wins, all_ps)
         tail_x = stats.poisson_binomial_tail(wins_x, ps_x) if ps_x else 1.0
         out[rep] = {"closed": sum(v["closed"] for v in per_seg.values()), "wins": wins, "expected": sum(all_ps),
-                    "ratio": wins / sum(all_ps) if all_ps else None,
-                    "ratio_shrunk": (wins + pad) / (sum(all_ps) + pad), "tail": tail,
+                    "tail": tail,
                     "best_segment": best, "best_wins": per_seg[best]["wins"], "best_closed": per_seg[best]["closed"],
                     "best_expected": per_seg[best]["expected"],
                     "wins_ex_best": wins_x, "expected_ex_best": exp_x, "closed_ex_best": sum(v["closed"] for v in rest),
