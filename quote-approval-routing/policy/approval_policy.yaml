@@ -1,0 +1,110 @@
+# Nethbrook quote approval policy (Nethbrook is a fictional company).
+#
+# This file is the single source of truth. The routing engine reads every
+# number from here. To change the policy, change this file, not the code.
+
+currency: EUR               # quotes in any other currency go to deal desk
+
+# Money and percentages are rounded to this many decimals (halves round up)
+# before they are compared with any number below.
+rounding_decimals: 2
+
+# Approvers from lowest to highest. A quote needs the highest one that any
+# rule asks for. "none" means no approval is needed.
+approver_ladder: [none, sales_manager, vp_sales, finance]
+
+approver_labels:
+  none: no approval
+  sales_manager: Sales Manager
+  vp_sales: VP Sales
+  finance: Finance
+
+# How many times per year each billing frequency bills. Line prices are per
+# billing period, so a monthly price is multiplied by 12 to get a yearly value.
+billings_per_year:
+  monthly: 12
+  quarterly: 4
+  annually: 1
+
+# ---------------------------------------------------------------------------
+# Rule 1: discount matrix
+# Pick the band from the quote's annual list value, then the first tier the
+# effective discount fits in. Every "max" INCLUDES the number itself.
+# ---------------------------------------------------------------------------
+discount_matrix:
+  - band: A
+    max_annual_list: 20000          # up to and including 20,000
+    tiers:
+      - {max_discount_pct: 10, approver: none}
+      - {max_discount_pct: 20, approver: sales_manager}
+      - {max_discount_pct: 30, approver: vp_sales}
+    above_tiers_approver: finance   # more than 30%
+
+  - band: B
+    max_annual_list: 75000          # above 20,000, up to and including 75,000
+    tiers:
+      - {max_discount_pct: 10, approver: none}
+      - {max_discount_pct: 25, approver: sales_manager}
+      - {max_discount_pct: 35, approver: vp_sales}
+    above_tiers_approver: finance   # more than 35%
+
+  - band: C
+    max_annual_list: null           # above 75,000, no upper limit
+    tiers:
+      - {max_discount_pct: 5, approver: none}
+      - {max_discount_pct: 15, approver: sales_manager}
+      - {max_discount_pct: 30, approver: vp_sales}
+    above_tiers_approver: finance   # more than 30%
+
+# ---------------------------------------------------------------------------
+# Rule 2: contract term, in months
+# The engine uses the row whose from/to range contains the term. A term that
+# fits no row (1 month without auto-renew) goes to deal desk.
+# ---------------------------------------------------------------------------
+term_rules:
+  - term_type: month_to_month       # term 1 with auto_renew true
+    from_months: 1
+    to_months: 1
+    needs_auto_renew: true
+    approver: sales_manager
+  - term_type: short_fixed
+    from_months: 2
+    to_months: 11
+    approver: vp_sales
+    note: pilot term, shorter than 12 months
+  - term_type: standard
+    from_months: 12
+    to_months: 12
+    approver: none
+  - term_type: non_standard
+    from_months: 13
+    to_months: 23
+    approver: vp_sales
+    note: non-standard term
+  - term_type: standard
+    from_months: 24
+    to_months: 24
+    approver: none
+  - term_type: non_standard
+    from_months: 25
+    to_months: 35
+    approver: vp_sales
+    note: non-standard term
+  - term_type: long_lock
+    from_months: 36
+    to_months: 36
+    approver: vp_sales
+    note: long price lock
+  - term_type: over_36
+    from_months: 37
+    to_months: null                 # no upper limit
+    approver: finance
+    note: longer than 36 months
+
+# ---------------------------------------------------------------------------
+# Rule 3: payment terms, in days (30 means Net 30)
+# ---------------------------------------------------------------------------
+payment_terms:
+  standard_max_days: 30             # Net 30 or shorter: no approval
+  extended_max_days: 60             # Net 31 to Net 60: needs the approver below
+  extended_approver: finance        # longer than Net 60: outside policy, deal desk

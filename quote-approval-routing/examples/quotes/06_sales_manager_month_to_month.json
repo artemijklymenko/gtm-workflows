@@ -1,0 +1,20 @@
+{
+  "quote_id": "Q-1006",
+  "name": "Month-to-month at list price",
+  "currency": "EUR",
+  "payment_terms_days": 30,
+  "quote_level_discount_pct": 0,
+  "line_items": [
+    {
+      "name": "Seats",
+      "kind": "recurring",
+      "list_unit_price": 85,
+      "unit_price": 85,
+      "quantity": 20,
+      "line_discount_pct": 0,
+      "billing_frequency": "monthly",
+      "term_months": 1,
+      "auto_renew": true
+    }
+  ]
+}
