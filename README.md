@@ -40,7 +40,7 @@ Every build folder has the same parts.
 
 ## How this was built
 
-Built with an AI coding assistant. A separate reviewer that had not seen the build being made then reviewed each build. The fixes are in each change log. The owner's part is the problem definition, the design decisions and the review. The open decisions listed in each `DESIGN.md` are the owner's to confirm.
+Built with an AI coding assistant. A separate reviewer that had not seen the build being made then reviewed each build. The fixes are in each change log. The owner set the problems. The design decisions and the open decisions listed in each `DESIGN.md` are the owner's to confirm, and none is confirmed yet.
 
 ## Where to start
 
