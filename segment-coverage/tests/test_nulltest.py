@@ -121,3 +121,55 @@ def test_bar_table_is_repeatable_and_a_stricter_bar_never_flags_more():
     assert one["means"] == two["means"]
     for i in range(2):
         assert one["means"][(12, 0.8)][i] >= one["means"][(12, 0.9)][i] >= one["means"][(12, 0.95)][i]
+
+
+# ---- the segment-level shuffle and its bar ----
+def segment_fixture():
+    """Two sources, three segments. Inbound wins 5 of 12, outbound 1 of 12."""
+    ds = []
+    for i in range(24):
+        seg = "ABC"[i % 3]
+        src = "inbound" if i < 12 else "outbound_sdr"
+        won = (i % 12) < 5 if src == "inbound" else (i % 12) < 1
+        ds.append(make_deal(f"d{i}", f"R{i % 2}", seg, "won" if won else "lost", source=src))
+    return ds
+
+
+def test_segment_shuffle_keeps_each_deals_segment_and_source_and_each_sources_wins():
+    ds = segment_fixture()
+    before = {d["deal_id"]: d for d in ds}
+    out = nulltest.shuffle_outcomes_within_source(ds, random.Random(3))
+    assert sorted(d["deal_id"] for d in out) == sorted(before)
+    assert all(d["segment_id"] == before[d["deal_id"]]["segment_id"] and d["source"] == before[d["deal_id"]]["source"] for d in out)
+    for src in ("inbound", "outbound_sdr"):
+        assert sum(d["outcome"] == "won" for d in out if d["source"] == src) == sum(d["outcome"] == "won" for d in ds if d["source"] == src)
+    assert [d["outcome"] for d in out] != [before[d["deal_id"]]["outcome"] for d in out]          # something moved
+
+
+def test_segment_shuffle_leaves_every_segments_mix_predicted_rate_unchanged():
+    from segcov import scorecard
+    ds = segment_fixture()
+    base = scorecard.segment_rate_tests(ds, 15)
+    out = nulltest.shuffle_outcomes_within_source(ds, random.Random(9))
+    after = scorecard.segment_rate_tests(out, 15)
+    for s in "ABC":
+        assert after[s]["mix_expected"] == pytest.approx(base[s]["mix_expected"])      # no segment effect can be created or removed in the expectation
+
+
+def test_segment_bar_table_is_repeatable_and_chance_flags_fall_as_the_bar_rises():
+    ds = segment_fixture()
+    cfg = cells.with_overrides(CFG, segment_bar_selection={"candidates": [0.6, 0.8, 0.95], "runs": 60, "seeds": [1, 2]})
+    t1 = nulltest.segment_bar_table(ds, cfg)
+    t2 = nulltest.segment_bar_table(ds, cfg)
+    assert t1["means"] == t2["means"]
+    means = [sum(t1["means"][(None, b)]) / 2 for b in (0.6, 0.8, 0.95)]
+    assert means[0] >= means[1] >= means[2]
+
+
+def test_the_segment_rule_picks_the_lowest_bar_that_meets_the_target_or_the_strictest():
+    table = {"candidates": [0.8, 0.9, 0.95, 0.975], "seeds": [7, 8], "runs": 10,
+             "means": {(None, 0.8): [0.94, 0.93], (None, 0.9): [0.33, 0.31], (None, 0.95): [0.08, 0.09], (None, 0.975): [0.03, 0.01]}}
+    pick = nulltest.choose_bar(table, 0.25, None)
+    assert pick["bar"] == 0.95 and pick["met"]
+    assert nulltest.choose_bar(table, 0.05, None)["bar"] == 0.975
+    assert nulltest.choose_bar(table, 0.001, None)["bar"] == 0.975 and not nulltest.choose_bar(table, 0.001, None)["met"]

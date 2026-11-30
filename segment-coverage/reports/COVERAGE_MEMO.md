@@ -5,8 +5,8 @@ For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months t
 ## Recommendation
 
 1. **No rep moves this cycle.** 1 rep-by-segment cell is flagged. It is a lead, not a finding to act on.
-2. **Healthcare Mid-Market: go from 3 AEs to 2, do not close it.** Win rate 3.6%, against 14.7% expected from its deal mix.
-3. **Judge the watch list on new deals only,** after the next quarter closes. The cell needs about 12 more closed deals first.
+2. **Healthcare Mid-Market: no change this cycle, keep it as a lead.** Win rate 3.6%, against 14.7% expected from its deal mix. 94% likely to be below that rate, which is under the segment bar of 95% set by the shuffle test, so the cut to two AEs is not supported yet.
+3. **Check each quarter, judge only on enough new deals.** A light re-run each quarter is enough to see what moved. A judgment waits for new closed deals only: the Sofie Dahl in Retail Mid-Market cell needs about 12 new closed deals, about 3 quarters at its flow; Healthcare Mid-Market needs about 12 new closed deals in the segment, about 2 quarters.
 4. **No removal-side flag,** so there is no optional line for managers.
 5. **No hiring call.** The data cannot support one (see Hiring below).
 
@@ -18,9 +18,9 @@ An earlier version of this model proposed an exchange between two AEs. That exch
 
 | Cell | Won of closed | Shrunk rate against the segment's other reps | Direction | Probability | Without the colleague who helps the flag most | Same person, other cells | More closed deals before it can be judged |
 |---|---|---|---|---|---|---|---|
-| Sofie Dahl in Retail Mid-Market | 9 of 23 | 24% against 4% (other reps) | above | >99% | still flagged (>99% to 98%) without Hugo Lambert | 6 of 30 in Field Services SMB; 1 of 10 in Logistics Enterprise; 0 of 6 in Healthcare Mid-Market | 12 (about 3 quarters) |
+| Sofie Dahl in Retail Mid-Market | 9 of 23 | 25% against 4% (other reps) | above | >99% | still flagged (>99% to 98%) without Hugo Lambert | 6 of 30 in Field Services SMB; 1 of 10 in Logistics Enterprise; 0 of 6 in Healthcare Mid-Market | 12 (about 3 quarters) |
 
-Shuffling owners at random flags 0.2 cells per run on average with this rule; the real data shows 1. A shuffle flags at least that many in 21% of runs, so the list is not distinguishable from chance and is shown only as things to watch.
+Shuffling owners at random flags 0.2 cells per run on average with this rule; the real data shows 1. A shuffle flags at least that many in 20% of runs, so the list is not distinguishable from chance and is shown only as things to watch.
 
 Probability: the chance that the person's true win rate is above (or below) the other reps' true win rate, counting the uncertainty in both. The person's rate starts from an assumption worth 15 average deals. It describes the evidence, not the person.
 
@@ -32,11 +32,11 @@ No cell is flagged on the removal side at the 95% bar, so there is no optional l
 
 ## Healthcare Mid-Market
 
-- **How sure.** 94% likely to be below the rate its source mix predicts, counting the uncertainty in that predicted rate as well (it would be 95% if the predicted rate were known exactly). The test needs 80%.
+- **How sure.** 94% likely to be below the rate its source mix predicts, counting the uncertainty in that predicted rate as well (it would be 95% if the predicted rate were known exactly). The test needs 95%, the bar the shuffle test picks for segments (see Evidence). It does not clear the bar, so the finding does not hold at the calibrated bar and the segment stays a lead.
 - **Where the shortfall is.** Inbound won 0 of 14 where about 3 were expected at the company inbound rate. SDR outbound won 1 of 13, against a company outbound rate of 5.0%. Outbound does not explain the segment's weakness, so the data do not support pausing it.
 - **Bad segment or starved segment.** Deals created are 8.7% of the total against 15% of slots, which points to starvation. Losses tell a different part: 'No decision' is 41% of its 27 lost deals against 30% for the company, and 'Competitor' is 7% against 22%. Few losses go to competitors and more end in no decision, which fits buyers without a live need more than a product or price problem. With this few losses, treat that as a lead.
-- **What the cut costs.** The segment booked EUR 13,056 from 1 won deal. The won deal was won by an AE who does not cover the segment. Bookings won by the AEs who cover it: EUR 0 from 0 won deals. So the 'bookings forgone' figure is not a real cost of cutting coverage. Open pipeline: 24 deals, EUR 586,000 at creation amount, worth about EUR 21,000 to EUR 86,000 at win rates between 3.6% and 14.7%. Open deals finish with their current owners.
-- **Where the freed capacity could go.** Logistics Mid-Market (+0.13 AE short), Logistics Enterprise (+0.11 AE short): the segments with the largest gap between open deals and capacity. The gaps are small, and where the AE goes is a manager decision.
+- **What a cut would cost.** The segment booked EUR 13,056 from 1 won deal. The won deal was won by an AE who does not cover the segment. Bookings won by the AEs who cover it: EUR 0 from 0 won deals. So the 'bookings forgone' figure is not a real cost of cutting coverage. Open pipeline: 24 deals, EUR 586,000 at creation amount, worth about EUR 21,000 to EUR 86,000 at win rates between 3.6% and 14.7%. Open deals finish with their current owners.
+- **Slots if the cut were made.** 1 dropped, 0 added, 19 unchanged. The 3 AEs who cover it cover 3, 3, 3 segments today and the minimum is 2, so whoever leaves keeps at least 2 and no slot is added.
 
 ## Evidence
 
@@ -44,7 +44,9 @@ No cell is flagged on the removal side at the 95% bar, so there is no optional l
 
 A cell is flagged with at least 12 closed deals and 95% probability of being better or worse than the segment's other reps (exact Beta calculation). 1 cell clears the bar. The bar is not a judgement call: it is the lowest of 80%, 90%, 95% and 97.5% at which shuffled owners flag at most 0.5 cells per run (`PERFORMANCE_TABLES.md`, section 8b).
 
-**How much to trust the flags.** With owners shuffled at random within each segment, the same method flags 0.07 cells below and 0.16 above per run (observed: 0 and 1), and at least one cell in 21% of the shuffles. The full rule proposes a slot change in none of the 400 shuffles (observed: no). The flag still holds without the colleague who helps it most, and it still holds on the mature cohort.
+The segment test (win rate against the rate the segment's source mix predicts) is calibrated the same way, with a stricter target because there are six segments and one test each: at most 0.25 chance flags per run. Outcomes are shuffled among closed deals of the same source, across segments, so each deal keeps its segment and source, every segment's expected rate stays its mix-predicted rate, and any segment effect is removed. Chance flags per run at 80%, 90%, 95%, 97.5%: 0.94, 0.32, 0.08, 0.02. The rule picks 95%. The two segments closest to the bar are Healthcare Mid-Market (94% likely below its predicted rate) and Logistics Enterprise (80% likely below its predicted rate).
+
+**How much to trust the flags.** With owners shuffled at random within each segment, the same method flags 0.07 cells below and 0.15 above per run (observed: 0 and 1), and at least one cell in 20% of the shuffles. The full rule proposes a slot change in none of the 400 shuffles (observed: no). The flag still holds without the colleague who helps it most, and it still holds on the mature cohort.
 
 **What the data cannot say.** The shrinkage strength (k = 15) is not pinned down: the data fit k from 5 to 20 equally well, so the size of true rep-by-segment differences cannot be estimated from one year (`SHRINKAGE_NOTE.md`). 196 new-business deals are still open and excluded from every rate, so the closed sample leans toward faster deals (mature cohort: deals created by 2026-03-31, 253 of 295 closed).
 
@@ -66,22 +68,20 @@ The capacity table is descriptive. Capacity is calibrated on each AE's own open-
 
 ## What to re-check and when
 
-- After the next quarter closes (end of February 2027): re-run with the new deals and read the watch list on the new deals only.
+- Each quarter (next: end of February 2027): a light re-run with the new deals, to see what moved. No call is made on a quarter's data alone.
+- Sofie Dahl in Retail Mid-Market: judge on new deals only, once about 12 new closed deals exist (about 3 quarters at its flow).
+- Healthcare Mid-Market: judge once about 12 new closed deals exist in the segment (about 2 quarters at 7 closed a quarter). Each quarter, read wins, deals created and open pipeline.
 - Cells with fewer than 12 closed deals become eligible once they reach 12.
-- Healthcare Mid-Market: check wins, deals created and open pipeline after one more quarter.
 
 ## What changes in the CRM
 
-- Healthcare Mid-Market: one AE leaves the segment; managers pick which. Open deals stay with their current owner until they close.
-- Update the segment coverage field and the lead-routing rule for the affected segment.
-- Review with both sales managers before anything is changed.
+- Nothing this cycle. No owner field and no routing rule changes until a finding clears its bar.
 
 ## Open decisions
 
-1. Which AE leaves Healthcare Mid-Market, and where the freed capacity goes.
-2. The evidence bar (set by the false-flag rule), the shrinkage strength and the leave-one-out comparator.
+1. Whether to cut Healthcare Mid-Market to 2 AEs now, although it is under the segment bar, or wait for the new deals.
+2. The evidence bars (rep level and segment level, both set by a false-flag rule), the shrinkage strength and the leave-one-out comparator.
 3. Whether a rep-level record should ever count as evidence (it is not used now).
-4. Whether the weak-segment action is a cut to two AEs or waiting one more quarter.
-5. Which constraints to relax, if any, and what would settle each watch cell (about 12 more closed deals).
+4. Which constraints to relax, if any, and what would settle each watch cell (about 12 more closed deals).
 
 Detail: `PERFORMANCE_TABLES.md`. Method: `DESIGN.md`. Shrinkage note: `SHRINKAGE_NOTE.md`.

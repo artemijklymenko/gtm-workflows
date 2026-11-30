@@ -127,9 +127,12 @@ def status_for(cfg):
 
 
 def test_sunset_needs_both_the_win_rate_probability_and_the_bookings_ratio():
-    assert status_for(CFG) == "sunset_candidate"
-    assert status_for(override(sunset={"win_rate_probability": 0.9999})) != "sunset_candidate"      # the probability is about 0.99
-    assert status_for(override(sunset={"bookings_per_slot_ratio": 0.0})) != "sunset_candidate"      # C books 0, which is not below 0
+    at80 = override(sunset={"win_rate_probability": 0.80})          # segment C: P below its predicted rate is about 0.93
+    assert status_for(at80) == "sunset_candidate"
+    assert status_for(CFG) == "lead"                                # the committed bar (0.95) is not met, the lead level (0.90) is
+    assert status_for(override(sunset={"win_rate_probability": 0.80, "bookings_per_slot_ratio": 0.0})) == "watch"   # C books 0, which is not below 0
+    assert status_for(override(sunset={"lead_probability": 0.99})) != "lead"
+    assert status_for(override(sunset={"win_rate_probability": 0.9999})) != "sunset_candidate"
 
 
 def test_starved_ratio_threshold_moves_a_segment_into_or_out_of_starved():

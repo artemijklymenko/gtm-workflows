@@ -20,7 +20,9 @@ def test_headline_numbers_pinned(res):
     assert sum(c["label"] == "thin" for c in a["cells"].values()) == 11
     assert res["decision"]["rep_moves"] == 0
     assert res["result"]["changes"] == []                         # no relocation satisfies the constraints on its own
-    assert [s for s, r in res["scorecard"].items() if r["status"] == "sunset_candidate"] == ["HC_MM"]
+    assert [s for s, r in res["scorecard"].items() if r["status"] == "sunset_candidate"] == []      # no segment clears the calibrated bar
+    assert [s for s, r in res["scorecard"].items() if r["status"] == "lead"] == ["HC_MM"]            # the closest one is a lead, not acted on
+    assert res["cfg"]["sunset"]["win_rate_probability"] == 0.95
     assert "hire_proposed" not in res["capacity"]
     watch = [(w["cell"]["rep_id"], w["cell"]["segment_id"], w["call"]) for w in res["decision"]["watch"]]
     assert watch == [("R07", "RET_MM", "above")]                  # at the rule-chosen bar (95 percent) one cell is flagged
@@ -80,6 +82,20 @@ def loose_optional(res):
     return decision.optional_line(a, res["current"], res["result"], loose) or []
 
 
+def test_memo_with_an_optional_line_has_no_double_full_stop(res):
+    from segcov import assign
+    opt = loose_optional(res)
+    assert opt, "the fixture must produce an optional line"
+    blocked = assign.blocked_sentence(["break a constraint", "overload the segment"], res["cfg"])      # a sentence that already ends in a full stop
+    variants = [opt, [dict(o, blocked=blocked) for o in opt], [dict(o, blocked=None, relocation=None, candidates=[]) for o in opt]]
+    for v in variants:
+        memo = report.memo_md(dict(res, decision=dict(res["decision"], optional=v)))
+        assert "## Expected effect of the optional line" in memo
+        for bad in ("..", ". .", "  "):
+            assert bad not in memo.replace("...", ""), (bad, [l for l in memo.split("\n") if bad in l][:2])
+    assert report.sentences("One.", "Two", "", None, "Three..") == "One. Two. Three."
+
+
 def test_impact_sentence_explains_why_point_and_median_differ(res):
     o = loose_optional(res)[0]
     text = report.impact_explanation(res, o)
@@ -97,12 +113,22 @@ def test_heatmap_outlines_exactly_the_watch_list(res, tmp_path):
     assert set(out["outlined"]) == watch and watch
 
 
-def test_coverage_chart_shows_no_moves_and_only_the_sunset_segment_leaving(res, tmp_path):
+def test_coverage_chart_shows_no_moves_and_no_segment_leaving_when_none_clears_the_bar(res, tmp_path):
     out = charts.coverage_chart(res, str(tmp_path / "c.png"))
-    sunset = [s for s, r in res["scorecard"].items() if r["status"] == "sunset_candidate"]
-    assert out["leaving_segments"] == sunset
+    assert out["leaving_segments"] == [s for s, r in res["scorecard"].items() if r["status"] == "sunset_candidate"] == []
+    assert out["lead_segments"] == ["HC_MM"]
     assert res["decision"]["rep_moves"] == 0
-    assert out["slots"] == {"dropped": 1, "added": 1, "unchanged": out["slots"]["unchanged"]}
+    assert out["slots"] == {"dropped": 0, "added": 0, "unchanged": 20}
+    assert "0 dropped, 0 added, 20 unchanged" in out["note"]
+    # the chart's footnote states what is true: each of the three AEs covers three segments, so each keeps two after leaving
+    assert "needs another segment" not in out["note"] and "each of the 3 AEs who cover it covers 3 segments" in out["note"]
+
+
+def test_slots_are_computed_not_copied_from_dropped(res):
+    dec = res["decision"]
+    assert dec["slots"] == {"dropped": 0, "added": 0, "unchanged": 20}
+    hc = next(a for a in dec["segment_actions"] if a["segment_id"] == "HC_MM")
+    assert (hc["what_if"]["dropped"], hc["what_if"]["added"]) == (1, 0)
 
 
 def test_scorecard_values_sit_right_of_the_bars_and_weakest_segment_is_first_in_plot_order(res, tmp_path):
@@ -127,6 +153,44 @@ def test_generated_reports_have_no_100_or_0_percent_probability(res):
     text = report.memo_md(res)
     assert "| 100% |" not in text and "(100% to" not in text and "to 100%)" not in text
     assert "100% likely" not in text and " 0% likely" not in text
+
+
+PROB_AS_100_OR_0 = re.compile(r"(?<![\d.])(?:100|0)%")
+
+
+def drop_source_mix_table(text):
+    """The source-mix table prints shares of deals (0% to 100%), which are not probabilities."""
+    out, skip = [], False
+    for line in text.split("\n"):
+        if line.startswith("### Source mix and deal size"):
+            skip = True
+        elif skip and line.startswith("## "):
+            skip = False
+        if not skip:
+            out.append(line)
+    return "\n".join(out)
+
+
+def test_no_generated_report_prints_a_probability_as_100_or_0_percent(res):
+    texts = {"memo": report.memo_md(res), "tables": drop_source_mix_table(report.tables_md(res)), "shrinkage": report.shrinkage_note_md(res)}
+    for name in ("VALIDATION.md", "README.md", "DESIGN.md"):
+        with open(os.path.join(HERE, "..", name)) as f:
+            texts[name] = f.read()
+    for name, text in texts.items():
+        hits = [m.group(0) + " in: " + text[max(0, m.start() - 50):m.end() + 20].replace("\n", " ") for m in PROB_AS_100_OR_0.finditer(text)]
+        assert not hits, (name, hits[:3])
+
+
+def test_log_lines_and_reasons_use_the_display_rule_too():
+    from segcov import assign
+    cell = {"rep_id": "R1", "segment_id": "S", "closed": 30, "p_below": 0.0004, "p_above": 0.9996}
+    res_ = {"moves": [], "unresolved": []}
+    cfg = res_cfg()
+    out = assign.no_change_cells({"cells": {("R1", "S"): cell}}, {"R1": {"S"}}, res_, cfg)
+    assert out[0]["reason"] == "evidence not conclusive (P worse <1%, P better >99%)"
+    cell2 = dict(cell, p_below=0.9996, p_above=0.0004)
+    log = assign.propose_map({"cells": {("R1", "S"): cell2}}, {"R1": {"S"}}, {"R1": "M"}, set(), cfg)["log"]
+    assert ">99%" in log[0] and "100%" not in " ".join(log)
 
 
 def test_chance_sentence_says_when_the_list_is_not_distinguishable_from_chance(res):

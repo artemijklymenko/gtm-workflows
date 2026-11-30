@@ -8,28 +8,28 @@ Rule for reading the table: a model that says 'not enough evidence' for a true e
 
 | Planted | Pair | Win multiplier | Covered today | Closed | Won | Model shrunk rate | P in planted direction | Evidence | Model said (bar 95%) | Why | At an 80% bar | Point estimate direction |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| strong | Jonas Weiler in Logistics Mid-Market | 2.5 | yes | 32 | 6 | 21.1% vs other reps 17.5% | 70% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
-| strong | Lucia Ferrer in Field Services Mid-Market | 2.5 | yes | 18 | 5 | 19.7% vs other reps 8.3% | 92% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
-| strong | Mateusz Krol in Field Services SMB | 2.5 | yes | 28 | 8 | 21.5% vs other reps 17.5% | 72% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
-| strong | Sofie Dahl in Retail Mid-Market | 2.0 | yes | 23 | 9 | 24.4% vs other reps 4.2% | >99% | moderate | recovered |  | recovered | right |
-| strong | Niamh Gallagher in Field Services Mid-Market | 2.5 | yes | 18 | 2 | 12.3% vs other reps 13.3% | 41% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
-| strong | Pieter van Dalen in Logistics Enterprise | 2.5 | yes | 14 | 1 | 5.9% vs other reps 6.7% | 30% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
+| strong | Jonas Weiler in Logistics Mid-Market | 2.5 | yes | 32 | 6 | 19.8% vs other reps 16.4% | 68% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
+| strong | Lucia Ferrer in Field Services Mid-Market | 2.5 | yes | 18 | 5 | 19.5% vs other reps 8.2% | 92% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
+| strong | Mateusz Krol in Field Services SMB | 2.5 | yes | 28 | 8 | 22.9% vs other reps 18.6% | 72% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
+| strong | Sofie Dahl in Retail Mid-Market | 2.0 | yes | 23 | 9 | 24.7% vs other reps 4.2% | >99% | moderate | recovered |  | recovered | right |
+| strong | Niamh Gallagher in Field Services Mid-Market | 2.5 | yes | 18 | 2 | 12.2% vs other reps 13.2% | 40% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
+| strong | Pieter van Dalen in Logistics Enterprise | 2.5 | yes | 14 | 1 | 6.7% vs other reps 7.5% | 37% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
 | strong | Jonas Weiler in Field Services Mid-Market | 2.0 | no (overflow) | 9 | 2 | 15.7% vs other reps 11.6% | 65% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | right |
 | strong | Lucia Ferrer in Healthcare Mid-Market | 2.0 | no (overflow) | 0 | 0 | no deals | - | none | not enough evidence | thin (under 12 deals) | not enough evidence | - |
-| strong | Pieter van Dalen in Field Services SMB | 2.0 | no (overflow) | 5 | 2 | 21.8% vs other reps 19.8% | 57% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | right |
-| strong | Alina Rusu in Retail Mid-Market | 1.8 | no (overflow) | 9 | 0 | 11.1% vs other reps 17.7% | 19% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | wrong |
-| weak | Lucia Ferrer in Logistics Enterprise | 0.33 | yes | 7 | 1 | 6.5% vs other reps 5.4% | 60% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | wrong |
-| weak | Mateusz Krol in Field Services Mid-Market | 0.33 | yes | 19 | 0 | 7.5% vs other reps 16.9% | 93% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
-| weak | Sofie Dahl in Field Services SMB | 0.5 | yes | 30 | 6 | 22.3% vs other reps 21.3% | 41% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
-| weak | Niamh Gallagher in Logistics Mid-Market | 0.33 | yes | 24 | 3 | 15.1% vs other reps 20.0% | 73% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
-| weak | Hugo Lambert in Retail Mid-Market | 0.33 | yes | 15 | 0 | 9.8% vs other reps 19.6% | 90% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
-| weak | Mateusz Krol in Logistics Mid-Market | 0.33 | no (overflow) | 5 | 0 | 14.3% vs other reps 19.0% | 72% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | right |
+| strong | Pieter van Dalen in Field Services SMB | 2.0 | no (overflow) | 5 | 2 | 22.3% vs other reps 20.2% | 57% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | right |
+| strong | Alina Rusu in Retail Mid-Market | 1.8 | no (overflow) | 9 | 0 | 11.5% vs other reps 18.5% | 20% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | wrong |
+| weak | Lucia Ferrer in Logistics Enterprise | 0.33 | yes | 7 | 1 | 7.1% vs other reps 5.9% | 53% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | wrong |
+| weak | Mateusz Krol in Field Services Mid-Market | 0.33 | yes | 19 | 0 | 7.6% vs other reps 17.1% | 93% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
+| weak | Sofie Dahl in Field Services SMB | 0.5 | yes | 30 | 6 | 21.4% vs other reps 20.4% | 43% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
+| weak | Niamh Gallagher in Logistics Mid-Market | 0.33 | yes | 24 | 3 | 15.2% vs other reps 20.2% | 73% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
+| weak | Hugo Lambert in Retail Mid-Market | 0.33 | yes | 15 | 0 | 10.0% vs other reps 20.0% | 89% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
+| weak | Mateusz Krol in Logistics Mid-Market | 0.33 | no (overflow) | 5 | 0 | 14.2% vs other reps 19.0% | 72% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | right |
 
 ### Count
 
 At the stated bar (95%, 12 deals minimum), 16 planted pairs: **1 recovered, 15 not enough evidence, 0 wrong.**
 At an 80 percent bar: 4 recovered, 12 not enough evidence, 0 wrong. That bar is shown for comparison only: shuffled owners flag several cells per run at 80 percent (`PERFORMANCE_TABLES.md`, section 8b).
-The 95% bar was picked by the false-flag rule in `config.yaml` before this comparison was made, not by looking at the key.
+The 95% bar is set by a stated false-flag rule (`config.yaml`, `bar_selection`) that does not use the key. The key had already been read when the rule was introduced (CHANGELOG entry 7 reads it; entry 20 adds the bar rule and entry 22 the segment bar rule), so this is not a bar fixed in advance of the key. The rule moved the bar in the stricter direction, from 90 percent to 95 percent, which makes a recovery harder as well as a false flag. The segment bar (below) was introduced the same way and also moved stricter, from 80 percent to 95 percent.
 The shrunk point estimate sits on the correct side of the comparator rate in 10 of 15 pairs that have any deals. That is a direction, not a call: the model does not act on it.
 
 ### Cells on the watch list, checked against the key
@@ -44,7 +44,7 @@ Pooled as the key's tests do it: the 10 strong pairs won 35 of 156 (22.4%); the 
 
 ## Weak segment
 
-Healthcare Mid-Market is planted as the weak segment (base win rate 0.03, three AEs). **Recovered.** Scorecard status: sunset_candidate. 1 win in 28 closed deals, 94% probability of being below the rate its source mix predicts, 4% of company bookings per slot, 8.7% of deals created against 15% of slots. On the first three quarters its status was sunset_candidate. The rate its source mix predicts (14.7%) is itself an estimate, with a standard error of 1.7 points. Counting that uncertainty lowers the probability from 95% to 94%; the segment still clears the 80% test. The recommendation (cut back to two AEs, do not close) is a judgment call the key cannot grade.
+Healthcare Mid-Market is planted as the weak segment (base win rate 0.03, three AEs). **Not recovered at the stated bar, found as a lead.** Scorecard status: lead. 1 win in 28 closed deals, 94% probability of being below the rate its source mix predicts against a segment bar of 95%, 4% of company bookings per slot, 8.7% of deals created against 15% of slots. On the first three quarters its status was starved. The rate its source mix predicts (14.7%) is itself an estimate, with a standard error of 1.7 points. Counting that uncertainty lowers the probability from 95% to 94%. It does not clear the segment bar, which the shuffle test sets so that segments are rarely flagged by chance (`PERFORMANCE_TABLES.md`, section 8c). At the earlier, uncalibrated 80 percent test it would have been a candidate. The key plants this segment weak, so the stricter bar costs a recovery here; the model says 'not enough evidence' and keeps the segment as a lead, which is not a wrong answer. The recommendation is a judgment call the key cannot grade.
 
 ## The exchange the first build proposed, checked against the key
 

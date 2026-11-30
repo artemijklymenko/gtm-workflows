@@ -2,7 +2,7 @@
 import random
 from collections import defaultdict
 
-from . import cells as cells_mod
+from . import cells as cells_mod, scorecard
 from .stability import cell_call
 
 
@@ -112,3 +112,43 @@ def choose_bar(table, target, min_deals):
     ok = [r for r in rows if r["mean"] <= target]
     pick = min(ok, key=lambda r: r["bar"]) if ok else max(rows, key=lambda r: r["bar"])
     return {"bar": pick["bar"], "met": bool(ok), "target": target, "rows": rows}
+
+
+def shuffle_outcomes_within_source(closed, rng):
+    """Copy of the closed deals with outcomes permuted among deals of the same source, across segments. Each deal keeps its
+    segment and its source, and each source keeps its number of wins, so every segment's expected rate stays the rate its
+    source mix predicts and no segment effect is left. This is the null for the segment question."""
+    by_src = defaultdict(list)
+    for d in closed:
+        by_src[d["source"]].append(d)
+    out = []
+    for src, ds in by_src.items():
+        outcomes = [d["outcome"] for d in ds]
+        rng.shuffle(outcomes)
+        for d, o in zip(ds, outcomes):
+            nd = dict(d)
+            nd["outcome"] = o
+            out.append(nd)
+    return out
+
+
+def segment_bar_table(closed, cfg, candidates=None, runs=None, seeds=None, k=None):
+    """Average chance flags per run at each candidate bar for the segment test, from outcomes shuffled within source.
+    A chance flag is a segment whose probability of being below its mix-predicted rate reaches the bar. Same shape as bar_table
+    (keyed by (None, bar)) so choose_bar can read it."""
+    bs = cfg["segment_bar_selection"]
+    candidates = bs["candidates"] if candidates is None else candidates
+    runs = bs["runs"] if runs is None else runs
+    seeds = bs["seeds"] if seeds is None else seeds
+    k = cfg["evidence"]["shrinkage_k"] if k is None else k
+    means = {(None, b): [] for b in candidates}
+    for seed in seeds:
+        rng = random.Random(seed)
+        tot = {b: 0 for b in candidates}
+        for _ in range(runs):
+            tests = scorecard.segment_rate_tests(shuffle_outcomes_within_source(closed, rng), k)
+            for b in candidates:
+                tot[b] += sum(t["p_below"] >= b for t in tests.values())
+        for b in candidates:
+            means[(None, b)].append(tot[b] / runs)
+    return {"candidates": list(candidates), "seeds": list(seeds), "runs": runs, "means": means}

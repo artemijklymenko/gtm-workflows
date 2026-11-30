@@ -58,23 +58,35 @@ def average_won_size(closed):
 
 
 def score_cell(ds, seg, totals, company_rate, factors, ev, k, loo, adjust_mix):
-    """Step 3, the statistics of one cell: the comparator rate, mix-adjusted wins, the shrunk rate and its exact Beta posterior."""
+    """Step 3, the statistics of one cell: the comparator rate, mix-adjusted wins, the shrunk rate and its exact Beta posterior.
+    With adjust_mix both sides are put on the segment's average source mix: the rep's wins and the comparator's wins
+    (the other reps, or the whole segment) are each scaled to that mix. Without it neither side is adjusted."""
     n = len(ds)
     wins = sum(d["outcome"] == "won" for d in ds)
     f_cell = sum(factors[d["source"]] for d in ds)
-    ref_rate, expected = mix.reference_for_cell(totals[0][seg], totals[1][seg], totals[2][seg], n, wins, f_cell,
-                                                company_rate, ev["min_prior_rate"], loo)
-    adj = mix.mix_adjusted_wins(wins, n, expected, ref_rate) if adjust_mix else float(wins)
+    raw_ref_rate, expected = mix.reference_for_cell(totals[0][seg], totals[1][seg], totals[2][seg], n, wins, f_cell,
+                                                    company_rate, ev["min_prior_rate"], loo)
+    if loo:
+        n_ref, w_ref, f_ref = totals[0][seg] - n, totals[1][seg] - wins, totals[2][seg] - f_cell
+    else:
+        n_ref, w_ref, f_ref = totals[0][seg], totals[1][seg], totals[2][seg]
+    standard = totals[2][seg] / totals[0][seg]               # mean source factor of the whole segment
+    if adjust_mix:
+        adj = mix.at_standard_mix(wins, n, f_cell, standard)
+        w_ref_adj = min(mix.at_standard_mix(w_ref, n_ref, f_ref, standard), n_ref)
+        centre_rate = company_rate * standard                # the company rate at the segment's average mix
+    else:
+        adj, w_ref_adj, centre_rate = float(wins), float(w_ref), company_rate
+    ref_rate = max(w_ref_adj / n_ref, ev["min_prior_rate"]) if n_ref > 0 else max(company_rate, ev["min_prior_rate"])
     a, b = stats.posterior_params(adj, n, ref_rate, k)
     lo, hi = stats.credible_interval(a, b, ev["interval_level"])
-    n_ref, w_ref = (totals[0][seg] - n, totals[1][seg] - wins) if loo else (totals[0][seg], totals[1][seg])
     kc = ev["comparator_prior_weight"]
-    centre = min(max(company_rate, ev["min_prior_rate"]), 1 - ev["min_prior_rate"])
-    a_ref, b_ref = w_ref + kc * centre, (n_ref - w_ref) + kc * (1 - centre)
+    centre = min(max(centre_rate, ev["min_prior_rate"]), 1 - ev["min_prior_rate"])
+    a_ref, b_ref = w_ref_adj + kc * centre, (n_ref - w_ref_adj) + kc * (1 - centre)
     p_above = stats.prob_greater(a, b, a_ref, b_ref)           # both rates uncertain
-    return {"closed": n, "wins": wins, "raw_rate": wins / n if n else None, "segment_rate": ref_rate,
+    return {"closed": n, "wins": wins, "raw_rate": wins / n if n else None, "segment_rate": raw_ref_rate, "ref_rate_std": ref_rate,
             "comparator": "other reps" if loo else "whole segment", "expected_wins": expected, "adj_wins": adj,
-            "shrunk_adj_rate": stats.beta_mean_sd(a, b)[0], "ci_lo": lo, "ci_hi": hi,
+            "ref_adj_wins": w_ref_adj, "shrunk_adj_rate": stats.beta_mean_sd(a, b)[0], "ci_lo": lo, "ci_hi": hi,
             "p_above": p_above, "p_below": 1 - p_above, "p_above_fixed_ref": stats.prob_above(a, b, ref_rate),
             "ref_closed": n_ref, "ref_wins": w_ref, "post_a": a, "post_b": b,
             "label": stats.evidence_label(n, ev["label_strong_min_deals"], ev["label_moderate_min_deals"])}

@@ -24,8 +24,9 @@ watch:
   confirm_new_deals: 12          # fresh closed deals (after today) a flagged cell needs before it can be judged
 
 sunset:
-  win_rate_probability: 0.80     # P(segment rate below company rate)
-  bookings_per_slot_ratio: 0.60  # of company bookings per coverage slot
+  win_rate_probability: 0.95     # P(segment rate below the rate its source mix predicts); set by segment_bar_selection below (run.py checks it)
+  lead_probability: 0.90         # a segment between this and the bar is shown as a lead with its detail, never acted on
+  bookings_per_slot_ratio: 0.60  # of company bookings per coverage slot (second guard on a sunset candidate, not a trigger by itself)
   starved_pipeline_share_ratio: 0.70   # share of deals created / slot share below this = low pipeline
   alternative_inbound_sources: [inbound, partner]
 
@@ -52,6 +53,15 @@ bar_selection:                   # the evidence bar is chosen by this rule, not 
   seeds: [7, 8]                  # two seeds, to show the run-to-run spread; the rule uses their average
   # rule: the bar is the lowest candidate whose average flags per shuffled run (below plus above, at least min_deals_for_move
   # closed deals) is at most the maximum. If no candidate meets it, the strictest candidate is used and the memo says so.
+
+segment_bar_selection:           # the segment-level bar is chosen by this rule too (DESIGN amendment 14)
+  candidates: [0.80, 0.90, 0.95, 0.975]
+  max_chance_flags_per_run: 0.25 # shuffling outcomes within source flags at most this many segments per run (six segments, one test each)
+  runs: 400                      # shuffles per seed
+  seeds: [7, 8]
+  # shuffle: outcomes are permuted among closed deals of the same source, across segments. Each deal keeps its segment and source,
+  # so every segment's expected rate stays its mix-predicted rate and no segment effect is left. Chance flags are segments whose
+  # P(below the mix-predicted rate) reaches the candidate bar. The bookings guard is not part of the shuffle.
 
 null_test:
   runs: 400                      # owner shuffles within each segment

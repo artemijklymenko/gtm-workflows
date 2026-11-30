@@ -1,15 +1,18 @@
 """Charts as PNG. One message per chart, the title states the finding, restrained colourblind-safe palette.
 Money is written the way the memo writes it: 'EUR 69k', with a minus sign in front of a negative amount."""
 import os
+import textwrap
 
 import matplotlib
 
 matplotlib.use("Agg")
+from . import stats  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
 BLUE, ORANGE, VERMILLION, GREEN, GREY, DARK = "#0072B2", "#E69F00", "#D55E00", "#009E73", "#8A8A8A", "#222222"
+ORANGE_TEXT = "#9A6700"                      # darker orange for text on white
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False})
 
@@ -91,7 +94,7 @@ def scorecard_chart(res, path):
     company = next(iter(rows.values()))["company_bookings_per_slot"]
     top = max(max(r["bookings_per_slot"] for r in rows.values()), company)
     fig, ax = plt.subplots(figsize=(10, 4.4))
-    colours = [VERMILLION if rows[s]["status"] == "sunset_candidate" else BLUE for s in order]
+    colours = [VERMILLION if rows[s]["status"] == "sunset_candidate" else ORANGE if rows[s]["status"] == "lead" else BLUE for s in order]
     ax.barh([res["seg_names"][s] for s in order], [rows[s]["bookings_per_slot"] for s in order], color=colours, height=0.6)
     ax.axvline(company, color=DARK, lw=1, ls="--")
     ax.text(company + top * 0.01, len(order) - 0.3, f"company average {eur_k(company)}", fontsize=8, va="center", ha="left")
@@ -107,28 +110,41 @@ def scorecard_chart(res, path):
         ax.text(1.27, i, f"{r['win_rate']:.0%} ({r['wins']} of {r['closed']})", transform=trans, va="center", fontsize=8.5)
     ax.set_xlabel("New-business bookings per coverage slot, last 12 months (EUR, annual recurring)")
     cands = [s for s in order if rows[s]["status"] == "sunset_candidate"]
-    title = (f"{res['seg_names'][cands[0]]} books {eur_k(rows[cands[0]]['bookings_per_slot'])} per slot, "
-             f"{rows[cands[0]]['bookings_ratio']:.0%} of the company figure, from {rows[cands[0]]['won_deals']} won deal") if cands \
-        else "No segment fails both the win-rate and the bookings test"
+    leads = [s for s in order if rows[s]["status"] == "lead"]
+    bar = res["cfg"]["sunset"]["win_rate_probability"]
+    if cands:
+        title = (f"{res['seg_names'][cands[0]]} books {eur_k(rows[cands[0]]['bookings_per_slot'])} per slot, "
+                 f"{rows[cands[0]]['bookings_ratio']:.0%} of the company figure, from {rows[cands[0]]['won_deals']} won deal")
+    elif leads:
+        r0 = rows[leads[0]]
+        title = f"No segment clears the {100 * bar:g}% bar; {res['seg_names'][leads[0]]} is closest ({stats.prob_text(r0['p_below_company'])})"
+    else:
+        title = f"No segment clears the {100 * bar:g}% bar"
     ax.set_title(title, loc="left", fontsize=12, weight="bold")
+    if leads:
+        ax.legend(handles=[Rectangle((0, 0), 1, 1, fc=ORANGE, label="lead: under the segment bar, no cut recommended"),
+                           Rectangle((0, 0), 1, 1, fc=BLUE, label="no finding")], loc="lower right", frameon=False, fontsize=8)
     save(fig, path)
     return {"order": order, "label_x_axes_fraction": 1.02}
 
 
 def coverage_chart(res, path):
-    """The default recommendation: no rep moves; one segment goes from three AEs to two, and managers choose who."""
+    """The default recommendation: no rep moves. A segment that clears the bar goes down to the minimum number of AEs (managers choose who);
+    a segment that is only a lead is marked and nothing changes for it."""
     segs = sorted(res["scorecard"])
     aes = sorted(res["current"])
     cur = res["current"]
     dec = res["decision"]
-    leaving = {act["segment_id"]: act for act in dec["segment_actions"]}
-    targets = {s: g for act in dec["segment_actions"] for s, g in act["capacity_targets"]}
+    acts = {a["segment_id"]: a for a in dec["segment_actions"] if a["acts"]}
+    leads = {a["segment_id"]: a for a in dec["segment_actions"] if not a["acts"]}
+    targets = {s: g for a in acts.values() for s, g in a["capacity_targets"]}
+    bar = res["cfg"]["sunset"]["win_rate_probability"]
     fig, ax = plt.subplots(figsize=(10, 5.4))
     for i, ae in enumerate(aes):
         for j, s in enumerate(segs):
             if s not in cur[ae]:
                 ax.add_patch(Rectangle((j + 0.1, i + 0.1), 0.8, 0.8, fc="#F4F4F4", ec="none"))
-            elif s in leaving:
+            elif s in acts:
                 ax.add_patch(Rectangle((j + 0.1, i + 0.1), 0.8, 0.8, fc="white", ec=VERMILLION, lw=2.2, ls=(0, (4, 2))))
                 ax.text(j + 0.5, i + 0.5, "one of\nthree leaves", ha="center", va="center", color=VERMILLION, fontsize=8, weight="bold")
             else:
@@ -138,8 +154,11 @@ def coverage_chart(res, path):
     ax.set_xticks([j + 0.5 for j in range(len(segs))])
     ax.set_xticklabels([segment_label(res, s) for s in segs], fontsize=8)
     for j, s in enumerate(segs):
-        if s in leaving:
-            ax.text(j + 0.5, -0.1, f"{leaving[s]['from_aes']} AEs now,\n{leaving[s]['to_aes']} recommended", ha="center", va="bottom", fontsize=8, color=VERMILLION, weight="bold")
+        if s in acts:
+            ax.text(j + 0.5, -0.1, f"{acts[s]['from_aes']} AEs now,\n{acts[s]['to_aes']} recommended", ha="center", va="bottom", fontsize=8, color=VERMILLION, weight="bold")
+        elif s in leads:
+            p = res["scorecard"][s]["p_below_company"]
+            ax.text(j + 0.5, -0.1, f"lead, no cut:\n{stats.prob_text(p)} against {100 * bar:g}%", ha="center", va="bottom", fontsize=8, color=ORANGE_TEXT, weight="bold")
         elif s in targets:
             ax.text(j + 0.5, -0.1, f"largest capacity gap\n{targets[s]:+.2f} AE", ha="center", va="bottom", fontsize=8, color="#555555")
     ax.set_yticks([i + 0.5 for i in range(len(aes))])
@@ -148,15 +167,29 @@ def coverage_chart(res, path):
     for sp in ax.spines.values():
         sp.set_visible(False)
     sl = dec["slots"]
-    ax.set_title("No rep moves this cycle; " + "; ".join(f"{res['seg_names'][s]} goes from {a_['from_aes']} AEs to {a_['to_aes']}" for s, a_ in leaving.items()),
-                 loc="left", fontsize=12, weight="bold", pad=34)
-    handles = [Rectangle((0, 0), 1, 1, fc=BLUE, alpha=0.55, label="covers the segment today, unchanged"),
-               Rectangle((0, 0), 1, 1, fc="white", ec=VERMILLION, ls=(0, (4, 2)), lw=2, label="one of these AEs leaves; managers choose which")]
+    title = "No rep moves this cycle; " + ("; ".join(f"{res['seg_names'][s]} goes from {a_['from_aes']} AEs to {a_['to_aes']}" for s, a_ in acts.items()) if acts else "no segment is cut")
+    ax.set_title(title, loc="left", fontsize=12, weight="bold", pad=34)
+    handles = [Rectangle((0, 0), 1, 1, fc=BLUE, alpha=0.55, label="covers the segment today, unchanged")]
+    if acts:
+        handles.append(Rectangle((0, 0), 1, 1, fc="white", ec=VERMILLION, ls=(0, (4, 2)), lw=2, label="one of these AEs leaves; managers choose which"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=2, frameon=False, fontsize=8)
-    fig.text(0.01, -0.1, f"Slots: {sl['dropped']} dropped, {sl['added']} added, {sl['unchanged']} unchanged. The AE who leaves needs another segment to keep two; "
-             "where that is, and where the freed capacity goes (the two segments with the largest capacity gap are marked), is a manager decision.", fontsize=8, color="#555555")
+    note = f"Slots: {sl['dropped']} dropped, {sl['added']} added, {sl['unchanged']} unchanged. "
+    for s, a_ in {**leads, **acts}.items():
+        eff = a_["what_if"]
+        counts = sorted({len(cur[x]) for x in eff["covering"]})
+        if eff["added"] == 0:
+            keep = (f"each of the {len(eff['covering'])} AEs who cover it covers {counts[0]} segments" if len(counts) == 1
+                    else f"the {len(eff['covering'])} AEs who cover it cover {counts[0]} to {counts[-1]} segments")
+            note += (f"{res['seg_names'][s]}{'' if a_['acts'] else ' (if it were cut)'}: {eff['dropped']} slot dropped, none added, because {keep}, "
+                     "so whoever leaves keeps at least two. ")
+        else:
+            note += (f"{res['seg_names'][s]}{'' if a_['acts'] else ' (if it were cut)'}: {eff['dropped']} dropped and at least {eff['added']} added, "
+                     "because an AE with no spare segment would need another one. ")
+    if acts:
+        note += "Where the freed capacity goes (the two segments with the largest capacity gap are marked) is a manager decision."
+    fig.text(0.01, -0.1, textwrap.fill(note, 150), fontsize=8, color="#555555", va="top")
     save(fig, path)
-    return {"leaving_segments": sorted(leaving), "slots": sl}
+    return {"leaving_segments": sorted(acts), "lead_segments": sorted(leads), "slots": sl, "note": note}
 
 
 def impact_chart(res, path):

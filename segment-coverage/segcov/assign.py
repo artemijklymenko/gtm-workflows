@@ -2,6 +2,8 @@
 import copy
 from collections import defaultdict
 
+from . import stats
+
 
 def check_constraints(coverage, manager_of, largest, cfg):
     """Return a list of constraint violations (empty when the map is valid).
@@ -89,7 +91,7 @@ def swap_in_best_replacement(cell, proposed, candidates, ok, log):
         if not ok(trial):
             log.append(f"Step 3: {new_ae} into {seg} blocked.")
             continue
-        log.append(f"Step 3: {ae} out of {seg}, {new_ae} in (direct evidence, P better {prob:.0%}).")
+        log.append(f"Step 3: {ae} out of {seg}, {new_ae} in (direct evidence, P better {stats.prob_text(prob)}).")
         return trial, {"segment_id": seg, "drop": cell, "add_ae": new_ae, "add_probability": prob, "add_cell": new_cell}
     return None, None
 
@@ -128,13 +130,13 @@ def propose_map(analysis, current, manager_of, largest, cfg, load_ok=None):
     moves, unresolved, log = [], [], []
     drops = drop_candidates(analysis, current, cfg)
     log.append("Step 1: %d covered cells clear the drop bar: %s" % (
-        len(drops), ", ".join(f"{c['rep_id']}/{c['segment_id']} (P worse {c['p_below']:.0%})" for c in drops) or "none"))
+        len(drops), ", ".join(f"{c['rep_id']}/{c['segment_id']} (P worse {stats.prob_text(c['p_below'])})" for c in drops) or "none"))
     ok = lambda trial: is_valid(trial, current, manager_of, largest, cfg, load_ok)
     for cell in drops:
         ae, seg = cell["rep_id"], cell["segment_id"]
         cands = add_candidates(analysis, proposed, seg, cfg)
         log.append(f"Step 2: {ae}/{seg}: {len(cands)} replacement(s) with direct evidence clear the bar: " +
-                   (", ".join(f"{a} ({p:.0%})" for p, a, _ in cands) or "none"))
+                   (", ".join(f"{a} ({stats.prob_text(p)})" for p, a, _ in cands) or "none"))
         trial, move = swap_in_best_replacement(cell, proposed, cands, ok, log)
         if trial is not None:
             proposed = trial
@@ -168,6 +170,6 @@ def no_change_cells(analysis, current, result, cfg):
         elif c["closed"] < ev["min_deals_for_move"]:
             reason = "evidence too thin (%d closed deals, bar is %d)" % (c["closed"], ev["min_deals_for_move"])
         else:
-            reason = "evidence not conclusive (P worse %.0f%%, P better %.0f%%)" % (100 * c["p_below"], 100 * c["p_above"])
+            reason = "evidence not conclusive (P worse %s, P better %s)" % (stats.prob_text(c["p_below"]), stats.prob_text(c["p_above"]))
         out.append({"cell": c, "reason": reason})
     return out

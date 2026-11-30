@@ -26,7 +26,7 @@ def without_colleague(tables, cfg, cell, call):
             continue
         p = probability_for(other, call)
         if worst is None or p < worst["probability"]:
-            worst = {"colleague": col, "probability": p, "reference_rate": other["segment_rate"],
+            worst = {"colleague": col, "probability": p, "reference_rate": other["ref_rate_std"],
                      "still_flagged": cell_call(other, cfg) == call}
     return worst
 

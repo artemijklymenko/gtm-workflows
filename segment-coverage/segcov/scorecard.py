@@ -1,7 +1,7 @@
 """Segment scorecard, sunset candidates and costed alternatives."""
 from collections import defaultdict
 
-from . import stats
+from . import mix, stats
 from .load import deals_in_scope
 
 
@@ -28,6 +28,25 @@ def mix_expected_sd(seg_deals, closed):
         rate = w / n
         var += share * share * rate * (1 - rate) / n
     return var ** 0.5
+
+
+def segment_rate_tests(closed, k, company=None, factors=None):
+    """The segment-level win-rate test, one entry per segment: the rate the segment's source mix predicts (company rate x source
+    factors of its deals), its uncertainty, and P(the segment's true rate is below it). The segment's own wins are shrunk toward the
+    predicted rate with strength k. Used by the scorecard and, on shuffled outcomes, by the segment bar selection."""
+    company = mix.win_rate(closed) if company is None else company
+    factors = mix.source_factors(closed) if factors is None else factors
+    out = {}
+    for s in sorted({d["segment_id"] for d in closed}):
+        seg_deals = [d for d in closed if d["segment_id"] == s]
+        wins = sum(d["outcome"] == "won" for d in seg_deals)
+        expected = company * sum(factors[d["source"]] for d in seg_deals) / len(seg_deals)
+        a, b = stats.posterior_params(wins, len(seg_deals), expected, k)
+        sd = mix_expected_sd(seg_deals, closed)
+        out[s] = {"closed": len(seg_deals), "wins": wins, "mix_expected": expected, "mix_expected_sd": sd,
+                  "p_below": 1 - stats.prob_greater(a, b, *stats.beta_from_mean_sd(expected, sd)),
+                  "p_below_fixed": 1 - stats.prob_above(a, b, expected)}
+    return out
 
 
 def segment_scorecard(analysis, tables, cfg, coverage):
@@ -68,14 +87,11 @@ def segment_scorecard(analysis, tables, cfg, coverage):
     total_book = sum(book.values())
     company_bps = total_book / total_slots
 
+    tests = segment_rate_tests(closed, k, company, analysis["source_factors"])
     rows = {}
     for s, info in analysis["segments"].items():
-        seg_deals = [d for d in closed if d["segment_id"] == s]
-        mix_expected = company * sum(analysis["source_factors"][d["source"]] for d in seg_deals) / len(seg_deals)
-        a, b = stats.posterior_params(info["wins"], info["closed"], mix_expected, k)
-        p_below_fixed = 1 - stats.prob_above(a, b, mix_expected)
-        mix_sd = mix_expected_sd(seg_deals, closed)
-        p_below = 1 - stats.prob_greater(a, b, *stats.beta_from_mean_sd(mix_expected, mix_sd))
+        mix_expected, mix_sd = tests[s]["mix_expected"], tests[s]["mix_expected_sd"]
+        p_below, p_below_fixed = tests[s]["p_below"], tests[s]["p_below_fixed"]
         n_slots = slots.get(s, 0)
         bps = book[s] / n_slots if n_slots else 0.0
         ratio = bps / company_bps if company_bps else 0.0
@@ -85,14 +101,19 @@ def segment_scorecard(analysis, tables, cfg, coverage):
         count_share = pipe_n[s] / total_pipe_n if total_pipe_n else 0.0
         count_ratio = count_share / slot_share if slot_share else 0.0
         low_rate = p_below >= sun["win_rate_probability"]
+        lead = p_below >= sun["lead_probability"]
         low_bookings = ratio < sun["bookings_per_slot_ratio"]
         low_pipe = count_ratio < sun["starved_pipeline_share_ratio"]
+        # Bookings per slot reflect deal size as much as skill, so it is never a trigger by itself: it is a second guard on a
+        # segment that already fails the win-rate test, and a description everywhere else.
         if low_rate and low_bookings:
             status = "sunset_candidate"
-        elif low_pipe and not low_rate:
+        elif low_rate:
+            status = "watch"                  # fails the win-rate test, bookings per slot are not low
+        elif lead:
+            status = "lead"                   # close to the bar: shown with its detail, never acted on
+        elif low_pipe:
             status = "starved"
-        elif low_rate or low_bookings:
-            status = "watch"
         else:
             status = "keep"
         rows[s] = {

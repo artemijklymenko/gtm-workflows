@@ -10,6 +10,18 @@ def posterior_params(adj_wins, n, segment_rate, k):
     return a, b
 
 
+def prob_text(x, digits=0):
+    """A probability as text. Never 100% or 0%: values above 0.99 show as '>99%' and values below 0.01 as '<1%'.
+    One function for every report, chart and log line, so the display rule is applied everywhere."""
+    if x is None:
+        return "-"
+    if x > 0.99:
+        return ">99%"
+    if x < 0.01:
+        return "<1%"
+    return f"{100 * x:.{digits}f}%"
+
+
 def beta_mean_sd(a, b):
     """Mean and standard deviation of a Beta(a, b)."""
     mean = a / (a + b)

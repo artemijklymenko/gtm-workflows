@@ -91,7 +91,7 @@ def replacement_impact(analysis, current, cell, cfg):
     proposed = {a: set(s) for a, s in current.items()}
     proposed[ae].discard(seg)
     proposed[stand_in] = {seg}
-    p, k = cell["segment_rate"], analysis["k"]
+    p, k = cell["ref_rate_std"], analysis["k"]
     cells = dict(analysis["cells"])
     cells[(stand_in, seg)] = {"post_a": k * p, "post_b": k * (1 - p)}
     return impact_estimate(dict(analysis, cells=cells), current, proposed, cfg)

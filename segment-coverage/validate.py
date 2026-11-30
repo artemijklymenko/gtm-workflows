@@ -63,14 +63,14 @@ def main():
             tally80[res_80] += 1
             right_dir = None
             if c and n:
-                right_dir = (c["shrunk_adj_rate"] > c["segment_rate"]) == (expected == "above")
+                right_dir = (c["shrunk_adj_rate"] > c["ref_rate_std"]) == (expected == "above")
                 direction[0] += right_dir
                 direction[1] += 1
             why = ""
             if res_o == "not enough evidence":
                 why = "thin (under 12 deals)" if n < cfg["evidence"]["min_deals_for_move"] else "12+ deals, probability under the bar"
             rows.append([kind, f"{names[ae]} in {seg[s]}", f"{mult}", "yes" if covered else "no (overflow)", n, wins,
-                         f"{pct(c['shrunk_adj_rate'])} vs other reps {pct(c['segment_rate'])}" if c else "no deals",
+                         f"{pct(c['shrunk_adj_rate'])} vs other reps {pct(c['ref_rate_std'])}" if c else "no deals",
                          ppct(c["p_above"] if expected == "above" else c["p_below"]) if c else "-",
                          c["label"] if c else "none", res_o, why, res_80,
                          "right" if right_dir else ("wrong" if right_dir is False else "-")])
@@ -92,7 +92,11 @@ def main():
           f"{tally['not enough evidence']} not enough evidence, {tally['WRONG']} wrong.**",
           f"At an 80 percent bar: {tally80['recovered']} recovered, {tally80['not enough evidence']} not enough evidence, {tally80['WRONG']} wrong. "
           "That bar is shown for comparison only: shuffled owners flag several cells per run at 80 percent (`PERFORMANCE_TABLES.md`, section 8b).",
-          f"The {pct(cfg['evidence']['bar_probability'], 0)} bar was picked by the false-flag rule in `config.yaml` before this comparison was made, not by looking at the key.",
+          f"The {pct(cfg['evidence']['bar_probability'], 0)} bar is set by a stated false-flag rule (`config.yaml`, `bar_selection`) that does not use the key. "
+          "The key had already been read when the rule was introduced (CHANGELOG entry 7 reads it; entry 20 adds the bar rule and entry 22 the segment bar rule), so this is not a bar fixed in advance of the key. "
+          "The rule moved the bar in the stricter direction, from 90 percent to 95 percent, which makes a recovery harder as well as a false flag. "
+          "The segment bar (below) was introduced the same way and also moved stricter, from 80 percent to "
+          f"{round(100 * cfg['sunset']['win_rate_probability'])} percent.",
           f"The shrunk point estimate sits on the correct side of the comparator rate in {direction[0]} of {direction[1]} pairs that have any deals. "
           "That is a direction, not a call: the model does not act on it.", ""]
     L += ["### Cells on the watch list, checked against the key", ""]
@@ -111,13 +115,20 @@ def main():
     L += ["## Weak segment", ""]
     sc = res["scorecard"]["HC_MM"]
     held = res["stability"]["status"]["HC_MM"][0]
+    bar_s = cfg["sunset"]["win_rate_probability"]
+    verdict = {"sunset_candidate": "Recovered", "lead": "Not recovered at the stated bar, found as a lead"}.get(sc["status"], "Not recovered")
     L += [f"Healthcare Mid-Market is planted as the weak segment (base win rate 0.03, three AEs). "
-          f"**{'Recovered' if sc['status'] == 'sunset_candidate' else 'Not recovered'}.** Scorecard status: {sc['status']}. {sc['wins']} win in {sc['closed']} closed deals, "
-          f"{ppct(sc['p_below_company'])} probability of being below the rate its source mix predicts, {pct(sc['bookings_ratio'], 0)} of company bookings per slot, "
+          f"**{verdict}.** Scorecard status: {sc['status']}. {sc['wins']} win in {sc['closed']} closed deals, "
+          f"{ppct(sc['p_below_company'])} probability of being below the rate its source mix predicts against a segment bar of {round(100 * bar_s, 1):g}%, "
+          f"{pct(sc['bookings_ratio'], 0)} of company bookings per slot, "
           f"{pct(sc['deal_share'], 1)} of deals created against {pct(sc['slot_share'], 0)} of slots. On the first three quarters its status was {held}. "
           f"The rate its source mix predicts ({pct(sc['mix_expected_rate'])}) is itself an estimate, with a standard error of {100 * sc['mix_expected_sd']:.1f} points. "
-          f"Counting that uncertainty lowers the probability from {ppct(sc['p_below_fixed_expected'])} to {ppct(sc['p_below_company'])}; the segment still clears the {pct(res['cfg']['sunset']['win_rate_probability'], 0)} test. "
-          "The recommendation (cut back to two AEs, do not close) is a judgment call the key cannot grade.", ""]
+          f"Counting that uncertainty lowers the probability from {ppct(sc['p_below_fixed_expected'])} to {ppct(sc['p_below_company'])}. "
+          + ("It clears the segment bar. " if sc["status"] == "sunset_candidate" else
+             "It does not clear the segment bar, which the shuffle test sets so that segments are rarely flagged by chance (`PERFORMANCE_TABLES.md`, section 8c). "
+             "At the earlier, uncalibrated 80 percent test it would have been a candidate. The key plants this segment weak, so the stricter bar costs a recovery here; "
+             "the model says 'not enough evidence' and keeps the segment as a lead, which is not a wrong answer. ")
+          + "The recommendation is a judgment call the key cannot grade.", ""]
     ae_out, seg_out = OLD_EXCHANGE["out"]
     ae_in, seg_in = OLD_EXCHANGE["in"]
     ae_h, seg_h = OLD_EXCHANGE["handed"]

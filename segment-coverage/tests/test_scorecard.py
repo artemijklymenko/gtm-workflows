@@ -7,6 +7,7 @@ import os
 from test_stats import _numeric_cdf
 
 CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
+CFG80 = cells.with_overrides(CFG, sunset={"win_rate_probability": 0.80})     # these fixtures pin the old 0.80 segment bar explicitly
 
 
 def fixture():
@@ -23,7 +24,7 @@ def test_scorecard_statuses_hand_computed():
     t = fixture()
     a = cells.analyse(t, CFG, k=15)
     cov = load.current_map(t["reps"])
-    rows = scorecard.segment_scorecard(a, t, CFG, cov)
+    rows = scorecard.segment_scorecard(a, t, CFG80, cov)
     assert a["company_rate"] == pytest.approx(9 / 50)
     assert rows["A"]["slots"] == rows["B"]["slots"] == rows["C"]["slots"] == 2
     assert rows["A"]["bookings_per_slot"] == pytest.approx(300)
@@ -34,7 +35,19 @@ def test_scorecard_statuses_hand_computed():
     assert 0.5 < rows["C"]["p_below_company"] < rows["C"]["p_below_fixed_expected"]
     assert rows["A"]["status"] == "keep"
     assert rows["B"]["status"] == "starved"
-    assert rows["C"]["status"] == "sunset_candidate"
+    assert rows["C"]["status"] == "sunset_candidate"          # at a segment bar of 0.80 (P about 0.93)
+    # at the committed bar (0.95) the same segment is a lead: close, shown in detail, never acted on
+    assert scorecard.segment_scorecard(a, t, CFG, cov)["C"]["status"] == "lead"
+
+
+def test_bookings_per_slot_alone_never_makes_a_segment_watch_or_a_candidate():
+    t = fixture()
+    a = cells.analyse(t, CFG, k=15)
+    cov = load.current_map(t["reps"])
+    # segment A books the least per slot of nothing here; force the ratio test to fire for every segment
+    rows = scorecard.segment_scorecard(a, t, cells.with_overrides(CFG, sunset={"bookings_per_slot_ratio": 100.0, "win_rate_probability": 0.80}), cov)
+    assert rows["A"]["bookings_ratio"] < 100 and rows["A"]["status"] == "keep"        # low bookings, rate not low: no status
+    assert rows["C"]["status"] == "sunset_candidate"                                   # low rate and low bookings: candidate
 
 
 def test_alternatives_costed_from_what_covering_aes_booked():
@@ -84,11 +97,18 @@ def test_regression_committed_data_scorecard():
     t = load.load_tables(CFG["data_dir_abs"])
     a = cells.analyse(t, CFG)
     rows = scorecard.segment_scorecard(a, t, CFG, load.current_map(t["reps"]))
-    assert [s for s, r in rows.items() if r["status"] == "sunset_candidate"] == ["HC_MM"]
+    # at the calibrated segment bar (0.95) nothing is a sunset candidate; Healthcare Mid-Market (0.94) is a lead
+    assert [s for s, r in rows.items() if r["status"] == "sunset_candidate"] == []
+    assert [s for s, r in rows.items() if r["status"] == "lead"] == ["HC_MM"]
+    assert 0.90 < rows["HC_MM"]["p_below_company"] < CFG["sunset"]["win_rate_probability"]
     assert rows["HC_MM"]["wins"] == 1 and rows["HC_MM"]["closed"] == 28
-    # Logistics Enterprise: low win rate and large deals. With the predicted rate treated as an estimate its probability of
-    # being below that rate is 0.797, just under the 0.80 test, so it is no longer on the watch status.
+    # at the old 0.80 bar it is a candidate
+    rows80 = scorecard.segment_scorecard(a, t, CFG80, load.current_map(t["reps"]))
+    assert [s for s, r in rows80.items() if r["status"] == "sunset_candidate"] == ["HC_MM"]
+    # Logistics Enterprise: low win rate and large deals. Its probability of being below the predicted rate is 0.797, under even 0.80.
     assert rows["LOG_ENT"]["status"] == "keep" and 0.75 < rows["LOG_ENT"]["p_below_company"] < 0.80
+    # Field Services SMB and Retail Mid-Market book little per slot (small deals) but win at or above their mix-predicted rate: no status
+    assert rows["FS_SMB"]["status"] == "keep" and rows["RET_MM"]["status"] == "keep" and rows["FS_SMB"]["bookings_ratio"] < 0.6
     assert sum(r["slots"] for r in rows.values()) == 20
 
 

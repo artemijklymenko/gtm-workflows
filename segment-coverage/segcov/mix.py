@@ -66,3 +66,13 @@ def reference_for_cell(seg_n, seg_w, seg_f, n, w, f, fallback_rate, floor, leave
     rate = w_ref / n_ref if n_ref > 0 else fallback_rate
     expected = w_ref * f / f_ref if f_ref > 0 else 0.0
     return max(rate, floor), expected
+
+
+def at_standard_mix(wins, n, factor_sum, standard):
+    """Wins that a group of n deals would have had at the standard mix, where 'standard' is the mean source factor
+    of the mix everything is put on. The group's own mean factor is factor_sum / n.
+    Unchanged when the group is empty or its factor sum is 0. Used for both sides of a comparison, so a rep and the
+    other reps are put on the same footing (the segment's average source mix)."""
+    if n <= 0 or factor_sum <= 0:
+        return float(wins)
+    return wins * standard / (factor_sum / n)

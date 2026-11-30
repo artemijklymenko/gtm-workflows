@@ -91,28 +91,48 @@ def capacity_targets(capacity_view, top=2):
     return sorted(short, key=lambda x: -x[1])[:top]
 
 
+def cut_effect(current, segment, cfg):
+    """What cutting a segment to the minimum would do to slots, counted from today's map.
+    dropped = slots above the minimum. An AE who leaves must still cover the minimum number of segments, so a slot is
+    added only when fewer AEs than the dropped slots have a spare segment (cover more than the minimum). Which AE leaves
+    stays a manager decision; this is the least that has to be added."""
+    c = cfg["constraints"]
+    covering = sorted(ae for ae, segs in current.items() if segment in segs)
+    to_aes = min(c["min_aes_per_segment"], len(covering))
+    dropped = len(covering) - to_aes
+    spare = [ae for ae in covering if len(current[ae]) > c["min_segments_per_ae"]]
+    return {"from_aes": len(covering), "to_aes": to_aes, "dropped": dropped, "added": max(0, dropped - len(spare)),
+            "spare_aes": spare, "covering": covering}
+
+
 def segment_actions(scorecard, current, cfg, closed, capacity_view):
-    """Segment-level action: a sunset candidate goes from its AEs to the minimum a kept segment needs.
+    """Segment-level findings. A sunset candidate goes from its AEs to the minimum a kept segment needs. A lead (close to the
+    bar, not over it) is listed with the same evidence and a what-if, and nothing changes for it.
     Carries the evidence on 'bad segment or starved segment': conversion by source, loss reasons, who won,
     and the open pipeline weighted by a win-rate range."""
     out = []
-    floor = cfg["constraints"]["min_aes_per_segment"]
     by_source = scorecard_mod.company_rate_by_source(closed)
     company_losses = scorecard_mod.loss_reasons(closed)
     for s, r in scorecard.items():
-        if r["status"] != "sunset_candidate":
+        if r["status"] not in ("sunset_candidate", "lead"):
             continue
         src = scorecard_mod.source_breakdown(closed, s, by_source)
         anomaly = max(src, key=lambda x: x["expected"] - x["wins"])
         won = [{"rep_id": d["owner_ae_id"], "amount": d["amount_eur"], "source": d["source"],
                 "covers": s in current.get(d["owner_ae_id"], set())}
                for d in closed if d["segment_id"] == s and d["outcome"] == "won"]
-        out.append({"segment_id": s, "from_aes": r["slots"], "to_aes": min(floor, r["slots"]),
-                    "dropped": max(0, r["slots"] - floor), "sources": src, "anomaly": anomaly,
+        eff = cut_effect(current, s, cfg)
+        act = r["status"] == "sunset_candidate"
+        out.append({"segment_id": s, "status": r["status"], "acts": act, "from_aes": r["slots"],
+                    "to_aes": eff["to_aes"] if act else r["slots"], "cut_to_aes": eff["to_aes"],
+                    "dropped": eff["dropped"] if act else 0, "added": eff["added"] if act else 0,
+                    "what_if": eff, "sources": src, "anomaly": anomaly,
                     "loss_reasons": scorecard_mod.loss_reasons(closed, s), "company_loss_reasons": company_losses,
                     "won": won, "open_deals": r["open_deals"], "open_pipeline": r["open_pipeline"],
                     "open_weighted": scorecard_mod.weighted_open_pipeline(r, (r["win_rate"], r["mix_expected_rate"])),
-                    "capacity_targets": capacity_targets(capacity_view)})
+                    "capacity_targets": capacity_targets(capacity_view),
+                    "deals_per_quarter": sum(d["segment_id"] == s for d in closed) / window_quarters(cfg),
+                    "more_deals": cfg["watch"]["confirm_new_deals"]})
     return out
 
 
@@ -121,6 +141,7 @@ def build(analysis, current, result, scorecard, cfg, capacity_view):
     actions = segment_actions(scorecard, current, cfg, analysis["closed"], capacity_view)
     total = sum(len(v) for v in current.values())
     dropped = sum(a["dropped"] for a in actions)
+    added = sum(a["added"] for a in actions)
     return {"rep_moves": 0, "watch": watch_list(analysis, current, cfg), "optional": optional_line(analysis, current, result, cfg),
             "segment_actions": actions, "slots_total": total,
-            "slots": slot_arithmetic(dropped, dropped, total)}
+            "slots": slot_arithmetic(dropped, added, total)}

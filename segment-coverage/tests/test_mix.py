@@ -60,3 +60,29 @@ def test_reference_for_cell_floor_and_empty_rest_of_segment():
 def test_source_factors_with_no_wins_at_all_are_neutral():
     none = [mk(f"x{n}", "S", "inbound" if n % 2 else "outbound_sdr", False) for n in range(6)]
     assert mix.source_factors(none) == {"inbound": 1.0, "outbound_sdr": 1.0}
+
+
+def test_both_sides_of_a_comparison_are_put_on_the_same_mix():
+    """The rep is inbound-heavy, the other reps outbound-heavy. Both are scaled to the segment's average mix, so the ratio of
+    their adjusted rates is the same as the ratio of their rates at a common mix, and without the adjustment neither side moves."""
+    import os
+    from fixtures import history_for, make_deal, rep
+    from segcov import cells, load
+    cfg = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
+    ds = [make_deal(f"i{n}", "R1", "S", "won" if n < 4 else "lost", source="inbound") for n in range(10)]            # R1: inbound only, 4 of 10
+    ds += [make_deal(f"j{n}", "R2", "S", "won" if n < 4 else "lost", source="inbound") for n in range(10)]           # R2: 4 of 10 inbound
+    ds += [make_deal(f"o{n}", "R2", "S", "won" if n < 1 else "lost", source="outbound_sdr") for n in range(10)]       # and 1 of 10 outbound
+    t = {"deals": ds, "history": history_for(ds), "snapshots": [], "reps": [rep("R1", ["S"]), rep("R2", ["S"])], "segments": [], "accounts": []}
+    adj = cells.analyse(t, cfg, k=15)["cells"][("R1", "S")]
+    raw = cells.analyse(t, cfg, k=15, adjust_mix=False)["cells"][("R1", "S")]
+    f = mix.source_factors([d for d in ds])
+    standard = (20 * f["inbound"] + 10 * f["outbound_sdr"]) / 30                   # mean factor of the whole segment
+    assert adj["adj_wins"] == pytest.approx(4 * standard / f["inbound"])
+    # the other reps (R2 alone) are scaled to the same standard: 5 wins at their own mean factor
+    own = (10 * f["inbound"] + 10 * f["outbound_sdr"]) / 20
+    assert adj["ref_adj_wins"] == pytest.approx(5 * standard / own)
+    assert adj["ref_rate_std"] == pytest.approx(adj["ref_adj_wins"] / 20)
+    # neither side adjusted without the adjustment
+    assert raw["adj_wins"] == 4.0 and raw["ref_adj_wins"] == 5.0 and raw["ref_rate_std"] == pytest.approx(5 / 20)
+    # the point comparison (ratio of the two rates) does not depend on which common mix is chosen
+    assert (adj["adj_wins"] / 10) / adj["ref_rate_std"] == pytest.approx((4 / 10 / f["inbound"]) / (5 / 20 / own))
