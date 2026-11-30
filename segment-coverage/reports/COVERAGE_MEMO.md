@@ -10,7 +10,9 @@ For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months t
 4. **No removal-side flag,** so there is no optional line for managers.
 5. **No hiring call.** The data cannot support one (see Hiring below).
 
-One year of data supports a finding about a segment. It does not support a finding about a person.
+One year of data points to one segment and to no individual. Even the segment evidence stops just short of the bar set in advance.
+
+**JUDGMENT CALL, not a model finding.** What the rule says: Healthcare Mid-Market is 94% likely to be below its predicted rate, under the 95% bar, so the model does not recommend cutting it from 3 AEs to 2. What a VP could still decide: make that cut anyway. It is defensible because it is cheap and reversible, and an evidence bar should depend on what it costs to be wrong, while the model uses one bar for everything. Facts from the run: the 3 AEs who cover it won 0 of 25 closed deals; the segment's one win went to an AE who does not cover it; deals created are 8.7% of the total against 15% of slots; 24 open deals are worth about EUR 21,000 to EUR 86,000 weighted, and open deals finish with their owners. Moving a person or closing the segment is not cheap or reversible. A lower bar for a cheap, reversible step is a legitimate choice, but a person has to make it and write it down; it is not in the model. What would settle it: about 12 new closed deals in the segment, about 2 quarters at 7 closed a quarter. In the meantime watch inbound conversion (inbound won 0 of 14 where about 3 were expected) and loss reasons ('No decision' 41% of lost deals against 30% for the company). The model does not make this call.
 
 An earlier version of this model proposed an exchange between two AEs. That exchange came from the rule structure and its constraints, not from the data, and it is withdrawn.
 
@@ -79,7 +81,7 @@ The capacity table is descriptive. Capacity is calibrated on each AE's own open-
 
 ## Open decisions
 
-1. Whether to cut Healthcare Mid-Market to 2 AEs now, although it is under the segment bar, or wait for the new deals.
+1. Judgment call, made by a person and not by the model: whether to cut Healthcare Mid-Market to 2 AEs now, although it is under the segment bar, or wait for the new deals (see the recommendation).
 2. The evidence bars (rep level and segment level, both set by a false-flag rule), the shrinkage strength and the leave-one-out comparator.
 3. Whether a rep-level record should ever count as evidence (it is not used now).
 4. Which constraints to relax, if any, and what would settle each watch cell (about 12 more closed deals).

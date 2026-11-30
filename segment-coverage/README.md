@@ -4,8 +4,8 @@
 
 This model helps a VP Sales and a CEO decide which account executives (AEs) cover which segments, and which segments are not earning their coverage.
 It pulls every rate toward its segment average and recommends a change only when the evidence clears a stated bar.
-On the synthetic data the default is no rep moves and no segment is cut this cycle. One segment, Healthcare Mid-Market, is a lead: it is 94 percent likely to be below the rate its source mix predicts, and the bar set by a shuffle test is 95 percent.
-One year of data supports no rep-level finding: the watch list holds one cell, and shuffled owners produce a flag about as often.
+On the synthetic data the model recommends no rep move and no segment cut this cycle. One segment, Healthcare Mid-Market, is a lead: it is 94 percent likely to be below the rate its source mix predicts, and the bar set by a shuffle test is 95 percent.
+One year of data points to one segment and to no individual. Even the segment evidence stops just short of the bar set in advance. The watch list holds one cell, and shuffled owners produce a flag about as often. What remains is a judgment call for a person, described below; the model does not make it.
 
 ## Status
 
@@ -63,13 +63,15 @@ Only 4 of 27 cells rest on 25 or more closed deals. In the heatmap, colour is th
 ## Recommendation
 
 1. No rep moves this cycle. 1 cell is flagged and it is a lead only.
-2. No segment is cut. Healthcare Mid-Market is a lead: it won 1 of 28 closed deals (3.6 percent, against 14.7 percent expected from its deal mix). The chance it is below that rate is 94 percent, counting the uncertainty in the expected rate, and the calibrated segment bar is 95 percent. A cut to 2 AEs would be 1 slot dropped and none added (each of its three AEs covers three segments, so each keeps two after leaving).
+2. The model does not recommend cutting any segment. Healthcare Mid-Market is a lead: it won 1 of 28 closed deals (3.6 percent, against 14.7 percent expected from its deal mix). The chance it is below that rate is 94 percent, counting the uncertainty in the expected rate, and the calibrated segment bar is 95 percent. A cut to 2 AEs would be 1 slot dropped and none added (each of its three AEs covers three segments, so each keeps two after leaving).
 3. Watch list: Sofie Dahl in Retail Mid-Market (9 of 23, above the other reps, more than 99 percent, still flagged without any one colleague).
 4. Check each quarter with a light re-run; make a judgment only once enough new closed deals exist: about 12 for the Dahl cell (about 3 quarters) and about 12 in Healthcare Mid-Market (about 2 quarters).
 5. No removal-side flag, so no optional line for managers.
 6. No hiring call. The capacity view is descriptive.
 
 Shuffling owners at random flags 0.2 cells per run with this rule; the real data shows 1. A shuffle flags at least that many in 20 percent of runs, so the list is not distinguishable from chance and is shown only as things to watch.
+
+JUDGMENT CALL, separate from the model's findings. The rule says the segment evidence (94 percent) is under the bar (95 percent), so the model does not recommend the cut. A VP could still reduce Healthcare Mid-Market from 3 AEs to 2, and that is defensible: an evidence bar should depend on what it costs to be wrong, and the model uses one bar for everything. The step is cheap and reversible. The three covering AEs won 0 of 25 closed deals; the segment's one win went to an AE who does not cover it; deals created are 8.7 percent of the total against 15 percent of slots; the 24 open deals are worth about EUR 21,000 to EUR 86,000 weighted and finish with their owners. Moving a person or closing the segment is not cheap or reversible. A lower bar for a cheap, reversible step is a legitimate choice, but a person must make it and write it down; it is not in the model. What would settle it: about 12 new closed deals in the segment (about 2 quarters). Meanwhile watch inbound conversion (0 of 14 where about 3 were expected) and loss reasons. The model does not make this call.
 
 The earlier recommendation, a cut of Healthcare Mid-Market from 3 AEs to 2, rested on a segment test of 80 percent that had never been checked against chance, while the rep-level bar had. With the segment test calibrated the same way (outcomes shuffled within source, at most 0.25 chance flags per run), the segment clears 94 percent against a bar of 95 percent. The finding does not hold at the calibrated bar. The model's evidence still points the same way (low win rate, thin pipeline, many "no decision" losses), so it stays a lead and the cut is an open decision.
 
@@ -87,7 +89,8 @@ The change log has the full list. The main findings:
 - "No hire" was built into the calibration: capacity is each AE's own 75th percentile load in the same year, so loads sit near 1 by construction. The hiring call is removed.
 - The first bar flagged noise: at an 80 percent bar, at least one flag in 95 percent of shuffles on the first comparison.
 - Safeguards now: shuffled owners flag 0.07 cells below and 0.15 above per run (observed 0 and 1), and the full rule proposes a slot change in none of 400 shuffles (observed: none).
-- The segment test had no such calibration. A shuffle of outcomes within source (each deal keeps its segment and source, so every segment's expected rate stays its mix-predicted rate) flags 0.94, 0.32, 0.08 and 0.02 segments per run at 80, 90, 95 and 97.5 percent. At the target of 0.25 the rule picks 95 percent. Healthcare Mid-Market (94 percent) misses it. Logistics Enterprise (80 percent) is not close.
+- The segment test had no such calibration. Calibrating it the same way as the rep test removed the model's only action. What remains is a judgment call, made by a person (the VP), and the memo says so.
+- (Details.) The segment test had no such calibration. A shuffle of outcomes within source (each deal keeps its segment and source, so every segment's expected rate stays its mix-predicted rate) flags 0.94, 0.32, 0.08 and 0.02 segments per run at 80, 90, 95 and 97.5 percent. At the target of 0.25 the rule picks 95 percent. Healthcare Mid-Market (94 percent) misses it. Logistics Enterprise (80 percent) is not close.
 - The rep side of each comparison used mix-adjusted wins and the comparator side raw wins. Both sides now use the segment's average source mix. The watch list did not change, the rep-level chance flags per run moved by 0.1 or less (3.7, 0.9, 0.2 and 0.06), the validation scorecard did not change, and the sensitivity counts moved (below).
 - The shrinkage strength is not pinned down. The likelihood scan over k peaks at 10 and fits 5 to 20 against the other reps. Against the whole segment it is flat from 10 upward.
 - Sensitivity. 72 settings (shrinkage 5 to 60, false-flag target 0.25, 0.5 and 1.0, minimum deals 10 to 16, with and without leave-one-out). Every cell flagged in at least one setting: Sofie Dahl in Retail Mid-Market 72, Mateusz Krol in Field Services Mid-Market 26, Lucia Ferrer in Field Services Mid-Market 9, Hugo Lambert in Retail Mid-Market 7, Alina Rusu in Healthcare Mid-Market 1. Any slot change appears in 1 of 72 (Rusu out of Healthcare Mid-Market, with the whole-segment comparator, k = 30 and an 80 percent bar).
@@ -106,7 +109,7 @@ The change log has the full list. The main findings:
 
 ## Tests
 
-153 tests, pytest, in `tests/`.
+154 tests, pytest, in `tests/`.
 
 - Unit tests on small hand-made fixtures with hand-computed values: Beta probabilities, the mix adjustment, leave-one-out, the scorecard, each constraint, assignment, capacity, impact, the null test.
 - Config tests: each setting (evidence bar, shrinkage, minimum deals, comparator) is changed on a fixture and the output must move.

@@ -219,3 +219,13 @@ def test_a_blocked_removal_is_explained_in_full_sentences():
 def res_cfg():
     from segcov import load
     return load.load_config(os.path.join(HERE, "..", "config.yaml"))
+
+
+def test_memo_labels_the_judgment_call_and_does_not_say_a_segment_finding_exists(res):
+    memo = report.memo_md(res)
+    assert "supports a finding about a segment" not in memo
+    assert "points to one segment and to no individual" in memo
+    assert "JUDGMENT CALL, not a model finding" in memo and "The model does not make this call." in memo
+    assert memo.index("JUDGMENT CALL") < memo.index("## Watch list")
+    rec = memo.split("## Recommendation")[1].split("## Watch list")[0]
+    assert len([l for l in rec.split("\n") if l[:3] in ("1. ", "2. ", "3. ", "4. ", "5. ")]) == 5

@@ -481,6 +481,44 @@ def optional_bullet(res, o):
         "Effect of a replacement is in the next section", cands, reloc)
 
 
+def one_year_sentence(res):
+    """What one year of data supports, stated for the current result."""
+    acts = [a_ for a_ in res["decision"]["segment_actions"] if a_["acts"]]
+    leads = [a_ for a_ in res["decision"]["segment_actions"] if not a_["acts"]]
+    if acts:
+        return "One year of data supports a finding about a segment. It does not support a finding about a person."
+    if leads:
+        return ("One year of data points to one segment and to no individual. Even the segment evidence stops just short of the bar set in advance.")
+    return "One year of data supports no finding about a segment or about a person."
+
+
+def judgment_call(res, act):
+    """A clearly labelled judgment call for a lead segment: separate from the model's findings, made by a person."""
+    cfg, sc, s = res["cfg"], res["scorecard"], act["segment_id"]
+    r, name = sc[s], res["seg_names"][s]
+    cover = [c for c in res["analysis"]["cells"].values() if c["segment_id"] == s and c["covers_now"]]
+    cover_closed, cover_wins = sum(c["closed"] for c in cover), sum(c["wins"] for c in cover)
+    n_off = sum(1 for x in act["won"] if not x["covers"])
+    lo, hi = act["open_weighted"]
+    inb = next((x for x in act["sources"] if x["source"] == "inbound"), None)
+    lr, cl = act["loss_reasons"], act["company_loss_reasons"]
+    tot_s, tot_c = sum(lr.values()), sum(cl.values())
+    quarters = math.ceil(act["more_deals"] / act["deals_per_quarter"])
+    return (f"**JUDGMENT CALL, not a model finding.** What the rule says: {name} is {ppct(r['p_below_company'])} likely to be below its predicted rate, "
+            f"under the {bar_text(cfg['sunset']['win_rate_probability'])} bar, so the model does not recommend cutting it from {act['from_aes']} AEs to {act['cut_to_aes']}. "
+            f"What a VP could still decide: make that cut anyway. It is defensible because it is cheap and reversible, and an evidence bar should depend on what it costs to be wrong, "
+            f"while the model uses one bar for everything. Facts from the run: the {len(cover)} AEs who cover it won {cover_wins} of {cover_closed} closed deals; "
+            + ("the segment's one win went to an AE who does not cover it; " if r["won_deals"] == 1 and n_off == 1 else f"{n_off} of the segment's {r['won_deals']} wins went to AEs who do not cover it; ") +
+            f"deals created are {pct(r['deal_share'], 1)} of the total against {pct(r['slot_share'], 0)} of slots; "
+            f"{act['open_deals']} open deals are worth about {approx(lo)} to {approx(hi)} weighted, and open deals finish with their owners. "
+            f"Moving a person or closing the segment is not cheap or reversible. A lower bar for a cheap, reversible step is a legitimate choice, "
+            f"but a person has to make it and write it down; it is not in the model. "
+            f"What would settle it: about {act['more_deals']} new closed deals in the segment, about {quarters} quarters at {act['deals_per_quarter']:.0f} closed a quarter. "
+            f"In the meantime watch inbound conversion (inbound won {inb['wins']} of {inb['closed']} where about {inb['expected']:.0f} were expected) and loss reasons "
+            f"('No decision' {pct(lr.get('No decision', 0) / tot_s, 0)} of lost deals against {pct(cl.get('No decision', 0) / tot_c, 0)} for the company). "
+            "The model does not make this call.")
+
+
 def memo_md(res):
     """COVERAGE_MEMO.md: recommendation first."""
     cfg, a, sc = res["cfg"], res["analysis"], res["scorecard"]
@@ -523,8 +561,9 @@ def memo_md(res):
         L.append(f"{n}. **No removal-side flag,** so there is no optional line for managers.")
     n += 1
     L.append(f"{n}. **No hiring call.** The data cannot support one (see Hiring below).")
-    L += ["", "One year of data supports a finding about a segment. It does not support a finding about a person." if nw <= 1 else "", "",
-          "An earlier version of this model proposed an exchange between two AEs. That exchange came from the rule structure and its constraints, not from the data, and it is withdrawn."]
+    L += ["", one_year_sentence(res), ""]
+    L += [judgment_call(res, a_) for a_ in dec["segment_actions"] if not a_["acts"]]
+    L += ["", "An earlier version of this model proposed an exchange between two AEs. That exchange came from the rule structure and its constraints, not from the data, and it is withdrawn."]
     L += ["", "## Watch list", "", table(WATCH_HEADERS, watch_rows(res)), "",
           chance_sentence(res), "",
           "Probability: the chance that the person's true win rate is above (or below) the other reps' true win rate, counting the uncertainty in both. "
@@ -641,7 +680,7 @@ def memo_md(res):
     for a_ in cuts:
         od.append(f"Which AE leaves {res['seg_names'][a_['segment_id']]}, and where the freed capacity goes.")
     for a_ in leads:
-        od.append(f"Whether to cut {res['seg_names'][a_['segment_id']]} to {a_['cut_to_aes']} AEs now, although it is under the segment bar, or wait for the new deals.")
+        od.append(f"Judgment call, made by a person and not by the model: whether to cut {res['seg_names'][a_['segment_id']]} to {a_['cut_to_aes']} AEs now, although it is under the segment bar, or wait for the new deals (see the recommendation).")
     if dec["optional"]:
         od.append("Whether to act on the optional line at all.")
     od += ["The evidence bars (rep level and segment level, both set by a false-flag rule), the shrinkage strength and the leave-one-out comparator.",
