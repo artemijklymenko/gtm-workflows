@@ -18,7 +18,7 @@ def main():
     chart_dir = out / "charts"
     chart_dir.mkdir(parents=True, exist_ok=True)
     rows = charts.pick_heatmap_rows(R["scores"], R["customers"], R["cfg"]["heatmap"], R["cfg"]["as_of_month"])
-    cb = R["backtest"]["by_lead"][1]["composite_events"]
+    cb = R["backtest"]["by_lead"][1]["composite"]["events"]
     title = (f"In this data, {cb['red']} of {cb['n_observed']} customers that left or downgraded "
              f"were red the month before")
     charts.health_heatmap(R["scores"], R["customers"], R["accounts"], rows, R["months"],
@@ -32,7 +32,7 @@ def main():
     print(f"Customers scored: {len(R['scores'])}, months: {len(R['months'])}")
     print(f"At-risk list as of {R['cfg']['as_of_date']}: {len(R['at_risk'])} customers")
     print(f"Backtest: {len(bt['events'])} events, {len(bt['renewals'])} renewals; "
-          f"red 1/2/3 months before: " + ", ".join(f"{bt['by_lead'][k]['composite_events']['red']}/{bt['by_lead'][k]['composite_events']['n_observed']}" for k in (1, 2, 3)))
+          f"red 1/2/3 months before: " + ", ".join(f"{bt['by_lead'][k]['composite']['events']['red']}/{bt['by_lead'][k]['composite']['events']['n_observed']}" for k in (1, 2, 3)))
     print(f"Solutions ranked: {len(R['rollup'])}; requests ranked: {len(R['eligible'])} of {len(R['requests'])}")
     print(f"Wrote {out / 'HEALTH_REPORT.md'} and {out / 'SOLUTION_PRIORITY.md'}")
 

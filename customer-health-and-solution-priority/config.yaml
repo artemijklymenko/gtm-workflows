@@ -34,6 +34,8 @@ backtest:
   event_lead_months: [1, 2, 3]
   first_red_lookback_months: 6
   sensitivity_cuts: [[60, 40], [65, 45], [70, 55], [75, 60]]   # (green_min, amber_min) pairs shown in the sensitivity table
+  bootstrap_rounds: 1000         # resamples of customers for the AUC interval
+  bootstrap_seed: 0
   flagged_bands: [amber, red]    # looser test: amber or red counts as "flagged"
 
 priority:

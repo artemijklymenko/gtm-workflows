@@ -28,14 +28,18 @@ def test_current_bands(R):
 
 def test_backtest_headlines(R):
     bt = R["backtest"]
+    ev = lambda k, m: bt["by_lead"][k][m]["events"]
     assert (len(bt["events"]), len(bt["renewals"])) == (15, 16)
-    assert [bt["by_lead"][k]["composite_events"]["red"] for k in (1, 2, 3)] == [15, 12, 9]
-    assert [bt["by_lead"][k]["composite_events"]["n_observed"] for k in (1, 2, 3)] == [15, 14, 13]
-    assert [bt["by_lead"][k]["baseline_events"]["red"] for k in (1, 2, 3)] == [14, 10, 4]
-    assert bt["by_lead"][1]["composite_renewed"]["red"] == 1
-    assert bt["lead_composite"]["median_lead"] == 3
-    assert bt["auc"]["composite"] == pytest.approx(0.955, abs=0.005)
-    assert bt["auc"]["baseline"] == pytest.approx(0.896, abs=0.005)
+    assert [ev(k, "composite")["red"] for k in (1, 2, 3)] == [15, 12, 9]
+    assert [ev(k, "composite")["n_observed"] for k in (1, 2, 3)] == [15, 14, 13]
+    assert [ev(k, "usage")["red"] for k in (1, 2, 3)] == [14, 10, 3]
+    assert [ev(k, "usage_trend")["red"] for k in (1, 2, 3)] == [15, 14, 6]
+    assert bt["by_lead"][1]["composite"]["renewed"]["red"] == 1
+    assert bt["methods"]["composite"]["lead"]["median_lead"] == 3
+    assert bt["auc"]["composite"][0] == pytest.approx(0.955, abs=0.005)
+    assert bt["auc"]["usage"][0] == pytest.approx(0.896, abs=0.005)
+    assert bt["auc"]["usage_trend"][0] == pytest.approx(0.939, abs=0.005)
+    assert bt["auc"]["diff"][1] < 0 < bt["auc"]["diff"][2]   # interval includes zero: no proven AUC edge
 
 
 def test_priority_headlines(R):

@@ -98,31 +98,23 @@ These 25 customers are in their first 3 months, or have too little data. They ge
 
 Test on 15 customers that churned or downgraded and 16 that renewed. For each, the band is read 1, 2 and 3 months before the event month using only data up to that month. Events early in the data window have fewer than 3 months of history, or were too new to score a month before, so the count differs by row.
 
-| When | Composite: red (hit) | Composite: amber or red | Baseline: red | Renewed, composite: red (false alarm) | Renewed, composite: amber or red | Renewed, baseline: red |
-|---|---|---|---|---|---|---|
-| 1 month(s) before | 15 of 15 (100%) | 15 of 15 (100%) | 14 of 15 (93%) | 1 of 15 (7%) | 4 of 15 (27%) | 1 of 15 (7%) |
-| 2 month(s) before | 12 of 14 (86%) | 14 of 14 (100%) | 10 of 14 (71%) | 2 of 15 (13%) | 2 of 15 (13%) | 1 of 15 (7%) |
-| 3 month(s) before | 9 of 13 (69%) | 11 of 13 (85%) | 4 of 13 (31%) | 1 of 13 (8%) | 2 of 13 (15%) | 1 of 13 (8%) |
+| When | Method | Events: red (hit) | Events: amber or red | Renewed: red (false alarm) | Renewed: amber or red |
+|---|---|---|---|---|---|
+| 1 month(s) before | Composite score | 15 of 15 (100%) | 15 of 15 (100%) | 1 of 15 (7%) | 4 of 15 (27%) |
+| 1 month(s) before | Usage share alone | 14 of 15 (93%) | 15 of 15 (100%) | 1 of 15 (7%) | 4 of 15 (27%) |
+| 1 month(s) before | Usage share plus trend | 15 of 15 (100%) | 15 of 15 (100%) | 1 of 15 (7%) | 5 of 15 (33%) |
+| 2 month(s) before | Composite score | 12 of 14 (86%) | 14 of 14 (100%) | 2 of 15 (13%) | 2 of 15 (13%) |
+| 2 month(s) before | Usage share alone | 10 of 14 (71%) | 14 of 14 (100%) | 1 of 15 (7%) | 4 of 15 (27%) |
+| 2 month(s) before | Usage share plus trend | 14 of 14 (100%) | 14 of 14 (100%) | 1 of 15 (7%) | 4 of 15 (27%) |
+| 3 month(s) before | Composite score | 9 of 13 (69%) | 11 of 13 (85%) | 1 of 13 (8%) | 2 of 13 (15%) |
+| 3 month(s) before | Usage share alone | 3 of 13 (23%) | 7 of 13 (54%) | 1 of 13 (8%) | 3 of 13 (23%) |
+| 3 month(s) before | Usage share plus trend | 6 of 13 (46%) | 12 of 13 (92%) | 2 of 13 (15%) | 3 of 13 (23%) |
 
-- Lead time: the composite was red at some point in the 6 months before the event for 15 of 15 events, first red a median of 3 months ahead (mean 2.7). The baseline managed 14 of 15, median 2.0.
-- Baseline: usage share alone, with onboarding handled the same way and cut points chosen to raise as many red and amber months as the composite (red below 60% usage, amber below 65%).
-- Ranking quality (AUC, 0.5 is chance, 1.0 is perfect): composite 0.95, baseline 0.90.
+- Fair comparison: the two baselines are matched to the composite on alert volume, on the same rows (customer-months that have a band). Their cut points use only months up to the month being scored, so they have no lookahead. A no-lookahead cut cannot match the composite exactly in every month, so the realised red counts are: composite 99 of 673 customer-months, usage alone 97, usage plus trend 106.
+- Lead time, red at some point in the 6 months before the event: composite score: red at some point for 15 of 15, median first red 3 months ahead, usage share alone: red at some point for 14 of 15, median first red 2 months ahead, usage share plus trend: red at some point for 15 of 15, median first red 2 months ahead.
+- Ranking quality (AUC, 0.5 is chance, 1.0 is perfect), with a 95% bootstrap interval that resamples customers: composite score 0.95 (0.93 to 0.98); usage share alone 0.90 (0.84 to 0.95); usage share plus trend 0.94 (0.90 to 0.97).
 
-What a CSM team would face. A hit rate says nothing about how many alerts it takes to get the hits:
-
-| Alert volume and outcome | Value |
-|---|---|
-| Red customers per month (average, highest) | 8.2, 18 |
-| New reds per month (average, highest) | 2.6, 8 |
-| Customers ever red | 26 of 131 |
-| ... of those, ended in a churn or downgrade | 15 |
-| ... of those, renewed | 2 |
-| ... of those, still open (no renewal date passed yet) | 9 |
-| Red customer-months followed by a churn or downgrade within 3 months | 36 of 99 (36%) |
-
-Red counts include customers in their last months before leaving. New reds exclude the first month of the data, where every red would count as new.
-
-Does the composite earn its complexity? Yes, for early warning. One month ahead the two are close (100% against 93% red), because usage has already collapsed by then. Three months ahead the composite catches 69% against 31% for usage share alone, at the same number of alarms. AUC is 0.95 against 0.90.
+Does the composite earn its complexity? The fairer baseline, usage share plus trend, ties or beats the composite at one and two months (15 against 15 of 15, and 14 against 12 of 14). At three months the composite's edge is 3 customers (9 against 6 of 13), on a very small sample. The AUC difference between the composite and usage plus trend is +0.016, with a 95% interval of -0.001 to +0.036, which includes zero. On this data the composite's value is earlier warning at three months, coming from late invoices and executive silence, which move before usage does. That rests on a few customers. A team short on time could start with usage plus trend and add the other components later.
 
 Caveats. This is 15 events and 16 renewals, so one customer moves a rate by 6 to 7 points. 14 of the 15 churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see CHANGELOG.md), so neither is a clean out-of-sample choice.
 

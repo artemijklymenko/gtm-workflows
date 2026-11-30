@@ -2,7 +2,7 @@
 import statistics
 from collections import Counter
 
-from . import atrisk, priority
+from . import atrisk, backtest, priority
 
 
 def eur(v):
@@ -61,25 +61,32 @@ def silent_facts(R):
     return out, big
 
 
+METHOD_NAMES = {"composite": "Composite score", "usage": "Usage share alone", "usage_trend": "Usage share plus trend"}
+
+
 def verdict(bt):
-    """Plain statement on whether the composite earns its complexity, from the backtest numbers."""
-    c, b = bt["by_lead"], bt["auc"]
-    lines = []
-    for k in (1, 2, 3):
-        ce, be = c[k]["composite_events"], c[k]["baseline_events"]
-        lines.append((k, ce["red_rate"], be["red_rate"]))
-    gain3 = lines[2][1] - lines[2][2]
-    gain1 = lines[0][1] - lines[0][2]
-    if gain3 >= 0.15:
-        text = (f"Yes, for early warning. One month ahead the two are close ({pct(lines[0][1])} against {pct(lines[0][2])} red), "
-                f"because usage has already collapsed by then. Three months ahead the composite catches {pct(lines[2][1])} "
-                f"against {pct(lines[2][2])} for usage share alone, at the same number of alarms. "
-                f"AUC is {b['composite']:.2f} against {b['baseline']:.2f}.")
+    """What the three-way comparison supports, written from the numbers of this run."""
+    red = {k: {m: bt["by_lead"][k][m]["events"]["red"] for m in backtest.METHODS} for k in (1, 2, 3)}
+    n = {k: bt["by_lead"][k]["composite"]["events"]["n_observed"] for k in (1, 2, 3)}
+    best = {k: max(red[k]["usage"], red[k]["usage_trend"]) for k in (1, 2, 3)}
+    gain = {k: red[k]["composite"] - best[k] for k in (1, 2, 3)}
+    d, lo, hi = bt["auc"]["diff"]
+    parts = []
+    if gain[1] <= 0 and gain[2] <= 0:
+        parts.append("The fairer baseline, usage share plus trend, ties or beats the composite at one and two months "
+                     f"({red[1]['usage_trend']} against {red[1]['composite']} of {n[1]}, and {red[2]['usage_trend']} against {red[2]['composite']} of {n[2]}).")
     else:
-        text = (f"Not clearly. Three months ahead the composite catches {pct(lines[2][1])} against {pct(lines[2][2])} for usage share "
-                f"alone (difference {gain3:+.0%}), and one month ahead {pct(lines[0][1])} against {pct(lines[0][2])}. "
-                f"AUC is {b['composite']:.2f} against {b['baseline']:.2f}. With this few events the extra components are not proven.")
-    return text
+        parts.append(f"At one and two months the composite is ahead of the best baseline by {gain[1]} and {gain[2]} customers.")
+    if gain[3] > 0:
+        parts.append(f"At three months the composite's edge is {gain[3]} customers ({red[3]['composite']} against {best[3]} of {n[3]}), on a very small sample.")
+    else:
+        parts.append(f"At three months the composite does not beat the best baseline ({red[3]['composite']} against {best[3]} of {n[3]}).")
+    parts.append(f"The AUC difference between the composite and usage plus trend is {d:+.3f}, with a 95% interval of {lo:+.3f} to {hi:+.3f}"
+                 + (", which includes zero." if lo <= 0 <= hi else ", which excludes zero."))
+    if gain[3] > 0 and gain[1] <= 0 and gain[2] <= 0:
+        parts.append("On this data the composite's value is earlier warning at three months, coming from late invoices and executive silence, which move before usage does. "
+                     "That rests on a few customers. A team short on time could start with usage plus trend and add the other components later.")
+    return " ".join(parts)
 
 
 def easier_than_real(bt):
@@ -162,7 +169,7 @@ def health_report(R, chart_dir="charts"):
     L.append(f"- Only {n_open} of them are open alerts with a renewal still ahead. {n_dg} already downgraded and {n_rn} renewed and are red again.")
     big_risk = [r for r in at_risk if r["arr_eur"] >= 25000 and r["status"] == atrisk.OPEN]
     L.append(f"- {len(big_risk)} open alerts are above EUR 25,000: " + ", ".join(f"{r['name']} ({eur(r['arr_eur'])})" for r in big_risk[:6]) + ".")
-    L.append(f"- Backtest: {ev and bt['lead_composite']['events_with_red']} of {bt['lead_composite']['events_with_history']} customers that churned or downgraded had been red at some point in the six months before, a median of {bt['lead_composite']['median_lead']:.0f} months ahead. Sample is small and the data is easy, see the caveats.\n")
+    L.append(f"- Backtest: {bt['methods']['composite']['lead']['events_with_red']} of {bt['methods']['composite']['lead']['events_with_history']} customers that churned or downgraded had been red at some point in the six months before, a median of {bt['methods']['composite']['lead']['median_lead']:.0f} months ahead. Sample is small and the data is easy, see the caveats.\n")
     L.append("## The heatmap\n")
     L.append(f"![Health heatmap]({chart_dir}/health_heatmap.png)\n")
     L.append("Each row is a customer, each column a month. Letters repeat the colour so the chart works without colour vision. Grey means no data: not yet a customer, or already gone. `*` marks a silent decline flag.\n")
@@ -213,17 +220,20 @@ def health_report(R, chart_dir="charts"):
              f"Events early in the data window have fewer than 3 months of history, or were too new to score a month before, so the count differs by row.\n")
     rows = []
     for k in (1, 2, 3):
-        d = bt["by_lead"][k]
-        ce, be, cr, br = d["composite_events"], d["baseline_events"], d["composite_renewed"], d["baseline_renewed"]
-        rows.append((f"{k} month(s) before", f"{ce['red']} of {ce['n_observed']} ({pct(ce['red_rate'])})", f"{ce['flagged']} of {ce['n_observed']} ({pct(ce['flagged_rate'])})",
-                     f"{be['red']} of {be['n_observed']} ({pct(be['red_rate'])})", f"{cr['red']} of {cr['n_observed']} ({pct(cr['red_rate'])})",
-                     f"{cr['flagged']} of {cr['n_observed']} ({pct(cr['flagged_rate'])})", f"{br['red']} of {br['n_observed']} ({pct(br['red_rate'])})"))
-    L.append(table(["When", "Composite: red (hit)", "Composite: amber or red", "Baseline: red", "Renewed, composite: red (false alarm)", "Renewed, composite: amber or red", "Renewed, baseline: red"], rows) + "\n")
-    lc, lb = bt["lead_composite"], bt["lead_baseline"]
-    L.append(f"- Lead time: the composite was red at some point in the 6 months before the event for {lc['events_with_red']} of {lc['events_with_history']} events, first red a median of {lc['median_lead']:.0f} months ahead (mean {lc['mean_lead']:.1f}). The baseline managed {lb['events_with_red']} of {lb['events_with_history']}, median {lb['median_lead'] if lb['median_lead'] is not None else 'n/a'}.")
-    L.append(f"- Baseline: usage share alone, with onboarding handled the same way and cut points chosen to raise as many red and amber months as the composite (red below {bt['baseline_cuts']['red_below']:.0%} usage, amber below {bt['baseline_cuts']['amber_below']:.0%}).")
-    L.append(f"- Ranking quality (AUC, 0.5 is chance, 1.0 is perfect): composite {bt['auc']['composite']:.2f}, baseline {bt['auc']['baseline']:.2f}.\n")
-    L.append(alert_volume_text(bt))
+        for m in backtest.METHODS:
+            e, r = bt["by_lead"][k][m]["events"], bt["by_lead"][k][m]["renewed"]
+            rows.append((f"{k} month(s) before", METHOD_NAMES[m], f"{e['red']} of {e['n_observed']} ({pct(e['red_rate'])})", f"{e['flagged']} of {e['n_observed']} ({pct(e['flagged_rate'])})",
+                         f"{r['red']} of {r['n_observed']} ({pct(r['red_rate'])})", f"{r['flagged']} of {r['n_observed']} ({pct(r['flagged_rate'])})"))
+    L.append(table(["When", "Method", "Events: red (hit)", "Events: amber or red", "Renewed: red (false alarm)", "Renewed: amber or red"], rows) + "\n")
+    mm = bt["methods"]
+    L.append("- Fair comparison: the two baselines are matched to the composite on alert volume, on the same rows (customer-months that have a band). "
+             "Their cut points use only months up to the month being scored, so they have no lookahead. A no-lookahead cut cannot match the composite exactly in every month, "
+             f"so the realised red counts are: composite {mm['composite']['red_rows']} of {mm['composite']['rows']} customer-months, usage alone {mm['usage']['red_rows']}, usage plus trend {mm['usage_trend']['red_rows']}.")
+    lt = ", ".join(f"{METHOD_NAMES[m].lower()}: red at some point for {mm[m]['lead']['events_with_red']} of {mm[m]['lead']['events_with_history']}, median first red {mm[m]['lead']['median_lead']:g} months ahead" for m in backtest.METHODS)
+    L.append(f"- Lead time, red at some point in the 6 months before the event: {lt}.")
+    au = bt["auc"]
+    L.append("- Ranking quality (AUC, 0.5 is chance, 1.0 is perfect), with a 95% bootstrap interval that resamples customers: "
+             + "; ".join(f"{METHOD_NAMES[m].lower()} {au[m][0]:.2f} ({au[m][1]:.2f} to {au[m][2]:.2f})" for m in backtest.METHODS) + ".\n")
     L.append(f"Does the composite earn its complexity? {verdict(bt)}\n")
     L.append(f"Caveats. This is {len(ev)} events and {len(rn)} renewals, so one customer moves a rate by 6 to 7 points. {anniv} of the {n_ev} churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see CHANGELOG.md), so neither is a clean out-of-sample choice.\n")
     L.append(cut_point_section(bt, hc))

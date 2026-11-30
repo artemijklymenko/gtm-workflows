@@ -78,11 +78,65 @@ def test_auc_hand_computed():
     assert bt.auc([], [1]) is None
 
 
-def test_baseline_matches_alert_volume_of_composite():
-    scores = {"X": {f"2026-{i:02d}-01": res("red" if i <= 2 else "green", share=i / 10) for i in range(1, 11)}}
-    base = bt.baseline_band_fn(scores, FLAG)
-    bands = [base(r) for r in scores["X"].values()]
-    assert bands.count("red") == 2  # composite had 2 of 10 months red
+COMPS = {"usage_share": {"weight": 0.25}, "usage_trend": {"weight": 0.20}}
+
+
+def res_u(band, usage, trend=None, too_new=False):
+    return {**res(band), "components": {"usage_share": usage, "usage_trend": trend if trend is not None else usage},
+            "too_new": too_new}
+
+
+def test_baseline_matches_alert_volume_on_the_same_rows():
+    # one customer, 10 months; the composite is red only in month 1; the usage component rises 10, 20, ... 100
+    scores = {"X": {f"2026-{i:02d}-01": res_u("red" if i == 1 else "green", i * 10) for i in range(1, 11)}}
+    got = bt.expanding_baseline(scores, "usage", COMPS, FLAG)
+    # at every month the baseline has exactly as many reds as the composite so far (one): the lowest usage row
+    assert [m for (c, m), b in got.items() if b == "red"] == ["2026-01-01"]
+    # with two composite reds so far the baseline allows two: month 2 (20) is among the two lowest
+    scores["X"]["2026-02-01"]["band"] = "red"
+    got2 = bt.expanding_baseline(scores, "usage", COMPS, FLAG)
+    assert got2[("X", "2026-02-01")] == "red" and got2[("X", "2026-03-01")] == "green"
+
+
+def test_baseline_leaves_out_too_new_rows():
+    scores = {"X": {"2026-01-01": res_u("green", 5, too_new=True), "2026-02-01": res_u("red", 20),
+                    "2026-03-01": res_u("green", 90)}}
+    got = bt.expanding_baseline(scores, "usage", COMPS, FLAG)
+    assert ("X", "2026-01-01") not in got and set(got) == {("X", "2026-02-01"), ("X", "2026-03-01")}
+
+
+def test_baseline_cut_points_use_only_months_up_to_the_scored_month():
+    base = {"X": {"2026-01-01": res_u("red", 30), "2026-02-01": res_u("green", 80), "2026-03-01": res_u("green", 70)}}
+    later_crash = {**base, "Y": {"2026-04-01": res_u("red", 1), "2026-05-01": res_u("red", 2)}}
+    a = bt.expanding_baseline(base, "usage", COMPS, FLAG)
+    b = bt.expanding_baseline(later_crash, "usage", COMPS, FLAG)
+    assert all(b[key] == a[key] for key in a)          # adding later months does not change earlier bands
+
+
+def test_usage_plus_trend_score_uses_composite_weights():
+    r = res_u("green", 80, trend=20)
+    assert bt.method_score(r, "usage_trend", COMPS) == pytest.approx((0.25 * 80 + 0.20 * 20) / 0.45)
+    assert bt.method_score(r, "usage", COMPS) == 80
+
+
+def test_bootstrap_interval_is_reproducible_and_contains_the_point_estimate():
+    pos = {m: {"a": [10, 12], "b": [20]} for m in bt.METHODS}
+    neg = {m: {"c": [30, 40], "d": [15, 50], "e": [60]} for m in bt.METHODS}
+    one = bt.bootstrap_auc(pos, neg, 200, seed=1)
+    two = bt.bootstrap_auc(pos, neg, 200, seed=1)
+    assert one == two
+    point, lo, hi = one["composite"]
+    assert lo <= point <= hi and one["diff"][0] == 0
+
+
+def test_cut_point_sensitivity_recomputes_bands_from_scores():
+    scores = {"A": {"2026-04-01": res("green", score=58.0), "2026-05-01": res("green", score=30.0)}}
+    events = [("A", "2026-05-01", "churned")]
+    out = bt.cut_point_sensitivity(scores, events, [], [(70, 55), (60, 40)], [1])
+    assert out[0]["events"][1] == (0, 1)      # 58 is amber under 70 / 55
+    assert out[1]["events"][1] == (0, 1)      # and amber under 60 / 40 too
+    out2 = bt.cut_point_sensitivity(scores, events, [], [(80, 60)], [1])
+    assert out2[0]["events"][1] == (1, 1)     # red under 80 / 60
 
 
 def test_no_lookahead_band_before_event_ignores_what_came_after():
@@ -96,12 +150,3 @@ def test_no_lookahead_band_before_event_ignores_what_came_after():
     # event in June: three months before is March, and that month is still green
     assert scores["C1"]["2026-03-01"]["band"] == "green"
     assert scores["C1"]["2026-05-01"]["band"] == "red"
-
-
-def test_baseline_does_not_judge_onboarding_months():
-    scores = {"X": {f"2026-{i:02d}-01": {**res("green", share=0.1 * i), "too_new": i <= 2} for i in range(1, 9)}}
-    scores["X"]["2026-03-01"]["band"] = "red"  # composite red count is 1 over 6 settled months
-    base = bt.baseline_band_fn(scores, FLAG)
-    assert base(scores["X"]["2026-01-01"]) == "green"          # onboarding, not judged despite 10% usage
-    assert base(scores["X"]["2026-03-01"]) == "red"            # lowest settled share
-    assert base(scores["X"]["2026-04-01"]) == "green"
