@@ -33,3 +33,8 @@ Added the bubble chart (one bubble per solution), the stage funnel, a request-co
 - What broke: the first report draft said "every churn and downgrade happened at a contract renewal date" before it was checked. One of 15 (C0024) did not. The report now computes the count.
 - Reworded the "decline" reason: "Only EUR 339,888 behind it" read oddly for two large customers. It now says "Thin demand".
 - Learned: "build now" has 4 entries, not 5, because the value floor and the decline floor remove solutions before the top-5 rule applies.
+
+## 6. Validation and README
+Opened `data/PLANTED_PATTERNS.md` after the build was committed and wrote VALIDATION.md and README.md. No code or config was changed after reading the key.
+- Learned from the key: the silent decline flag never fired for a customer who was not already red, and the EUR 50,000 floor sits above the start of the top ARR quarter (EUR 40,128). An experiment with a EUR 40,000 floor (not committed) flags one more amber customer, C0052, and no green customer. The floor stays at 50,000 and is listed as a decision.
+- Learned from the key: revenue at risk per solution leaves out churned customers, which understates Offline mobile mode (20% shown against 61% of requests from at-risk customers).
