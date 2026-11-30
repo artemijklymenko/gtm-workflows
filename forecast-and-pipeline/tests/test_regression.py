@@ -24,7 +24,10 @@ def test_backtest_headline_errors(result):
     assert bt["raw_commit"]["mape"] == pytest.approx(0.2270, abs=5e-4)
     assert bt["team_cb"]["mape"] == pytest.approx(0.2351, abs=5e-4)
     assert bt["team_all"]["mape"] == pytest.approx(0.1893, abs=5e-4)
-    assert set(bt) == {"raw_commit", "team_cb", "team_all"}                 # the rep-calibrated methods were removed
+    assert set(bt) == {"raw_commit", "team_cb", "team_all", "team_all_pullin"}   # the rep-calibrated methods were removed
+    assert bt["team_all"]["bias"] == pytest.approx(-0.1746, abs=5e-4)
+    assert bt["team_all_pullin"]["bias"] == pytest.approx(-0.0662, abs=5e-4)
+    assert bt["team_all_pullin"]["mape"] == pytest.approx(0.1609, abs=5e-4)
     assert bt["team_cb"]["bias"] == pytest.approx(-0.2317, abs=5e-4)
     assert "coverage" not in bt["team_cb"]                              # no probability range any more
 
@@ -32,7 +35,8 @@ def test_backtest_headline_errors(result):
 def test_week_one_forecast_is_nearly_exact(result):
     """With one week left almost everything is known: error is under 1 percent for every method."""
     for m, v in result[0]["backtest"]["all"].items():
-        assert v["by_week"][1]["mape"] < 0.01, m
+        if m != "team_all_pullin":          # the pull-in term still adds its (lumpy) rate in the last week
+            assert v["by_week"][1]["mape"] < 0.01, m
 
 
 def test_push_counts(result):

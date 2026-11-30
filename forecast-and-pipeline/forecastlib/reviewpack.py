@@ -4,6 +4,7 @@ from collections import defaultdict
 from .flags import FLAG_NAMES
 from .forecast import deals_due_in_quarter
 from .backtest import context_sentence, horizon_context
+from .pullin import bias_note, concentration, pull_in_deals
 from .loader import cutoff_ts
 from .outcomes import quarter_window, won_in_quarter
 from .pushes import push_counts
@@ -35,7 +36,7 @@ def rep_name(data, rep_id):
     return f"{rep_id} {data.reps[rep_id]['name']}"
 
 
-def build_review(engine, as_of, prev_date, methods, backtest_rows=()):
+def build_review(engine, as_of, prev_date, methods, backtest_rows=(), components=()):
     """Everything the pack needs for `as_of` (end of day) compared with `prev_date` (a Monday at 00:00)."""
     data, cfg = engine.data, engine.cfg
     quarter = quarter_of(as_of)
@@ -106,7 +107,11 @@ def build_review(engine, as_of, prev_date, methods, backtest_rows=()):
     entered = [d for d in due if d["deal_id"] not in {x["deal_id"] for x in due_prev}]
     newly_flagged = [k for k, fl in flags.items() if fl and not flags_prev.get(k)]
     ctx = horizon_context(backtest_rows, weeks_to_quarter_end(as_of), as_of, ("raw_commit", "team_cb", "team_all"))
+    note = bias_note(components, weeks_to_quarter_end(as_of), as_of)
+    pi_deals = pull_in_deals(data, weights["pull_in"]["quarters"])
     return {
+        "bias_note": note, "pull_in_term": forecasts["team_all_pullin"]["pull_in_term"],
+        "pull_in_basis": {**concentration(pi_deals), "quarters": weights["pull_in"]["quarters"]},
         "as_of": as_of, "prev_date": prev_date, "quarter": quarter, "q_end": q_end, "weeks": weeks_to_quarter_end(as_of),
         "context": {**ctx, "sentence": context_sentence(ctx, {"raw_commit": "raw rep Commit", "team_all": "the challenge figure"})},
         "forecasts": forecasts, "previous": previous, "inspect": inspect, "reps": reps,

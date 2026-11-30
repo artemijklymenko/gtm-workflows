@@ -62,7 +62,7 @@ def main(out_dir=None, quiet=False):
     w1, w2 = engine.weights(first_snap), engine.weights(last_snap)
     R["cold"] = {"commit_n": w1["team"]["all"]["Commit"]["n"], "commit_wins": w1["team"]["all"]["Commit"]["wins"],
                  "commit_rate": w1["team"]["all"]["Commit"]["rate"]}
-    R["review"] = build_review(engine, as_of, prev_date, METHODS, R["backtest"]["rows"])
+    R["review"] = build_review(engine, as_of, prev_date, METHODS, R["backtest"]["rows"], R["backtest"]["components"])
     R["due_prev_count"] = len(deals_due_in_quarter(data, prev_date)[0])
     R["habits"] = {"push": push_rate_by_rep(data, engine.pushes, as_of),
                    "wins": wins_never_in_commit(data, as_of, cfg["rep_habits"]["window_start"])}
@@ -76,7 +76,7 @@ def main(out_dir=None, quiet=False):
     f = rv["forecasts"]["team_all"]
     log = (lambda *a: None) if quiet else print
     log("RUN SUMMARY")
-    for m in an.METHODS:
+    for m in METHODS:
         log(f"backtest {m}: MAPE {bt[m]['mape']:.4f} bias {bt[m]['bias']:.4f}")
     for r in ew["table"]:
         log(f"early warning lead>={r['lead']}: flagged {r['flagged']} failed {r['failed']} precision {r['precision']:.3f} recall {r['recall']:.3f} lift {r['lift']:.2f}")

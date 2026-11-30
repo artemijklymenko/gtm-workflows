@@ -41,5 +41,7 @@ def bucket_for(weeks, buckets):
 
 
 def bucket_name(bucket):
-    """[13, 9] -> '13-9'."""
+    """[13, 9] -> '13-9'; [4, 4] -> '4'."""
+    if bucket[0] == bucket[1]:
+        return str(bucket[0])
     return f"{bucket[0]}-{bucket[1]}"

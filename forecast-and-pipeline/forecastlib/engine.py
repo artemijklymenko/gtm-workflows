@@ -6,6 +6,7 @@ snapshots once, but are always read through push_counts(as_of=...), which drops 
 from .flags import flags_for_snapshot
 from .forecast import deals_due_in_quarter, forecast_at
 from .loader import cutoff_ts
+from .pullin import pull_in_rates
 from .pushes import detect_pushes, push_counts
 from .stages import completed_stays, stalled_deals, typical_table
 from .track import finished_quarters, fit_weights
@@ -20,10 +21,12 @@ class Engine:
         self._weights, self._typicals, self._flags, self._stalled = {}, {}, {}, {}
 
     def weights(self, as_of):
-        """Category weights and rep factors learned from quarters finished before `as_of`."""
+        """Team weights, owner records and pull-in rates learned from quarters finished before `as_of`."""
         key = tuple(finished_quarters(self.data, as_of))
         if key not in self._weights:
-            self._weights[key] = fit_weights(self.data, as_of, self.cfg)
+            w = fit_weights(self.data, as_of, self.cfg)
+            w["pull_in"] = pull_in_rates(self.data, as_of, self.cfg["forecast"]["pull_in_buckets"])
+            self._weights[key] = w
         return self._weights[key]
 
     def typicals(self, snapshot_date):

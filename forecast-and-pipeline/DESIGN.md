@@ -67,6 +67,8 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 - **Forecast by segment.** Segment samples per quarter are too small. Segment appears in the coverage and conversion reports only.
 - **Amount-weighted win rates.** Fewer deals per cell, noisier weights.
 - **Quota changes over time.** The data has no quota history.
+- **A per-rep close-date correction.** The idea: estimate how early each rep's deals close against the date entered, and shift that rep's open deals. What the data shows: one rep (R07) accounts for 14 of the 16 pull-in deals seen in 2025-Q4 (December only) to 2026-Q3, but two deals (EUR 332,880 and EUR 165,888) carry 78% of her EUR 635,394. Her rate (pulled-in deals among her deals open and dated after the quarter at any Monday) was 2 of 51 deals in 2025-Q4, 1 of 70 in Q1, 4 of 60 in Q2 and 7 of 56 in Q3, so it moved from 1.4% to 12.5% across quarters. A correction built on that would chase one rep's last quarter. What would make it defensible: deal counts per rep (at least the small-sample threshold of 20 pull-in deals), shrinkage toward the team rate, a euro cap per deal so two deals cannot set the rate, and more finished quarters (about eight). A team-level pull-in term is in the backtest instead, as a disclosed bias note.
+- **A create-and-close term** (deals created and won inside the quarter after the forecast date). It is about zero in this data (-0.1 points of mean bias in the backtest) because sales cycles are long. In a business with short sales cycles it would matter and would be the first term to add.
 
 ## 7. How this maps into the CRM later
 

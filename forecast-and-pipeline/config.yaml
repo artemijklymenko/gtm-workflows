@@ -25,6 +25,7 @@ forecast:
   priors: {Commit: 0.80, Best Case: 0.30, Pipeline: 0.05}   # ASSUMPTION: cold-start only
   prior_strength: 10            # pseudo-deals given to the prior / parent rate
   horizon_buckets: [[13, 9], [8, 5], [4, 1]]       # weeks to quarter end
+  pull_in_buckets: [[13, 9], [8, 5], [4, 4], [3, 3], [2, 2], [1, 1]]   # finer in the last weeks because the window for a pull-in shrinks to nothing (chosen after the first run showed a large error at week 1, see CHANGELOG 15.3)
 
 small_sample_deals: 20          # a rate resting on fewer deals than this is marked "small sample" and drawn muted
 

@@ -1,9 +1,7 @@
 """Backtest: the forecast at every Monday of a quarter against what the quarter finally booked."""
 from collections import defaultdict
 
-from .forecast import deals_due_in_quarter
-from .loader import cutoff_ts
-from .outcomes import actual_bookings, won_in_quarter
+from .outcomes import actual_bookings
 from .quarters import quarter_of
 
 
@@ -48,29 +46,6 @@ def summarize(rows, quarters=None):
             "by_week": {w: {"mape": sum(x["abs_pct_error"] for x in v) / len(v),
                             "bias": sum(x["pct_error"] for x in v) / len(v), "n": len(v)}
                         for w, v in sorted(by_week.items(), reverse=True)}}
-    return out
-
-
-def late_pipeline_share(data, snapshot_date):
-    """Where the rest of the quarter's final bookings came from, as seen from `snapshot_date`.
-
-    Splits the euros won after the snapshot into: deals due this quarter at the snapshot, deals open but
-    due in another quarter, and deals not yet created (not in the snapshot at all).
-    """
-    quarter = quarter_of(snapshot_date)
-    cut = cutoff_ts(data, snapshot_date)
-    due, _ = deals_due_in_quarter(data, snapshot_date)
-    due_ids = {d["deal_id"] for d in due}
-    out = {"due_in_quarter": 0, "open_other_quarter": 0, "not_in_pipeline": 0}
-    for d in data.deals.values():
-        if not won_in_quarter(d, quarter) or d["closed_ts"] < cut:
-            continue
-        if d["deal_id"] in due_ids:
-            out["due_in_quarter"] += d["amount"]
-        elif d["deal_id"] in data.snapshots[snapshot_date]:
-            out["open_other_quarter"] += d["amount"]
-        else:
-            out["not_in_pipeline"] += d["amount"]
     return out
 
 

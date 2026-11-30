@@ -38,7 +38,7 @@ def _frame(title, xlabel, ylabel, size=(8, 4.5)):
 
 
 def _save(fig, path):
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(path)
     plt.close(fig)
 
@@ -86,6 +86,29 @@ def forecast_chart(items, quota, path, title, won, band=None):
     ax.set_ylim(-1.1, len(items) - 0.1)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", color="#e5e5e5")
+    _save(fig, path)
+
+
+def bias_components_chart(series, path, title, labels):
+    """Grouped bars: mean signed error by component, one bar per method. series = {method: {component: share, "total": share}}."""
+    comps = ["weighting", "ignored", "pull_in", "new", "total"]
+    names = {"weighting": "Weighting of\ncounted deals", "ignored": "Categories\nnot counted", "pull_in": "Pull-ins\n(dated next quarter)",
+             "new": "Created and\nclosed in quarter", "total": "Total\n(mean bias)"}
+    colours = {"team_cb": ORANGE, "team_all": BLUE, "team_all_pullin": SKY}
+    fig, ax = _frame(title, "", "Share of final bookings (negative = forecast too low)", size=(8.5, 4.6))
+    width = 0.8 / len(series)
+    for i, (m, vals) in enumerate(series.items()):
+        xs = [j + (i - (len(series) - 1) / 2) * width for j in range(len(comps))]
+        ys = [vals[c] for c in comps]
+        ax.bar(xs, ys, width=width * 0.92, color=colours[m], label=labels[m])
+        for x, y in zip(xs, ys):
+            ax.text(x, y + (0.006 if y >= 0 else -0.006), f"{y * 100:.1f}", ha="center", va="bottom" if y >= 0 else "top", fontsize=7)
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.set_xticks(range(len(comps)))
+    ax.set_xticklabels([names[c] for c in comps], fontsize=8)
+    ax.yaxis.set_major_formatter(FuncFormatter(pct))
+    ax.set_ylim(min(-0.28, min(min(v[c] for c in comps) for v in series.values()) - 0.03), 0.08)
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
     _save(fig, path)
 
 

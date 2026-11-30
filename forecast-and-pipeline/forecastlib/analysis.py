@@ -4,7 +4,8 @@ from collections import Counter, defaultdict
 from datetime import date
 from statistics import median
 
-from .backtest import late_pipeline_share, run_backtest, snapshots_in_quarter, summarize
+from .backtest import run_backtest, snapshots_in_quarter, summarize
+from .pullin import bias_components, pull_in_deals
 from .coverage import (coverage_at, coverage_series, quarterly_quota, stage_conversion, time_in_stage_by)
 from .engine import Engine
 from .forecast import METHODS, deals_due_in_quarter
@@ -93,17 +94,14 @@ def stage_analysis(engine, as_of):
 
 
 def backtest_analysis(engine, quarters):
-    """Backtest rows, summaries, and the split of where late wins came from."""
+    """Backtest rows, summaries, and the bias decomposition."""
     rows = run_backtest(engine, quarters, METHODS)
     out = {"rows": rows, "all": summarize(rows), "by_quarter": {q: summarize(rows, {q}) for q in quarters},
            "warm": summarize(rows, set(quarters[1:])), "actuals": {q: actual_bookings(engine.data.deals, q) for q in quarters}}
-    share = defaultdict(lambda: Counter())
-    for q in quarters:
-        for s in snapshots_in_quarter(engine.data, q):
-            w = late_pipeline_share(engine.data, s)
-            for k, v in w.items():
-                share[weeks_to_quarter_end(s)][k] += v
-    out["late_share"] = {w: dict(v) for w, v in sorted(share.items(), reverse=True)}
+    out["components"] = bias_components(engine.data, engine, quarters, METHODS)
+    out["pull_in_deals"] = pull_in_deals(engine.data, quarters)
+    last = snapshots_in_quarter(engine.data, quarters[-1])[0]
+    out["pull_in_rates_last"] = engine.weights(last)["pull_in"]
     out["quota"] = quarterly_quota(engine.data.reps, engine.cfg["quarters_per_year"])
     return out
 
