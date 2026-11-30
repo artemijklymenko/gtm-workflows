@@ -29,7 +29,7 @@ flowchart TD
 ## 3. The key decision: who decides the score
 **Now: nobody yet. The rubric must earn it.** (Changed after the time-split test. Earlier text here said the rules decide and the model explains. The test did not support showing the score.)
 
-What happened: on later deals, tier A won 14.0% and tier C won 18.5%, AUC 0.46 (95% interval 0.36 to 0.57). That is inconclusive, with the point estimate unfavourable. A segment-only baseline had AUC 0.59, and its interval also includes 0.5. A tier that has not shown lift must not reach a rep or the CRM, because a rep will act on it.
+What happened: on later deals, tier A won 15.0% (9 of 60) and tier C won 17.6% (15 of 85), AUC 0.45 (95% interval 0.36 to 0.56). That is inconclusive, with the point estimate unfavourable. A segment-only baseline had AUC 0.59, and its interval also includes 0.5; its top tier is a single segment and is not validated either. A tier that has not shown lift must not reach a rep or the CRM, because a rep will act on it.
 
 So the build runs in **shadow mode**:
 - The rubric still runs on every account. Its score, tier, reasons, flags, the account id, the date and a rubric version go to a shadow log (`review_queue/shadow_log.jsonl`), so outcomes can be matched later.
@@ -52,7 +52,7 @@ What was lost: a model can read signals that rules cannot. The brief keeps a "si
 - **Weights from history:** from closed deals, for each attribute value, compare actual wins with the wins expected from that deal's segment base rate. Points come from the log of (wins + prior) / (expected + prior). Within-segment comparison means the rubric can only score a value up if accounts with it beat other accounts in the same segment.
 - **Training history:** new-business deals created in the data window and already closed. Open deals, expansions and pre-window deals are excluded (pre-window history is survivorship-biased: early losses are missing).
 - **Small-sample guard:** a value with fewer than the minimum number of deals gets zero points and is marked "not enough data". Points are shrunk toward zero by the prior and capped.
-- **Tiers:** score starts at 0, points add up. A, B and C use cut-offs written into the rubric file. They come from score quantiles on the training deals and are reviewed by a person.
+- **Tiers:** score starts at 0, points add up. A, B and C use cut-offs written into the rubric file. They come from score quantiles on the training deals and are reviewed by a person. Size cut points inside a segment come from the training deals' accounts only.
 - **Not re-learning segment:** the expected-wins step removes segment. The report also compares the rubric with a segment-only baseline. If the rubric does not beat it, the report says so.
 - The scorer reads `rubric/rubric.yaml`. It does not re-derive on every run.
 

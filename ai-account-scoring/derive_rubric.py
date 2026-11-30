@@ -18,7 +18,7 @@ def main(through_latest=False):
     deals = training_deals(load_deals(folder), cfg)
     if not through_latest:
         deals, _ = time_split(deals, cfg["evaluation"]["cutoff_date"])
-    labels, cuts = labels_for(accounts, cfg)
+    labels, cuts = labels_for(accounts, cfg, deals)      # size cuts from the training deals' accounts only
     rubric = build_rubric(deals, accounts, labels, cuts, cfg)
     save_rubric(rubric, ROOT / "rubric" / "rubric.yaml")
     print(f"rubric written from {rubric['derived_from']['deals']} deals, tiers {rubric['tiers']}")

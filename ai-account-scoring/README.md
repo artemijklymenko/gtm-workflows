@@ -48,10 +48,10 @@ A failing brief is never dropped or fixed silently. It goes to the queue with th
 
 Nobody yet. The rubric has to earn it. It runs in shadow mode: score, tier and reasons are computed and written to a shadow log (account id, date, rubric version), and are not shown to a reviewer, in the brief or in the CRM. The promotion bar (all of: AUC lower bound above 0.5, A-minus-C gap lower bound above 0, beats segment-only in a paired comparison, a named sales leader signs off `reviewed_by`, on new closed deals) is written in `config.yaml` and DESIGN.md before any new data. `python check_promotion.py` evaluates it.
 
-## The rubric and its measured lift
+## The rubric and its test: inconclusive
 
 How it is built (`acctscore/rubric.py`):
-- Training history is closed new-business deals from the `in_window` cohort: 401 deals, 60 won. Expansions and pre-window deals are left out (deals lost before the window are missing from the data, so that cohort would look too good).
+- Training history is closed new-business deals from the `in_window` cohort: 401 deals, 60 won. Expansions and pre-window deals are left out (deals lost before the window are missing from the data, so that cohort would look too good). Size cut points inside a segment come from training accounts only.
 - For each attribute value, wins are compared with the wins expected from the deal's segment base rate. Points come from that ratio, shrunk toward zero. So a value only scores up if it beats its own segment.
 - A value with fewer than 25 deals gets zero points. Effects below 2 points are set to zero.
 - Attributes: field workers, sites, field-worker share, current tooling, hiring field staff, size within segment.
@@ -60,11 +60,11 @@ How it was tested (`acctscore/evaluate.py`): derive on the 200 deals closed befo
 
 | Method | Tier A win rate | Tier C win rate | A minus C, points (95% interval) | AUC (95% interval) |
 |---|---|---|---|---|
-| Rubric | 14.0% (7/50) | 18.5% (15/81) | -4.5 (-17.1 to +8.5) | 0.46 (0.36 to 0.57) |
+| Rubric | 15.0% (9/60) | 17.6% (15/85) | -2.6 (-14.7 to +10.2) | 0.45 (0.36 to 0.56) |
 | Segment only | 26.8% (11/41) | 15.6% (19/122) | +11.3 (-3.0 to +27.1) | 0.59 (0.49 to 0.68) |
 | No scoring | 18.4% | 18.4% | 0 | 0.50 |
 
-The rubric shows no lift on later deals. Tier A did not win more often than tier C, and the gap cannot be told apart from zero. The segment-only baseline did better, though its interval also includes zero. Other cut-off dates also show no clear lift (all in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md), with win-rate tables and two charts). With 37 wins in the test set, only a large effect could be seen.
+The result is inconclusive, with the point estimate unfavourable. Tier A won less often than tier C, but the gap cannot be told apart from zero. The segment-only baseline had the higher AUC (paired difference +0.14, interval +0.01 to +0.26), but its own interval includes 0.5, and its tier A is a single segment. Other cut-off dates look similar, but those rows overlap and are not independent (all in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md), with a permutation test, within-segment AUCs and two charts). With 37 wins in the test set, only a large effect could be seen. Account attributes here are a snapshot taken after outcomes; in a real CRM a field edited after a win or loss would leak.
 
 This is a finding, not a bug. See [VALIDATION.md](VALIDATION.md): the planted fit effects in this data are small, and a simulated perfect scorer would show a gap that excludes zero in only 27% of runs at this sample size. The shipped rubric is therefore a worked example of the method, not a usable score, which is why it runs in shadow mode. Every shadow record carries the flag "rubric has not been reviewed by a person yet".
 
@@ -114,7 +114,7 @@ The gate in code (`acctscore/crm.py`): the writer takes only a proposal id and r
 
 ## What broke, and how it was found
 
-- **The rubric did not work out of sample.** Found by the time split: AUC 0.46 on later deals. Left as is and reported. The validation step then showed why (small effects, small sample, and one large wrong-signed value, legacy software at -11 against a planted slight positive).
+- **The rubric did not work out of sample.** Found by the time split: AUC 0.45 on later deals. Left as is and reported. The validation step then showed why (small effects, small sample, and one large wrong-signed value, legacy software at -11 against a planted slight positive).
 - **The bootstrap crashed on a tiny test fixture** with no tier A deals. Found by the time-split test. Fixed to return no interval.
 - **A test that could not fail.** The first prompt test ended in `or True`. Found on re-reading. Replaced with real checks.
 - **Phone pattern matched a date.** Found while designing the check tests. Tightened to nine or more digits.

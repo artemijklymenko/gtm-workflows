@@ -23,6 +23,7 @@ rubric:
 evaluation:
   cutoff_date: "2026-07-01"      # derive on deals closed before; test on deals closed on/after
   bootstrap_runs: 2000
+  permutation_runs: 2000
   seed: 7
 
 scorer:

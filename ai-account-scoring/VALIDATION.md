@@ -1,6 +1,6 @@
 # Validation against the answer key
 
-Written after the build was committed (commit "Add evaluation set, report, demo, regression tests and examples"). `data/PLANTED_PATTERNS.md` was opened only then. Nothing in the rubric, config or prompts was changed afterwards. The only addition is `validation_power.py` (a simulation helper) and its tests.
+Written after the build was committed (commit "Add evaluation set, report, demo, regression tests and examples"). `data/PLANTED_PATTERNS.md` was opened only then. No weight, threshold or prompt was tuned to the key. The one later change to the rubric was a leak fix requested by an independent review (see "Post-validation changes"). The additions are `validation_power.py` (a simulation helper) and its tests.
 
 ## What was planted for account fit
 Section 7 of the answer key lists two account-fit effects, both on the odds of winning:
@@ -26,14 +26,16 @@ Field workers, number of sites, field-worker share, company size within segment 
 | Tooling: none | slightly down (0.9) | 0 (effect too small) | consistent |
 | Tooling: in-house tool | slightly down (0.85) | 0 (guard: only 18 deals) | guard held; its raw 6 wins vs 1.95 expected points the wrong way |
 | Hiring field staff: yes | up (1.3) | 0 (effect too small: 8 wins vs 7.46 expected) | missed |
-| Field workers, sites, field-worker share | none | 6 nonzero values of +4 to -4 | spurious: 6 of the rubric's 9 nonzero point values sit on attributes with no planted effect |
-| Company size within segment | none | all 0 | correct |
+| Field workers, sites, field-worker share | none | 6 nonzero values of +4 to -4 | spurious |
+| Company size within segment | none | low +2, mid -3 | spurious, small (after the size cut points were computed from training accounts only; before that all were 0) |
+
+In total 8 of the rubric's 11 nonzero point values sit on attributes with no planted effect.
 
 So of the three attribute values with a planted effect and enough data to score, two had the right sign and one had the wrong sign by a wide margin. The hiring effect was not recovered.
 
 On all 401 closed deals (diagnostic only; the shipped rubric does not use it), wins against expected wins at segment rate were: spreadsheets 12 vs 15.0 (ratio 0.80), competitor tool 11 vs 12.5 (0.88), legacy 14 vs 14.9 (0.94), in-house 12 vs 6.1 (1.97), hiring yes 17 vs 22.0 (0.77). Adjusting for segment and source together gives similar ratios (spreadsheets 0.80, hiring yes 0.83, in-house 1.69). The planted effects do not show up in this sample, and some point the other way.
 
-## Is the measured lift consistent with effects this size?
+## Is the observed result consistent with effects this size?
 `validation_power.py` redraws every outcome 2000 times with the planted multipliers applied, keeping each segment's observed win rate (seed 11; output below is from that run).
 
 A perfect scorer that knows the planted multipliers, on the 201 later deals (its tier A has 72 deals, tier C 71):
@@ -42,7 +44,7 @@ A perfect scorer that knows the planted multipliers, on the 201 later deals (its
 - tier A beat tier C with z above 1.96 in 27% of runs;
 - its AUC was below 0.5 in 6% of runs.
 
-The measured results are rubric AUC 0.46 (interval 0.36 to 0.57) and A-minus-C -4.5 points. Both are below the perfect scorer's 5th percentile (AUC 0.49, gap -1.6 points). A rubric with no real signal would be expected to land near 0.50 and 0, so this result is a little worse than no signal, though inside the rubric's own wide interval. The segment-only baseline's AUC of 0.59 equals the oracle's mean. That is a coincidence of this sample, not a sign that segment explains more than account fit.
+The observed results are rubric AUC 0.45 (interval 0.36 to 0.56) and A-minus-C -2.6 points. Both are below the perfect scorer's 5th percentile (AUC 0.49, gap -1.6 points). A rubric with no real signal would be expected to land near 0.50 and 0, so the point estimate is a little worse than no signal, though the rubric's own wide interval includes 0.5 and zero. The result is inconclusive, with the point estimate unfavourable. The segment-only baseline's AUC of 0.59 equals the oracle's mean. That is a coincidence of this sample, not a sign that segment explains more than account fit.
 
 Noise in deriving the rubric (200 training deals, planted effects present, 2000 runs):
 - spreadsheets: points between -4 and +9 (5th to 95th percentile); positive in 66% of runs, negative in 13%;
@@ -54,8 +56,8 @@ Noise in deriving the rubric (200 training deals, planted effects present, 2000 
 Findings:
 1. Even a perfect scorer would show a gap that is often inside the noise at this size. The planted effects are too small to recover reliably from about 200 training deals and test on 200 more. That is a real finding about fit scoring on a few hundred deals.
 2. The rubric's -11 for legacy software is unlikely under the planted truth (0.9% of runs). It may be a rare draw, or the real data may carry more noise than the simulation, which includes only the planted fit effects and not source, rep, slippage and stalls. This cannot be settled from one dataset.
-3. The measured rubric result (AUC 0.46) is below what a perfect scorer would usually get, so the rubric is probably also fitting noise. Six of nine nonzero point values are on attributes that carry no signal.
-4. The segment-only baseline did better than the rubric on later deals. Segment effects are large and planted in several places, so this fits.
+3. The observed rubric result (AUC 0.45) is below what a perfect scorer would usually get, which is consistent with the rubric also fitting noise (it cannot prove it). Eight of eleven nonzero point values are on attributes that carry no planted signal.
+4. The segment-only baseline had the higher AUC on later deals (paired difference +0.14, 95% interval +0.01 to +0.26; the baseline was picked after seeing the rubric result, and its own AUC interval includes 0.5). Segment effects are large and planted in several places, so this fits.
 
 ## What this does and does not say about the design
 - The design choices held up: the segment-adjusted derivation did not simply re-learn segment, the small-sample guard stopped the in-house tool from getting points, the time split exposed the in-sample optimism, and the report states the null result.
@@ -63,7 +65,7 @@ Findings:
 - Not done, because it would be tuning to the answer key: dropping the attributes with no planted effect, raising or lowering the guard, or changing the cut-off date. If Artem wants a simpler rubric (tooling and hiring only), that is a decision for him to make and re-test, and it would be logged here as a post-validation change.
 
 ## Post-validation changes
-None to the rubric, config, prompts or tests of the pipeline. Added: `validation_power.py`, `tests/test_validation_helpers.py`.
+Review fix 5 (not tuning to the key): the size-in-segment cut points had been computed from every account, including accounts first seen after the cut-off. They now use accounts in the training deals only. The rubric was re-derived. Changes: tier A cut-off 2 to 1; size within segment now has +2 and -3 (was all 0); later-deal results moved from tier A 14.0% (7/50) and tier C 18.5% (15/81), AUC 0.46 (0.36 to 0.57), gap -4.5, to tier A 15.0% (9/60) and tier C 17.6% (15/85), AUC 0.45 (0.36 to 0.56), gap -2.6. Tooling and hiring points did not change, and the `validation_power.py` output below is identical before and after. Added earlier: `validation_power.py`, `tests/test_validation_helpers.py`.
 
 ## Raw output of `python validation_power.py`
 ```

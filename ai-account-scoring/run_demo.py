@@ -87,7 +87,7 @@ def main():
     _, p = q.find(qdir, "P-A0031")
     q.edit(qdir, "P-A0031", REVIEWER, "headline", p["brief"]["headline"] + " (reviewed)", cfg)
     q.approve(qdir, "P-A0031", REVIEWER, cfg, "edited headline")
-    q.reject(qdir, "P-A0163", REVIEWER, cfg, "demo: sits exactly on the C cut-off; wants a second look")
+    q.reject(qdir, "P-A0163", REVIEWER, cfg, "demo: wants a second look")
     q.reject(qdir, "P-A0207", REVIEWER, cfg, "demo: under 20 field workers, not ready for outreach")
     print("   approved:", len(q.list_items(qdir, "approved")), " rejected:", len(q.list_items(qdir, "rejected")),
           " pending:", len(q.list_items(qdir, "pending")))

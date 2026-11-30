@@ -11,9 +11,15 @@ def time_split(deals, cutoff):
     return train, test
 
 
-def labels_for(accounts, cfg):
-    """Labels for every account, plus the size cuts used."""
-    cuts = segment_size_cuts(accounts, cfg["rubric"]["size_in_segment_cuts"])
+def labels_for(accounts, cfg, train_deals):
+    """Labels for every account, plus the size cuts used.
+
+    The size cuts come from the accounts that appear in `train_deals` ONLY. Accounts first seen after the
+    cut-off must not influence the rubric, not even through a headcount quantile. (Before review fix 5 the
+    cuts used every account.) `train_deals` is required so that it cannot be forgotten.
+    """
+    train_ids = {d["account_id"] for d in train_deals}
+    cuts = segment_size_cuts({k: a for k, a in accounts.items() if k in train_ids}, cfg["rubric"]["size_in_segment_cuts"])
     return {aid: account_labels(a, cfg, cuts) for aid, a in accounts.items()}, cuts
 
 
@@ -96,6 +102,36 @@ def paired_auc_difference(scores_a, scores_b, wins, runs, seed):
     return {"diff": point, "ci": (q(0.025), q(0.975))}
 
 
+def permutation_pvalue(scores, wins, runs, seed):
+    """How often shuffled outcomes give an AUC as far from chance as the observed one.
+
+    Returns {observed, p_higher, p_two_sided}. p_higher: share of shuffles with AUC at least as high as observed
+    (a small value would mean 'better than chance'). p_two_sided: share at least as far from 0.5 in either direction.
+    """
+    obs = auc(scores, wins)
+    if obs is None:
+        return None
+    rng = random.Random(seed)
+    w = list(wins)
+    hi = far = 0
+    for _ in range(runs):
+        rng.shuffle(w)
+        a = auc(scores, w)
+        hi += a >= obs
+        far += abs(a - 0.5) >= abs(obs - 0.5)
+    return {"observed": obs, "p_higher": (hi + 1) / (runs + 1), "p_two_sided": (far + 1) / (runs + 1), "runs": runs}
+
+
+def within_segment_aucs(scores, wins, segs):
+    """AUC of the scores inside each segment (None when a segment has no wins or no losses)."""
+    out = {}
+    for sg in sorted(set(segs)):
+        idx = [i for i, x in enumerate(segs) if x == sg]
+        w = [wins[i] for i in idx]
+        out[sg] = {"n": len(idx), "wins": sum(w), "auc": auc([scores[i] for i in idx], w)}
+    return out
+
+
 def observed_vs_expected(tiers, wins, segs, tier):
     """Within-segment check: wins in a tier vs wins expected if each deal won at its segment's test rate."""
     rates = segment_rates([(s, None, w) for s, w in zip(segs, wins)])
@@ -141,5 +177,7 @@ def run_evaluation(train_deals, test_deals, accounts, labels, size_cuts, cfg):
             "boot": bootstrap(scores, tiers, wins, ev["bootstrap_runs"], ev["seed"]),
             "A_obs_vs_expected_in_segment": (a_o, a_e), "C_obs_vs_expected_in_segment": (c_o, c_e),
             "by_segment": by_segment(tiers, wins, segs)}
+    result["test_rows"] = [{"segment": sg, "won": w, "rubric_score": a, "segment_score": b, "rubric_tier": t1, "segment_tier": t2}
+                           for sg, w, a, b, t1, t2 in zip(segs, wins, sc, sg_sc, tr, sg_tr)]
     result["methods"]["no_scoring"] = {"rate": result["test_rate"], "gap_pp": 0.0, "auc": 0.5}
     return result

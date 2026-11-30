@@ -12,7 +12,8 @@ import sys
 
 from acctscore.config import ROOT, load_config
 from acctscore.data import load_accounts, load_deals, training_deals
-from acctscore.evaluate import auc, labels_for, tier_for
+from acctscore.evaluate import tier_for
+from acctscore.features import account_labels
 from acctscore.promotion import auc_half_width, bar_passed, estimate_new_deals_needed, evaluate_promotion
 from acctscore.rubric import load_rubric, score_from_points
 
@@ -27,7 +28,7 @@ def main(argv=None):
     folder = (ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     rubric = load_rubric(a.rubric or ROOT / "rubric" / "rubric.yaml")
-    labels, _ = labels_for(accounts, cfg)
+    labels = {k: account_labels(a, cfg, rubric["size_in_segment_cuts"]) for k, a in accounts.items()}   # the rubric's own cuts
     since = a.since or cfg["evaluation"]["cutoff_date"]
     deals = [d for d in training_deals(load_deals(folder), cfg) if d["close_date"] >= since]
     rates = rubric["segment_base_rates"]

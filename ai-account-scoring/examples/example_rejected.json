@@ -55,12 +55,13 @@
     ],
     "reasons": [
       "field workers are 0.6-0.8 of headcount (-4 points)",
-      "5-19 sites (-2 points)"
+      "5-19 sites (-2 points)",
+      "low end of its segment's size range (+2 points)"
     ],
     "rubric_reviewed_by": null,
-    "rubric_version": "r-87197f7069",
-    "score": -6,
-    "tier": "C"
+    "rubric_version": "r-3306960ddb",
+    "score": -4,
+    "tier": "B"
   },
   "status": "rejected"
 }

@@ -48,8 +48,8 @@ def main():
     folder = (ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     deals = training_deals(load_deals(folder), cfg)
-    labels, _ = labels_for(accounts, cfg)
     train, test = time_split(deals, cfg["evaluation"]["cutoff_date"])
+    labels, _ = labels_for(accounts, cfg, train)
     rates_obs = segment_rates([(d["segment_id"], None, d["outcome"] == "won") for d in deals])
     rc = cfg["rubric"]
     rng = random.Random(SEED)

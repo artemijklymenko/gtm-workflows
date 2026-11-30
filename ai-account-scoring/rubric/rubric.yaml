@@ -14,23 +14,23 @@ segment_base_rates:
   RET_MM: 0.1212
 size_in_segment_cuts:
   FS_SMB:
-  - 35
-  - 53
+  - 34
+  - 56
   LOG_ENT:
-  - 2188
-  - 3889
-  RET_MM:
-  - 279
-  - 476
-  HC_MM:
-  - 241
-  - 411
-  LOG_MM:
-  - 263
-  - 426
+  - 1968
+  - 3965
   FS_MM:
-  - 267
-  - 409
+  - 263
+  - 376
+  HC_MM:
+  - 261
+  - 504
+  RET_MM:
+  - 233
+  - 468
+  LOG_MM:
+  - 280
+  - 436
 attributes:
   field_workers:
     1000+:
@@ -154,22 +154,22 @@ attributes:
   size_in_segment:
     high:
       points: 0
-      n: 70
+      n: 69
       wins: 8
-      expected_wins: 7.99
+      expected_wins: 7.92
       note: effect too small to count
     low:
-      points: 0
-      n: 75
+      points: 2
+      n: 66
       wins: 9
-      expected_wins: 8.57
-      note: effect too small to count
+      expected_wins: 7.6
+      note: ''
     mid:
-      points: 0
-      n: 55
+      points: -3
+      n: 65
       wins: 6
-      expected_wins: 6.44
-      note: effect too small to count
+      expected_wins: 7.48
+      note: ''
 tiers:
-  A_min: 2
+  A_min: 1
   C_max: -6

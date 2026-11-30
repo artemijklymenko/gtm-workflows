@@ -57,11 +57,11 @@
     "reasons": [
       "20-49 field workers (+4 points)",
       "current tooling: spreadsheets (+3 points)",
-      "field workers are 0.3-0.6 of headcount (+2 points)"
+      "mid end of its segment's size range (-3 points)"
     ],
     "rubric_reviewed_by": null,
-    "rubric_version": "r-87197f7069",
-    "score": 9,
+    "rubric_version": "r-3306960ddb",
+    "score": 6,
     "tier": "A"
   },
   "status": "approved"

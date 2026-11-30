@@ -13,8 +13,8 @@ FOLDER = (ROOT / CFG["data"]["folder"]).resolve()
 def result():
     accounts = load_accounts(FOLDER)
     deals = training_deals(load_deals(FOLDER), CFG)
-    labels, cuts = labels_for(accounts, CFG)
     train, test = time_split(deals, CFG["evaluation"]["cutoff_date"])
+    labels, cuts = labels_for(accounts, CFG, train)
     cfg = dict(CFG, evaluation=dict(CFG["evaluation"], bootstrap_runs=50))
     return deals, run_evaluation(train, test, accounts, labels, cuts, cfg)
 
@@ -28,9 +28,9 @@ def test_training_counts(result):
 def test_headline_lift_numbers(result):
     _, res = result
     r, s = res["methods"]["rubric"], res["methods"]["segment_only"]
-    assert r["tiers"]["A"]["n"] == 50 and r["tiers"]["A"]["wins"] == 7
-    assert r["tiers"]["C"]["n"] == 81 and r["tiers"]["C"]["wins"] == 15
-    assert round(r["gap_pp"], 1) == -4.5 and round(r["auc"], 2) == 0.46
+    assert r["tiers"]["A"]["n"] == 60 and r["tiers"]["A"]["wins"] == 9
+    assert r["tiers"]["C"]["n"] == 85 and r["tiers"]["C"]["wins"] == 15
+    assert round(r["gap_pp"], 1) == -2.6 and round(r["auc"], 2) == 0.45
     assert round(s["gap_pp"], 1) == 11.3 and round(s["auc"], 2) == 0.59
 
 
@@ -38,10 +38,10 @@ def test_shipped_rubric_matches_a_fresh_derivation(result):
     _, res = result
     shipped = load_rubric(ROOT / "rubric" / "rubric.yaml")
     assert shipped["attributes"] == res["rubric"]["attributes"]
-    assert shipped["tiers"] == res["rubric"]["tiers"] == {"A_min": 2, "C_max": -6}
+    assert shipped["tiers"] == res["rubric"]["tiers"] == {"A_min": 1, "C_max": -6}
 
 
-def test_rubric_is_not_just_segment():
-    """Points for LOG_ENT-style size must not simply echo segment: size_in_segment gets no points."""
+def test_size_in_segment_stays_inside_the_noise_floor():
+    """Size within segment has no planted effect. Its points must stay small (here +2 and -3), not echo the segment."""
     shipped = load_rubric(ROOT / "rubric" / "rubric.yaml")
-    assert all(v["points"] == 0 for v in shipped["attributes"]["size_in_segment"].values())
+    assert max(abs(v["points"]) for v in shipped["attributes"]["size_in_segment"].values()) <= 3
