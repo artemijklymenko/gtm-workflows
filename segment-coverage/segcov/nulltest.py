@@ -63,7 +63,52 @@ def null_test(tables, cfg, runs=None, seed=None, rule=None):
             "null_below_mean": sum(tally["below"]) / runs, "null_above_mean": sum(tally["above"]) / runs,
             "null_share_with_any_call": tally["any_flag"] / runs,
             "null_below_ge_observed": sum(x >= obs["below"] for x in tally["below"]) / runs,
+            "observed_total": obs["below"] + obs["above"], "null_total_mean": (sum(tally["below"]) + sum(tally["above"])) / runs,
+            "null_total_ge_observed": sum(b + a >= obs["below"] + obs["above"] for b, a in zip(tally["below"], tally["above"])) / runs,
             "observed_any_flag": obs["any_flag"], "observed_any_removal_flag": obs["any_removal_flag"],
             "observed_any_move": obs["any_move"],
             "move_level": {"any_flag": tally["any_flag"] / runs, "any_removal_flag": tally["any_removal_flag"] / runs,
                            "any_move": tally["any_move"] / runs}}
+
+
+def count_flags(analysis, cfg, bar, min_deals):
+    """Cells flagged (below plus above) at a given bar and minimum number of closed deals."""
+    c = cells_mod.with_overrides(cfg, evidence={"bar_probability": bar, "min_deals_for_move": min_deals})
+    return sum(cell_call(cell, c) != "none" for cell in analysis["cells"].values())
+
+
+def bar_table(tables, cfg, candidates=None, runs=None, seeds=None, min_deals=None, k=None, leave_one_out=None):
+    """Average chance flags per run at each candidate bar, from shuffled owners, for each seed.
+    min_deals can be a list (the sensitivity grid needs several); the result is keyed by (min_deals, bar).
+    Returns {"candidates", "seeds", "runs", "means": {(m, bar): [mean per seed]}}."""
+    bs = cfg["bar_selection"]
+    candidates = bs["candidates"] if candidates is None else candidates
+    runs = bs["runs"] if runs is None else runs
+    seeds = bs["seeds"] if seeds is None else seeds
+    ms = [cfg["evidence"]["min_deals_for_move"]] if min_deals is None else ([min_deals] if isinstance(min_deals, int) else list(min_deals))
+    means = {(m, b): [] for m in ms for b in candidates}
+    for seed in seeds:
+        rng = random.Random(seed)
+        tot = {key: 0 for key in means}
+        t = dict(tables)
+        for _ in range(runs):
+            t["deals"] = shuffle_owners(tables["deals"], rng)
+            a = cells_mod.analyse(t, cfg, k=k, leave_one_out=leave_one_out)
+            for (m, b) in tot:
+                tot[(m, b)] += count_flags(a, cfg, b, m)
+        for key in means:
+            means[key].append(tot[key] / runs)
+    return {"candidates": list(candidates), "seeds": list(seeds), "runs": runs, "means": means}
+
+
+def choose_bar(table, target, min_deals):
+    """The lowest candidate whose average chance flags per run (mean of the seeds) is at most the target.
+    If none meets it, the strictest candidate. Returns {"bar", "met", "rows"} with one row per candidate."""
+    rows = []
+    for b in table["candidates"]:
+        per_seed = table["means"][(min_deals, b)]
+        rows.append({"bar": b, "per_seed": per_seed, "mean": sum(per_seed) / len(per_seed),
+                     "spread": max(per_seed) - min(per_seed)})
+    ok = [r for r in rows if r["mean"] <= target]
+    pick = min(ok, key=lambda r: r["bar"]) if ok else max(rows, key=lambda r: r["bar"])
+    return {"bar": pick["bar"], "met": bool(ok), "target": target, "rows": rows}

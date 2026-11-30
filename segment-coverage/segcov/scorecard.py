@@ -14,6 +14,22 @@ def slot_counts(coverage):
     return dict(out)
 
 
+def mix_expected_sd(seg_deals, closed):
+    """Standard error of the rate the segment's source mix predicts. That rate is the segment's source shares times
+    the company win rate of each source, and each source rate rests on a finite number of closed deals."""
+    by = {}
+    for d in closed:
+        n, w = by.get(d["source"], (0, 0))
+        by[d["source"]] = (n + 1, w + (d["outcome"] == "won"))
+    var = 0.0
+    for src in {d["source"] for d in seg_deals}:
+        share = sum(d["source"] == src for d in seg_deals) / len(seg_deals)
+        n, w = by[src]
+        rate = w / n
+        var += share * share * rate * (1 - rate) / n
+    return var ** 0.5
+
+
 def segment_scorecard(analysis, tables, cfg, coverage):
     """One row per segment with the measures the sunset rule needs, and a status.
     The win-rate test compares the segment with the rate its own source mix predicts (company rate x source factors),
@@ -57,7 +73,9 @@ def segment_scorecard(analysis, tables, cfg, coverage):
         seg_deals = [d for d in closed if d["segment_id"] == s]
         mix_expected = company * sum(analysis["source_factors"][d["source"]] for d in seg_deals) / len(seg_deals)
         a, b = stats.posterior_params(info["wins"], info["closed"], mix_expected, k)
-        p_below = 1 - stats.prob_above(a, b, mix_expected)
+        p_below_fixed = 1 - stats.prob_above(a, b, mix_expected)
+        mix_sd = mix_expected_sd(seg_deals, closed)
+        p_below = 1 - stats.prob_greater(a, b, *stats.beta_from_mean_sd(mix_expected, mix_sd))
         n_slots = slots.get(s, 0)
         bps = book[s] / n_slots if n_slots else 0.0
         ratio = bps / company_bps if company_bps else 0.0
@@ -79,7 +97,7 @@ def segment_scorecard(analysis, tables, cfg, coverage):
             status = "keep"
         rows[s] = {
             "segment_id": s, "closed": info["closed"], "wins": info["wins"], "win_rate": info["rate"],
-            "mix_expected_rate": mix_expected, "p_below_company": p_below, "slots": n_slots, "slot_share": slot_share,
+            "mix_expected_rate": mix_expected, "mix_expected_sd": mix_sd, "p_below_company": p_below, "p_below_fixed_expected": p_below_fixed, "slots": n_slots, "slot_share": slot_share,
             "pipeline": pipe[s], "pipeline_share": pipe_share, "pipeline_ratio": pipe_ratio,
             "pipeline_deals": pipe_n[s], "deal_share": count_share, "deal_count_ratio": count_ratio,
             "pipeline_per_slot": pipe[s] / n_slots if n_slots else 0.0,

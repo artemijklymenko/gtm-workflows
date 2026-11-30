@@ -68,7 +68,7 @@ def prob_above(a, b, threshold):
 def beta_from_mean_sd(mean, sd):
     """Beta(a, b) with the given mean and standard deviation (method of moments). The sd is capped at what a Beta allows."""
     mean = min(max(mean, 1e-6), 1 - 1e-6)
-    var = min(sd * sd, mean * (1 - mean) * 0.99)
+    var = max(min(sd * sd, mean * (1 - mean) * 0.99), 1e-8)
     n = mean * (1 - mean) / var - 1
     return mean * n, (1 - mean) * n
 
@@ -78,6 +78,7 @@ def prob_greater(a1, b1, a2, b2, points=500):
     """P(X > Y) for independent X ~ Beta(a1, b1) and Y ~ Beta(a2, b2): both rates uncertain.
     Numerical integration on a grid that is dense near 0 and 1. Ties count half, so two identical
     distributions give exactly 0.5 and swapping X and Y gives exactly 1 minus the result."""
+    a1, b1, a2, b2 = (max(v, 1e-6) for v in (a1, b1, a2, b2))      # a Beta needs positive parameters
     xs = [0.5 * (1 - math.cos(math.pi * (i + 0.5) / points)) for i in range(points)]
     edges = [0.5 * (1 - math.cos(math.pi * i / points)) for i in range(points + 1)]
 

@@ -92,7 +92,7 @@ def test_the_per_ae_limit_blocks_a_relocation_in_the_full_rule():
     mgr = {"R1": "M1", "R2": "M1", "R3": "M2", "R4": "M2"}
     ok = assign.propose_map(a, cov, mgr, set(), CFG)
     blocked = assign.propose_map(a, cov, mgr, set(), override(constraints={"max_slot_changes_per_ae": 0}))
-    assert ok["changes"] == [("drop", "R1", "A")] and blocked["changes"] == [] and "change limit" in blocked["unresolved"][0]["reason"]
+    assert ok["changes"] == [("drop", "R1", "A")] and blocked["changes"] == [] and "exceed the change limit" in blocked["unresolved"][0]["why"]
 
 
 # ---- the starved test uses the share of deals, not euros ----

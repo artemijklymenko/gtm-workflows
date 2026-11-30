@@ -3,9 +3,10 @@ import os
 
 import pytest
 
-from segcov import assign, load
+from segcov import assign, cells, load
 
-CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
+CFG = cells.with_overrides(load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml")),
+                           evidence={"bar_probability": 0.90})       # fixed here so these tests do not move when the selection rule does
 MGR = {"R1": "M1", "R2": "M1", "R3": "M2", "R4": "M2"}
 
 
@@ -132,4 +133,5 @@ def test_unresolved_reason_names_the_blocker():
     a = analysis([cell("R1", "A", 20, 0.05)])
     c = cov(R1="ABC", R2="AB", R3="BC", R4="AC")
     res = assign.propose_map(a, c, MGR, set(), CFG, load_ok=lambda m: False)
-    assert "overload the segment" in res["unresolved"][0]["reason"]
+    assert "overload the segment" in res["unresolved"][0]["why"]
+    assert "more open deals than its AEs can handle" in res["unresolved"][0]["reason"] and res["unresolved"][0]["reason"].endswith("different move.")

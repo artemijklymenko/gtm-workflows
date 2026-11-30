@@ -29,7 +29,9 @@ def test_scorecard_statuses_hand_computed():
     assert rows["A"]["bookings_per_slot"] == pytest.approx(300)
     assert rows["B"]["deal_count_ratio"] == pytest.approx(0.2 / (1 / 3))
     # segment C: 0 of 20, shrunk toward the company rate 0.18 -> Beta(2.7, 32.3); exact P(below 0.18), checked by numerical integration
-    assert rows["C"]["p_below_company"] == pytest.approx(_numeric_cdf(2.7, 32.3, 0.18, 400000), abs=1e-5)
+    assert rows["C"]["p_below_fixed_expected"] == pytest.approx(_numeric_cdf(2.7, 32.3, 0.18, 400000), abs=1e-5)
+    # the predicted rate is itself an estimate, so the honest probability sits between one half and the fixed-rate figure
+    assert 0.5 < rows["C"]["p_below_company"] < rows["C"]["p_below_fixed_expected"]
     assert rows["A"]["status"] == "keep"
     assert rows["B"]["status"] == "starved"
     assert rows["C"]["status"] == "sunset_candidate"
@@ -84,7 +86,9 @@ def test_regression_committed_data_scorecard():
     rows = scorecard.segment_scorecard(a, t, CFG, load.current_map(t["reps"]))
     assert [s for s, r in rows.items() if r["status"] == "sunset_candidate"] == ["HC_MM"]
     assert rows["HC_MM"]["wins"] == 1 and rows["HC_MM"]["closed"] == 28
-    assert rows["LOG_ENT"]["status"] == "watch"        # low win rate, but large deals carry the bookings
+    # Logistics Enterprise: low win rate and large deals. With the predicted rate treated as an estimate its probability of
+    # being below that rate is 0.797, just under the 0.80 test, so it is no longer on the watch status.
+    assert rows["LOG_ENT"]["status"] == "keep" and 0.75 < rows["LOG_ENT"]["p_below_company"] < 0.80
     assert sum(r["slots"] for r in rows.values()) == 20
 
 
@@ -98,6 +102,6 @@ def test_segment_test_uses_the_rate_its_source_mix_predicts():
     # company 12 of 40 = 0.30; outbound factor 0.10 / 0.30; B predicted 0.30 x 1/3 = 0.10 = its actual rate
     assert rows["B"]["mix_expected_rate"] == pytest.approx(0.10)
     # B: 2 of 20 at a predicted 0.10 -> Beta(3.5, 31.5); exact P(below 0.10) is a little above one half because the density is skewed
-    assert rows["B"]["p_below_company"] == pytest.approx(_numeric_cdf(3.5, 31.5, 0.10, 400000), abs=1e-5)
-    assert 0.5 < rows["B"]["p_below_company"] < 0.6
+    assert rows["B"]["p_below_fixed_expected"] == pytest.approx(_numeric_cdf(3.5, 31.5, 0.10, 400000), abs=1e-5)
+    assert 0.4 < rows["B"]["p_below_company"] < 0.6
     assert rows["B"]["status"] != "sunset_candidate"

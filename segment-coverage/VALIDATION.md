@@ -6,12 +6,12 @@ Rule for reading the table: a model that says 'not enough evidence' for a true e
 
 ## Rep-by-segment pairs
 
-| Planted | Pair | Win multiplier | Covered today | Closed | Won | Model shrunk rate | P in planted direction | Evidence | Model said (bar 90%) | Why | At an 80% bar | Point estimate direction |
+| Planted | Pair | Win multiplier | Covered today | Closed | Won | Model shrunk rate | P in planted direction | Evidence | Model said (bar 95%) | Why | At an 80% bar | Point estimate direction |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | strong | Jonas Weiler in Logistics Mid-Market | 2.5 | yes | 32 | 6 | 21.1% vs other reps 17.5% | 70% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
-| strong | Lucia Ferrer in Field Services Mid-Market | 2.5 | yes | 18 | 5 | 19.7% vs other reps 8.3% | 92% | moderate | recovered |  | recovered | right |
+| strong | Lucia Ferrer in Field Services Mid-Market | 2.5 | yes | 18 | 5 | 19.7% vs other reps 8.3% | 92% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
 | strong | Mateusz Krol in Field Services SMB | 2.5 | yes | 28 | 8 | 21.5% vs other reps 17.5% | 72% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
-| strong | Sofie Dahl in Retail Mid-Market | 2.0 | yes | 23 | 9 | 24.4% vs other reps 4.2% | 100% | moderate | recovered |  | recovered | right |
+| strong | Sofie Dahl in Retail Mid-Market | 2.0 | yes | 23 | 9 | 24.4% vs other reps 4.2% | >99% | moderate | recovered |  | recovered | right |
 | strong | Niamh Gallagher in Field Services Mid-Market | 2.5 | yes | 18 | 2 | 12.3% vs other reps 13.3% | 41% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
 | strong | Pieter van Dalen in Logistics Enterprise | 2.5 | yes | 14 | 1 | 5.9% vs other reps 6.7% | 30% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
 | strong | Jonas Weiler in Field Services Mid-Market | 2.0 | no (overflow) | 9 | 2 | 15.7% vs other reps 11.6% | 65% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | right |
@@ -19,7 +19,7 @@ Rule for reading the table: a model that says 'not enough evidence' for a true e
 | strong | Pieter van Dalen in Field Services SMB | 2.0 | no (overflow) | 5 | 2 | 21.8% vs other reps 19.8% | 57% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | right |
 | strong | Alina Rusu in Retail Mid-Market | 1.8 | no (overflow) | 9 | 0 | 11.1% vs other reps 17.7% | 19% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | wrong |
 | weak | Lucia Ferrer in Logistics Enterprise | 0.33 | yes | 7 | 1 | 6.5% vs other reps 5.4% | 60% | thin | not enough evidence | thin (under 12 deals) | not enough evidence | wrong |
-| weak | Mateusz Krol in Field Services Mid-Market | 0.33 | yes | 19 | 0 | 7.5% vs other reps 16.9% | 93% | moderate | recovered |  | recovered | right |
+| weak | Mateusz Krol in Field Services Mid-Market | 0.33 | yes | 19 | 0 | 7.5% vs other reps 16.9% | 93% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
 | weak | Sofie Dahl in Field Services SMB | 0.5 | yes | 30 | 6 | 22.3% vs other reps 21.3% | 41% | strong | not enough evidence | 12+ deals, probability under the bar | not enough evidence | wrong |
 | weak | Niamh Gallagher in Logistics Mid-Market | 0.33 | yes | 24 | 3 | 15.1% vs other reps 20.0% | 73% | moderate | not enough evidence | 12+ deals, probability under the bar | not enough evidence | right |
 | weak | Hugo Lambert in Retail Mid-Market | 0.33 | yes | 15 | 0 | 9.8% vs other reps 19.6% | 90% | moderate | not enough evidence | 12+ deals, probability under the bar | recovered | right |
@@ -27,8 +27,9 @@ Rule for reading the table: a model that says 'not enough evidence' for a true e
 
 ### Count
 
-At the stated bar (90%, 12 deals minimum), 16 planted pairs: **3 recovered, 13 not enough evidence, 0 wrong.**
-At an 80 percent bar: 4 recovered, 12 not enough evidence, 0 wrong.
+At the stated bar (95%, 12 deals minimum), 16 planted pairs: **1 recovered, 15 not enough evidence, 0 wrong.**
+At an 80 percent bar: 4 recovered, 12 not enough evidence, 0 wrong. That bar is shown for comparison only: shuffled owners flag several cells per run at 80 percent (`PERFORMANCE_TABLES.md`, section 8b).
+The 95% bar was picked by the false-flag rule in `config.yaml` before this comparison was made, not by looking at the key.
 The shrunk point estimate sits on the correct side of the comparator rate in 10 of 15 pairs that have any deals. That is a direction, not a call: the model does not act on it.
 
 ### Cells on the watch list, checked against the key
@@ -36,8 +37,6 @@ The shrunk point estimate sits on the correct side of the comparator rate in 10 
 | Cell the model flagged | Call | Closed | Won | Key | Verdict |
 |---|---|---|---|---|---|
 | Sofie Dahl in Retail Mid-Market | above | 23 | 9 | planted strong (2.0) | correct |
-| Lucia Ferrer in Field Services Mid-Market | above | 18 | 5 | planted strong (2.5) | correct |
-| Mateusz Krol in Field Services Mid-Market | below | 19 | 0 | planted weak (0.33) | correct |
 
 ### Pooled pairs
 
@@ -45,7 +44,7 @@ Pooled as the key's tests do it: the 10 strong pairs won 35 of 156 (22.4%); the 
 
 ## Weak segment
 
-Healthcare Mid-Market is planted as the weak segment (base win rate 0.03, three AEs). **Recovered.** Scorecard status: sunset_candidate. 1 win in 28 closed deals, 95% probability of being below the rate its source mix predicts, 4% of company bookings per slot, 8.7% of deals created against 15% of slots. On the first three quarters its status was sunset_candidate. The recommendation (cut back to two AEs, do not close) is a judgment call the key cannot grade.
+Healthcare Mid-Market is planted as the weak segment (base win rate 0.03, three AEs). **Recovered.** Scorecard status: sunset_candidate. 1 win in 28 closed deals, 94% probability of being below the rate its source mix predicts, 4% of company bookings per slot, 8.7% of deals created against 15% of slots. On the first three quarters its status was sunset_candidate. The rate its source mix predicts (14.7%) is itself an estimate, with a standard error of 1.7 points. Counting that uncertainty lowers the probability from 95% to 94%; the segment still clears the 80% test. The recommendation (cut back to two AEs, do not close) is a judgment call the key cannot grade.
 
 ## The exchange the first build proposed, checked against the key
 
@@ -60,7 +59,7 @@ Reading: the exchange swapped a planted weak pair for an unplanted one. By the k
 
 ## Misses, and what the key shows about method
 
-- **Not enough evidence (13 pairs).** 6 of them have under 12 closed deals; the other 7 have 12 or more but not enough separation from the comparator once shrunk. The key's own note says cells hold 7 to 30 closed deals. This is the correct output.
+- **Not enough evidence (15 pairs).** 6 of them have under 12 closed deals; the other 9 have 12 or more but not enough separation from the comparator once shrunk. The key's own note says cells hold 7 to 30 closed deals. This is the correct output.
 - **A trap the model avoided.** Pieter van Dalen in Logistics Enterprise is planted strong (2.5) and shows 1 win in 14 deals. A model that acted on raw cell rates would have removed the strongest AE. The call here is 'none'.
-- **Segment test and source mix (fixed after the first validation).** Logistics Enterprise is 61% SDR outbound (27 of 44 closed deals), so its raw rate of 6.8% looked weak partly for that reason; its mix predicts 10.7%. The key plants no weak Logistics Enterprise segment. The probability of being below the predicted rate is now 81%.
+- **Segment test and source mix (fixed after the first validation).** Logistics Enterprise is 61% SDR outbound (27 of 44 closed deals), so its raw rate of 6.8% looked weak partly for that reason; its mix predicts 10.7%. The key plants no weak Logistics Enterprise segment. The probability of being below the predicted rate is now 80%.
 - **Rep-level evidence.** The first build allowed a rep-level record to justify adding an AE to a segment. The key shows skill belongs to the pair, so that tier was removed (CHANGELOG entry 10).

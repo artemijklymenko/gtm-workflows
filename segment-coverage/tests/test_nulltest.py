@@ -87,3 +87,37 @@ def test_move_level_rate_is_never_above_the_flag_rate_and_uses_the_rule():
     assert out["move_level"]["any_move"] <= out["move_level"]["any_flag"]
     never = nulltest.null_test(planted_tables(), CFG, runs=10, seed=5, rule=lambda a: {"changes": []})
     assert never["move_level"]["any_move"] == 0.0 and never["observed_any_move"] is False
+
+
+def _table(means):
+    return {"candidates": sorted({b for (_, b) in means}), "seeds": [1, 2], "runs": 10, "means": means}
+
+
+def test_choose_bar_takes_the_lowest_candidate_that_meets_the_target():
+    t = _table({(12, 0.8): [3.0, 3.2], (12, 0.9): [0.9, 0.7], (12, 0.95): [0.4, 0.5], (12, 0.975): [0.1, 0.1]})
+    pick = nulltest.choose_bar(t, 0.5, 12)
+    assert pick["bar"] == 0.95 and pick["met"]
+    assert [r["bar"] for r in pick["rows"]] == [0.8, 0.9, 0.95, 0.975]
+    assert pick["rows"][1]["mean"] == 0.8 and round(pick["rows"][1]["spread"], 6) == 0.2
+
+
+def test_choose_bar_uses_the_target_exactly_and_the_average_of_the_seeds():
+    t = _table({(12, 0.8): [0.4, 0.6], (12, 0.9): [0.1, 0.1]})
+    assert nulltest.choose_bar(t, 0.5, 12)["bar"] == 0.8          # mean 0.5 is at the target
+    assert nulltest.choose_bar(t, 0.49, 12)["bar"] == 0.9
+
+
+def test_choose_bar_falls_back_to_the_strictest_when_nothing_meets_the_target():
+    t = _table({(12, 0.8): [3, 3], (12, 0.9): [2, 2], (12, 0.95): [1, 1]})
+    pick = nulltest.choose_bar(t, 0.5, 12)
+    assert pick["bar"] == 0.95 and not pick["met"]
+
+
+def test_bar_table_is_repeatable_and_a_stricter_bar_never_flags_more():
+    from test_config_drives_output import CFG
+    t = planted_tables()
+    one = nulltest.bar_table(t, CFG, candidates=[0.8, 0.9, 0.95], runs=8, seeds=[3, 4])
+    two = nulltest.bar_table(t, CFG, candidates=[0.8, 0.9, 0.95], runs=8, seeds=[3, 4])
+    assert one["means"] == two["means"]
+    for i in range(2):
+        assert one["means"][(12, 0.8)][i] >= one["means"][(12, 0.9)][i] >= one["means"][(12, 0.95)][i]

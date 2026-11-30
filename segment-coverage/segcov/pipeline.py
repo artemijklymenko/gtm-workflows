@@ -2,10 +2,20 @@
 from . import assign, capacity, cells as cells_mod, checks, decision, impact, load, nulltest, scorecard, sensitivity, shrinkage, stability
 
 
-def run_all(config_path, null_runs=None):
-    """Load data, build tables, propose the map, estimate impact, check stability and sensitivity."""
+def run_all(config_path, null_runs=None, select_bar=False, sens_runs=None):
+    """Load data, build tables, propose the map, estimate impact, check stability and sensitivity.
+    select_bar=True applies the bar-selection rule (shuffle test over the candidate bars) and uses the bar it picks;
+    otherwise the bar in config.yaml is used. null_runs and sens_runs shorten the shuffle tests (tests do this)."""
     cfg = load.load_config(config_path)
     tables = load.load_tables(cfg["data_dir_abs"])
+    bar_choice = None
+    if select_bar:
+        bs = cfg["bar_selection"]
+        table = nulltest.bar_table(tables, cfg, runs=null_runs)
+        bar_choice = nulltest.choose_bar(table, bs["max_chance_flags_per_run"], cfg["evidence"]["min_deals_for_move"])
+        bar_choice["runs"], bar_choice["seeds"] = table["runs"], table["seeds"]
+        bar_choice["config_bar"] = cfg["evidence"]["bar_probability"]
+        cfg = cells_mod.with_overrides(cfg, evidence={"bar_probability": bar_choice["bar"]})
     names = {r["rep_id"]: r["name"] for r in tables["reps"]}
     seg_names = {s["segment_id"]: s["name"] for s in tables["segments"]}
     manager_of = {r["rep_id"]: r["manager_id"] for r in tables["reps"]}
@@ -40,8 +50,9 @@ def run_all(config_path, null_runs=None):
         "mature": checks.mature_cohort(tables, cfg, analysis), "k_scan": {"others": shrinkage.scan(analysis, cfg["shrinkage_scan"]),
                    "whole": shrinkage.scan(cells_mod.analyse(tables, cfg, leave_one_out=False), cfg["shrinkage_scan"])},
         "open_new_business": sum(d["outcome"] == "open" for d in analysis["pipeline_deals"]),
-        "sensitivity": sensitivity.grid(tables, cfg, (current, manager_of, largest, load_ok)),
+        "sensitivity": sensitivity.grid(tables, cfg, (current, manager_of, largest, load_ok), null_runs=sens_runs),
         "stability": stability.stability_check(tables, cfg, current, manager_of, largest, load_ok, analysis, result),
         "null": nulltest.null_test(tables, cfg, runs=null_runs, rule=lambda a: assign.propose_map(a, current, manager_of, largest, cfg, load_ok)),
+        "bar_choice": bar_choice,
         "capacity": {"per_ae": cap_per_ae, "typical": typical_cap, "demand": demand, "weeks": len(weeks), "current": cap_now},
     }

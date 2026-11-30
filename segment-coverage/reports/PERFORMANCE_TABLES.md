@@ -30,7 +30,7 @@ Evidence label: strong is 25 or more closed deals, moderate 12 to 24, thin under
 | Hugo Lambert | Logistics Mid-Market | yes | 28 | 7 | 25.0% | 18.8% (9% to 32%) | 71% | 29% | EUR 23,275 | EUR 162,928 | EUR 1,105,000 | strong |
 | Niamh Gallagher | Logistics Mid-Market | yes | 24 | 3 | 12.5% | 15.1% (6% to 28%) | 27% | 73% | EUR 70,198 | EUR 210,593 | EUR 1,413,000 | moderate |
 | Mateusz Krol | Logistics Mid-Market | no | 5 | 0 | 0.0% | 14.3% (3% to 32%) | 28% | 72% | - | EUR 0 | EUR 483,400 | thin |
-| Sofie Dahl | Retail Mid-Market | yes | 23 | 9 | 39.1% | 24.4% (12% to 39%) | 100% | 0% | EUR 19,852 | EUR 178,665 | EUR 990,400 | moderate |
+| Sofie Dahl | Retail Mid-Market | yes | 23 | 9 | 39.1% | 24.4% (12% to 39%) | >99% | <1% | EUR 19,852 | EUR 178,665 | EUR 990,400 | moderate |
 | Hugo Lambert | Retail Mid-Market | yes | 15 | 0 | 0.0% | 9.8% (2% to 23%) | 10% | 90% | - | EUR 0 | EUR 668,400 | moderate |
 | Lucia Ferrer | Retail Mid-Market | yes | 13 | 2 | 15.4% | 15.5% (5% to 31%) | 48% | 52% | EUR 6,461 | EUR 12,922 | EUR 535,000 | moderate |
 | Pieter van Dalen | Retail Mid-Market | yes | 11 | 0 | 0.0% | 10.6% (2% to 25%) | 16% | 84% | - | EUR 0 | EUR 393,000 | thin |
@@ -93,12 +93,12 @@ Cost of the adjustment: the source factors are estimated company-wide (three sou
 |---|---|---|---|---|---|---|---|---|---|
 | Jonas Weiler | 58 | 8 | 7.5 | 49% | Logistics Mid-Market | 6 / 5.1 | 2 / 2.5 | 73% | no |
 | Lucia Ferrer | 38 | 8 | 4.9 | 10% | Field Services Mid-Market | 5 / 2.2 | 3 / 2.7 | 52% | no |
-| Mateusz Krol | 52 | 8 | 10.0 | 81% | Field Services SMB | 8 / 6.6 | 0 / 3.3 | 100% | no |
+| Mateusz Krol | 52 | 8 | 10.0 | 81% | Field Services SMB | 8 / 6.6 | 0 / 3.3 | >99% | no |
 | Sofie Dahl | 69 | 16 | 10.2 | 3% | Retail Mid-Market | 9 / 3.7 | 7 / 6.5 | 49% | no |
 | Niamh Gallagher | 42 | 5 | 6.7 | 83% | Field Services Mid-Market | 2 / 2.3 | 3 / 4.5 | 86% | no |
 | Pieter van Dalen | 33 | 4 | 3.9 | 56% | Healthcare Mid-Market | 1 / 0.1 | 3 / 3.7 | 75% | no |
 | Alina Rusu | 59 | 4 | 8.5 | 98% | Healthcare Mid-Market | 0 / 0.4 | 4 / 8.0 | 97% | no |
-| Hugo Lambert | 50 | 7 | 8.4 | 77% | Logistics Mid-Market | 7 / 5.7 | 0 / 2.7 | 100% | no |
+| Hugo Lambert | 50 | 7 | 8.4 | 77% | Logistics Mid-Market | 7 / 5.7 | 0 / 2.7 | >99% | no |
 
 Expected wins use the segment rate and the source mix of each deal. The best cell is the one with the most wins above expectation. No recommendation rests on a rep-level record: it counts as evidence only if it still holds after the best cell is removed. 'Chance an average rep does this well' is the exact probability that a rep with these deals and average skill wins this many or more.
 
@@ -106,12 +106,12 @@ Expected wins use the segment rate and the source mix of each deal. The best cel
 
 | Segment | Closed | Won | Win rate | Rate its source mix predicts | P below that | Slots | Deals created (share of slots) | Bookings (won deals) | Bookings per slot | vs company | Expansion bookings | Open pipeline (deals) | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Healthcare Mid-Market | 28 | 1 | 3.6% | 14.7% | 95% | 3 | 52 (0.58x) | EUR 13,056 (1) | EUR 4,352 | 4% | EUR 2,257 | EUR 585,589 (24) | sunset_candidate |
-| Field Services SMB | 91 | 19 | 20.9% | 17.0% | 20% | 3 | 113 (1.26x) | EUR 102,836 (19) | EUR 34,279 | 35% | EUR 39,998 | EUR 101,415 (22) | watch |
-| Retail Mid-Market | 71 | 11 | 15.5% | 13.8% | 38% | 4 | 107 (0.90x) | EUR 191,587 (11) | EUR 47,897 | 49% | EUR 23,832 | EUR 1,115,131 (36) | watch |
-| Field Services Mid-Market | 78 | 10 | 12.8% | 15.6% | 76% | 4 | 109 (0.91x) | EUR 414,978 (10) | EUR 103,744 | 107% | EUR 20,255 | EUR 1,189,559 (31) | keep |
-| Logistics Mid-Market | 89 | 16 | 18.0% | 15.3% | 29% | 3 | 130 (1.45x) | EUR 548,083 (16) | EUR 182,694 | 189% | EUR 8,138 | EUR 1,563,562 (41) | keep |
-| Logistics Enterprise | 44 | 3 | 6.8% | 10.7% | 81% | 3 | 86 (0.96x) | EUR 666,676 (3) | EUR 222,225 | 229% | EUR 34,519 | EUR 7,997,159 (42) | watch |
+| Healthcare Mid-Market | 28 | 1 | 3.6% | 14.7% | 94% | 3 | 52 (0.58x) | EUR 13,056 (1) | EUR 4,352 | 4% | EUR 2,257 | EUR 585,589 (24) | sunset_candidate |
+| Field Services SMB | 91 | 19 | 20.9% | 17.0% | 23% | 3 | 113 (1.26x) | EUR 102,836 (19) | EUR 34,279 | 35% | EUR 39,998 | EUR 101,415 (22) | watch |
+| Retail Mid-Market | 71 | 11 | 15.5% | 13.8% | 39% | 4 | 107 (0.90x) | EUR 191,587 (11) | EUR 47,897 | 49% | EUR 23,832 | EUR 1,115,131 (36) | watch |
+| Field Services Mid-Market | 78 | 10 | 12.8% | 15.6% | 74% | 4 | 109 (0.91x) | EUR 414,978 (10) | EUR 103,744 | 107% | EUR 20,255 | EUR 1,189,559 (31) | keep |
+| Logistics Mid-Market | 89 | 16 | 18.0% | 15.3% | 30% | 3 | 130 (1.45x) | EUR 548,083 (16) | EUR 182,694 | 189% | EUR 8,138 | EUR 1,563,562 (41) | keep |
+| Logistics Enterprise | 44 | 3 | 6.8% | 10.7% | 80% | 3 | 86 (0.96x) | EUR 666,676 (3) | EUR 222,225 | 229% | EUR 34,519 | EUR 7,997,159 (42) | keep |
 
 Company bookings per slot: EUR 96,861. A segment is a sunset candidate only if the probability of being below the rate its source mix predicts is at least 80% and bookings per slot are under 60% of the company figure. Starved means a share of deals created under 0.70 times its share of slots, with a win rate that is not low.
 
@@ -144,9 +144,7 @@ Open pipeline: 24 deals, EUR 585,589 at creation amount. Weighted by a win-rate 
 
 The default is that no rep moves. The rule below only asks whether any relocation satisfies every constraint on its own. Step log:
 
-- Step 1: 1 covered cells clear the drop bar: R06/FS_MM (P worse 93%)
-- Step 2: R06/FS_MM: 0 replacement(s) with direct evidence clear the bar: none
-- Step 4: R06/FS_MM unchanged: no valid move (break a constraint).
+- Step 1: 0 covered cells clear the drop bar: none
 
 Relocations that satisfy every constraint: 0. Constraint violations in the current map: none.
 
@@ -159,7 +157,7 @@ Relocations that satisfy every constraint: 0. Constraint violations in the curre
 | Lucia Ferrer | Field Services Mid-Market | 18 | 19.7% | evidence not conclusive (P worse 8%, P better 92%) |
 | Lucia Ferrer | Logistics Enterprise | 7 | 6.5% | evidence too thin (7 closed deals, bar is 12) |
 | Lucia Ferrer | Retail Mid-Market | 13 | 15.5% | evidence not conclusive (P worse 52%, P better 48%) |
-| Mateusz Krol | Field Services Mid-Market | 19 | 7.5% | no relocation satisfies the constraints on its own: break a constraint |
+| Mateusz Krol | Field Services Mid-Market | 19 | 7.5% | evidence not conclusive (P worse 93%, P better 7%) |
 | Mateusz Krol | Field Services SMB | 28 | 21.5% | evidence not conclusive (P worse 28%, P better 72%) |
 | Sofie Dahl | Field Services SMB | 30 | 22.3% | evidence not conclusive (P worse 41%, P better 59%) |
 | Sofie Dahl | Healthcare Mid-Market | 6 | 3.2% | evidence too thin (6 closed deals, bar is 12) |
@@ -177,64 +175,55 @@ Relocations that satisfy every constraint: 0. Constraint violations in the curre
 
 ## 6. Expected effect of the optional line
 
-Mateusz Krol in Field Services Mid-Market: replaced by an AE who performs at the segment rate.
-
-|  | Today | After the change | Difference: median (80% range) |
-|---|---|---|---|
-| Expected wins | 59.1 | 61.0 | +1.7 (-0.6 to +4.6) |
-| Expected bookings | EUR 1,837,562 | EUR 1,914,207 | EUR 68,727 (-EUR 23,288 to EUR 191,062) |
-
-Share of 2,000 simulated draws in which bookings rise: 83%. Assumptions: next year's closed deals per segment equal the last twelve months (Field Services Mid-Market 78, Field Services SMB 91, Healthcare Mid-Market 28, Logistics Enterprise 44, Logistics Mid-Market 89, Retail Mid-Market 71); deals split evenly among a segment's AEs; the replacement performs at the segment rate; no ramp loss; average won deal size per segment unchanged. This is an estimate, not a promise.
+No cell is flagged on the removal side, so there is no optional line.
 
 ## 7. Sensitivity
 
-The whole flagging rule and the relocation rule were rerun for every combination of four settings: shrinkage strength k in [5, 15, 30, 60], evidence bar in ['80%', '90%', '95%'], minimum closed deals in [10, 12, 16], and the comparator (the other reps or the whole segment). That is 72 settings. Nothing else was varied. The settings of the main run are k = 15, bar 90%, minimum 12 deals, other reps as comparator.
+The whole flagging rule and the relocation rule were rerun for every combination of four settings: shrinkage strength k in [5, 15, 30, 60], false-flag target in [0.25, 0.5, 1.0] chance flags per shuffled run (each sets the bar by the selection rule), minimum closed deals in [10, 12, 16], and the comparator (the other reps or the whole segment). That is 72 settings. Nothing else was varied. The settings of the main run are k = 15, bar 95%, minimum 12 deals, other reps as comparator.
 
-How many of the settings flag each cell (in the same direction):
+The bars chosen across the settings run from 80.0% to 97.5%. How many of the settings flag each cell (in the same direction):
 
 | AE | Segment | Direction | Settings flagging it (of 72) |
 |---|---|---|---|
-| Sofie Dahl | Retail Mid-Market | above | 60 |
-| Mateusz Krol | Field Services Mid-Market | below | 36 |
-| Lucia Ferrer | Field Services Mid-Market | above | 30 |
-| Hugo Lambert | Retail Mid-Market | below | 20 |
-| Alina Rusu | Healthcare Mid-Market | below | 16 |
-| Jonas Weiler | Logistics Enterprise | below | 12 |
-| Pieter van Dalen | Retail Mid-Market | below | 6 |
+| Sofie Dahl | Retail Mid-Market | above | 72 |
+| Mateusz Krol | Field Services Mid-Market | below | 25 |
+| Lucia Ferrer | Field Services Mid-Market | above | 7 |
+| Alina Rusu | Healthcare Mid-Market | below | 7 |
+| Hugo Lambert | Retail Mid-Market | below | 4 |
 
-Settings in which the full rule proposes any slot change: 16 of 72.
+Settings in which the full rule proposes any slot change: 7 of 72.
 
 By shrinkage strength k:
 
 | Shrinkage strength k | Settings | Average cells flagged | Settings with a slot change |
 |---|---|---|---|
-| 5 | 18 | 4.6 | 8 |
-| 15 | 18 | 2.9 | 4 |
-| 30 | 18 | 1.8 | 2 |
-| 60 | 18 | 0.6 | 2 |
+| 5 | 18 | 2.1 | 0 |
+| 15 | 18 | 1.7 | 0 |
+| 30 | 18 | 1.3 | 1 |
+| 60 | 18 | 1.3 | 6 |
 
-By evidence bar:
+By false-flag target:
 
-| Evidence bar | Settings | Average cells flagged | Settings with a slot change |
+| False-flag target | Settings | Average cells flagged | Settings with a slot change |
 |---|---|---|---|
-| 80% | 24 | 4.0 | 12 |
-| 90% | 24 | 2.3 | 4 |
-| 95% | 24 | 1.2 | 0 |
+| 0.25 per run | 24 | 1.2 | 2 |
+| 0.5 per run | 24 | 1.5 | 2 |
+| 1.0 per run | 24 | 2.1 | 3 |
 
 By minimum closed deals:
 
 | Minimum closed deals | Settings | Average cells flagged | Settings with a slot change |
 |---|---|---|---|
-| 10 | 24 | 3.0 | 8 |
-| 12 | 24 | 2.8 | 8 |
-| 16 | 24 | 1.8 | 0 |
+| 10 | 24 | 1.5 | 3 |
+| 12 | 24 | 1.8 | 4 |
+| 16 | 24 | 1.5 | 0 |
 
 By comparator:
 
 | Comparator | Settings | Average cells flagged | Settings with a slot change |
 |---|---|---|---|
-| whole segment | 36 | 2.4 | 10 |
-| other reps | 36 | 2.6 | 6 |
+| whole segment | 36 | 1.8 | 7 |
+| other reps | 36 | 1.4 | 0 |
 
 ## 8. Stability: first three quarters versus the full year
 
@@ -248,8 +237,6 @@ Step log of the three-quarter run:
 
 | AE | Segment | Call, 3 quarters | Call, full year | Flipped |
 |---|---|---|---|---|
-| Lucia Ferrer | Field Services Mid-Market | none | above | yes |
-| Mateusz Krol | Field Services Mid-Market | none | below | yes |
 | Sofie Dahl | Retail Mid-Market | above | above |  |
 
 | Segment | Status, 3 quarters | Status, full year |
@@ -257,23 +244,36 @@ Step log of the three-quarter run:
 | Field Services Mid-Market | keep | keep |
 | Field Services SMB | keep | watch |
 | Healthcare Mid-Market | sunset_candidate | sunset_candidate |
-| Logistics Enterprise | sunset_candidate | watch |
+| Logistics Enterprise | sunset_candidate | keep |
 | Logistics Mid-Market | keep | keep |
 | Retail Mid-Market | watch | watch |
 
+## 8b. How the evidence bar was chosen
+
+The bar is set by a rule written before the run (`config.yaml`, DESIGN amendment 10): the lowest candidate bar at which shuffling owners within each segment flags at most 0.5 cells per run on average (below plus above, cells with at least 12 closed deals). 400 shuffles for each of the seeds 7, 8; the choice uses the average of the seeds.
+
+| Candidate bar | Chance flags per run (seed 7, seed 8) | Average | Spread between seeds | Meets target | Chosen |
+|---|---|---|---|---|---|
+| 80.0% | 3.82, 3.75 | 3.78 | 0.08 | no |  |
+| 90.0% | 0.84, 0.78 | 0.81 | 0.06 | no |  |
+| 95.0% | 0.23, 0.20 | 0.22 | 0.03 | yes | chosen |
+| 97.5% | 0.08, 0.05 | 0.06 | 0.03 | yes |  |
+
+The lowest candidate that meets the target is 95.0%.
+
 ## 9. Null test: how often would the rule flag something by chance
 
-Owners were shuffled among deals of the same segment 400 times, which removes any rep effect and keeps segment and source effects. Each shuffle is run through the same method: exact Beta probabilities, the other-reps comparator and the same bar.
+Owners were shuffled among deals of the same segment 400 times, which removes any rep effect and keeps segment and source effects. Each shuffle is run through the same method: exact Beta probabilities with both rates uncertain, the other-reps comparator and the same bar.
 
 |  | Observed | Shuffled owners (average or share of runs) |
 |---|---|---|
-| Cells flagged below the segment | 1 | 0.38 |
-| Cells flagged above the segment | 2 | 0.47 |
-| Any watch-list entry | yes | 56% |
-| Any removal-side flag | yes | 32% |
-| Any slot change from the full rule (flag, replacement or drop, constraints, change limits, capacity) | no | 5% |
+| Cells flagged below the segment | 0 | 0.07 |
+| Cells flagged above the segment | 1 | 0.16 |
+| Any watch-list entry | yes | 21% |
+| Any removal-side flag | no | 6% |
+| Any slot change from the full rule (flag, replacement or drop, constraints, change limits, capacity) | no | none of 400 |
 
-A shuffle produced as many 'below' flags as observed in 32% of runs. The watch list alone is weak: chance produces entries in most shuffles. The move-level rate is the strongest safeguard, because a move needs a flag, a valid relocation, the constraints, the change limit and the capacity guard at once.
+Shuffling owners at random flags 0.2 cells per run on average with this rule; the real data shows 1. A shuffle flags at least that many in 21% of runs, so the list is not distinguishable from chance and is shown only as things to watch. The move-level rate is the strongest safeguard, because a move needs a flag, a valid relocation, the constraints, the change limit and the capacity guard at once.
 
 ## 9b. Open deals and the mature-cohort check
 
@@ -281,8 +281,6 @@ A shuffle produced as many 'below' flags as observed in 32% of runs. The watch l
 
 | AE | Segment | Call, mature cohort | Call, full year |
 |---|---|---|---|
-| Lucia Ferrer | Field Services Mid-Market | none | above |
-| Mateusz Krol | Field Services Mid-Market | none | below |
 | Sofie Dahl | Retail Mid-Market | above | above |
 
 ## 10. Capacity (descriptive only)
@@ -334,7 +332,7 @@ evidence:
   comparator_prior_weight: 10
   min_prior_rate: 0.01
   min_deals_for_move: 12
-  bar_probability: 0.9
+  bar_probability: 0.95
   new_rep_months: 12
 watch:
   history_min_closed: 5
@@ -362,6 +360,17 @@ impact:
   - 0.1
   - 0.9
   forward_months: 12
+bar_selection:
+  candidates:
+  - 0.8
+  - 0.9
+  - 0.95
+  - 0.975
+  max_chance_flags_per_run: 0.5
+  runs: 400
+  seeds:
+  - 7
+  - 8
 null_test:
   runs: 400
   seed: 7
@@ -380,16 +389,17 @@ shrinkage_scan:
 - 200
 - 500
 - 1000
+sensitivity_null_runs: 200
 sensitivity:
   shrinkage_k:
   - 5
   - 15
   - 30
   - 60
-  bar_probability:
-  - 0.8
-  - 0.9
-  - 0.95
+  false_flag_target:
+  - 0.25
+  - 0.5
+  - 1.0
   min_deals_for_move:
   - 10
   - 12
@@ -412,5 +422,3 @@ stability:
 ![Scorecard](charts/segment_scorecard.png)
 
 ![Coverage](charts/coverage_current_vs_proposed.png)
-
-![Impact](charts/expected_impact_range.png)

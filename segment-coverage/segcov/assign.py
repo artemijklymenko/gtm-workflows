@@ -94,6 +94,19 @@ def swap_in_best_replacement(cell, proposed, candidates, ok, log):
     return None, None
 
 
+ACCEPT = {
+    "break a constraint": "a staffing rule would be broken (an AE would cover too few or too many segments, a segment would have too few AEs, or manager teams would be uneven)",
+    "exceed the change limit": "more slot changes than the limit of {limit} would be needed at once",
+    "overload the segment": "a segment would carry more open deals than its AEs can handle (above {over:.0%} of their usual load)",
+}
+
+
+def blocked_sentence(why, cfg):
+    """A full sentence naming what a manager would have to accept for the removal to go ahead."""
+    parts = [ACCEPT[w].format(limit=cfg["constraints"]["max_slot_changes_total"], over=cfg["capacity"]["over_load_ratio"]) for w in why]
+    return "Removing this AE alone is not possible without a trade-off: " + " and ".join(parts) + ". A manager would have to accept that, or choose a different move."
+
+
 def why_blocked(trial, current, manager_of, largest, cfg, load_ok):
     """Name what stops a trial map: a constraint, the change limit, or capacity."""
     why = []
@@ -135,7 +148,7 @@ def propose_map(analysis, current, manager_of, largest, cfg, load_ok=None):
             log.append(f"Step 4: {ae} leaves {seg} outright; the segment keeps enough capacity.")
         else:
             why = why_blocked(trial, current, manager_of, largest, cfg, load_ok)
-            unresolved.append({"cell": cell, "reason": "no relocation satisfies the constraints on its own: " + " and ".join(why)})
+            unresolved.append({"cell": cell, "reason": blocked_sentence(why, cfg), "why": why})
             log.append(f"Step 4: {ae}/{seg} unchanged: no valid move ({', '.join(why)}).")
     return {"proposed": proposed, "moves": moves, "unresolved": unresolved, "log": log,
             "changes": slot_changes(current, proposed)}

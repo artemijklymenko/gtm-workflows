@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from segcov import cells as cells_mod, pipeline, report, stability  # noqa: E402
-from segcov.report import pct, table  # noqa: E402
+from segcov.report import pct, ppct, table  # noqa: E402
 
 # (rep, segment, planted win multiplier, covered today)
 STRONG = [("R04", "LOG_MM", 2.5, True), ("R05", "FS_MM", 2.5, True), ("R06", "FS_SMB", 2.5, True),
@@ -71,7 +71,7 @@ def main():
                 why = "thin (under 12 deals)" if n < cfg["evidence"]["min_deals_for_move"] else "12+ deals, probability under the bar"
             rows.append([kind, f"{names[ae]} in {seg[s]}", f"{mult}", "yes" if covered else "no (overflow)", n, wins,
                          f"{pct(c['shrunk_adj_rate'])} vs other reps {pct(c['segment_rate'])}" if c else "no deals",
-                         pct(c["p_above"] if expected == "above" else c["p_below"], 0) if c else "-",
+                         ppct(c["p_above"] if expected == "above" else c["p_below"]) if c else "-",
                          c["label"] if c else "none", res_o, why, res_80,
                          "right" if right_dir else ("wrong" if right_dir is False else "-")])
     flagged = report.flagged_cells(res)
@@ -90,7 +90,9 @@ def main():
     L += ["", "### Count", "",
           f"At the stated bar ({pct(cfg['evidence']['bar_probability'], 0)}, {cfg['evidence']['min_deals_for_move']} deals minimum), 16 planted pairs: **{tally['recovered']} recovered, "
           f"{tally['not enough evidence']} not enough evidence, {tally['WRONG']} wrong.**",
-          f"At an 80 percent bar: {tally80['recovered']} recovered, {tally80['not enough evidence']} not enough evidence, {tally80['WRONG']} wrong.",
+          f"At an 80 percent bar: {tally80['recovered']} recovered, {tally80['not enough evidence']} not enough evidence, {tally80['WRONG']} wrong. "
+          "That bar is shown for comparison only: shuffled owners flag several cells per run at 80 percent (`PERFORMANCE_TABLES.md`, section 8b).",
+          f"The {pct(cfg['evidence']['bar_probability'], 0)} bar was picked by the false-flag rule in `config.yaml` before this comparison was made, not by looking at the key.",
           f"The shrunk point estimate sits on the correct side of the comparator rate in {direction[0]} of {direction[1]} pairs that have any deals. "
           "That is a direction, not a call: the model does not act on it.", ""]
     L += ["### Cells on the watch list, checked against the key", ""]
@@ -111,8 +113,10 @@ def main():
     held = res["stability"]["status"]["HC_MM"][0]
     L += [f"Healthcare Mid-Market is planted as the weak segment (base win rate 0.03, three AEs). "
           f"**{'Recovered' if sc['status'] == 'sunset_candidate' else 'Not recovered'}.** Scorecard status: {sc['status']}. {sc['wins']} win in {sc['closed']} closed deals, "
-          f"{pct(sc['p_below_company'], 0)} probability of being below the rate its source mix predicts, {pct(sc['bookings_ratio'], 0)} of company bookings per slot, "
+          f"{ppct(sc['p_below_company'])} probability of being below the rate its source mix predicts, {pct(sc['bookings_ratio'], 0)} of company bookings per slot, "
           f"{pct(sc['deal_share'], 1)} of deals created against {pct(sc['slot_share'], 0)} of slots. On the first three quarters its status was {held}. "
+          f"The rate its source mix predicts ({pct(sc['mix_expected_rate'])}) is itself an estimate, with a standard error of {100 * sc['mix_expected_sd']:.1f} points. "
+          f"Counting that uncertainty lowers the probability from {ppct(sc['p_below_fixed_expected'])} to {ppct(sc['p_below_company'])}; the segment still clears the {pct(res['cfg']['sunset']['win_rate_probability'], 0)} test. "
           "The recommendation (cut back to two AEs, do not close) is a judgment call the key cannot grade.", ""]
     ae_out, seg_out = OLD_EXCHANGE["out"]
     ae_in, seg_in = OLD_EXCHANGE["in"]
@@ -149,12 +153,12 @@ def main():
           f"A model that acted on raw cell rates would have removed the strongest AE. The call here is '{stability.cell_call(vd, cfg)}'.",
           f"- **Segment test and source mix (fixed after the first validation).** {seg['LOG_ENT']} is {pct(le_sdr / len(le_closed), 0)} SDR outbound ({le_sdr} of {len(le_closed)} closed deals), "
           f"so its raw rate of {pct(le['win_rate'])} looked weak partly for that reason; its mix predicts {pct(le['mix_expected_rate'])}. "
-          f"The key plants no weak {seg['LOG_ENT']} segment. The probability of being below the predicted rate is now {pct(le['p_below_company'], 0)}.",
+          f"The key plants no weak {seg['LOG_ENT']} segment. The probability of being below the predicted rate is now {ppct(le['p_below_company'])}.",
           "- **Rep-level evidence.** The first build allowed a rep-level record to justify adding an AE to a segment. The key shows skill belongs to the pair, "
           "so that tier was removed (CHANGELOG entry 10).", ""]
     with open(os.path.join(HERE, "VALIDATION.md"), "w") as f:
         f.write("\n".join(L))
-    print("recovered/not enough/wrong at 90%:", tally, "| at 80%:", tally80, "| direction:", direction)
+    print("recovered/not enough/wrong at %d%%:" % round(100 * cfg["evidence"]["bar_probability"]), tally, "| at 80%:", tally80, "| direction:", direction)
 
 
 if __name__ == "__main__":

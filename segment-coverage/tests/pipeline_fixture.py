@@ -8,5 +8,5 @@ _CACHE = {}
 
 def real_run():
     if "res" not in _CACHE:
-        _CACHE["res"] = pipeline.run_all(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"), null_runs=1)
+        _CACHE["res"] = pipeline.run_all(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"), null_runs=1, sens_runs=2)
     return _CACHE["res"]

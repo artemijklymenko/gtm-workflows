@@ -69,7 +69,8 @@ def heatmap(res, path):
     ax.tick_params(length=0)
     for sp in ax.spines.values():
         sp.set_visible(False)
-    ax.set_title(f"{len(flagged)} cells are flagged, but only {strong} of {n_cells} rest on {strong_min} or more closed deals",
+    ax.set_title(f"{len(flagged)} cell{' is' if len(flagged) == 1 else 's are'} flagged (shuffled owners flag {res['null']['null_total_mean']:.1f} on average); "
+                 f"only {strong} of {n_cells} rest on {strong_min}+ closed deals",
                  loc="left", fontsize=12, weight="bold")
     handles = [Line2D([0], [0], color=GREEN, lw=3.2, label="flagged above the segment's other reps"),
                Line2D([0], [0], color=VERMILLION, lw=3.2, label="flagged below the segment's other reps"),
@@ -187,11 +188,17 @@ def impact_chart(res, path):
 
 
 def make_all(res, out_dir):
-    """Write all charts. Returns the file names."""
+    """Write all charts and return the file names. The impact chart is written only when there is an optional line;
+    a stale file from an earlier run is removed."""
     os.makedirs(out_dir, exist_ok=True)
     heatmap(res, os.path.join(out_dir, "heatmap_shrunk_win_rate.png"))
     scorecard_chart(res, os.path.join(out_dir, "segment_scorecard.png"))
     coverage_chart(res, os.path.join(out_dir, "coverage_current_vs_proposed.png"))
-    impact_chart(res, os.path.join(out_dir, "expected_impact_range.png"))
-    return ["heatmap_shrunk_win_rate.png", "segment_scorecard.png", "coverage_current_vs_proposed.png",
-            "expected_impact_range.png"]
+    names = ["heatmap_shrunk_win_rate.png", "segment_scorecard.png", "coverage_current_vs_proposed.png"]
+    impact_path = os.path.join(out_dir, "expected_impact_range.png")
+    if res["decision"]["optional"]:
+        impact_chart(res, impact_path)
+        names.append("expected_impact_range.png")
+    elif os.path.exists(impact_path):
+        os.remove(impact_path)
+    return names
