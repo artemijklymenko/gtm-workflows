@@ -104,7 +104,7 @@ What was lost: a model can read signals that rules cannot. The brief keeps a "si
 ## 9. How this maps into the CRM later
 Account properties: account brief, review status, reviewed by, reviewed at. Fit tier, score and reasons are not written while the rubric is in shadow mode. A task for the reviewer is created when a proposal enters the queue (Planned; the review queue is a folder). The write to those properties happens only after approval. No CRM calls are made in this build; a local JSON file stands in.
 
-## 10. Decisions for Artem to confirm
+## 10. Open decisions (owner to confirm)
 0. **Shadow mode and the promotion bar (new).** The score is hidden until it passes the bar in section 3. Confirm the bar (the four conditions, the 95% level) and who the named sales leader is. Until then, no tier appears anywhere a rep can see.
 1. Rubric attributes and their bands.
 2. Tier cut-offs (currently quantile-based on training scores).

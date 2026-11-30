@@ -1,6 +1,6 @@
 # Design: Nethbrook synthetic data
 
-This file was written before the generator. It says what the data is for, what I chose, what I left out and where synthetic data misleads.
+This file was written before the generator. It says what the data is for, what was chosen, what was left out and where synthetic data misleads.
 
 ## What the data is for
 
@@ -50,7 +50,7 @@ This is the one place where "all dates inside the window" is not true. Tests che
 
 **Quotes are built from deals.** A quote reuses the deal's configuration, term and payment terms, so quote totals tie back to the deal amount. A minority of quotes get exceptions on purpose (see PLANTED_PATTERNS.md).
 
-## What I left out, and why
+## What was left out, and why
 
 - **Contacts, activities, emails, calls.** Not needed by the five projects. They would add files without adding decisions.
 - **Multiple quote versions per deal.** One quote per deal keeps the quote-approval project simple. A real system has revisions.

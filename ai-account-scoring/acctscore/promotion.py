@@ -61,7 +61,7 @@ def evaluate_promotion(rows, rubric, cfg, derived_through=None):
         lo, hi = d["ci"]
         out.append({"name": "rubric beats segment-only (paired AUC difference, lower bound above 0)",
                     "passed": lo is not None and lo > 0,
-                    "detail": f"rubric minus segment-only AUC {d['diff']:+.2f}, 95% interval {lo:+.2f} to {hi:+.2f}"})
+                    "detail": f"rubric AUC minus segment-only AUC (negative means the rubric is lower) {d['diff']:+.2f}, 95% interval {lo:+.2f} to {hi:+.2f}"})
     if pc["require_reviewed_by"]:
         who = rubric.get("reviewed_by")
         out.append({"name": "a named sales leader has signed off the rubric file (reviewed_by)", "passed": bool(who),

@@ -9,7 +9,7 @@ One entry per change: what changed, what the run showed, what came next. Failure
 - Run 1 (46505487623): FAILED before any HubSpot call. `ModuleNotFoundError: No module named 'requests'`. The CI requirements file did not list `requests`. The step env line showed `HUBSPOT_TOKEN:` empty, a first hint that the secret may be missing, but the token check had not run yet.
 - Next: add `requests` to requirements.txt and re-run ping.
 - Run 2 (46505621260): FAILED as designed. Output: `Steps requested: ['ping']`, then `STOP: HUBSPOT_TOKEN is not set`, exit code 2. The job env showed `HUBSPOT_TOKEN:` empty. So the repository secret `HUBSPOT_TOKEN` does not exist, or it is empty, or it is not visible to this workflow. No HubSpot call was made, so the portal check never ran.
-- I could not confirm from the outside: `gh secret list` is blocked in this environment (HTTP 403 from the proxy).
+- Could not be confirmed from the outside: `gh secret list` is blocked in this environment (HTTP 403 from the proxy).
 - Decision: STOP all HubSpot work, as the brief says. No retry loop. `run_request.yaml` is now `steps: []` and `run.py` does nothing (and does not contact HubSpot) when it is empty, so later pushes do not cause failing runs.
 - Next: finish the offline parts (formula generator and tests, docs notes). Steps 1 to 5 (discover, create properties, seed data, compare) are NOT done and need the secret first.
 
@@ -22,7 +22,7 @@ One entry per change: what changed, what the run showed, what came next. Failure
   1. First big run showed 1 mismatch. It was the test's own filter (`1 == True` in Python made an integer pass as a checkbox value), not a formula bug. Fixed the filter.
   2. A deliberate bug (`<= 10` changed to `< 10` in the discount formula) is not caught by the thin random slice but is caught by the edge test. So both tests stay.
 - Not proven: that HubSpot accepts this syntax, that quotes and line items accept calculated properties, that rollups can be created through the API, and how HubSpot rounds an exact half (it works in floating point; the engine uses exact decimals). These need the live account.
-- Not done: steps 1 (discover), 3 (create properties), 4 (seed data), 5 (compare). No `step_*.py` or `compare.py` was written, because untested code against a live API that I could not reach would be guesses. To resume: add the `HUBSPOT_TOKEN` secret, put `ping` in `run_request.yaml`, push.
+- Not done: steps 1 (discover), 3 (create properties), 4 (seed data), 5 (compare). No `step_*.py` or `compare.py` was written, because untested code against a live API that could not be reached would be guesses. To resume: add the `HUBSPOT_TOKEN` secret, put `ping` in `run_request.yaml`, push.
 
 ## Note, 2026-11-30: numbers above are stale
 

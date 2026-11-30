@@ -133,7 +133,7 @@ The change log has the full list. The main findings:
 ## Run it yourself
 
 ```
-pip install pyyaml matplotlib pytest
+pip install -r segment-coverage/requirements.txt
 python segment-coverage/run.py
 python -m pytest segment-coverage/tests -q
 python segment-coverage/validate.py

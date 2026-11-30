@@ -6,7 +6,7 @@ Two facts come first.
 
 The build scores new accounts with transparent rules, writes a short pre-meeting brief from account facts, checks the brief automatically, and puts a person between the output and the CRM. Data is synthetic (a fictional company, Nethbrook). It claims no real-world result. The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](CHANGELOG.md).
 
-Two design changes made after an independent review wait for Artem to confirm: shadow mode with its promotion bar, and where the approval boundary sits. Other open items are in DESIGN.md section 10.
+Two design changes made after an independent review wait for the owner to confirm: shadow mode with its promotion bar, and where the approval boundary sits. Other open items are in DESIGN.md section 10.
 
 ## Status
 
@@ -80,7 +80,7 @@ How it was tested: derive on the 200 deals closed before 2026-07-01, then check 
 | Segment only | 26.8% (11/41) | 15.6% (19/122) | +11.3 (-3.0 to +27.1) | 0.59 (0.49 to 0.68) |
 | No scoring | 18.4% | 18.4% | 0 | 0.50 |
 
-The result is inconclusive, with the point estimate unfavourable. The rubric's interval includes no effect. The paired AUC difference (segment-only minus rubric) is +0.14 (+0.01 to +0.26). The segment-only baseline is not validated either: its tier A is one segment (FS_SMB), its own interval includes 0.5, and it was picked after the rubric result was seen. Cut-off rows overlap and are not independent. Some accounts appear in both training and test, so intervals are slightly narrow. Account attributes here are a snapshot taken after outcomes. In a real CRM a field edited after a win or loss would leak.
+The result is inconclusive, with the point estimate unfavourable. The rubric's interval includes no effect. The paired AUC difference, segment-only minus rubric (positive means segment-only is higher), is +0.14 (+0.01 to +0.26). The segment-only baseline is not validated either: its tier A is one segment (FS_SMB), its own interval includes 0.5, and it was picked after the rubric result was seen. Cut-off rows overlap and are not independent. Some accounts appear in both training and test, so intervals are slightly narrow. Account attributes here are a snapshot taken after outcomes. In a real CRM a field edited after a win or loss would leak.
 
 More in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) (permutation test, within-segment AUCs, charts). [VALIDATION.md](VALIDATION.md) compares the result with the planted effects: they are small, and a simulated perfect scorer would show a gap that excludes zero in only 27% of runs at this sample size. The shipped rubric is a worked example of the method, not a usable score.
 
@@ -123,7 +123,7 @@ Smaller findings are in [CHANGELOG.md](CHANGELOG.md): a bootstrap crash on a tin
 ## Run it yourself
 
 ```
-pip install pyyaml matplotlib pytest
+pip install -r ai-account-scoring/requirements.txt
 python -m pytest ai-account-scoring -q
 python ai-account-scoring/run_demo.py            # whole pipeline with the stand-in
 python ai-account-scoring/check_promotion.py     # the promotion bar on the current later deals
@@ -132,4 +132,6 @@ python ai-account-scoring/eval/run_red_team.py   # the 29 bad briefs
 cd ai-account-scoring && python derive_rubric.py && python build_report.py
 ```
 
-Every weight, threshold and limit is in `config.yaml`. Main paths: `rubric/rubric.yaml` (the derived rubric, to be reviewed by a person), `acctscore/` (code), `prompts/` (with `README.md` explaining each choice), `eval/`, `reports/`, `examples/`, `tests/`. Built with an AI coding assistant.
+Every weight, threshold and limit is in `config.yaml`. Main paths: `rubric/rubric.yaml` (the derived rubric, to be reviewed by a person), `acctscore/` (code), `prompts/` (with `README.md` explaining each choice), `eval/`, `reports/`, `examples/`, `tests/`.
+
+Built with an AI coding assistant. The change log lists every change in order.

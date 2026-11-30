@@ -74,7 +74,7 @@ Status: Built means it exists in the repo and is tested offline. Planned means i
 - How long do calculated and rollup fields take to fill after a line change?
 - Does the API formula grammar accept `round_nearest` and `round_down`? The docs list them only for the UI grammar (hubspot/NOTES.md).
 
-## 7. Decisions for Artem to confirm
+## 7. Open decisions (owner to confirm)
 
 - The policy numbers in the YAML are a first draft. Please review them.
 - The approver roles: Sales Manager, VP Sales, Finance, Deal Desk.

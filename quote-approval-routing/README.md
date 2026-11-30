@@ -122,4 +122,4 @@ python scripts/route_example.py examples/quotes/02_sales_manager_discount.json
 
 `render_formulas.py` without `--check` rewrites `hubspot/generated/property_definitions.json` from the policy file. Nothing in these commands contacts HubSpot.
 
-Built with an AI coding assistant. The [change log](CHANGELOG.md) lists every change in order.
+Built with an AI coding assistant. The change log lists every change in order.

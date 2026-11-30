@@ -136,7 +136,7 @@ A custom object for solution requests linked to companies, with the three scores
 ## Run it yourself
 
 ```
-pip install pyyaml matplotlib pytest
+pip install -r customer-health-and-solution-priority/requirements.txt
 python customer-health-and-solution-priority/run.py
 python -m pytest customer-health-and-solution-priority -q
 ```

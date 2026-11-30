@@ -206,7 +206,7 @@ def approve(qdir, pid, reviewer, cfg, reason="", now=None):
 
 
 def reject(qdir, pid, reviewer, cfg, reason, now=None):
-    """Reject a pending proposal. A reason is required: it feeds back into the rubric and prompt."""
+    """Reject a pending proposal. A reason is required and is stored in the audit log. Nothing reads rejections yet (feeding them back into the rubric and prompt is Planned)."""
     _check_reviewer(reviewer, cfg)
     if not reason.strip():
         raise QueueError("a reason is required to reject")

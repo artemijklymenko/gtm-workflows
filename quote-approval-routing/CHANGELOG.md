@@ -156,3 +156,14 @@ Documentation only, plus one cosmetic print fix. Engine behaviour is unchanged.
 - `hubspot/NOTES.md`: the blank-input assumption is now item 1 and marked as the first thing to verify, with what would change if blanks blank the result.
 - `CHANGELOG.md`: engine size corrected to 277 lines (was 275).
 - `scripts/route_example.py`: prints "1 month" for a one-month term (was "1 months").
+
+## D. Integration pass (2026-12-01)
+
+Documentation only. Engine behaviour is unchanged.
+
+- Wording annotation: entries above that say "for Artem" (header, A3 and the section 7 references) use the
+  wording of the time. The owner's decisions are now listed under "Open decisions (owner to confirm)" in
+  DESIGN.md section 7.
+- `hubspot/BUILD_LOG.md`: two first-person sentences made neutral.
+- The `hubspot-sandbox` workflow is manual only on the combined branch (see the root `.github/workflows`).
+

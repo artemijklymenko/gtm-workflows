@@ -37,6 +37,7 @@ Added `crm.py`. It takes only a proposal id and reads only from the approved fol
 ## 10. Piece i: evaluation set
 Added `eval/accounts.yaml` (20 accounts: 4 clear A, 5 clear C, 5 borderline, 2 missing-field copies, 4 odd) and `eval/run_eval.py`. Result with the stand-in: tier agreement 20/20, checks passed 20/20. This is a regression check, not evidence that the tiers are right, because expected tiers were set from the rubric when the set was built. Learned while picking: 7 of the 20 hand-picked accounts were already customers, which led to a scorer flag ("already a customer"). Added in scorer.py with a test.
 Learned: an account with two blank fields lands on tier B (score 0) because missing values score nothing. That pulls unknown accounts toward the middle; the flags say the score is partial.
+Annotation (2026-12-01): the evaluation set now has 23 accounts and the shadow tier agreement is 23/23 (output checks 20/23 passed, 23/23 as expected). The figures above are the state at the time of this entry.
 
 ## 11. Piece j: report
 Added `build_report.py`, `reports/RUBRIC_REPORT.md` and two charts. The report also shows other cut-off dates and the in-sample versus later-deal gap, so the 2026-07-01 choice cannot hide anything.
@@ -48,16 +49,19 @@ What broke: the demo printed "Why it fits" above negative reasons on a tier C ac
 
 ## 13. Step 3: validation against the answer key
 Opened `data/PLANTED_PATTERNS.md` only after commit 8aa27df. Added `validation_power.py` (simulation with the planted tooling and hiring odds) and `tests/test_validation_helpers.py` (3 tests passed). Wrote VALIDATION.md. No change to the rubric, config or prompts after reading the key.
+Annotation (2026-12-01): "only after commit 8aa27df" cannot be shown from the git history, because `data/PLANTED_PATTERNS.md` was in the repository throughout. The accurate statement is that the build was written without consulting the file; nothing in the history proves it.
 Findings: of the attribute values with a planted effect and enough data, two had the right sign (spreadsheets, competitor tool), one had the wrong sign (legacy software, -11 against a planted +1.1; about 1% of simulations produce a value that low), and the hiring effect was missed. Six of nine nonzero rubric values sit on attributes with no planted effect. A perfect scorer would show an A-minus-C gap that excludes zero in only 27% of simulated runs at this sample size.
 Learned: the draw of one dataset can mislead in both directions. The rubric's AUC of 0.46 (entry 19: 0.45 after the size-cut fix) is below a perfect scorer's 5th percentile, yet its own 95% interval includes 0.5, so it cannot be called worse than chance either.
+Annotation (2026-12-01): after the size-cut fix, VALIDATION.md counts 8 of the rubric's 11 nonzero point values on attributes with no planted effect. "Six of nine" above is the count at the time of this entry.
 
 ## 14. Step 4: README
 Wrote README.md (about 180 lines). Every number in it was copied from a run in this session (report, eval, tests, validation output). No code change.
 
-## 15. Review fix 1: the score goes to shadow mode (design change, for Artem to confirm)
+## 15. Review fix 1: the score goes to shadow mode (design change, open decision for the owner to confirm)
 Why: the time-split test gave no demonstrated lift (at the time: tier A 14.0% vs tier C 18.5%, AUC 0.46; after fix 5: 15.0% vs 17.6%, AUC 0.45). A tier that has not shown lift must not reach a rep or the CRM.
 Changed: the CRM fields, the brief schema, the prompt facts, the prompts and the stand-in headline no longer contain a tier, score or reasons (`why_this_tier` is gone; the old facts keys `fit_tier`, `fit_score`, `score_reasons`, `score_flags` are gone). The rubric still runs: `acctscore/shadow.py` writes score, tier, reasons, flags, account id, date and rubric version to `review_queue/shadow_log.jsonl`. `shadow.show_to_reviewer: false` in config hides it; if switched on, the review screen shows a block labelled "Experimental. Not shown to predict wins." A new output check fails any brief that mentions a tier or score. The scorer now returns `account_notes` (customer, under 20 field workers), which are account facts and may reach the brief. The 20-account tier agreement is now a shadow check (`shadow_tier`).
 Promotion bar: written in `config.yaml` (`promotion:`) and DESIGN.md section 3; `acctscore/promotion.py` and `check_promotion.py` evaluate it. On the current later deals it fails 4 of 5 conditions (saved in `reports/PROMOTION_CHECK.txt`; figures after fix 5): AUC lower bound 0.36, gap lower bound -14.7, paired AUC difference against segment-only -0.14 (interval -0.26 to -0.01), reviewed_by empty. The one pass is that none of these deals were used to derive the rubric. Sample-size estimate recorded as arithmetic, not simulation.
+Annotation (2026-12-01): the paired AUC difference of -0.14 in this entry is rubric minus segment-only. The report and README give segment-only minus rubric (+0.14). Both now say the direction next to the number.
 Added `run_demo.py --write-examples` to rebuild `examples/`.
 Tests: 53 passed before, 66 passed after (new: no tier or score in `fields_to_write`, brief, facts or prompts, with the rubric confirmed running; shadow log; reviewer block off and on; promotion bar on a passing and a failing fixture, each condition failing alone, degenerate input).
 
@@ -93,3 +97,6 @@ README rewritten (135 lines, was 178). The first screen now states the two headl
 "What breaks, and how it was found" is rebuilt around six real findings: the score failing its own test, the one-file edit of an approved proposal, the bad briefs that passed, the injected field, the test that could not fail (`or True`), and the phone pattern that matched a date. Neutral voice throughout (first person removed from this log), no em dashes, no emoji, mermaid labels with special characters are quoted, the plural error for a single site is fixed in the stand-in and the examples. DESIGN section 10 now lists shadow mode with the promotion bar and the approval boundary, plus the earlier items.
 `tests/test_docs.py` (5 tests) keeps these rules from slipping: the two headline facts on the first screen, the three status lists, the README length, no em dashes, emoji, first person, or the plural error for one site, quoted diagram labels, and Planned markers.
 Tests: 122 passed before, 127 passed after.
+
+## 21. Integration pass leftovers (2026-12-01)
+Fixed the `reject` docstring in `acctscore/queue.py`: nothing reads rejections yet (Planned). Added the training versus later win rate note to the report and VALIDATION.md (11.5% versus 18.4%; no step carries expected wins over from training). Labelled the direction of the paired AUC difference where it is printed (report, README, VALIDATION, promotion check). Replaced "Artem" in headings and README/VALIDATION wording with "owner". Annotated entries 10, 13 and 15 with current figures. Added `requirements.txt`.

@@ -126,7 +126,7 @@ Full numbers in [VALIDATION.md](VALIDATION.md); compared after the first build.
 ## Run it
 
 ```
-pip install pyyaml matplotlib pytest
+pip install -r forecast-and-pipeline/requirements.txt
 python forecast-and-pipeline/run.py        # writes the reports and charts
 python forecast-and-pipeline/validate.py   # rewrites VALIDATION.md
 python -m pytest forecast-and-pipeline
