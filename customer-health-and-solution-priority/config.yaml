@@ -50,11 +50,13 @@ priority:
   effort_exponent: 1.0           # impact / effort ** exponent
   mix_weights: {retention: 0.5, expansion: 0.5}
   recommend:
-    build_top_n: 5
+    priority_hurdle_mix: 0.15    # mix (best solution = 1) a solution must reach to be considered for build now
+    effort_budget: 12            # sum of effort points (1-5 each) that can be built in this round, taken in mix order
+    sensitivity_budgets: [8, 12, 15, 20]
     decline_below_mix: 0.10
     decline_large_customer_arr_eur: 100000   # a requesting customer at or above this: never auto-decline
     decline_margin: 0.05         # mix within this of the decline line: never auto-decline
-    min_value_score: 2.5         # ARR-weighted average of value to customer and value to us; below this never 'build now'
+    min_value_score: 2.5         # value hurdle, a deliberate second gate: ARR-weighted average of value to customer and value to us
 
 heatmap:
   top_by_arr: 20

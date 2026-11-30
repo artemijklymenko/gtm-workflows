@@ -165,11 +165,25 @@ def decline_guards(row, rec):
 
 
 def recommend(rows, cfg):
-    """Add action and one-line reason. Sorted: built solutions to sell, then build now, backlog, decline."""
+    """Add action and one-line reason to every solution row.
+
+    Build now needs three things: the mix clears the priority hurdle, the value score clears the value hurdle,
+    and the solution fits in the effort budget. Solutions that clear both hurdles are taken in order of mix and
+    their effort points are added up. The first one that would go over the budget, and every one after it,
+    is "Next". The value hurdle is a deliberate second gate: a cheap but low-value request can score well on
+    mix because effort divides the score, and the gate stops that on purpose.
+    """
     rec = dict(cfg["recommend"], min_built_requests=cfg["min_built_requests"])
     unbuilt = sorted((r for r in rows if not r["built"] and not r.get("verify")), key=lambda r: -r["mix"])
-    eligible = [r for r in unbuilt if r["mix"] >= rec["decline_below_mix"] and r["value_score"] >= rec["min_value_score"]]
-    top = {r["solution_id"] for r in eligible[:rec["build_top_n"]]}
+    clearing = [r for r in unbuilt if r["mix"] >= rec["priority_hurdle_mix"] and r["value_score"] >= rec["min_value_score"]]
+    build, nxt, used = set(), set(), 0
+    for r in clearing:
+        if not nxt and used + r["effort"] <= rec["effort_budget"]:
+            build.add(r["solution_id"])
+            used += r["effort"]
+        else:
+            nxt.add(r["solution_id"])
+    budget_text = f"{used} of {rec['effort_budget']} effort points"
     for r in rows:
         live = r["requests"]
         if r["built"]:
@@ -193,19 +207,56 @@ def recommend(rows, cfg):
                 r["reason"] = thin
         elif r["value_score"] < rec["min_value_score"]:
             r["action"] = "Backlog"
-            r["reason"] = (f"Low value (score {r['value_score']:.1f} of 5, floor {rec['min_value_score']}); "
+            r["reason"] = (f"Below the value hurdle (score {r['value_score']:.1f} of 5, hurdle {rec['min_value_score']}); "
                            f"{r['customers']} customer(s) ask but the ranking is driven by low effort. Only with spare capacity.")
-        elif r["solution_id"] in top:
+        elif r["mix"] < rec["priority_hurdle_mix"]:
+            r["action"] = "Backlog"
+            r["reason"] = f"{live} live request(s); mix {r['mix']:.2f} is below the priority hurdle of {rec['priority_hurdle_mix']:.2f}."
+        elif r["solution_id"] in build:
             lens = "retention" if r["retention_norm"] >= r["expansion_norm"] else "expansion"
             r["action"] = "Build now"
-            r["reason"] = (f"{_eur(r['revenue_eur'])} behind it, {r['risk_share']:.0%} at risk; "
-                           f"strongest on the {lens} lens at effort {r['effort']}.")
+            r["reason"] = (f"Clears both hurdles (mix {r['mix']:.2f}, value {r['value_score']:.1f}) and fits the budget ({budget_text} used in total). "
+                           f"{_eur(r['revenue_eur'])} behind it, {r['risk_share']:.0%} at risk; strongest on the {lens} lens at effort {r['effort']}.")
         else:
-            r["action"] = "Backlog"
-            r["reason"] = f"{live} live request(s), mix {r['mix']:.2f} of the best; not in the top {rec['build_top_n']}."
-    order = {"Build now": 0, "Sell what is already built": 1, "Verify release status": 2, "Backlog": 3, "Validate with the account owner": 4, "Decline": 5}
+            r["action"] = "Next"
+            r["reason"] = (f"Clears both hurdles (mix {r['mix']:.2f}, value {r['value_score']:.1f}) but the effort budget of "
+                           f"{rec['effort_budget']} points is used up ({used} used before it; it needs {r['effort']}).")
+    order = {"Build now": 0, "Next": 1, "Sell what is already built": 2, "Verify release status": 3, "Backlog": 4,
+             "Validate with the account owner": 5, "Decline": 6}
     rows.sort(key=lambda r: (order[r["action"]], -r["mix"]))
     return rows
+
+
+SENSITIVITY_EXPONENTS = (1.0, 0.5, 0.0)
+SENSITIVITY_MIXES = ((0.5, 0.5), (0.7, 0.3), (0.3, 0.7), (1.0, 0.0), (0.0, 1.0))
+
+
+def sensitivity(requests, customers, health_now, solutions, cfg, budgets):
+    """Re-run the ranking with one choice changed at a time and record the build-now and next lists.
+
+    Choices: effort exponent, retention / expansion mix, effort budget. Everything else stays as in cfg.
+    Returns (settings, summary). settings is a list of dicts with label, dimension, build, next.
+    summary maps each solution id to the number of settings in which it is build now, plus the totals.
+    """
+    import copy
+    settings = []
+
+    def run(label, dim, change):
+        c = copy.deepcopy(cfg)
+        change(c)
+        rows = recommend(add_mix(rollup(requests, customers, health_now, solutions, c), c), c)
+        settings.append({"label": label, "dimension": dim,
+                         "build": [r["solution_id"] for r in rows if r["action"] == "Build now"],
+                         "next": [r["solution_id"] for r in rows if r["action"] == "Next"]})
+    for e in SENSITIVITY_EXPONENTS:
+        run(f"Effort exponent {e:g}", "exponent", lambda c, e=e: c.update(effort_exponent=e))
+    for w in SENSITIVITY_MIXES:
+        name = "retention only" if w == (1.0, 0.0) else "expansion only" if w == (0.0, 1.0) else f"{w[0] * 100:.0f} / {w[1] * 100:.0f}"
+        run(f"Retention / expansion mix {name}", "mix", lambda c, w=w: c.update(mix_weights={"retention": w[0], "expansion": w[1]}))
+    for b in budgets:
+        run(f"Effort budget {b}", "budget", lambda c, b=b: c["recommend"].update(effort_budget=b))
+    counts = Counter(sid for st in settings for sid in st["build"])
+    return settings, {"counts": dict(counts), "n": len(settings)}
 
 
 def ranked(rows, lens):

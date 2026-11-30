@@ -24,10 +24,11 @@ def build(data_dir=None, cfg=None):
     bt = backtest.run_backtest(scores, customers, cfg, cfg["as_of_date"])
     roll = priority.add_mix(priority.rollup(requests, customers, now, solutions, cfg["priority"]), cfg["priority"])
     roll = priority.recommend(roll, cfg["priority"])
+    sens = priority.sensitivity(requests, customers, now, solutions, cfg["priority"], cfg["priority"]["recommend"]["sensitivity_budgets"])
     eligible, excluded = priority.eligible_requests(requests, customers, now, cfg["priority"])
     return {"cfg": cfg, "customers": customers, "accounts": accounts, "inputs": inputs, "solutions": solutions,
             "requests": requests, "scores": scores, "now": now, "backtest": bt, "rollup": roll,
-            "eligible": eligible, "excluded": excluded,
+            "sensitivity": sens, "eligible": eligible, "excluded": excluded,
             "at_risk": atrisk.at_risk_list(scores, customers, accounts, as_of, cfg["as_of_date"]),
             "too_new": atrisk.too_new_list(scores, customers, accounts, as_of),
             "stale": atrisk.stale_customers(scores, customers, as_of),

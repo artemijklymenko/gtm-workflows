@@ -48,7 +48,10 @@ def test_priority_headlines(R):
     assert rows["S01"]["revenue_eur"] == 2570859.0 and rows["S01"]["customers"] == 26 and rows["S01"]["have_it_customers"] == 2
     assert max(rows.values(), key=lambda r: r["retention_score"])["solution_id"] == "S11"
     assert max(rows.values(), key=lambda r: r["expansion_score"])["solution_id"] == "S01"
-    assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Build now"} == {"S11", "S08", "S02", "S06", "S15"}
+    assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Build now"} == {"S11", "S08", "S02"}
+    assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Next"} == {"S06"}
+    summ = R["sensitivity"][1]
+    assert summ["n"] == 12 and summ["counts"]["S08"] == 12 and summ["counts"]["S06"] == 3
     assert rows["S09"]["action"] == "Backlog"
     assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Sell what is already built"} == {"S03", "S04"}
     assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Validate with the account owner"} == {"S12", "S13", "S14"}

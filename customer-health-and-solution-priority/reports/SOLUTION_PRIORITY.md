@@ -4,34 +4,64 @@ As of 2026-11-30. Synthetic data for a fictional company (Nethbrook). Generated 
 
 ## Recommendation
 
-| Action | Solution | Effort | Customers still waiting | Already have it | Revenue behind it (waiting) | At risk | Mix | Why |
-|---|---|---|---|---|---|---|---|---|
-| Build now | S11 Offline mobile mode | 4 | 9 | 0 | EUR 565,677 | 18% | 0.53 | EUR 565,677 behind it, 18% at risk; strongest on the retention lens at effort 4. |
-| Build now | S08 Shift swap marketplace | 3 | 9 | 0 | EUR 1,256,618 | 4% | 0.35 | EUR 1,256,618 behind it, 4% at risk; strongest on the retention lens at effort 3. |
-| Build now | S02 Route optimisation | 5 | 24 | 0 | EUR 1,180,383 | 5% | 0.35 | EUR 1,180,383 behind it, 5% at risk; strongest on the retention lens at effort 5. |
-| Build now | S06 Overtime and labour-law alerts | 3 | 14 | 0 | EUR 1,368,167 | 0% | 0.18 | EUR 1,368,167 behind it, 0% at risk; strongest on the expansion lens at effort 3. |
-| Build now | S15 ERP connector | 5 | 3 | 0 | EUR 268,368 | 0% | 0.14 | EUR 268,368 behind it, 0% at risk; strongest on the retention lens at effort 5. |
-| Sell what is already built | S03 Customer SMS notifications | 2 | 11 | 6 | EUR 1,089,598 | 4% | 0.60 | Released: 5 requests at Built. 11 customer(s) with EUR 1,089,598 are still waiting; 6 already have it. |
-| Sell what is already built | S04 Single sign-on | 2 | 10 | 4 | EUR 1,111,698 | 5% | 0.58 | Released: 4 requests at Built. 10 customer(s) with EUR 1,111,698 are still waiting; 4 already have it. |
-| Verify release status | S01 Payroll export | 2 | 26 | 2 | EUR 2,570,859 | 0% | 0.66 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 26 customer(s) with EUR 2,570,859 are waiting; 2 already have it. |
-| Verify release status | S07 Skills and certification tracking | 3 | 12 | 1 | EUR 1,071,792 | 7% | 0.38 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 12 customer(s) with EUR 1,071,792 are waiting; 1 already have it. |
-| Verify release status | S10 Multi-language mobile app | 3 | 9 | 1 | EUR 395,595 | 8% | 0.20 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 9 customer(s) with EUR 395,595 are waiting; 1 already have it. |
-| Verify release status | S05 Custom report builder | 3 | 10 | 1 | EUR 1,707,986 | 0% | 0.17 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 10 customer(s) with EUR 1,707,986 are waiting; 1 already have it. |
-| Backlog | S09 Custom branding themes | 1 | 10 | 0 | EUR 443,180 | 3% | 0.19 | Low value (score 2.0 of 5, floor 2.5); 10 customer(s) ask but the ranking is driven by low effort. Only with spare capacity. |
-| Validate with the account owner | S12 Fleet telematics integration | 4 | 2 | 0 | EUR 339,888 | 0% | 0.04 | Thin demand: 2 customer(s), EUR 339,888 behind it, effort 4; scores 0.04 of the best solution. Not declined automatically because a requesting customer holds EUR 332,880, above the EUR 100,000 threshold. |
-| Validate with the account owner | S13 Time-off calendar sync | 2 | 2 | 0 | EUR 182,596 | 0% | 0.01 | Thin demand: 2 customer(s), EUR 182,596 behind it, effort 2; scores 0.01 of the best solution. Not declined automatically because a requesting customer holds EUR 167,908, above the EUR 100,000 threshold. |
-| Validate with the account owner | S14 Customer self-service booking portal | 4 | 4 | 0 | EUR 49,476 | 0% | 0.00 | Thin demand: 4 customer(s), EUR 49,476 behind it, effort 4; scores 0.00 of the best solution. Not declined automatically because a request for it is already Committed, so a build decision was taken. |
+| Action | Solution | Effort | Customers still waiting | Already have it | Revenue behind it (waiting) | At risk | Mix | Robustness | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| Build now | S11 Offline mobile mode | 4 | 9 | 0 | EUR 565,677 | 18% | 0.53 | Depends on a choice: build now in 11 of 12 settings | Clears both hurdles (mix 0.53, value 3.7) and fits the budget (12 of 12 effort points used in total). EUR 565,677 behind it, 18% at risk; strongest on the retention lens at effort 4. |
+| Build now | S08 Shift swap marketplace | 3 | 9 | 0 | EUR 1,256,618 | 4% | 0.35 | Robust: build now in all 12 settings | Clears both hurdles (mix 0.35, value 3.6) and fits the budget (12 of 12 effort points used in total). EUR 1,256,618 behind it, 4% at risk; strongest on the retention lens at effort 3. |
+| Build now | S02 Route optimisation | 5 | 24 | 0 | EUR 1,180,383 | 5% | 0.35 | Depends on a choice: build now in 11 of 12 settings | Clears both hurdles (mix 0.35, value 4.8) and fits the budget (12 of 12 effort points used in total). EUR 1,180,383 behind it, 5% at risk; strongest on the retention lens at effort 5. |
+| Next | S06 Overtime and labour-law alerts | 3 | 14 | 0 | EUR 1,368,167 | 0% | 0.18 | Depends on a choice: build now in 3 of 12 settings | Clears both hurdles (mix 0.18, value 4.5) but the effort budget of 12 points is used up (12 used before it; it needs 3). |
+| Sell what is already built | S03 Customer SMS notifications | 2 | 11 | 6 | EUR 1,089,598 | 4% | 0.60 | - | Released: 5 requests at Built. 11 customer(s) with EUR 1,089,598 are still waiting; 6 already have it. |
+| Sell what is already built | S04 Single sign-on | 2 | 10 | 4 | EUR 1,111,698 | 5% | 0.58 | - | Released: 4 requests at Built. 10 customer(s) with EUR 1,111,698 are still waiting; 4 already have it. |
+| Verify release status | S01 Payroll export | 2 | 26 | 2 | EUR 2,570,859 | 0% | 0.66 | - | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 26 customer(s) with EUR 2,570,859 are waiting; 2 already have it. |
+| Verify release status | S07 Skills and certification tracking | 3 | 12 | 1 | EUR 1,071,792 | 7% | 0.38 | - | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 12 customer(s) with EUR 1,071,792 are waiting; 1 already have it. |
+| Verify release status | S10 Multi-language mobile app | 3 | 9 | 1 | EUR 395,595 | 8% | 0.20 | - | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 9 customer(s) with EUR 395,595 are waiting; 1 already have it. |
+| Verify release status | S05 Custom report builder | 3 | 10 | 1 | EUR 1,707,986 | 0% | 0.17 | - | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 10 customer(s) with EUR 1,707,986 are waiting; 1 already have it. |
+| Backlog | S09 Custom branding themes | 1 | 10 | 0 | EUR 443,180 | 3% | 0.19 | - | Below the value hurdle (score 2.0 of 5, hurdle 2.5); 10 customer(s) ask but the ranking is driven by low effort. Only with spare capacity. |
+| Backlog | S15 ERP connector | 5 | 3 | 0 | EUR 268,368 | 0% | 0.14 | - | 3 live request(s); mix 0.14 is below the priority hurdle of 0.15. |
+| Validate with the account owner | S12 Fleet telematics integration | 4 | 2 | 0 | EUR 339,888 | 0% | 0.04 | - | Thin demand: 2 customer(s), EUR 339,888 behind it, effort 4; scores 0.04 of the best solution. Not declined automatically because a requesting customer holds EUR 332,880, above the EUR 100,000 threshold. |
+| Validate with the account owner | S13 Time-off calendar sync | 2 | 2 | 0 | EUR 182,596 | 0% | 0.01 | - | Thin demand: 2 customer(s), EUR 182,596 behind it, effort 2; scores 0.01 of the best solution. Not declined automatically because a requesting customer holds EUR 167,908, above the EUR 100,000 threshold. |
+| Validate with the account owner | S14 Customer self-service booking portal | 4 | 4 | 0 | EUR 49,476 | 0% | 0.00 | - | Thin demand: 4 customer(s), EUR 49,476 behind it, effort 4; scores 0.00 of the best solution. Not declined automatically because a request for it is already Committed, so a build decision was taken. |
 
 Revenue is the current ARR of the customers behind each solution, counted once per customer per solution. A customer that asks for several solutions appears in each row, so these figures do not add up across rows.
 
-- Build now (5): Offline mobile mode, Shift swap marketplace, Route optimisation, Overtime and labour-law alerts, ERP connector.
+- Build now (3): Offline mobile mode, Shift swap marketplace, Route optimisation.
 - Sell what is already built (2): Customer SMS notifications, Single sign-on.
 - Verify release status (4): Payroll export, Skills and certification tracking, Multi-language mobile app, Custom report builder.
-- Backlog (1): Custom branding themes.
+- Next, cleared both hurdles but over the effort budget (1): Overtime and labour-law alerts.
+- Backlog (2): Custom branding themes, ERP connector.
 - Validate with the account owner (3): Fleet telematics integration, Time-off calendar sync, Customer self-service booking portal.
 - Decline (0): none.
 
-Order in the table: build now, then sell, then verify release status, then backlog, then validate with the account owner, then decline; within each, highest mix first. Mix is half the retention score and half the expansion score, each scaled so the best solution is 1.
+Order in the table: build now, then next, then sell, then verify release status, then backlog, then validate with the account owner, then decline; within each, highest mix first. Mix is half the retention score and half the expansion score, each scaled so the best solution is 1.
+
+### How build now is decided
+
+Build now means three things at once. (1) The mix clears the priority hurdle of 0.15 (best solution = 1). (2) The value score clears the value hurdle of 2.5. The value hurdle is a deliberate second gate, not a patch: effort divides the score, so a cheap, low-value request can score well on mix, and the gate says that value must be real as well. (3) The solution fits in the effort budget of 12 effort points, taking solutions in order of mix and stopping at the first one that does not fit. Solutions that clear both hurdles but not the budget are "next". Solutions that are released or to be verified are not candidates.
+
+Close to the priority hurdle: Overtime and labour-law alerts (mix 0.18), ERP connector (mix 0.14). A small change to the hurdle moves these.
+
+### Sensitivity: what changes the build now list
+
+One choice changes at a time; everything else stays as in the config. Effort exponent: the score is divided by effort to this power (1 = effort, 0 = effort ignored). Mix: weight on the retention and expansion lenses. Budget: effort points.
+
+| Setting | Build now | Next |
+|---|---|---|
+| Effort exponent 1 | Offline mobile mode, Shift swap marketplace, Route optimisation | Overtime and labour-law alerts |
+| Effort exponent 0.5 | Offline mobile mode, Route optimisation, Shift swap marketplace | Overtime and labour-law alerts, ERP connector |
+| Effort exponent 0 | Offline mobile mode, Route optimisation, Shift swap marketplace | Overtime and labour-law alerts, ERP connector |
+| Retention / expansion mix 50 / 50 | Offline mobile mode, Shift swap marketplace, Route optimisation | Overtime and labour-law alerts |
+| Retention / expansion mix 70 / 30 | Offline mobile mode, Route optimisation, Shift swap marketplace | ERP connector |
+| Retention / expansion mix 30 / 70 | Offline mobile mode, Shift swap marketplace, Route optimisation | Overtime and labour-law alerts |
+| Retention / expansion mix retention only | Offline mobile mode, Route optimisation, Shift swap marketplace | ERP connector |
+| Retention / expansion mix expansion only | Overtime and labour-law alerts, Shift swap marketplace, Route optimisation | none |
+| Effort budget 8 | Offline mobile mode, Shift swap marketplace | Route optimisation, Overtime and labour-law alerts |
+| Effort budget 12 | Offline mobile mode, Shift swap marketplace, Route optimisation | Overtime and labour-law alerts |
+| Effort budget 15 | Offline mobile mode, Shift swap marketplace, Route optimisation, Overtime and labour-law alerts | none |
+| Effort budget 20 | Offline mobile mode, Shift swap marketplace, Route optimisation, Overtime and labour-law alerts | none |
+
+Holds in every setting (12 of 12): Shift swap marketplace. Depends on a choice: Offline mobile mode (build now in 11 of 12); Route optimisation (build now in 11 of 12); Overtime and labour-law alerts (build now in 3 of 12). Sell, verify and validate labels come from the release rule and the decline guards, so these choices do not change them.
+
+Two modelling limits. Effort is an ordinal 1 to 5 scale used here as if it were a ratio, so effort 4 is treated as twice effort 2. "Value to us" may already reflect customer size, so revenue can count twice in the expansion lens: once as ARR and once inside the value score.
 
 ## Two questions, two lists
 
@@ -110,5 +140,5 @@ Popular against valuable: the count of requests is not in the formula. Highest r
 |---|---|---|---|---|
 | Payroll export | 32 | 4.6 | 1 | Verify release status |
 | Route optimisation | 26 | 4.8 | 7 | Build now |
-| Overtime and labour-law alerts | 14 | 4.5 | 10 | Build now |
+| Overtime and labour-law alerts | 14 | 4.5 | 10 | Next |
 | Customer SMS notifications | 13 | 4.6 | 2 | Sell what is already built |

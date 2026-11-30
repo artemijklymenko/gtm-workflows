@@ -10,7 +10,7 @@ CFG = {
     "expansion": {"healthy_weight": {"green": 1.0, "amber": 0.5, "red": 0.0, "too_new": 0.5}},
     "effort_exponent": 1.0,
     "mix_weights": {"retention": 0.5, "expansion": 0.5},
-    "recommend": {"build_top_n": 1, "decline_below_mix": 0.10, "min_value_score": 2.5,
+    "recommend": {"priority_hurdle_mix": 0.30, "effort_budget": 4, "decline_below_mix": 0.10, "min_value_score": 2.5,
                   "decline_large_customer_arr_eur": 100000, "decline_margin": 0.05},
 }
 CUSTOMERS = {
@@ -111,7 +111,7 @@ def test_mix_and_recommendation():
     assert by["S1"]["mix"] == pytest.approx(1.0)
     assert by["S2"]["retention_norm"] == pytest.approx(25800 / 40000)
     out = {r["solution_id"]: r["action"] for r in pr.recommend(rows, CFG)}
-    assert out == {"S1": "Build now", "S2": "Backlog"}
+    assert out == {"S1": "Build now", "S2": "Next"}   # S2 clears the hurdles but 2 + 4 effort points is over the budget of 4
 
 
 def test_built_solution_is_sold_not_built_and_low_mix_is_declined():
@@ -233,3 +233,46 @@ def test_rollup_reports_committed_and_largest_customer():
     reqs = [req("a", "C1", "S1", 4, 3, "Committed", 2), req("b", "C2", "S1", 5, 4, "Open", 2)]
     row = pr.rollup(reqs, CUSTOMERS, HEALTH, SOLUTIONS, CFG)[0]
     assert row["has_committed"] is True and row["largest_customer_arr_eur"] == 100000.0
+
+
+def cand(sid, mix, effort, value=4.0):
+    return {"solution_id": sid, "name": sid, "effort": effort, "customers": 3, "requests": 3, "revenue_eur": 1000.0,
+            "risk_share": 0.0, "stages": {"Built": 0, "Sold": 0}, "built": False, "verify": False, "built_requests": 0,
+            "have_it_customers": 0, "mix": mix, "retention_norm": mix, "expansion_norm": mix, "value_score": value,
+            "has_committed": False, "largest_customer_arr_eur": 1000.0}
+
+
+def actions(rows, **cfg_change):
+    cfg = dict(CFG, recommend=dict(CFG["recommend"], **cfg_change))
+    return {r["solution_id"]: r["action"] for r in pr.recommend(rows, cfg)}
+
+
+def test_build_now_needs_the_priority_hurdle_the_value_hurdle_and_budget():
+    rows = [cand("A", 0.9, 2), cand("B", 0.8, 2), cand("C", 0.7, 2), cand("D", 0.2, 1), cand("E", 0.6, 1, value=2.0)]
+    out = actions(rows)       # hurdle 0.30, budget 4
+    assert out == {"A": "Build now", "B": "Build now", "C": "Next",      # C clears both hurdles but 2 + 2 + 2 > 4
+                   "D": "Backlog",                                      # mix under the priority hurdle
+                   "E": "Backlog"}                                      # cheap and high on mix, but under the value hurdle
+
+
+def test_budget_is_taken_in_priority_order_and_stops_at_first_miss():
+    rows = [cand("A", 0.9, 3), cand("B", 0.8, 3), cand("C", 0.7, 1)]
+    out = actions(rows)       # budget 4: A uses 3, B does not fit; C would fit but comes after B, so it is next too
+    assert out == {"A": "Build now", "B": "Next", "C": "Next"}
+    assert actions(rows, effort_budget=7) == {"A": "Build now", "B": "Build now", "C": "Build now"}
+
+
+def test_empty_build_now_is_allowed_when_nothing_clears_the_hurdles():
+    assert set(actions([cand("A", 0.2, 1)]).values()) == {"Backlog"}
+
+
+def test_sensitivity_changes_one_choice_at_a_time():
+    reqs = [req("a", "C1", "S1", 4, 3, "Open", 2), req("b", "C3", "S2", 3, 3, "Open", 4)]
+    cfg = dict(CFG, recommend=dict(CFG["recommend"], priority_hurdle_mix=0.0, decline_below_mix=0.0, decline_margin=0.0,
+                                   effort_budget=2))
+    settings, summ = pr.sensitivity(reqs, CUSTOMERS, HEALTH, SOLUTIONS, cfg, [2, 6])
+    labels = [x["label"] for x in settings]
+    assert labels[0] == "Effort exponent 1" and "Effort budget 6" in labels and summ["n"] == 10
+    big = [x for x in settings if x["label"] == "Effort budget 6"][0]
+    small = [x for x in settings if x["label"] == "Effort budget 2"][0]
+    assert len(big["build"]) >= len(small["build"])
