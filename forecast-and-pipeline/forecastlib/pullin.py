@@ -138,6 +138,60 @@ def mean_parts(rows, method, weeks=None, quarter=None):
     return out
 
 
+PART_LABELS = {"weighting": "weighting of counted deals", "ignored": "categories not counted", "pull_in": "pull-ins", "new": "created and closed in the quarter"}
+
+
+def bias_split(parts):
+    """The parts of a mean bias in points of final bookings, each rounded once to one decimal, so the text adds up.
+
+    `parts` is the output of `mean_parts`. Negative means too low. `others` is the sum of the displayed parts other than pull-ins.
+    """
+    pts = {k: round(parts[k] * 100, 1) for k in PART_LABELS}
+    pts["total"] = round(parts["total"] * 100, 1)
+    pts["others"] = round(sum(v for k, v in pts.items() if k not in ("pull_in", "total")), 1)
+    return pts
+
+
+def _points(v):
+    """-17.5 -> '17.5 points low', 3.0 -> '3.0 points high'."""
+    return f"{abs(v):.1f} points {'low' if v < 0 else 'high'}"
+
+
+def bias_sentence(parts, label):
+    """'For <label>, pull-ins account for X points of low bias; the other parts offset Y of it (...), leaving a total bias of Z points low.'
+
+    The other parts are every part except pull-ins; they offset pull-ins when they push the forecast up and add to it when they push it down.
+    For the method that counts Pipeline deals they are weighting and created-and-closed (categories not counted is zero); the method without
+    Pipeline also has the categories-not-counted part.
+    """
+    s = bias_split(parts)
+    others = [k for k in ("weighting", "ignored", "new") if k != "ignored" or s["ignored"] != 0.0]
+    detail = ", ".join(f"{PART_LABELS[k]} {s[k]:+.1f}" for k in others)
+    if s["others"] > 0:
+        verb = f"the other parts offset {s['others']:.1f} of it"
+    elif s["others"] < 0:
+        verb = f"the other parts add {-s['others']:.1f} more"
+    else:
+        verb = "the other parts net to zero"
+    return (f"For {label}, pull-ins account for {-s['pull_in']:.1f} points of low bias; {verb} ({detail}, in points of final bookings), "
+            f"leaving a total bias of {_points(s['total'])}.")
+
+
+def cancel_sentence(parts, label):
+    """Why a small mean signed error is not evidence of no bias: the parts that cancel, with their computed sizes."""
+    s = bias_split(parts)
+    return (f"{label} has a small mean signed error ({s['total']:+.1f}%) because three parts cancel, not because it is unbiased: "
+            f"over-weighting of the counted deals {s['weighting']:+.1f} points, categories not counted {s['ignored']:+.1f} points and pull-ins {s['pull_in']:+.1f} points "
+            f"(created and closed in the quarter {s['new']:+.1f}).")
+
+
+def bias_title(parts, label):
+    """One-line chart title for the bias chart."""
+    s = bias_split(parts)
+    verb = f"other parts offset {s['others']:.1f}" if s["others"] > 0 else f"other parts add {-s['others']:.1f}"
+    return f"{label}: pull-ins cost {-s['pull_in']:.1f} points; {verb}; total {_points(s['total'])}"
+
+
 def late_wins_shares(rows, weeks, quarter=None):
     """Mean share of final bookings by source at a horizon: already won, (a) due, (b) pull-ins, (c) not yet created."""
     use = [r for r in rows if r["method"] == "team_all" and r["weeks"] == weeks and (quarter is None or r["quarter"] == quarter)]
@@ -174,8 +228,11 @@ def bias_note(rows, weeks, as_of):
                            f"Deals dated after the quarter that closed inside it anyway (pull-ins) were {abs(pull) * 100:.0f}% of final bookings, "
                            "more than the whole gap: weighting of dated deals ran high and offset part of it.")
     elif mean < 0 and out["share"] is not None:
+        names = " and ".join(f"{y}-Q{q}" for y, q in sorted({r["quarter"] for r in use}))
         out["sentence"] = (f"The weighted figure has run about {abs(mean) * 100:.0f}% low at this horizon, in {low} of {n} finished quarters. "
-                           f"About {out['share'] * 100:.0f}% of that gap is deals dated after the quarter that closed inside it anyway (pull-ins).")
+                           f"Deals dated after the quarter that closed inside it anyway (pull-ins) were {out['share'] * 100:.0f}% of that average gap "
+                           f"({abs(pull) * 100:.1f} of {abs(mean) * 100:.1f} points of final bookings, mean of {names} at this horizon; "
+                           "this is the average of earlier quarters, not the error on any one Monday).")
     else:
         out["sentence"] = (f"At this horizon the weighted figure has run {abs(mean) * 100:.0f}% {'low' if mean < 0 else 'high'} on average, "
                            f"low in {low} of {n} finished quarters.")

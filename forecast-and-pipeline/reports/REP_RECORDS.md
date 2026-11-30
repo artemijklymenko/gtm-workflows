@@ -31,7 +31,7 @@ Commit and Best Case: deals that were in the category during a finished quarter 
 
 The weighted figure only counts deals dated inside the quarter. A rep who enters close dates later than the deal will actually close leaves those deals outside the number until the date is moved or the deal closes. This is the same effect as the pull-in problem in `BACKTEST.md`, seen by owner.
 
-Across 2025-Q4, 2026-Q1, 2026-Q2, 2026-Q3 16 deals closed won inside a quarter although their last recorded date was after it, worth EUR 900,869. By owner (deals, euros):
+In the window 2025-Q4, 2026-Q1, 2026-Q2, 2026-Q3 (2025-Q4 is December only), 16 deals closed won inside a quarter although their last recorded date was after it, worth EUR 900,869. By owner (deals, euros):
 
 | Rep | Pull-in deals | Euros |
 |---|---|---|

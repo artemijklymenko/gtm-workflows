@@ -2,7 +2,7 @@
 from collections import Counter
 
 from . import charts
-from .pullin import concentration, late_wins_shares, mean_parts
+from .pullin import bias_sentence, bias_title, cancel_sentence, concentration, late_wins_shares, mean_parts
 from .forecast import MAIN_METHODS, METHODS
 from .quarters import bucket_name, quarter_label
 
@@ -10,6 +10,8 @@ THRESHOLD_NOTE = ("Thresholds set after the answer key was read: the stalled mul
                   "the rep-habit limits (push-rate multiple, wins never in Commit) and the Commit-record limits for describing a rep. The answer key was in the repository throughout; "
                   "these choices were made after reading it, so tables that depend on them are not independent tests. "
                   "Precision for the stalled flag is in-sample: the multiplier was picked on deals that are also in these quarters.")
+
+M3_LABEL = "method 3 (counts Pipeline deals)"          # label used with `bias_sentence` in the README test and the backtest
 
 LABEL = {"raw_commit": "1. Raw rep Commit", "team_cb": "2. Team weights, Commit + Best Case",
          "team_all": "3. Team weights, Commit + Best Case + Pipeline (challenge figure)",
@@ -53,7 +55,7 @@ def backtest_report(R, charts_dir):
     by_week = {m: {w: v["mape"] for w, v in all_[m]["by_week"].items()} for m in main}
     comp_series = {m: mean_parts(bt["components"], m) for m in ("team_cb", "team_all", "team_all_pullin")}
     charts.bias_components_chart(comp_series, f"{charts_dir}/bias_by_component.png",
-                                 f"Method 3 runs {-mean_parts(bt['components'], 'team_all')['total'] * 100:.1f} points low; pull-ins alone are {-mean_parts(bt['components'], 'team_all')['pull_in'] * 100:.1f} points",
+                                 bias_title(mean_parts(bt["components"], "team_all"), "Method 3"),
                                  {"team_cb": "2. Commit + Best Case", "team_all": "3. Incl. Pipeline", "team_all_pullin": "4. Incl. Pipeline + pull-in term"},
                                  note=f"Mean over {len(bt['rows']) // len(METHODS)} forecasts: every Monday of {len(cfg['_quarters'])} quarters")
     charts.backtest_error_chart(bt["rows"], by_week, f"{charts_dir}/backtest_error_by_week.png",
@@ -85,9 +87,10 @@ def backtest_report(R, charts_dir):
          f"- On {n_q} finished quarters no method can be said to beat another. The differences between the methods are smaller than the difference between quarters, "
          "and each point on the error chart is the mean of three forecasts.",
          f"- The weighted methods run low (mean signed error {', '.join(p1(all_[m]['bias']) for m in ('team_cb', 'team_all'))} for methods 2 and 3). "
-         f"The cause is not the weights: pull-ins (deals dated after the quarter that closed inside it) account for {p1(-mean_parts(bt['components'], 'team_all')['pull_in'])} points of the {p1(-all_['team_all']['bias'])} for method 3. "
-         f"A team-level pull-in term (method 4) takes the bias to {p1(all_['team_all_pullin']['bias'])} and the mean absolute error to {p1(all_['team_all_pullin']['mape'])}, but it raised the error in one quarter, so it is a note and not a fix. "
-         f"Raw Commit has a mean signed error of {p1(all_['raw_commit']['bias'])}; by quarter it is " + ", ".join(f"{qname(q)} {p1(bt['by_quarter'][q]['raw_commit']['bias'])}" for q in cfg["_quarters"]) + ".",
+         f"The cause is not the weights. {bias_sentence(mean_parts(bt['components'], 'team_all'), M3_LABEL)} "
+         f"A team-level pull-in term (method 4) takes the bias to {p1(all_['team_all_pullin']['bias'])} and the mean absolute error to {p1(all_['team_all_pullin']['mape'])}, but it raised the error in one quarter, so it is a note and not a fix.",
+         f"- {cancel_sentence(mean_parts(bt['components'], 'raw_commit'), 'Raw Commit')} "
+         "By quarter its signed error is " + ", ".join(f"{qname(q)} {p1(bt['by_quarter'][q]['raw_commit']['bias'])}" for q in cfg["_quarters"]) + ".",
          "- Early warning: " + warning_sentence(R) + "", "",
          "## Methods", "",
          table(["Method", "What it does"],
@@ -99,8 +102,8 @@ def backtest_report(R, charts_dir):
          table(["Method", "Mean abs. error", "Mean signed error", "Mean abs. error (EUR)"],
                [[LABEL[m], p1(all_[m]["mape"]), p1(all_[m]["bias"]), eur(all_[m]["mae_eur"])] for m in METHODS]), "",
          "Error is (forecast minus final bookings) / final bookings. Negative means the forecast was too low. "
-         "There is no probability range. With three finished quarters a range cannot be built honestly: an earlier 80 percent range held the actual only 38 to 51 percent of the time, "
-         "which is three trials. A real range needs about eight finished quarters (a judgment, not a computed figure). The packs show past errors at the same horizon instead.", "",
+         "There is no probability range. With three finished quarters a range cannot be built honestly: an earlier 80 percent range held the actual 51% of the time for method 2 and 59% for method 3 (and 38% for a removed risk-adjusted method), "
+         "which is effectively three trials, one per finished quarter. A real range needs about eight finished quarters (a judgment, not a computed figure). The packs show past errors at the same horizon instead.", "",
          "By quarter (mean absolute error / signed error):", "",
          table(["Method"] + q_names, [[LABEL[m]] + [f"{p1(bt['by_quarter'][q][m]['mape'])} / {p1(bt['by_quarter'][q][m]['bias'])}" for q in cfg["_quarters"]] for m in METHODS]), "",
          "## Error by weeks to quarter end", "",
@@ -136,13 +139,19 @@ def backtest_report(R, charts_dir):
          "Method 3 by weeks to go:", "",
          table(["Weeks to end", "Weighting", "Categories not counted", "Pull-ins", "Created and closed", "Total"],
                [[w] + [f"{mean_parts(bt['components'], 'team_all', weeks=w)[k] * 100:.1f}" for k in ("weighting", "ignored", "pull_in", "new", "total")] for w in range(13, 0, -1)]), "",
+         "In words, from the table above:", "",
+         f"- {bias_sentence(mean_parts(bt['components'], 'team_all'), M3_LABEL)}",
+         f"- {bias_sentence(mean_parts(bt['components'], 'team_cb'), 'method 2 (does not count Pipeline deals)')}",
+         f"- {cancel_sentence(mean_parts(bt['components'], 'raw_commit'), 'Raw Commit (method 1)')}", "",
          "Reading it: the weighting of dated Commit and Best Case deals is close to unbiased. The bias comes from pull-ins, and for method 2 from Pipeline-category deals that method ignores. "
          "Deals created and closed inside the quarter add about nothing here. That is a feature of this data, where sales cycles are long. "
          "In a business with short sales cycles a create-and-close term would matter, so it is not built here and would be the first thing to add there.", "",
          "## The pull-in term", "",
          f"A pull-in is a deal that closed won inside a quarter although the last date recorded for it before it closed was after the quarter end. "
-         f"Across {', '.join(q_names)} there are {pi['deals']} of them worth {eur(pi['eur'])}. The {pi['top_n']} largest carry {p0(pi['top_share'])} of the euros. "
-         f"By owner: " + ", ".join(f"{o} {n}" for o, n in sorted(Counter(d['owner'] for d in bt['pull_in_deals']).items(), key=lambda x: -x[1])) + ".", "",
+         f"In the window of this report ({', '.join(q_names)}, the three backtest quarters) there are {pi['deals']} of them worth {eur(pi['eur'])}. The {pi['top_n']} largest carry {p0(pi['top_share'])} of the euros. "
+         f"`REP_RECORDS.md` uses a wider window ({', '.join(qname(q) for q in R['pullins']['quarters'])}, with 2025-Q4 observed for December only): "
+         f"{sum(v['deals'] for v in R['pullins']['by_owner_eur'].values())} deals worth {eur(sum(v['eur'] for v in R['pullins']['by_owner_eur'].values()))}. Each statement names its window. "
+         f"By owner, in the three-quarter window: " + ", ".join(f"{o} {n}" for o, n in sorted(Counter(d['owner'] for d in bt['pull_in_deals']).items(), key=lambda x: -x[1])) + ".", "",
          "Method 4 adds a team-level term to method 3: open deals dated after the quarter, times the share of such deals that closed inside the quarter at the same horizon in "
          "quarters that had already finished on the forecast date. The rate counts deals (the same choice as the other weights) and is not split by owner. "
          "Rates as fitted for the last backtest quarter (from " + ", ".join(qname(q) for q in bt["pull_in_rates_last"]["quarters"]) + "):", "",
@@ -198,8 +207,28 @@ def warning_sentence(R):
     ew, cfg = R["warning"], R["cfg"]
     w, c = ew["warning"], ew["table"][("commit", "deal", "missed")]
     return (f"On synthetic data, flags raised {ew['lead']} or more weeks before quarter end covered {w['caught']} of {w['moved']} deals whose dates later moved out of the quarter "
-            f"({p0(w['eur_share'])} of the euros). Within Commit, deal-level flags were right {p0(c['precision'])} of the time against a {p0(c['base_rate'])} base rate, on {c['flagged']} deals. "
+            f"({p0(w['eur_share'])} of the euros; all forecast deals, whatever their lead). Within Commit, deal-level flags were right {p0(c['precision'])} of the time against a {p0(c['base_rate'])} base rate, "
+            f"on {c['flagged']} deals (Commit deals with {ew['lead']} or more weeks of lead). "
             "The flags rank loss risk; they do not separate deals that will slip from deals that will not.")
+
+
+def which_number_rows(ew):
+    """Rows for the 'which number is which' table. Every count comes from the early-warning units."""
+    units, lead, T = ew["units"], ew["lead"], ew["table"]
+    led = [u for u in units if max(u["seen"]) >= lead]
+    slipped = lambda us: sum(1 for u in us if u["failed"] and u["miss_class"] != "lost_in_quarter")
+    moved = [u for u in units if u["moved_out"]]
+    moved_slipped = slipped(moved)
+    return [
+        [len(units), "Forecast deals: in Commit or Best Case with an expected close inside the quarter at some Monday, three quarters", "All forecast deals"],
+        [len(led), f"The same deals that were in the forecast at a Monday with {lead} or more weeks to go. Precision, recall and base rates use this set", f"Forecast deals with {lead}+ weeks of lead"],
+        [f"{ew['failed']} / {T[('all', 'any', 'missed')]['targets']}", "Deals that did not close won inside the quarter (missed)", "All forecast deals / with lead"],
+        [f"{slipped(units)} / {slipped(led)}", "Deals classed as slipped: missed the quarter without being lost inside it (lost later, won later or still open)", "All forecast deals / with lead"],
+        [len(moved), "Deals whose expected close date sat inside the quarter on one Monday and after it on a later Monday (date moved out), whatever became of them", "All forecast deals"],
+        [f"{moved_slipped} of {len(moved)}", "Of the date-moved-out deals, those that were also classed as slipped (the others did not slip)", "Date-moved-out deals"],
+        [ew["warning"]["caught"], f"Of the date-moved-out deals, those with a deal-level flag at {lead} or more weeks of lead and before the move", "Date-moved-out deals"],
+        [f"{T[('all', 'deal', 'missed')]['flagged']} / {T[('commit', 'deal', 'missed')]['flagged']}", "Deals carrying a deal-level flag at the lead (all forecast deals / Commit deals only)", "Forecast deals with lead"],
+    ]
 
 
 def _ew_row(label, r, small):
@@ -233,6 +262,10 @@ def early_warning_section(R, charts_dir):
            f"Owner-record flag: the owner has {cfg['flags']['owner_record_min_deals']} or more deals in the category on record and a rate below {p0(cfg['flags']['owner_record_below_team_share'])} of the team's. "
            "It sits on every deal of that owner from the first week, so it is kept apart from the deal-level flags.", "",
            "Note on thresholds: " + THRESHOLD_NOTE, "",
+           "### Which number is which", "",
+           "Several counts below sound alike and count different sets. Two choices cause most of the differences: whether a deal had at least "
+           f"{lead} weeks of lead (the evaluation tables use only those deals), and whether a deal is counted by where its date went or by what became of it.", "",
+           table(["Number", "What it counts", "Set"], which_number_rows(ew)), "",
            "### What kind of miss", "",
            table(["Outcome of a forecast deal", "Deals", "Euros"], [["Won in the quarter", m["won"]["deals"], eur(m["won"]["eur"])]] + rows_miss), "",
            f"{m['slipped']} deals slipped out of the quarter and only {m['slipped_later_won']} of them later won. Most deals that miss are lost, not delayed: "
@@ -313,7 +346,7 @@ def rep_records(R, charts_dir):
          "## Late close dates make the weighted figure understate a rep's open number", "",
          "The weighted figure only counts deals dated inside the quarter. A rep who enters close dates later than the deal will actually close leaves those deals outside the number until the date is moved or the deal closes. "
          "This is the same effect as the pull-in problem in `BACKTEST.md`, seen by owner.", "",
-         f"Across {', '.join(qname(q) for q in pi['quarters'])} {total_deals} deals closed won inside a quarter although their last recorded date was after it, worth {eur(total_eur)}. By owner (deals, euros):", "",
+         f"In the window {', '.join(qname(q) for q in pi['quarters'])} (2025-Q4 is December only), {total_deals} deals closed won inside a quarter although their last recorded date was after it, worth {eur(total_eur)}. By owner (deals, euros):", "",
          table(["Rep", "Pull-in deals", "Euros"], [[names.get(o, o), v["deals"], eur(v["eur"])] for o, v in sorted(pi["by_owner_eur"].items(), key=lambda x: -x[1]["deals"])]), "",
          f"{names[top]} has the most. Deals that closed in a quarter among those dated after it on some Monday of that quarter, by quarter: "
          + ", ".join(f"{qname(q)} {a} of {b}" for q, (a, b) in sorted(q_cells.items())) + " (2025-Q4 is December only). "
