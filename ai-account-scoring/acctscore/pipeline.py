@@ -2,6 +2,7 @@
 from .checks import run_checks
 from .model_interface import build_facts, standin_writer
 from .scorer import score_account
+from .shadow import shadow_record
 
 
 def generate_checked(writer, facts, cfg):
@@ -20,15 +21,14 @@ def generate_checked(writer, facts, cfg):
                "\n".join(f"- {x['detail']}" for x in result["failures"])
 
 
-def fields_to_write(scored, brief):
-    """The exact CRM fields an approval would write. Recomputed after any edit."""
-    return {
-        "fit_tier": scored["tier"],
-        "fit_score": scored["score"],
-        "fit_reasons": "; ".join(scored["reasons"]),
-        "account_brief": brief["summary"] + "\n" + "\n".join(brief["why_this_tier"]),
-        "review_status": "approved",
-    }
+def fields_to_write(brief):
+    """The exact CRM fields an approval would write. Recomputed after any edit.
+
+    SHADOW MODE: no fit tier, score or reasons. Only the brief text and the review status.
+    """
+    text = [brief["headline"], brief["summary"], "Questions for the first call:"]
+    text += [f"- {q}" for q in brief["questions_for_first_call"]]
+    return {"account_brief": "\n".join(text), "review_status": "approved"}
 
 
 def make_proposal(acct, rubric, cfg, segment_names, facts_as_of, writer=standin_writer):
@@ -40,11 +40,11 @@ def make_proposal(acct, rubric, cfg, segment_names, facts_as_of, writer=standin_
         "proposal_id": f"P-{acct['account_id']}",
         "account_id": acct["account_id"],
         "status": "pending",
-        "scored": {k: scored[k] for k in ("score", "tier", "reasons", "flags")},
+        "shadow": shadow_record(scored, rubric, facts_as_of),
         "facts": facts,
         "brief": brief,
         "checks": checks,
         "attempts": attempts,
-        "fields_to_write": fields_to_write(scored, brief),
+        "fields_to_write": fields_to_write(brief),
         "prompt_version": cfg["review"]["prompt_version"],
     }

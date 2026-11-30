@@ -4,11 +4,13 @@ This build scores new accounts with transparent rules, writes a short pre-meetin
 
 It shows how AI can be used in sales work with controls. It does not claim any real-world result. Data is synthetic (a fictional company, Nethbrook). The design is in [DESIGN.md](DESIGN.md), written before any code.
 
+**Shadow mode (design change, to be confirmed by Artem).** The fit score did not show lift on later deals, so it is computed and logged but not shown to reviewers, not in the brief and not written to the CRM. The bar for showing it is in `config.yaml` and DESIGN.md section 3, and `python check_promotion.py` checks it. The text below is being brought in line with this; where it still describes a visible tier, shadow mode wins.
+
 ## Status
 
 Done:
-- Fit rubric derived from closed deals, read from a reviewable file (`rubric/rubric.yaml`)
-- Scorer: score, tier A/B/C, top reasons in plain words
+- Fit rubric derived from closed deals, read from a reviewable file (`rubric/rubric.yaml`), running in shadow mode
+- Scorer: score, tier A/B/C, top reasons in plain words (logged, not shown)
 - Honest time-split evaluation with two baselines
 - Output checks on briefs (schema, facts-only, limits, banned content)
 - Review queue with approve, edit, reject, and an append-only audit log
@@ -25,8 +27,8 @@ Not done:
 ```mermaid
 flowchart TD
   A[New account] --> B[Facts: CRM fields now; enrichment and research later]
-  B --> C[Rules-based fit score with reasons, from rubric file]
-  C --> D[Model writes brief from those facts only]
+  B --> C[Rubric runs in shadow mode: score logged, not shown]
+  C --> D[Model writes brief from account facts only]
   D --> E{Automatic checks}
   E -- fail --> D2[Retry once] --> E2{Checks again}
   E -- pass --> F[Review queue]
@@ -44,13 +46,7 @@ A failing brief is never dropped or fixed silently. It goes to the queue with th
 
 ## Who decides the score
 
-The rubric decides, not the model. The model writes the brief and explains the tier it was given.
-
-- The score drives routing, so the same account must get the same score on Monday and Tuesday. Rules do that. A model may not.
-- A rep can be told the reason in one sentence: "current tooling: spreadsheets (+3 points)".
-- Every weight is in one file that a person can read, edit and sign off.
-
-What this gives up: a model can read signals that rules cannot. The brief has a "signal to consider" field for that. A human decides whether it matters. It never changes a score silently.
+Nobody yet. The rubric has to earn it. It runs in shadow mode: score, tier and reasons are computed and written to a shadow log (account id, date, rubric version), and are not shown to a reviewer, in the brief or in the CRM. The promotion bar (all of: AUC lower bound above 0.5, A-minus-C gap lower bound above 0, beats segment-only in a paired comparison, a named sales leader signs off `reviewed_by`, on new closed deals) is written in `config.yaml` and DESIGN.md before any new data. `python check_promotion.py` evaluates it.
 
 ## The rubric and its measured lift
 
@@ -70,7 +66,7 @@ How it was tested (`acctscore/evaluate.py`): derive on the 200 deals closed befo
 
 The rubric shows no lift on later deals. Tier A did not win more often than tier C, and the gap cannot be told apart from zero. The segment-only baseline did better, though its interval also includes zero. Other cut-off dates also show no clear lift (all in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md), with win-rate tables and two charts). With 37 wins in the test set, only a large effect could be seen.
 
-This is a finding, not a bug. See [VALIDATION.md](VALIDATION.md): the planted fit effects in this data are small, and a simulated perfect scorer would show a gap that excludes zero in only 27% of runs at this sample size. The shipped rubric is therefore a worked example of the method, not a usable score. The build is honest about that in its flags: every scored account carries "rubric has not been reviewed by a person yet".
+This is a finding, not a bug. See [VALIDATION.md](VALIDATION.md): the planted fit effects in this data are small, and a simulated perfect scorer would show a gap that excludes zero in only 27% of runs at this sample size. The shipped rubric is therefore a worked example of the method, not a usable score, which is why it runs in shadow mode. Every shadow record carries the flag "rubric has not been reviewed by a person yet".
 
 ## Controls on model output
 
@@ -100,23 +96,23 @@ A good brief passes, a date in the facts is not mistaken for a phone number, and
 
 ## The approval gate
 
-What a reviewer sees (`python -m acctscore.review_cli show P-A0106`): tier and score, the reasons, flags, the brief with its writer label, the check results, and the exact CRM fields that would be written.
+What a reviewer sees (`python -m acctscore.review_cli show P-A0106`): account notes, the brief with its writer label, the check results, and the exact CRM fields that would be written. No tier or score.
 
 Actions: approve, edit, reject.
 - Reviewer must be on the list in `config.yaml`.
 - Reject needs a reason.
-- Edit changes brief text only. Tier and score come from the rubric and cannot be edited. Checks run again after every edit.
+- Edit changes brief text only. Checks run again after every edit.
 - Approve is refused while checks fail.
 - Every action adds one line to an append-only audit log.
 
-What needs approval: writing the tier, score, reasons and brief to the CRM. What does not: saving a draft in the queue, which changes nothing downstream. That is a design choice and is listed for Artem to confirm.
+What needs approval: writing the brief to the CRM. No tier or score is written. What does not: saving a draft in the queue, which changes nothing downstream. That is a design choice and is listed for Artem to confirm.
 
 The gate in code (`acctscore/crm.py`): the writer takes only a proposal id and reads only the approved folder. It also requires the file to say approved, the approver to be an allowed reviewer, and a matching "approved" line in the audit log. Tests in `tests/test_queue_and_crm.py`:
 - a pending proposal cannot be written, even when the writer is called directly;
 - a rejected proposal cannot be written;
 - a pending file copied by hand into `approved/` is refused;
 - a file edited by hand to say approved, with no audit line, is refused;
-- an approved proposal is written with exactly the fields shown to the reviewer.
+- an approved proposal is written with the fields shown to the reviewer (brief text and review status only).
 
 The check is a design control, not a security boundary: someone with write access to the folders could forge both the file and the log. A real deployment would put the gate in the CRM workflow.
 
@@ -157,6 +153,7 @@ pip install pyyaml matplotlib pytest
 python ai-account-scoring/run_demo.py            # whole pipeline with the stand-in
 python -m pytest ai-account-scoring/tests -q     # tests
 python ai-account-scoring/eval/run_eval.py       # the 20-account evaluation set
+python ai-account-scoring/check_promotion.py     # the promotion bar for the fit tier, on the current later deals
 cd ai-account-scoring && python derive_rubric.py # re-derive rubric/rubric.yaml
 cd ai-account-scoring && python build_report.py  # rebuild reports/
 cd ai-account-scoring && python -m acctscore.review_cli list

@@ -52,3 +52,9 @@ def test_existing_customer_is_flagged():
     r = score_account(acct(is_customer="true"), RUBRIC, CFG)
     assert any("already a customer" in f for f in r["flags"])
     assert not any("already a customer" in f for f in score_account(acct(is_customer="false"), RUBRIC, CFG)["flags"])
+
+
+def test_account_notes_are_account_facts_not_score_flags():
+    r = score_account(acct(field_workers=10, is_customer="true"), dict(RUBRIC, reviewed_by=None), CFG)
+    assert len(r["account_notes"]) == 2 and all(n in r["flags"] for n in r["account_notes"])
+    assert not any("rubric" in n or "scored" in n for n in r["account_notes"])

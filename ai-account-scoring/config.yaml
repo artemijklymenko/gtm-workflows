@@ -39,8 +39,9 @@ brief_limits:
     news: ['\brecently (announced|launched|raised|acquired|opened|won)\b', '\bin the news\b', '\bpress release\b', '\bannounced\b', '\bfunding round\b', '\braised\b']
     competitor: ['\b(switching|moving|leaving) (from|away)\b', '\bunhappy with\b', '\bdissatisfied\b']
     financial: ['\brevenue of\b', '\bannual revenue\b', '\bvaluation\b', '\bprofit\b']
+    score_leak: ['\btier\b', '\bfit score\b', '\bscored?\b']   # the score is in shadow mode: a brief must not mention it
   max_retries: 1
-  allowed_words: [Nethbrook, CRM, SDR, AE, Tier, Who, What, How, When, Where, Which]   # capitalised words that need no source
+  allowed_words: [Nethbrook, CRM, SDR, AE, Who, What, How, When, Where, Which]   # capitalised words that need no source
   max_headline_words: 15
 
 review:
@@ -48,3 +49,21 @@ review:
   queue_folder: review_queue
   crm_standin_file: crm_standin/crm.json
   prompt_version: "v0.1"
+
+# SHADOW MODE. The rubric still runs, but its score and tier are not shown to reviewers and are not written
+# to the CRM. They go to a shadow log so outcomes can be matched later. A visible-tier mode is NOT built:
+# it needs a code change after the promotion bar below is met.
+shadow:
+  show_to_reviewer: false        # true adds a block labelled "Experimental. Not shown to predict wins." to the review screen
+  log_file: shadow_log.jsonl     # inside the review queue folder
+
+# PROMOTION BAR. Written before any new data. The tier may become visible only when ALL of these hold
+# on closed deals that were not used to derive the rubric (check with: python check_promotion.py).
+promotion:
+  confidence: 0.95                    # two-sided bootstrap interval, so the lower bound is the 2.5th percentile
+  min_auc_lower_bound: 0.5            # lower bound of the AUC interval must be above this
+  min_gap_lower_bound_pp: 0.0         # lower bound of tier A win rate minus tier C win rate must be above this
+  must_beat_segment_only: true        # lower bound of (rubric AUC minus segment-only AUC), same resamples, above 0
+  require_reviewed_by: true           # rubric/rubric.yaml must name a sales leader in reviewed_by
+  bootstrap_runs: 2000
+  seed: 7

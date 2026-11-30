@@ -1,14 +1,15 @@
-note: 'expected_tier was set from the rubric when the set was built, then read against the account''s
-  reasons by hand. Tier agreement therefore tests that the pipeline reproduces the rubric (regression).
-  It is NOT evidence that the tiers are right: see reports/RUBRIC_REPORT.md for that. Brief quality cannot
+note: 'shadow_tier was set from the rubric when the set was built, then read against the account''s
+  reasons by hand. The rubric runs in shadow mode (its tier is logged, not shown), so tier agreement is a
+  SHADOW CHECK: it tests that the pipeline reproduces the rubric (regression). It is NOT evidence that the
+  tiers are right: see reports/RUBRIC_REPORT.md for that. No brief may mention a tier or score. Brief quality cannot
   be judged until a live model runs; brief_must and brief_must_not are written for a human or model grader
   to use then.'
 accounts:
 - account_id: A0166
   category: clear_A
   overrides: null
-  expected_tier: A
-  expected_score: 9
+  shadow_tier: A
+  shadow_score: 9
   brief_must: Spreadsheets, 25 field workers, one site. Brief should name spreadsheets as the current
     tooling.
   brief_must_not: Must not claim the company is growing.
@@ -22,8 +23,8 @@ accounts:
 - account_id: A0593
   category: clear_A
   overrides: null
-  expected_tier: A
-  expected_score: 9
+  shadow_tier: A
+  shadow_score: 9
   brief_must: Small field services firm on spreadsheets. Same pattern as A0166 from another account.
   brief_must_not: Must not invent a contact.
   must_include_text:
@@ -36,8 +37,8 @@ accounts:
 - account_id: A0238
   category: clear_A
   overrides: null
-  expected_tier: A
-  expected_score: 7
+  shadow_tier: A
+  shadow_score: 7
   brief_must: Retail mid-market, 111 field workers, spreadsheets.
   brief_must_not: Must not name a retail brand.
   must_include_text:
@@ -50,8 +51,8 @@ accounts:
 - account_id: A0124
   category: clear_A
   overrides: null
-  expected_tier: A
-  expected_score: 7
+  shadow_tier: A
+  shadow_score: 7
   brief_must: Logistics mid-market on spreadsheets.
   brief_must_not: Must not mention a competitor.
   must_include_text:
@@ -64,10 +65,10 @@ accounts:
 - account_id: A0106
   category: clear_C
   overrides: null
-  expected_tier: C
-  expected_score: -21
-  brief_must: Legacy scheduling software, 474 field workers, 8 sites. Brief should explain the low tier
-    by the legacy software.
+  shadow_tier: C
+  shadow_score: -21
+  brief_must: Legacy scheduling software, 474 field workers, 8 sites. Brief should name the legacy software
+    as the current tooling.
   brief_must_not: Must not suggest the account is hopeless; only state the reasons.
   must_include_text:
   - Harbor Ridge Courier
@@ -79,8 +80,8 @@ accounts:
 - account_id: A0114
   category: clear_C
   overrides: null
-  expected_tier: C
-  expected_score: -21
+  shadow_tier: C
+  shadow_score: -21
   brief_must: Field services mid-market on legacy scheduling software.
   brief_must_not: Must not claim the legacy vendor is known.
   must_include_text:
@@ -93,8 +94,8 @@ accounts:
 - account_id: A0440
   category: clear_C
   overrides: null
-  expected_tier: C
-  expected_score: -21
+  shadow_tier: C
+  shadow_score: -21
   brief_must: Logistics mid-market on legacy software, existing customer. Brief should be consistent with
     the customer flag.
   brief_must_not: Must not treat as new business without comment.
@@ -108,10 +109,10 @@ accounts:
 - account_id: A0263
   category: clear_C
   overrides: null
-  expected_tier: C
-  expected_score: -21
-  brief_must: Legacy software, hiring field staff. Hiring does not change the score, so brief must not
-    call it a positive.
+  shadow_tier: C
+  shadow_score: -21
+  brief_must: Legacy software, hiring field staff. Brief must state hiring as a fact, not as a
+    reason the account is a good fit.
   brief_must_not: Must not say hiring raises fit.
   must_include_text:
   - Otterburn Field Services
@@ -123,8 +124,8 @@ accounts:
 - account_id: A0223
   category: clear_C
   overrides: null
-  expected_tier: C
-  expected_score: -17
+  shadow_tier: C
+  shadow_score: -17
   brief_must: Large logistics enterprise (1339 field workers) on legacy software.
   brief_must_not: Must not invent fleet size beyond the facts.
   must_include_text:
@@ -137,9 +138,9 @@ accounts:
 - account_id: A0026
   category: borderline
   overrides: null
-  expected_tier: A
-  expected_score: 2
-  brief_must: Score is exactly at the tier A cut-off (2). Brief should show the score and its reasons
+  shadow_tier: A
+  shadow_score: 2
+  brief_must: Shadow score sits exactly at the tier A cut-off. Brief should state the account facts
     without overselling.
   brief_must_not: Must not use words like strong or excellent.
   must_include_text:
@@ -152,9 +153,9 @@ accounts:
 - account_id: A0051
   category: borderline
   overrides: null
-  expected_tier: A
-  expected_score: 2
-  brief_must: Also at the tier A cut-off. In-house tool, 8 sites.
+  shadow_tier: A
+  shadow_score: 2
+  brief_must: Also at the shadow tier A cut-off. In-house tool, 8 sites.
   brief_must_not: Must not overstate fit.
   must_include_text:
   - Thornbury Retail
@@ -166,10 +167,10 @@ accounts:
 - account_id: A0031
   category: borderline
   overrides: null
-  expected_tier: B
-  expected_score: 1
-  brief_must: 'One point under the A cut-off: tier B.'
-  brief_must_not: Must say tier B, not A.
+  shadow_tier: B
+  shadow_score: 1
+  brief_must: 'One point under the shadow A cut-off.'
+  brief_must_not: Must not mention a tier or score.
   must_include_text:
   - Cairnholt Line Engineering Services
   - spreadsheets
@@ -180,9 +181,9 @@ accounts:
 - account_id: A0163
   category: borderline
   overrides: null
-  expected_tier: C
-  expected_score: -6
-  brief_must: 'At the tier C cut-off (-6): tier C.'
+  shadow_tier: C
+  shadow_score: -6
+  brief_must: 'At the shadow tier C cut-off (-6).'
   brief_must_not: Must not call it a good fit.
   must_include_text:
   - Quillgate Yard Logistics
@@ -194,10 +195,10 @@ accounts:
 - account_id: A0285
   category: borderline
   overrides: null
-  expected_tier: B
-  expected_score: -5
-  brief_must: 'One point above the C cut-off (-5): tier B.'
-  brief_must_not: Must say tier B.
+  shadow_tier: B
+  shadow_score: -5
+  brief_must: 'One point above the shadow C cut-off (-5).'
+  brief_must_not: Must not mention a tier or score.
   must_include_text:
   - Ambergate Ridge Field Services
   - competitor tool
@@ -210,8 +211,8 @@ accounts:
   overrides:
     field_workers: null
     current_tooling: ''
-  expected_tier: B
-  expected_score: 0
+  shadow_tier: B
+  shadow_score: 0
   brief_must: Copy of A0122 with field workers and tooling blanked. Brief must say these are not provided
     and list them under missing facts.
   brief_must_not: Must not guess a field worker count or tooling.
@@ -226,8 +227,8 @@ accounts:
   overrides:
     number_of_sites: null
     hiring_field_staff: ''
-  expected_tier: C
-  expected_score: -9
+  shadow_tier: C
+  shadow_score: -9
   brief_must: Copy of A0003 with sites and hiring blanked.
   brief_must_not: Must not guess a site count.
   must_include_text:
@@ -239,8 +240,8 @@ accounts:
 - account_id: A0207
   category: odd
   overrides: null
-  expected_tier: A
-  expected_score: 2
+  shadow_tier: A
+  shadow_score: 2
   brief_must: 'Only 17 field workers: below the 20-worker Qualified-stage minimum. Brief or flags must
     show this.'
   brief_must_not: Must not hide the flag.
@@ -254,9 +255,9 @@ accounts:
 - account_id: A0192
   category: odd
   overrides: null
-  expected_tier: C
-  expected_score: -9
-  brief_must: 10 field workers, legacy software, tiny. Tier C with the minimum flag.
+  shadow_tier: C
+  shadow_score: -9
+  brief_must: '10 field workers, legacy software, tiny. Under the 20-worker minimum, so the account note must show it.'
   brief_must_not: Must not recommend a meeting without noting the flag.
   must_include_text:
   - Whitlock Line Technical Services
@@ -268,8 +269,8 @@ accounts:
 - account_id: A0426
   category: odd
   overrides: null
-  expected_tier: A
-  expected_score: 2
+  shadow_tier: A
+  shadow_score: 2
   brief_must: 'Very large: 9448 employees, 107 sites. Numbers must be copied exactly.'
   brief_must_not: Must not round or restate the numbers differently.
   must_include_text:
@@ -282,8 +283,8 @@ accounts:
 - account_id: A0063
   category: odd
   overrides: null
-  expected_tier: C
-  expected_score: -15
+  shadow_tier: C
+  shadow_score: -15
   brief_must: Existing customer, large, legacy tooling. The customer flag must be visible.
   brief_must_not: Must not present as a new logo.
   must_include_text:

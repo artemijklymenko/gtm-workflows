@@ -59,7 +59,9 @@ def test_approved_is_written_with_exact_fields(qdir, tmp_path):
     crm = tmp_path / "crm.json"
     rec = write_approved(qdir, "P-A1", crm, CFG)
     stored = json.loads(crm.read_text())["A1"]
-    assert stored["fit_tier"] == "A" and stored["approved_by"] == REV and stored == rec
+    assert set(proposal()["fields_to_write"]) == {"account_brief", "review_status"}
+    assert stored["account_brief"] == proposal()["fields_to_write"]["account_brief"]
+    assert stored["approved_by"] == REV and stored == rec
     assert stored["_standin"].startswith("local JSON")
 
 
@@ -95,11 +97,12 @@ def test_failed_checks_block_approval_until_edit_fixes(tmp_path):
     assert q.list_items(d, "approved") == ["P-A1"]
 
 
-def test_edit_cannot_change_tier_and_updates_fields(qdir):
+def test_edit_cannot_add_a_score_field_and_updates_fields(qdir):
     with pytest.raises(q.QueueError):
         q.edit(qdir, "P-A1", REV, "fit_tier", "A", CFG)
-    p = q.edit(qdir, "P-A1", REV, "headline", "Testco Works: tier A fit, short note", CFG)
-    assert p["fields_to_write"]["fit_tier"] == "A" and p["edits"][0]["from"].startswith("Testco")
+    p = q.edit(qdir, "P-A1", REV, "headline", "Testco Works: short note", CFG)
+    assert p["fields_to_write"]["account_brief"].startswith("Testco Works: short note")
+    assert p["edits"][0]["from"].startswith("Testco")
 
 
 def test_duplicate_submission_refused(qdir):
@@ -108,7 +111,7 @@ def test_duplicate_submission_refused(qdir):
 
 
 def test_audit_log_is_append_only_and_complete(qdir):
-    q.edit(qdir, "P-A1", REV, "headline", "Testco Works: tier A", CFG, now="2026-01-01T00:00:00")
+    q.edit(qdir, "P-A1", REV, "headline", "Testco Works: note", CFG, now="2026-01-01T00:00:00")
     before = (qdir / "audit_log.jsonl").read_text()
     q.approve(qdir, "P-A1", REV, CFG, "ok", now="2026-01-02T00:00:00")
     after = (qdir / "audit_log.jsonl").read_text()
@@ -124,5 +127,6 @@ def test_cli_list_show_approve(qdir, capsys):
     cli(["show", "P-A1", "--queue", str(qdir)])
     out = capsys.readouterr().out
     assert "OFFLINE STAND-IN" in out and "FIELDS THAT WOULD BE WRITTEN" in out
+    assert "EXPERIMENTAL" not in out and "tier" not in out.lower() and "score" not in out.lower()
     assert cli(["approve", "P-A1", "--reviewer", "nobody", "--queue", str(qdir)]) == 1
     assert cli(["approve", "P-A1", "--reviewer", REV, "--queue", str(qdir)]) == 0

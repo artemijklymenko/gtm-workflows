@@ -11,7 +11,6 @@ from .config import ROOT
 BRIEF_SCHEMA = {
     "headline": "string",
     "summary": "string",
-    "why_this_tier": "list of 1-3 strings",
     "questions_for_first_call": "list of 2-3 strings",
     "signal_to_consider": "string or null",
     "missing_facts": "list of strings",
@@ -19,7 +18,11 @@ BRIEF_SCHEMA = {
 
 
 def build_facts(acct, scored, segment_names, facts_as_of):
-    """The one facts dict a brief may use. Missing values become 'not provided'."""
+    """The one facts dict a brief may use. Missing values become 'not provided'.
+
+    SHADOW MODE: the fit tier, score and score reasons are not facts a brief may use. Only
+    account notes (already a customer, below the Qualified-stage minimum) come from the scorer.
+    """
     def v(x):
         return "not provided" if x is None or x == "" else x
     return {
@@ -33,10 +36,7 @@ def build_facts(acct, scored, segment_names, facts_as_of):
         "number_of_sites": v(acct.get("number_of_sites")),
         "current_tooling": str(v(acct.get("current_tooling"))).replace("_", " "),
         "hiring_field_staff": v(acct.get("hiring_field_staff")),
-        "fit_tier": scored["tier"],
-        "fit_score": scored["score"],
-        "score_reasons": scored["reasons"],
-        "score_flags": scored["flags"],
+        "account_notes": list(scored.get("account_notes", [])),
         "facts_as_of": facts_as_of,
     }
 
@@ -86,9 +86,8 @@ def standin_writer(facts, cfg=None, retry_note=""):
           "none": "How is field work scheduled today?"}.get(tool, "How is field work scheduled today?")
     questions = [q1, "Who decides on scheduling software, and what is the timeline?"]
     return {
-        "headline": f"{f['company_name']}: tier {f['fit_tier']} fit",
+        "headline": f"{f['company_name']}: pre-meeting brief",
         "summary": " ".join(parts),
-        "why_this_tier": list(f["score_reasons"][:3]),
         "questions_for_first_call": questions,
         "signal_to_consider": None,
         "missing_facts": missing,

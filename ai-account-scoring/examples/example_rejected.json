@@ -8,18 +8,14 @@
       "prompt_version": "v0.1",
       "writer": "offline_standin_template"
     },
-    "headline": "Quillgate Yard Logistics: tier C fit",
+    "headline": "Quillgate Yard Logistics: pre-meeting brief",
     "missing_facts": [],
     "questions_for_first_call": [
       "Who maintains the in-house tool, and what does it cost to keep going?",
       "Who decides on scheduling software, and what is the timeline?"
     ],
     "signal_to_consider": null,
-    "summary": "Quillgate Yard Logistics is a Logistics Enterprise company in Spain, working in Last-mile Delivery. It has 1469 employees and 1039 field workers. It runs 12 sites. Current tooling: in house tool.",
-    "why_this_tier": [
-      "field workers are 0.6-0.8 of headcount (-4 points)",
-      "5-19 sites (-2 points)"
-    ]
+    "summary": "Quillgate Yard Logistics is a Logistics Enterprise company in Spain, working in Last-mile Delivery. It has 1469 employees and 1039 field workers. It runs 12 sites. Current tooling: in house tool."
   },
   "checks": {
     "failures": [],
@@ -27,42 +23,33 @@
   },
   "decision": {
     "action": "reject",
-    "reason": "demo: sits exactly on the C cut-off; wants a second look",
+    "reason": "demo: wants a second look",
     "reviewer": "mina.okafor",
-    "time": "2026-11-30T21:08:52+00:00"
+    "time": "2026-11-30T09:00:00+00:00"
   },
   "facts": {
     "account_id": "A0163",
+    "account_notes": [],
     "company_name": "Quillgate Yard Logistics",
     "country": "Spain",
     "current_tooling": "in house tool",
     "employees": 1469,
     "facts_as_of": "2026-11-30",
     "field_workers": 1039,
-    "fit_score": -6,
-    "fit_tier": "C",
     "hiring_field_staff": "no",
     "industry": "Last-mile Delivery",
     "number_of_sites": 12,
-    "score_flags": [
-      "rubric has not been reviewed by a person yet"
-    ],
-    "score_reasons": [
-      "field workers are 0.6-0.8 of headcount (-4 points)",
-      "5-19 sites (-2 points)"
-    ],
     "segment": "Logistics Enterprise"
   },
   "fields_to_write": {
-    "account_brief": "Quillgate Yard Logistics is a Logistics Enterprise company in Spain, working in Last-mile Delivery. It has 1469 employees and 1039 field workers. It runs 12 sites. Current tooling: in house tool.\nfield workers are 0.6-0.8 of headcount (-4 points)\n5-19 sites (-2 points)",
-    "fit_reasons": "field workers are 0.6-0.8 of headcount (-4 points); 5-19 sites (-2 points)",
-    "fit_score": -6,
-    "fit_tier": "C",
+    "account_brief": "Quillgate Yard Logistics: pre-meeting brief\nQuillgate Yard Logistics is a Logistics Enterprise company in Spain, working in Last-mile Delivery. It has 1469 employees and 1039 field workers. It runs 12 sites. Current tooling: in house tool.\nQuestions for the first call:\n- Who maintains the in-house tool, and what does it cost to keep going?\n- Who decides on scheduling software, and what is the timeline?",
     "review_status": "approved"
   },
   "prompt_version": "v0.1",
   "proposal_id": "P-A0163",
-  "scored": {
+  "shadow": {
+    "account_id": "A0163",
+    "date": "2026-11-30",
     "flags": [
       "rubric has not been reviewed by a person yet"
     ],
@@ -70,6 +57,8 @@
       "field workers are 0.6-0.8 of headcount (-4 points)",
       "5-19 sites (-2 points)"
     ],
+    "rubric_reviewed_by": null,
+    "rubric_version": "r-87197f7069",
     "score": -6,
     "tier": "C"
   },

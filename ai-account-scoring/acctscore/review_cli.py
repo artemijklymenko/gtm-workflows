@@ -12,18 +12,19 @@ import json
 import sys
 from . import queue as q
 from .config import load_config
+from .shadow import experimental_block
 
 
-def render(status, p):
-    """A proposal as the reviewer sees it."""
-    b, s = p["brief"], p["scored"]
-    out = [f"{p['proposal_id']}  [{status}]  account {p['account_id']}",
-           f"Tier {s['tier']}  score {s['score']}", "Reasons:"]
-    out += [f"  - {r}" for r in s["reasons"]]
-    out += [f"  flag: {x}" for x in s["flags"]]
+def render(status, p, cfg=None):
+    """A proposal as the reviewer sees it. The shadow score is shown only if config says so."""
+    cfg = cfg or load_config()
+    b = p["brief"]
+    out = [f"{p['proposal_id']}  [{status}]  account {p['account_id']}"]
+    out += [f"  account note: {x}" for x in p["facts"].get("account_notes", [])]
+    if cfg["shadow"]["show_to_reviewer"] and p.get("shadow"):
+        out += [""] + experimental_block(p["shadow"])
     out += ["", f"BRIEF ({'OFFLINE STAND-IN' if b['_meta']['is_standin'] else b['_meta']['writer']})",
-            b["headline"], b["summary"], "Why this tier:"]
-    out += [f"  - {x}" for x in b["why_this_tier"]]
+            b["headline"], b["summary"]]
     out += ["Questions:"] + [f"  - {x}" for x in b["questions_for_first_call"]]
     out += [f"Signal to consider: {b['signal_to_consider']}", f"Missing facts: {b['missing_facts']}", "",
             f"CHECKS: {'PASSED' if p['checks']['passed'] else 'FAILED'} (attempts: {p['attempts']})"]
@@ -51,10 +52,10 @@ def main(argv=None):
             status = a.target or "pending"
             for pid in q.list_items(qdir, status):
                 _, p = q.find(qdir, pid)
-                print(f"{pid}  tier {p['scored']['tier']}  checks {'ok' if p['checks']['passed'] else 'FAILED'}")
+                print(f"{pid}  account {p['account_id']}  checks {'ok' if p['checks']['passed'] else 'FAILED'}")
         elif a.action == "show":
             st, p = q.find(qdir, a.target)
-            print(render(st, p))
+            print(render(st, p, cfg))
         elif a.action == "approve":
             q.approve(qdir, a.target, a.reviewer, cfg, a.reason)
             print(f"{a.target} approved by {a.reviewer}")

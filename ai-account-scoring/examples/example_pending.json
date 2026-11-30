@@ -8,19 +8,14 @@
       "prompt_version": "v0.1",
       "writer": "offline_standin_template"
     },
-    "headline": "Thornbury Retail: tier A fit",
+    "headline": "Thornbury Retail: pre-meeting brief",
     "missing_facts": [],
     "questions_for_first_call": [
       "Who maintains the in-house tool, and what does it cost to keep going?",
       "Who decides on scheduling software, and what is the timeline?"
     ],
     "signal_to_consider": null,
-    "summary": "Thornbury Retail is a Retail Mid-Market company in Italy, working in Grocery Retail. It has 510 employees and 175 field workers. It runs 8 sites. Current tooling: in house tool.",
-    "why_this_tier": [
-      "field workers are 0.3-0.6 of headcount (+2 points)",
-      "50-199 field workers (+2 points)",
-      "5-19 sites (-2 points)"
-    ]
+    "summary": "Thornbury Retail is a Retail Mid-Market company in Italy, working in Grocery Retail. It has 510 employees and 175 field workers. It runs 8 sites. Current tooling: in house tool."
   },
   "checks": {
     "failures": [],
@@ -28,37 +23,27 @@
   },
   "facts": {
     "account_id": "A0051",
+    "account_notes": [],
     "company_name": "Thornbury Retail",
     "country": "Italy",
     "current_tooling": "in house tool",
     "employees": 510,
     "facts_as_of": "2026-11-30",
     "field_workers": 175,
-    "fit_score": 2,
-    "fit_tier": "A",
     "hiring_field_staff": "no",
     "industry": "Grocery Retail",
     "number_of_sites": 8,
-    "score_flags": [
-      "rubric has not been reviewed by a person yet"
-    ],
-    "score_reasons": [
-      "field workers are 0.3-0.6 of headcount (+2 points)",
-      "50-199 field workers (+2 points)",
-      "5-19 sites (-2 points)"
-    ],
     "segment": "Retail Mid-Market"
   },
   "fields_to_write": {
-    "account_brief": "Thornbury Retail is a Retail Mid-Market company in Italy, working in Grocery Retail. It has 510 employees and 175 field workers. It runs 8 sites. Current tooling: in house tool.\nfield workers are 0.3-0.6 of headcount (+2 points)\n50-199 field workers (+2 points)\n5-19 sites (-2 points)",
-    "fit_reasons": "field workers are 0.3-0.6 of headcount (+2 points); 50-199 field workers (+2 points); 5-19 sites (-2 points)",
-    "fit_score": 2,
-    "fit_tier": "A",
+    "account_brief": "Thornbury Retail: pre-meeting brief\nThornbury Retail is a Retail Mid-Market company in Italy, working in Grocery Retail. It has 510 employees and 175 field workers. It runs 8 sites. Current tooling: in house tool.\nQuestions for the first call:\n- Who maintains the in-house tool, and what does it cost to keep going?\n- Who decides on scheduling software, and what is the timeline?",
     "review_status": "approved"
   },
   "prompt_version": "v0.1",
   "proposal_id": "P-A0051",
-  "scored": {
+  "shadow": {
+    "account_id": "A0051",
+    "date": "2026-11-30",
     "flags": [
       "rubric has not been reviewed by a person yet"
     ],
@@ -67,6 +52,8 @@
       "50-199 field workers (+2 points)",
       "5-19 sites (-2 points)"
     ],
+    "rubric_reviewed_by": null,
+    "rubric_version": "r-87197f7069",
     "score": 2,
     "tier": "A"
   },

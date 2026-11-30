@@ -6,7 +6,7 @@ CFG = load_config()
 ACCT = {"account_id": "A1", "name": "Testco Works", "segment_id": "S", "industry": "Courier Services",
         "country": "Spain", "employees": 300, "field_workers": 120, "number_of_sites": 4,
         "current_tooling": "spreadsheets", "hiring_field_staff": "yes"}
-SCORED = {"tier": "A", "score": 5, "reasons": ["current tooling: spreadsheets (+3 points)"], "flags": []}
+SCORED = {"tier": "A", "score": 5, "reasons": ["current tooling: spreadsheets (+3 points)"], "flags": [], "account_notes": []}
 
 
 def facts(**kw):

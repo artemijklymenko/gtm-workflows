@@ -2,8 +2,8 @@
 import re
 from .model_interface import facts_block
 
-REQUIRED = ["headline", "summary", "why_this_tier", "questions_for_first_call", "signal_to_consider", "missing_facts"]
-TEXT_FIELDS = ["headline", "summary", "why_this_tier", "questions_for_first_call", "signal_to_consider"]
+REQUIRED = ["headline", "summary", "questions_for_first_call", "signal_to_consider", "missing_facts"]
+TEXT_FIELDS = ["headline", "summary", "questions_for_first_call", "signal_to_consider"]
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 WORD = re.compile(r"[A-Za-z][A-Za-z'\-]*")
 
@@ -31,7 +31,7 @@ def check_schema(brief, cfg):
     for k in ("headline", "summary"):
         if not isinstance(brief[k], str) or not brief[k].strip():
             f.append(f"{k} must be a non-empty string")
-    for k, lo, hi in (("why_this_tier", 1, 3), ("questions_for_first_call", 2, 3)):
+    for k, lo, hi in (("questions_for_first_call", 2, 3),):
         v = brief[k]
         if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
             f.append(f"{k} must be a list of strings")

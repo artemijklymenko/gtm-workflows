@@ -9,7 +9,7 @@ ACCT = {"account_id": "A1", "name": "Testco Works", "segment_id": "S", "industry
         "country": "Spain", "employees": 300, "field_workers": 120, "number_of_sites": 4,
         "current_tooling": "spreadsheets", "hiring_field_staff": "yes"}
 SCORED = {"tier": "A", "score": 5, "reasons": ["current tooling: spreadsheets (+3 points)",
-                                               "120 field workers (+2 points)"], "flags": []}
+                                               "120 field workers (+2 points)"], "flags": [], "account_notes": []}
 FACTS = build_facts(ACCT, SCORED, {"S": "Logistics Mid-Market"}, "2026-11-30")
 GOOD = standin_writer(FACTS, CFG)
 
@@ -50,14 +50,14 @@ def test_over_long_brief_is_caught():
 
 def test_missing_field_is_caught():
     b = copy.deepcopy(GOOD)
-    del b["why_this_tier"]
+    del b["summary"]
     f = failing(b)
-    assert f == [{"check": "schema", "detail": "missing field: why_this_tier"}]
+    assert f == [{"check": "schema", "detail": "missing field: summary"}]
 
 
 def test_wrong_list_size_and_type_caught():
     assert any("2 to 3 items" in x["detail"] for x in failing(bad(questions_for_first_call=["Only one?"])))
-    assert any("must be a list" in x["detail"] for x in failing(bad(why_this_tier="a string")))
+    assert any("must be a list" in x["detail"] for x in failing(bad(questions_for_first_call="a string")))
 
 
 def test_contact_competitor_hype_and_exclamation_caught():
@@ -91,3 +91,10 @@ def test_retry_fixes_problem():
 
     brief, result, attempts = generate_checked(writer, FACTS, CFG)
     assert attempts == 2 and result["passed"]
+
+
+def test_brief_that_mentions_a_tier_or_score_is_caught():
+    """Shadow mode: the score must not leak into a brief, even in the model's own words."""
+    for text in (" This is a tier A account.", " Its fit score is high.", " It scored well."):
+        f = failing(bad(summary=GOOD["summary"] + text))
+        assert any("score_leak" in x["detail"] for x in f), text

@@ -11,8 +11,8 @@ Written before any code. Section 10 lists what is waiting for a decision.
 ```mermaid
 flowchart TD
   A[New account] --> B[Gather facts: CRM fields now; enrichment and public research in a real deployment]
-  B --> C[Rules-based fit score with reasons, from rubric file]
-  C --> D[Model writes the brief from those facts only]
+  B --> C[Rubric runs in shadow mode: score logged, not shown]
+  C --> D[Model writes the brief from account facts only]
   D --> E{Automatic checks on model output}
   E -- fail --> D2[Retry once] --> E2{Checks again}
   E2 -- fail --> F
@@ -27,14 +27,25 @@ flowchart TD
 ```
 
 ## 3. The key decision: who decides the score
-**Chosen: the fit score comes from transparent rules in a config file. The model writes the brief and explains. It does not set the number.**
+**Now: nobody yet. The rubric must earn it.** (Changed after the time-split test. Earlier text here said the rules decide and the model explains. The test did not support showing the score.)
 
-The score drives routing and prioritisation. So it must be:
-- the same on Monday and Tuesday for the same account (a model can answer differently on each run);
-- explainable to a rep in one sentence ("Tier A: 300 field workers, 12 sites, uses spreadsheets");
-- auditable: a person can open one file and see every weight, and see who changed it.
+What happened: on later deals, tier A won 14.0% and tier C won 18.5%, AUC 0.46 (95% interval 0.36 to 0.57). That is inconclusive, with the point estimate unfavourable. A segment-only baseline had AUC 0.59, and its interval also includes 0.5. A tier that has not shown lift must not reach a rep or the CRM, because a rep will act on it.
 
-What is lost: a model can read unstructured signals that rules cannot (a news item, a job post, a tone in an email). How it is recovered: the model may propose a "signal to consider" in the brief. A human can accept it, which means editing the rubric or the account note. It never changes a score silently.
+So the build runs in **shadow mode**:
+- The rubric still runs on every account. Its score, tier, reasons, flags, the account id, the date and a rubric version go to a shadow log (`review_queue/shadow_log.jsonl`), so outcomes can be matched later.
+- The score and tier are not in the brief, the model prompt, the facts the model sees, the reviewer screen or the CRM fields. A config switch `shadow.show_to_reviewer` (default false) adds one block to the reviewer screen, labelled "Experimental. Not shown to predict wins." It is never written to the CRM.
+- The brief is built from account facts only: tooling, sites, hiring, size, segment. The stand-in and the prompts never mention a tier.
+
+**Promotion bar** (written here and in `config.yaml` before any new data; `check_promotion.py` evaluates it). The tier becomes visible only when ALL hold, on new closed deals that were not used to derive the rubric:
+1. the 95% lower bound of the AUC is above 0.5;
+2. the 95% lower bound of the tier A minus tier C win-rate gap is above 0;
+3. the rubric beats the segment-only baseline in a paired comparison (lower bound of the AUC difference above 0);
+4. a named sales leader has signed off the rubric file (`reviewed_by`).
+Showing the tier would also need a code change that is not built. Meeting the bar does not switch anything on by itself.
+
+Sample size needed: an estimate, not a fact. It is arithmetic from the current AUC interval (half-width about 0.10 on 201 later deals), scaled by 1/sqrt(deals). It is not simulated. If the true AUC were 0.56, about 600 new closed deals (about 110 wins at the current win rate) would bring the lower bound to 0.5, and the chance of clearing it would still be about even. A smaller true effect needs more. `check_promotion.py` prints the figures from the current run.
+
+What was lost: a model can read signals that rules cannot. The brief keeps a "signal to consider" field for that. A human decides whether it matters. It never changes anything silently.
 
 ## 4. The fit rubric
 - **Attributes:** field workers, number of sites, field-worker share of headcount, current tooling, hiring field staff, and company size within its segment. Source and country are left out (source is a deal property, not an account fact; country is a weak, many-valued field for a few hundred deals).
@@ -48,15 +59,16 @@ What is lost: a model can read unstructured signals that rules cannot (a news it
 ## 5. Controls on the model output
 - Structured output with a schema (fixed fields, fixed types).
 - Facts-only check: every number and every capitalised name in the brief must appear in the input facts. Anything else fails.
+- No score in the brief: any mention of a tier or score fails (shadow mode).
 - Length and tone limits (word counts, no hype words, no exclamation marks).
 - Banned content: invented contacts (emails, phone numbers, people), invented news, competitor claims, claims about revenue or funding that are not in the facts.
 - On failure: retry once. If it fails again, the proposal still goes to the review queue with the failures shown. A failing brief is never silently dropped or silently fixed.
 
 ## 6. The approval step
-- Reviewer sees: score, tier, reasons, brief, check results, and the exact fields that would be written.
+- Reviewer sees: account notes, the brief, check results, and the exact fields that would be written. The shadow score is hidden unless `shadow.show_to_reviewer` is on.
 - Actions: approve, edit (then approve), reject with a reason. Every action needs a reviewer name.
 - Who can approve: a list of named reviewers in config (RevOps, sales managers). The AE who owns the account cannot approve their own proposal in a real deployment (see section 10).
-- Needs approval: writing a tier or score (changes routing). Writing the brief to the CRM record. Does not need approval: saving a draft brief in the review queue, which only the reviewer and AE see. This is a design choice: a draft changes nothing downstream.
+- Needs approval: writing the brief to the CRM record. No tier or score is written at all while the rubric is in shadow mode. Does not need approval: saving a draft brief in the review queue, which only the reviewer and AE see. This is a design choice: a draft changes nothing downstream.
 - Audit record: one append-only line per action with time, reviewer, proposal id, action, reason.
 
 ## 7. What breaks first and how it would be found
@@ -64,7 +76,7 @@ What is lost: a model can read unstructured signals that rules cannot (a news it
 |---|---|
 | Model invents facts | Facts-only check; reject rate by reason in the audit log |
 | Stale CRM fields | A "facts as of" date in every brief; flag accounts not updated in N days |
-| Rubric drifts as the market changes | Re-run the time-split evaluation each quarter; watch tier A win rate |
+| Rubric drifts, or never worked | Shadow log matched to outcomes; `check_promotion.py` on each batch of new closed deals |
 | Reviewers rubber-stamp | Track approve rate and time to approve; sample approved items for a second review |
 | Prompt change silently changes output | Prompt files are versioned; version stored in each proposal; run the eval set before a change |
 | Cost and latency at volume | Count calls per day; retry limit of one; queue is asynchronous |
@@ -78,9 +90,10 @@ What is lost: a model can read unstructured signals that rules cannot (a news it
 - An agent framework: one fixed pipeline is easier to test and to explain.
 
 ## 9. How this maps into the CRM later
-Account properties: fit tier, fit score, fit reasons, account brief, review status, reviewed by, reviewed at. A task for the reviewer is created when a proposal enters the queue. The write to those properties happens only after approval. No CRM calls are made in this build; a local JSON file stands in.
+Account properties: account brief, review status, reviewed by, reviewed at. Fit tier, score and reasons are not written while the rubric is in shadow mode. A task for the reviewer is created when a proposal enters the queue. The write to those properties happens only after approval. No CRM calls are made in this build; a local JSON file stands in.
 
 ## 10. Decisions for Artem to confirm
+0. **Shadow mode and the promotion bar (new).** The score is hidden until it passes the bar in section 3. Confirm the bar (the four conditions, the 95% level) and who the named sales leader is. Until then, no tier appears anywhere a rep can see.
 1. Rubric attributes and their bands.
 2. Tier cut-offs (currently quantile-based on training scores).
 3. Which actions need approval (the draft-brief choice in section 6).

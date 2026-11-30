@@ -1,5 +1,5 @@
 {
-  "account_id": "A0106",
+  "account_id": "A0166",
   "attempts": 1,
   "brief": {
     "_meta": {
@@ -8,19 +8,14 @@
       "prompt_version": "v0.1",
       "writer": "offline_standin_template"
     },
-    "headline": "Harbor Ridge Courier: tier C fit",
+    "headline": "Gresham Technical Services: pre-meeting brief",
     "missing_facts": [],
     "questions_for_first_call": [
-      "What does the current scheduling software not do that you need?",
+      "How are shifts planned in spreadsheets today, and who maintains them?",
       "Who decides on scheduling software, and what is the timeline?"
     ],
     "signal_to_consider": null,
-    "summary": "Harbor Ridge Courier is a Logistics Mid-Market company in Poland, working in Last-mile Delivery. It has 781 employees and 474 field workers. It runs 8 sites. Current tooling: legacy scheduling software.",
-    "why_this_tier": [
-      "current tooling: legacy scheduling software (-11 points)",
-      "field workers are 0.6-0.8 of headcount (-4 points)",
-      "200-999 field workers (-4 points)"
-    ]
+    "summary": "Gresham Technical Services is a Field Services SMB company in Sweden, working in Facilities Maintenance. It has 46 employees and 25 field workers. It runs 1 sites. Current tooling: spreadsheets."
   },
   "checks": {
     "failures": [],
@@ -30,51 +25,43 @@
     "action": "approve",
     "reason": "reviewed in demo",
     "reviewer": "mina.okafor",
-    "time": "2026-11-30T21:08:52+00:00"
+    "time": "2026-11-30T09:00:00+00:00"
   },
   "facts": {
-    "account_id": "A0106",
-    "company_name": "Harbor Ridge Courier",
-    "country": "Poland",
-    "current_tooling": "legacy scheduling software",
-    "employees": 781,
+    "account_id": "A0166",
+    "account_notes": [],
+    "company_name": "Gresham Technical Services",
+    "country": "Sweden",
+    "current_tooling": "spreadsheets",
+    "employees": 46,
     "facts_as_of": "2026-11-30",
-    "field_workers": 474,
-    "fit_score": -21,
-    "fit_tier": "C",
-    "hiring_field_staff": "no",
-    "industry": "Last-mile Delivery",
-    "number_of_sites": 8,
-    "score_flags": [
-      "rubric has not been reviewed by a person yet"
-    ],
-    "score_reasons": [
-      "current tooling: legacy scheduling software (-11 points)",
-      "field workers are 0.6-0.8 of headcount (-4 points)",
-      "200-999 field workers (-4 points)"
-    ],
-    "segment": "Logistics Mid-Market"
+    "field_workers": 25,
+    "hiring_field_staff": "yes",
+    "industry": "Facilities Maintenance",
+    "number_of_sites": 1,
+    "segment": "Field Services SMB"
   },
   "fields_to_write": {
-    "account_brief": "Harbor Ridge Courier is a Logistics Mid-Market company in Poland, working in Last-mile Delivery. It has 781 employees and 474 field workers. It runs 8 sites. Current tooling: legacy scheduling software.\ncurrent tooling: legacy scheduling software (-11 points)\nfield workers are 0.6-0.8 of headcount (-4 points)\n200-999 field workers (-4 points)",
-    "fit_reasons": "current tooling: legacy scheduling software (-11 points); field workers are 0.6-0.8 of headcount (-4 points); 200-999 field workers (-4 points)",
-    "fit_score": -21,
-    "fit_tier": "C",
+    "account_brief": "Gresham Technical Services: pre-meeting brief\nGresham Technical Services is a Field Services SMB company in Sweden, working in Facilities Maintenance. It has 46 employees and 25 field workers. It runs 1 sites. Current tooling: spreadsheets.\nQuestions for the first call:\n- How are shifts planned in spreadsheets today, and who maintains them?\n- Who decides on scheduling software, and what is the timeline?",
     "review_status": "approved"
   },
   "prompt_version": "v0.1",
-  "proposal_id": "P-A0106",
-  "scored": {
+  "proposal_id": "P-A0166",
+  "shadow": {
+    "account_id": "A0166",
+    "date": "2026-11-30",
     "flags": [
       "rubric has not been reviewed by a person yet"
     ],
     "reasons": [
-      "current tooling: legacy scheduling software (-11 points)",
-      "field workers are 0.6-0.8 of headcount (-4 points)",
-      "200-999 field workers (-4 points)"
+      "20-49 field workers (+4 points)",
+      "current tooling: spreadsheets (+3 points)",
+      "field workers are 0.3-0.6 of headcount (+2 points)"
     ],
-    "score": -21,
-    "tier": "C"
+    "rubric_reviewed_by": null,
+    "rubric_version": "r-87197f7069",
+    "score": 9,
+    "tier": "A"
   },
   "status": "approved"
 }

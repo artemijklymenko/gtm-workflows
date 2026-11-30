@@ -73,6 +73,29 @@ def bootstrap(scores, tiers, wins, runs, seed):
             "gap_runs_with_both_tiers": len(gaps)}
 
 
+def paired_auc_difference(scores_a, scores_b, wins, runs, seed):
+    """AUC of A minus AUC of B on the same deals, with a 95% interval from paired resampling.
+
+    Both scores are evaluated on the same resampled deals each time, so the interval is for the
+    difference, not for two separate numbers.
+    """
+    rng = random.Random(seed)
+    n = len(wins)
+    diffs = []
+    for _ in range(runs):
+        idx = [rng.randrange(n) for _ in range(n)]
+        w = [wins[i] for i in idx]
+        a, b = auc([scores_a[i] for i in idx], w), auc([scores_b[i] for i in idx], w)
+        if a is not None and b is not None:
+            diffs.append(a - b)
+    diffs.sort()
+    q = lambda p: diffs[int(p * (len(diffs) - 1))] if diffs else None
+    point = None
+    if auc(scores_a, wins) is not None and auc(scores_b, wins) is not None:
+        point = auc(scores_a, wins) - auc(scores_b, wins)
+    return {"diff": point, "ci": (q(0.025), q(0.975))}
+
+
 def observed_vs_expected(tiers, wins, segs, tier):
     """Within-segment check: wins in a tier vs wins expected if each deal won at its segment's test rate."""
     rates = segment_rates([(s, None, w) for s, w in zip(segs, wins)])

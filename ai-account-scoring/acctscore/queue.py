@@ -1,16 +1,18 @@
 """File-based review queue: pending -> approved or rejected, with an append-only audit log.
 
-Edits change only the brief text. The tier and score belong to the rubric and cannot be edited here.
+Edits change only the brief text. The rubric score runs in shadow mode and is not part of a proposal's CRM fields.
 """
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 from .checks import run_checks
 from .config import ROOT
+from .config import load_config
 from .pipeline import fields_to_write
+from .shadow import append_shadow
 
 FOLDERS = ("pending", "approved", "rejected")
-EDITABLE = ("headline", "summary", "why_this_tier", "questions_for_first_call", "signal_to_consider", "missing_facts")
+EDITABLE = ("headline", "summary", "questions_for_first_call", "signal_to_consider", "missing_facts")
 
 
 class QueueError(Exception):
@@ -58,7 +60,7 @@ def list_items(qdir, status="pending"):
     return sorted(p.stem for p in d.glob("*.json")) if d.exists() else []
 
 
-def submit(qdir, proposal, now=None):
+def submit(qdir, proposal, now=None, cfg=None):
     """Put a proposal in pending. Refuses a second proposal for the same account (duplicates)."""
     pid = proposal["proposal_id"]
     for st in FOLDERS:
@@ -68,6 +70,8 @@ def submit(qdir, proposal, now=None):
     p = _path(qdir, "pending", pid)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(proposal, indent=2, sort_keys=True))
+    if proposal.get("shadow"):
+        append_shadow(qdir, cfg or load_config(), proposal["shadow"])
     _audit(qdir, {"time": now or _now(), "proposal_id": pid, "action": "submitted", "reviewer": None,
                   "reason": f"checks_passed={proposal['checks']['passed']}", "from": None, "to": "pending"})
     return pid
@@ -91,14 +95,14 @@ def edit(qdir, pid, reviewer, field, value, cfg, now=None):
     """Change one brief field, re-run the checks, keep the proposal pending."""
     _check_reviewer(reviewer, cfg)
     if field not in EDITABLE:
-        raise QueueError(f"field {field!r} cannot be edited (tier and score come from the rubric)")
+        raise QueueError(f"field {field!r} cannot be edited (only brief text can be edited)")
     st, prop = find(qdir, pid)
     if st != "pending":
         raise QueueError(f"{pid} is {st}, not pending")
     old = prop["brief"].get(field)
     prop["brief"][field] = value
     prop["checks"] = run_checks(prop["brief"], prop["facts"], cfg)
-    prop["fields_to_write"] = fields_to_write(prop["scored"], prop["brief"])
+    prop["fields_to_write"] = fields_to_write(prop["brief"])
     prop.setdefault("edits", []).append({"by": reviewer, "field": field, "from": old, "to": value})
     _path(qdir, "pending", pid).write_text(json.dumps(prop, indent=2, sort_keys=True))
     _audit(qdir, {"time": now or _now(), "proposal_id": pid, "action": "edited", "reviewer": reviewer,
