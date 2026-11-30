@@ -41,7 +41,9 @@ Each component is scaled to 0 (bad) to 100 (good) with a straight line between a
 
 Tickets are compared with the customer's own past, not with other customers, because a 700-seat customer always logs more tickets than a 20-seat one. The "+1" stops one extra ticket from a quiet customer looking like a spike. At least 3 earlier months are needed for a baseline.
 
-Bands: green at 70 and above, amber from 55 to under 70, red under 55. The cut points are set from the spread of scores (about one customer-month in seven is red), not from churn outcomes.
+Bands: green at 70 and above, amber from 55 to under 70, red under 55. The cut points were first 65 / 45 and were changed once to 70 / 55 after the first results had been seen, so they are not a clean out-of-sample setting. With 70 / 55, 14.7% of customer-months that have a band are red (99 of 673, about one in seven) and 10.4% of all 955 customer-months. The health report has a sensitivity table (60 / 40 to 75 / 60).
+
+A clean procedure would be one of two. (a) Fix the cut points in advance from a stated rule, for example the number of red accounts one CSM can work at a time. (b) Calibrate on the first half of the data window and test on the second half. Neither was done here.
 
 Onboarding: new customers ramp up (usage share starts near 30% and reaches about 75% over three to four months). In the first 3 months after contract start the usage share and trend components are left out, and the silent decline check only uses months after the ramp. This rule was added after looking at the data (see CHANGELOG).
 
@@ -87,7 +89,7 @@ Scores are whole numbers 1-5 and effort is one value per solution, so request-le
 A custom object "Solution request" linked to the company, with three score properties, stage and request date. On the company: health score, band, silent decline flag, top reasons, as-of month. A monthly job writes the company properties. Reports: at-risk companies by CSM, requests by solution with revenue, stage funnel.
 
 ## 10. Decisions for Artem to confirm
-- Component weights and the 70 / 55 band cut points.
+- Component weights and the 70 / 55 band cut points. Choose a clean procedure (rule fixed in advance, or calibrate on the first half and test on the second) and re-run.
 - The silent decline rule: 50,000 EUR, 12% fall, 6 months of history.
 - Both lens formulas, risk and healthy weights, and dividing by effort.
 - Bubble size = revenue behind it; colour = share at risk.
@@ -100,3 +102,4 @@ This page was first written before any code. It was edited later. Each later cha
 - 2026-11-30 (review fix 1): the backtest is described as an easy case. Alert volume is reported next to the hit rate.
 - 2026-11-30 (review fix 2): the at-risk list has a status column (open, already downgraded, renewed and red again) and leads with open alerts.
 - 2026-11-30 (review fix 3): new state "too new to score". A customer inside the onboarding window, or with data for under 50% of the weight, gets no band. In the priority lenses it carries retention weight 0 and expansion weight 0.5. See section 3 for the unchanged missing-data rule.
+- 2026-11-30 (review fix 4): the claim that cut points were set without reference to outcomes was removed. The text now says they were changed once after first results. Added a clean procedure to section 3 and a sensitivity table to the report. "About one in seven red" now states the measured shares.

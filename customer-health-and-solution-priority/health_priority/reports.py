@@ -110,6 +110,31 @@ def alert_volume_text(bt):
             + "\n\nRed counts include customers in their last months before leaving. New reds exclude the first month of the data, where every red would count as new.\n")
 
 
+def cut_point_section(bt, hc):
+    """Where the cut points came from, and how much the backtest moves when they move."""
+    sens, sh = bt["sensitivity"], bt["band_shares"]
+    g, a = hc["bands"]["green_min"], hc["bands"]["amber_min"]
+    rows = []
+    for x in sens:
+        cur = " (used)" if (x["green_min"], x["amber_min"]) == (g, a) else ""
+        cells = [f"{x['green_min']} / {x['amber_min']}{cur}", pct(x["red_share"])]
+        cells += [f"{x['events'][k][0]} of {x['events'][k][1]}" for k in (1, 2, 3)]
+        cells += [f"{x['renewed'][k][0]} of {x['renewed'][k][1]}" for k in (1, 2, 3)]
+        rows.append(cells)
+    spread = {k: (min(x["events"][k][0] for x in sens), max(x["events"][k][0] for x in sens), sens[0]["events"][k][1]) for k in (1, 2, 3)}
+    wrong = (min(x["renewed"][k][0] for x in sens for k in (1, 2, 3)), max(x["renewed"][k][0] for x in sens for k in (1, 2, 3)))
+    L = ["### Band cut points: where they came from and how much they matter\n"]
+    L.append(f"The cut points were first {65}/{45}, then changed once to {g}/{a} after the first results were seen. They are therefore not a clean out-of-sample setting, and {g}/{a} also happens to do well at two and three months among nearby settings. "
+             f"They are kept as they are, not re-tuned. With them, {pct(sh['red_of_banded'])} of customer-months that have a band are red ({round(sh['red_of_banded'] * sh['banded_months'])} of {sh['banded_months']}, about one in {1 / sh['red_of_banded']:.0f}), and {pct(sh['red_of_all'])} of all {sh['all_months']} customer-months.\n")
+    L.append("Events red, and renewed customers wrongly red, at 1, 2 and 3 months before, when only the cut points change (green from / amber from):\n")
+    L.append(table(["Cut points", "Red share of banded months", "Events red 1 mo", "Events red 2 mo", "Events red 3 mo", "Renewed red 1 mo", "Renewed red 2 mo", "Renewed red 3 mo"], rows) + "\n")
+    L.append(f"What holds: one month before, {spread[1][0] if spread[1][0] == spread[1][1] else str(spread[1][0]) + ' to ' + str(spread[1][1])} of {spread[1][2]} events are red under every setting, so the one-month result does not depend on the cut points. "
+             f"What moves: two months before it ranges from {spread[2][0]} to {spread[2][1]} of {spread[2][2]}, and three months before from {spread[3][0]} to {spread[3][1]} of {spread[3][2]}. "
+             f"Higher cut points make more months red, so they catch more and raise more false alarms (renewed customers wrongly red: {wrong[0]} to {wrong[1]} per cell). "
+             "A hit rate at two or three months is a statement about the cut points as much as about the score.\n")
+    return "\n".join(L)
+
+
 def health_report(R, chart_dir="charts"):
     """HEALTH_REPORT.md for a Head of CS."""
     cfg, bt = R["cfg"], R["backtest"]
@@ -185,7 +210,7 @@ def health_report(R, chart_dir="charts"):
     L.append("## Did the score flag customers before they left?\n")
     L.append(easier_than_real(bt))
     L.append(f"Test on {len(ev)} customers that churned or downgraded and {len(rn)} that renewed. For each, the band is read 1, 2 and 3 months before the event month using only data up to that month. "
-             f"Events early in the data window have fewer than 3 months of history, so the count differs by row.\n")
+             f"Events early in the data window have fewer than 3 months of history, or were too new to score a month before, so the count differs by row.\n")
     rows = []
     for k in (1, 2, 3):
         d = bt["by_lead"][k]
@@ -200,7 +225,8 @@ def health_report(R, chart_dir="charts"):
     L.append(f"- Ranking quality (AUC, 0.5 is chance, 1.0 is perfect): composite {bt['auc']['composite']:.2f}, baseline {bt['auc']['baseline']:.2f}.\n")
     L.append(alert_volume_text(bt))
     L.append(f"Does the composite earn its complexity? {verdict(bt)}\n")
-    L.append(f"Caveats. This is {len(ev)} events and {len(rn)} renewals, so one customer moves a rate by 6 to 7 points. {anniv} of the {n_ev} churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The thresholds were set from the spread of scores, not tuned to these outcomes, but the onboarding rule was added after looking at the data (see CHANGELOG.md).\n")
+    L.append(f"Caveats. This is {len(ev)} events and {len(rn)} renewals, so one customer moves a rate by 6 to 7 points. {anniv} of the {n_ev} churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see CHANGELOG.md), so neither is a clean out-of-sample choice.\n")
+    L.append(cut_point_section(bt, hc))
     L.append("## Silent decline: large customers sliding quietly\n")
     L.append(f"Rule: ARR of {eur(hc['silent_decline']['min_arr_eur'])} or more, at least {hc['silent_decline']['min_history_months']} months of post-onboarding data, and usage share over the last {hc['silent_decline']['recent_months']} months at least {hc['silent_decline']['min_relative_drop']:.0%} below the customer's own earlier average. It does not change the band.\n")
     L.append(f"{len(big)} customers are at or above that ARR. The flag was raised for {len(sd)} of them at some point:\n")

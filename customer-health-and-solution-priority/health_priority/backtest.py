@@ -190,6 +190,41 @@ def score_ranges(scores, events, renewals, k):
     return {"events": vals(events), "renewed": vals(renewals)}
 
 
+def band_shares(scores):
+    """Share of customer-months in each band, among banded months and among all months."""
+    allr = [r for m in scores.values() for r in m.values()]
+    banded = [r for r in allr if not r.get("too_new")]
+    return {"all_months": len(allr), "banded_months": len(banded),
+            "red_of_banded": sum(r["band"] == "red" for r in banded) / len(banded),
+            "amber_of_banded": sum(r["band"] == "amber" for r in banded) / len(banded),
+            "red_of_all": sum(r["band"] == "red" for r in allr) / len(allr)}
+
+
+def band_at(score, green_min, amber_min):
+    """Band for a score under a given pair of cut points."""
+    return "green" if score >= green_min else ("amber" if score >= amber_min else "red")
+
+
+def cut_point_sensitivity(scores, events, renewals, settings, leads):
+    """For each (green_min, amber_min): red share of banded months, events red and renewed wrongly red per lead.
+
+    Bands are recomputed from the stored composite score, so only the cut points change.
+    Months that are too new to score are left out, as in the main backtest.
+    """
+    banded = [r["score"] for m in scores.values() for r in m.values() if not r.get("too_new")]
+    out = []
+    for g, a in settings:
+        def red_count(points, k):
+            seen = [scores[cid][add_months(m, -k)] for cid, m, _ in points
+                    if usable(scores.get(cid, {}).get(add_months(m, -k)))]
+            return sum(band_at(r["score"], g, a) == "red" for r in seen), len(seen)
+        out.append({"green_min": g, "amber_min": a,
+                    "red_share": sum(band_at(x, g, a) == "red" for x in banded) / len(banded),
+                    "events": {k: red_count(events, k) for k in leads},
+                    "renewed": {k: red_count(renewals, k) for k in leads}})
+    return out
+
+
 def run_backtest(scores, customers, cfg, as_of_date):
     """Everything the health report needs from the backtest."""
     bt = cfg["backtest"]
@@ -206,6 +241,8 @@ def run_backtest(scores, customers, cfg, as_of_date):
             "composite_renewed": rates_at_lead(renewals, scores, k, fb),
             "baseline_renewed": rates_at_lead(renewals, scores, k, fb, base),
         }
+    out["sensitivity"] = cut_point_sensitivity(scores, events, renewals, bt["sensitivity_cuts"], bt["event_lead_months"])
+    out["band_shares"] = band_shares(scores)
     out["score_ranges"] = score_ranges(scores, events, renewals, 1)
     out["volume"] = alert_volume(scores, customers, events, renewals)
     out["lead_composite"] = lead_times(events, scores, bt["first_red_lookback_months"])

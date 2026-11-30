@@ -96,7 +96,7 @@ These 25 customers are in their first 3 months, or have too little data. They ge
 
 **Why this is easier than real life.** The data is synthetic and the warning signals are strong and clean by construction. One month before an event, event customers score 9 to 37 and renewed customers 53 to 91, with no overlap. Real signals are noisier. The renewed comparison group is only 16 customers, and it is a survivor group: customers whose renewal falls after the data window are not in it. A real version should be expected to catch fewer leavers and to raise more false alarms. Read the hit rates below as what happened in this data, not as a measure of how the score would perform elsewhere.
 
-Test on 15 customers that churned or downgraded and 16 that renewed. For each, the band is read 1, 2 and 3 months before the event month using only data up to that month. Events early in the data window have fewer than 3 months of history, so the count differs by row.
+Test on 15 customers that churned or downgraded and 16 that renewed. For each, the band is read 1, 2 and 3 months before the event month using only data up to that month. Events early in the data window have fewer than 3 months of history, or were too new to score a month before, so the count differs by row.
 
 | When | Composite: red (hit) | Composite: amber or red | Baseline: red | Renewed, composite: red (false alarm) | Renewed, composite: amber or red | Renewed, baseline: red |
 |---|---|---|---|---|---|---|
@@ -124,7 +124,22 @@ Red counts include customers in their last months before leaving. New reds exclu
 
 Does the composite earn its complexity? Yes, for early warning. One month ahead the two are close (100% against 93% red), because usage has already collapsed by then. Three months ahead the composite catches 69% against 31% for usage share alone, at the same number of alarms. AUC is 0.95 against 0.90.
 
-Caveats. This is 15 events and 16 renewals, so one customer moves a rate by 6 to 7 points. 14 of the 15 churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The thresholds were set from the spread of scores, not tuned to these outcomes, but the onboarding rule was added after looking at the data (see CHANGELOG.md).
+Caveats. This is 15 events and 16 renewals, so one customer moves a rate by 6 to 7 points. 14 of the 15 churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see CHANGELOG.md), so neither is a clean out-of-sample choice.
+
+### Band cut points: where they came from and how much they matter
+
+The cut points were first 65/45, then changed once to 70/55 after the first results were seen. They are therefore not a clean out-of-sample setting, and 70/55 also happens to do well at two and three months among nearby settings. They are kept as they are, not re-tuned. With them, 15% of customer-months that have a band are red (99 of 673, about one in 7), and 10% of all 955 customer-months.
+
+Events red, and renewed customers wrongly red, at 1, 2 and 3 months before, when only the cut points change (green from / amber from):
+
+| Cut points | Red share of banded months | Events red 1 mo | Events red 2 mo | Events red 3 mo | Renewed red 1 mo | Renewed red 2 mo | Renewed red 3 mo |
+|---|---|---|---|---|---|---|---|
+| 60 / 40 | 9% | 15 of 15 | 8 of 14 | 2 of 13 | 0 of 15 | 0 of 15 | 0 of 13 |
+| 65 / 45 | 11% | 15 of 15 | 8 of 14 | 6 of 13 | 0 of 15 | 0 of 15 | 1 of 13 |
+| 70 / 55 (used) | 15% | 15 of 15 | 12 of 14 | 9 of 13 | 1 of 15 | 2 of 15 | 1 of 13 |
+| 75 / 60 | 16% | 15 of 15 | 14 of 14 | 10 of 13 | 2 of 15 | 2 of 15 | 1 of 13 |
+
+What holds: one month before, 15 of 15 events are red under every setting, so the one-month result does not depend on the cut points. What moves: two months before it ranges from 8 to 14 of 14, and three months before from 2 to 10 of 13. Higher cut points make more months red, so they catch more and raise more false alarms (renewed customers wrongly red: 0 to 2 per cell). A hit rate at two or three months is a statement about the cut points as much as about the score.
 
 ## Silent decline: large customers sliding quietly
 

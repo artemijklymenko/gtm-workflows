@@ -84,7 +84,7 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 - Silent decline is a flag outside the score, so the score stays simple and the flag has its own false alarm cost.
 - Two lenses, not one score, so retention and expansion are not mixed up.
 - A value floor stops a cheap, low-value, popular request from reaching "build now".
-- Band cut points were set from the spread of scores, never from churn outcomes.
+- Band cut points were first 65/45 and were changed once, to 70/55, after the first results. They are not a clean out-of-sample setting. A sensitivity table in the health report shows what moves with them: the one-month result holds under every setting tested, the two and three month results do not.
 
 ## What broke, and how it was found
 
