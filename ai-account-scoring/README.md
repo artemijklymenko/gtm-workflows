@@ -13,7 +13,7 @@ Done:
 - Scorer: score, tier A/B/C, top reasons in plain words (logged, not shown)
 - Honest time-split evaluation with two baselines
 - Output checks on briefs (schema, facts-only, limits, banned content)
-- Review queue with approve, edit, reject, and an append-only audit log
+- Review queue with approve, edit, reject, and an audit log (append-only by convention, not enforced)
 - Approval gate on the CRM write, with a test that proves it
 - Evaluation set of 20 accounts, and the prompts for a live model
 
@@ -103,18 +103,25 @@ Actions: approve, edit, reject.
 - Reject needs a reason.
 - Edit changes brief text only. Checks run again after every edit.
 - Approve is refused while checks fail.
-- Every action adds one line to an append-only audit log.
+- Every action adds one line to the audit log. The log is append-only by convention: the code only appends, but nothing stops a person with file access from editing it.
+- Approval re-runs the output checks on the content being approved. A stored pass flag is never trusted.
+- Approval stores a SHA-256 of the exact fields to be written plus the account id on the audit line. The writer recomputes it and refuses on a mismatch.
+- Proposal ids must match `^P-[A-Za-z0-9]+$` in submit, find and the writer. Edit values are type and size checked.
 
 What needs approval: writing the brief to the CRM. No tier or score is written. What does not: saving a draft in the queue, which changes nothing downstream. That is a design choice and is listed for Artem to confirm.
 
-The gate in code (`acctscore/crm.py`): the writer takes only a proposal id and reads only the approved folder. It also requires the file to say approved, the approver to be an allowed reviewer, and a matching "approved" line in the audit log. Tests in `tests/test_queue_and_crm.py`:
-- a pending proposal cannot be written, even when the writer is called directly;
-- a rejected proposal cannot be written;
-- a pending file copied by hand into `approved/` is refused;
-- a file edited by hand to say approved, with no audit line, is refused;
-- an approved proposal is written with the fields shown to the reviewer (brief text and review status only).
+The gate in code (`acctscore/crm.py`): the writer takes only a proposal id and reads only the approved folder. It requires: the file says approved; the approver is on the reviewer allow-list (checked in the writer itself); an 'approved' audit line from an allowed reviewer; the hash on that line equals a fresh hash of the file's fields and account id; and the fields equal what the brief renders to. Tests in `tests/test_approval_gate.py` and `tests/test_queue_and_crm.py`:
+- a pending or rejected proposal cannot be written;
+- a file copied or edited by hand into `approved/` without a matching audit line is refused;
+- (a) editing fields inside an approved file after approval is refused;
+- (b) replacing an approved file's body with another account's proposal, keeping id and decision, is refused;
+- (c) hand-editing `checks.passed = true` in a pending file does not get a failing brief approved;
+- (d) a proposal id with `../` is refused in submit, find and the writer;
+- (e) an edit with a non-string value is refused instead of crashing;
+- the writer's reviewer allow-list is tested alone (a mutation that removed it now fails a test);
+- the writer writes exactly the fields shown to the reviewer.
 
-The check is a design control, not a security boundary: someone with write access to the folders could forge both the file and the log. A real deployment would put the gate in the CRM workflow.
+**This is a workflow control, not a security boundary.** After these fixes, changing what is written needs BOTH the approved file AND a matching audit line to be forged (`test_known_limit_forging_both_the_file_and_the_audit_line_still_works` shows it). Anyone with write access to the folders can do that. A real deployment would use CRM-side permissions and field history, with the approval recorded by the CRM and not by files.
 
 ## What broke, and how it was found
 

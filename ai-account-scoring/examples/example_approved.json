@@ -23,6 +23,7 @@
   },
   "decision": {
     "action": "approve",
+    "content_sha256": "1d767c5db5ed9fdfcd8aea693f064948c98f08cea7b7120fb88d1b0aeb3db988",
     "reason": "reviewed in demo",
     "reviewer": "mina.okafor",
     "time": "2026-11-30T09:00:00+00:00"

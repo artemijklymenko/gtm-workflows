@@ -1,5 +1,5 @@
-{"action": "submitted", "from": null, "proposal_id": "P-A0051", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T09:00:00+00:00", "to": "pending"}
-{"action": "submitted", "from": null, "proposal_id": "P-A0166", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T09:00:00+00:00", "to": "pending"}
-{"action": "submitted", "from": null, "proposal_id": "P-A0163", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T09:00:00+00:00", "to": "pending"}
-{"action": "approved", "from": "pending", "proposal_id": "P-A0166", "reason": "reviewed in demo", "reviewer": "mina.okafor", "time": "2026-11-30T09:00:00+00:00", "to": "approved"}
+{"action": "submitted", "content_sha256": "6ddafe5f3ec5059ccdbd64b0b0f7b5a3e6bd4abde39c9a56fdee57c3763d9934", "from": null, "proposal_id": "P-A0051", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T09:00:00+00:00", "to": "pending"}
+{"action": "submitted", "content_sha256": "1d767c5db5ed9fdfcd8aea693f064948c98f08cea7b7120fb88d1b0aeb3db988", "from": null, "proposal_id": "P-A0166", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T09:00:00+00:00", "to": "pending"}
+{"action": "submitted", "content_sha256": "0cc587adcdc5555446745a8cf3f98f2f667c6462dc9b39230097c35acfdf87ff", "from": null, "proposal_id": "P-A0163", "reason": "checks_passed=True", "reviewer": null, "time": "2026-11-30T09:00:00+00:00", "to": "pending"}
+{"account_id": "A0166", "action": "approved", "content_sha256": "1d767c5db5ed9fdfcd8aea693f064948c98f08cea7b7120fb88d1b0aeb3db988", "from": "pending", "proposal_id": "P-A0166", "reason": "reviewed in demo", "reviewer": "mina.okafor", "time": "2026-11-30T09:00:00+00:00", "to": "approved"}
 {"action": "rejected", "from": "pending", "proposal_id": "P-A0163", "reason": "demo: wants a second look", "reviewer": "mina.okafor", "time": "2026-11-30T09:00:00+00:00", "to": "rejected"}

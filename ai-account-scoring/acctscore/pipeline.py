@@ -26,8 +26,11 @@ def fields_to_write(brief):
 
     SHADOW MODE: no fit tier, score or reasons. Only the brief text and the review status.
     """
-    text = [brief["headline"], brief["summary"], "Questions for the first call:"]
-    text += [f"- {q}" for q in brief["questions_for_first_call"]]
+    brief = brief if isinstance(brief, dict) else {}
+    qs = brief.get("questions_for_first_call")
+    qs = [x for x in qs if isinstance(x, str)] if isinstance(qs, list) else []
+    text = [x if isinstance(x, str) else "" for x in (brief.get("headline"), brief.get("summary"))]
+    text += ["Questions for the first call:"] + [f"- {q}" for q in qs]
     return {"account_brief": "\n".join(text), "review_status": "approved"}
 
 

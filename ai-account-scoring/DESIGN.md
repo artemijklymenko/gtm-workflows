@@ -69,7 +69,9 @@ What was lost: a model can read signals that rules cannot. The brief keeps a "si
 - Actions: approve, edit (then approve), reject with a reason. Every action needs a reviewer name.
 - Who can approve: a list of named reviewers in config (RevOps, sales managers). The AE who owns the account cannot approve their own proposal in a real deployment (see section 10).
 - Needs approval: writing the brief to the CRM record. No tier or score is written at all while the rubric is in shadow mode. Does not need approval: saving a draft brief in the review queue, which only the reviewer and AE see. This is a design choice: a draft changes nothing downstream.
-- Audit record: one append-only line per action with time, reviewer, proposal id, action, reason.
+- Audit record: one line per action with time, reviewer, proposal id, action, reason, and a SHA-256 of the exact fields to be written plus the account id. The log is append-only by convention: the code only appends, nothing enforces it.
+- At approval the output checks are run again on the content being approved (a stored pass flag is never trusted), and the pending file must match the hash last recorded by the tool. The CRM writer recomputes the hash from the approved file and enforces the reviewer allow-list itself. Proposal ids must match `^P-[A-Za-z0-9]+$` everywhere. Edit values are type and size checked.
+- **The remaining line.** This is a workflow control, not a security boundary. Changing what is written needs both the approved file and a matching audit line to be forged. Anyone with write access to the folders can do that. A real deployment would use CRM-side permissions and field history, with the approval recorded by the CRM and not by files. The writer writes exactly the fields shown to the reviewer: that is enforced by the hash and by rebuilding the fields from the brief.
 
 ## 7. What breaks first and how it would be found
 | Risk | How it would be found |
@@ -100,3 +102,4 @@ Account properties: account brief, review status, reviewed by, reviewed at. Fit 
 4. The model and provider, and the prompt wording.
 5. Where the review queue lives (CRM tasks, a shared tool, or a table).
 6. Whether an AE may approve their own account.
+7. **Where the approval boundary sits (new).** Today it is files plus a hashed audit line, which is a workflow control only. Decide whether the real approval lives in the CRM (permissions and field history) before any live write.
