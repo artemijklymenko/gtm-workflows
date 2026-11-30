@@ -1,5 +1,5 @@
 """Builds the content of the weekly review pack for one date. Returns plain dicts."""
-from .flags import DEAL_FLAGS, FLAG_NAMES, OWNER_FLAGS
+from .flags import DEAL_FLAGS, OWNER_FLAGS
 from .forecast import METHODS, deals_due_in_quarter
 from .backtest import context_sentence, horizon_context
 from .coverage import coverage_at
@@ -8,7 +8,6 @@ from .reps import push_rate_by_rep, rep_notes, wins_never_in_commit
 from .track import commit_accuracy
 from .loader import cutoff_ts
 from .outcomes import quarter_window, won_in_quarter
-from .pushes import push_counts
 from .quarters import quarter_bounds, quarter_of, weeks_to_quarter_end
 
 

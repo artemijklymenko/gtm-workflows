@@ -1,7 +1,6 @@
 from datetime import date
 
 from forecastlib.flags import flag_deal
-from helpers import deal, make_data, ts
 
 CF = {"pushed_count": 2, "owner_record_min_deals": 20, "owner_record_below_team_share": 0.75, "late_weeks": 4,
       "early_stages": ["Discovery", "Qualified", "Solution Fit"]}

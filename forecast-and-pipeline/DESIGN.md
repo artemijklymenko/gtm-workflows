@@ -12,13 +12,13 @@ First written before the analysis code, then amended; every later change is list
 
 ```mermaid
 flowchart LR
-    A[Weekly snapshot of open deals] --> B[Definitions applied<br/>quarter, push, stalled]
-    B --> C[Forecast number<br/>low / expected / high]
-    B --> D[Risk flags per deal]
-    C --> E[Review pack<br/>for VP Sales]
+    A["Weekly snapshot of open deals"] --> B["Definitions applied<br/>quarter, push, stalled"]
+    B --> C["The call: raw rep Commit<br/>plus the challenge figure"]
+    B --> D["Deal-level flags,<br/>Commit deals first"]
+    C --> E["Review pack<br/>for the VP Sales"]
     D --> E
-    E --> F[Sales manager inspects<br/>flagged deals with each rep]
-    F --> G[Write back to CRM<br/>close date, category,<br/>next step, close-out]
+    E --> F["Manager inspects<br/>flagged deals with each rep"]
+    F --> G["Write back to the CRM<br/>close date, category,<br/>next step, close-out"]
     G --> A
 ```
 
@@ -75,28 +75,26 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 - Deal properties: expected close date, forecast category, stage, amount, owner (already standard).
 - New deal properties written by a job: `push_count`, `last_pushed_date`, `days_in_stage`, `stalled` (yes/no), `risk_flags` (text), `forecast_weight`.
 - Weekly snapshot job: every Monday 00:00, copy open deals into a snapshot table (a custom object, or a warehouse table). This is the one thing the CRM does not keep by itself.
-- Reports it becomes: forecast by category with range, pushed deals this quarter, stalled deals by owner, coverage by rep and by week, Commit accuracy by rep.
+- Reports it becomes: forecast by category with past errors at the same horizon, pushed deals this quarter, stalled deals by owner, coverage by rep and by week, Commit accuracy by rep.
 - The review pack becomes a weekly dashboard plus a short list view of flagged deals for the manager meeting.
 
-## 8. Decisions for Artem to confirm
+## 8. Open decisions (owner to confirm)
 
-| Choice | Value |
+| Choice | Current value |
 |---|---|
+| The call and the challenge figure | The call is raw rep Commit. The challenge figure is team weights on Commit, Best Case and Pipeline. |
+| The pull-in term (method 4) | Shown as a disclosed bias note, not as the call. It helped two of three backtest quarters and hurt one. |
+| Flag definitions | Deal-level: pushed 2 or more times; stalled above 3.0 times the typical days in stage; expected close in the last 4 weeks while before Proposal. Owner-record: 20 or more deals in the category on record and a rate below 0.75 of the team's. |
+| Thresholds set after reading the answer key | Stalled multiplier 3.0, rep-habit limits (push-rate multiple 2.0; at least half of 10 or more wins never in Commit), Commit-record limits (0.5 and 1.5 of the team rate) |
+| Small-sample threshold | 20 deals. Below it a rate is marked and drawn muted. |
+| Example dates | Worked example 2026-08-24; failure example 2026-08-10, chosen after looking at all 13 Mondays of the quarter |
 | Push threshold | 7 days |
-| Stalled multiplier | 3.0 times the median (first build 2.0, changed after validation) |
-| Minimum stays for a size-band split | 20 |
-| Cold-start priors (Commit, Best Case, Pipeline) | 0.80, 0.30, 0.05. Assumptions, not learned. |
-| Prior strength | 10 pseudo-deals at team level |
-| Rep minimum for calibration | 8 deals per category |
-| Weeks-to-go buckets | 13-9, 8-5, 4-1 |
-| Range width | 80 percent |
-| Flags | pushed 2 or more times; stalled; rep factor below 0.75 for the deal's category; expected close in last 4 weeks while stage is before Proposal |
-| Flagged categories | Commit and Best Case only |
-| Minimum flagged deals to learn a multiplier | 15 |
-| Rates exclude legacy customer deals; push-to-win analysis uses in-window deals only | yes |
-| Quarterly quota | annual divided by 4, all 8 AEs |
+| Cold-start priors (Commit, Best Case, Pipeline) | 0.80, 0.30, 0.05. Assumptions, not learned. Prior strength 10 pseudo-deals. |
+| Weeks-to-go buckets | 13-9, 8-5, 4-1 for the weights; finer in the last weeks for the pull-in rate |
+| When to build a per-rep date correction | Not before about eight finished quarters (a judgment, not a computed figure) |
+| Quarterly quota | Annual divided by 4, all 8 AEs |
 
-## 8. Amendments
+## 9. Amendments
 
 Dated list of changes after the first version of this page. The CHANGELOG has the numbers.
 
@@ -108,3 +106,6 @@ Dated list of changes after the first version of this page. The CHANGELOG has th
 - 2026-11-30 (15.5): rep track records are descriptive, with counts and a small-sample marker. No multipliers.
 - 2026-11-30 (15.6): worked example, failure example and a short current call. The pipeline-health report was folded into the backtest appendix.
 - 2026-11-30 (15.7): threshold footnotes and wording about the answer key corrected.
+- 2026-11-30 (15.8): the no-lookahead test mutates the future. Observations take the amount from the snapshot row.
+- 2026-11-30 (15.9): five charts; one-line titles; counts on rates.
+- 2026-11-30 (15.10): README rewritten; unused code, tests and config keys removed; first-person wording removed.

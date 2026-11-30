@@ -143,3 +143,14 @@ def test_chart_titles_must_fit_on_one_line():
     charts._check_title("A short finding")
     with pytest.raises(AssertionError):
         charts._check_title("x" * (charts.MAX_TITLE + 1))
+
+
+def test_readme_carries_the_generated_early_warning_sentence_and_the_closing_line(result):
+    from forecastlib.reports import warning_sentence
+    readme = (Path(run.__file__).parent / "README.md").read_text(encoding="utf-8")
+    assert warning_sentence(result[0]) in readme
+    assert readme.rstrip().endswith("Built with an AI coding assistant. The change log lists every change in order.")
+    assert "Decisions for" not in readme and "—" not in readme
+    assert len(readme.splitlines()) <= 160
+    for block in re.findall(r"```mermaid(.*?)```", readme, re.S):
+        assert re.findall(r"\[([^\]]*)\]", block) and all(label.startswith('"') for label in re.findall(r"\[([^\]]*)\]", block))

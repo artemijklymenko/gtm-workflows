@@ -182,8 +182,8 @@ def build():
     f = B["factors"]
     L = [
         "# Validation against the answer key", "",
-        f"The analysis was built, tested and committed (last commit before this file: `{FIRST_BUILD_COMMIT}`) without opening `data/PLANTED_PATTERNS.md`. "
-        "That file was opened afterwards. This page compares what the reports show with what was planted. "
+        f"The answer key (`data/PLANTED_PATTERNS.md`) was in the repository throughout. The first analysis (last commit before this file: `{FIRST_BUILD_COMMIT}`) was written without consulting it, which cannot be proven from git history. "
+        "This page compares what the reports show with what was planted. "
         "Planted values are copied by hand from the answer key. 'This build' numbers are computed by `python forecast-and-pipeline/validate.py` "
         "with the same library code that produces the reports.", "",
         "Verdicts: **found** (the reports show it, with numbers close to the planted ones), **partly** (shown, but weakly, late, or only after a change) "

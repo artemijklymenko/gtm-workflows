@@ -4,7 +4,7 @@ from collections import Counter
 from . import charts
 from .pullin import concentration, late_wins_shares, mean_parts
 from .forecast import MAIN_METHODS, METHODS
-from .quarters import bucket_name, parse_quarter, quarter_label
+from .quarters import bucket_name, quarter_label
 
 THRESHOLD_NOTE = ("Thresholds set after the answer key was read: the stalled multiplier (3.0, raised from 2.0 after the key showed stalls at 6 to 12 times the typical stage time, and chosen on closed deals), "
                   "the rep-habit limits (push-rate multiple, wins never in Commit) and the Commit-record limits for describing a rep. The answer key was in the repository throughout; "

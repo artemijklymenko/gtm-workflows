@@ -21,6 +21,7 @@ from forecastlib.reviewpack import build_review, what_happened  # noqa: E402
 
 
 def main(out_dir=None, quiet=False):
+    """Run the whole analysis, write the reports and charts to `out_dir`, and return the results dict."""
     cfg = load_config()
     as_of = cfg["current_state_date"]
     data = load_data(str(REPO_ROOT / cfg["data_dir"]), as_of)

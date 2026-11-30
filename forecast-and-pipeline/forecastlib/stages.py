@@ -85,11 +85,6 @@ def stalled_deals(data, snapshot_date, cutoff, typicals, cfg):
     return sorted(out, key=lambda r: -r["ratio"])
 
 
-def stalled_set(data, snapshot_date, cutoff, typicals, cfg):
-    """Ids of stalled deals in the snapshot."""
-    return {r["deal_id"] for r in stalled_deals(data, snapshot_date, cutoff, typicals, cfg) if r["stalled"]}
-
-
 def stage_summary(stays):
     """Per stage: forward stays with median and 75th percentile, and lost stays with median."""
     out = {}

@@ -1,7 +1,7 @@
 from datetime import date
 
 from forecastlib import quarters as q
-from forecastlib.loader import load_data, cutoff_ts, add_current_snapshot
+from forecastlib.loader import load_data, cutoff_ts
 from forecastlib.outcomes import won_in_quarter, closed_won_to_date, actual_bookings
 from helpers import deal, make_data, ts
 

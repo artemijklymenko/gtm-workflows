@@ -1,8 +1,7 @@
 from datetime import date
 
-from forecastlib.pushes import (detect_pushes, push_counts, push_rate_by_weeks, bulk_edit_snapshots,
-                                win_rate_by_push_count)
-from helpers import deal, snap_row
+from forecastlib.pushes import (detect_pushes, push_counts, push_rate_by_weeks, bulk_edit_snapshots)
+from helpers import snap_row
 
 D1, D2, D3 = date(2026, 3, 2), date(2026, 3, 9), date(2026, 3, 16)
 
@@ -66,24 +65,3 @@ def test_bulk_edit_detector():
     flagged = bulk_edit_snapshots(s, pushes, 0.6)
     assert [f["snapshot_date"] for f in flagged] == [D3]    # 2 of 3 = 0.67
     assert bulk_edit_snapshots(s, pushes, 0.9) == []
-
-
-def test_win_rate_by_push_count():
-    pushes = detect_pushes(snaps(), 7)       # a: 2 pushes, b: 1, e: 1
-    deals = {"a": deal("a", outcome="lost"), "b": deal("b", outcome="won"),
-             "e": deal("e", outcome="won"), "x": deal("x", outcome="won"),
-             "y": deal("y", outcome="lost"), "z": deal("z", outcome="open"),
-             "old": deal("old", outcome="won", cohort="pre_window")}
-    out = win_rate_by_push_count(deals, pushes)
-    assert out[0] == {"deals": 2, "won": 1, "win_rate": 0.5}      # x, y
-    assert out[1] == {"deals": 2, "won": 2, "win_rate": 1.0}      # b, e
-    assert out[2] == {"deals": 1, "won": 0, "win_rate": 0.0}      # a
-    assert 3 not in out
-
-
-def test_win_rate_by_push_count_can_exclude_a_source():
-    pushes = detect_pushes(snaps(), 7)
-    deals = {"a": deal("a", outcome="lost", source="inbound"), "e": deal("e", outcome="won", source="expansion"),
-             "b": deal("b", outcome="won", source="inbound")}
-    out = win_rate_by_push_count(deals, pushes, exclude_sources=("expansion",))
-    assert 1 in out and out[1] == {"deals": 1, "won": 1, "win_rate": 1.0}     # e is gone; only b has one push

@@ -1,163 +1,135 @@
 # Forecast accuracy and pipeline governance
 
-This build turns a weekly CRM snapshot into a forecast with a range, a list of deals to inspect and a review pack for a VP Sales. It also tests itself: the forecast is replayed on three past quarters, and the early-warning flags are scored on deals that later slipped or were lost.
+A weekly CRM snapshot goes in; a forecast call, a list of Commit deals to inspect and a review pack for a VP Sales come out. The forecast is replayed on three past quarters and the flags are scored on deals that later missed.
 
-- It replaces manual forecast prep with one command that reads the snapshots and writes the pack. Every number in the reports comes from code, and every threshold lives in `config.yaml`.
-- Over 39 weekly replays, none of the three requested methods clearly beat raw rep Commit (mean absolute error 22.7 percent for raw Commit, 23.5 for team weights, 23.0 for rep calibration with risk adjustments). All the weighted methods forecast low. Adding Pipeline deals to the team-weight method gave 18.9 percent, the best of the five variants run.
-- The risk flags marked 125 of the 237 forecast deals that missed their quarter, mostly in week 13. They are only a little more accurate than chance (precision 90 percent against a base miss rate of 78 percent).
+- No weighted method clearly beats raw rep Commit on three finished quarters (mean absolute error 22.7% raw Commit; 23.5% and 18.9% for the two team-weight methods). The weighted methods run low mainly because deals dated after the quarter close inside it: 17.9 points of the 17.5 points of bias.
+- On synthetic data, flags raised 4 or more weeks before quarter end covered 21 of 124 deals whose dates later moved out of the quarter (15% of the euros). Within Commit, deal-level flags were right 95% of the time against a 63% base rate, on 20 deals. The flags rank loss risk; they do not separate deals that will slip from deals that will not.
+- Rep track records are counts, not multipliers. Only one rep has 20 or more Commit deals on record (4 of 67 closed in the quarter); the other seven rest on 3 to 16 deals each.
 
 ## Status
 
-Built on synthetic data for a fictional company (Nethbrook, EUR). The data has behaviours planted in it, and the file describing those behaviours (the answer key) was in the repository throughout. The first analysis was written without consulting it, which cannot be proven from git history. Nothing here is a claim about a real company or a real result. It is not connected to a CRM.
+Built on synthetic data for a fictional company (Nethbrook, EUR). The data has behaviours planted in it. The file describing them (the answer key) was in the repository throughout; the first analysis was written without consulting it, which cannot be proven from git history. Some thresholds were set after reading it and are footnoted where they matter. Nothing here is a claim about a real company or a real result. It is not connected to a CRM. With three finished quarters there is no probability range: a real range needs about eight.
 
 ## The workflow
 
 ```mermaid
 flowchart LR
-    A[Weekly snapshot of open deals] --> B[Definitions applied<br/>quarter, push, stalled]
-    B --> C[Forecast number<br/>low / expected / high]
-    B --> D[Risk flags per deal]
-    C --> E[Review pack<br/>for VP Sales]
+    A["Weekly snapshot of open deals"] --> B["Definitions applied<br/>quarter, push, stalled"]
+    B --> C["The call: raw rep Commit<br/>plus the challenge figure"]
+    B --> D["Deal-level flags,<br/>Commit deals first"]
+    C --> E["Review pack<br/>for the VP Sales"]
     D --> E
-    E --> F[Sales manager inspects<br/>flagged deals with each rep]
-    F --> G[Write back to CRM<br/>close date, category,<br/>next step, close-out]
+    E --> F["Manager inspects<br/>flagged deals with each rep"]
+    F --> G["Write back to the CRM<br/>close date, category,<br/>next step, close-out"]
     G --> A
 ```
 
-The write-back step is what makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
+The write-back step makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
 
 ## Definitions
 
-All of these are in `config.yaml`. None is hard-coded.
+Thresholds and definitions are in `config.yaml`. Presentation choices, such as how many deals a sentence names, are in the code.
 
 | Term | Definition |
 |---|---|
-| Quarter | Calendar quarter, start and end dates inclusive |
-| Forecast | Closed won so far plus open deals due in the quarter, each weighted by its chance of closing in the quarter |
-| Push | Expected close date moved later by 7 or more days between two consecutive snapshots |
-| Stalled | Days in current stage above 3.0 times the typical for that stage. Typical is the median of completed forward stays, split by size band and source when a cell has 20 or more stays |
-| Coverage | Open pipeline due in the quarter divided by remaining quota (annual quota divided by 4, less closed won) |
-| Commit accuracy | Share of deals ever in Commit during a quarter that closed won in that same quarter |
+| Call | Raw rep Commit: closed won so far plus every open Commit deal due in the quarter at full value |
+| Challenge figure | Team weights on Commit, Best Case and Pipeline deals due in the quarter, by weeks to go, learned from finished quarters only |
+| Due this quarter | Open, with an expected close date inside the quarter (past dates inside the quarter count as overdue; dates before the quarter began are stale and left out) |
+| Pull-in | A deal open and dated after the quarter that closed won inside it |
+| Push | Expected close date moved later by 7 or more days between two snapshots |
+| Stalled | Days in stage above 3.0 times the median for that stage (set after the answer key; see footnote in the reports) |
+| Coverage | Open pipeline due in the quarter divided by remaining quota; shown as not meaningful when under 20% of quota remains |
+| Small sample | A rate resting on fewer than 20 deals; marked and drawn muted |
 
 ## What it shows
 
-The forecast error depends mostly on how far from quarter end the forecast is made. The three methods are close to each other at every horizon, and none is under 15 percent error until about five weeks out.
+The error depends mostly on how far from quarter end the call is made. Each thick line is the mean of three forecasts per week; the thin lines are single quarters.
 
 ![Error by weeks to quarter end](reports/charts/backtest_error_by_week.png)
 
-Reps use Commit in very different ways. One account executive closed 4 of 67 Commit deals in the quarter. Four others closed 64 to 73 percent of theirs. The team figure is 34 percent.
+Pull-ins explain most of the low bias; a team-level pull-in term takes mean bias from -17.5% to -6.6% and error from 18.9% to 16.1%, but it raised the error in one of three quarters.
 
-![Commit track record by rep](reports/charts/commit_by_rep.png)
+![Bias by component](reports/charts/bias_by_component.png)
 
-Most of the deals that missed their quarter were flagged in the first week, not during the quarter. This is the main limit of the early warning as built.
+Deal-level flags sit on a minority of deals and 143 of the 230 deals that missed carried none.
 
-![Lead time of the first flag](reports/charts/early_warning_lead_time.png)
+![Early warning](reports/charts/early_warning.png)
 
-The Q4 call as of 2026-11-30 is EUR 1,416,779, with a range of EUR 1,209,205 to EUR 1,651,670. EUR 1,209,205 is already closed won, 110 percent of quarterly quota. Raw rep Commit gives EUR 1,782,553. The pack is `reports/REVIEW_PACK.md`.
+| Backtest, 39 forecasts | Mean abs. error | Mean signed error |
+|---|---|---|
+| 1. Raw rep Commit (the call) | 22.7% | -8.2% |
+| 2. Team weights, Commit + Best Case | 23.5% | -23.2% |
+| 3. Team weights incl. Pipeline (challenge figure) | 18.9% | -17.5% |
+| 4. As 3, plus a team pull-in term (optional) | 16.1% | -6.6% |
 
-## The backtest in numbers
+Of 303 deals that were in Commit or Best Case and due in a quarter, 237 missed it. 107 slipped to a later date and only 6 of those later won. Most misses are losses, not delays.
 
-The forecast was produced at each of the 13 Mondays of 2026-Q1, Q2 and Q3 and compared with what each quarter finally booked (EUR 1.01M, 1.03M and 1.32M).
+## Packs
 
-| Method | Mean absolute error | Mean signed error | Actual inside the range |
-|---|---|---|---|
-| 1. Raw rep Commit | 22.7% | -8.2% | no range |
-| 2. Commit and Best Case, team weights | 23.5% | -23.2% | 51% |
-| 2b. Method 2 plus Pipeline deals | 18.9% | -17.5% | 59% |
-| 3a. Rep-calibrated, no risk adjustment | 20.8% | -20.6% | 49% |
-| 3. Rep-calibrated with risk adjustments | 23.0% | -23.0% | 38% |
+- `reports/REVIEW_PACK.md`: Q3 2026, built as of Monday 2026-08-24 (six weeks to go) from data available that day, with the hindsight in a separate section. Call EUR 1,342,324, challenge figure EUR 1,322,914, final bookings EUR 1,319,743. The close hit came from two offsetting errors.
+- `reports/EXAMPLE_FAILURE.md`: Monday 2026-08-10, challenge figure EUR 671,959 against EUR 1,319,743 (49% too low), mostly pull-ins; chosen after looking at all 13 Mondays.
+- `reports/CURRENT_QUARTER_CALL.md`: Q4 as of 2026-11-30; quota is already met (EUR 1,209,205 won).
 
-Q1 had one thin quarter of history (December 2025 only), so it leans on assumed priors. Without Q1, method 2 scores 21.7 percent against 23.0 for raw Commit and 22.3 for method 3. Two quarters is a small sample, so this is a weak preference at best. Rows 2b and 3a are ablations that show which part of method 3 helps. The Pipeline deals helped most, and the risk adjustment made method 3 slightly worse than 3a.
+## Design decisions
 
-## How the early warning is scored
+- A simple weighted forecast, not a model: amount times a team win rate per category and weeks-to-go bucket, checkable with a calculator.
+- Weights come in layers (assumed prior, team rate, team rate by horizon) and use only quarters that ended before the snapshot. Removing the horizon layer raised error for both weighted methods.
+- Rates count deals, not euros, for larger samples.
+- The call stays raw Commit. The challenge figure and the pull-in term are shown next to it with past errors at the same horizon, not as replacements.
+- Flags rank loss risk inside Commit. They are not described as slip alarms.
 
-A deal counts if it was in Commit or Best Case with an expected close inside the quarter at some Monday. It missed if it did not close won in that quarter: lost, or slipped to a later date. A flag raised at least four weeks before quarter end is a flag with lead.
+## What breaks, and how it was found
 
-| Measure at 4 weeks of lead | Value |
-|---|---|
-| Deals in scope, and how many missed | 295, 230 |
-| Flagged | 135 |
-| Precision (flagged deals that missed) | 90% |
-| Recall (missed deals that were flagged) | 53% |
-| Miss rate with no flags | 78% |
-| Flag every Best Case deal, for comparison | precision 84%, recall 71% |
-| Within Commit deals only, lift over base rate | 1.33 |
-| Within Best Case deals only, lift over base rate | 1.05 |
+- The headline rule picked method 3 on three quarters. The independent review showed it did not beat raw Commit; the rule and the rep-calibrated and risk-adjusted methods were removed.
+- The 80% range held the actual 38 to 51% of the time. Removed; past signed errors are shown instead.
+- The low bias was blamed on weights. Decomposing the error showed pull-ins (17.9 points); one rep has 14 of 16 pull-in deals and two deals carry 78% of her EUR 635,394. A per-rep correction would chase two deals.
+- Early warning looked strong ("125 of 237 misses flagged"). Measured by miss class and lead, deal-level flags covered 21 of 124 moved-out deals; the owner flag sat on every deal of a rep from week one and inflated lead time.
+- Rep multipliers rested on small samples (the "four reps at 64 to 73%" claim had 11 to 13 deals each). Replaced by counts with a small-sample marker.
+- The old no-lookahead test passed when a future stage end leaked (0 of 5 failed). The new test mutates the future and failed 10 of 10 on the same leak; it also found that observations used a deal's final amount.
+- A chart axis rounded ticks onto other values, so dots sat away from their labels. Ticks now carry two decimals.
+- Thresholds set after reading the answer key (stalled 2.0 to 3.0, rep-habit limits) are footnoted, and the stalled precision is marked in-sample.
+- The pull-in term gives 4.3% error at week 1 even with finer buckets, and hurt Q2 (bias -3.3% to +9.9%).
 
-The flags help most inside the Commit list, which is where a manager has to decide what to believe. They add almost nothing inside Best Case, where most deals miss anyway.
+## What was cut
 
-## What the review pack contains
-
-- The forecast call with its range, next to raw rep Commit and two other methods.
-- Eight deals to inspect first, ranked by the euros resting on them, each with the reason in one sentence.
-- A table per rep: attainment, pipeline, Commit record, calibration factor, push rate and the share of wins that never passed through Commit.
-- Stalled deals worth closing out, against the company rule that no reply for 120 days means lost.
-- What changed since the last snapshot: won, lost, pushed, newly flagged.
-
-## Design decisions and why
-
-- A simple weighted forecast, not a model. Amount times a win rate per category. A VP can check it with a calculator, and a rep can see why a deal has the weight it has.
-- Weights come from history in layers. An assumed prior, then the team rate per category, then the team rate per category and weeks to go. Each layer starts from the one above and moves toward the data as samples grow. The weeks-to-go layer matters: removing it raised error for every method (for example method 2 from 23.5 to 28.6 percent).
-- Rep calibration is a factor on the team rate. A rep with fewer than 8 deals in a category gets the team rate.
-- No lookahead. Weights use only quarters that ended before the snapshot. A test damages everything dated after a snapshot and checks nothing in the forecast moves.
-- Risk multipliers are learned, not set. They are measured against the same probability they adjust, and grouped by number of flags because the flags overlap.
-- The range is honest about what it covers. It reflects deal-by-deal chance and rate uncertainty. It covered the actual in only 51 percent of method 2 forecasts, because it does not allow for the bias.
-
-## What broke and how it was found
-
-- The first risk-adjusted method was worse than doing nothing. Mean error 24.9 percent against 23.5. The multipliers had been measured against one baseline and applied on another, and the rep-record flag counted the same thing as the rep factor. They are now measured against the rep-calibrated probability and grouped by flag count.
-- The forecast is biased low. Every weighted method comes out 17 to 23 percent below the final figure on average. The euros won by deals that were open but not due in the quarter explain much of it. The validation traced most of that to one rep whose close dates run late.
-- The range is too narrow. Found by counting how often the actual landed inside it.
-- The flags were early because they were static. Of 125 flagged misses, 81 were flagged in week 13. Part of the "lead time" is a rep with a poor record carrying a flag on every deal from day one. The report says so.
-- The 2.0 times stalled rule meant nothing. On closed deals, those past it won 15.6 percent and the rest 14.7. It flagged 31 percent of open deals. Found after validation, and changed to 3.0 (see below).
-- Pushes cluster at quarter end. The push rate of deals due this quarter is 2.5 percent a week at 13 weeks to go, 31 percent at 4 weeks and 77 percent in the last week. A "bulk edit" alarm set at 25 percent fired in 16 of 52 weeks, so it was raised to 50 percent.
-- Expansion deals blurred two tables. Mixed into win rates, they hid the size of the push penalty and of one weak segment. Found after validation.
-- Tool slips. A first chart used bars on a truncated axis, a table counted deals that had zero weight, and compiled files were committed by mistake. All three are in the change log.
-
-## What was cut and why
-
-- A machine-learning model and deal-level win scores. About 100 deals per quarter and three finished quarters is too little data, and a score does not tell a manager what to ask.
-- A forecast by segment. Segment samples are too small. Segment appears in the coverage and conversion tables only.
-- A per-rep correction for close dates. The validation shows it would remove the largest source of bias. It was not built.
-- Quota changes over time. The data holds one quota per rep.
-- Telling a real slip from a catch-up push. Snapshots show only that a date moved.
+- A machine-learning model and deal-level scores: about 100 deals a quarter and three finished quarters.
+- A forecast by segment, and quota changes over time.
+- A per-rep close-date correction and a create-and-close term (see `DESIGN.md` section 6).
+- Telling a real slip from a catch-up push: snapshots show only that a date moved.
 
 ## How it is tested
 
-- 74 tests, run with `python -m pytest forecast-and-pipeline/tests`.
-- Unit tests on tiny hand-made fixtures with expected values worked out by hand: push detection, time in stage, category track record, the forecast maths, quarter boundaries, flags, coverage and the early-warning scores.
-- A no-lookahead test on the real data at three dates, checked for teeth by running it against an engine given future weights on purpose.
-- Regression tests pin headline numbers from the committed data (quarterly bookings, backtest errors, push counts, early-warning counts, the Q4 call) and check that the reports contain no em dashes and only link charts that exist.
+- 90 tests: `python -m pytest forecast-and-pipeline`.
+- Hand-made fixtures with expected values worked out by hand: pushes, time in stage (median against mean), quarters and weeks-to-go buckets, category track record, forecast maths, pull-in rates from finished quarters only, flags, miss classes, precision, recall and lift, and the lead window.
+- No lookahead: everything after a cut-off is mutated or removed at five Mondays; forecasts, weights, typical stage times, stalled sets and flags must not change. Proven to fail with a leaked stage end.
+- Regression tests pin the headline numbers and check the reports (no em dashes, five charts, every chart referenced).
 
 ## Validation against the planted behaviours
 
-Compared with the answer key after the first build. Some thresholds were then set after reading it (see the footnote in the reports and CHANGELOG 12), so tables that depend on them are not independent tests. Full numbers are in [VALIDATION.md](VALIDATION.md).
+Full numbers in [VALIDATION.md](VALIDATION.md); compared after the first build.
 
-- Found: slippage (28 percent of closed deals pushed, those deals won 5.4 percent), source effects (win rate, size and stage time match), and the over-committing rep (4 of 67 Commit deals closed).
-- Partly found: the sandbagging rep and the weak segment were not visible in the first build and were fixed after validation. The stalled rule was too loose.
-- Missed: rep by segment fit was not analysed, and a real slip cannot be separated from a catch-up push.
-- Changes made after reading the key are listed in the change log under "Post-validation changes". The forecast and the backtest were later changed after an independent review, not because of the key (CHANGELOG 15).
+- Found: slippage (28% of closed deals pushed; those won 5.4%) and source effects.
+- Partly found: the sandbagging rep (R07's wins mostly never pass through Commit), the weak segment, the stalled rule.
+- Missed: rep by segment fit; a real slip against a catch-up push.
+
+## Open decisions (owner to confirm)
+
+1. The call is raw rep Commit and the challenge figure is team weights incl. Pipeline.
+2. Whether the pull-in term stays a disclosed note or becomes the call (helped two of three quarters).
+3. Flag definitions and thresholds, several set after the answer key.
+4. Small-sample threshold of 20 deals.
+5. Example dates (2026-08-24 and 2026-08-10).
+6. When to build a per-rep date correction (not before about eight finished quarters).
 
 ## Run it
 
 ```
 pip install pyyaml matplotlib pytest
-python forecast-and-pipeline/run.py        # writes the three reports and the charts
+python forecast-and-pipeline/run.py        # writes the reports and charts
 python forecast-and-pipeline/validate.py   # rewrites VALIDATION.md
-python -m pytest forecast-and-pipeline/tests
+python -m pytest forecast-and-pipeline
 ```
 
-Python 3.12 or later. No other libraries and no network calls.
-
-| File | What it is |
-|---|---|
-| `DESIGN.md` | The design page, written before any code |
-| `config.yaml` | Every threshold and definition |
-| `forecastlib/` | The code, one small module per job |
-| `reports/REVIEW_PACK.md` | Weekly pack for 2026-11-30 |
-| `reports/BACKTEST.md` | Method comparison and early-warning results |
-| `reports/PIPELINE_HEALTH.md` | Pushes, stage times, conversion, track record, coverage, data checks |
-| `VALIDATION.md` | Findings against the planted behaviours |
-| `CHANGELOG.md` | Every change in order, including what broke |
+Python 3.12 or later; standard library, PyYAML, matplotlib and pytest only. No network calls.
 
 Built with an AI coding assistant. The change log lists every change in order.

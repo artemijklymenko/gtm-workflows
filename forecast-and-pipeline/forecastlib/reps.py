@@ -69,11 +69,6 @@ def pull_ins_by_owner_and_quarter(data, quarters):
     return {o: dict(v) for o, v in out.items()}
 
 
-def small_sample(n, threshold):
-    """True when a rate rests on fewer deals than the threshold."""
-    return n < threshold
-
-
 def rep_notes(names, commit_by_rep, commit_team, habits, cfg):
     """Plain sentences about reps. Every statement carries counts, and none is a verdict.
 

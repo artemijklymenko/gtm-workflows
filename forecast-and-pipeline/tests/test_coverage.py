@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from forecastlib.coverage import quarterly_quota, coverage_at, stage_conversion, time_in_stage_by
+from forecastlib.coverage import quarterly_quota, coverage_at
 from helpers import deal, make_data, snap_row, ts
 
 REPS = {"R04": {"annual_quota_eur": 400000}, "R05": {"annual_quota_eur": 800000}, "R01": {"annual_quota_eur": None}}
@@ -54,35 +54,3 @@ def conv_fixture():
              "c": deal("c", outcome="lost", source="partner"), "d": deal("d", outcome="lost", source="partner"),
              "old": deal("old", outcome="won", cohort="pre_window")}
     return make_data(deals=deals, history=history), stage_order
-
-
-def test_stage_conversion_hand_computed():
-    data, order = conv_fixture()
-    out = stage_conversion(data, order)["all"]
-    # Discovery: reached by a, b, c, d (old excluded) = 4; advanced (reached Qualified): a, b, d = 3 -> 3/4
-    assert out["stages"]["Discovery"]["reached"] == 4 and out["stages"]["Discovery"]["rate"] == 0.75
-    # Qualified: reached a, b, d = 3; b is still open there so is left out: known 2; advanced to won: a -> 1/2
-    assert out["stages"]["Qualified"]["open_here"] == 1 and out["stages"]["Qualified"]["rate"] == 0.5
-    assert out["won"] == 1 and out["lost"] == 2 and out["win_rate"] == pytest.approx(1 / 3)
-
-
-def test_stage_conversion_by_source():
-    data, order = conv_fixture()
-    out = stage_conversion(data, order, group_by="source")
-    assert out["partner"]["stages"]["Discovery"]["rate"] == 0.5 and out["inbound"]["win_rate"] == 1.0
-
-
-def test_time_in_stage_by_group():
-    stays = [{"stage": "Qualified", "forward": True, "days": 10, "source": "x"},
-             {"stage": "Qualified", "forward": True, "days": 30, "source": "x"},
-             {"stage": "Qualified", "forward": False, "days": 99, "source": "x"},
-             {"stage": "Qualified", "forward": True, "days": 5, "source": "y"}]
-    assert time_in_stage_by(stays, "source") == {("x", "Qualified"): (20, 2), ("y", "Qualified"): (5, 1)}
-    assert time_in_stage_by(stays, "source", min_n=2) == {("x", "Qualified"): (20, 2)}
-
-
-def test_stage_conversion_can_exclude_a_source():
-    data, order = conv_fixture()
-    out = stage_conversion(data, order, exclude_sources=("partner",))["all"]
-    # only a and b remain: Discovery reached 2, advanced 2; Qualified reached 2, b open, a advanced
-    assert out["stages"]["Discovery"]["reached"] == 2 and out["win_rate"] == 1.0

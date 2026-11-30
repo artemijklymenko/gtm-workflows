@@ -12,7 +12,7 @@ The owner-record flag describes the owner's history and sits on all of that owne
 from statistics import median
 
 from .backtest import snapshots_in_quarter
-from .flags import DEAL_FLAGS, FLAG_NAMES, OWNER_FLAGS
+from .flags import DEAL_FLAGS
 from .outcomes import quarter_window, won_in_quarter
 from .quarters import quarter_bounds, weeks_to_quarter_end
 

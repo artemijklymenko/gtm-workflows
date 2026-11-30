@@ -8,7 +8,7 @@ This module has three jobs.
 from collections import defaultdict
 
 from .backtest import snapshots_in_quarter
-from .forecast import MAIN_METHODS, deals_due_in_quarter
+from .forecast import deals_due_in_quarter
 from .loader import cutoff_ts
 from .outcomes import won_in_quarter
 from .quarters import bucket_for, quarter_bounds, quarter_of, weeks_to_quarter_end

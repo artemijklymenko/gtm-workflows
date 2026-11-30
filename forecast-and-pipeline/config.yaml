@@ -1,29 +1,25 @@
-# Every threshold and definition used by the build. Nothing is hard-coded in the code.
+# Thresholds and definitions used by the build. Presentation choices (for example how many deals a sentence names, chart sizes and colours) are in the code.
 # Items marked ASSUMPTION are choices, not learned from data.
 
 data_dir: data/out              # relative to the repo root
 current_state_date: 2026-11-30  # deals.csv is the state at END of this day (last snapshot is the Monday before)
-review_quarter: 2026-Q4
 examples:                       # past Mondays used for the worked example and the failure example
   worked: 2026-08-24            # Q3 2026, 6 weeks to quarter end, quarter still open on that day
   failure: 2026-08-10           # Q3 Monday with the largest shortfall of the challenge figure; picked after looking at all 13 Mondays (CHANGELOG 15.6)
 backtest_quarters: [2026-Q1, 2026-Q2, 2026-Q3]
 quarters_per_year: 4            # quarterly quota = annual quota / 4
 stage_order: [Discovery, Qualified, Solution Fit, Proposal, Negotiation]
-closed_stages: [Closed Won, Closed Lost]
 
 push:
   min_days: 7                   # expected close date moved later by this many days or more
 
 stalled:
   multiplier: 3.0               # stalled when days in stage > multiplier x typical (2.0 in the first build, see CHANGELOG 12)
-  typical_statistic: median     # typical = median days of completed forward stays
   min_stays_for_split: 20       # use a more detailed typical (size band, then source) only with this many stays
   closeout_days: 90             # close-out candidate: stalled and this long in stage
   closeout_overdue_days: 60     # or: expected close date this many days in the past
 
 forecast:
-  counted_categories: [Commit, Best Case]          # team_cb
   all_categories: [Commit, Best Case, Pipeline]    # team_all
   priors: {Commit: 0.80, Best Case: 0.30, Pipeline: 0.05}   # ASSUMPTION: cold-start only
   prior_strength: 10            # pseudo-deals given to the prior / parent rate
