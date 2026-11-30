@@ -82,6 +82,31 @@ def dedupe_customer_solution(reqs):
     return [v[1] for v in best.values()]
 
 
+def lost_demand(requests_for_solution, customers, health_now):
+    """Requests and booked revenue from customers that already left (churned), for one solution.
+
+    This is win-back and "we lost them waiting for this" evidence. It is shown beside the ranking and is not
+    part of the scores. Booked ARR (what they paid before leaving) is counted once per customer.
+    lost_or_at_risk_share is the share of all requests for the solution that came from customers that churned
+    or downgraded, or that are red or flagged now.
+    """
+    churned = [r for r in requests_for_solution if customers[r["customer_id"]]["status"] == "churned"]
+    ids = {r["customer_id"] for r in churned}
+    n = len(requests_for_solution)
+
+    def lost_or_risky(r):
+        c = customers[r["customer_id"]]
+        h = health_now.get(r["customer_id"])
+        return (c["status"] in ("churned", "downgraded")
+                or (h is not None and (h["band"] == "red" or h["silent_decline"])))
+    return {"churned_requests": len(churned),
+            "churned_open_requests": sum(1 for r in churned if r["stage"] in ("Open", "Qualified", "Committed")),
+            "churned_customers": len(ids),
+            "churned_booked_eur": sum(customers[c]["arr_booked_eur"] for c in ids),
+            "all_requests": n,
+            "lost_or_at_risk_share": sum(1 for r in requests_for_solution if lost_or_risky(r)) / n if n else 0.0}
+
+
 def rollup(requests, customers, health_now, solutions, cfg):
     """One row per solution with revenue counted once per customer per solution."""
     eligible, _ = eligible_requests(requests, customers, health_now, cfg)
@@ -94,6 +119,7 @@ def rollup(requests, customers, health_now, solutions, cfg):
         by_sol[r["solution_id"]].append(r)
     rows = []
     for sid, sol in solutions.items():
+        lost = lost_demand(by_sol_all.get(sid, []), customers, health_now)
         reqs = by_sol.get(sid, [])
         uniq = dedupe_customer_solution(reqs)
         have_ids = {cid for (cid, s2) in have if s2 == sid}
@@ -123,6 +149,7 @@ def rollup(requests, customers, health_now, solutions, cfg):
             "built": release_status(by_sol_all.get(sid, []), cfg) == "released",
             "verify": release_status(by_sol_all.get(sid, []), cfg) == "verify",
             "built_requests": sum(1 for r in by_sol_all.get(sid, []) if r["stage"] == "Built"),
+            **lost,
             "has_committed": any(r["stage"] == "Committed" for r in reqs),
             "largest_customer_arr_eur": max((customers[r["customer_id"]]["arr_current_eur"] for r in uniq), default=0.0),
             "have_it_customers": len(have_ids),

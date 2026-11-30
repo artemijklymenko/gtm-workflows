@@ -102,3 +102,9 @@ This change was made after the independent review and with knowledge of the answ
 - False alarms cannot be measured on this data: no flagged customer has yet reached a renewal date after being flagged (two churned, four renew in 2027). The report says it will fire on rollouts that settle and on seasonal dips.
 - Labelled "second opinion for large accounts" in reports and charts. VALIDATION.md lists this as a post-validation change.
 - Tests: threshold is the top quarter; only the top quarter is checked and the threshold moves with the data; regression pins the four flagged customers and that only C0052 was not red.
+
+## R10. Requests from customers who already left
+- Added per-solution columns: requests from churned customers, how many were still Open, Qualified or Committed when the customer left, churned customers, booked ARR of those customers (once per customer per solution), and the share of all requests that came from customers lost or at risk (churned, downgraded, red now or second opinion flagged). Shown in a new table in SOLUTION_PRIORITY.md and in the retention discussion. They are evidence, not part of any score.
+- Offline mobile mode: 6 of its 18 requests came from 5 churned customers with EUR 224,575 booked ARR, 5 of the 6 still open when the customer left. 61% of its requests came from customers lost or at risk, against 20% across all requests (the key's definition gives the same 61%). Before: the report showed only 18% at risk (current customers) for this solution.
+- Next largest: Route optimisation 3 requests from 3 churned customers (EUR 179,784), Single sign-on 1 customer with EUR 103,421, Fleet telematics 1 request from that same EUR 103,421 customer.
+- Tests: churned requests and booked ARR counted once per customer, open count, lost-or-at-risk share, ranking unchanged.

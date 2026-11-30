@@ -332,6 +332,22 @@ def solution_report(R, chart_dir="charts"):
         rk = priority.ranked(rows, lens)[:8]
         L.append(table(["Rank", "Solution", "Score", "Customers", "Revenue behind it", "At risk", "Effort"],
                        [(i + 1, r["name"], f"{r[lens + '_score']:,.0f}", r["customers"], eur(r["revenue_eur"]), pct(r["risk_share"]), r["effort"]) for i, r in enumerate(rk)]) + "\n")
+    L.append("### Retention evidence from customers that already left\n")
+    L.append("The ranking leaves out churned customers, and \"revenue at risk\" counts current customers only. That understates demand that came from customers who have already gone. "
+             "This table shows it beside the ranking. It is win-back and \"we lost them waiting for this\" evidence and is not part of any score. "
+             "Booked ARR is what the customer paid before it left, counted once per customer per solution.\n")
+    lost_rows = sorted(rows, key=lambda r: (-r["churned_requests"], -r["lost_or_at_risk_share"]))
+    lost_rows = [r for r in lost_rows if r["churned_requests"]]
+    L.append(table(["Solution", "Requests from churned customers", "Still open when they left", "Churned customers", "Booked ARR of churned customers", "Share of all requests from customers lost or at risk"],
+                   [(r["name"], f"{r['churned_requests']} of {r['all_requests']}", r["churned_open_requests"], r["churned_customers"], eur(r["churned_booked_eur"]), pct(r["lost_or_at_risk_share"])) for r in lost_rows]) + "\n")
+    L.append("Booked ARR counts each churned customer once per solution. A customer that asked for several solutions appears in each row, so these figures do not add up across rows. \"Lost or at risk\" means the customer churned, downgraded, is red now, or carries the second opinion flag.\n")
+    all_n = sum(r["all_requests"] for r in rows)
+    all_lost = sum(r["lost_or_at_risk_share"] * r["all_requests"] for r in rows)
+    top = max(rows, key=lambda r: r["lost_or_at_risk_share"])
+    L.append(f"{top['name']} is the clearest case. {top['churned_requests']} of its {top['all_requests']} requests ({pct(top['churned_requests'] / top['all_requests'])}) came from {top['churned_customers']} customers that churned, "
+             f"with {eur(top['churned_booked_eur'])} booked ARR, and {top['churned_open_requests']} of those were still Open, Qualified or Committed when the customer left. "
+             f"Counting churned, downgraded and currently at-risk customers together, {pct(top['lost_or_at_risk_share'])} of its requests came from customers lost or at risk, against {pct(all_lost / all_n)} across all requests. "
+             f"On the retention lens, which uses current customers only, it ranks number {1 + sum(1 for r in rows if r['retention_score'] > top['retention_score'])}. This evidence is a reason to treat it as a win-back feature as well.\n")
     L.append("Why health is not one multiplier: an at-risk customer's request can matter more, not less. The retention lens rises with risk and the expansion lens falls with it, so a red customer's request is never ranked down for being unhealthy.\n")
     L.append("## The chart\n")
     L.append(f"![Solutions by effort, value and revenue]({chart_dir}/solution_bubbles.png)\n")

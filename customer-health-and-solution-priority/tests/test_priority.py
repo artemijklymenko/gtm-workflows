@@ -17,7 +17,7 @@ CUSTOMERS = {
     "C1": {"status": "active", "arr_current_eur": 100000.0},
     "C2": {"status": "active", "arr_current_eur": 50000.0},
     "C3": {"status": "downgraded", "arr_current_eur": 20000.0},
-    "C4": {"status": "churned", "arr_current_eur": 0.0},
+    "C4": {"status": "churned", "arr_current_eur": 0.0, "arr_booked_eur": 40000.0},
 }
 HEALTH = {"C1": {"band": "red", "silent_decline": False}, "C2": {"band": "green", "silent_decline": False},
           "C3": {"band": "amber", "silent_decline": False}, "C4": {"band": "red", "silent_decline": False}}
@@ -276,3 +276,18 @@ def test_sensitivity_changes_one_choice_at_a_time():
     big = [x for x in settings if x["label"] == "Effort budget 6"][0]
     small = [x for x in settings if x["label"] == "Effort budget 2"][0]
     assert len(big["build"]) >= len(small["build"])
+
+
+def test_requests_from_churned_customers_are_counted_beside_the_ranking():
+    customers = dict(CUSTOMERS, C4={"status": "churned", "arr_current_eur": 0.0, "arr_booked_eur": 40000.0},
+                     C5={"status": "churned", "arr_current_eur": 0.0, "arr_booked_eur": 25000.0})
+    health = dict(HEALTH, C5={"band": "red", "silent_decline": False})
+    reqs = [req("a", "C1", "S1", 4, 3, "Open", 2), req("b", "C4", "S1", 5, 5, "Open", 2),
+            req("c", "C4", "S1", 3, 3, "Qualified", 2),      # same churned customer twice: booked ARR counted once
+            req("d", "C5", "S1", 3, 3, "Declined", 2)]
+    row = pr.rollup(reqs, customers, health, SOLUTIONS, CFG)[0]
+    assert row["churned_requests"] == 3 and row["churned_customers"] == 2
+    assert row["churned_booked_eur"] == 65000.0
+    assert row["churned_open_requests"] == 2                  # the Declined one is not open
+    assert row["all_requests"] == 4 and row["lost_or_at_risk_share"] == pytest.approx(1.0 * 3 / 4 + 1 / 4)  # C1 is red too
+    assert row["customers"] == 1 and row["revenue_eur"] == 100000.0   # the ranking itself still leaves them out

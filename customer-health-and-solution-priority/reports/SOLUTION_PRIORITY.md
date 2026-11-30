@@ -95,6 +95,26 @@ ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x va
 | 7 | Shift swap marketplace | 224,929 | 9 | EUR 1,256,618 | 4% | 3 |
 | 8 | Route optimisation | 182,000 | 24 | EUR 1,180,383 | 5% | 5 |
 
+### Retention evidence from customers that already left
+
+The ranking leaves out churned customers, and "revenue at risk" counts current customers only. That understates demand that came from customers who have already gone. This table shows it beside the ranking. It is win-back and "we lost them waiting for this" evidence and is not part of any score. Booked ARR is what the customer paid before it left, counted once per customer per solution.
+
+| Solution | Requests from churned customers | Still open when they left | Churned customers | Booked ARR of churned customers | Share of all requests from customers lost or at risk |
+|---|---|---|---|---|---|
+| Offline mobile mode | 6 of 18 | 5 | 5 | EUR 224,575 | 61% |
+| Route optimisation | 3 of 29 | 3 | 3 | EUR 179,784 | 21% |
+| Customer SMS notifications | 2 of 22 | 0 | 2 | EUR 77,095 | 45% |
+| Multi-language mobile app | 2 of 12 | 2 | 2 | EUR 128,088 | 25% |
+| Custom report builder | 2 of 14 | 2 | 2 | EUR 59,671 | 14% |
+| Fleet telematics integration | 1 of 3 | 1 | 1 | EUR 103,421 | 33% |
+| Single sign-on | 1 of 19 | 0 | 1 | EUR 103,421 | 16% |
+| Overtime and labour-law alerts | 1 of 15 | 1 | 1 | EUR 34,272 | 7% |
+| Payroll export | 1 of 37 | 1 | 1 | EUR 1,915 | 5% |
+
+Booked ARR counts each churned customer once per solution. A customer that asked for several solutions appears in each row, so these figures do not add up across rows. "Lost or at risk" means the customer churned, downgraded, is red now, or carries the second opinion flag.
+
+Offline mobile mode is the clearest case. 6 of its 18 requests (33%) came from 5 customers that churned, with EUR 224,575 booked ARR, and 5 of those were still Open, Qualified or Committed when the customer left. Counting churned, downgraded and currently at-risk customers together, 61% of its requests came from customers lost or at risk, against 20% across all requests. On the retention lens, which uses current customers only, it ranks number 1. This evidence is a reason to treat it as a win-back feature as well.
+
 Why health is not one multiplier: an at-risk customer's request can matter more, not less. The retention lens rises with risk and the expansion lens falls with it, so a red customer's request is never ranked down for being unhealthy.
 
 ## The chart
