@@ -136,3 +136,12 @@ What changed (docs, comments and two test cases; no behaviour change):
 
 Before: 197 tests passed. After: 199 passed. Exhaustive check: 65,772 quotes, 0 mismatches. Formula check: up to
 date.
+
+## B. README and root index
+
+Documentation only. `quote-approval-routing/README.md` replaces the placeholder (status, workflow diagram,
+policy summary, design decisions, what breaks, what was cut, known gaps, how it is tested, how to run it). The
+root `README.md` now describes the repo and lists the one build on this branch with its real status. Every
+number in the README comes from the runs recorded above: 199 tests, 65,772 generated quotes, 0 mismatches,
+56 generated HubSpot properties, and the breakage proof re-run on the final code (6 tests fail, 11,794
+mismatches). The proof against the pre-review suite: 164 tests pass.
