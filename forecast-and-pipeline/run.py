@@ -77,7 +77,7 @@ def main(out_dir=None, quiet=False):
     log = (lambda *a: None) if quiet else print
     log("RUN SUMMARY")
     for m in an.METHODS:
-        log(f"backtest {m}: MAPE {bt[m]['mape']:.4f} bias {bt[m]['bias']:.4f} coverage {bt[m]['coverage']}")
+        log(f"backtest {m}: MAPE {bt[m]['mape']:.4f} bias {bt[m]['bias']:.4f}")
     for r in ew["table"]:
         log(f"early warning lead>={r['lead']}: flagged {r['flagged']} failed {r['failed']} precision {r['precision']:.3f} recall {r['recall']:.3f} lift {r['lift']:.2f}")
     log(f"lead time: median {ew['lead']['median_lead']} flagged {ew['lead']['flagged']} never {ew['lead']['never_flagged']}")

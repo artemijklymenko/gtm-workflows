@@ -5,8 +5,6 @@ Methods (all use only what was known at the snapshot):
   team_cb       Commit and Best Case weighted by the team rate for the category and weeks to go
   team_all      the same, plus Pipeline deals due this quarter (the challenge figure)
 """
-from math import sqrt
-
 from .loader import cutoff_ts
 from .outcomes import closed_won_to_date
 from .quarters import bucket_for, quarter_bounds, quarter_of, weeks_to_quarter_end
@@ -48,14 +46,14 @@ def deal_probability(item, method, weights, bucket):
 
 
 def forecast_at(data, snapshot_date, method, weights, cfg):
-    """Forecast for the snapshot's quarter. Returns a dict with won to date, expected, low, high and detail."""
+    """Forecast for the snapshot's quarter. Returns a dict with won to date, expected and detail. There is no range."""
     quarter = quarter_of(snapshot_date)
     cutoff = cutoff_ts(data, snapshot_date)
     won = closed_won_to_date(data.deals, quarter, cutoff)
     weeks = weeks_to_quarter_end(snapshot_date)
     bucket = bucket_for(weeks, cfg["forecast"]["horizon_buckets"])
     due, stale = deals_due_in_quarter(data, snapshot_date)
-    rows, expected_open, var_bern = [], 0.0, 0.0
+    rows, expected_open = [], 0.0
     by_cat = {}
     for item in due:
         p, base = deal_probability(item, method, weights, bucket)
@@ -63,7 +61,6 @@ def forecast_at(data, snapshot_date, method, weights, cfg):
             continue                                  # method 2 counts only Commit and Best Case
         a = item["amount"]
         expected_open += a * p
-        var_bern += a * a * p * (1 - p)
         c = by_cat.setdefault(item["category"], {"deals": 0, "amount": 0, "weighted": 0.0, "base": base})
         c["deals"] += 1
         c["amount"] += a
@@ -72,18 +69,5 @@ def forecast_at(data, snapshot_date, method, weights, cfg):
     result = {"snapshot_date": snapshot_date, "quarter": quarter, "method": method, "weeks_to_end": weeks,
               "won_to_date": won, "expected": won + expected_open, "open_weighted": expected_open,
               "by_category": by_cat, "deals": rows, "stale_count": len(stale),
-              "overdue_count": sum(1 for r in rows if r["overdue"]), "low": None, "high": None}
-    if method == "raw_commit":
-        return result
-    var_rate = 0.0
-    for cat, c in by_cat.items():
-        rate = weights["team"]["bucket"][(cat, bucket)]
-        r = min(max(rate["rate"], 1e-9), 1 - 1e-9)
-        n_eff = rate["n"] + cfg["forecast"]["prior_strength"]
-        slope = c["weighted"] / r                    # change in expected EUR per unit change in the rate
-        var_rate += (slope ** 2) * r * (1 - r) / n_eff
-    sd = sqrt(var_bern + var_rate)
-    z = cfg["forecast"]["range_z"]
-    ceiling = won + sum(r["amount"] for r in rows)
-    result.update(sd=sd, low=max(won, result["expected"] - z * sd), high=min(ceiling, result["expected"] + z * sd))
+              "overdue_count": sum(1 for r in rows if r["overdue"])}
     return result

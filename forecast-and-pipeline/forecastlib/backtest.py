@@ -24,21 +24,19 @@ def run_backtest(engine, quarters, methods):
                 err = f["expected"] - actual
                 rows.append({
                     "quarter": quarter, "snapshot_date": snap, "weeks_to_end": f["weeks_to_end"],
-                    "method": method, "expected": f["expected"], "low": f["low"], "high": f["high"],
+                    "method": method, "expected": f["expected"],
                     "won_to_date": f["won_to_date"], "actual": actual, "error": err,
                     "pct_error": err / actual, "abs_pct_error": abs(err) / actual,
-                    "in_range": None if f["low"] is None else f["low"] <= actual <= f["high"],
                     "history_quarters": finished})
     return rows
 
 
 def summarize(rows, quarters=None):
-    """Mean absolute % error, mean signed % error and range coverage per method, plus by weeks to end."""
+    """Mean absolute % error and mean signed % error per method, plus by weeks to end."""
     use = [r for r in rows if quarters is None or r["quarter"] in quarters]
     out = {}
     for method in sorted({r["method"] for r in use}):
         mine = [r for r in use if r["method"] == method]
-        ranged = [r for r in mine if r["in_range"] is not None]
         by_week = defaultdict(list)
         for r in mine:
             by_week[r["weeks_to_end"]].append(r)
@@ -47,7 +45,6 @@ def summarize(rows, quarters=None):
             "mape": sum(r["abs_pct_error"] for r in mine) / len(mine),
             "bias": sum(r["pct_error"] for r in mine) / len(mine),
             "mae_eur": sum(abs(r["error"]) for r in mine) / len(mine),
-            "coverage": sum(r["in_range"] for r in ranged) / len(ranged) if ranged else None,
             "by_week": {w: {"mape": sum(x["abs_pct_error"] for x in v) / len(v),
                             "bias": sum(x["pct_error"] for x in v) / len(v), "n": len(v)}
                         for w, v in sorted(by_week.items(), reverse=True)}}

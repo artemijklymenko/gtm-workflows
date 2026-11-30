@@ -26,7 +26,7 @@ def test_backtest_headline_errors(result):
     assert bt["team_all"]["mape"] == pytest.approx(0.1893, abs=5e-4)
     assert set(bt) == {"raw_commit", "team_cb", "team_all"}                 # the rep-calibrated methods were removed
     assert bt["team_cb"]["bias"] == pytest.approx(-0.2317, abs=5e-4)
-    assert bt["team_cb"]["coverage"] == pytest.approx(20 / 39)
+    assert "coverage" not in bt["team_cb"]                              # no probability range any more
 
 
 def test_week_one_forecast_is_nearly_exact(result):

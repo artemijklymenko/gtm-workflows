@@ -173,9 +173,11 @@ def backtest_report(R, charts_dir):
                 ["2. Team weights, Commit + Best Case", "The same two categories, each weighted by the team's own record for that category and weeks to go."],
                 ["3. Team weights including Pipeline (challenge figure)", "Method 2 plus Pipeline-category deals due in the quarter, weighted the same way."]]), "",
          "## Result", "",
-         table(["Method", "Mean abs. error", "Mean signed error", "Mean abs. error (EUR)", "Range covered the actual"],
-               [[LABEL[m], p1(all_[m]["mape"]), p1(all_[m]["bias"]), eur(all_[m]["mae_eur"]), p0(all_[m]["coverage"]) if all_[m]["coverage"] is not None else "no range"] for m in METHODS]), "",
-         "Error is (forecast minus final bookings) / final bookings. Negative means the forecast was too low. The range column is the old 80 percent range, which is removed in a later change.", "",
+         table(["Method", "Mean abs. error", "Mean signed error", "Mean abs. error (EUR)"],
+               [[LABEL[m], p1(all_[m]["mape"]), p1(all_[m]["bias"]), eur(all_[m]["mae_eur"])] for m in METHODS]), "",
+         "Error is (forecast minus final bookings) / final bookings. Negative means the forecast was too low. "
+         "There is no probability range. With three finished quarters a range cannot be built honestly: an earlier 80 percent range held the actual only 38 to 51 percent of the time, "
+         "which is three trials. A real range needs about eight finished quarters (a judgment, not a computed figure). The packs show past errors at the same horizon instead.", "",
          "By quarter (mean absolute error / signed error):", "",
          table(["Method"] + q_names, [[LABEL[m]] + [f"{p1(bt['by_quarter'][q][m]['mape'])} / {p1(bt['by_quarter'][q][m]['bias'])}" for q in cfg["_quarters"]] for m in METHODS]), "",
          "## Error by weeks to quarter end", "",
@@ -255,12 +257,11 @@ def review_pack(R, charts_dir):
     cb = rv["forecasts"]["team_cb"]
     quota = R["quota"]
     ctx = rv["context"]
-    items = [("Raw rep Commit (the call)", raw["expected"], None, None), ("Challenge figure: team weights incl. Pipeline", f["expected"], f["low"], f["high"]),
-             ("Team weights, Commit + Best Case", cb["expected"], cb["low"], cb["high"])]
+    items = [("Raw rep Commit (the call)", raw["expected"]), ("Challenge figure (team weights incl. Pipeline)", f["expected"])]
+    band = tuple(sorted((raw["expected"], f["expected"])))
     above = f["won_to_date"] >= quota
     charts.forecast_chart(items, quota, f"{charts_dir}/q4_forecast.png",
-                          (f"Q4 is already above quota at {eur(f['won_to_date'])}" if above else f"Q4 is at {eur(f['won_to_date'])} against a quota of {eur(quota)}")
-                          + f"; open deals add about {eur(f['open_weighted'])} weighted", f["won_to_date"])
+                          f"Call {eur(raw['expected'])} against challenge {eur(f['expected'])}; {eur(f['won_to_date'])} already won", f["won_to_date"], band)
     reps = sorted(rv["reps"], key=lambda r: -(r["commit"].get("rate") or 0))
     ta = R["track"]
     charts.commit_by_rep_chart([(r["rep"], r["commit"]["rate"], r["commit"]["n"]) for r in reps if r["commit"].get("rate") is not None],
@@ -280,6 +281,12 @@ def review_pack(R, charts_dir):
          f"{eur(f['open_weighted'])} weighted from {sum(c['deals'] for c in f['by_category'].values() if c['weighted'] > 0)} open deals.", "",
          "On three finished quarters no method can be said to beat another, so the reps' number stays the call and the weighted figure is there to challenge it. "
          + ctx["sentence"], "",
+         "Scenario band: " + f"{eur(band[0])} to {eur(band[1])}, the two figures above. It is a band between two scenarios, not a probability. "
+         "A real range needs about eight finished quarters and there are " + str(ctx["n"]) + ".", "",
+         "Signed error of each method at this horizon in each finished quarter (forecast minus final bookings, as a share of final bookings; negative means too low):", "",
+         table(["Quarter"] + [LABEL[m].split(" (")[0] for m in METHODS],
+               [[qname(q)] + [p1(ctx["by_method"][m]["errors"][q]) for m in METHODS] for q in ctx["quarters"]]
+               + [["Mean"] + [p1(ctx["by_method"][m]["mean"]) for m in METHODS]]), "",
          table(["Method", "Expected", "Open pipeline counted"],
                [[LABEL[m], eur(rv["forecasts"][m]["expected"]), eur(sum(c["amount"] for c in rv["forecasts"][m]["by_category"].values() if c["weighted"] > 0))]
                 for m in METHODS]), "",

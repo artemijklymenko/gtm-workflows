@@ -5,7 +5,7 @@ import pytest
 from forecastlib.forecast import forecast_at, deals_due_in_quarter, deal_probability
 from helpers import deal, make_data, snap_row, ts
 
-CFG = {"forecast": {"horizon_buckets": [[13, 9], [8, 5], [4, 1]], "prior_strength": 10, "range_z": 1.2816}}
+CFG = {"forecast": {"horizon_buckets": [[13, 9], [8, 5], [4, 1]], "prior_strength": 10}}
 S = date(2026, 5, 4)                    # Monday, Q2, 9 weeks to go -> bucket 0 (13-9)
 
 
@@ -41,7 +41,6 @@ def test_raw_commit_is_won_plus_commit_at_face_value():
     f = forecast_at(fixture(), S, "raw_commit", weights(), CFG)
     assert f["won_to_date"] == 1000                      # w only
     assert f["expected"] == 1000 + 10000 + 20000 + 800    # commit in quarter, incl. overdue f; e is next quarter
-    assert f["low"] is None
 
 
 def test_team_weights_hand_computed():
@@ -60,13 +59,9 @@ def test_probability_is_capped_at_one():
     assert p == 1.0
 
 
-def test_range_brackets_expected_and_respects_bounds():
+def test_forecast_has_no_range():
     f = forecast_at(fixture(), S, "team_cb", weights(), CFG)
-    assert f["won_to_date"] <= f["low"] < f["expected"] < f["high"] <= f["won_to_date"] + 30800 + 40000
-    # hand-computed Bernoulli part: a=10000,b=20000,f=800 at p=.5 and c=40000 at p=.2
-    # var = .25 x (1e8 + 4e8 + 6.4e5) + .16 x 1.6e9 = 1.2516e8 + 2.56e8 ... check sd is above that floor
-    var_bern = 0.25 * (10000 ** 2 + 20000 ** 2 + 800 ** 2) + 0.16 * 40000 ** 2
-    assert f["sd"] >= var_bern ** 0.5
+    assert "low" not in f and "high" not in f and "sd" not in f
 
 
 def test_won_amounts_ignore_future_closes():

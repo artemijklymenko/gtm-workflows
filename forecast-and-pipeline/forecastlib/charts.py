@@ -6,7 +6,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.ticker import FuncFormatter  # noqa: E402
+from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 BLUE, ORANGE, VERMILLION, GREY, SKY = "#0072B2", "#E69F00", "#D55E00", "#6e6e6e", "#56B4E9"
 METHOD_STYLE = {"raw_commit": ("Raw rep Commit", GREY, "-"), "team_cb": ("Team weights, Commit + Best Case", ORANGE, "-"),
@@ -27,7 +27,7 @@ def pct(x, _pos=None):
 
 def _frame(title, xlabel, ylabel, size=(8, 4.5)):
     fig, ax = plt.subplots(figsize=size, dpi=150)
-    ax.set_title(title, loc="left", fontsize=11, fontweight="bold", wrap=True)
+    fig.suptitle(title, x=0.01, y=0.985, ha="left", va="top", fontsize=10.5, fontweight="bold")
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     for side in ("top", "right"):
@@ -38,7 +38,7 @@ def _frame(title, xlabel, ylabel, size=(8, 4.5)):
 
 
 def _save(fig, path):
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(path)
     plt.close(fig)
 
@@ -56,30 +56,34 @@ def backtest_error_chart(by_week, path, title):
     _save(fig, path)
 
 
-def forecast_chart(items, quota, path, title, won):
-    """Dot per method for the expected EUR, a line for the 80% range, a dashed quota line and the closed won line.
-    items = [(label, expected, low, high)]. The axis does not start at zero, so points are used, not bars."""
-    fig, ax = _frame(title, "Q4 2026 bookings (EUR)", "", size=(8, 3.4))
+def forecast_chart(items, quota, path, title, won, band=None):
+    """One dot per method with its exact EUR, a dashed quota line and the closed-won line.
+
+    items = [(label, expected)]. No probability range is drawn. `band` = (low, high) draws a pale scenario band
+    (challenge figure to raw Commit), labelled as a scenario and not a probability. The axis does not start at zero,
+    so points are used, not bars.
+    """
+    fig, ax = _frame(title, "Quarter bookings (EUR)", "", size=(8, 3.4))
     ys = list(range(len(items)))[::-1]
-    for y, (label, expected, low, high) in zip(ys, items):
-        if low is not None:
-            ax.plot([low, high], [y, y], color="black", linewidth=1.5)
-            ax.plot([low, low], [y - 0.12, y + 0.12], color="black", linewidth=1.5)
-            ax.plot([high, high], [y - 0.12, y + 0.12], color="black", linewidth=1.5)
-        ax.plot(expected, y, "o", color=GREY if low is None else BLUE, markersize=9)
-        ax.text(expected, y + 0.25, eur(expected), ha="center", va="bottom", fontsize=8)
+    if band:
+        ax.axvspan(band[0], band[1], color=SKY, alpha=0.18, linewidth=0)
+        ax.text((band[0] + band[1]) / 2, len(items) - 0.35, "Scenario band, not a probability", ha="center", fontsize=8, color=BLUE)
+    for y, (label, expected) in zip(ys, items):
+        ax.plot(expected, y, "o", color=BLUE if "Raw" not in label else GREY, markersize=9)
+        ax.text(expected, y + 0.25, f"EUR {expected:,.0f}", ha="center", va="bottom", fontsize=8)
     ax.axvline(quota, color=VERMILLION, linestyle="--", linewidth=1.2)
-    ax.text(quota, len(items) - 0.45, " Quarterly quota", color=VERMILLION, fontsize=8, ha="left")
+    ax.text(quota, -0.5, " Quota", color=VERMILLION, fontsize=8, ha="left")
     ax.axvline(won, color=GREY, linestyle=":", linewidth=1.2)
-    ax.text(won, -0.75, "Closed won so far", color=GREY, fontsize=8, ha="center")
+    ax.text(won, -0.85, " Closed won so far", color=GREY, fontsize=8, ha="left")
     ax.set_yticks(ys)
     ax.set_yticklabels([i[0] for i in items], fontsize=8)
     ax.xaxis.set_major_formatter(FuncFormatter(eur))
-    lo = min(quota, won, min(i[2] or i[1] for i in items))
-    hi = max(max(i[3] or i[1] for i in items), quota)
-    pad = (hi - lo) * 0.08
+    ax.xaxis.set_major_locator(MaxNLocator(5))
+    lo = min(quota, won, min(i[1] for i in items))
+    hi = max(max(i[1] for i in items), quota)
+    pad = (hi - lo) * 0.1
     ax.set_xlim(lo - pad, hi + pad)
-    ax.set_ylim(-1, len(items) - 0.2)
+    ax.set_ylim(-1.1, len(items) - 0.1)
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", color="#e5e5e5")
     _save(fig, path)

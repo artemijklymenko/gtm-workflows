@@ -25,7 +25,6 @@ forecast:
   priors: {Commit: 0.80, Best Case: 0.30, Pipeline: 0.05}   # ASSUMPTION: cold-start only
   prior_strength: 10            # pseudo-deals given to the prior / parent rate
   horizon_buckets: [[13, 9], [8, 5], [4, 1]]       # weeks to quarter end
-  range_z: 1.2816               # 80 percent range
 
 small_sample_deals: 20          # a rate resting on fewer deals than this is marked "small sample" and drawn muted
 
