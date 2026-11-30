@@ -120,6 +120,12 @@ def test_one_time_lines_are_ignored(policy):
     assert with_one_time == without
 
 
+def test_positive_and_free_one_time_lines_are_still_ignored(policy):
+    lines = [{"name": "Setup", "kind": "one_time", "unit_price": 1500, "quantity": 1},
+             {"name": "Free training", "kind": "one_time", "unit_price": 0, "quantity": 1}]
+    assert route_quote(make_quote(make_line(), *lines), policy) == route_quote(make_quote(make_line()), policy)
+
+
 def test_price_above_list_is_not_a_discount(policy):
     quote = make_quote(make_line(list_unit_price=40000, unit_price=44000))
     result = route_quote(quote, policy)
@@ -216,6 +222,36 @@ def test_recurring_line_without_list_price_goes_to_deal_desk(policy, list_price)
     result = route_quote(quote, policy)
     assert result["outcome"] == "deal_desk"
     assert result["checks_failed"] == ["no_list_price"]
+
+
+def test_negative_one_time_line_goes_to_deal_desk(policy):
+    # Without this rule the credit is ignored and a 20% discount on 40,000 is auto-approved.
+    credit = {"name": "Onboarding credit", "kind": "one_time", "unit_price": -8000, "quantity": 1}
+    result = route_quote(make_quote(make_line(), credit), policy)
+    assert result["outcome"] == "deal_desk"
+    assert result["required_approver"] is None
+    assert result["checks_failed"] == ["one_time_credit"]
+    assert result["reasons"] == ["One-time line 'Onboarding credit' is a credit. A one-time credit can hide "
+                                 "a discount, so a person must look at it"]
+
+
+def test_each_one_time_credit_is_named_but_the_check_is_listed_once(policy):
+    credits = [{"name": f"Credit {n}", "kind": "one_time", "unit_price": -100, "quantity": 1} for n in (1, 2)]
+    result = route_quote(make_quote(make_line(), *credits), policy)
+    assert result["checks_failed"] == ["one_time_credit"]
+    assert len(result["reasons"]) == 2
+
+
+def test_one_time_credit_is_listed_with_the_other_deal_desk_problems(policy):
+    credit = {"name": "Credit", "kind": "one_time", "unit_price": -100, "quantity": 1}
+    result = route_quote(make_quote(make_line(), credit, currency="USD", payment_terms_days=90), policy)
+    assert result["checks_failed"] == ["currency_not_supported", "one_time_credit", "payment_terms_too_long"]
+
+
+def test_one_time_credit_does_not_hide_behind_the_fix_and_resubmit_check(policy):
+    credit = {"name": "Credit", "kind": "one_time", "unit_price": -100, "quantity": 1}
+    result = route_quote(make_quote(make_line(), credit, quote_level_discount_pct=5), policy)
+    assert result["outcome"] == "fix_and_resubmit"       # the rep fixes first; deal desk sees it on resubmit
 
 
 def test_free_line_without_list_price_goes_to_deal_desk(policy):
@@ -328,6 +364,7 @@ EXPECTED_FOR_EXAMPLES = {
     "06_sales_manager_month_to_month.json": ("approval_required", "sales_manager"),
     "07_fix_and_resubmit_quote_level_discount.json": ("fix_and_resubmit", None),
     "08_deal_desk_usd_mixed_terms.json": ("deal_desk", None),
+    "09_deal_desk_one_time_credit.json": ("deal_desk", None),
 }
 
 

@@ -19,7 +19,7 @@ Example: a 22% discount on a 40,000 quote needs Sales Manager. If the same quote
 
 ## How the numbers are worked out
 
-Only **recurring** line items count. One-time lines (setup fees, onboarding) are ignored.
+Only **recurring** line items count in the maths. One-time lines (setup fees, onboarding) are ignored, with one exception: a one-time line with a negative price (a one-time credit) sends the quote to deal desk (see below).
 
 Prices on a line are per billing period, so they are turned into a yearly value first:
 
@@ -66,6 +66,7 @@ The rep gets every message that applies in one go, not one per attempt.
 | --- | --- |
 | A currency other than EUR | The bands are in EUR |
 | No recurring lines | There is no annual value to route on |
+| A one-time line with a negative price | A one-time credit is not counted in the maths, so it could hide a discount. A person decides |
 | Recurring lines with different terms | The term rule needs one term for the whole quote |
 | A recurring line with no list price (missing or 0) that is not a credit | Its discount cannot be measured |
 | Payment terms longer than Net 60 | Outside what Finance can approve |
@@ -120,4 +121,5 @@ In each case the safer reading was taken: a higher approver, or a person at deal
 - **Free recurring line with no list price.** A unit price of 0 is not negative, so the line is not a credit. With no list price its discount cannot be measured. Goes to deal desk.
 - **Missing billing frequency on a recurring line.** Treated as a value the engine cannot read (deal desk), not as something for the rep to fix, because the fix-and-resubmit list is deliberately short and fixed.
 - **Half-way rounding.** Halves round up, which is the stricter direction for a discount.
+- **One-time credits.** Positive and free one-time lines stay ignored. A negative one-time line goes to deal desk, not to an approver, because the policy has no discount tier for it. This is a first-draft rule for the owner to confirm.
 - **Number fields that arrive as text** (for example "12" instead of 12). Not converted. Goes to deal desk.

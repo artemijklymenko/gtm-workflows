@@ -1,0 +1,26 @@
+{
+  "quote_id": "Q-1009",
+  "name": "A one-time credit that would hide a 20% discount",
+  "currency": "EUR",
+  "payment_terms_days": 30,
+  "quote_level_discount_pct": 0,
+  "line_items": [
+    {
+      "name": "Platform",
+      "kind": "recurring",
+      "list_unit_price": 40000,
+      "unit_price": 40000,
+      "quantity": 1,
+      "line_discount_pct": 0,
+      "billing_frequency": "annually",
+      "term_months": 12,
+      "auto_renew": false
+    },
+    {
+      "name": "Onboarding credit",
+      "kind": "one_time",
+      "unit_price": -8000,
+      "quantity": 1
+    }
+  ]
+}

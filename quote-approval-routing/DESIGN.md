@@ -74,4 +74,5 @@ The workflow is the one HubSpot generates for quote approvals. It only branches 
 - The policy numbers in the YAML are a first draft. Please review them.
 - The approver roles: Sales Manager, VP Sales, Finance, Deal Desk.
 - Should Finance be a second sequential step instead of "highest wins"? Today a quote that needs VP Sales and Finance goes to Finance only.
+- One-time credits: a one-time line with a negative price now sends the quote to deal desk (`one_time_credit`). Before, one-time lines were ignored completely, so a one-time credit hid a discount and the quote could auto-approve. Is deal desk the right place, or should the credit count as a discount for the bands? Positive one-time lines stay ignored.
 - Sanity limits on line values: a quantity above 1,000,000, or a unit price or list unit price above 10,000,000 (by size, for credits too), goes to deal desk as malformed input. The numbers are first-draft guesses and sit in the YAML. Please confirm or change them.

@@ -73,7 +73,7 @@
         "recurring",
         "one_time"
       ],
-      "description": "recurring counts for approval; one_time is ignored"
+      "description": "recurring counts for approval; one_time is ignored unless its price is negative"
     },
     {
       "name": "nb_list_unit_price",
@@ -144,6 +144,17 @@
       "fieldType": "calculation_equation",
       "calculationFormula": "if nb_line_is_recurring = 1 and is_present(price) and price < 0 then 1 else 0 endif",
       "description": "A recurring line with a negative unit price"
+    },
+    {
+      "name": "nb_line_one_time_credit",
+      "label": "NB one-time line is a credit",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if string(nb_line_kind) = 'one_time' and is_present(price) and price < 0 then 1 else 0 endif",
+      "description": "A one-time line with a negative unit price. The quote goes to deal desk"
     },
     {
       "name": "nb_line_billings_per_year",
@@ -357,6 +368,21 @@
       "rollup": {
         "source_object": "line_items",
         "source_property": "nb_line_no_autorenew",
+        "function": "sum"
+      }
+    },
+    {
+      "name": "nb_ru_one_time_credit_lines",
+      "label": "NB one-time credit lines",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_one_time_credit",
         "function": "sum"
       }
     },
@@ -600,6 +626,17 @@
       "description": ""
     },
     {
+      "name": "nb_dd_one_time_credit",
+      "label": "NB deal desk: one-time credit",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_ru_one_time_credit_lines > 0 then 1 else 0 endif",
+      "description": ""
+    },
+    {
       "name": "nb_dd_payment_too_long",
       "label": "NB deal desk: payment terms too long",
       "kind": "calculated",
@@ -640,7 +677,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if is_present(nb_ru_annual_list) and is_present(nb_ru_annual_net) and is_present(nb_ru_bad_lines) and is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and is_present(nb_ru_no_autorenew_lines) and is_present(nb_ru_no_list_price_lines) and nb_ru_bad_lines = 0 and not (is_present(nb_payment_terms_days) and (nb_payment_terms_days < 0 or round_down(nb_payment_terms_days, 0) != nb_payment_terms_days)) and not (is_present(nb_quote_discount_pct) and nb_quote_discount_pct < 0) then 0 else 1 endif",
+      "calculationFormula": "if is_present(nb_ru_annual_list) and is_present(nb_ru_annual_net) and is_present(nb_ru_bad_lines) and is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and is_present(nb_ru_no_autorenew_lines) and is_present(nb_ru_no_list_price_lines) and is_present(nb_ru_one_time_credit_lines) and nb_ru_bad_lines = 0 and not (is_present(nb_payment_terms_days) and (nb_payment_terms_days < 0 or round_down(nb_payment_terms_days, 0) != nb_payment_terms_days)) and not (is_present(nb_quote_discount_pct) and nb_quote_discount_pct < 0) then 0 else 1 endif",
       "description": "Safety net: any blank rollup or unreadable value counts"
     },
     {
@@ -651,7 +688,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "nb_dd_currency + nb_dd_no_recurring + nb_dd_mixed_terms + nb_dd_no_list_price + nb_dd_payment_too_long + nb_dd_zero_list + nb_dd_term_not_covered + nb_dd_unreadable",
+      "calculationFormula": "nb_dd_currency + nb_dd_no_recurring + nb_dd_mixed_terms + nb_dd_no_list_price + nb_dd_one_time_credit + nb_dd_payment_too_long + nb_dd_zero_list + nb_dd_term_not_covered + nb_dd_unreadable",
       "description": ""
     },
     {

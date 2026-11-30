@@ -152,7 +152,7 @@ def check_one(definitions, policy, quote):
 def test_formulas_match_engine_on_the_examples(policy, definitions):
     import glob
     paths = sorted(glob.glob(str(render_formulas.HERE.parent / "examples" / "quotes" / "*.json")))
-    assert len(paths) == 8
+    assert len(paths) == 9
     for path in paths:
         quote = json.load(open(path, encoding="utf-8"))
         assert check_one(definitions, policy, quote) is None, path

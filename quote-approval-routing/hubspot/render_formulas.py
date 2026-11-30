@@ -109,7 +109,7 @@ def input_properties(policy):
     return [
         prop(LINE_INPUTS["kind"]["name"], "NB line kind", "input", object="line_items", type="enumeration",
              fieldType="select", options=["recurring", "one_time"],
-             description="recurring counts for approval; one_time is ignored"),
+             description="recurring counts for approval; one_time is ignored unless its price is negative"),
         prop(LINE_INPUTS["list_unit_price"]["name"], "NB list unit price", "input", object="line_items",
              description="List price per billing period. Stored apart because reps can edit the unit price"),
         prop(LINE_INPUTS["term_months"]["name"], "NB term (months)", "input", object="line_items"),
@@ -155,6 +155,9 @@ def line_properties(policy):
         calc("line_items", "nb_line_is_credit", "NB line is credit",
              f"if {recurring} and is_present({unit}) and {unit} < 0 then 1 else 0 endif",
              description="A recurring line with a negative unit price"),
+        calc("line_items", "nb_line_one_time_credit", "NB one-time line is a credit",
+             f"if {kind} = 'one_time' and is_present({unit}) and {unit} < 0 then 1 else 0 endif",
+             description="A one-time line with a negative unit price. The quote goes to deal desk"),
         calc("line_items", "nb_line_billings_per_year", "NB billings per year",
              if_chain([(f"{freq} = {quoted(name)}", num(policy["billings_per_year"][name])) for name in frequencies], "0"),
              description="0 means the billing frequency is not one the policy knows"),
@@ -197,6 +200,7 @@ def rollup_properties():
         rollup("nb_ru_missing_term_lines", "NB lines missing a term", "nb_line_missing_term", "sum"),
         rollup("nb_ru_no_list_price_lines", "NB lines without list price", "nb_line_no_list_price", "sum"),
         rollup("nb_ru_no_autorenew_lines", "NB lines not auto-renewing", "nb_line_no_autorenew", "sum"),
+        rollup("nb_ru_one_time_credit_lines", "NB one-time credit lines", "nb_line_one_time_credit", "sum"),
         rollup("nb_ru_term_max", "NB longest term", "nb_line_term_hi", "max"),
         rollup("nb_ru_term_min", "NB shortest term", "nb_line_term_lo", "min"),
     ]
@@ -275,7 +279,7 @@ def quote_properties(policy):
     readable = " and ".join([
         "is_present(nb_ru_annual_list)", "is_present(nb_ru_annual_net)", "is_present(nb_ru_bad_lines)",
         "is_present(nb_ru_term_max)", "is_present(nb_ru_term_min)", "is_present(nb_ru_no_autorenew_lines)",
-        "is_present(nb_ru_no_list_price_lines)", "nb_ru_bad_lines = 0",
+        "is_present(nb_ru_no_list_price_lines)", "is_present(nb_ru_one_time_credit_lines)", "nb_ru_bad_lines = 0",
         f"not (is_present({days}) and ({days} < 0 or round_down({days}, 0) != {days}))",
         f"not (is_present({quote_discount}) and {quote_discount} < 0)",
     ])
@@ -316,6 +320,8 @@ def quote_properties(policy):
              "if nb_ru_term_max = nb_ru_term_min then 0 else 1 endif"),
         calc("quotes", "nb_dd_no_list_price", "NB deal desk: line without list price",
              "if nb_ru_no_list_price_lines > 0 then 1 else 0 endif"),
+        calc("quotes", "nb_dd_one_time_credit", "NB deal desk: one-time credit",
+             "if nb_ru_one_time_credit_lines > 0 then 1 else 0 endif"),
         calc("quotes", "nb_dd_payment_too_long", "NB deal desk: payment terms too long",
              f"if is_present({days}) and {days} > {longest} then 1 else 0 endif"),
         calc("quotes", "nb_dd_zero_list", "NB deal desk: no annual list value",
@@ -327,7 +333,7 @@ def quote_properties(policy):
              description="Safety net: any blank rollup or unreadable value counts"),
         calc("quotes", "nb_dd_total", "NB deal desk: total",
              "nb_dd_currency + nb_dd_no_recurring + nb_dd_mixed_terms + nb_dd_no_list_price + "
-             "nb_dd_payment_too_long + nb_dd_zero_list + nb_dd_term_not_covered + nb_dd_unreadable"),
+             "nb_dd_one_time_credit + nb_dd_payment_too_long + nb_dd_zero_list + nb_dd_term_not_covered + nb_dd_unreadable"),
         calc("quotes", "nb_required_approver", "Required approver",
              f"if {fix_total} then 'fix_and_resubmit' elseif nb_dd_total = 0 and is_present(nb_required_rank) "
              f"then {by_rank} else 'deal_desk' endif", "string",

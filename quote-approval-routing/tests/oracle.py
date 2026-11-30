@@ -88,6 +88,9 @@ def oracle_route(quote):
         list_price = line.get("list_unit_price")
         if (list_price is None or list_price == 0) and not credit:
             desk.append("no_list_price")
+    for line in all_lines:
+        if line.get("kind") == "one_time" and _is_number(line.get("unit_price")) and line.get("unit_price") < 0:
+            desk.append("one_time_credit")
     if _is_number(payment_days) and payment_days > 60:
         desk.append("payment_terms_too_long")
 

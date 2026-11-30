@@ -19,6 +19,12 @@ approver_labels:
   vp_sales: VP Sales
   finance: Finance
 
+# Line types. Only "recurring" lines count in the approval maths. A "one_time"
+# line (setup fee, onboarding) is ignored, with one exception: a one-time line
+# with a negative unit price (a one-time credit) sends the quote to deal desk,
+# because a credit can hide a discount. This exception is in the engine, not a
+# number in this file. First-draft rule for the owner to confirm.
+
 # How many times per year each billing frequency bills. Line prices are per
 # billing period, so a monthly price is multiplied by 12 to get a yearly value.
 billings_per_year:

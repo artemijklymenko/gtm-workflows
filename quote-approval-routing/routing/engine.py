@@ -39,12 +39,18 @@ def round_half_up(value, policy):
 
 
 def recurring_lines(quote):
-    """The line items that count for approval. One-time lines are ignored."""
+    """The line items that count for the approval maths. One-time lines are left out."""
     return [line for line in quote.get("line_items", []) if line.get("kind") == "recurring"]
 
 
+def one_time_credits(quote):
+    """One-time lines with a negative unit price. Other one-time lines are ignored for approval."""
+    return [line for line in quote.get("line_items", [])
+            if line.get("kind") == "one_time" and is_credit(line)]
+
+
 def is_credit(line):
-    """A recurring line with a negative unit price is a credit."""
+    """A line with a negative unit price is a credit."""
     return is_number(line.get("unit_price")) and line["unit_price"] < 0
 
 
@@ -81,6 +87,9 @@ def deal_desk_problems(quote, policy):
         if line.get("list_unit_price") in (None, 0) and not is_credit(line):
             problems.append(("no_list_price", f"Recurring line '{line.get('name')}' has no list price, "
                              "so its discount cannot be measured"))
+    for line in one_time_credits(quote):
+        problems.append(("one_time_credit", f"One-time line '{line.get('name')}' is a credit. A one-time credit "
+                         "can hide a discount, so a person must look at it"))
     days = quote.get("payment_terms_days")
     longest = policy["payment_terms"]["extended_max_days"]
     if is_number(days) and days > longest:

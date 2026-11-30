@@ -77,7 +77,7 @@ def _only_credits(quote):
             line["unit_price"] = -abs(line["unit_price"]) - 1
 
 
-# Each flag breaks a quote in one specific way. The first eight are the policy's own pre-checks.
+# Each flag breaks a quote in one specific way. The first nine are the policy's own pre-checks.
 FLAGS = {
     "quote_level_discount": lambda q: q.update(quote_level_discount_pct=5),
     "missing_term": lambda q: _line(q, "Platform fee").pop("term_months", None),
@@ -87,6 +87,7 @@ FLAGS = {
     "missing_list_price": lambda q: _line(q, "Seats").pop("list_unit_price", None),
     "zero_list_price": lambda q: _line(q, "Platform fee").update(list_unit_price=0),
     "only_credits": _only_credits,
+    "one_time_credit": lambda q: _line(q, "Onboarding").update(unit_price=-1500),
     "text_quantity": lambda q: _line(q, "Seats").update(quantity="10"),
     "zero_quantity": lambda q: _line(q, "Platform fee").update(quantity=0),
     "unknown_frequency": lambda q: _line(q, "Seats").update(billing_frequency="every_two_years"),
@@ -96,7 +97,7 @@ FLAGS = {
     "negative_quote_discount": lambda q: q.update(quote_level_discount_pct=-5),
     "missing_unit_price": lambda q: _line(q, "Platform fee").pop("unit_price", None),
 }
-POLICY_FLAGS = list(FLAGS)[:8]
+POLICY_FLAGS = list(FLAGS)[:9]
 
 # Values a CRM export or a careless integration might put in any field.
 JUNK = [None, "", "12", "EUR", "monthly", "one_time", True, False, [], {}, float("nan"), float("inf"),

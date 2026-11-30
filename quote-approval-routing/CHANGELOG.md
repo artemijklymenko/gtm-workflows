@@ -43,7 +43,7 @@ approver) was applied to a scratch copy under /tmp:
 
 Why: a quantity of 1e30 (or a unit price of 1e30) made the engine fail with `engine_error`, because the exact
 decimal maths cannot round a number that large. The independent oracle said `auto_approved` for the same quote.
-Both ended up outside deal desk or in the wrong place, and the two implementations disagreed.
+A quote like that must go to deal desk. The engine did, by accident, with a misleading code. The oracle approved it.
 
 What changed:
 - `policy/approval_policy.yaml`: new `sanity_limits`: `max_quantity: 1000000`, `max_unit_price: 10000000`.
@@ -65,3 +65,27 @@ Before (new tests and grid, old engine): 9 tests failed, 179 passed; the exhaust
 After: 189 passed. Exhaustive check: 62,532 quotes (240 more, from the new junk values), 0 mismatches.
 Formula check: up to date. A one-off run of every representable quote in the full grid through the generated
 formulas in the simulator: 60,786 quotes, 0 differences from the engine.
+
+## A3. A negative one-time line goes to deal desk (rule change, for Artem to confirm)
+
+Why: the policy ignored one-time lines completely, so a negative one-time line (a "one-time credit") hid a
+discount. Example `09_deal_desk_one_time_credit.json`: 40,000 a year at list price plus a one-time credit of
+-8,000. That is a 20% discount in effect. The old engine said `auto_approved`, "discount 0.0%".
+
+What changed:
+- New rule: a one-time line with a negative unit price sends the quote to deal desk with check code
+  `one_time_credit` and the reason "One-time line '<name>' is a credit. A one-time credit can hide a discount,
+  so a person must look at it". Positive and free one-time lines stay ignored. A quote that also needs fixing
+  by the rep still goes back to the rep first, like every other deal-desk check.
+- Engine (`routing/engine.py`), oracle (`tests/oracle.py`, typed in), grid (new `one_time_credit` flag in the
+  pre-check grid, now 9 policy flags), example 09, tests (5 new, example table updated).
+- HubSpot: new line field `nb_line_one_time_credit`, new quote rollup `nb_ru_one_time_credit_lines`, new
+  `nb_dd_one_time_credit`, added to the deal-desk total and to the blank-input safety net. Generated JSON
+  regenerated (properties went from 53 to 56).
+- Docs: YAML comment on line types, `docs/policy.md` (maths section, deal-desk table, choices made),
+  `DESIGN.md` section 7 (decision for Artem: deal desk, or count the credit as a discount for the bands).
+
+Before (new tests and grid, old engine): 5 tests failed, 190 passed; the exhaustive check showed 1,988
+mismatches. After: 195 passed. Exhaustive check: 65,772 quotes (3,240 more, from the new flag), 0 mismatches.
+Formula check: up to date. One-off run of every representable quote in the full grid through the generated
+formulas in the simulator: 63,954 quotes, 0 differences from the engine.
