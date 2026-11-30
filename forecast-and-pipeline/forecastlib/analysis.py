@@ -17,8 +17,6 @@ from .track import commit_accuracy, finished_quarters
 from .warning import (baseline_best_case, build_all_units, flag_share_per_snapshot, lead_time_distribution,
                       precision_recall)
 
-MAIN_METHODS = ("raw_commit", "team_cb", "rep_cal_risk")
-
 
 def data_checks(data, cfg):
     """Checks on the input itself. Each entry: (what was checked, result, ok)."""
@@ -115,7 +113,6 @@ def sensitivity(data, cfg, quarters):
     variants = {
         "as configured": lambda c: None,
         "weeks-to-go buckets removed (one bucket)": lambda c: c["forecast"].update(horizon_buckets=[[13, 1]]),
-        "rep factor limits 0.1 to 3.0": lambda c: c["rep_calibration"].update(factor_min=0.1, factor_max=3.0),
         "prior strength 3 (data counts more)": lambda c: c["forecast"].update(prior_strength=3),
         "prior strength 30 (prior counts more)": lambda c: c["forecast"].update(prior_strength=30),
         "push threshold 3 days": lambda c: c["push"].update(min_days=3),
@@ -127,7 +124,7 @@ def sensitivity(data, cfg, quarters):
         c = copy.deepcopy(cfg)
         change(c)
         e = Engine(data, c)
-        rows = run_backtest(e, quarters, ("team_cb", "rep_cal", "rep_cal_risk"))
+        rows = run_backtest(e, quarters, ("team_cb", "team_all"))
         s = summarize(rows)
         out[name] = {m: (s[m]["mape"], s[m]["bias"]) for m in s}
     return out
@@ -151,7 +148,6 @@ def early_warning_analysis(engine, quarters):
         "lead": lead_time_distribution(units), "lead_event": lead_time_distribution(units, ignore=("rep_record",)),
         "flag_share": flag_share_per_snapshot(by_snap),
         "by_quarter": {q: precision_recall([u for u in units if u["quarter"] == q], 4) for q in quarters},
-        "risk_multipliers": {s: engine.risk(s)["multipliers"] for s in (snapshots_in_quarter(engine.data, quarters[-1])[0],)},
     }
 
 

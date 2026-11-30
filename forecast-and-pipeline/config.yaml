@@ -20,28 +20,20 @@ stalled:
   closeout_overdue_days: 60     # or: expected close date this many days in the past
 
 forecast:
-  counted_categories: [Commit, Best Case]          # methods 1 and 2
-  all_categories: [Commit, Best Case, Pipeline]    # method 3
+  counted_categories: [Commit, Best Case]          # team_cb
+  all_categories: [Commit, Best Case, Pipeline]    # team_all
   priors: {Commit: 0.80, Best Case: 0.30, Pipeline: 0.05}   # ASSUMPTION: cold-start only
   prior_strength: 10            # pseudo-deals given to the prior / parent rate
   horizon_buckets: [[13, 9], [8, 5], [4, 1]]       # weeks to quarter end
   range_z: 1.2816               # 80 percent range
 
-rep_calibration:
-  min_deals: 8                  # fewer deals in a category: use the team rate (factor 1.0)
-  strength: 5                   # pseudo-deals pulling a rep rate toward the team rate
-  factor_min: 0.5
-  factor_max: 1.5
-
-risk:
-  min_flagged: 15               # fewer flagged observations: multiplier stays 1.0
-  multiplier_min: 0.2
-  multiplier_max: 1.0           # flags can only lower a weight
+small_sample_deals: 20          # a rate resting on fewer deals than this is marked "small sample" and drawn muted
 
 flags:                          # early warning, applied to open deals in the forecast
   categories: [Commit, Best Case]
   pushed_count: 2               # pushed this many times or more
-  rep_factor_below: 0.75        # owner's factor in this category below this
+  owner_record_min_deals: 20    # owner flag needs at least this many deals on record in the category (the small-sample threshold)
+  owner_record_below_team_share: 0.75   # owner flag when the owner's raw rate is below this share of the team's raw rate
   late_weeks: 4                 # expected close inside the last N weeks of the quarter ...
   early_stages: [Discovery, Qualified, Solution Fit]   # ... while still in one of these
   lead_weeks: [8, 6, 4, 2]      # evaluate precision / recall at these minimum lead times

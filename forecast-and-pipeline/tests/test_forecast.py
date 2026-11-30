@@ -12,9 +12,7 @@ S = date(2026, 5, 4)                    # Monday, Q2, 9 weeks to go -> bucket 0 
 def weights():
     team = {"bucket": {(c, b): {"rate": r, "n": 20, "wins": 0}
                        for c, r in (("Commit", 0.5), ("Best Case", 0.2), ("Pipeline", 0.1)) for b in range(3)}}
-    reps = {("R04", "Commit"): {"factor": 1.2}, ("R05", "Commit"): {"factor": 0.5},
-            ("R04", "Best Case"): {"factor": 1.0}}
-    return {"team": team, "reps": reps}
+    return {"team": team, "reps": {}}
 
 
 def fixture():
@@ -54,26 +52,11 @@ def test_team_weights_hand_computed():
     assert f2["expected"] == pytest.approx(1000 + 15400 + 8000 + 300)
 
 
-def test_rep_calibration_hand_computed():
-    f = forecast_at(fixture(), S, "rep_cal", weights(), CFG)
-    # a: R04 Commit 0.5 x 1.2 = 0.6 -> 6000; b: R05 0.5 x 0.5 = 0.25 -> 5000; f: R04 0.6 x 800 = 480
-    # c: R04 Best Case 0.2 x 1.0 -> 8000; d: Pipeline, no factor on file -> 0.1 x 3000 = 300
-    assert f["expected"] == pytest.approx(1000 + 6000 + 5000 + 480 + 8000 + 300)
-
-
-def test_risk_multipliers_hand_computed():
-    risk = {"flags": {"a": ["pushed", "stalled"], "b": ["pushed"], "c": []},
-            "multipliers": {"one_flag": 0.5, "two_plus_flags": 0.4}}
-    f = forecast_at(fixture(), S, "rep_cal_risk", weights(), CFG, risk)
-    # a (two flags): 0.6 x 0.4 = 0.24 -> 2400; b (one flag): 0.25 x 0.5 = 0.125 -> 2500; c (no flags) and rest as rep_cal
-    assert f["expected"] == pytest.approx(1000 + 2400 + 2500 + 480 + 8000 + 300)
-
-
 def test_probability_is_capped_at_one():
     item = {"deal_id": "x", "category": "Commit", "owner": "R04"}
     w = weights()
-    w["team"]["bucket"][("Commit", 0)]["rate"] = 0.95
-    p, _ = deal_probability(item, "rep_cal", w, 0)
+    w["team"]["bucket"][("Commit", 0)]["rate"] = 1.7
+    p, _ = deal_probability(item, "team_all", w, 0)
     assert p == 1.0
 
 
@@ -90,7 +73,3 @@ def test_won_amounts_ignore_future_closes():
     f = forecast_at(fixture(), S, "team_cb", weights(), CFG)
     assert f["won_to_date"] == 1000        # w2 closes at 00:00 on S so it is still open; w3 is a Q1 deal
 
-
-def test_flag_class():
-    from forecastlib.forecast import flag_class
-    assert [flag_class(n) for n in (0, 1, 2, 4)] == ["none", "one_flag", "two_plus_flags", "two_plus_flags"]

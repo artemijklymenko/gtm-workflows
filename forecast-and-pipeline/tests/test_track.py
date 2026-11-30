@@ -2,14 +2,13 @@ from datetime import date
 
 import pytest
 
-from forecastlib.track import (build_observations, team_rates, rep_factors, shrink, commit_accuracy,
+from forecastlib.track import (build_observations, team_rates, owner_records, shrink, commit_accuracy,
                                finished_quarters, fit_weights)
 from helpers import deal, make_data, snap_row, ts
 
 CATS = ["Commit", "Best Case", "Pipeline"]
 BUCKETS = [[13, 9], [8, 5], [4, 1]]
 FC = {"priors": {"Commit": 0.8, "Best Case": 0.3, "Pipeline": 0.05}, "prior_strength": 10}
-RC = {"min_deals": 2, "strength": 5, "factor_min": 0.5, "factor_max": 1.5}
 Q1_END_WEEK = date(2026, 3, 30)
 
 
@@ -74,25 +73,12 @@ def test_team_rates_hand_computed():
     assert t["bucket"][("Pipeline", 2)]["rate"] == pytest.approx(0.05)
 
 
-def test_rep_factor_and_small_sample_fallback():
+def test_owner_records_are_plain_counts():
     obs = build_observations(fixture(), AS_OF, CATS, BUCKETS)
-    team = team_rates(obs, CATS, BUCKETS, FC)
-    f = rep_factors(obs, team, CATS, ["R04", "R05"], RC)
-    # R04 has 2 Commit deals (a won, b lost): rate (1 + 5 x 0.75) / 7 = 0.6786; factor = 0.6786 / 0.75
-    assert f[("R04", "Commit")]["factor"] == pytest.approx((4.75 / 7) / 0.75)
-    assert f[("R04", "Commit")]["fallback"] is False
-    # R05 has no Commit deals: falls back to the team rate
-    assert f[("R05", "Commit")] == {"factor": 1.0, "n": 0, "wins": 0, "raw_rate": None, "rep_rate": None, "fallback": True}
-    # With a higher minimum the same rep falls back
-    f2 = rep_factors(obs, team, CATS, ["R04"], {**RC, "min_deals": 3})
-    assert f2[("R04", "Commit")]["factor"] == 1.0 and f2[("R04", "Commit")]["fallback"] is True
-
-
-def test_factor_is_clipped():
-    obs = [{"category": "Commit", "bucket": None, "owner": "R", "won": False, "amount": 1} for _ in range(40)]
-    team = {"all": {"Commit": {"rate": 0.8}}}
-    f = rep_factors(obs, team, ["Commit"], ["R"], RC)
-    assert f[("R", "Commit")]["factor"] == 0.5
+    r = owner_records(obs, CATS, ["R04", "R05"])
+    # R04 has 2 Commit deals (a won, b lost); R05 has none. Nothing is shrunk and nothing is weighted.
+    assert r[("R04", "Commit")] == {"n": 2, "wins": 1, "rate": 0.5}
+    assert r[("R05", "Commit")] == {"n": 0, "wins": 0, "rate": None}
 
 
 def test_shrink():
@@ -108,6 +94,6 @@ def test_commit_accuracy_by_rep_and_euro():
 
 
 def test_fit_weights_bundle():
-    cfg = {"forecast": {**FC, "all_categories": CATS, "horizon_buckets": BUCKETS}, "rep_calibration": RC}
+    cfg = {"forecast": {**FC, "all_categories": CATS, "horizon_buckets": BUCKETS}}
     w = fit_weights(fixture(), AS_OF, cfg)
     assert w["quarters"] == [(2026, 1)] and set(w["reps"]) == {(r, c) for r in ("R04", "R05") for c in CATS}

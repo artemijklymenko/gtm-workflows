@@ -75,3 +75,30 @@ def late_pipeline_share(data, snapshot_date):
         else:
             out["not_in_pipeline"] += d["amount"]
     return out
+
+
+def horizon_context(rows, weeks, as_of, methods):
+    """Past signed errors at `weeks` to go, using only quarters that ended before `as_of`.
+
+    Returns {"quarters": [...], "by_method": {m: {"errors": {quarter: signed %}, "mean": signed %}}, "n": number of quarters}.
+    """
+    from .quarters import quarter_bounds
+    done = sorted({r["quarter"] for r in rows if quarter_bounds(*r["quarter"])[1] < as_of})
+    out = {"quarters": done, "n": len(done), "weeks": weeks, "by_method": {}}
+    for m in methods:
+        errs = {r["quarter"]: r["pct_error"] for r in rows if r["method"] == m and r["weeks_to_end"] == weeks and r["quarter"] in done}
+        out["by_method"][m] = {"errors": errs, "mean": sum(errs.values()) / len(errs) if errs else None}
+    return out
+
+
+def context_sentence(ctx, labels):
+    """One line: how far and in which direction each method has been off at this horizon, and on how many quarters."""
+    if not ctx["n"]:
+        return "There is no finished backtest quarter to compare against yet."
+    parts = []
+    for m, label in labels.items():
+        mean = ctx["by_method"][m]["mean"]
+        parts.append(f"{label} {abs(mean) * 100:.0f}% too {'high' if mean > 0 else 'low'}")
+    q = "quarter" if ctx["n"] == 1 else "quarters"
+    return (f"At {ctx['weeks']} weeks to go, past forecasts were off by this much on average: " + "; ".join(parts)
+            + f". This rests on {ctx['n']} finished {q}, one forecast each.")

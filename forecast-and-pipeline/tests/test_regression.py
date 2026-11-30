@@ -24,8 +24,7 @@ def test_backtest_headline_errors(result):
     assert bt["raw_commit"]["mape"] == pytest.approx(0.2270, abs=5e-4)
     assert bt["team_cb"]["mape"] == pytest.approx(0.2351, abs=5e-4)
     assert bt["team_all"]["mape"] == pytest.approx(0.1893, abs=5e-4)
-    assert bt["rep_cal"]["mape"] == pytest.approx(0.2076, abs=5e-4)
-    assert bt["rep_cal_risk"]["mape"] == pytest.approx(0.2303, abs=5e-4)    # 0.2378 before the stalled multiplier change
+    assert set(bt) == {"raw_commit", "team_cb", "team_all"}                 # the rep-calibrated methods were removed
     assert bt["team_cb"]["bias"] == pytest.approx(-0.2317, abs=5e-4)
     assert bt["team_cb"]["coverage"] == pytest.approx(20 / 39)
 
@@ -53,19 +52,18 @@ def test_early_warning_headline(result):
     ew = result[0]["warning"]
     assert (len(ew["units"]), ew["failed"]) == (303, 237)
     four = next(r for r in ew["table"] if r["lead"] == 4)
-    assert (four["flagged"], four["true_flags"]) == (135, 122)
-    assert four["precision"] == pytest.approx(122 / 135) and four["recall"] == pytest.approx(122 / 230)
-    assert (ew["lead"]["flagged"], ew["lead"]["never_flagged"]) == (125, 112)
+    assert (four["flagged"], four["true_flags"]) == (94, 87)
+    assert four["precision"] == pytest.approx(87 / 94) and four["recall"] == pytest.approx(87 / 230)
+    assert (ew["lead"]["flagged"], ew["lead"]["never_flagged"]) == (89, 148)
 
 
 def test_q4_call(result):
     rv = result[0]["review"]
-    assert rv["headline"] == "team_cb"
-    f = rv["forecasts"]["team_cb"]
-    assert f["won_to_date"] == 1209205
-    assert round(f["expected"]) == 1416779 and round(f["high"]) == 1651670
-    assert round(rv["forecasts"]["raw_commit"]["expected"]) == 1782553
-    assert f["low"] == f["won_to_date"] <= f["expected"] <= f["high"]
+    raw, chal = rv["forecasts"]["raw_commit"], rv["forecasts"]["team_all"]
+    assert raw["won_to_date"] == chal["won_to_date"] == 1209205
+    assert round(raw["expected"]) == 1782553                  # the call is raw rep Commit
+    assert round(chal["expected"]) == 1448221                 # the challenge figure is the team weights including Pipeline
+    assert rv["context"]["n"] == 3 and rv["context"]["weeks"] == 5
 
 
 def test_reports_written_and_clean(result):

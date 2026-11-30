@@ -9,8 +9,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 BLUE, ORANGE, VERMILLION, GREY, SKY = "#0072B2", "#E69F00", "#D55E00", "#6e6e6e", "#56B4E9"
-METHOD_STYLE = {"raw_commit": ("Raw rep Commit", GREY, "-"), "team_cb": ("Commit + Best Case, team weights", ORANGE, "-"),
-                "rep_cal_risk": ("Rep-calibrated + risk", BLUE, "-")}
+METHOD_STYLE = {"raw_commit": ("Raw rep Commit", GREY, "-"), "team_cb": ("Team weights, Commit + Best Case", ORANGE, "-"),
+                "team_all": ("Team weights incl. Pipeline", BLUE, "-")}
 
 
 def eur(x, _pos=None):

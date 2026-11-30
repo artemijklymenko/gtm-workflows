@@ -2,23 +2,12 @@
 from collections import defaultdict
 
 from .flags import FLAG_NAMES
-from .forecast import deals_due_in_quarter, flag_class
+from .forecast import deals_due_in_quarter
+from .backtest import context_sentence, horizon_context
 from .loader import cutoff_ts
 from .outcomes import quarter_window, won_in_quarter
 from .pushes import push_counts
 from .quarters import quarter_bounds, quarter_of, weeks_to_quarter_end
-
-
-def pick_headline(by_method_week, methods, weeks=(6, 5, 4)):
-    """The method with the lowest mean absolute error at the weeks-to-go the pack is written at.
-
-    Rule written after the first backtest run (so not independent of it): lowest mean error over `weeks` among `methods`; a tie goes to the
-    earlier (simpler) method in the list.
-    """
-    def score(m):
-        vals = [by_method_week[m][w]["mape"] for w in weeks]
-        return sum(vals) / len(vals)
-    return min(methods, key=lambda m: (round(score(m), 6), methods.index(m)))
 
 
 def flag_reason(flag, deal_id, item, engine, as_of, stalled_rows, weights):
@@ -46,7 +35,7 @@ def rep_name(data, rep_id):
     return f"{rep_id} {data.reps[rep_id]['name']}"
 
 
-def build_review(engine, as_of, prev_date, headline, methods):
+def build_review(engine, as_of, prev_date, methods, backtest_rows=()):
     """Everything the pack needs for `as_of` (end of day) compared with `prev_date` (a Monday at 00:00)."""
     data, cfg = engine.data, engine.cfg
     quarter = quarter_of(as_of)
@@ -59,10 +48,9 @@ def build_review(engine, as_of, prev_date, headline, methods):
     flags_prev = engine.flags(prev_date)
     weights = engine.weights(as_of)
     stalled_rows = engine.stalled(as_of)
-    risk = {"flags": flags, "multipliers": engine.risk(as_of)["multipliers"]}
-    f_head = forecasts[headline]
+    f_head = forecasts["team_all"]
     p_by_deal = {r["deal_id"]: r["p"] for r in f_head["deals"]}
-    team_cb = {r["deal_id"]: r["p"] for r in forecasts["team_cb"]["deals"]}
+    team_cb = {r["deal_id"]: r["p"] for r in forecasts["team_all"]["deals"]}
     by_id = {d["deal_id"]: d for d in due}
 
     inspect = []
@@ -117,11 +105,12 @@ def build_review(engine, as_of, prev_date, headline, methods):
     pushed_week = [p for p in engine.pushes if p["snapshot_date"] == as_of]
     entered = [d for d in due if d["deal_id"] not in {x["deal_id"] for x in due_prev}]
     newly_flagged = [k for k, fl in flags.items() if fl and not flags_prev.get(k)]
+    ctx = horizon_context(backtest_rows, weeks_to_quarter_end(as_of), as_of, ("raw_commit", "team_cb", "team_all"))
     return {
         "as_of": as_of, "prev_date": prev_date, "quarter": quarter, "q_end": q_end, "weeks": weeks_to_quarter_end(as_of),
-        "forecasts": forecasts, "previous": previous, "headline": headline, "inspect": inspect, "reps": reps,
+        "context": {**ctx, "sentence": context_sentence(ctx, {"raw_commit": "raw rep Commit", "team_all": "the challenge figure"})},
+        "forecasts": forecasts, "previous": previous, "inspect": inspect, "reps": reps,
         "closeout": closeout, "closeout_total_stalled": sum(1 for r in stalled_rows if r["stalled"]),
         "open_total": len(stalled_rows), "stale": len(stale), "due": due, "flags": flags, "weights": weights,
-        "risk": engine.risk(as_of), "won_week": won_week, "lost_week": lost_week, "pushed_week": pushed_week,
-        "entered": entered, "newly_flagged": newly_flagged, "flag_counts": {f: sum(1 for fl in flags.values() if f in fl) for f in FLAG_NAMES},
-        "classes": {c: sum(1 for fl in flags.values() if flag_class(len(fl)) == c) for c in ("none", "one_flag", "two_plus_flags")}}
+        "won_week": won_week, "lost_week": lost_week, "pushed_week": pushed_week,
+        "entered": entered, "newly_flagged": newly_flagged, "flag_counts": {f: sum(1 for fl in flags.values() if f in fl) for f in FLAG_NAMES}}

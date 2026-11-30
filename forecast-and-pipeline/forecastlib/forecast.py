@@ -3,9 +3,7 @@
 Methods (all use only what was known at the snapshot):
   raw_commit    closed won + every open Commit deal at full value (what reps say)
   team_cb       Commit and Best Case weighted by the team rate for the category and weeks to go
-  team_all      the same, plus Pipeline deals due this quarter
-  rep_cal       all three categories, each weight multiplied by the owner's calibration factor
-  rep_cal_risk  rep_cal, times a multiplier for the deal's risk class (one flag, two or more flags)
+  team_all      the same, plus Pipeline deals due this quarter (the challenge figure)
 """
 from math import sqrt
 
@@ -13,7 +11,7 @@ from .loader import cutoff_ts
 from .outcomes import closed_won_to_date
 from .quarters import bucket_for, quarter_bounds, quarter_of, weeks_to_quarter_end
 
-METHODS = ("raw_commit", "team_cb", "team_all", "rep_cal", "rep_cal_risk")
+METHODS = ("raw_commit", "team_cb", "team_all")
 
 
 def deals_due_in_quarter(data, snapshot_date):
@@ -35,13 +33,8 @@ def deals_due_in_quarter(data, snapshot_date):
     return due, stale
 
 
-def flag_class(n_flags):
-    """Risk class by number of flags: none, one_flag or two_plus_flags."""
-    return "none" if n_flags == 0 else ("one_flag" if n_flags == 1 else "two_plus_flags")
-
-
-def deal_probability(item, method, weights, bucket, risk=None):
-    """Chance this deal closes won inside the quarter under `method`, and the rate it came from.
+def deal_probability(item, method, weights, bucket):
+    """Chance this deal closes won inside the quarter under `method`, and the team rate it came from.
 
     Returns (probability, base_team_rate).
     """
@@ -51,15 +44,10 @@ def deal_probability(item, method, weights, bucket, risk=None):
     if method == "team_cb" and cat == "Pipeline":
         return 0.0, 0.0
     base = weights["team"]["bucket"][(cat, bucket)]["rate"]
-    p = base
-    if method in ("rep_cal", "rep_cal_risk"):
-        p *= weights["reps"].get((item["owner"], cat), {"factor": 1.0})["factor"]
-    if method == "rep_cal_risk" and risk:
-        p *= risk["multipliers"].get(flag_class(len(risk["flags"].get(item["deal_id"], []))), 1.0)
-    return min(max(p, 0.0), 1.0), base
+    return min(max(base, 0.0), 1.0), base
 
 
-def forecast_at(data, snapshot_date, method, weights, cfg, risk=None):
+def forecast_at(data, snapshot_date, method, weights, cfg):
     """Forecast for the snapshot's quarter. Returns a dict with won to date, expected, low, high and detail."""
     quarter = quarter_of(snapshot_date)
     cutoff = cutoff_ts(data, snapshot_date)
@@ -70,7 +58,7 @@ def forecast_at(data, snapshot_date, method, weights, cfg, risk=None):
     rows, expected_open, var_bern = [], 0.0, 0.0
     by_cat = {}
     for item in due:
-        p, base = deal_probability(item, method, weights, bucket, risk)
+        p, base = deal_probability(item, method, weights, bucket)
         if method == "team_cb" and item["category"] == "Pipeline":
             continue                                  # method 2 counts only Commit and Best Case
         a = item["amount"]

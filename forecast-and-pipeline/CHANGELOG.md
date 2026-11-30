@@ -81,3 +81,13 @@ Everything above was committed before the answer key was opened. The three chang
 ## 14. README
 - Wrote `README.md`. Every number in it was checked against a run in this session. Two sentences were corrected after the check: "others closed 64 to 73 percent of Commit deals" was wrong (four reps did, others did not), and "no weighted method beat raw Commit" was wrong because method 2b (Pipeline deals added) scored 18.9 percent against 22.7.
 - The `BACKTEST.md` generator had two sentences that were true on the first run and false after the stalled multiplier changed (flags "catch about as many misses" as flagging every Best Case deal; a "6-week lead" label on 4-week numbers). Both are now computed from the numbers, or only written when true.
+
+## 15. Fixes after an independent review
+An independent review reproduced the numbers and found the maths right and the framing too strong. Each fix below is its own commit. Numbers in this section come from a run after that fix.
+
+### 15.1 The call is the reps' Commit; the weighted figure is a challenge figure
+- Before: the pack's headline was whichever of three methods had the lowest error at 6 to 4 weeks to go (rule written after the first backtest, so not independent of it). It picked team weights on Commit + Best Case: EUR 1,416,779 for Q4 as of 2026-11-30. Five methods were run.
+- After: the call is raw rep Commit (EUR 1,782,553). The challenge figure is team weights on Commit + Best Case + Pipeline (EUR 1,448,221). The pack states, from the backtest rows of finished quarters only, that at 5 weeks to go raw Commit has been 3% too high and the challenge figure 6% too low, on 3 finished quarters.
+- Removed: the headline rule, the rep-calibrated method, the risk-multiplier learning (`Engine.risk`), rep factors and their tables. Three methods remain: raw Commit (mean absolute error 22.7%), team weights on Commit + Best Case (23.5%), team weights including Pipeline (18.9%). On three quarters no method can be said to beat another, and the README, BACKTEST and the pack now say so.
+- Side effect, disclosed: the owner-record flag used the rep factor (shrunk rate over team rate, 8-deal minimum). It now uses the owner's raw rate against the team's raw rate with a 20-deal minimum (`small_sample_deals`). Flagged forecast deals missing the quarter at 4 weeks of lead: 135 before, 94 after. Early-warning wording is reworked in 15.4.
+- Tests: 74 before, 73 after (rep-calibration and risk tests removed; context-line tests added with hand-made fixtures).

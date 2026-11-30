@@ -68,35 +68,24 @@ def team_rates(obs, categories, buckets, fc_cfg):
     return out
 
 
-def rep_factors(obs, team, categories, owners, rc_cfg):
-    """Rep calibration factor per (rep, category) = shrunk rep rate / team rate, clipped.
-
-    A rep with fewer than min_deals deals in the category gets factor 1.0 (the team rate).
-    """
+def owner_records(obs, categories, owners):
+    """Each owner's own record per category: deals, wins, raw rate. Descriptive only; nothing weights with it."""
     out = {}
     for rep in owners:
         for c in categories:
             n, w = _count(obs, owner=rep, category=c, bucket=None)
-            team_rate = team["all"][c]["rate"]
-            if n < rc_cfg["min_deals"]:
-                out[(rep, c)] = {"factor": 1.0, "n": n, "wins": w, "raw_rate": w / n if n else None,
-                                 "rep_rate": None, "fallback": True}
-                continue
-            rep_rate = shrink(w, n, team_rate, rc_cfg["strength"])
-            factor = min(max(rep_rate / team_rate, rc_cfg["factor_min"]), rc_cfg["factor_max"])
-            out[(rep, c)] = {"factor": factor, "n": n, "wins": w, "raw_rate": w / n,
-                             "rep_rate": rep_rate, "fallback": False}
+            out[(rep, c)] = {"n": n, "wins": w, "rate": w / n if n else None}
     return out
 
 
 def fit_weights(data, as_of_date, cfg):
-    """Everything learned from quarters that finished before `as_of_date`."""
+    """Team rates and owner records learned from quarters that finished before `as_of_date`."""
     cats = cfg["forecast"]["all_categories"]
     buckets = cfg["forecast"]["horizon_buckets"]
     obs = build_observations(data, as_of_date, cats, buckets)
     team = team_rates(obs, cats, buckets, cfg["forecast"])
     owners = sorted({o["owner"] for o in obs})
-    reps = rep_factors(obs, team, cats, owners, cfg["rep_calibration"])
+    reps = owner_records(obs, cats, owners)
     return {"obs": obs, "team": team, "reps": reps, "quarters": finished_quarters(data, as_of_date)}
 
 
