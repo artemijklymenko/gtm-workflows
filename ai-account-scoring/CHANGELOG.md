@@ -35,7 +35,7 @@ Added `queue.py` and `review_cli.py`. Pending, approved and rejected folders, an
 Added `crm.py`. It takes only a proposal id and reads only from the approved folder; it also requires the file to say approved, an allowed approver, and a matching audit-log line. Tests: pending refused, rejected refused, a hand-copied or hand-edited file in approved/ refused (no audit line), approved written with the exact fields.
 
 ## 10. Piece i: evaluation set
-Added `eval/accounts.yaml` (20 accounts: 4 clear A, 5 clear C, 5 borderline, 2 missing-field copies, 4 odd) and `eval/run_eval.py`. Result with the stand-in: tier agreement 20/20, checks passed 20/20. This is a regression check, not evidence that the tiers are right, because expected tiers were set from the rubric when the set was built. Learned while picking: 9 of the 20 hand-picked accounts were already customers, which led to a scorer flag ("already a customer"). Added in scorer.py with a test.
+Added `eval/accounts.yaml` (20 accounts: 4 clear A, 5 clear C, 5 borderline, 2 missing-field copies, 4 odd) and `eval/run_eval.py`. Result with the stand-in: tier agreement 20/20, checks passed 20/20. This is a regression check, not evidence that the tiers are right, because expected tiers were set from the rubric when the set was built. Learned while picking: 7 of the 20 hand-picked accounts were already customers, which led to a scorer flag ("already a customer"). Added in scorer.py with a test.
 Learned: an account with two blank fields lands on tier B (score 0) because missing values score nothing. That pulls unknown accounts toward the middle; the flags say the score is partial.
 
 ## 11. Piece j: report
