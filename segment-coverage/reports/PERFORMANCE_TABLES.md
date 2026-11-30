@@ -87,20 +87,20 @@ Source factors (win rate of the source over the company rate): inbound 1.59, out
 
 Cost of the adjustment: the source factors are estimated company-wide (three sources, 401 deals), not per segment, because a segment-by-source split leaves cells of 1 to 5 deals.
 
-## 3. Rep-level index (used only as inferred evidence)
+## 3. Rep-level record, and the same record without the rep's best cell
 
-| AE | Closed | Won | Expected wins | Observed / expected | Shrunk | P better | P worse |
-|---|---|---|---|---|---|---|---|
-| Jonas Weiler | 58 | 8 | 7.5 | 1.06 | 1.05 | 58% | 42% |
-| Lucia Ferrer | 38 | 8 | 4.9 | 1.63 | 1.43 | 94% | 6% |
-| Mateusz Krol | 52 | 8 | 10.0 | 0.80 | 0.84 | 24% | 76% |
-| Sofie Dahl | 69 | 16 | 10.2 | 1.57 | 1.47 | 98% | 2% |
-| Niamh Gallagher | 42 | 5 | 6.7 | 0.75 | 0.81 | 23% | 77% |
-| Pieter van Dalen | 33 | 4 | 3.9 | 1.04 | 1.02 | 53% | 47% |
-| Alina Rusu | 59 | 4 | 8.5 | 0.47 | 0.58 | 4% | 96% |
-| Hugo Lambert | 50 | 7 | 8.4 | 0.84 | 0.87 | 29% | 71% |
+| AE | Closed | Won | Expected wins | Chance an average rep does this well | Best cell | Won / expected in that cell | Without that cell: won / expected | Chance an average rep does this well | Holds without best cell |
+|---|---|---|---|---|---|---|---|---|---|
+| Jonas Weiler | 58 | 8 | 7.5 | 49% | Logistics Mid-Market | 6 / 5.1 | 2 / 2.5 | 73% | no |
+| Lucia Ferrer | 38 | 8 | 4.9 | 10% | Field Services Mid-Market | 5 / 2.2 | 3 / 2.7 | 52% | no |
+| Mateusz Krol | 52 | 8 | 10.0 | 81% | Field Services SMB | 8 / 6.6 | 0 / 3.3 | 100% | no |
+| Sofie Dahl | 69 | 16 | 10.2 | 3% | Retail Mid-Market | 9 / 3.7 | 7 / 6.5 | 49% | no |
+| Niamh Gallagher | 42 | 5 | 6.7 | 83% | Field Services Mid-Market | 2 / 2.3 | 3 / 4.5 | 86% | no |
+| Pieter van Dalen | 33 | 4 | 3.9 | 56% | Healthcare Mid-Market | 1 / 0.1 | 3 / 3.7 | 75% | no |
+| Alina Rusu | 59 | 4 | 8.5 | 98% | Healthcare Mid-Market | 0 / 0.4 | 4 / 8.0 | 97% | no |
+| Hugo Lambert | 50 | 7 | 8.4 | 77% | Logistics Mid-Market | 7 / 5.7 | 0 / 2.7 | 100% | no |
 
-Expected wins use the segment rate and the source mix of each deal, so a rep is not credited for working inbound or an easy segment.
+Expected wins use the segment rate and the source mix of each deal. The best cell is the one with the most wins above expectation. No recommendation rests on a rep-level record: it counts as evidence only if it still holds after the best cell is removed. 'Chance an average rep does this well' is the exact probability that a rep with these deals and average skill wins this many or more.
 
 ## 4. Segment scorecard
 
@@ -126,28 +126,19 @@ Company bookings per slot: EUR 96,861. A segment is a sunset candidate only if t
 
 Throughput is assumed proportional to the number of AEs, which is pessimistic where AEs have spare capacity.
 
-## 5. Proposed coverage map
+## 5. Relocation rule (an option, not the recommendation)
 
-Step log:
+The default is that no rep moves. The rule below only asks whether any relocation satisfies every constraint on its own. Step log:
 
 - Step 1: 2 covered cells clear the drop bar: R06/FS_MM (P worse 97%), R11/RET_MM (P worse 95%)
-- Step 2: R06/FS_MM: 1 replacement(s) clear the bar: R07 (inferred, 98%)
-- Step 3: R06 out of FS_MM, R07 in (inferred evidence, P better 98%); R07 hands HC_MM to R06 so both keep their segment counts.
-- Step 2: R11/RET_MM: 0 replacement(s) clear the bar: none
+- Step 2: R06/FS_MM: 0 replacement(s) with direct evidence clear the bar: none
+- Step 4: R06/FS_MM unchanged: no valid move (break a constraint).
+- Step 2: R11/RET_MM: 0 replacement(s) with direct evidence clear the bar: none
 - Step 4: R11/RET_MM unchanged: no valid move (overload the segment).
 
-| Segment | Current AEs | Proposed AEs |
-|---|---|---|
-| Field Services Mid-Market | Alina Rusu, Lucia Ferrer, Mateusz Krol, Niamh Gallagher | Alina Rusu, Lucia Ferrer, Niamh Gallagher, Sofie Dahl |
-| Field Services SMB | Alina Rusu, Mateusz Krol, Sofie Dahl | Alina Rusu, Mateusz Krol, Sofie Dahl |
-| Healthcare Mid-Market | Alina Rusu, Hugo Lambert, Sofie Dahl | Alina Rusu, Hugo Lambert, Mateusz Krol |
-| Logistics Enterprise | Jonas Weiler, Lucia Ferrer, Pieter van Dalen | Jonas Weiler, Lucia Ferrer, Pieter van Dalen |
-| Logistics Mid-Market | Hugo Lambert, Jonas Weiler, Niamh Gallagher | Hugo Lambert, Jonas Weiler, Niamh Gallagher |
-| Retail Mid-Market | Hugo Lambert, Lucia Ferrer, Pieter van Dalen, Sofie Dahl | Hugo Lambert, Lucia Ferrer, Pieter van Dalen, Sofie Dahl |
+Relocations that satisfy every constraint: 0. Constraint violations in the current map: none.
 
-Constraint violations, current map: none. Proposed map: none.
-
-### No change: evidence too thin or not conclusive
+### Covered cells left as they are
 
 | AE | Segment | Closed | Shrunk rate | Reason |
 |---|---|---|---|---|
@@ -156,8 +147,10 @@ Constraint violations, current map: none. Proposed map: none.
 | Lucia Ferrer | Field Services Mid-Market | 18 | 21.5% | evidence not conclusive (P worse 11%, P better 89%) |
 | Lucia Ferrer | Logistics Enterprise | 7 | 7.8% | evidence too thin (7 closed deals, bar is 12) |
 | Lucia Ferrer | Retail Mid-Market | 13 | 15.5% | evidence not conclusive (P worse 50%, P better 50%) |
+| Mateusz Krol | Field Services Mid-Market | 19 | 5.7% | no relocation satisfies the constraints on its own: break a constraint |
 | Mateusz Krol | Field Services SMB | 28 | 23.7% | evidence not conclusive (P worse 33%, P better 67%) |
 | Sofie Dahl | Field Services SMB | 30 | 21.6% | evidence not conclusive (P worse 46%, P better 54%) |
+| Sofie Dahl | Healthcare Mid-Market | 6 | 2.6% | evidence too thin (6 closed deals, bar is 12) |
 | Sofie Dahl | Retail Mid-Market | 23 | 29.2% | evidence not conclusive (P worse 3%, P better 97%) |
 | Niamh Gallagher | Field Services Mid-Market | 18 | 12.0% | evidence not conclusive (P worse 56%, P better 44%) |
 | Niamh Gallagher | Logistics Mid-Market | 24 | 14.4% | evidence not conclusive (P worse 74%, P better 26%) |
@@ -168,16 +161,27 @@ Constraint violations, current map: none. Proposed map: none.
 | Alina Rusu | Healthcare Mid-Market | 12 | 2.0% | evidence not conclusive (P worse 73%, P better 27%) |
 | Hugo Lambert | Healthcare Mid-Market | 7 | 2.4% | evidence too thin (7 closed deals, bar is 12) |
 | Hugo Lambert | Logistics Mid-Market | 28 | 20.7% | evidence not conclusive (P worse 33%, P better 67%) |
-| Hugo Lambert | Retail Mid-Market | 15 | 7.7% | supported drop, but no replacement clears the bar and dropping outright would overload the segment |
+| Hugo Lambert | Retail Mid-Market | 15 | 7.7% | no relocation satisfies the constraints on its own: overload the segment |
 
-## 6. Expected impact
+## 6. Expected effect of the optional line
 
-|  | Current map | Proposed map | Difference: median (80% range) |
+Mateusz Krol in Field Services Mid-Market: replaced by an AE who performs at the segment rate.
+
+|  | Today | After the change | Difference: median (80% range) |
 |---|---|---|---|
-| Expected wins | 59.0 | 60.5 | +1.2 (-0.8 to +4.0) |
-| Expected bookings | EUR 1,837,579 | EUR 1,896,797 | EUR 46,237 (-EUR 29,648 to EUR 162,202) |
+| Expected wins | 59.0 | 60.4 | +1.2 (-0.6 to +4.0) |
+| Expected bookings | EUR 1,837,579 | EUR 1,895,554 | EUR 47,939 (-EUR 25,600 to EUR 167,493) |
 
-Share of 2,000 simulated draws in which the proposed map books more: 78%. Assumptions: next year's closed deals per segment equal the last twelve months (Field Services Mid-Market 78, Field Services SMB 91, Healthcare Mid-Market 28, Logistics Enterprise 44, Logistics Mid-Market 89, Retail Mid-Market 71); deals split evenly among a segment's AEs; an AE with no history in a segment performs at the segment rate; no ramp loss; average won deal size per segment unchanged. This is an estimate, not a promise.
+Share of 2,000 simulated draws in which bookings rise: 78%. Assumptions: next year's closed deals per segment equal the last twelve months (Field Services Mid-Market 78, Field Services SMB 91, Healthcare Mid-Market 28, Logistics Enterprise 44, Logistics Mid-Market 89, Retail Mid-Market 71); deals split evenly among a segment's AEs; the replacement performs at the segment rate; no ramp loss; average won deal size per segment unchanged. This is an estimate, not a promise.
+
+Hugo Lambert in Retail Mid-Market: replaced by an AE who performs at the segment rate.
+
+|  | Today | After the change | Difference: median (80% range) |
+|---|---|---|---|
+| Expected wins | 59.0 | 60.4 | +1.2 (-0.8 to +4.1) |
+| Expected bookings | EUR 1,837,579 | EUR 1,861,527 | EUR 20,059 (-EUR 14,235 to EUR 71,187) |
+
+Share of 2,000 simulated draws in which bookings rise: 77%. Assumptions: next year's closed deals per segment equal the last twelve months (Field Services Mid-Market 78, Field Services SMB 91, Healthcare Mid-Market 28, Logistics Enterprise 44, Logistics Mid-Market 89, Retail Mid-Market 71); deals split evenly among a segment's AEs; the replacement performs at the segment rate; no ramp loss; average won deal size per segment unchanged. This is an estimate, not a promise.
 
 ## 7. Sensitivity
 
@@ -185,31 +189,31 @@ Slot changes proposed when the shrinkage strength and the evidence bar move. The
 
 | k | Bar | Cells clearing the drop bar | Slot changes |
 |---|---|---|---|
-| 5 | 80% | 4 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Retail Mid-Market; add Alina Rusu Retail Mid-Market; drop Alina Rusu Healthcare Mid-Market |
-| 5 | 90% | 3 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Healthcare Mid-Market |
-| 5 | 95% | 2 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Healthcare Mid-Market |
-| 15 | 80% | 3 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Healthcare Mid-Market |
-| 15 | 90% | 2 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Healthcare Mid-Market |
-| 15 | 95% | 1 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Healthcare Mid-Market |
-| 30 | 80% | 2 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Healthcare Mid-Market |
-| 30 | 90% | 1 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Healthcare Mid-Market |
+| 5 | 80% | 4 | drop Alina Rusu Healthcare Mid-Market |
+| 5 | 90% | 3 | none |
+| 5 | 95% | 2 | none |
+| 15 | 80% | 3 | none |
+| 15 | 90% | 2 | none |
+| 15 | 95% | 1 | none |
+| 30 | 80% | 2 | none |
+| 30 | 90% | 1 | none |
 | 30 | 95% | 0 | none |
-| 60 | 80% | 1 | add Mateusz Krol Healthcare Mid-Market; drop Mateusz Krol Field Services Mid-Market; add Sofie Dahl Field Services Mid-Market; drop Sofie Dahl Healthcare Mid-Market |
+| 60 | 80% | 1 | none |
 | 60 | 90% | 0 | none |
 | 60 | 95% | 0 | none |
 
-Settings proposing each change (of 12): add Mateusz Krol Healthcare Mid-Market: 9; drop Mateusz Krol Field Services Mid-Market: 9; add Sofie Dahl Field Services Mid-Market: 9; drop Sofie Dahl Healthcare Mid-Market: 8; drop Sofie Dahl Retail Mid-Market: 1; add Alina Rusu Retail Mid-Market: 1; drop Alina Rusu Healthcare Mid-Market: 1
+Settings proposing each change (of 12): drop Alina Rusu Healthcare Mid-Market: 1
 
 ## 8. Stability: first three quarters versus the full year
 
 Deals closed on or before 2026-08-31: 275 of 401. Note: closing by a cutoff favours fast deals (deals still open are excluded), so the partial run is biased toward short cycles.
 
-Slot changes: held in both = none; only with the full year = add Mateusz Krol Healthcare Mid-Market, add Sofie Dahl Field Services Mid-Market, drop Mateusz Krol Field Services Mid-Market, drop Sofie Dahl Healthcare Mid-Market; only on three quarters = none.
+Slot changes: held in both = none; only with the full year = none; only on three quarters = none.
 
 Step log of the three-quarter run:
 
 - Step 1: 1 covered cells clear the drop bar: R06/FS_MM (P worse 90%)
-- Step 2: R06/FS_MM: 0 replacement(s) clear the bar: none
+- Step 2: R06/FS_MM: 0 replacement(s) with direct evidence clear the bar: none
 - Step 4: R06/FS_MM unchanged: no valid move (break a constraint).
 
 | AE | Segment | Call, 3 quarters | Call, full year | Flipped |
@@ -284,8 +288,10 @@ evidence:
   min_prior_rate: 0.01
   min_deals_for_move: 12
   bar_probability: 0.9
-  bar_probability_inferred: 0.95
   new_rep_months: 12
+watch:
+  history_min_closed: 5
+  confirm_new_deals: 12
 sunset:
   win_rate_probability: 0.8
   bookings_per_slot_ratio: 0.6

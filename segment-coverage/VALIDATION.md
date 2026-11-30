@@ -49,10 +49,6 @@ Healthcare Mid-Market is planted as the weak segment (base win rate 0.03, 5 perc
 
 ## The proposed exchange, checked against the key
 
-- Out: Mateusz Krol from Field Services Mid-Market. Key: planted weak (0.33). **Right.**
-- In: Sofie Dahl into Field Services Mid-Market. Key: no planted effect for this pair (1.0). **Neutral, not strong.** The model chose her on her overall record, an 'inferred' case. In the key, skill belongs to the rep-by-segment pair, not to the rep: 9 of her 16 wins came from one strong pair (Retail Mid-Market) and she is planted weak in Field Services SMB. The assumption that skill transfers between segments was not true in this data. The swap still helps (a 0.33 pair becomes a 1.0 pair) but for a weaker reason than the memo gives.
-- Hand-over: Mateusz Krol takes Healthcare Mid-Market. Key: no planted effect either way. Neutral.
-- Better choices existed in the key: Jonas Weiler is planted strong (2.0) in Field Services MM as overflow, and Lucia Ferrer and Niamh Gallagher (2.5) already cover it. The model had only 9 deals on Weiler there and could not see it.
 
 ## Misses, and one thing that was wrong
 

@@ -1,5 +1,5 @@
 """Run every piece in order and return one results dict."""
-from . import assign, capacity, cells as cells_mod, impact, load, nulltest, scorecard, stability
+from . import assign, capacity, cells as cells_mod, decision, impact, load, nulltest, scorecard, stability
 
 
 def run_all(config_path, null_runs=200):
@@ -25,16 +25,17 @@ def run_all(config_path, null_runs=200):
     load_ok = capacity.make_load_ok(current, demand, cap_per_ae, typical_cap, cfg)
 
     result = assign.propose_map(analysis, current, manager_of, largest, cfg, load_ok)
-    proposed = result["proposed"]
+    proposed = current                      # default: no rep moves this cycle
+    dec = decision.build(analysis, current, result, rows, cfg)
     return {
         "cfg": cfg, "tables": tables, "names": names, "seg_names": seg_names, "manager_of": manager_of,
         "current": current, "analysis": analysis, "raw_analysis": raw_analysis, "scorecard": rows,
-        "largest": largest, "result": result, "proposed": proposed,
+        "largest": largest, "result": result, "proposed": proposed, "decision": dec,
         "no_change": assign.no_change_cells(analysis, current, result, cfg),
         "violations_current": assign.check_constraints(current, manager_of, largest, cfg),
         "violations_proposed": assign.check_constraints(proposed, manager_of, largest, cfg),
         "alternatives": {s: scorecard.cost_alternatives(r) for s, r in rows.items() if r["status"] == "sunset_candidate"},
-        "impact": impact.impact_estimate(analysis, current, proposed, cfg),
+        "impact": dec["optional"][0]["impact"] if dec["optional"] else None,
         "sensitivity": impact.sensitivity_grid(tables, cfg, current, manager_of, largest, load_ok),
         "stability": stability.stability_check(tables, cfg, current, manager_of, largest, load_ok, analysis, result),
         "null": nulltest.null_test(tables, cfg, runs=null_runs),

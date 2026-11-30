@@ -79,3 +79,6 @@ Shrinkage k = 15. Labels 25 and 12. Bar 80 percent (90 percent inferred). Minimu
 - Evidence bar raised from 80 to 90 percent (95 percent for an AE with no history in the segment) after a permutation null test (entry 5).
 - Added: exchange step and outright drop in the assignment rule; a fourth alternative (reduce to two AEs); a null test.
 - Segment win-rate test compares with the rate the segment's source mix predicts (entry 8, after validation).
+
+## Amendments after the independent review (2026-11-30)
+- Amendment 1 (Fix 1): the default output is "no rep moves this cycle". The inferred tier (a rep-level record used to add an AE to a segment with no history) and the knock-on exchange were removed. Rep-level records are shown for context only and must hold after the rep's best cell is removed. New default: no rep moves, the segment-level action, a watch list with counter-evidence and the closed deals still needed, and an optional line for managers. The relocation rule stays as a check that asks whether any relocation satisfies every constraint on its own. Slot arithmetic is stated as dropped, added and unchanged.

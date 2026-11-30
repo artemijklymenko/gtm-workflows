@@ -104,7 +104,7 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True):
             "rep_tenure_months": tenure, "ramping": tenure < ev["new_rep_months"],
         }
 
-    reps = rep_index(closed, probs, groups, company_rate, k)
+    reps = rep_index(closed, probs, company_rate, k, ev["bar_probability"])
     segs = {}
     for s in seg_rate:
         ds = [d for d in closed if d["segment_id"] == s]
@@ -115,22 +115,36 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True):
             "k": k, "rep_index": reps, "pipeline_deals": created_scope, "first_amount": first_amt}
 
 
-def rep_index(closed, probs, groups, company_rate, k):
-    """Rep-level observed / expected wins across all segments, shrunk to 1, with a one-sided probability.
-    Used only as 'inferred' evidence for a move into a segment where the rep has no history."""
+def rep_index(closed, probs, company_rate, k, bar):
+    """Rep-level record across all segments: wins against the wins the deals' own segment and source predict.
+    Shown for context only; no recommendation rests on it. The check that matters is the second one:
+    the same record without the rep's best cell (the cell with the most wins above expectation).
+    'tail' is the exact chance that an average rep with these deals wins this many or more."""
     out = {}
-    by_rep = defaultdict(list)
+    by_rep = defaultdict(lambda: defaultdict(list))
     for d in closed:
-        by_rep[d["owner_ae_id"]].append(d)
-    for rep, ds in by_rep.items():
-        wins = sum(d["outcome"] == "won" for d in ds)
-        ps = [probs[d["deal_id"]] for d in ds]
-        exp = sum(ps)
-        pad = k * company_rate
-        z = stats.poisson_binomial_z(wins, ps)
-        out[rep] = {"closed": len(ds), "wins": wins, "expected": exp,
-                    "ratio": wins / exp if exp else None, "ratio_shrunk": (wins + pad) / (exp + pad),
-                    "p_better": stats.normal_cdf(z), "p_worse": 1 - stats.normal_cdf(z)}
+        by_rep[d["owner_ae_id"]][d["segment_id"]].append(d)
+    pad = k * company_rate
+    for rep, segs in by_rep.items():
+        per_seg = {}
+        for seg, ds in segs.items():
+            ps = [probs[d["deal_id"]] for d in ds]
+            per_seg[seg] = {"closed": len(ds), "wins": sum(d["outcome"] == "won" for d in ds), "probs": ps, "expected": sum(ps)}
+        best = max(per_seg, key=lambda s: per_seg[s]["wins"] - per_seg[s]["expected"])
+        all_ps = [p for v in per_seg.values() for p in v["probs"]]
+        wins = sum(v["wins"] for v in per_seg.values())
+        rest = [v for s, v in per_seg.items() if s != best]
+        ps_x = [p for v in rest for p in v["probs"]]
+        wins_x, exp_x = sum(v["wins"] for v in rest), sum(ps_x)
+        tail = stats.poisson_binomial_tail(wins, all_ps)
+        tail_x = stats.poisson_binomial_tail(wins_x, ps_x) if ps_x else 1.0
+        out[rep] = {"closed": sum(v["closed"] for v in per_seg.values()), "wins": wins, "expected": sum(all_ps),
+                    "ratio": wins / sum(all_ps) if all_ps else None,
+                    "ratio_shrunk": (wins + pad) / (sum(all_ps) + pad), "tail": tail,
+                    "best_segment": best, "best_wins": per_seg[best]["wins"], "best_closed": per_seg[best]["closed"],
+                    "best_expected": per_seg[best]["expected"],
+                    "wins_ex_best": wins_x, "expected_ex_best": exp_x, "closed_ex_best": sum(v["closed"] for v in rest),
+                    "tail_ex_best": tail_x, "holds_ex_best": tail <= 1 - bar and tail_x <= 1 - bar}
     return out
 
 

@@ -60,43 +60,24 @@ def drop_candidates(analysis, coverage, cfg):
 
 
 def add_candidates(analysis, coverage, segment, cfg):
-    """AEs not covering the segment that clear the bar, direct evidence first (cell history),
-    then inferred (rep-level index, higher bar). Each item is (kind, probability, rep_id, cell_or_none)."""
+    """AEs not covering the segment whose own cell there clears the bar (direct evidence only).
+    Each item is (probability, rep_id, cell), strongest first. A thin cell never appears."""
     ev = cfg["evidence"]
     out = []
     for ae in coverage:
         if segment in coverage[ae]:
             continue
         cell = analysis["cells"].get((ae, segment))
-        if cell and cell["closed"] >= ev["min_deals_for_move"]:
-            if cell["p_above"] >= ev["bar_probability"]:
-                out.append(("direct", cell["p_above"], ae, cell))
-            continue
-        ri = analysis["rep_index"].get(ae)
-        if ri and ri["closed"] >= ev["min_deals_for_move"] and ri["p_better"] >= ev["bar_probability_inferred"]:
-            out.append(("inferred", ri["p_better"], ae, cell))
-    return sorted(out, key=lambda x: (x[0] != "direct", -x[1]))
-
-
-def exchange_segment(analysis, proposed, weak_ae, strong_ae, segment, cfg):
-    """When the strong AE already covers the maximum number of segments, they hand one of their segments
-    to the weak AE. Pick the one where the strong AE's evidence is least favourable, that the weak AE does not
-    already cover, and where the weak AE's own cell is not a supported drop. None when no such segment exists."""
-    ev = cfg["evidence"]
-    options = []
-    for s2 in proposed[strong_ae] - {segment} - proposed[weak_ae]:
-        theirs = analysis["cells"].get((strong_ae, s2))
-        weak_cell = analysis["cells"].get((weak_ae, s2))
-        if weak_cell and weak_cell["closed"] >= ev["min_deals_for_move"] and weak_cell["p_below"] >= ev["bar_probability"]:
-            continue
-        options.append((theirs["p_above"] if theirs else 0.5, s2))
-    return min(options)[1] if options else None
+        if cell and cell["closed"] >= ev["min_deals_for_move"] and cell["p_above"] >= ev["bar_probability"]:
+            out.append((cell["p_above"], ae, cell))
+    return sorted(out, key=lambda x: -x[0])
 
 
 def propose_map(analysis, current, manager_of, largest, cfg, load_ok=None):
-    """Greedy rule, strongest drop first. For each supported drop: (1) try the best replacement that clears the bar;
-    (2) if that AE is full, let them hand a segment to the weak AE (an exchange); (3) if no replacement works,
-    drop outright only when the segment keeps its capacity. Returns the proposed map, moves, unresolved drops, a log."""
+    """The relocation rule, strongest drop first. It is NOT the default recommendation: the default is that no rep moves.
+    It answers one question: does any relocation satisfy every constraint on its own?
+    For each supported drop: (1) try the best direct-evidence replacement; (2) otherwise drop outright,
+    only when the segment keeps its capacity. Returns the map if applied, moves, unresolved drops, a log."""
     proposed = copy.deepcopy(current)
     moves, unresolved, log = [], [], []
     drops = drop_candidates(analysis, current, cfg)
@@ -110,29 +91,19 @@ def propose_map(analysis, current, manager_of, largest, cfg, load_ok=None):
     for cell in drops:
         ae, seg = cell["rep_id"], cell["segment_id"]
         cands = add_candidates(analysis, proposed, seg, cfg)
-        log.append(f"Step 2: {ae}/{seg}: {len(cands)} replacement(s) clear the bar: " +
-                   (", ".join(f"{a} ({k}, {p:.0%})" for k, p, a, _ in cands) or "none"))
+        log.append(f"Step 2: {ae}/{seg}: {len(cands)} replacement(s) with direct evidence clear the bar: " +
+                   (", ".join(f"{a} ({p:.0%})" for p, a, _ in cands) or "none"))
         done = False
-        for kind, prob, new_ae, new_cell in cands:
+        for prob, new_ae, new_cell in cands:
             trial = copy.deepcopy(proposed)
             trial[ae].discard(seg)
             trial[new_ae].add(seg)
-            handed = None
-            if len(trial[new_ae]) > cfg["constraints"]["max_segments_per_ae"]:
-                handed = exchange_segment(analysis, proposed, ae, new_ae, seg, cfg)
-                if handed is None:
-                    log.append(f"Step 3: {new_ae} into {seg}: AE is full and has nothing to hand over.")
-                    continue
-                trial[new_ae].discard(handed)
-                trial[ae].add(handed)
             if not valid(trial):
                 log.append(f"Step 3: {new_ae} into {seg} blocked: {check_constraints(trial, manager_of, largest, cfg) or 'change limit or load'}")
                 continue
             proposed = trial
-            moves.append({"segment_id": seg, "drop": cell, "add_ae": new_ae, "add_kind": kind,
-                          "add_probability": prob, "add_cell": new_cell, "handed_segment": handed})
-            log.append(f"Step 3: {ae} out of {seg}, {new_ae} in ({kind} evidence, P better {prob:.0%})" +
-                       (f"; {new_ae} hands {handed} to {ae} so both keep their segment counts." if handed else "."))
+            moves.append({"segment_id": seg, "drop": cell, "add_ae": new_ae, "add_probability": prob, "add_cell": new_cell})
+            log.append(f"Step 3: {ae} out of {seg}, {new_ae} in (direct evidence, P better {prob:.0%}).")
             done = True
             break
         if done:
@@ -141,8 +112,7 @@ def propose_map(analysis, current, manager_of, largest, cfg, load_ok=None):
         trial[ae].discard(seg)
         if valid(trial):
             proposed = trial
-            moves.append({"segment_id": seg, "drop": cell, "add_ae": None, "add_kind": None,
-                          "add_probability": None, "add_cell": None, "handed_segment": None})
+            moves.append({"segment_id": seg, "drop": cell, "add_ae": None, "add_probability": None, "add_cell": None})
             log.append(f"Step 4: {ae} leaves {seg} outright; the segment keeps enough capacity.")
         else:
             why = []
@@ -152,19 +122,16 @@ def propose_map(analysis, current, manager_of, largest, cfg, load_ok=None):
                 why.append("exceed the change limit")
             if load_ok is not None and not load_ok(trial):
                 why.append("overload the segment")
-            unresolved.append({"cell": cell, "reason": ("supported drop, but no replacement clears the bar and dropping outright would "
-                                                        + " and ".join(why)) if not cands else
-                               "supported drop, but the replacement was blocked by a constraint, the change limit or capacity"})
+            unresolved.append({"cell": cell, "reason": "no relocation satisfies the constraints on its own: " + " and ".join(why)})
             log.append(f"Step 4: {ae}/{seg} unchanged: no valid move ({', '.join(why)}).")
     return {"proposed": proposed, "moves": moves, "unresolved": unresolved, "log": log,
             "changes": slot_changes(current, proposed)}
 
 
 def no_change_cells(analysis, current, result, cfg):
-    """Every covered cell the model leaves alone, with the reason."""
+    """Every covered cell the rule leaves alone, with the reason."""
     ev = cfg["evidence"]
     moved = {(m["drop"]["rep_id"], m["segment_id"]) for m in result["moves"]}
-    moved |= {(m["add_ae"], m["handed_segment"]) for m in result["moves"] if m["handed_segment"]}
     unresolved = {(u["cell"]["rep_id"], u["cell"]["segment_id"]): u["reason"] for u in result["unresolved"]}
     out = []
     for (ae, s), c in sorted(analysis["cells"].items()):

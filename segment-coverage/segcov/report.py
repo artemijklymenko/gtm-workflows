@@ -21,6 +21,11 @@ def approx(x):
     return eur(round(x, -3))
 
 
+def cap(text):
+    """First letter in capitals."""
+    return text[:1].upper() + text[1:]
+
+
 def table(headers, rows):
     """Markdown table."""
     out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
@@ -130,11 +135,15 @@ def tables_md(res):
         L += ["", "Calls that change: " + "; ".join(f"{cell_label(res, k[0], k[1])} ({x} to {y})" for k, x, y in changes) + "."]
     L += ["", "Cost of the adjustment: the source factors are estimated company-wide (three sources, 401 deals), not per segment, "
           "because a segment-by-source split leaves cells of 1 to 5 deals.", ""]
-    L += ["## 3. Rep-level index (used only as inferred evidence)", ""]
-    L.append(table(["AE", "Closed", "Won", "Expected wins", "Observed / expected", "Shrunk", "P better", "P worse"],
-                   [[res["names"][r], v["closed"], v["wins"], f"{v['expected']:.1f}", f"{v['ratio']:.2f}", f"{v['ratio_shrunk']:.2f}",
-                     pct(v["p_better"], 0), pct(v["p_worse"], 0)] for r, v in sorted(a["rep_index"].items())]))
-    L += ["", "Expected wins use the segment rate and the source mix of each deal, so a rep is not credited for working inbound or an easy segment.", ""]
+    L += ["## 3. Rep-level record, and the same record without the rep's best cell", ""]
+    L.append(table(["AE", "Closed", "Won", "Expected wins", "Chance an average rep does this well", "Best cell", "Won / expected in that cell",
+                    "Without that cell: won / expected", "Chance an average rep does this well", "Holds without best cell"],
+                   [[res["names"][r], v["closed"], v["wins"], f"{v['expected']:.1f}", pct(v["tail"], 0), res["seg_names"][v["best_segment"]],
+                     f"{v['best_wins']} / {v['best_expected']:.1f}", f"{v['wins_ex_best']} / {v['expected_ex_best']:.1f}",
+                     pct(v["tail_ex_best"], 0), "yes" if v["holds_ex_best"] else "no"] for r, v in sorted(a["rep_index"].items())]))
+    L += ["", "Expected wins use the segment rate and the source mix of each deal. The best cell is the one with the most wins above expectation. "
+          "No recommendation rests on a rep-level record: it counts as evidence only if it still holds after the best cell is removed. "
+          "'Chance an average rep does this well' is the exact probability that a rep with these deals and average skill wins this many or more.", ""]
     L += ["## 4. Segment scorecard", ""]
     sc = res["scorecard"]
     L.append(table(["Segment", "Closed", "Won", "Win rate", "Rate its source mix predicts", "P below that", "Slots", "Deals created (share of slots)",
@@ -153,27 +162,30 @@ def tables_md(res):
                        [[x["option"], eur(x["bookings_forgone"]), x["slots_freed"],
                          eur(x["open_pipeline_to_wind_down"]) if x["open_pipeline_to_wind_down"] is not None else "-"] for x in alts]))
         L += ["", "Throughput is assumed proportional to the number of AEs, which is pessimistic where AEs have spare capacity.", ""]
-    L += ["## 5. Proposed coverage map", "", "Step log:", ""] + [f"- {x}" for x in res["result"]["log"]] + [""]
-    L.append(table(["Segment", "Current AEs", "Proposed AEs"],
-                   [[res["seg_names"][s], ", ".join(sorted(res["names"][ae] for ae in res["current"] if s in res["current"][ae])),
-                     ", ".join(sorted(res["names"][ae] for ae in res["proposed"] if s in res["proposed"][ae]))] for s in sorted(sc)]))
-    L += ["", f"Constraint violations, current map: {res['violations_current'] or 'none'}. Proposed map: {res['violations_proposed'] or 'none'}.", ""]
-    L += ["### No change: evidence too thin or not conclusive", ""]
+    L += ["## 5. Relocation rule (an option, not the recommendation)", "",
+          "The default is that no rep moves. The rule below only asks whether any relocation satisfies every constraint on its own. Step log:", ""]
+    L += [f"- {x}" for x in res["result"]["log"]] + [""]
+    L += [f"Relocations that satisfy every constraint: {len(res['result']['moves'])}. Constraint violations in the current map: {res['violations_current'] or 'none'}.", ""]
+    L += ["### Covered cells left as they are", ""]
     L.append(table(["AE", "Segment", "Closed", "Shrunk rate", "Reason"],
                    [[res["names"][x["cell"]["rep_id"]], res["seg_names"][x["cell"]["segment_id"]], x["cell"]["closed"],
                      pct(x["cell"]["shrunk_adj_rate"]), x["reason"]] for x in res["no_change"]]))
-    L += ["", "## 6. Expected impact", ""]
-    im = res["impact"]
-    L.append(table(["", "Current map", "Proposed map", "Difference: median (80% range)"],
-                   [["Expected wins", f"{im['point']['wins_current']:.1f}", f"{im['point']['wins_proposed']:.1f}",
-                     f"{im['wins_diff']['median']:+.1f} ({im['wins_diff']['lo']:+.1f} to {im['wins_diff']['hi']:+.1f})"],
-                    ["Expected bookings", eur(im["point"]["eur_current"]), eur(im["point"]["eur_proposed"]),
-                     f"{eur(im['eur_diff']['median'])} ({eur(im['eur_diff']['lo'])} to {eur(im['eur_diff']['hi'])})"]]))
-    L += ["", f"Share of {cfg['impact']['draws']:,} simulated draws in which the proposed map books more: {pct(im['p_positive'], 0)}. "
-          "Assumptions: next year's closed deals per segment equal the last twelve months (" +
-          ", ".join(f"{res['seg_names'][s]} {n}" for s, n in sorted(im["flow"].items())) +
-          "); deals split evenly among a segment's AEs; an AE with no history in a segment performs at the segment rate; no ramp loss; "
-          "average won deal size per segment unchanged. This is an estimate, not a promise.", ""]
+    L += ["", "## 6. Expected effect of the optional line", ""]
+    for o in res["decision"]["optional"]:
+        im, c = o["impact"], o["cell"]
+        L += [f"{cell_label(res, c['rep_id'], c['segment_id'])}: replaced by an AE who performs at the segment rate.", ""]
+        L.append(table(["", "Today", "After the change", "Difference: median (80% range)"],
+                       [["Expected wins", f"{im['point']['wins_current']:.1f}", f"{im['point']['wins_proposed']:.1f}",
+                         f"{im['wins_diff']['median']:+.1f} ({im['wins_diff']['lo']:+.1f} to {im['wins_diff']['hi']:+.1f})"],
+                        ["Expected bookings", eur(im["point"]["eur_current"]), eur(im["point"]["eur_proposed"]),
+                         f"{eur(im['eur_diff']['median'])} ({eur(im['eur_diff']['lo'])} to {eur(im['eur_diff']['hi'])})"]]))
+        L += ["", f"Share of {cfg['impact']['draws']:,} simulated draws in which bookings rise: {pct(im['p_positive'], 0)}. "
+              "Assumptions: next year's closed deals per segment equal the last twelve months (" +
+              ", ".join(f"{res['seg_names'][x]} {n}" for x, n in sorted(im["flow"].items())) +
+              "); deals split evenly among a segment's AEs; the replacement performs at the segment rate; no ramp loss; "
+              "average won deal size per segment unchanged. This is an estimate, not a promise.", ""]
+    if not res["decision"]["optional"]:
+        L += ["No cell is flagged on the removal side, so there is no optional line.", ""]
     L += ["## 7. Sensitivity", "", "Slot changes proposed when the shrinkage strength and the evidence bar move. "
           "The bar applies to direct evidence; the inferred bar moves with it, staying 5 points higher.", ""]
     sens = res["sensitivity"]
@@ -226,113 +238,100 @@ def tables_md(res):
     return "\n".join(L)
 
 
+def watch_rows(res):
+    """Rows of the watch table: the flagged cell, what it rests on, and the same person's other cells."""
+    rows = []
+    for w in res["decision"]["watch"]:
+        c = w["cell"]
+        others = "; ".join(f"{o['wins']} of {o['closed']} in {res['seg_names'][o['segment_id']]}" for o in w["other_cells"][:3]) or "none"
+        rows.append([cell_label(res, c["rep_id"], c["segment_id"]), f"{c['wins']} of {c['closed']}",
+                     f"{pct(c['shrunk_adj_rate'], 0)} against {pct(c['segment_rate'], 0)}", w["call"], pct(w["probability"], 0),
+                     others, f"{w['more_deals']} (about {w['quarters']} quarters)"])
+    return rows
+
+
+WATCH_HEADERS = ["Cell", "Won of closed", "Shrunk rate against segment", "Direction", "Probability", "Same person, other cells",
+                 "More closed deals before it can be judged"]
+
+
 def memo_md(res):
     """COVERAGE_MEMO.md: recommendation first."""
-    cfg, a, sc, im = res["cfg"], res["analysis"], res["scorecard"], res["impact"]
+    cfg, a, sc = res["cfg"], res["analysis"], res["scorecard"]
     ev = cfg["evidence"]
+    dec = res["decision"]
     lab = counts_by_label(res)
-    flagged = flagged_cells(res)
-    below = [c for c, k in flagged if k == "below"]
-    above = [c for c, k in flagged if k == "above"]
-    moves = res["result"]["moves"]
     cand = [s for s, r in sc.items() if r["status"] == "sunset_candidate"]
     cp = res["capacity"]
-    nl, st, sens = res["null"], res["stability"], res["sensitivity"]
+    nl, st = res["null"], res["stability"]
+    total = dec["slots_total"]
     L = ["# Segment coverage: decision memo", "",
          "For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months to 2026-11-30, new-business deals only. "
          "This is a planning model run on invented data. It shows how the call would be made, not a real result.", ""]
     L += ["## Recommendation", ""]
     n = 1
-    if moves:
-        for m in moves:
-            dc = m["drop"]
-            line = (f"{n}. **One exchange, run as a trial.** Take {res['names'][dc['rep_id']]} off {res['seg_names'][m['segment_id']]} "
-                    f"({dc['wins']} wins in {dc['closed']} closed deals; shrunk rate {pct(dc['shrunk_adj_rate'])} against a segment rate of {pct(dc['segment_rate'])}; "
-                    f"{pct(dc['p_below'], 0)} probability of being below the segment). ")
-            if m["add_ae"]:
-                ri = a["rep_index"][m["add_ae"]]
-                line += (f"Put {res['names'][m['add_ae']]} in. {res['names'][m['add_ae']]} has no history in that segment, so the case rests on overall results "
-                         f"({ri['wins']} wins against {ri['expected']:.1f} expected, {pct(m['add_probability'], 0)} probability of being better than average). ")
-                if m["handed_segment"]:
-                    line += (f"{res['names'][m['add_ae']]} already covers three segments, so {res['names'][dc['rep_id']]} takes over "
-                             f"{res['seg_names'][m['handed_segment']]} and both keep their segment counts. ")
-            line += f"{len(res['result']['changes'])} of {sum(len(v) for v in res['current'].values())} coverage slots change."
-            L.append(line)
-            n += 1
-    else:
-        L.append(f"{n}. **No change to the coverage map.** No cell clears the evidence bar with a valid replacement.")
-        n += 1
+    L.append(f"{n}. **No rep moves this cycle.** {len(dec['watch'])} rep-by-segment cells are flagged. They are leads to watch, not findings to act on. "
+             "An earlier version of this model proposed an exchange between two AEs; that exchange came from the rule structure and its constraints, not from the data.")
+    n += 1
     for s in cand:
         r = sc[s]
         alts = {x["option"]: x for x in res["alternatives"][s]}
         red = alts["Reduce to 2 AEs (the minimum for a kept segment)"]
         full = alts["Full sunset"]
         L.append(f"{n}. **Cut {res['seg_names'][s]} back, do not close it yet.** {r['wins']} win in {r['closed']} closed deals "
-                 f"({pct(r['win_rate'])} against {pct(r['mix_expected_rate'])} that its source mix predicts and {pct(a['company_rate'])} for the company, {pct(r['p_below_company'], 0)} probability of being below the predicted rate), "
-                 f"and {pct(r['bookings_ratio'], 0)} of company bookings per slot. Reduce from {r['slots']} AEs to 2 (forgoes about {approx(red['bookings_forgone'])} of observed bookings) and pause SDR outbound. "
+                 f"({pct(r['win_rate'])} against {pct(r['mix_expected_rate'])} that its source mix predicts, {pct(r['p_below_company'], 0)} probability of being below that rate). "
+                 f"Reduce from {r['slots']} AEs to 2 (forgoes about {approx(red['bookings_forgone'])} of observed bookings) and pause SDR outbound. "
                  f"A full sunset would forgo about {approx(full['bookings_forgone'])} and wind down about {approx(full['open_pipeline_to_wind_down'])} of open pipeline. Re-check after one more quarter.")
         n += 1
-    keep_n = len(res["no_change"])
-    L.append(f"{n}. **Keep everything else and re-check next quarter.** {keep_n} covered rep-by-segment cells are left as they are, "
-             f"{sum(1 for x in res['no_change'] if x['reason'].startswith('evidence too thin'))} of them because the evidence is thin. "
-             + ("Protect " + ", ".join(f"{cell_label(res, c['rep_id'], c['segment_id'])} ({c['wins']} of {c['closed']})" for c in above) +
-                ": the one cell that clears the bar on the upside. " if above else "")
-             + " ".join(f"{cell_label(res, u['cell']['rep_id'], u['cell']['segment_id'])} clears the bar as below the segment ({u['cell']['wins']} of {u['cell']['closed']}), "
-                        f"but {u['reason'].split(', but ')[-1]}, so it is left as it is." for u in res["result"]["unresolved"]))
+    L.append(f"{n}. **Watch list.** {len(dec['watch'])} flagged cells, each with the same person's other cells next to it and the closed deals still needed (table below). Judge them on new deals only.")
     n += 1
-    L.append(f"{n}. **No hire.** After the proposed map no segment is short by half an AE or more "
-             + ("(largest gap: " + max(((s, v) for s, v in cp['proposed'].items()), key=lambda kv: kv[1]['ae_gap'])[0].replace('_', ' ') + ")." if False else
-                f"(largest gap {max(v['ae_gap'] for v in cp['proposed'].values()):+.2f} AE). ") +
-             f"Spare capacity sits in {', '.join(res['seg_names'][s] for s, v in cp['proposed'].items() if v['status'] == 'spare') or 'no segment'}.")
-    n += 1
-    d = im["eur_diff"]
-    L.append(f"{n}. **Expected effect, honestly framed:** about {approx(d['median'])} a year in new-business bookings (80% range {approx(d['lo'])} to {approx(d['hi'])}). "
-             f"The range {'includes zero' if d['lo'] < 0 < d['hi'] else 'does not include zero'}. This is why the exchange is a trial.")
+    if dec["optional"]:
+        o = dec["optional"][0]
+        names = ", ".join(cell_label(res, x["cell"]["rep_id"], x["cell"]["segment_id"]) for x in dec["optional"])
+        L.append(f"{n}. **Optional, for managers:** {names} is the removal-side finding. Managers may choose a replacement from AEs with direct history in the segment; the model does not pick one. Caveats are in the optional section.")
+        n += 1
+    L.append(f"{n}. **No hire.** After the proposed map no segment is short by half an AE or more (largest gap {max(v['ae_gap'] for v in cp['proposed'].values()):+.2f} AE).")
+    L += ["", "## Watch list", "", table(WATCH_HEADERS, watch_rows(res)), "",
+          f"Probability: given a starting assumption worth {a['k']} average deals, the chance that the person's true rate is {'above or below'} the segment's other reps by any margin. It is not a statement about the person.", ""]
+    L += ["## Optional line for managers", ""]
+    for o in dec["optional"]:
+        c, im = o["cell"], o["impact"]
+        L.append(f"- {cell_label(res, c['rep_id'], c['segment_id'])}: {c['wins']} of {c['closed']}, {pct(o['watch']['probability'], 0)} probability of being below the segment. "
+                 f"Replaced by an average AE the expected change is {approx(im['eur_diff']['median'])} a year (80% range {approx(im['eur_diff']['lo'])} to {approx(im['eur_diff']['hi'])}). "
+                 + ("Replacement candidates with direct history: " + ", ".join(f"{res['names'][x['rep_id']]} ({x['wins']} of {x['closed']})" for x in o["candidates"]) + ". "
+                    if o["candidates"] else "No AE outside the segment has direct history there. ")
+                 + (f"A relocation that satisfies the constraints on its own: {res['names'][o['relocation']['add_ae']] if o['relocation']['add_ae'] else 'none needed'}. " if o["relocation"]
+                    else f"{cap(o['blocked'] or 'no relocation was tested')}."))
+    if not dec["optional"]:
+        L.append("- No removal-side finding.")
     L += ["", f"![Coverage](charts/coverage_current_vs_proposed.png)", ""]
     L += ["## Evidence", "",
           f"{len(a['closed'])} deals closed in the window, {sum(1 for d_ in a['closed'] if d_['outcome']=='won')} won ({pct(a['company_rate'])}). "
           f"Across {len(a['cells'])} rep-by-segment cells the median cell has {sorted(c['closed'] for c in a['cells'].values())[len(a['cells'])//2]} closed deals. "
           f"{lab['strong']} cells are strong (25 or more deals), {lab['moderate']} moderate, {lab['thin']} thin. "
-          "Every rate is pulled toward its segment's rate in proportion to how few deals it rests on, so a rep with 5 deals barely moves from the average.", "",
-          f"A move needs at least {ev['min_deals_for_move']} closed deals and {pct(ev['bar_probability'], 0)} probability of being better or worse than the segment "
-          f"({pct(ev['bar_probability_inferred'], 0)} when the AE has no history in the segment). {len(flagged)} cells clear the bar: "
-          + ", ".join(f"{cell_label(res, c['rep_id'], c['segment_id'])} ({k})" for c, k in flagged) + ".", "",
+          "Every rate is pulled toward its segment's rate in proportion to how few deals it rests on.", "",
+          f"A cell is flagged with at least {ev['min_deals_for_move']} closed deals and {pct(ev['bar_probability'], 0)} probability of being better or worse than the segment. "
+          f"{len(dec['watch'])} cells clear the bar.", "",
           f"**These are leads, not verdicts.** With owners shuffled at random, the same rule flags {nl['null_below_mean']:.1f} cells 'below' and {nl['null_above_mean']:.1f} 'above' on average, "
-          f"and flags at least one cell in {pct(nl['null_share_with_any_call'], 0)} of shuffles. Observed: {nl['observed_below']} below, {nl['observed_above']} above. "
-          "The data lean toward real differences but do not prove them.", "",
-          f"The Healthcare Mid-Market finding is different in kind: it rests on a whole segment ({sc['HC_MM']['closed'] if 'HC_MM' in sc else ''} deals), not one rep, "
-          "and it shows on win rate, bookings and share of deals created.", "",
-          "![Scorecard](charts/segment_scorecard.png)", "",
-          f"Logistics Enterprise has a low win rate too ({sc['LOG_ENT']['wins']} of {sc['LOG_ENT']['closed']}, against {pct(sc['LOG_ENT']['mix_expected_rate'])} that its cold-outbound-heavy mix predicts) and books {pct(sc['LOG_ENT']['bookings_ratio'], 0)} of the company figure per slot, "
-          "because deals are large. It stays on watch, not on the cut list. Field Services SMB and Retail Mid-Market book little per slot but win at or near the company rate; "
-          "they are small-deal or pipeline questions, not coverage questions.", ""]
+          f"and flags at least one cell in {pct(nl['null_share_with_any_call'], 0)} of shuffles. Observed: {nl['observed_below']} below, {nl['observed_above']} above.", "",
+          "A rep-level record is not evidence unless it holds without the rep's best cell. "
+          + " ".join(f"{res['names'][r]}: {v['wins']} wins against {v['expected']:.1f} expected overall, {v['wins_ex_best']} against {v['expected_ex_best']:.1f} without {res['seg_names'][v['best_segment']]} ({v['best_wins']} of {v['best_closed']} wins there)."
+                     for r, v in sorted(a["rep_index"].items()) if v["tail"] <= 1 - ev["bar_probability"]), "",
+          "![Scorecard](charts/segment_scorecard.png)", ""]
     L += ["## Risks", "",
-          f"- **Small samples.** The largest cell has {max(c['closed'] for c in a['cells'].values())} closed deals and the median cell {sorted(c['closed'] for c in a['cells'].values())[len(a['cells'])//2]}. Calls are shrunk and labelled, and still noisy (null test above).",
-          f"- **Replacement without history.** The exchange puts an AE into a segment they have not worked. Their overall record is the only evidence, and it assumes skill transfers between segments.",
-          f"- **Stability.** On the first three quarters the rule proposed {len(st['result']['changes'])} slot changes. "
-          + ("The exchange did not appear: the replacement's overall record did not clear the bar until the fourth quarter. " if st['moves']['only_full'] and not st['moves']['held'] else "")
-          + f"The sunset flag on {' and '.join(res['seg_names'][s] for s, v in st['status'].items() if v[0]=='sunset_candidate' and v[1]!='sunset_candidate') or 'no other segment'} on three quarters did not hold with the full year; Healthcare Mid-Market did.",
-          f"- **Sensitivity.** The exchange appears in {max(sens['counts'].values()) if sens['counts'] else 0} of {sens['settings']} tested settings of shrinkage and bar; in {sum(1 for r in sens['rows'] if not r['changes'])} of them nothing moves.",
-          "- **Deal mix and best accounts.** Wins are adjusted for source mix. Account quality is not adjusted: a rep handed better accounts looks better. `PERFORMANCE_TABLES.md` shows average deal size against the segment for each cell.",
-          "- **Pipeline generated** is pipeline in the cell, not pipeline the AE created; the data has no AE-sourced flag.",
-          "- **Cut short on purpose:** no optimisation solver, no machine learning, no account-level territory balancing.", ""]
+          f"- **Small samples.** The largest cell has {max(c['closed'] for c in a['cells'].values())} closed deals and the median cell {sorted(c['closed'] for c in a['cells'].values())[len(a['cells'])//2]}.",
+          "- **Deal mix and best accounts.** Wins are adjusted for source mix. Account quality is not adjusted.",
+          "- **Pipeline generated** is pipeline in the cell, not pipeline the AE created; the data has no AE-sourced flag.", ""]
     L += ["## What to re-check and when", "",
-          "- After the next quarter closes (end of February 2027): re-run with the new deals. Trial passes if the incoming AE's results in the new segment are at or above its segment rate and the outgoing AE's old-segment cell does not recover to above average.",
-          "- Cells with fewer than 12 closed deals become eligible once they reach 12. Do not act on them before.",
-          "- Healthcare Mid-Market: check wins, deals created and open pipeline after one more quarter. Full sunset only if win rate stays under the company rate with the same probability and bookings per slot stay under 60 percent.",
-          "- Capacity: re-read weekly open deals per AE. A segment short by half an AE for two quarters is the trigger for a hire in that segment.", ""]
-    L += ["## What changes in the CRM", ""]
-    for m in moves:
-        dc = m["drop"]
-        accts, opens = affected(res, dc["rep_id"], m["segment_id"])
-        L.append(f"- {res['seg_names'][m['segment_id']]}: {accts} accounts and {opens} open deals owned by {res['names'][dc['rep_id']]}. Open deals stay with the current owner until they close. "
-                 f"New accounts and new deals route to {res['names'][m['add_ae']] if m['add_ae'] else 'the remaining AEs'}. Existing customers stay with their CSM.")
-    L += ["- Update the segment coverage field on each AE record and the lead-routing rule for the affected segments.",
-          "- Quotas are not modelled here. Reset them by territory size after the managers agree the map.",
-          "- Review the map with both sales managers before anything is changed. Every slot change costs relationships and ramp time.", ""]
-    L += ["## Decisions needed", "",
-          "1. Run the exchange as a trial, or hold until the next quarter's data.",
-          "2. Cut Healthcare Mid-Market to two AEs and pause outbound, or wait one more quarter. Which AE leaves is a manager call; the data cannot separate them. The exchange hands this segment to one AE, so decide the two together.",
-          "3. Confirm the evidence bar (90 percent, 95 percent for an AE with no history) and the minimum of 12 deals.",
+          "- After the next quarter closes (end of February 2027): re-run with the new deals and read the watch list on the new deals only.",
+          "- Cells with fewer than 12 closed deals become eligible once they reach 12.",
+          "- Healthcare Mid-Market: check wins, deals created and open pipeline after one more quarter.", ""]
+    L += ["## What changes in the CRM", "",
+          "- Healthcare Mid-Market: one AE leaves the segment; managers pick which. Open deals stay with their current owner until they close.",
+          "- Update the segment coverage field and the lead-routing rule for the affected segment.",
+          "- Review with both sales managers before anything is changed.", ""]
+    L += ["## Open decisions", "",
+          "1. Which AE leaves Healthcare Mid-Market, and where the freed capacity goes.",
+          "2. Whether to act on the optional line at all.",
+          "3. The evidence bar and the minimum number of deals.",
           "", "Detail: `PERFORMANCE_TABLES.md`. Method: `DESIGN.md`.", ""]
     return "\n".join(L)

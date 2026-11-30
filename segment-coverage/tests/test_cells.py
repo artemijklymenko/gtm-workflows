@@ -83,3 +83,36 @@ def test_regression_headline_numbers_on_committed_data():
     assert (c["closed"], c["wins"]) == (23, 9)
     assert c["label"] == "moderate"
     assert a["segments"]["HC_MM"]["wins"] == 1
+
+
+def _rep_index_fixture(spread):
+    """One rep with 20 closed deals in two segments. All 9 wins in segment A when spread is False;
+    5 in A and 4 in B when spread is True. The other rep wins 1 of 10 in A and 2 of 10 in B."""
+    from fixtures import make_deal, history_for, rep
+    ds = []
+    for i in range(10):
+        ds.append(make_deal(f"A{i}", "R1", "A", "won" if i < (5 if spread else 9) else "lost"))
+        ds.append(make_deal(f"A2{i}", "R2", "A", "won" if i < 1 else "lost"))
+    for i in range(10):
+        ds.append(make_deal(f"B{i}", "R1", "B", "won" if spread and i < 4 else "lost"))
+        ds.append(make_deal(f"B2{i}", "R2", "B", "won" if i < 2 else "lost"))
+    t = {"deals": ds, "history": history_for(ds), "snapshots": [], "reps": [rep("R1", ["A", "B"]), rep("R2", ["A", "B"])],
+         "segments": [], "accounts": []}
+    return cells.analyse(t, CFG, k=15)["rep_index"]["R1"]
+
+
+def test_rep_level_evidence_must_hold_without_the_best_cell():
+    """A rep whose wins sit in one cell: the overall record looks good, and it does not hold once that cell is removed."""
+    ri = _rep_index_fixture(spread=False)
+    assert ri["best_segment"] == "A"
+    assert ri["tail"] < 0.10                       # overall: unlikely for an average rep
+    assert ri["wins_ex_best"] == 0 and ri["expected_ex_best"] > 0
+    assert ri["tail_ex_best"] > 0.10               # without the best cell: nothing
+    assert ri["holds_ex_best"] is False
+
+
+def test_excluding_the_best_cell_removes_only_that_cells_deals():
+    ri = _rep_index_fixture(spread=True)
+    assert (ri["closed"], ri["wins"]) == (20, 9)
+    assert (ri["closed_ex_best"], ri["wins_ex_best"]) == (10, 4)
+    assert ri["best_segment"] == "A"

@@ -62,3 +62,10 @@ def test_percentile_and_median():
 def test_prob_above_degenerate_posterior_does_not_divide_by_zero():
     assert stats.prob_above(0.0, 25.0, 0.0) == pytest.approx(0.5)
     assert stats.prob_above(0.0, 25.0, 0.1) == 0.0
+
+
+def test_poisson_binomial_tail_two_coins_hand_computed():
+    # coins 0.5 and 0.2: P(0)=0.4, P(1)=0.5, P(2)=0.1
+    assert stats.poisson_binomial_tail(1, [0.5, 0.2]) == pytest.approx(0.6)
+    assert stats.poisson_binomial_tail(2, [0.5, 0.2]) == pytest.approx(0.1)
+    assert stats.poisson_binomial_tail(0, [0.5, 0.2]) == pytest.approx(1.0)

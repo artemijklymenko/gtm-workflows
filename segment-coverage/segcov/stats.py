@@ -88,3 +88,16 @@ def poisson_binomial_z(wins, probs):
     if var <= 0:
         return 0.0
     return (wins - mean) / math.sqrt(var)
+
+
+def poisson_binomial_tail(wins, probs):
+    """Exact P(wins >= observed) when each deal wins independently with its own probability.
+    Built by adding one deal at a time to the distribution of the number of wins."""
+    dist = [1.0]
+    for p in probs:
+        new = [0.0] * (len(dist) + 1)
+        for i, x in enumerate(dist):
+            new[i] += x * (1 - p)
+            new[i + 1] += x * p
+        dist = new
+    return sum(dist[int(round(wins)):])

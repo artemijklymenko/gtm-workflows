@@ -54,3 +54,13 @@ This change was made after reading the key, so it is logged separately.
 
 ## 9. Write-up
 Added `README.md`. Checked every number in it against the final run (401 closed deals, 18 slots left alone, 75 tests, 3 recovered / 13 not enough evidence / 0 wrong, 9 of 12 sensitivity settings). Two sentences were corrected on that check: the exchange disappears in 3 settings, not only at the strictest, and the chart caption now says four slot changes between two AEs.
+
+## 10. Review fix 1: the default output is "no rep moves this cycle"
+Prompted by an independent review. Added `segcov/decision.py`; changed `assign.py`, `cells.py`, `impact.py`, `report.py`, `pipeline.py`.
+- Before: one exchange (4 slot changes between two AEs). It rested on a rep-level record: 16 wins against 10.2 expected, shown as "98 percent better than average", an unshrunk one-sided figure in a model whose point is shrinkage. 9 of the 16 wins were in one cell (Retail Mid-Market). Without that cell the record is 7 wins against 6.5 expected, which is average.
+- After: 0 dropped, 0 added, 20 slots unchanged for reps. The inferred tier and the exchange step were removed. The rep-level record stays in the tables as context, with the permanent check from the review: it counts only if it holds without the rep's best cell. Exact chance that an average rep with her deals wins 16 or more: 3 percent; wins 7 or more without Retail Mid-Market: 49 percent. No rep-level record holds without its best cell.
+- New default: no rep moves; the segment-level action; a watch list (3 flagged cells, each with the same person's other cells and the closed deals still needed, 12 more, about 3 quarters); an optional line for managers (2 removal-side findings; no relocation satisfies the constraints on its own: Krol would be left with one segment, Lambert's drop would overload Retail Mid-Market).
+- Slot arithmetic now reads "N dropped, N added, N unchanged" (segment action: 1 dropped, 1 added, 19 unchanged, where the added slot is the AE who leaves Healthcare Mid-Market taking another segment, chosen by managers).
+- The memo says in one sentence that the earlier exchange came from the rule structure and its constraints.
+- Tests: 75 to 80 (removed the exchange and inferred tests; added the best-cell check, the exact tail, watch list, slot arithmetic, deals needed, thin cells never on the watch list).
+- Numbers in this entry come from the run after the fix. The normal approximation is still in use at this point; entry 11 replaces it.

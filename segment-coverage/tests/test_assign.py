@@ -71,8 +71,7 @@ def test_slot_changes_and_limits():
 
 # ---- candidates ----
 def test_thin_cell_is_never_a_drop_or_add_candidate():
-    a = analysis([cell("R1", "A", 8, 0.001), cell("R2", "A", 8, 0.999, covers=False)],
-                 {"R2": {"closed": 8, "p_better": 0.5}})
+    a = analysis([cell("R1", "A", 8, 0.001), cell("R2", "A", 8, 0.999, covers=False)])
     c = cov(R1="AB", R2="BC")
     assert assign.drop_candidates(a, c, CFG) == []
     assert assign.add_candidates(a, c, "A", CFG) == []
@@ -85,11 +84,11 @@ def test_thin_cell_never_triggers_a_move_in_the_full_rule():
     assert res["moves"] == [] and res["changes"] == []
 
 
-def test_inferred_needs_higher_bar():
-    a = analysis([], {"R3": {"closed": 40, "p_better": 0.85}, "R4": {"closed": 40, "p_better": 0.95}})
+def test_only_direct_evidence_adds_an_ae_to_a_segment():
+    """A rep-level record, however good, never puts an AE into a segment where the AE has no cell with enough deals."""
+    a = analysis([], {"R4": {"closed": 40, "p_better": 0.99}})
     c = cov(R1="AB", R2="AB", R3="BC", R4="BC")
-    got = assign.add_candidates(a, c, "A", CFG)
-    assert [(k, ae) for k, _, ae, _ in got] == [("inferred", "R4")]
+    assert assign.add_candidates(a, c, "A", CFG) == []
 
 
 # ---- the greedy rule ----
@@ -98,17 +97,7 @@ def test_simple_swap_on_direct_evidence():
     c = cov(R1="ABC", R2="AB", R3="BC", R4="AC")
     res = assign.propose_map(a, c, MGR, set(), CFG)
     assert res["changes"] == [("drop", "R1", "A"), ("add", "R3", "A")]
-    assert res["moves"][0]["add_kind"] == "direct"
-
-
-def test_exchange_when_strong_ae_is_full():
-    a = analysis([cell("R1", "A", 20, 0.05)], {"R3": {"closed": 40, "p_better": 0.95}})
-    c = cov(R1="ABC", R2="ABD", R3="BCD", R4="AC")
-    res = assign.propose_map(a, c, MGR, set(), CFG)
-    assert res["proposed"]["R1"] == {"B", "C", "D"}
-    assert res["proposed"]["R3"] == {"A", "B", "C"}
-    assert res["moves"][0]["handed_segment"] == "D"
-    assert assign.check_constraints(res["proposed"], MGR, set(), CFG) == []
+    assert res["moves"][0]["add_ae"] == "R3"
 
 
 def test_change_limit_blocks_swap():
@@ -137,14 +126,6 @@ def test_no_change_list_gives_reasons():
     reasons = {(x["cell"]["rep_id"]): x["reason"] for x in out}
     assert reasons["R1"].startswith("evidence too thin")
     assert reasons["R2"].startswith("evidence not conclusive")
-
-
-def test_exchange_hands_over_cell_is_not_listed_as_no_change():
-    a = analysis([cell("R1", "A", 20, 0.05), cell("R3", "D", 15, 0.5)], {"R3": {"closed": 40, "p_better": 0.97}})
-    c = cov(R1="ABC", R2="ABD", R3="BCD", R4="AC")
-    res = assign.propose_map(a, c, MGR, set(), CFG)
-    left = {(x["cell"]["rep_id"], x["cell"]["segment_id"]) for x in assign.no_change_cells(a, c, res, CFG)}
-    assert ("R3", "D") not in left and ("R1", "A") not in left
 
 
 def test_unresolved_reason_names_the_blocker():
