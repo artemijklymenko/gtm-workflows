@@ -28,7 +28,7 @@ Verdicts: **found** (the reports show it, with numbers close to the planted ones
 | Quarter-end pushes landing 7 to 35 days after the next quarter starts | 84% (median 23 days); the rest land outside that range, not investigated | The planted quarter-end shift is 7 to 35 days |
 | Most pushes on one deal | 3 | At most 4 |
 
-What the reports showed: `PIPELINE_HEALTH.md` has the push counts, the clustering at quarter end and the win rate by push count. The match on win rate is close once expansion deals are left out. The first build included them and showed 24.3 percent for never-pushed deals and 7.0 percent for pushed ones. That is a change made after validation (CHANGELOG 12): expansion deals win far more often and are pushed less, so they blur the comparison.
+What the reports show: the appendix of `BACKTEST.md` (section "How dates move") has the push counts and the clustering at quarter end. The win rate by push count is no longer in a report; the table above is computed by this script. The match on win rate is close once expansion deals are left out. The first build included them and showed 24.3 percent for never-pushed deals and 7.0 percent for pushed ones. That is a change made after validation (CHANGELOG 12): expansion deals win far more often and are pushed less, so they blur the comparison.
 
 What the build could not see: the key separates a real slip (odds multiplied by 0.15) from a catch-up push by an over-optimistic rep (0.5). A snapshot shows only that the date moved, so the two cannot be told apart. The shift into the next quarter (median 23 days after it starts) is in the data but the build does not use it.
 
@@ -80,7 +80,7 @@ Not analysed. The key plants a win multiplier and a cycle multiplier for each re
 | All other segments | 15.8% | 15.8 percent |
 | First build's table (expansion deals included) | 10.0 percent on 30 resolved, level with Logistics Enterprise | - |
 
-The first build mixed expansion deals into the segment win rates. That hid the size of the gap and put Healthcare MM level with Logistics Enterprise instead of clearly last. Expansion deals win about half the time, so a segment with two or three of them looks better than it is. The tables now leave expansion deals out of the segment and push-count win rates (CHANGELOG 12). The forecast was not affected: segment is not a forecast input.
+The first build mixed expansion deals into the segment win rates. That hid the size of the gap and put Healthcare MM level with Logistics Enterprise instead of clearly last. Expansion deals win about half the time, so a segment with two or three of them looks better than it is. The tables here leave expansion deals out of the segment and push-count win rates (CHANGELOG 12); the same tables were later removed from the reports (CHANGELOG 15.7). The forecast was not affected: segment is not a forecast input.
 
 ## 6. Source effects
 

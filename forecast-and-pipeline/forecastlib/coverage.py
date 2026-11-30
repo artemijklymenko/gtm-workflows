@@ -1,4 +1,4 @@
-"""Pipeline coverage against remaining quota, stage conversion and time in stage by group."""
+"""Pipeline coverage against remaining quota, for the team or one rep."""
 
 from .forecast import deals_due_in_quarter
 from .loader import cutoff_ts

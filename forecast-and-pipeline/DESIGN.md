@@ -57,14 +57,14 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 | Deals created late in a stage they are already in | Very short first stages or stage times of zero days. Check minimum durations. |
 | Snapshot gaps | A deal open on both sides of a missing Monday. Check dates are weekly and deals do not vanish and reappear. |
 | Quota changes mid-year | Coverage jumps without a pipeline change. The data holds one quota per rep, so this build cannot see it. |
-| Tiny samples per rep | Wide gap between rep rate and team rate on a handful of deals. The guard falls back to team rate. |
+| Tiny samples per rep | Wide gap between rep rate and team rate on a handful of deals. Rates under 20 deals are marked small sample and drawn muted; no rep factor is applied. |
 | Open deals with a past close date | Expected date earlier than the snapshot date. Deals dated before the quarter began are stale: reported and left out of the forecast. Deals dated inside the quarter but already past are overdue: counted in the forecast and marked. |
 
 ## 6. What was cut and why
 
 - **Machine-learning model.** 100 or so deals per quarter and three finished quarters is too little data. The result could not be explained in a pipeline review.
 - **Deal-level win probability score.** Same reason. The flags give the manager a reason to look, which a score does not.
-- **Forecast by segment.** Segment samples per quarter are too small. Segment appears in the coverage and conversion reports only.
+- **Forecast by segment.** Segment samples per quarter are too small. Segment is not a forecast input and no segment view is built.
 - **Amount-weighted win rates.** Fewer deals per cell, noisier weights.
 - **Quota changes over time.** The data has no quota history.
 - **A per-rep close-date correction.** The idea: estimate how early each rep's deals close against the date entered, and shift that rep's open deals. What the data shows: one rep (R07) accounts for 14 of the 16 pull-in deals seen in 2025-Q4 (December only) to 2026-Q3, but two deals (EUR 332,880 and EUR 165,888) carry 78% of her EUR 635,394. Her rate (pulled-in deals among her deals open and dated after the quarter at any Monday) was 2 of 51 deals in 2025-Q4, 1 of 70 in Q1, 4 of 60 in Q2 and 7 of 56 in Q3, so it moved from 1.4% to 12.5% across quarters. A correction built on that would chase one rep's last quarter. What would make it defensible: deal counts per rep (at least the small-sample threshold of 20 pull-in deals), shrinkage toward the team rate, a euro cap per deal so two deals cannot set the rate, and more finished quarters (about eight). A team-level pull-in term is in the backtest instead, as a disclosed bias note.
