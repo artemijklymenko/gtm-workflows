@@ -25,7 +25,16 @@ def pct(x, _pos=None):
     return f"{x * 100:.0f}%"
 
 
+MAX_TITLE = 100
+
+
+def _check_title(title):
+    """Titles stay on one line: no wrapping, no truncation."""
+    assert len(title) <= MAX_TITLE and "\n" not in title, f"chart title too long ({len(title)}): {title}"
+
+
 def _frame(title, xlabel, ylabel, size=(8, 4.5)):
+    _check_title(title)
     fig, ax = plt.subplots(figsize=size, dpi=150)
     fig.suptitle(title, x=0.01, y=0.985, ha="left", va="top", fontsize=10.5, fontweight="bold")
     ax.set_xlabel(xlabel)
@@ -43,12 +52,22 @@ def _save(fig, path):
     plt.close(fig)
 
 
-def backtest_error_chart(by_week, path, title):
-    """Mean absolute % error by weeks to quarter end, three methods. `by_week` = {method: {week: mape}}."""
-    fig, ax = _frame(title, "Weeks to quarter end (13 = start of quarter, 1 = last week)", "Mean absolute error vs final bookings")
+def backtest_error_chart(rows, by_week, path, title):
+    """Mean absolute % error by weeks to quarter end. Thin lines: single quarters. Thick lines: the mean of the quarters.
+
+    `rows` are backtest rows (method, quarter, weeks_to_end, abs_pct_error). `by_week` = {method: {week: mean mape}}.
+    Each point on a thick line is the mean of one forecast per quarter, so of three forecasts for three quarters.
+    """
+    n_q = len({r["quarter"] for r in rows})
+    fig, ax = _frame(title, "Weeks to quarter end (13 = start of quarter, 1 = last week)\n"
+                     f"Thin lines: single quarters. Each point on a thick line is the mean of {n_q} forecasts, one per quarter.",
+                     "Absolute error vs final bookings")
     for method, (label, colour, style) in METHOD_STYLE.items():
+        for q in sorted({r["quarter"] for r in rows}):
+            pts = sorted(((r["weeks_to_end"], r["abs_pct_error"]) for r in rows if r["method"] == method and r["quarter"] == q), reverse=True)
+            ax.plot([w for w, _ in pts], [e for _, e in pts], style, color=colour, alpha=0.22, linewidth=0.9)
         weeks = sorted(by_week[method], reverse=True)
-        ax.plot(weeks, [by_week[method][w] for w in weeks], style, color=colour, label=label, linewidth=2)
+        ax.plot(weeks, [by_week[method][w] for w in weeks], style, color=colour, label=label + " (mean)", linewidth=2.2)
     ax.invert_xaxis()
     ax.set_xticks(range(13, 0, -1))
     ax.yaxis.set_major_formatter(FuncFormatter(pct))
@@ -67,18 +86,18 @@ def forecast_chart(items, quota, path, title, won, band=None):
     ys = list(range(len(items)))[::-1]
     if band:
         ax.axvspan(band[0], band[1], color=SKY, alpha=0.18, linewidth=0)
-        ax.text((band[0] + band[1]) / 2, len(items) - 0.35, "Scenario band, not a probability", ha="center", fontsize=8, color=BLUE)
+        ax.text(band[1], len(items) - 0.35, "Scenario band, not a probability", ha="right", fontsize=8, color=BLUE)
     for y, (label, expected) in zip(ys, items):
         ax.plot(expected, y, "o", color=BLUE if "Raw" not in label else GREY, markersize=9)
         ax.text(expected, y + 0.25, f"EUR {expected:,.0f}", ha="center", va="bottom", fontsize=8)
     ax.axvline(quota, color=VERMILLION, linestyle="--", linewidth=1.2)
     ax.text(quota, -0.5, " Quota", color=VERMILLION, fontsize=8, ha="left")
     ax.axvline(won, color=GREY, linestyle=":", linewidth=1.2)
-    ax.text(won, -0.85, " Closed won so far", color=GREY, fontsize=8, ha="left")
+    ax.text(won, -0.85, " Closed won so far", color=GREY, fontsize=8, ha="left", bbox=dict(facecolor="white", edgecolor="none", pad=1.0, alpha=0.85))
     ax.set_yticks(ys)
     ax.set_yticklabels([i[0] for i in items], fontsize=8)
-    ax.xaxis.set_major_formatter(FuncFormatter(eur))
-    ax.xaxis.set_major_locator(MaxNLocator(5))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _p=None: f"EUR {x / 1e6:.2f}M"))     # two decimals so no tick label is rounded onto a different value
+    ax.xaxis.set_major_locator(MaxNLocator(5, steps=[1, 2, 5, 10]))
     lo = min(quota, won, min(i[1] for i in items))
     hi = max(max(i[1] for i in items), quota)
     pad = (hi - lo) * 0.1
@@ -89,7 +108,7 @@ def forecast_chart(items, quota, path, title, won, band=None):
     _save(fig, path)
 
 
-def bias_components_chart(series, path, title, labels):
+def bias_components_chart(series, path, title, labels, note=""):
     """Grouped bars: mean signed error by component, one bar per method. series = {method: {component: share, "total": share}}."""
     comps = ["weighting", "ignored", "pull_in", "new", "total"]
     names = {"weighting": "Weighting of\ncounted deals", "ignored": "Categories\nnot counted", "pull_in": "Pull-ins\n(dated next quarter)",
@@ -109,6 +128,8 @@ def bias_components_chart(series, path, title, labels):
     ax.yaxis.set_major_formatter(FuncFormatter(pct))
     ax.set_ylim(min(-0.28, min(min(v[c] for c in comps) for v in series.values()) - 0.03), 0.08)
     ax.legend(frameon=False, fontsize=8, loc="upper right")
+    if note:
+        ax.text(0.01, 0.02, note, transform=ax.transAxes, fontsize=7.5, color=GREY)
     _save(fig, path)
 
 
@@ -136,6 +157,7 @@ def early_warning_chart(groups, base, small, path, title):
 
     groups = {scope: [(label, misses, deals_in_group, deals_in_scope)]}; base = {scope: base miss rate}.
     Bars resting on fewer than `small` deals are muted. Every bar carries its count ("19 of 20")."""
+    _check_title(title)
     fig, axes = plt.subplots(1, 2, figsize=(9, 4.4), dpi=150, sharey=True)
     fig.suptitle(title, x=0.01, y=0.985, ha="left", va="top", fontsize=10.5, fontweight="bold")
     colours = [BLUE, ORANGE, GREY]
@@ -143,7 +165,7 @@ def early_warning_chart(groups, base, small, path, title):
         for i, (label, miss, n, total) in enumerate(groups[scope]):
             muted = n < small
             ax.bar(i, miss / n if n else 0, color=colours[i], alpha=0.35 if muted else 1.0, hatch="//" if muted else None, width=0.62, edgecolor="white")
-            ax.text(i, (miss / n if n else 0) + 0.02, f"{miss} of {n}" + ("\nsmall sample" if muted else ""), ha="center", va="bottom", fontsize=8)
+            ax.text(i, (miss / n if n else 0) + 0.02, f"{miss} of {n}" + ("\nsmall sample" if muted else ""), ha="center", va="bottom", fontsize=8, bbox=dict(facecolor="white", edgecolor="none", pad=1.0, alpha=0.85))
         ax.axhline(base[scope], color=VERMILLION, linestyle="--", linewidth=1.2)
         ax.set_xticks(range(3))
         ax.set_xticklabels([f"{g[0]}\n({g[2] / g[3] * 100:.0f}% of deals)" for g in groups[scope]], fontsize=8)
@@ -158,41 +180,3 @@ def early_warning_chart(groups, base, small, path, title):
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(path)
     plt.close(fig)
-
-
-def push_rate_chart(by_weeks, path, title):
-    """Bars: share of in-quarter deals pushed in a week, by weeks to quarter end."""
-    fig, ax = _frame(title, "Weeks to quarter end (13 = start of quarter, 1 = last week)",
-                     "In-quarter deals pushed that week")
-    weeks = sorted(by_weeks, reverse=True)
-    ax.bar(range(len(weeks)), [by_weeks[w]["rate"] for w in weeks], color=BLUE, width=0.7)
-    ax.set_xticks(range(len(weeks)))
-    ax.set_xticklabels([str(w) for w in weeks])
-    ax.yaxis.set_major_formatter(FuncFormatter(pct))
-    _save(fig, path)
-
-
-def win_by_pushes_chart(rows, path, title):
-    """Bars: win rate of resolved deals by number of pushes. rows = [(label, rate, n)]."""
-    fig, ax = _frame(title, "Pushes before the deal closed (number of deals in brackets)", "Resolved deals that were won", size=(6.5, 4))
-    ax.bar(range(len(rows)), [r[1] for r in rows], color=BLUE, width=0.55)
-    ax.set_xticks(range(len(rows)))
-    ax.set_xticklabels([f"{r[0]}\n({r[2]})" for r in rows])
-    ax.yaxis.set_major_formatter(FuncFormatter(pct))
-    ax.set_ylim(0, max(r[1] for r in rows) * 1.25)
-    _save(fig, path)
-
-
-def coverage_chart(series, path, title, reference):
-    """Lines: pipeline coverage by weeks to quarter end, one per quarter. series = {label: {week: coverage}}."""
-    fig, ax = _frame(title, "Weeks to quarter end (13 = start of quarter)", "Open pipeline due this quarter / remaining quota (x)")
-    colours = [BLUE, ORANGE, VERMILLION]
-    for (label, pts), colour in zip(series.items(), colours):
-        weeks = sorted(pts, reverse=True)
-        ax.plot(weeks, [pts[w] for w in weeks], color=colour, linewidth=2, label=label)
-    ax.axhline(reference, color=GREY, linestyle="--", linewidth=1)
-    ax.text(13, reference + 0.15, f"{reference:.0f}x reference", color=GREY, fontsize=8)
-    ax.invert_xaxis()
-    ax.set_xticks(range(13, 0, -1))
-    ax.legend(frameon=False, fontsize=8)
-    _save(fig, path)

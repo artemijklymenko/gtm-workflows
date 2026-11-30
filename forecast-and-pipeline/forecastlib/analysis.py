@@ -92,7 +92,7 @@ def backtest_analysis(engine, quarters):
     """Backtest rows, summaries, and the bias decomposition."""
     rows = run_backtest(engine, quarters, METHODS)
     out = {"rows": rows, "all": summarize(rows), "by_quarter": {q: summarize(rows, {q}) for q in quarters},
-           "warm": summarize(rows, set(quarters[1:])), "actuals": {q: actual_bookings(engine.data.deals, q) for q in quarters}}
+           "actuals": {q: actual_bookings(engine.data.deals, q) for q in quarters}}
     out["components"] = bias_components(engine.data, engine, quarters, METHODS)
     out["pull_in_deals"] = pull_in_deals(engine.data, quarters)
     last = snapshots_in_quarter(engine.data, quarters[-1])[0]

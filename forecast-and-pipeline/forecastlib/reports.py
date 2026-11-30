@@ -54,8 +54,9 @@ def backtest_report(R, charts_dir):
     comp_series = {m: mean_parts(bt["components"], m) for m in ("team_cb", "team_all", "team_all_pullin")}
     charts.bias_components_chart(comp_series, f"{charts_dir}/bias_by_component.png",
                                  f"Method 3 runs {-mean_parts(bt['components'], 'team_all')['total'] * 100:.1f} points low; pull-ins alone are {-mean_parts(bt['components'], 'team_all')['pull_in'] * 100:.1f} points",
-                                 {"team_cb": "2. Commit + Best Case", "team_all": "3. Incl. Pipeline", "team_all_pullin": "4. Incl. Pipeline + pull-in term"})
-    charts.backtest_error_chart(by_week, f"{charts_dir}/backtest_error_by_week.png",
+                                 {"team_cb": "2. Commit + Best Case", "team_all": "3. Incl. Pipeline", "team_all_pullin": "4. Incl. Pipeline + pull-in term"},
+                                 note=f"Mean over {len(bt['rows']) // len(METHODS)} forecasts: every Monday of {len(cfg['_quarters'])} quarters")
+    charts.backtest_error_chart(bt["rows"], by_week, f"{charts_dir}/backtest_error_by_week.png",
                                 f"Error is under {p0(cfg['review']['mape_target'])} for all three methods only within {max(under) if under else 0} weeks of quarter end")
     q_names = [qname(q) for q in cfg["_quarters"]]
     sv = R["sensitivity"]

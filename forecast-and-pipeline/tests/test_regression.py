@@ -127,3 +127,19 @@ def test_validation_page_builds_with_the_key_numbers():
     text = validate.build()
     assert "111 of 401 (27.7%)" in text and "30 of 32 (94%)" in text and "3.6% (28 closed)" in text
     assert "\u2014" not in text
+
+
+def test_at_most_five_charts_and_every_chart_is_referenced(result):
+    _, out = result
+    pngs = sorted(p.name for p in (out / "charts").glob("*.png"))
+    assert len(pngs) <= 5
+    text = " ".join((out / n).read_text(encoding="utf-8") for n in ("REVIEW_PACK.md", "EXAMPLE_FAILURE.md", "CURRENT_QUARTER_CALL.md", "BACKTEST.md", "REP_RECORDS.md"))
+    for name in pngs:
+        assert f"charts/{name}" in text, f"{name} is not referenced by any report"
+
+
+def test_chart_titles_must_fit_on_one_line():
+    from forecastlib import charts
+    charts._check_title("A short finding")
+    with pytest.raises(AssertionError):
+        charts._check_title("x" * (charts.MAX_TITLE + 1))

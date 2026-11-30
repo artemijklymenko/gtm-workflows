@@ -164,3 +164,16 @@ After:
 - Hand-fixture tests added: median against mean for typical stage time (stays of 5, 6 and 100 days give 6, not 37); the pull-in rate uses only finished quarters (a Q2 pattern is ignored on 2026-04-06 and counted on 2026-07-06); weeks-to-go buckets for each of the 13 Mondays of a quarter, in both the coarse and the fine bucket sets; observation amount comes from the snapshot. The early-warning lead window is covered in `tests/test_warning.py` (15.4).
 - Choices moved into `config.yaml` (`review.mape_target`, `review.close_hit_share`, `review.pull_in_list`). Some presentation constants remain in code (for example the two largest deals named in a concentration sentence); the README claim is worded accordingly.
 - 93 tests pass (90 before the hand fixtures).
+
+### 15.9 Charts
+
+Before: the error chart drew three lines that looked like measured curves although each point is the mean of three forecasts; the forecast chart labelled its axis with ticks rounded to one decimal of a million, so the dots sat at positions that did not match their labels (a point labelled EUR 1,342,324 was drawn at about EUR 1.38M and the quota line sat near EUR 1.07M instead of EUR 1.10M); one early-warning label overlapped the base-rate line; three chart functions were unused.
+
+After:
+- Five charts, all referenced by a report: backtest error by weeks to go, forecast call, bias by component, early warning, commit by rep.
+- Backtest error chart: thin faint line per quarter plus a thick mean line, with the note "each point on a thick line is the mean of 3 forecasts, one per quarter" under the axis.
+- Forecast chart: ticks at two decimals of a million and a locator that picks round steps, so every tick label is the value at that position. Exact euros are printed on the dots. The scenario band is labelled "Scenario band, not a probability". No probability range is drawn anywhere.
+- Early-warning and commit-by-rep charts: counts on every bar ("19 of 20"), bars on fewer than 20 deals muted with hatching and marked "small sample". Bias chart notes that it is the mean of 39 forecasts.
+- One-line titles enforced in code (a title of more than 100 characters or with a line break raises an error) and by a test. A test checks that there are at most five charts and that every chart is referenced.
+- Unused chart functions removed (push rate, win rate by pushes, coverage). All five PNGs were opened after regeneration.
+- 95 tests pass.
