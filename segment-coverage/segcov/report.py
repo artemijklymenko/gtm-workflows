@@ -504,10 +504,12 @@ def judgment_call(res, act):
     lr, cl = act["loss_reasons"], act["company_loss_reasons"]
     tot_s, tot_c = sum(lr.values()), sum(cl.values())
     quarters = math.ceil(act["more_deals"] / act["deals_per_quarter"])
+    rb, sb = res.get("bar_choice"), res.get("segment_bar_choice")
+    bars_note = f" (rep level {bar_text(rb['bar'])}, segment level {bar_text(sb['bar'])})" if rb and sb else ""
     return (f"**JUDGMENT CALL, not a model finding.** What the rule says: {name} is {ppct(r['p_below_company'])} likely to be below its predicted rate, "
             f"under the {bar_text(cfg['sunset']['win_rate_probability'])} bar, so the model does not recommend cutting it from {act['from_aes']} AEs to {act['cut_to_aes']}. "
             f"What a VP could still decide: make that cut anyway. It is defensible because it is cheap and reversible, and an evidence bar should depend on what it costs to be wrong, "
-            f"while the model uses one bar for everything. Facts from the run: the {len(cover)} AEs who cover it won {cover_wins} of {cover_closed} closed deals; "
+            f"while the two bars are each set by a false-flag rule{bars_note} and neither rule weighs what a wrong call costs. Facts from the run: the {len(cover)} AEs who cover it won {cover_wins} of {cover_closed} closed deals; "
             + ("the segment's one win went to an AE who does not cover it; " if r["won_deals"] == 1 and n_off == 1 else f"{n_off} of the segment's {r['won_deals']} wins went to AEs who do not cover it; ") +
             f"deals created are {pct(r['deal_share'], 1)} of the total against {pct(r['slot_share'], 0)} of slots; "
             f"{act['open_deals']} open deals are worth about {approx(lo)} to {approx(hi)} weighted, and open deals finish with their owners. "
@@ -681,6 +683,15 @@ def memo_md(res):
         od.append(f"Which AE leaves {res['seg_names'][a_['segment_id']]}, and where the freed capacity goes.")
     for a_ in leads:
         od.append(f"Judgment call, made by a person and not by the model: whether to cut {res['seg_names'][a_['segment_id']]} to {a_['cut_to_aes']} AEs now, although it is under the segment bar, or wait for the new deals (see the recommendation).")
+    sbc_, rbc_ = res.get("segment_bar_choice"), res.get("bar_choice")
+    if leads and sbc_ and rbc_ and sbc_["target"] < rbc_["target"]:
+        alt = min((x for x in sbc_["rows"] if x["mean"] <= rbc_["target"]), key=lambda x: x["bar"], default=None)
+        if alt and alt["bar"] < sbc_["bar"]:
+            p_ = res["scorecard"][leads[0]["segment_id"]]["p_below_company"]
+            od.append(f"The segment false-flag target ({sbc_['target']} per run) is stricter than the rep target ({rbc_['target']}), although the segment step is the cheaper one to reverse. "
+                      f"The segment result depends on it: at a target of {rbc_['target']} the rule picks a {bar_text(alt['bar'])} bar ({alt['mean']:.2f} chance flags per run) "
+                      f"and {res['seg_names'][leads[0]['segment_id']]}, at {ppct(p_)}, would {'clear' if p_ >= alt['bar'] else 'not clear'} it. "
+                      f"The {bar_text(res["cfg"]["sunset"]["lead_probability"])} lead level is not calibrated. \"Cheap and reversible\" is a judgment; nothing in the data prices the reversal.")
     if dec["optional"]:
         od.append("Whether to act on the optional line at all.")
     od += ["The evidence bars (rep level and segment level, both set by a false-flag rule), the shrinkage strength and the leave-one-out comparator.",
