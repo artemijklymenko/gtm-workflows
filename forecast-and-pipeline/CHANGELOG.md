@@ -77,3 +77,7 @@ Everything above was committed before the answer key was opened. The three chang
 ## 13. Validation write-up
 - Added `validate.py`, which computes this build's side of every comparison and writes `VALIDATION.md`. The planted values are typed into the script from the answer key. Tests: 1 new, checking the file builds and carries the key numbers.
 - What it found that the reports had not said: R07 accounts for 70 percent of the euros won by deals that were not due in the quarter on its first Monday (EUR 595,438 of EUR 855,008). The key says R07's close dates are set late. That is the largest known source of the under-forecast, and the build reported the gap without tracing it to a rep. A per-rep date correction would be the next thing to build. It was not built here.
+
+## 14. README
+- Wrote `README.md`. Every number in it was checked against a run in this session. Two sentences were corrected after the check: "others closed 64 to 73 percent of Commit deals" was wrong (four reps did, others did not), and "no weighted method beat raw Commit" was wrong because method 2b (Pipeline deals added) scored 18.9 percent against 22.7.
+- The `BACKTEST.md` generator had two sentences that were true on the first run and false after the stalled multiplier changed (flags "catch about as many misses" as flagging every Best Case deal; a "6-week lead" label on 4-week numbers). Both are now computed from the numbers, or only written when true.

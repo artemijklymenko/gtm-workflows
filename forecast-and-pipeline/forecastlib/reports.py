@@ -170,7 +170,7 @@ def backtest_report(R, charts_dir):
          f"- Every weighted method under-forecasts (mean signed error {', '.join(p1(all_[m]['bias']) for m in ('team_cb', 'rep_cal', 'rep_cal_risk'))} for methods 2, 3a and 3). "
          f"The 80 percent range covered the actual in {p0(all_['team_cb']['coverage'])} of method 2 forecasts and {p0(all_['rep_cal_risk']['coverage'])} of method 3 forecasts. "
          "It allows for deal-by-deal chance and uncertainty in the win rates, but not for the bias, so it is too narrow and should be read that way.",
-         f"Raw Commit has a mean signed error of {p1(all_['raw_commit']['bias'])}; by quarter it is " + ", ".join(f"{qname(q)} {p1(bt['by_quarter'][q]['raw_commit']['bias'])}" for q in cfg["_quarters"]) + ".",
+         f"- Raw Commit has a mean signed error of {p1(all_['raw_commit']['bias'])}; by quarter it is " + ", ".join(f"{qname(q)} {p1(bt['by_quarter'][q]['raw_commit']['bias'])}" for q in cfg["_quarters"]) + ".",
          f"- Early warning: of {ew['failed']} forecast deals that missed their quarter, {lead['flagged']} carried a flag at some point ({p0(lead['flagged'] / lead['failed'])}). "
          f"At a 4-week lead the flags have precision {p0(ew['table'][2]['precision'])} and recall {p0(ew['table'][2]['recall'])}, against a miss rate of {p0(ew['table'][2]['prevalence'])} with no flags (lift {ew['table'][2]['lift']:.2f}).", "",
          "## Methods", "",
@@ -242,10 +242,13 @@ def backtest_report(R, charts_dir):
          f"- {lead['flagged']} of {lead['failed']} missed deals were flagged at some point, {lead['lead_4_plus']} of them at least 4 weeks before quarter end. "
          f"But {lead['by_weeks'].get(13, 0)} of those {lead['flagged']} were already flagged in week 13. The flags mostly describe deals that start the quarter stalled, "
          "pushed or owned by a rep with a poor record. They catch deterioration during the quarter much less often.",
-         f"- They are not sharp. Precision is {p0(ew['table'][2]['precision'])} against a miss rate of {p0(ew['table'][2]['prevalence'])} with no flags at a 6-week lead. "
+         f"- They are not sharp. Precision is {p0(ew['table'][2]['precision'])} against a miss rate of {p0(ew['table'][2]['prevalence'])} with no flags at a 4-week lead. "
          f"Most Best Case deals miss the quarter anyway, and within Best Case the flags add almost nothing (lift {ew['best_case_only']['lift']:.2f}). "
          f"Within Commit, where a miss is less usual, they help more (lift {ew['commit_only']['lift']:.2f}).",
-         "- Flagging every Best Case deal catches about as many misses as the flags do. The value of the flags is in ordering the Commit list, not in finding misses among Best Case.",
+         f"- Flagging every Best Case deal at a 4-week lead gives precision {p0(ew['baseline'][2]['precision'])} and recall {p0(ew['baseline'][2]['recall'])}; "
+         f"the flags give {p0(ew['table'][2]['precision'])} and {p0(ew['table'][2]['recall'])}. "
+         + ("The flags are more precise and miss more. " if ew['table'][2]['precision'] > ew['baseline'][2]['precision'] and ew['table'][2]['recall'] < ew['baseline'][2]['recall'] else "")
+         + ("Their value is in ordering the Commit list, not in finding misses among Best Case." if ew['commit_only']['lift'] > ew['best_case_only']['lift'] else ""),
          "- 'Missed' includes deals that closed a few days after quarter end. A slipped deal is not a lost deal.",
          "- Three quarters, one synthetic data set. Treat the figures as a check that the method works as designed, not as a benchmark.", "",
          "### Risk multipliers used by method 3 (as learned before the last quarter)", "",

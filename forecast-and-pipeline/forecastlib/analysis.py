@@ -120,7 +120,7 @@ def sensitivity(data, cfg, quarters):
         "prior strength 30 (prior counts more)": lambda c: c["forecast"].update(prior_strength=30),
         "push threshold 3 days": lambda c: c["push"].update(min_days=3),
         "push threshold 14 days": lambda c: c["push"].update(min_days=14),
-        "stalled multiplier 3.0": lambda c: c["stalled"].update(multiplier=3.0),
+        "stalled multiplier 2.0 (first build)": lambda c: c["stalled"].update(multiplier=2.0),
     }
     out = {}
     for name, change in variants.items():

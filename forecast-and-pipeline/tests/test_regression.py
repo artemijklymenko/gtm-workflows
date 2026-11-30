@@ -73,7 +73,7 @@ def test_reports_written_and_clean(result):
     for name in ("REVIEW_PACK.md", "BACKTEST.md", "PIPELINE_HEALTH.md"):
         text = (out / name).read_text(encoding="utf-8")
         assert len(text) > 2000
-        assert "—" not in text, f"em dash in {name}"
+        assert "\u2014" not in text, f"em dash in {name}"
         assert not re.search("[\U0001F300-\U0001FAFF☀-➿]", text), f"emoji in {name}"
         for img in re.findall(r"\]\((charts/[^)]+\.png)\)", text):
             assert (out / img).exists(), img
@@ -98,4 +98,4 @@ def test_validation_page_builds_with_the_key_numbers():
     import validate
     text = validate.build()
     assert "111 of 401 (27.7%)" in text and "30 of 32 (94%)" in text and "3.6% (28 closed)" in text
-    assert "—" not in text
+    assert "\u2014" not in text
