@@ -148,13 +148,52 @@ def generate_quotes(full=True):
     return quotes
 
 
+# Typed in on purpose (not read from the YAML), like the oracle's numbers.
+APPROVER_LABELS = {"sales_manager": "Sales Manager", "vp_sales": "VP Sales", "finance": "Finance"}
+
+
+def reason_problems(result):
+    """Structural check of the reasons in one engine result. Returns a list of problems (empty is fine).
+
+    The oracle does not write reasons, because that would copy the engine's wording code. Instead:
+    - each rule that asked for an approver has exactly one reason, in the order discount, term, payment terms;
+    - that reason names the label of the approver THAT rule asked for, and no other approver's label;
+    - when no rule asked for anyone, there is one reason and it says no approval is needed;
+    - a quote that stopped early still carries at least one reason per distinct failed check.
+    """
+    reasons = result["reasons"]
+    if result["rule_results"] is None:
+        if len(reasons) < max(1, len(result["checks_failed"])):
+            return [f"{len(reasons)} reasons for checks {result['checks_failed']}"]
+        return []
+    asked = [(rule, approver) for rule, approver in result["rule_results"].items() if approver != "none"]
+    if not asked:
+        return [] if len(reasons) == 1 and reasons[0].startswith("No approval needed: ") else [f"expected one no-approval reason, got {reasons}"]
+    if len(reasons) != len(asked):
+        return [f"{len(asked)} rules asked for approval but there are {len(reasons)} reasons"]
+    problems = []
+    for (rule, approver), reason in zip(asked, reasons):
+        named = {label for label in APPROVER_LABELS.values() if label in reason}
+        if named != {APPROVER_LABELS[approver]}:
+            problems.append(f"{rule} asked for {APPROVER_LABELS[approver]} but its reason names {sorted(named)}: {reason!r}")
+        start = {"discount": "Discount ", "term": None, "payment_terms": "Net "}[rule]
+        if start and not reason.startswith(start):
+            problems.append(f"{rule} reason is in the wrong place: {reason!r}")
+        if rule == "term" and "term" not in reason.lower():
+            problems.append(f"term reason is in the wrong place: {reason!r}")
+    return problems
+
+
 def different_fields(engine_result, oracle_result):
-    """Names of the result fields where the engine and the oracle disagree (reasons are not compared)."""
+    """Names of the result fields where the engine and the oracle disagree (reasons are checked apart)."""
     return [field for field in oracle_result if engine_result[field] != oracle_result[field]]
 
 
 def find_mismatches(quotes, policy):
-    """Route every quote through the engine and the oracle. Return (mismatches, outcome counts)."""
+    """Route every quote through the engine and the oracle. Return (mismatches, outcome counts).
+
+    A mismatch is a field the two disagree on, or a reason that fails the structural check.
+    """
     mismatches = []
     counts = {}
     for quote in quotes:
@@ -166,4 +205,8 @@ def find_mismatches(quotes, policy):
             mismatches.append({"quote_id": quote["quote_id"], "fields": different,
                                "engine": {field: engine[field] for field in different},
                                "oracle": {field: oracle[field] for field in different}})
+        problems = reason_problems(engine)
+        if problems:
+            mismatches.append({"quote_id": quote["quote_id"], "fields": ["reasons"],
+                               "engine": {"reasons": engine["reasons"]}, "oracle": {"reasons": problems}})
     return mismatches, counts
