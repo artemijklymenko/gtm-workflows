@@ -1,0 +1,51 @@
+# Every weight, threshold and band for the health score and the priority ranking.
+# Change a number here and run `python customer-health-and-solution-priority/run.py` again.
+
+as_of_month: "2026-11-01"      # latest month of health inputs
+as_of_date: "2026-11-30"
+
+health:
+  # Each component runs from bad (scores 0) to good (scores 100), straight line, capped.
+  components:
+    usage_share:   {weight: 0.25, bad: 0.35, good: 0.80}   # active seats / seats bought
+    usage_trend:   {weight: 0.20, bad: -15.0, good: 5.0}   # avg of last 3 monthly trend values, each capped
+    tickets:       {weight: 0.15, bad: 2.5,  good: 1.0}    # (recent avg + 1) / (earlier avg + 1)
+    invoice_late:  {weight: 0.10, bad: 20.0, good: 0.0}    # days late, latest month
+    exec_contact:  {weight: 0.15, bad: 180,  good: 30}     # days from last exec contact to month end
+    survey:        {weight: 0.15, bad: 4.0,  good: 9.0}    # 0-10, latest answer inside the age limit
+  trend_cap_pct: 15.0            # each monthly trend value is capped to +/- this before averaging
+  trend_months: 3
+  tickets_recent_months: 2
+  tickets_min_baseline_months: 3 # fewer earlier months than this: no ticket component
+  survey_max_age_months: 6       # an older answer is treated as missing
+  bands:
+    green_min: 70                # score >= 70 is green
+    amber_min: 55                # 55 to under 70 is amber, under 55 is red
+  silent_decline:
+    min_arr_eur: 50000
+    min_history_months: 6
+    recent_months: 3             # compared with the average of all earlier months
+    min_relative_drop: 0.12
+
+backtest:
+  event_lead_months: [1, 2, 3]
+  first_red_lookback_months: 6
+  flagged_bands: [amber, red]    # looser test: amber or red counts as "flagged"
+
+priority:
+  live_stages: [Open, Qualified, Committed, Built]   # Declined and Sold are out of the ranking
+  built_stages: [Built, Sold]                        # a solution with any request here counts as built
+  retention:
+    risk_weight: {red: 1.0, amber: 0.4, green: 0.0}
+    silent_decline_weight: 0.6   # silent decline counts at least this much
+  expansion:
+    healthy_weight: {green: 1.0, amber: 0.5, red: 0.0}
+  effort_exponent: 1.0           # impact / effort ** exponent
+  mix_weights: {retention: 0.5, expansion: 0.5}
+  recommend:
+    build_top_n: 5
+    decline_below_mix: 0.10
+
+heatmap:
+  top_by_arr: 20
+  max_rows: 45

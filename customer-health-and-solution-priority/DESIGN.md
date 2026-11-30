@@ -41,7 +41,7 @@ Each component is scaled to 0 (bad) to 100 (good) with a straight line between a
 
 Tickets are compared with the customer's own past, not with other customers, because a 700-seat customer always logs more tickets than a 20-seat one. The "+1" stops one extra ticket from a quiet customer looking like a spike. At least 3 earlier months are needed for a baseline.
 
-Bands: green at 65 and above, amber from 45 to under 65, red under 45. The cut points are set from the spread of scores (about one customer-month in six should be red), not from churn outcomes.
+Bands: green at 70 and above, amber from 55 to under 70, red under 55. The cut points are set from the spread of scores (about one customer-month in seven is red), not from churn outcomes.
 
 Missing data: a component with no data is left out and the remaining weights are rescaled to add up to 1. It is not filled with 50, because 50 would pull a good customer down and a bad one up. This covers the survey (only 4 months a year, only if answered), short histories (no ticket baseline, no trend) and a survey older than 6 months. Each score carries a confidence figure: the share of the weight that was available. A non-answer is not scored. It is shown, so a CSM sees "no survey".
 
@@ -85,7 +85,7 @@ Scores are whole numbers 1-5 and effort is one value per solution, so request-le
 A custom object "Solution request" linked to the company, with three score properties, stage and request date. On the company: health score, band, silent decline flag, top reasons, as-of month. A monthly job writes the company properties. Reports: at-risk companies by CSM, requests by solution with revenue, stage funnel.
 
 ## 10. Decisions for Artem to confirm
-- Component weights and the 65 / 45 band cut points.
+- Component weights and the 70 / 55 band cut points.
 - The silent decline rule: 50,000 EUR, 12% fall, 6 months of history.
 - Both lens formulas, risk and healthy weights, and dividing by effort.
 - Bubble size = revenue behind it; colour = share at risk.
