@@ -40,7 +40,8 @@ backtest:
 
 priority:
   live_stages: [Open, Qualified, Committed, Built]   # Declined and Sold are out of the ranking
-  built_stages: [Built, Sold]                        # a solution with any request here counts as built
+  min_built_requests: 2                              # a solution is released only with this many requests at stage Built; Sold never counts
+  have_it_stages: [Built, Sold]                      # a customer whose own request is here already has the solution
   retention:
     risk_weight: {red: 1.0, amber: 0.4, green: 0.0, too_new: 0.0}   # too new to score: no evidence of risk, so no retention weight
     silent_decline_weight: 0.6   # silent decline counts at least this much

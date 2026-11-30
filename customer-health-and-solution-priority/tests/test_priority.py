@@ -4,7 +4,8 @@ from health_priority import priority as pr
 
 CFG = {
     "live_stages": ["Open", "Qualified", "Committed", "Built"],
-    "built_stages": ["Built", "Sold"],
+    "min_built_requests": 2,
+    "have_it_stages": ["Built", "Sold"],
     "retention": {"risk_weight": {"red": 1.0, "amber": 0.4, "green": 0.0, "too_new": 0.0}, "silent_decline_weight": 0.6},
     "expansion": {"healthy_weight": {"green": 1.0, "amber": 0.5, "red": 0.0, "too_new": 0.5}},
     "effort_exponent": 1.0,
@@ -114,7 +115,7 @@ def test_mix_and_recommendation():
 
 def test_built_solution_is_sold_not_built_and_low_mix_is_declined():
     rows = [{"solution_id": "A", "name": "A", "effort": 1, "customers": 1, "requests": 1, "revenue_eur": 10.0,
-             "risk_share": 0.0, "stages": {"Built": 1, "Sold": 0}, "built": True, "mix": 0.5,
+             "risk_share": 0.0, "stages": {"Built": 2, "Sold": 0}, "built": True, "built_requests": 2, "have_it_customers": 1, "mix": 0.5,
              "retention_norm": 0.5, "expansion_norm": 0.5, "value_score": 4.0},
             {"solution_id": "B", "name": "B", "effort": 5, "customers": 1, "requests": 1, "revenue_eur": 10.0,
              "risk_share": 0.0, "stages": {"Built": 0, "Sold": 0}, "built": False, "mix": 0.05,
@@ -149,3 +150,46 @@ def test_too_new_customer_is_neither_at_risk_nor_called_healthy():
     s = pr.score_request(r, 100000, "too_new", False, CFG)
     assert s["retention"] == 0.0
     assert s["expansion"] == pytest.approx(100000 * 0.5 * math.sqrt(12) / 5 / 2)
+
+
+def reqs_at(*stages):
+    return [req(f"r{i}", f"C{i}", "S1", 3, 3, st, 2) for i, st in enumerate(stages)]
+
+
+def test_release_rule_sold_alone_never_counts():
+    assert pr.release_status(reqs_at("Sold", "Sold", "Sold"), CFG) == "not built"
+
+
+def test_release_rule_one_built_request_means_verify_and_two_means_released():
+    assert pr.release_status(reqs_at("Built", "Open"), CFG) == "verify"
+    assert pr.release_status(reqs_at("Built", "Sold", "Open"), CFG) == "verify"     # Sold does not add to Built
+    assert pr.release_status(reqs_at("Built", "Built", "Open"), CFG) == "released"
+    assert pr.release_status(reqs_at("Open", "Qualified"), CFG) == "not built"
+
+
+def test_release_rule_threshold_comes_from_config():
+    assert pr.release_status(reqs_at("Built", "Built"), dict(CFG, min_built_requests=3)) == "verify"
+
+
+def test_single_built_request_is_labelled_verify_not_sell_or_build():
+    rows = [{"solution_id": "A", "name": "A", "effort": 1, "customers": 3, "requests": 3, "revenue_eur": 10.0,
+             "risk_share": 0.0, "stages": {"Built": 1, "Sold": 0}, "built": False, "verify": True, "built_requests": 1,
+             "have_it_customers": 1, "mix": 0.9, "retention_norm": 0.9, "expansion_norm": 0.9, "value_score": 4.0}]
+    out = pr.recommend(rows, CFG)
+    assert out[0]["action"] == "Verify release status"
+
+
+def test_customer_whose_own_request_is_built_is_not_still_waiting():
+    reqs = [req("a", "C1", "S1", 4, 3, "Open", 2),
+            req("b", "C2", "S1", 5, 4, "Built", 2),          # C2 already has it
+            req("c", "C3", "S1", 3, 3, "Sold", 2),           # C3 already has it (signed order)
+            req("d", "C3", "S1", 3, 3, "Open", 2)]           # ...even though it also has an Open request
+    customers = {"C1": CUSTOMERS["C1"], "C2": CUSTOMERS["C2"], "C3": {"status": "active", "arr_current_eur": 30000.0}}
+    health = {c: {"band": "red", "silent_decline": False} for c in customers}
+    elig, excluded = pr.eligible_requests(reqs, customers, health, CFG)
+    assert [r["request_id"] for r in elig] == ["a"]
+    assert excluded["already has it"] == 3
+    row = pr.rollup(reqs, customers, health, SOLUTIONS, CFG)[0]
+    assert row["customers"] == 1 and row["revenue_eur"] == 100000.0          # only C1 is still waiting
+    assert row["have_it_customers"] == 2 and row["have_it_revenue_eur"] == 80000.0
+    assert row["retention_score"] == pytest.approx(100000 * 1.0 * 0.8 / 2)   # C2 and C3 add nothing

@@ -44,12 +44,14 @@ def test_backtest_headlines(R):
 
 def test_priority_headlines(R):
     rows = {r["solution_id"]: r for r in R["rollup"]}
-    assert len(R["eligible"]) == 183
-    assert rows["S01"]["revenue_eur"] == 2585525.0 and rows["S01"]["customers"] == 27
-    assert max(rows.values(), key=lambda r: r["retention_score"])["solution_id"] == "S03"
+    assert len(R["eligible"]) == 170
+    assert rows["S01"]["revenue_eur"] == 2570859.0 and rows["S01"]["customers"] == 26 and rows["S01"]["have_it_customers"] == 2
+    assert max(rows.values(), key=lambda r: r["retention_score"])["solution_id"] == "S11"
     assert max(rows.values(), key=lambda r: r["expansion_score"])["solution_id"] == "S01"
     assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Build now"} == {"S11", "S08", "S02", "S06", "S15"}
     assert rows["S09"]["action"] == "Backlog"
+    assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Sell what is already built"} == {"S03", "S04"}
+    assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Verify release status"} == {"S01", "S05", "S07", "S10"}
 
 
 def test_revenue_not_additive_in_real_data(R):

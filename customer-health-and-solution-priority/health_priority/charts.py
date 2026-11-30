@@ -123,7 +123,7 @@ def bubble_chart(rows, path):
     for r in rows:
         x, y = r["effort"] + off[r["solution_id"]], r["value_score"]
         ax.scatter(x, y, s=60 + 1100 * r["revenue_eur"] / max_rev, c=[cmap(0.15 + 0.85 * norm(r["risk_share"]))],
-                   marker="s" if r["built"] else "o", edgecolors="#333333", linewidths=0.8, zorder=3)
+                   marker="s" if r["built"] else ("D" if r.get("verify") else "o"), edgecolors="#333333", linewidths=0.8, zorder=3)
         ax.text(x, y, r["solution_id"], ha="center", va="center", fontsize=7, zorder=4)
     key = sorted(rows, key=lambda r: r["solution_id"])
     ax.text(5.55, 5.1, "Key (customers asking)", fontsize=7.5, fontweight="bold", va="top")
@@ -143,7 +143,8 @@ def bubble_chart(rows, path):
     cb.set_label("Share of the revenue behind the solution that is at risk")
     cb.ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     handles = [Line2D([], [], marker="o", ls="", mfc="white", mec="#333333", label="Not built yet"),
-               Line2D([], [], marker="s", ls="", mfc="white", mec="#333333", label="Already built (at least one request Built or Sold)")]
+               Line2D([], [], marker="s", ls="", mfc="white", mec="#333333", label="Released (2 or more requests at Built)"),
+               Line2D([], [], marker="D", ls="", mfc="white", mec="#333333", label="Verify release status (1 request at Built)")]
     for rev in (500_000, 1_500_000, 2_500_000):
         handles.append(Line2D([], [], marker="o", ls="", mfc="#dddddd", mec="#333333",
                               markersize=(60 + 1100 * rev / max_rev) ** 0.5 * 1.128, label=f"Revenue behind it: {style.eur(rev)}"))

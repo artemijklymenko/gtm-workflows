@@ -31,14 +31,27 @@ def score_request(req, arr, band, silent, cfg):
     return {"retention": retention, "expansion": expansion}
 
 
+def have_it_pairs(requests, customers, cfg):
+    """(customer, solution) pairs where the customer's own request is already Built or Sold. Churned customers are ignored."""
+    return {(r["customer_id"], r["solution_id"]) for r in requests
+            if r["stage"] in cfg["have_it_stages"] and customers[r["customer_id"]]["status"] != "churned"}
+
+
 def eligible_requests(requests, customers, health_now, cfg):
-    """Live requests from customers that have not churned. Returns (eligible, excluded_counts)."""
+    """Requests that still count as demand. Returns (eligible, excluded_counts).
+
+    Left out: customers that churned, stages that are not live (Declined, Sold), and any customer that
+    already has the solution (its own request is Built or Sold). Those customers are not still waiting.
+    """
     live = set(cfg["live_stages"])
+    have = have_it_pairs(requests, customers, cfg)
     out, excluded = [], Counter()
     for r in requests:
         c = customers[r["customer_id"]]
         if c["status"] == "churned":
             excluded["churned customer"] += 1
+        elif (r["customer_id"], r["solution_id"]) in have:
+            excluded["already has it"] += 1
         elif r["stage"] not in live:
             excluded["stage " + r["stage"]] += 1
         else:
@@ -46,9 +59,16 @@ def eligible_requests(requests, customers, health_now, cfg):
     return out, excluded
 
 
-def solution_is_built(requests_for_solution, cfg):
-    """A solution counts as built when any request for it is Built or Sold."""
-    return any(r["stage"] in cfg["built_stages"] for r in requests_for_solution)
+def release_status(requests_for_solution, cfg):
+    """'released', 'verify' or 'not built' for one solution, from the stages of all its requests.
+
+    Only requests at stage Built count. Sold (a signed order) never counts: an order does not mean it shipped.
+    At least min_built_requests Built requests: released. Exactly one: verify release status. None: not built.
+    """
+    built = sum(1 for r in requests_for_solution if r["stage"] == "Built")
+    if built >= cfg["min_built_requests"]:
+        return "released"
+    return "verify" if built >= 1 else "not built"
 
 
 def dedupe_customer_solution(reqs):
@@ -65,6 +85,7 @@ def dedupe_customer_solution(reqs):
 def rollup(requests, customers, health_now, solutions, cfg):
     """One row per solution with revenue counted once per customer per solution."""
     eligible, _ = eligible_requests(requests, customers, health_now, cfg)
+    have = have_it_pairs(requests, customers, cfg)
     by_sol_all = defaultdict(list)
     for r in requests:
         by_sol_all[r["solution_id"]].append(r)
@@ -75,6 +96,7 @@ def rollup(requests, customers, health_now, solutions, cfg):
     for sid, sol in solutions.items():
         reqs = by_sol.get(sid, [])
         uniq = dedupe_customer_solution(reqs)
+        have_ids = {cid for (cid, s2) in have if s2 == sid}
         retention = expansion = arr_total = arr_risk = value_w = 0.0
         for r in uniq:
             c = customers[r["customer_id"]]
@@ -97,7 +119,12 @@ def rollup(requests, customers, health_now, solutions, cfg):
             "value_score": value_w / arr_total if arr_total else 0.0,
             "retention_score": retention, "expansion_score": expansion,
             "stages": {s: sum(1 for r in by_sol_all.get(sid, []) if r["stage"] == s) for s in STAGES},
-            "built": solution_is_built(by_sol_all.get(sid, []), cfg),
+            "release": release_status(by_sol_all.get(sid, []), cfg),
+            "built": release_status(by_sol_all.get(sid, []), cfg) == "released",
+            "verify": release_status(by_sol_all.get(sid, []), cfg) == "verify",
+            "built_requests": sum(1 for r in by_sol_all.get(sid, []) if r["stage"] == "Built"),
+            "have_it_customers": len(have_ids),
+            "have_it_revenue_eur": sum(customers[c]["arr_current_eur"] for c in have_ids),
         })
     return rows
 
@@ -120,16 +147,21 @@ def _eur(v):
 
 def recommend(rows, cfg):
     """Add action and one-line reason. Sorted: built solutions to sell, then build now, backlog, decline."""
-    rec = cfg["recommend"]
-    unbuilt = sorted((r for r in rows if not r["built"]), key=lambda r: -r["mix"])
+    rec = dict(cfg["recommend"], min_built_requests=cfg["min_built_requests"])
+    unbuilt = sorted((r for r in rows if not r["built"] and not r.get("verify")), key=lambda r: -r["mix"])
     eligible = [r for r in unbuilt if r["mix"] >= rec["decline_below_mix"] and r["value_score"] >= rec["min_value_score"]]
     top = {r["solution_id"] for r in eligible[:rec["build_top_n"]]}
     for r in rows:
         live = r["requests"]
         if r["built"]:
             r["action"] = "Sell what is already built"
-            r["reason"] = (f"Already built for {r['stages']['Built'] + r['stages']['Sold']} request(s); "
-                           f"{r['customers']} customer(s) with {_eur(r['revenue_eur'])} are still waiting.")
+            r["reason"] = (f"Released: {r['built_requests']} requests at Built. {r['customers']} customer(s) with {_eur(r['revenue_eur'])} "
+                           f"are still waiting; {r['have_it_customers']} already have it.")
+        elif r.get("verify"):
+            r["action"] = "Verify release status"
+            r["reason"] = (f"Only {r['built_requests']} request at Built (the rule needs {rec['min_built_requests']}), so it may not have shipped. "
+                           f"Confirm with product before selling it or building it. {r['customers']} customer(s) with {_eur(r['revenue_eur'])} "
+                           f"are waiting; {r['have_it_customers']} already have it.")
         elif r["mix"] < rec["decline_below_mix"]:
             r["action"] = "Decline"
             r["reason"] = (f"Thin demand: {r['customers']} customer(s), {_eur(r['revenue_eur'])} behind it, "
@@ -146,7 +178,7 @@ def recommend(rows, cfg):
         else:
             r["action"] = "Backlog"
             r["reason"] = f"{live} live request(s), mix {r['mix']:.2f} of the best; not in the top {rec['build_top_n']}."
-    order = {"Build now": 0, "Sell what is already built": 1, "Backlog": 2, "Decline": 3}
+    order = {"Build now": 0, "Sell what is already built": 1, "Verify release status": 2, "Backlog": 3, "Decline": 4}
     rows.sort(key=lambda r: (order[r["action"]], -r["mix"]))
     return rows
 

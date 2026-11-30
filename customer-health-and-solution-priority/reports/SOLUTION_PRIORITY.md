@@ -4,30 +4,33 @@ As of 2026-11-30. Synthetic data for a fictional company (Nethbrook). Generated 
 
 ## Recommendation
 
-| Action | Solution | Effort | Customers | Revenue behind it | At risk | Mix | Why |
-|---|---|---|---|---|---|---|---|
-| Build now | S11 Offline mobile mode | 4 | 9 | EUR 565,677 | 18% | 0.47 | EUR 565,677 behind it, 18% at risk; strongest on the retention lens at effort 4. |
-| Build now | S08 Shift swap marketplace | 3 | 9 | EUR 1,256,618 | 4% | 0.32 | EUR 1,256,618 behind it, 4% at risk; strongest on the retention lens at effort 3. |
-| Build now | S02 Route optimisation | 5 | 24 | EUR 1,180,383 | 5% | 0.31 | EUR 1,180,383 behind it, 5% at risk; strongest on the retention lens at effort 5. |
-| Build now | S06 Overtime and labour-law alerts | 3 | 14 | EUR 1,368,167 | 0% | 0.18 | EUR 1,368,167 behind it, 0% at risk; strongest on the expansion lens at effort 3. |
-| Build now | S15 ERP connector | 5 | 3 | EUR 268,368 | 0% | 0.12 | EUR 268,368 behind it, 0% at risk; strongest on the retention lens at effort 5. |
-| Sell what is already built | S03 Customer SMS notifications | 2 | 15 | EUR 1,223,166 | 5% | 0.69 | Already built for 8 request(s); 15 customer(s) with EUR 1,223,166 are still waiting. |
-| Sell what is already built | S01 Payroll export | 2 | 27 | EUR 2,585,525 | 0% | 0.64 | Already built for 2 request(s); 27 customer(s) with EUR 2,585,525 are still waiting. |
-| Sell what is already built | S04 Single sign-on | 2 | 14 | EUR 1,495,076 | 4% | 0.60 | Already built for 6 request(s); 14 customer(s) with EUR 1,495,076 are still waiting. |
-| Sell what is already built | S07 Skills and certification tracking | 3 | 13 | EUR 1,086,458 | 6% | 0.34 | Already built for 1 request(s); 13 customer(s) with EUR 1,086,458 are still waiting. |
-| Sell what is already built | S05 Custom report builder | 3 | 11 | EUR 1,994,871 | 0% | 0.21 | Already built for 1 request(s); 11 customer(s) with EUR 1,994,871 are still waiting. |
-| Sell what is already built | S10 Multi-language mobile app | 3 | 10 | EUR 405,541 | 8% | 0.18 | Already built for 1 request(s); 10 customer(s) with EUR 405,541 are still waiting. |
-| Backlog | S09 Custom branding themes | 1 | 10 | EUR 443,180 | 3% | 0.18 | Low value (score 2.0 of 5, floor 2.5); 10 customer(s) ask but the ranking is driven by low effort. Only with spare capacity. |
-| Decline | S12 Fleet telematics integration | 4 | 2 | EUR 339,888 | 0% | 0.04 | Thin demand: 2 customer(s), EUR 339,888 behind it, effort 4; scores 0.04 of the best solution. |
-| Decline | S13 Time-off calendar sync | 2 | 2 | EUR 182,596 | 0% | 0.01 | Thin demand: 2 customer(s), EUR 182,596 behind it, effort 2; scores 0.01 of the best solution. |
-| Decline | S14 Customer self-service booking portal | 4 | 4 | EUR 49,476 | 0% | 0.00 | Thin demand: 4 customer(s), EUR 49,476 behind it, effort 4; scores 0.00 of the best solution. |
+| Action | Solution | Effort | Customers still waiting | Already have it | Revenue behind it (waiting) | At risk | Mix | Why |
+|---|---|---|---|---|---|---|---|---|
+| Build now | S11 Offline mobile mode | 4 | 9 | 0 | EUR 565,677 | 18% | 0.53 | EUR 565,677 behind it, 18% at risk; strongest on the retention lens at effort 4. |
+| Build now | S08 Shift swap marketplace | 3 | 9 | 0 | EUR 1,256,618 | 4% | 0.35 | EUR 1,256,618 behind it, 4% at risk; strongest on the retention lens at effort 3. |
+| Build now | S02 Route optimisation | 5 | 24 | 0 | EUR 1,180,383 | 5% | 0.35 | EUR 1,180,383 behind it, 5% at risk; strongest on the retention lens at effort 5. |
+| Build now | S06 Overtime and labour-law alerts | 3 | 14 | 0 | EUR 1,368,167 | 0% | 0.18 | EUR 1,368,167 behind it, 0% at risk; strongest on the expansion lens at effort 3. |
+| Build now | S15 ERP connector | 5 | 3 | 0 | EUR 268,368 | 0% | 0.14 | EUR 268,368 behind it, 0% at risk; strongest on the retention lens at effort 5. |
+| Sell what is already built | S03 Customer SMS notifications | 2 | 11 | 6 | EUR 1,089,598 | 4% | 0.60 | Released: 5 requests at Built. 11 customer(s) with EUR 1,089,598 are still waiting; 6 already have it. |
+| Sell what is already built | S04 Single sign-on | 2 | 10 | 4 | EUR 1,111,698 | 5% | 0.58 | Released: 4 requests at Built. 10 customer(s) with EUR 1,111,698 are still waiting; 4 already have it. |
+| Verify release status | S01 Payroll export | 2 | 26 | 2 | EUR 2,570,859 | 0% | 0.66 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 26 customer(s) with EUR 2,570,859 are waiting; 2 already have it. |
+| Verify release status | S07 Skills and certification tracking | 3 | 12 | 1 | EUR 1,071,792 | 7% | 0.38 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 12 customer(s) with EUR 1,071,792 are waiting; 1 already have it. |
+| Verify release status | S10 Multi-language mobile app | 3 | 9 | 1 | EUR 395,595 | 8% | 0.20 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 9 customer(s) with EUR 395,595 are waiting; 1 already have it. |
+| Verify release status | S05 Custom report builder | 3 | 10 | 1 | EUR 1,707,986 | 0% | 0.17 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 10 customer(s) with EUR 1,707,986 are waiting; 1 already have it. |
+| Backlog | S09 Custom branding themes | 1 | 10 | 0 | EUR 443,180 | 3% | 0.19 | Low value (score 2.0 of 5, floor 2.5); 10 customer(s) ask but the ranking is driven by low effort. Only with spare capacity. |
+| Decline | S12 Fleet telematics integration | 4 | 2 | 0 | EUR 339,888 | 0% | 0.04 | Thin demand: 2 customer(s), EUR 339,888 behind it, effort 4; scores 0.04 of the best solution. |
+| Decline | S13 Time-off calendar sync | 2 | 2 | 0 | EUR 182,596 | 0% | 0.01 | Thin demand: 2 customer(s), EUR 182,596 behind it, effort 2; scores 0.01 of the best solution. |
+| Decline | S14 Customer self-service booking portal | 4 | 4 | 0 | EUR 49,476 | 0% | 0.00 | Thin demand: 4 customer(s), EUR 49,476 behind it, effort 4; scores 0.00 of the best solution. |
+
+Revenue is the current ARR of the customers behind each solution, counted once per customer per solution. A customer that asks for several solutions appears in each row, so these figures do not add up across rows.
 
 - Build now (5): Offline mobile mode, Shift swap marketplace, Route optimisation, Overtime and labour-law alerts, ERP connector.
-- Sell what is already built (6): Customer SMS notifications, Payroll export, Single sign-on, Skills and certification tracking, Custom report builder, Multi-language mobile app.
+- Sell what is already built (2): Customer SMS notifications, Single sign-on.
+- Verify release status (4): Payroll export, Skills and certification tracking, Multi-language mobile app, Custom report builder.
 - Backlog (1): Custom branding themes.
 - Decline (3): Fleet telematics integration, Time-off calendar sync, Customer self-service booking portal.
 
-Order in the table: build now, then sell, then backlog, then decline; within each, highest mix first. Mix is half the retention score and half the expansion score, each scaled so the best solution is 1.
+Order in the table: build now, then sell, then verify release status, then backlog, then decline; within each, highest mix first. Mix is half the retention score and half the expansion score, each scaled so the best solution is 1.
 
 ## Two questions, two lists
 
@@ -37,14 +40,14 @@ ARR x risk weight (red 1.0, amber 0.4, green 0, silent decline at least 0.6) x v
 
 | Rank | Solution | Score | Customers | Revenue behind it | At risk | Effort |
 |---|---|---|---|---|---|---|
-| 1 | Customer SMS notifications | 25,386 | 15 | EUR 1,223,166 | 5% | 2 |
-| 2 | Offline mobile mode | 21,938 | 9 | EUR 565,677 | 18% | 4 |
-| 3 | Single sign-on | 16,658 | 14 | EUR 1,495,076 | 4% | 2 |
-| 4 | Skills and certification tracking | 11,410 | 13 | EUR 1,086,458 | 6% | 3 |
+| 1 | Offline mobile mode | 21,938 | 9 | EUR 565,677 | 18% | 4 |
+| 2 | Customer SMS notifications | 19,056 | 11 | EUR 1,089,598 | 4% | 2 |
+| 3 | Single sign-on | 16,658 | 10 | EUR 1,111,698 | 5% | 2 |
+| 4 | Skills and certification tracking | 11,410 | 12 | EUR 1,071,792 | 7% | 3 |
 | 5 | Route optimisation | 11,275 | 24 | EUR 1,180,383 | 5% | 5 |
 | 6 | Shift swap marketplace | 10,625 | 9 | EUR 1,256,618 | 4% | 3 |
-| 7 | Multi-language mobile app | 7,737 | 10 | EUR 405,541 | 8% | 3 |
-| 8 | Payroll export | 7,145 | 27 | EUR 2,585,525 | 0% | 2 |
+| 7 | Multi-language mobile app | 7,737 | 9 | EUR 395,595 | 8% | 3 |
+| 8 | Payroll export | 7,145 | 26 | EUR 2,570,859 | 0% | 2 |
 
 ### Expansion: which requests grow revenue that is healthy?
 
@@ -52,12 +55,12 @@ ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x va
 
 | Rank | Solution | Score | Customers | Revenue behind it | At risk | Effort |
 |---|---|---|---|---|---|---|
-| 1 | Payroll export | 1,002,634 | 27 | EUR 2,585,525 | 0% | 2 |
-| 2 | Single sign-on | 543,115 | 14 | EUR 1,495,076 | 4% | 2 |
-| 3 | Custom report builder | 429,149 | 11 | EUR 1,994,871 | 0% | 3 |
-| 4 | Customer SMS notifications | 376,752 | 15 | EUR 1,223,166 | 5% | 2 |
-| 5 | Overtime and labour-law alerts | 359,017 | 14 | EUR 1,368,167 | 0% | 3 |
-| 6 | Skills and certification tracking | 240,263 | 13 | EUR 1,086,458 | 6% | 3 |
+| 1 | Payroll export | 996,767 | 26 | EUR 2,570,859 | 0% | 2 |
+| 2 | Single sign-on | 390,267 | 10 | EUR 1,111,698 | 5% | 2 |
+| 3 | Overtime and labour-law alerts | 359,017 | 14 | EUR 1,368,167 | 0% | 3 |
+| 4 | Custom report builder | 343,616 | 10 | EUR 1,707,986 | 0% | 3 |
+| 5 | Customer SMS notifications | 330,595 | 11 | EUR 1,089,598 | 4% | 2 |
+| 6 | Skills and certification tracking | 236,352 | 12 | EUR 1,071,792 | 7% | 3 |
 | 7 | Shift swap marketplace | 224,929 | 9 | EUR 1,256,618 | 4% | 3 |
 | 8 | Route optimisation | 182,000 | 24 | EUR 1,180,383 | 5% | 5 |
 
@@ -81,12 +84,13 @@ Stage meaning (to be confirmed): Open = logged. Qualified = scores agreed and cu
 
 ## How revenue is counted
 
-Revenue behind a solution is the current ARR of each customer that asked for it, counted once per solution even if the customer logged the request twice. A customer that asks for several solutions appears in each. So the column does not add up: the 'revenue behind it' figures sum to EUR 14,444,990, but the 90 customers with live requests hold EUR 5,236,620 ARR in total. Do not add them across solutions.
+Revenue behind a solution is the current ARR of each customer that asked for it, counted once per solution even if the customer logged the request twice. A customer that asks for several solutions appears in each. So the column does not add up: the 'revenue behind it' figures sum to EUR 13,601,881, but the 86 customers with live requests hold EUR 5,159,756 ARR in total. Do not add them across solutions.
 
 ## What is left out
 
-- 183 of 220 requests are ranked. Left out: 19 from churned customers (15 of them still Open, Qualified or Committed and worth closing in the tracker), 14 Declined, 4 Sold.
-- A solution counts as built when any request for it is Built or Sold. That is an assumption: in the data, stage sits on the request, so one solution has requests in several stages.
+- 170 of 220 requests are ranked. Left out: 19 from churned customers (15 of them still Open, Qualified or Committed and worth closing in the tracker), 17 from customers that already have the solution (their own request is Built or Sold), 14 Declined, 0 Sold.
+- A solution counts as released only if at least 2 requests for it are at stage Built. Sold never counts, because a signed order does not mean the solution shipped. A solution with exactly one Built request is labelled "verify release status". In the data, stage sits on the request, so one solution has requests in several stages.
+- A customer whose own request is Built or Sold is not still waiting. It is removed from the demand scores for that solution and shown in the "Already have it" column.
 
 ## Checks
 
@@ -102,7 +106,7 @@ Popular against valuable: the count of requests is not in the formula. Highest r
 
 | Solution | Live requests | Value score | Rank on mix (of 15) | Action |
 |---|---|---|---|---|
-| Payroll export | 33 | 4.6 | 2 | Sell what is already built |
+| Payroll export | 32 | 4.6 | 1 | Verify release status |
 | Route optimisation | 26 | 4.8 | 7 | Build now |
-| Customer SMS notifications | 17 | 4.5 | 1 | Sell what is already built |
-| Single sign-on | 17 | 4.1 | 3 | Sell what is already built |
+| Overtime and labour-law alerts | 14 | 4.5 | 10 | Build now |
+| Customer SMS notifications | 13 | 4.6 | 2 | Sell what is already built |

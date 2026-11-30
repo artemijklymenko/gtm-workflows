@@ -65,7 +65,7 @@ Revenue is counted once per customer per solution, even if the customer logged t
 
 Roll-up per solution: customers asking, requests, revenue behind it, revenue at risk (red or silent decline), averages of the three scores, stage mix, both lens scores. The recommended order mixes the two lenses (retention 0.5, expansion 0.5, each scaled to the best solution = 1).
 
-A solution counts as built if at least one request for it is Built or Sold. Rule: built means "sell what is already built"; unbuilt in the top 5 of the mix means "build now"; scaled mix under 0.10 means "decline"; the rest is "backlog".
+A solution counts as released only if at least 2 requests for it are at stage Built (`min_built_requests`). Sold (a signed order) never counts, because an order does not mean it shipped. Exactly one Built request means "verify release status". Customers whose own request is already Built or Sold are not still waiting: they are removed from the demand scores and shown as "already have it". Rule: released means "sell what is already built"; unbuilt in the top 5 of the mix means "build now"; scaled mix under 0.10 means "decline"; the rest is "backlog".
 
 ## 6. The chart problem and the fix
 Scores are whole numbers 1-5 and effort is one value per solution, so request-level points sit on a grid and hide how many requests are behind each one. Fix: one bubble per solution. x = effort (1-5, with a small fixed offset per solution so equal efforts do not overlap), y = ARR-weighted value score (average of value to customer and value to us, 1-5), size = revenue behind the solution, colour = share of that revenue at risk, plus a label and a marker shape for the top share group. Request-level view: a grid showing the count of requests per cell instead of points.
@@ -94,7 +94,7 @@ A custom object "Solution request" linked to the company, with three score prope
 - Both lens formulas, risk and healthy weights, and dividing by effort.
 - Bubble size = revenue behind it; colour = share at risk.
 - Stage meanings: Open (logged), Qualified (value and effort scored, customer confirmed), Committed (build decision taken), Built (shipped), Sold (a customer has bought it), Declined (decision not to build). Built needs a release; Sold needs a signed order.
-- Whether a solution counts as built when any single request reaches Built.
+- The built rule: a solution is released only with at least 2 requests at Built, and Sold never counts. Is 2 the right number, and who in product can confirm release status for the four solutions now marked "verify release status"?
 
 ## 11. Amendments
 This page was first written before any code. It was edited later. Each later change is listed here, with its date. The sections above show the current wording.
@@ -104,3 +104,4 @@ This page was first written before any code. It was edited later. Each later cha
 - 2026-11-30 (review fix 3): new state "too new to score". A customer inside the onboarding window, or with data for under 50% of the weight, gets no band. In the priority lenses it carries retention weight 0 and expansion weight 0.5. See section 3 for the unchanged missing-data rule.
 - 2026-11-30 (review fix 4): the claim that cut points were set without reference to outcomes was removed. The text now says they were changed once after first results. Added a clean procedure to section 3 and a sensitivity table to the report. "About one in seven red" now states the measured shares.
 - 2026-11-30 (review fix 5): the backtest compares three methods (composite, usage alone, usage plus trend) with baseline cut points computed only from months up to the month scored, and an AUC with a bootstrap interval. The "Yes" on whether the composite earns its complexity was replaced by what the numbers support.
+- 2026-11-30 (review fix 6): the built rule changed from "any request Built or Sold" to "at least 2 requests at Built, Sold never counts"; a single Built request means "verify release status"; customers that already have the solution are removed from waiting and demand.
