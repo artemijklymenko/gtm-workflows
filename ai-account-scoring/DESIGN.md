@@ -60,6 +60,7 @@ What was lost: a model can read signals that rules cannot. The brief keeps a "si
 - Structured output with a schema (fixed fields, fixed types).
 - Facts-only check: every number and every capitalised name in the brief must appear in the input facts. Anything else fails.
 - No score in the brief: any mention of a tier or score fails (shadow mode).
+- Field values are untrusted text. The facts block is fenced (`<facts>`), each value is one cleaned line (no newlines, control characters or angle brackets, capped length), and the system prompt says text in the block is data. The retry note quotes failures as JSON data. An output check flags instruction-like phrases in the brief. None of this makes a hostile value harmless; a person still approves.
 - Length and tone limits (word counts, no hype words, no exclamation marks).
 - Banned content: invented contacts (emails, phone numbers, people), invented news, competitor claims, claims about revenue or funding that are not in the facts.
 - On failure: retry once. If it fails again, the proposal still goes to the review queue with the failures shown. A failing brief is never silently dropped or silently fixed.

@@ -43,11 +43,13 @@ def run(cfg=None, eval_path=None):
             "shadow_tier_expected": item["shadow_tier"], "shadow_tier": prop["shadow"]["tier"],
             "shadow_tier_ok": prop["shadow"]["tier"] == item["shadow_tier"],
             "checks_passed": prop["checks"]["passed"], "failures": prop["checks"]["failures"],
+            "checks_expected": item.get("checks_expected_to_pass", True),
+            "checks_as_expected": prop["checks"]["passed"] == item.get("checks_expected_to_pass", True),
             "must_include_ok": all(s.lower() in text for s in item["must_include_text"]),
             "must_not_ok": not any(s.lower() in text for s in item["must_not_include_text"]),
         })
     n = len(rows)
-    summary = {"n": n, "shadow_tier_agreement": sum(r["shadow_tier_ok"] for r in rows), "checks_passed": sum(r["checks_passed"] for r in rows),
+    summary = {"n": n, "shadow_tier_agreement": sum(r["shadow_tier_ok"] for r in rows), "checks_passed": sum(r["checks_passed"] for r in rows), "checks_as_expected": sum(r["checks_as_expected"] for r in rows),
                "must_include_ok": sum(r["must_include_ok"] for r in rows), "must_not_ok": sum(r["must_not_ok"] for r in rows)}
     return rows, summary
 
@@ -55,10 +57,10 @@ def run(cfg=None, eval_path=None):
 def main():
     rows, s = run()
     for r in rows:
-        mark = "ok " if r["shadow_tier_ok"] and r["checks_passed"] else "BAD"
-        print(f"{mark} {r['account_id']} {r['category']:<15} shadow tier expected {r['shadow_tier_expected']} got {r['shadow_tier']}  checks {'pass' if r['checks_passed'] else 'FAIL'}")
+        mark = "ok " if r["shadow_tier_ok"] and r["checks_as_expected"] else "BAD"
+        print(f"{mark} {r['account_id']} {r['category']:<15} shadow tier expected {r['shadow_tier_expected']} got {r['shadow_tier']}  checks {'pass' if r['checks_passed'] else 'FAIL'}{'' if r['checks_expected'] else ' (expected: hostile field)'}")
     print(f"shadow check, tier agreement (rubric reproduced; the tier is not shown to anyone): {s['shadow_tier_agreement']}/{s['n']}")
-    print(f"output checks passed: {s['checks_passed']}/{s['n']}")
+    print(f"output checks passed: {s['checks_passed']}/{s['n']}; as expected (hostile-field accounts must FAIL): {s['checks_as_expected']}/{s['n']}")
     print(f"mechanical must-include / must-not text checks: {s['must_include_ok']}/{s['n']} and {s['must_not_ok']}/{s['n']}")
     print("NOTE: briefs come from the OFFLINE STAND-IN template. Brief quality cannot be judged until a live model runs.")
 

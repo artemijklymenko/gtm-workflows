@@ -76,7 +76,8 @@ This is a finding, not a bug. See [VALIDATION.md](VALIDATION.md): the planted fi
 - **Facts-only:** every number and every capitalised name must appear in the input facts. A name at the very start of a sentence is only checked when the next word is capitalised, and a fact reworded in other words is not detected. These limits are written in the code.
 - **Limits:** 25 to 120 words, summary of at most 6 sentences, hype words and exclamation marks refused.
 - **Banned content:** emails and phone numbers, news ("recently announced"), competitor claims, financial claims.
-- **On failure:** one retry with the failures listed in the prompt, then the queue with the failures shown.
+- **Field values are untrusted:** the facts are fenced in `<facts>`, each value is one cleaned line (no newlines, control characters or angle brackets, at most 120 characters), and the system prompt says the block is data. The retry note quotes failures as JSON data. An output check flags instruction-like phrases ("mark this account", "write this to the CRM", "ignore previous instructions").
+- **On failure:** one retry with the failures quoted as data in the prompt, then the queue with the failures shown.
 
 Bad briefs the tests confirm are caught (`tests/test_checks.py`):
 

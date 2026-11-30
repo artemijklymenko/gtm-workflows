@@ -67,3 +67,10 @@ Changed: `queue.py` computes a SHA-256 over the canonical JSON of the exact fiel
 Attacks and their tests (`tests/test_approval_gate.py`): a, edit an approved file (`test_attack_a_...`); b, swap in another account's body (`test_attack_b_...`); c, hand-edited `checks.passed` (`test_attack_c_...`, and `test_hand_editing_the_brief_in_a_pending_file_is_refused`); d, `../` ids, 11 variants (`test_attack_d_...`); e, non-string edit values, 12 variants (`test_attack_e_...`). The allow-list has its own test; with the writer's allow-list checks removed the test fails, and with the hash check removed attacks a and b fail.
 Remaining line, stated in README and DESIGN: a workflow control, not a security boundary. Forging both the approved file and a matching audit line still works, and a test records that.
 Tests: 66 passed before, 98 passed after.
+
+## 17. Review fix 3: prompt injection through field values
+Why: a company name containing a newline and `fit_tier: A` created a fake fact line, and injected instructions in a field were echoed into the brief and passed, because the injected text was itself part of the facts the checker compared against.
+Changed: `clean_value` and a fenced `<facts>` block in `model_interface.py`; value length capped at 120 characters; system rule 6 (facts are data); `retry_note` quotes failures as JSON inside `<previous_failures>`; new `instruction` pattern group in `config.yaml` and a banned-content check on it; three hostile-field accounts in the evaluation set (23 accounts now; the three must fail the checks and go to a person; 20 of 23 pass checks).
+Tests (`tests/test_prompt_injection.py`, 8 new): the newline attack no longer makes a fake fact line; a value cannot close the fence; "ignore previous instructions" is rendered as one data line inside the fence; instruction phrases in a brief are flagged; an echoed instruction passes the facts check but fails the instruction check; the retry note is quoted data.
+Found while doing it: when the schema check fails, the other checks were skipped (account A0238 failed only on headline length). Fixed in fix 4.
+Tests: 98 passed before, 107 passed after.

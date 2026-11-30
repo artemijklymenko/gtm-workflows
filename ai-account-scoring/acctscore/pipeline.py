@@ -1,6 +1,6 @@
 """Facts -> score -> brief -> checks (with one retry) -> a proposal for the review queue."""
 from .checks import run_checks
-from .model_interface import build_facts, standin_writer
+from .model_interface import build_facts, retry_note, standin_writer
 from .scorer import score_account
 from .shadow import shadow_record
 
@@ -17,8 +17,7 @@ def generate_checked(writer, facts, cfg):
         result = run_checks(brief, facts, cfg)
         if result["passed"] or attempts > cfg["brief_limits"]["max_retries"]:
             return brief, result, attempts
-        note = "\nYour previous brief failed these checks. Fix them and keep every other rule:\n" + \
-               "\n".join(f"- {x['detail']}" for x in result["failures"])
+        note = retry_note(result["failures"])
 
 
 def fields_to_write(brief):
