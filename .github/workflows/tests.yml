@@ -45,8 +45,8 @@ jobs:
       - run: pip install -r forecast-and-pipeline/requirements.txt
       - run: python -m pytest forecast-and-pipeline -q
       - run: python forecast-and-pipeline/run.py
-      - name: Generated reports are unchanged
-        run: git diff --exit-code
+      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
+        run: git diff --exit-code -- . ':(exclude)*.png'
 
   customer-health-and-solution-priority:
     runs-on: ubuntu-latest
@@ -58,8 +58,8 @@ jobs:
       - run: pip install -r customer-health-and-solution-priority/requirements.txt
       - run: python -m pytest customer-health-and-solution-priority -q
       - run: python customer-health-and-solution-priority/run.py
-      - name: Generated reports are unchanged
-        run: git diff --exit-code
+      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
+        run: git diff --exit-code -- . ':(exclude)*.png'
 
   segment-coverage:
     runs-on: ubuntu-latest
@@ -72,8 +72,8 @@ jobs:
       - run: python -m pytest segment-coverage/tests -q
       - run: python segment-coverage/run.py
       - run: python segment-coverage/validate.py
-      - name: Generated reports are unchanged
-        run: git diff --exit-code
+      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
+        run: git diff --exit-code -- . ':(exclude)*.png'
 
   ai-account-scoring:
     runs-on: ubuntu-latest
@@ -85,5 +85,5 @@ jobs:
       - run: pip install -r ai-account-scoring/requirements.txt
       - run: python -m pytest ai-account-scoring -q
       - run: python ai-account-scoring/run_demo.py
-      - name: Generated reports are unchanged
-        run: git diff --exit-code
+      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
+        run: git diff --exit-code -- . ':(exclude)*.png'
