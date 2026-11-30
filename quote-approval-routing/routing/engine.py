@@ -27,7 +27,7 @@ def load_policy(path=DEFAULT_POLICY_PATH):
 
 # --- Small helpers ----------------------------------------------------------
 
-def exact(value):
+def to_decimal(value):
     """Turn a quote number into an exact decimal, so the maths has no float noise."""
     return Decimal(str(value))
 
@@ -81,9 +81,11 @@ def deal_desk_problems(quote, policy):
                          f"Currency is {quote.get('currency')}; the policy only covers {policy['currency']}"))
     if not lines:
         problems.append(("no_recurring_lines", "Quote has no recurring lines, so there is no annual value to route on"))
-    if any(line.get("term_months") != lines[0].get("term_months") for line in lines):
+    # `lines and` keeps this safe when there are no recurring lines (the check above already flagged that).
+    if lines and any(line.get("term_months") != lines[0].get("term_months") for line in lines):
         problems.append(("mixed_terms", "Recurring lines have different contract terms"))
     for line in lines:
+        # `in (None, 0)` matches a missing list price and a list price of 0 (or 0.0). A credit needs none.
         if line.get("list_unit_price") in (None, 0) and not is_credit(line):
             problems.append(("no_list_price", f"Recurring line '{line.get('name')}' has no list price, "
                              "so its discount cannot be measured"))
@@ -111,13 +113,13 @@ def quote_numbers(quote, policy):
     annual_list = Decimal(0)
     annual_net = Decimal(0)
     for line in recurring_lines(quote):
-        units_per_year = exact(line["quantity"]) * policy["billings_per_year"][line["billing_frequency"]]
+        units_per_year = to_decimal(line["quantity"]) * policy["billings_per_year"][line["billing_frequency"]]
         if is_credit(line):
-            annual_net += exact(line["unit_price"]) * units_per_year
+            annual_net += to_decimal(line["unit_price"]) * units_per_year
         else:
-            share_paid = 1 - exact(line.get("line_discount_pct") or 0) / 100
-            annual_list += exact(line["list_unit_price"]) * units_per_year
-            annual_net += exact(line["unit_price"]) * units_per_year * share_paid
+            share_paid = 1 - to_decimal(line.get("line_discount_pct") or 0) / 100
+            annual_list += to_decimal(line["list_unit_price"]) * units_per_year
+            annual_net += to_decimal(line["unit_price"]) * units_per_year * share_paid
     annual_list = round_half_up(annual_list, policy)
     annual_net = round_half_up(annual_net, policy)
     if annual_list <= 0:
@@ -128,16 +130,23 @@ def quote_numbers(quote, policy):
 
 # --- The three rules --------------------------------------------------------
 
+def band_for(annual_list, policy):
+    """The first band whose upper limit covers this annual list value. The last band has no limit."""
+    for band in policy["discount_matrix"]:
+        if band["max_annual_list"] is None or annual_list <= to_decimal(band["max_annual_list"]):
+            return band
+    raise ValueError(f"No discount band fits an annual list value of {annual_list}; "
+                     "the last band in the policy needs max_annual_list: null")
+
+
 def discount_rule(annual_list, discount_pct, policy):
     """Rule 1: find the deal-size band, then the first discount tier that fits.
 
     Returns (band name, approver). Bands and tiers include their upper number.
     """
-    for band in policy["discount_matrix"]:
-        if band["max_annual_list"] is None or annual_list <= exact(band["max_annual_list"]):
-            break  # this is the band; the last band has no upper limit
+    band = band_for(annual_list, policy)
     for tier in band["tiers"]:
-        if discount_pct <= exact(tier["max_discount_pct"]):
+        if discount_pct <= to_decimal(tier["max_discount_pct"]):
             return band["band"], tier["approver"]
     return band["band"], band["above_tiers_approver"]
 
@@ -167,7 +176,7 @@ def payment_terms_rule(days, policy):
 
 # --- Putting it together ----------------------------------------------------
 
-def stopped(outcome, problems):
+def result_before_rules(outcome, problems):
     """Result for a quote that never reached the rules (fix_and_resubmit or deal_desk)."""
     return {
         "outcome": outcome,
@@ -179,24 +188,27 @@ def stopped(outcome, problems):
     }
 
 
-def build_reasons(numbers, rule_results, term_note, policy):
-    """Plain-English lines for the approver's notification: one per rule that needs approval."""
+def build_reasons(numbers, annual_list, discount_pct, rule_results, term_note, policy):
+    """Plain-English lines for the approver's notification: one per rule that needs approval.
+
+    The amount and the percentage are shown from the exact decimals, not from the floats in `numbers`.
+    """
     labels = policy["approver_labels"]
-    discount = f"{numbers['effective_discount_pct']:.2f}".removesuffix("0")    # 22.0 or 10.01
-    annual_list = f"{numbers['annual_list']:,.2f}".removesuffix(".00")         # 40,000 or 20,000.01
+    discount = f"{discount_pct:.2f}%"                                  # 22.00% or 10.01%
+    annual_list = f"{annual_list:,.2f}".removesuffix(".00")            # 40,000 or 20,000.01
     month_to_month = numbers["term_type"] == "month_to_month"
     term = "Month-to-month term" if month_to_month else f"{numbers['term_months']}-month term"
     days = numbers["payment_terms_days"]
     reasons = []
     if rule_results["discount"] != "none":
-        reasons.append(f"Discount {discount}% on a {annual_list} annual list value "
+        reasons.append(f"Discount {discount} on a {annual_list} annual list value "
                        f"(band {numbers['band']}) needs {labels[rule_results['discount']]}")
     if rule_results["term"] != "none":
         reasons.append(f"{term} needs {labels[rule_results['term']]}" + (f" ({term_note})" if term_note else ""))
     if rule_results["payment_terms"] != "none":
         reasons.append(f"Net {days} payment terms need {labels[rule_results['payment_terms']]}")
     if not reasons:
-        reasons.append(f"No approval needed: discount {discount}% on a {annual_list} annual list value "
+        reasons.append(f"No approval needed: discount {discount} on a {annual_list} annual list value "
                        f"(band {numbers['band']}), {term.lower()}, Net {days}")
     return reasons
 
@@ -210,31 +222,32 @@ def route_quote(quote, policy):
     try:
         return evaluate_quote(quote, policy)
     except Exception as error:
-        return stopped("deal_desk", [("engine_error", f"Quote could not be evaluated ({error})")])
+        return result_before_rules("deal_desk", [("engine_error", f"Quote could not be evaluated ({error})")])
 
 
 def evaluate_quote(quote, policy):
     """The actual steps: pre-checks first, then the maths, then the three rules."""
     if not looks_like_a_quote(quote):
-        return stopped("deal_desk", [("malformed_input", "This is not a quote with a list of line items")])
+        return result_before_rules("deal_desk", [("malformed_input", "This is not a quote with a list of line items")])
     problems = fix_and_resubmit_problems(quote)
     if problems:
-        return stopped("fix_and_resubmit", problems)
+        return result_before_rules("fix_and_resubmit", problems)
     problems = deal_desk_problems(quote, policy)
     if problems:
-        return stopped("deal_desk", problems)
+        return result_before_rules("deal_desk", problems)
 
     lines = recurring_lines(quote)
     term_months = lines[0]["term_months"]  # the checks above made sure every line has the same term
     auto_renew = all(line.get("auto_renew") is True for line in lines)
     annual_list, annual_net, discount_pct = quote_numbers(quote, policy)
     term_row = term_rule(term_months, auto_renew, policy)
+    unroutable = []        # problems found only once the numbers are known
     if discount_pct is None:
-        problems.append(("zero_annual_list", "Annual list value is zero, so a discount cannot be measured"))
+        unroutable.append(("zero_annual_list", "Annual list value is zero, so a discount cannot be measured"))
     if term_row is None:
-        problems.append(("term_not_covered", f"A {term_months}-month term without auto-renew is not in the policy"))
-    if problems:
-        return stopped("deal_desk", problems)
+        unroutable.append(("term_not_covered", f"A {term_months}-month term without auto-renew is not in the policy"))
+    if unroutable:
+        return result_before_rules("deal_desk", unroutable)
 
     band, discount_approver = discount_rule(annual_list, discount_pct, policy)
     rule_results = {
@@ -256,7 +269,7 @@ def evaluate_quote(quote, policy):
         "outcome": "auto_approved" if required == "none" else "approval_required",
         "required_approver": required,
         "checks_failed": [],
-        "reasons": build_reasons(numbers, rule_results, term_row.get("note"), policy),
+        "reasons": build_reasons(numbers, annual_list, discount_pct, rule_results, term_row.get("note"), policy),
         "rule_results": rule_results,
         "numbers": numbers,
     }

@@ -18,7 +18,7 @@ def test_standard_quote_is_auto_approved(policy):
     assert result["outcome"] == "auto_approved"
     assert result["required_approver"] == "none"
     assert result["rule_results"] == {"discount": "none", "term": "none", "payment_terms": "none"}
-    assert result["reasons"] == ["No approval needed: discount 0.0% on a 40,000 annual list value (band B), "
+    assert result["reasons"] == ["No approval needed: discount 0.00% on a 40,000 annual list value (band B), "
                                  "12-month term, Net 30"]
 
 
@@ -34,7 +34,7 @@ def test_result_carries_numbers_rule_results_and_reasons(policy):
         "term_months": 36, "term_type": "long_lock", "payment_terms_days": 30,
     }
     assert result["reasons"] == [
-        "Discount 22.0% on a 40,000 annual list value (band B) needs Sales Manager",
+        "Discount 22.00% on a 40,000 annual list value (band B) needs Sales Manager",
         "36-month term needs VP Sales (long price lock)",
     ]
 
@@ -344,6 +344,18 @@ def test_values_exactly_on_the_sanity_limits_are_accepted(policy):
     assert result["numbers"]["annual_list"] == 1e13
     credit = make_line("Credit", list_unit_price=None, unit_price=-10000000)
     assert route_quote(make_quote(make_line(), credit), policy)["checks_failed"] == []
+
+
+def test_a_policy_with_no_band_for_big_deals_fails_closed_instead_of_using_the_last_band(policy):
+    import copy
+    from routing.engine import band_for
+    broken = copy.deepcopy(policy)
+    broken["discount_matrix"][2]["max_annual_list"] = 100000     # the open-ended last band now has a limit
+    with pytest.raises(ValueError, match="No discount band fits"):
+        band_for(150000, broken)
+    quote = make_quote(make_line(list_unit_price=150000, unit_price=150000))
+    assert route_quote(quote, broken)["checks_failed"] == ["engine_error"]
+    assert route_quote(quote, policy)["numbers"]["band"] == "C"
 
 
 def test_unexpected_error_inside_the_engine_goes_to_deal_desk():

@@ -15,14 +15,23 @@ from routing import route_quote
 
 def test_discount_reason_text(policy):
     result = route_quote(one_line_quote(40000, 22), policy)
-    assert result["reasons"] == ["Discount 22.0% on a 40,000 annual list value (band B) needs Sales Manager"]
+    assert result["reasons"] == ["Discount 22.00% on a 40,000 annual list value (band B) needs Sales Manager"]
 
 
 def test_discount_reason_names_vp_sales_and_finance(policy):
     vp = route_quote(one_line_quote(40000, 30), policy)             # band B: above 25, up to 35
     finance = route_quote(one_line_quote(10000, 31), policy)        # band A: above 30
-    assert vp["reasons"] == ["Discount 30.0% on a 40,000 annual list value (band B) needs VP Sales"]
-    assert finance["reasons"] == ["Discount 31.0% on a 10,000 annual list value (band A) needs Finance"]
+    assert vp["reasons"] == ["Discount 30.00% on a 40,000 annual list value (band B) needs VP Sales"]
+    assert finance["reasons"] == ["Discount 31.00% on a 10,000 annual list value (band A) needs Finance"]
+
+
+def test_percentage_is_shown_with_two_decimals_from_the_exact_value(policy):
+    # 17,999 net on 20,000 list is 10.005%, which rounds half up to 10.01 (a float would risk 10.0).
+    quote = make_quote(make_line(list_unit_price=20000, unit_price=17999))
+    assert route_quote(quote, policy)["reasons"] == [
+        "Discount 10.01% on a 20,000 annual list value (band A) needs Sales Manager"]
+    quote = make_quote(make_line(list_unit_price=20000, unit_price=18000.01))   # 9.99995% rounds to 10.00
+    assert route_quote(quote, policy)["reasons"][0].startswith("No approval needed: discount 10.00% ")
 
 
 def test_term_reason_text_with_note(policy):
@@ -49,7 +58,7 @@ def test_payment_terms_reason_text(policy):
 
 def test_no_approval_needed_reason_text(policy):
     result = route_quote(make_quote(), policy)
-    assert result["reasons"] == ["No approval needed: discount 0.0% on a 40,000 annual list value "
+    assert result["reasons"] == ["No approval needed: discount 0.00% on a 40,000 annual list value "
                                  "(band B), 12-month term, Net 30"]
 
 
@@ -61,7 +70,7 @@ def test_every_reason_names_its_own_rules_approver_when_the_rules_disagree(polic
     quote["line_items"][0]["term_months"] = 18
     result = route_quote(quote, policy)
     assert result["reasons"] == [
-        "Discount 22.0% on a 40,000 annual list value (band B) needs Sales Manager",
+        "Discount 22.00% on a 40,000 annual list value (band B) needs Sales Manager",
         "18-month term needs VP Sales (non-standard term)",
         "Net 45 payment terms need Finance",
     ]
@@ -73,7 +82,7 @@ def test_two_rules_asking_for_the_same_approver_each_get_their_own_reason(policy
     quote["line_items"][0]["auto_renew"] = True            # month-to-month: Sales Manager
     result = route_quote(quote, policy)
     assert result["reasons"] == [
-        "Discount 22.0% on a 40,000 annual list value (band B) needs Sales Manager",
+        "Discount 22.00% on a 40,000 annual list value (band B) needs Sales Manager",
         "Month-to-month term needs Sales Manager",
     ]
 

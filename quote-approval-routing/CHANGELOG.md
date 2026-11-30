@@ -89,3 +89,27 @@ Before (new tests and grid, old engine): 5 tests failed, 190 passed; the exhaust
 mismatches. After: 195 passed. Exhaustive check: 65,772 quotes (3,240 more, from the new flag), 0 mismatches.
 Formula check: up to date. One-off run of every representable quote in the full grid through the generated
 formulas in the simulator: 63,954 quotes, 0 differences from the engine.
+
+## A4. Engine readability (behaviour unchanged except the percentage display)
+
+Why: the review found places in `routing/engine.py` that were harder to read than they need to be.
+
+What changed (all in `routing/engine.py`, plus the tests that assert reason text):
+- `discount_rule` no longer loops with a `break` and reuses the last `band` variable. A new helper, `band_for`,
+  returns the band and raises a clear `ValueError` if none fits, so a broken YAML (a last band that has an upper
+  limit) cannot silently use the last band. `route_quote` turns that error into deal desk (`engine_error`),
+  like any other unexpected error. New test for this.
+- Reasons format the percentage from the exact decimal, not from a float, with two decimals: "22.00%", "10.01%",
+  "0.00%". Before, the text was "22.0%" or "10.01%", depending on the value. `build_reasons` now receives the
+  decimals directly. Tests that assert text were updated; one new test covers the display at the 10% edge.
+- The mixed-terms check is now `lines and any(...)`, with a comment that says why an empty list is safe.
+- Comment on `list_unit_price in (None, 0)`: it matches a missing price and 0 or 0.0.
+- In `evaluate_quote` (the function the review called `route_quote`) the second use of `problems` is now
+  `unroutable`.
+- Renamed `exact` to `to_decimal` and `stopped` to `result_before_rules`, at every call site.
+
+Engine size: 262 lines before, 275 after (the new helper, its error message and the extra comments).
+
+Before: 195 tests passed. After: 197 passed (one new test for the band helper, one for the percentage display). Exhaustive check: 65,772 quotes, 0 mismatches
+before and after (the oracle does not compare reason text, so this confirms the numbers, outcomes and approvers
+did not move). Formula check: up to date.
