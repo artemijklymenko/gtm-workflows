@@ -1,0 +1,150 @@
+"""Charts. One message per chart, the title states the finding, axes are labelled with units.
+
+Palette: Okabe-Ito colours (colourblind-safe), used sparingly. Plain white background, no decoration.
+"""
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import FuncFormatter  # noqa: E402
+
+BLUE, ORANGE, VERMILLION, GREY, SKY = "#0072B2", "#E69F00", "#D55E00", "#6e6e6e", "#56B4E9"
+METHOD_STYLE = {"raw_commit": ("Raw rep Commit", GREY, "-"), "team_cb": ("Commit + Best Case, team weights", ORANGE, "-"),
+                "rep_cal_risk": ("Rep-calibrated + risk", BLUE, "-")}
+
+
+def eur(x, _pos=None):
+    """12,345 -> 'EUR 12k'; 1,200,000 -> 'EUR 1.2M'."""
+    if abs(x) >= 1e6:
+        return f"EUR {x / 1e6:.1f}M"
+    return f"EUR {x / 1e3:.0f}k"
+
+
+def pct(x, _pos=None):
+    """0.25 -> '25%'."""
+    return f"{x * 100:.0f}%"
+
+
+def _frame(title, xlabel, ylabel, size=(8, 4.5)):
+    fig, ax = plt.subplots(figsize=size, dpi=150)
+    ax.set_title(title, loc="left", fontsize=11, fontweight="bold", wrap=True)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.grid(axis="y", color="#e5e5e5", linewidth=0.8)
+    ax.set_axisbelow(True)
+    return fig, ax
+
+
+def _save(fig, path):
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def backtest_error_chart(by_week, path, title):
+    """Mean absolute % error by weeks to quarter end, three methods. `by_week` = {method: {week: mape}}."""
+    fig, ax = _frame(title, "Weeks to quarter end (13 = start of quarter, 1 = last week)", "Mean absolute error vs final bookings")
+    for method, (label, colour, style) in METHOD_STYLE.items():
+        weeks = sorted(by_week[method], reverse=True)
+        ax.plot(weeks, [by_week[method][w] for w in weeks], style, color=colour, label=label, linewidth=2)
+    ax.invert_xaxis()
+    ax.set_xticks(range(13, 0, -1))
+    ax.yaxis.set_major_formatter(FuncFormatter(pct))
+    ax.legend(frameon=False, fontsize=8)
+    _save(fig, path)
+
+
+def forecast_chart(items, quota, path, title, won):
+    """Dot per method for the expected EUR, a line for the 80% range, a dashed quota line and the closed won line.
+    items = [(label, expected, low, high)]. The axis does not start at zero, so points are used, not bars."""
+    fig, ax = _frame(title, "Q4 2026 bookings (EUR)", "", size=(8, 3.4))
+    ys = list(range(len(items)))[::-1]
+    for y, (label, expected, low, high) in zip(ys, items):
+        if low is not None:
+            ax.plot([low, high], [y, y], color="black", linewidth=1.5)
+            ax.plot([low, low], [y - 0.12, y + 0.12], color="black", linewidth=1.5)
+            ax.plot([high, high], [y - 0.12, y + 0.12], color="black", linewidth=1.5)
+        ax.plot(expected, y, "o", color=GREY if low is None else BLUE, markersize=9)
+        ax.text(expected, y + 0.25, eur(expected), ha="center", va="bottom", fontsize=8)
+    ax.axvline(quota, color=VERMILLION, linestyle="--", linewidth=1.2)
+    ax.text(quota, len(items) - 0.45, " Quarterly quota", color=VERMILLION, fontsize=8, ha="left")
+    ax.axvline(won, color=GREY, linestyle=":", linewidth=1.2)
+    ax.text(won, -0.75, "Closed won so far", color=GREY, fontsize=8, ha="center")
+    ax.set_yticks(ys)
+    ax.set_yticklabels([i[0] for i in items], fontsize=8)
+    ax.xaxis.set_major_formatter(FuncFormatter(eur))
+    lo = min(quota, won, min(i[2] or i[1] for i in items))
+    hi = max(max(i[3] or i[1] for i in items), quota)
+    pad = (hi - lo) * 0.08
+    ax.set_xlim(lo - pad, hi + pad)
+    ax.set_ylim(-1, len(items) - 0.2)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color="#e5e5e5")
+    _save(fig, path)
+
+
+def commit_by_rep_chart(rows, team_rate, path, title):
+    """Bars: share of each rep's Commit deals that closed won in-quarter, team rate as a line.
+    rows = [(label, rate, n)] sorted by the caller."""
+    fig, ax = _frame(title, "Account executive (number of Commit deals in brackets)", "Commit deals closed won in the same quarter")
+    labels = [f"{r[0]}\n({r[2]})" for r in rows]
+    ax.bar(range(len(rows)), [r[1] for r in rows], color=BLUE, width=0.6)
+    ax.axhline(team_rate, color=VERMILLION, linestyle="--", linewidth=1.2)
+    ax.text(len(rows) - 0.5, team_rate + 0.015, f"Team {team_rate * 100:.0f}%", color=VERMILLION, ha="right", fontsize=8)
+    ax.set_xticks(range(len(rows)))
+    ax.set_xticklabels(labels, fontsize=8)
+    ax.yaxis.set_major_formatter(FuncFormatter(pct))
+    ax.set_ylim(0, 1)
+    _save(fig, path)
+
+
+def lead_time_chart(by_weeks, never, path, title):
+    """Bars: failed deals by weeks to quarter end when first flagged, plus never flagged."""
+    fig, ax = _frame(title, "Weeks to quarter end when the first flag was raised (13 = first week of the quarter)",
+                     "Deals that did not close in the quarter")
+    weeks = list(range(13, 0, -1))
+    ax.bar(range(len(weeks)), [by_weeks.get(w, 0) for w in weeks], color=BLUE, width=0.7)
+    ax.bar(len(weeks) + 0.6, never, color=GREY, width=0.7)
+    ax.set_xticks(list(range(len(weeks))) + [len(weeks) + 0.6])
+    ax.set_xticklabels([str(w) for w in weeks] + ["never\nflagged"], fontsize=8)
+    _save(fig, path)
+
+
+def push_rate_chart(by_weeks, path, title):
+    """Bars: share of in-quarter deals pushed in a week, by weeks to quarter end."""
+    fig, ax = _frame(title, "Weeks to quarter end (13 = start of quarter, 1 = last week)",
+                     "In-quarter deals pushed that week")
+    weeks = sorted(by_weeks, reverse=True)
+    ax.bar(range(len(weeks)), [by_weeks[w]["rate"] for w in weeks], color=BLUE, width=0.7)
+    ax.set_xticks(range(len(weeks)))
+    ax.set_xticklabels([str(w) for w in weeks])
+    ax.yaxis.set_major_formatter(FuncFormatter(pct))
+    _save(fig, path)
+
+
+def win_by_pushes_chart(rows, path, title):
+    """Bars: win rate of resolved deals by number of pushes. rows = [(label, rate, n)]."""
+    fig, ax = _frame(title, "Pushes before the deal closed (number of deals in brackets)", "Resolved deals that were won", size=(6.5, 4))
+    ax.bar(range(len(rows)), [r[1] for r in rows], color=BLUE, width=0.55)
+    ax.set_xticks(range(len(rows)))
+    ax.set_xticklabels([f"{r[0]}\n({r[2]})" for r in rows])
+    ax.yaxis.set_major_formatter(FuncFormatter(pct))
+    ax.set_ylim(0, max(r[1] for r in rows) * 1.25)
+    _save(fig, path)
+
+
+def coverage_chart(series, path, title, reference):
+    """Lines: pipeline coverage by weeks to quarter end, one per quarter. series = {label: {week: coverage}}."""
+    fig, ax = _frame(title, "Weeks to quarter end (13 = start of quarter)", "Open pipeline due this quarter / remaining quota (x)")
+    colours = [BLUE, ORANGE, VERMILLION]
+    for (label, pts), colour in zip(series.items(), colours):
+        weeks = sorted(pts, reverse=True)
+        ax.plot(weeks, [pts[w] for w in weeks], color=colour, linewidth=2, label=label)
+    ax.axhline(reference, color=GREY, linestyle="--", linewidth=1)
+    ax.text(13, reference + 0.15, f"{reference:.0f}x reference", color=GREY, fontsize=8)
+    ax.invert_xaxis()
+    ax.set_xticks(range(13, 0, -1))
+    ax.legend(frameon=False, fontsize=8)
+    _save(fig, path)

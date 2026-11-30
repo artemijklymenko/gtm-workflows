@@ -1,0 +1,88 @@
+"""Regression tests: pin headline numbers from the committed data, and check the generated reports."""
+import re
+from pathlib import Path
+
+import pytest
+
+import run
+
+
+@pytest.fixture(scope="module")
+def result(tmp_path_factory):
+    out = tmp_path_factory.mktemp("reports")
+    R = run.main(out_dir=out, quiet=True)
+    return R, Path(out)
+
+
+def test_actual_bookings_per_quarter(result):
+    R, _ = result
+    assert R["backtest"]["actuals"] == {(2026, 1): 1012184, (2026, 2): 1028093, (2026, 3): 1319743}
+
+
+def test_backtest_headline_errors(result):
+    bt = result[0]["backtest"]["all"]
+    assert bt["raw_commit"]["mape"] == pytest.approx(0.2270, abs=5e-4)
+    assert bt["team_cb"]["mape"] == pytest.approx(0.2351, abs=5e-4)
+    assert bt["team_all"]["mape"] == pytest.approx(0.1893, abs=5e-4)
+    assert bt["rep_cal"]["mape"] == pytest.approx(0.2076, abs=5e-4)
+    assert bt["rep_cal_risk"]["mape"] == pytest.approx(0.2378, abs=5e-4)
+    assert bt["team_cb"]["bias"] == pytest.approx(-0.2317, abs=5e-4)
+    assert bt["team_cb"]["coverage"] == pytest.approx(20 / 39)
+
+
+def test_week_one_forecast_is_nearly_exact(result):
+    """With one week left almost everything is known: error is under 1 percent for every method."""
+    for m, v in result[0]["backtest"]["all"].items():
+        assert v["by_week"][1]["mape"] < 0.01, m
+
+
+def test_push_counts(result):
+    pa = result[0]["push"]
+    assert len(pa["pushes"]) == 331 and pa["deals_pushed"] == 291
+    assert pa["win_by_pushes"][0]["deals"] == 334 and pa["win_by_pushes"][1]["won"] == 8
+
+
+def test_commit_track_record(result):
+    team = result[0]["track"]["team"]
+    assert (team["deals"], team["won"]) == (148, 51)
+    r10 = result[0]["track"]["by_rep"]["R10"]
+    assert (r10["deals"], r10["won"]) == (67, 4)
+
+
+def test_early_warning_headline(result):
+    ew = result[0]["warning"]
+    assert (len(ew["units"]), ew["failed"]) == (303, 237)
+    four = next(r for r in ew["table"] if r["lead"] == 4)
+    assert (four["flagged"], four["true_flags"]) == (166, 147)
+    assert four["precision"] == pytest.approx(147 / 166) and four["recall"] == pytest.approx(147 / 230)
+    assert (ew["lead"]["flagged"], ew["lead"]["never_flagged"]) == (152, 85)
+
+
+def test_q4_call(result):
+    rv = result[0]["review"]
+    assert rv["headline"] == "team_cb"
+    f = rv["forecasts"]["team_cb"]
+    assert f["won_to_date"] == 1209205
+    assert round(f["expected"]) == 1416779 and round(f["high"]) == 1651670
+    assert round(rv["forecasts"]["raw_commit"]["expected"]) == 1782553
+    assert f["low"] == f["won_to_date"] <= f["expected"] <= f["high"]
+
+
+def test_reports_written_and_clean(result):
+    _, out = result
+    for name in ("REVIEW_PACK.md", "BACKTEST.md", "PIPELINE_HEALTH.md"):
+        text = (out / name).read_text(encoding="utf-8")
+        assert len(text) > 2000
+        assert "—" not in text, f"em dash in {name}"
+        assert not re.search("[\U0001F300-\U0001FAFF☀-➿]", text), f"emoji in {name}"
+        for img in re.findall(r"\]\((charts/[^)]+\.png)\)", text):
+            assert (out / img).exists(), img
+
+
+def test_review_pack_has_the_sections_a_vp_needs(result):
+    text = (result[1] / "REVIEW_PACK.md").read_text(encoding="utf-8")
+    for heading in ("## The call", "## Deals to inspect this week", "## Rep notes",
+                    "## Stalled deals worth closing out", "## What changed since"):
+        assert heading in text
+    rv = result[0]["review"]
+    assert 5 <= min(len(rv["inspect"]), 8) <= 10
