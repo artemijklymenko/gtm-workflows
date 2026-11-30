@@ -4,15 +4,15 @@
 
 This model helps a VP Sales and a CEO decide which account executives (AEs) cover which segments, and which segments are not earning their coverage.
 It pulls every rate toward its segment average and recommends a change only when the evidence clears a stated bar.
-On the synthetic data the default is no rep moves this cycle and one segment cut from 3 AEs to 2.
-One year of data supports a segment-level finding and no rep-level finding: the watch list holds one cell, and shuffled owners produce a flag that often.
+On the synthetic data the default is no rep moves and no segment is cut this cycle. One segment, Healthcare Mid-Market, is a lead: it is 94 percent likely to be below the rate its source mix predicts, and the bar set by a shuffle test is 95 percent.
+One year of data supports no rep-level finding: the watch list holds one cell, and shuffled owners produce a flag about as often.
 
 ## Status
 
 - The company, Nethbrook, is fictional. The data is synthetic, generated with behaviours planted on purpose.
 - This is a planning model that runs once on a CSV export. It is not a live system and it claims no real-world result.
 - The model was written without consulting the answer key (`data/PLANTED_PATTERNS.md`). That cannot be proven from git history, because the key was already in the repository when the build started. `config.yaml` did not change between the validation commit and the end of the first build. Every later change is in the change log.
-- An independent review after the first build found that its headline exchange did not survive a check. A second review then found the watch list still read as near-certain next to a shuffle test that said it was barely above chance. This version is the result of those two rounds; the change log has each fix with before and after numbers.
+- An independent review after the first build found that its headline exchange did not survive a check. A second review then found the watch list still read as near-certain next to a shuffle test that said it was barely above chance. A third pass (2026-12-01) found places where the documents, the memo and the code disagreed, and calibrated the segment-level test the same way as the rep-level one. That pass changed the segment recommendation, from a cut to a lead. This version is the result of those rounds; the change log has each fix with before and after numbers.
 - Python 3.12-compatible (run here on 3.13). Standard library plus PyYAML, matplotlib and pytest.
 
 ## Workflow
@@ -22,11 +22,12 @@ flowchart TD
   A["Closed deals and open pipeline"] --> B["Rep-by-segment cells with evidence labels"]
   B --> C["Mix-adjusted, shrunk rates (exact Beta)"]
   C --> D["Flags: both rates uncertain"]
-  S["Bar chosen by a false-flag rule (shuffle test)"] --> D
+  S["Rep bar chosen by a false-flag rule (shuffled owners)"] --> D
   C --> E["Segment scorecard and sunset test"]
+  S2["Segment bar chosen by a false-flag rule (shuffled outcomes within source)"] --> E
   D --> F["Watch list with counter-evidence"]
   D --> G["Optional line for managers"]
-  E --> H["Segment action: 3 AEs to 2"]
+  E --> H["Segment finding: a cut only if the bar is cleared, otherwise a lead"]
   G --> I["Impact range (optional line only)"]
   D --> J["Checks: shuffled owners, colleague removed, mature deals, 72-setting grid, first three quarters"]
   F --> K["Decision memo"]
@@ -43,14 +44,16 @@ All thresholds live in `config.yaml`.
 
 | Item | Rule |
 |---|---|
-| Deals that count | New business (inbound, SDR outbound, partner) created in the window and closed by 2026-11-30: 401 deals, 60 won. Pre-window deals are excluded because the lost ones are missing. Expansion is excluded. |
-| Mix adjustment | Wins are scaled to what the rep would have won at the segment's average source mix. Source effects are estimated company-wide, not per segment. |
+| Deals that count | New business (inbound, SDR outbound, partner) created in the window and closed by 2026-11-30: 401 deals, 60 won. The data holds 463 closed in-window deals across all sources; the other 62 are expansion deals and are excluded. Pre-window deals are excluded because the lost ones are missing. |
+| Mix adjustment | Both sides of a comparison are put on the segment's average source mix: the rep's wins and the other reps' wins are each scaled to it. Source effects are estimated company-wide, not per segment. |
+| Quota | `reps.csv` has an annual quota per AE and the loader reads it. This model does not use it: it judges win rates and coverage, not attainment. An attainment column was left out of the per-rep table, because from the in-scope deals it would understate bookings (no pre-window deals, no expansion) and the data does not say what the quota covers. |
 | Shrunk win rate | The cell is blended with its comparator as if 15 average deals were added (k = 15). A cell with 15 deals is half rep, half comparator. |
 | Comparator | The segment's other reps, so the rep being judged is not part of the benchmark (leave-one-out). Their pooled record has its own uncertainty: their deals plus 10 pseudo-deals at the company rate. |
 | Probability | The chance that the rep's true rate is above (or below) the other reps' true rate, with both rates uncertain, from an integration over the two Beta distributions. It describes the evidence, not the person. Shown as ">99%" or "<1%", never 100 or 0. |
 | Evidence label | Strong: 25 or more closed deals. Moderate: 12 to 24. Thin: under 12. |
 | Bar for a flag | At least 12 closed deals and 95 percent probability. The bar is the lowest of 80, 90, 95 and 97.5 percent at which shuffled owners flag at most 0.5 cells per run. A flag goes on the watch list. It moves nobody. |
-| Sunset candidate | 80 percent or more probability that the segment is below the rate its source mix predicts (that rate is an estimate too), and bookings per slot under 60 percent of the company figure. |
+| Sunset candidate | The probability that the segment is below the rate its source mix predicts (that rate is an estimate too) reaches the segment bar, and bookings per slot are under 60 percent of the company figure. The segment bar is the lowest of 80, 90, 95 and 97.5 percent at which outcomes shuffled among closed deals of the same source flag at most 0.25 segments per run. It is 95 percent. A segment at 90 percent or more but under the bar is a lead: described in full, never acted on. |
+| Bookings per slot | A description, and a second guard on the sunset test. It is not a trigger for "watch": it reflects deal size as much as skill (Field Services SMB and Retail Mid-Market book little per slot because their deals are small, while they win at or above their predicted rate). |
 | Constraints | 2 to 3 segments per AE, at least 2 AEs per kept segment, no AE on all three largest segments, manager teams within 2 slots of each other, at most 6 slot changes. These apply only to the optional line. |
 
 Only 4 of 27 cells rest on 25 or more closed deals. In the heatmap, colour is the shrunk rate, the bar under each number is the evidence, and outlined cells are flagged.
@@ -60,12 +63,15 @@ Only 4 of 27 cells rest on 25 or more closed deals. In the heatmap, colour is th
 ## Recommendation
 
 1. No rep moves this cycle. 1 cell is flagged and it is a lead only.
-2. Healthcare Mid-Market goes from 3 AEs to 2. It won 1 of 28 closed deals (3.6 percent, against 14.7 percent expected from its deal mix). The chance it is below that rate is 94 percent, counting the uncertainty in the expected rate.
-3. Watch list: Sofie Dahl in Retail Mid-Market (9 of 23, above the other reps, more than 99 percent, still flagged without any one colleague). Judge it on new deals only, about 12 more closed deals.
-4. No removal-side flag, so no optional line for managers.
-5. No hiring call. The capacity view is descriptive.
+2. No segment is cut. Healthcare Mid-Market is a lead: it won 1 of 28 closed deals (3.6 percent, against 14.7 percent expected from its deal mix). The chance it is below that rate is 94 percent, counting the uncertainty in the expected rate, and the calibrated segment bar is 95 percent. A cut to 2 AEs would be 1 slot dropped and none added (each of its three AEs covers three segments, so each keeps two after leaving).
+3. Watch list: Sofie Dahl in Retail Mid-Market (9 of 23, above the other reps, more than 99 percent, still flagged without any one colleague).
+4. Check each quarter with a light re-run; make a judgment only once enough new closed deals exist: about 12 for the Dahl cell (about 3 quarters) and about 12 in Healthcare Mid-Market (about 2 quarters).
+5. No removal-side flag, so no optional line for managers.
+6. No hiring call. The capacity view is descriptive.
 
-Shuffling owners at random flags 0.2 cells per run with this rule; the real data shows 1. A shuffle flags at least one cell in 21 percent of runs, so the list is not distinguishable from chance and is shown only as things to watch.
+Shuffling owners at random flags 0.2 cells per run with this rule; the real data shows 1. A shuffle flags at least that many in 20 percent of runs, so the list is not distinguishable from chance and is shown only as things to watch.
+
+The earlier recommendation, a cut of Healthcare Mid-Market from 3 AEs to 2, rested on a segment test of 80 percent that had never been checked against chance, while the rep-level bar had. With the segment test calibrated the same way (outcomes shuffled within source, at most 0.25 chance flags per run), the segment clears 94 percent against a bar of 95 percent. The finding does not hold at the calibrated bar. The model's evidence still points the same way (low win rate, thin pipeline, many "no decision" losses), so it stays a lead and the cut is an open decision.
 
 The memo is `reports/COVERAGE_MEMO.md`. The detail is in `reports/PERFORMANCE_TABLES.md`.
 
@@ -80,17 +86,19 @@ The change log has the full list. The main findings:
 - A normal approximation understated the tails. Probabilities use the exact Beta distribution, tested against hand values and numerical integration.
 - "No hire" was built into the calibration: capacity is each AE's own 75th percentile load in the same year, so loads sit near 1 by construction. The hiring call is removed.
 - The first bar flagged noise: at an 80 percent bar, at least one flag in 95 percent of shuffles on the first comparison.
-- Safeguards now: shuffled owners flag 0.07 cells below and 0.16 above per run (observed 0 and 1), and the full rule proposes a slot change in none of 400 shuffles (observed: none).
+- Safeguards now: shuffled owners flag 0.07 cells below and 0.15 above per run (observed 0 and 1), and the full rule proposes a slot change in none of 400 shuffles (observed: none).
+- The segment test had no such calibration. A shuffle of outcomes within source (each deal keeps its segment and source, so every segment's expected rate stays its mix-predicted rate) flags 0.94, 0.32, 0.08 and 0.02 segments per run at 80, 90, 95 and 97.5 percent. At the target of 0.25 the rule picks 95 percent. Healthcare Mid-Market (94 percent) misses it. Logistics Enterprise (80 percent) is not close.
+- The rep side of each comparison used mix-adjusted wins and the comparator side raw wins. Both sides now use the segment's average source mix. The watch list did not change, the rep-level chance flags per run moved by 0.1 or less (3.7, 0.9, 0.2 and 0.06), the validation scorecard did not change, and the sensitivity counts moved (below).
 - The shrinkage strength is not pinned down. The likelihood scan over k peaks at 10 and fits 5 to 20 against the other reps. Against the whole segment it is flat from 10 upward.
-- Sensitivity. 72 settings (shrinkage 5 to 60, false-flag target 0.25, 0.5 and 1.0, minimum deals 10 to 16, with and without leave-one-out). Dahl is flagged in 72, Krol in 25, Ferrer in 7, Lambert in 4. Any slot change appears in 7 of 72, all with the whole-segment comparator.
-- Stability. On the first three quarters (275 of 401 deals) the sunset flag covered Healthcare Mid-Market and Logistics Enterprise. Only Healthcare Mid-Market holds for the full year. Dahl's flag holds on the first three quarters and on the mature cohort (deals created by 2026-03-31).
+- Sensitivity. 72 settings (shrinkage 5 to 60, false-flag target 0.25, 0.5 and 1.0, minimum deals 10 to 16, with and without leave-one-out). Every cell flagged in at least one setting: Sofie Dahl in Retail Mid-Market 72, Mateusz Krol in Field Services Mid-Market 26, Lucia Ferrer in Field Services Mid-Market 9, Hugo Lambert in Retail Mid-Market 7, Alina Rusu in Healthcare Mid-Market 1. Any slot change appears in 1 of 72 (Rusu out of Healthcare Mid-Market, with the whole-segment comparator, k = 30 and an 80 percent bar).
+- Stability. On the first three quarters (275 of 401 deals) no segment is a sunset candidate: Healthcare Mid-Market is starved (under the lead level) and Logistics Enterprise is a lead. On the full year Healthcare Mid-Market is a lead and Logistics Enterprise is not. Dahl's flag holds on the first three quarters and on the mature cohort (deals created by 2026-03-31).
 - Earlier build bugs: the first assignment rule found no valid move, the starved-segment test used EUR pipeline instead of the share of deals created, and two edge cases divided by zero in partial runs. All are logged.
 - About 196 new-business deals are still open and excluded from every rate, so the closed sample leans toward faster deals.
 
 ## What was cut and why
 
 - The inferred tier (adding an AE to a segment on a rep-level record). The record rested on one cell and the validation key shows no planted effect for that pair.
-- The hiring call. The data has no quota, no forward pipeline and no deal-size weighting.
+- The hiring call. The data has a quota per AE, which this model does not use (it judges win rates and coverage, not attainment). It has no forward pipeline and no deal-size weighting, and capacity is calibrated on each AE's own load in the same year.
 - The knock-on swap and the SDR outbound pause. Healthcare Mid-Market outbound won 1 of 13, above the company outbound rate.
 - The cycle ratio, size-band comparison and average-deal-size shrinkage. No decision used them.
 - Wilson intervals, the normal approximation, and a handful of wrappers.
@@ -98,13 +106,14 @@ The change log has the full list. The main findings:
 
 ## Tests
 
-137 tests, pytest, in `tests/`.
+153 tests, pytest, in `tests/`.
 
 - Unit tests on small hand-made fixtures with hand-computed values: Beta probabilities, the mix adjustment, leave-one-out, the scorecard, each constraint, assignment, capacity, impact, the null test.
 - Config tests: each setting (evidence bar, shrinkage, minimum deals, comparator) is changed on a fixture and the output must move.
 - A test that a thin cell can never be part of a move, tests of the two-sided probability (identical distributions give 0.5, swap gives one minus, a huge comparator reproduces the one-sided answer), and tests of the bar-selection rule.
 - Regression tests that pin headline numbers on the committed data.
-- Report and chart tests: the memo starts with the recommendation, has no em dash, every chart link resolves, heatmap outlines equal the watch list.
+- Report and chart tests: the memo starts with the recommendation, has no em dash, every chart link resolves, heatmap outlines equal the watch list, no report prints a probability as 100 or 0 percent, the memo has no double full stop when an optional line exists, and the slot counts are computed (a cut of a segment whose AEs all cover three segments is 1 dropped and 0 added).
+- Segment-level tests: the shuffle keeps each deal's segment and source and each source's number of wins, the segment bar table is repeatable and the rule picks the lowest candidate that meets the target, bookings per slot alone never sets a status.
 
 ## Validation scorecard
 
@@ -116,7 +125,7 @@ The change log has the full list. The main findings:
 | Not enough evidence | 15 |
 | Wrong | 0 |
 
-16 planted rep-by-segment pairs (10 strong, 6 weak). The one flagged cell (Dahl in Retail Mid-Market) is a planted effect in the flagged direction. At an 80 percent bar the model recovers 4 (adding Ferrer, Krol and Lambert), but that bar flags 3.8 cells per run by chance. Pooled, the strong pairs won 22.4 percent and the weak pairs 10.0 percent, so the effect is real but mostly invisible cell by cell. Healthcare Mid-Market, the weak segment, was recovered. For a true effect the model says "not enough evidence" rather than a wrong answer.
+16 planted rep-by-segment pairs (10 strong, 6 weak). The one flagged cell (Dahl in Retail Mid-Market) is a planted effect in the flagged direction. At an 80 percent bar the model recovers 4 (adding Ferrer, Krol and Lambert), but that bar flags 3.7 cells per run by chance. Pooled, the strong pairs won 22.4 percent and the weak pairs 10.0 percent, so the effect is real but mostly invisible cell by cell. Healthcare Mid-Market, the planted weak segment, is found as a lead and not recovered at the calibrated segment bar (94 percent against 95 percent); at the earlier 80 percent test it would have been. The bar rule that moved both bars stricter was introduced after the key had been read, so the bars are not fixed in advance of the key; `VALIDATION.md` says so. For a true effect the model says "not enough evidence" rather than a wrong answer.
 
 ## Run it yourself
 
