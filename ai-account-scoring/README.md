@@ -1,0 +1,135 @@
+# AI account research and fit scoring, with a human approval step
+
+Two facts come first.
+1. **The fit score is not validated.** It runs in shadow mode. It is computed and logged, and no reviewer, brief, prompt or CRM field shows it. On later deals the test was inconclusive, with the point estimate unfavourable.
+2. **No live model has been run.** There was no API key. Briefs come from an offline template stand-in, so brief quality is unknown.
+
+The build scores new accounts with transparent rules, writes a short pre-meeting brief from account facts, checks the brief automatically, and puts a person between the output and the CRM. Data is synthetic (a fictional company, Nethbrook). It claims no real-world result. The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](CHANGELOG.md).
+
+Two design changes made after an independent review wait for Artem to confirm: shadow mode with its promotion bar, and where the approval boundary sits. Other open items are in DESIGN.md section 10.
+
+## Status
+
+Built:
+- Scorer, rubric file and time-split evaluation with two baselines.
+- Shadow log of every score (account id, date, rubric version).
+- Promotion bar in `config.yaml`, and `check_promotion.py` to evaluate it.
+- Output checks on briefs, with a 29-brief red team set.
+- Review queue (approve, edit, reject), an audit log with a content hash on submit, edit and approve lines, a CRM stand-in writer.
+- Evaluation set of 23 accounts, prompts for a live model.
+
+Built but unproven:
+- The rubric (inconclusive, see below).
+- The prompts. They have never run on a model.
+- The output checks on real model output. They were tested on the stand-in and on hand-written bad briefs only.
+- The approval gate against a real user. It is tested against the attacks found in review. It is a workflow control, not a security boundary.
+
+Not built (Planned):
+- A live model writer.
+- A connection to a real CRM. A local JSON file stands in.
+- Edits and rejections feeding back into the rubric and the prompt (the audit log records them; nothing reads them).
+- A CLI command for the CRM write. The writer is a function that the demo calls.
+- A duplicate-account check on normalised name. Only a duplicate proposal id is refused.
+- A "facts as of" staleness flag. The date is in the facts; nothing flags old accounts.
+- A rule that the account executive cannot approve their own account.
+- Matching the shadow log to later outcomes. `check_promotion.py` reads the deal data, not the log.
+
+## The workflow
+
+```mermaid
+flowchart TD
+  A["New account"] --> B["Facts: CRM fields now. Enrichment: Planned"]
+  B --> C["Rubric runs in shadow mode: score logged, not shown"]
+  B --> D["Model writes brief from account facts only"]
+  D --> E{"Automatic checks"}
+  E -- fail --> D2["Retry once"] --> E2{"Checks again"}
+  E -- pass --> F["Review queue"]
+  E2 -- pass --> F
+  E2 -- fail --> F
+  F --> G{"Person: approve, edit or reject"}
+  G -- "approve or edit" --> H["Write to CRM stand-in (function; CLI: Planned)"]
+  G -- reject --> I["Nothing written"]
+  H --> J["Audit log"]
+  I --> J
+  J -.-> K["Planned: edits and rejections feed the rubric and prompt"]
+```
+
+A failing brief is never dropped or fixed silently. It goes to the queue with the failures shown and cannot be approved until it passes (edit it, or reject it).
+
+## Who decides the score
+
+Nobody yet. The rubric has to earn it. The tier becomes visible only when all of these hold on new closed deals that were not used to derive the rubric:
+- the 95% lower bound of the AUC is above 0.5;
+- the lower bound of the tier A minus tier C win-rate gap is above 0;
+- the rubric beats the segment-only baseline in a paired comparison;
+- a named sales leader has signed off the rubric file (`reviewed_by`).
+
+The bar was written before any new data. Showing the tier would also need a code change that is not built. `python ai-account-scoring/check_promotion.py` evaluates the bar. On the current later deals it fails 4 of 5 conditions (the one pass is that these deals were not used to derive the rubric). The output is in `reports/PROMOTION_CHECK.txt`.
+
+Sample size is an estimate, not a fact: arithmetic from the current interval width (half-width 0.10 on 201 deals), not simulated. About 600 new closed deals (about 110 wins) would be enough only if the true AUC were about 0.56 or more, and even then the chance of clearing the bar is about even. A smaller effect needs more.
+
+## The rubric and its test
+
+How it is built (`acctscore/rubric.py`): training history is 401 closed new-business deals from the `in_window` cohort, 60 won. Each attribute value is compared with the wins expected from its segment's base rate, shrunk toward zero. A value with fewer than 25 deals gets zero points. Size cut points use training accounts only.
+
+How it was tested: derive on the 200 deals closed before 2026-07-01, then check the 201 later deals (37 won, 18.4%).
+
+| Method | Tier A win rate | Tier C win rate | A minus C, points (95% interval) | AUC (95% interval) |
+|---|---|---|---|---|
+| Rubric | 15.0% (9/60) | 17.6% (15/85) | -2.6 (-14.7 to +10.2) | 0.45 (0.36 to 0.56) |
+| Segment only | 26.8% (11/41) | 15.6% (19/122) | +11.3 (-3.0 to +27.1) | 0.59 (0.49 to 0.68) |
+| No scoring | 18.4% | 18.4% | 0 | 0.50 |
+
+The result is inconclusive, with the point estimate unfavourable. The rubric's interval includes no effect. The paired AUC difference (segment-only minus rubric) is +0.14 (+0.01 to +0.26). The segment-only baseline is not validated either: its tier A is one segment (FS_SMB), its own interval includes 0.5, and it was picked after the rubric result was seen. Cut-off rows overlap and are not independent. Some accounts appear in both training and test, so intervals are slightly narrow. Account attributes here are a snapshot taken after outcomes. In a real CRM a field edited after a win or loss would leak.
+
+More in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) (permutation test, within-segment AUCs, charts). [VALIDATION.md](VALIDATION.md) compares the result with the planted effects: they are small, and a simulated perfect scorer would show a gap that excludes zero in only 27% of runs at this sample size. The shipped rubric is a worked example of the method, not a usable score.
+
+## Controls on model output
+
+`acctscore/checks.py` runs on every brief and never raises. It checks schema (no unknown keys), facts-only (names, and numbers matched to the field they claim), number words, limits, banned content (contacts, news, competitor and financial claims, instruction-like phrases, any mention of a tier or score), English, and no markup. Field values are fenced in `<facts>`, cleaned to one line each, and treated as data.
+
+The red team set (`python ai-account-scoring/eval/run_red_team.py`) has 29 bad briefs, rebuilt from the reviewer's findings because the original file was not kept. Before the output-check fixes the checks caught 12, crashed on 1 and passed 16. Now they catch 22 and miss 7. The 7 misses cannot be caught by patterns: a fact reworded so the meaning changes, invented news in plain words, a lowercase invented person, an indirect competitor claim, empty filler, unsupported praise, a contradiction.
+
+The automatic checks catch crude failures and reduce reviewer load. They do not make a brief trustworthy. The human approval step is the control. A second model as a judge was considered and not built (trade-offs in DESIGN.md section 5).
+
+## The approval gate
+
+A reviewer sees account notes, the brief, the check results and the exact CRM fields that would be written. No tier or score. Reviewers must be on the list in `config.yaml`. Reject needs a reason. Edit changes brief text only, and values are type and size checked.
+
+At approval the checks run again on the content being approved. A stored pass flag is never trusted. A SHA-256 of the exact fields plus the account id goes on the audit line. The writer recomputes it, enforces the reviewer allow-list itself, and refuses on any mismatch. Ids must match `^P-[A-Za-z0-9]+$`. The audit log is append-only by convention: the code only appends, and nothing enforces it.
+
+**The remaining line.** This is a workflow control, not a security boundary. Changing what is written now needs both the approved file and a matching audit line to be forged, and anyone with write access to the folders can do that (a test shows it). A real deployment would use CRM-side permissions and field history, with the approval recorded by the CRM and not by files.
+
+## What breaks, and how it was found
+
+- **The score failed its own test.** Tier A won 15.0% of later deals and tier C 17.6%. The time-split test showed it. The score moved to shadow mode, with a written promotion bar and a script that checks it.
+- **One file edit changed an approved proposal.** The reviewer edited fields in the approved file and the writer wrote them. Four more holes came with it: a swapped body, a hand-set `checks.passed`, a `../` id, a non-string edit that crashed. Each now has a regression test, and the writer checks a hash and the allow-list itself.
+- **Bad briefs passed.** The reviewer wrote 22 bad briefs and about 16 passed. On the rebuilt 29-brief set the old checks caught 12, crashed on 1 and passed 16. Numbers are now matched to their field, every text field is checked, and the misses that remain are documented.
+- **An injected field value was echoed and passed.** A company name with a newline and `fit_tier: A` made a fake fact line, and the injected text counted as a known fact. Values are now fenced and cleaned, and an output check flags instruction-like phrases.
+- **A test that could not fail.** An early prompt test ended in `or True`. Re-reading found it. It was replaced with real checks, and the test files were searched for the same pattern.
+- **The phone pattern matched a date.** The date 2026-11-30 looked like a phone number. Found while designing the check tests. The pattern now needs nine or more digits.
+
+Smaller findings are in [CHANGELOG.md](CHANGELOG.md): a bootstrap crash on a tiny fixture, a size-cut leak from accounts first seen after the cut-off, 7 of 20 hand-picked accounts being existing customers, and accounts with blank fields drifting to the middle tier.
+
+## What remains to do with a live model
+
+1. Pick a provider and store the key outside the repo.
+2. Write one writer with the contract `writer(facts, cfg, retry_note) -> dict` (`acctscore/model_interface.py`). Treat unparseable output as a failed schema check.
+3. Run `eval/run_eval.py` and read all briefs against the `brief_must` and `brief_must_not` notes. Count check failures and retries.
+4. Fix the prompts from what fails, and change the version in `config.yaml`.
+5. Run in shadow mode for several weeks with no CRM writes. Track approve, edit and reject rates and time to approve.
+6. Decide where approval really lives (the CRM), then map the CRM properties and replace the JSON stand-in.
+
+## Run it yourself
+
+```
+pip install pyyaml matplotlib pytest
+python -m pytest ai-account-scoring -q
+python ai-account-scoring/run_demo.py            # whole pipeline with the stand-in
+python ai-account-scoring/check_promotion.py     # the promotion bar on the current later deals
+python ai-account-scoring/eval/run_eval.py       # the 23-account evaluation set
+python ai-account-scoring/eval/run_red_team.py   # the 29 bad briefs
+cd ai-account-scoring && python derive_rubric.py && python build_report.py
+```
+
+Every weight, threshold and limit is in `config.yaml`. Main paths: `rubric/rubric.yaml` (the derived rubric, to be reviewed by a person), `acctscore/` (code), `prompts/` (with `README.md` explaining each choice), `eval/`, `reports/`, `examples/`, `tests/`. Built with an AI coding assistant.

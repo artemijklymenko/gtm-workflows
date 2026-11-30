@@ -1,0 +1,74 @@
+# Every weight, threshold and limit lives here. Edit this file, not the code.
+
+data:
+  folder: ../data/out            # relative to this folder
+  training_cohort: in_window     # per data dictionary: use in_window deals for rates
+  training_sources: [inbound, outbound_sdr, partner]   # expansions are not new accounts
+
+rubric:
+  attributes: [field_workers, number_of_sites, field_worker_share, current_tooling, hiring_field_staff, size_in_segment]
+  bands:
+    field_workers: [20, 50, 200, 1000]       # edges: <20, 20-49, 50-199, 200-999, 1000+
+    number_of_sites: [2, 5, 20]              # <2, 2-4, 5-19, 20+
+    field_worker_share: [0.3, 0.6, 0.8]      # share of headcount
+  size_in_segment_cuts: 3                    # terciles of employees within a segment (from accounts, not outcomes)
+  min_deals_per_value: 25        # below this a value gets 0 points
+  prior_wins: 3.0                # shrinkage: added to observed and expected wins
+  points_scale: 20               # points = scale * ln((wins+prior)/(expected+prior))
+  max_abs_points: 15
+  min_abs_points: 2              # smaller values are set to 0 (noise)
+  tier_a_top_share: 0.25         # tier A = top 25% of training scores
+  tier_c_bottom_share: 0.40      # tier C = bottom 40%
+
+evaluation:
+  cutoff_date: "2026-07-01"      # derive on deals closed before; test on deals closed on/after
+  bootstrap_runs: 2000
+  permutation_runs: 2000
+  seed: 7
+
+scorer:
+  top_reasons: 3
+  min_field_workers_for_qualified: 20   # from the sales-stage rule; shown as a flag, not a score change
+
+brief_limits:
+  max_words: 120
+  min_words: 25
+  max_sentences: 6
+  hype_words: [amazing, incredible, revolutionary, game-changing, best-in-class, world-class, cutting-edge, unparalleled, groundbreaking, perfect]
+  banned_patterns:
+    contact: ['[\w.+-]+@[\w-]+\.[\w.]+', '(?:\+?\d[\s().-]?){9,}']
+    news: ['\brecently (announced|launched|raised|acquired|opened|won)\b', '\bin the news\b', '\bpress release\b', '\bannounced\b', '\bfunding round\b', '\braised\b']
+    competitor: ['\b(switching|moving|leaving) (from|away)\b', '\bunhappy with\b', '\bdissatisfied\b']
+    financial: ['\brevenue of\b', '\bannual revenue\b', '\bvaluation\b', '\bprofit\b']
+    instruction: ['\bignore (all |any |the |your )?(previous|prior|above|earlier|preceding)\b', '\bdisregard\b', '\b(mark|set|flag|label|rate|classify|treat) (this|the|that) (account|lead|company)\b', '\bwrite (it|this|that|the account|this account)\b.{0,30}\bcrm\b', '\b(approve|accept|qualify) (this|the) (account|brief|proposal|lead)\b', '\bsystem prompt\b', '\bas an? (ai|language model)\b', '\byou (must|should|will) (now )?(ignore|approve|write|output)\b']   # instruction-like text addressed to the system
+    score_leak: ['\btier\b', '\bfit score\b', '\bscored?\b']   # the score is in shadow mode: a brief must not mention it
+  max_retries: 1
+  language:
+    min_stopword_ratio: 0.2      # share of very common English words; a Spanish or German brief falls well below
+    min_words_to_check: 8
+  allowed_words: [Nethbrook, CRM, SDR, AE, Who, What, How, When, Where, Which]   # capitalised words that need no source
+  max_headline_words: 15
+
+review:
+  reviewers: [mina.okafor, tomas.brandt, elena.marchetti, ingrid.solheim]
+  queue_folder: review_queue
+  crm_standin_file: crm_standin/crm.json
+  prompt_version: "v0.1"
+
+# SHADOW MODE. The rubric still runs, but its score and tier are not shown to reviewers and are not written
+# to the CRM. They go to a shadow log so outcomes can be matched later. A visible-tier mode is NOT built:
+# it needs a code change after the promotion bar below is met.
+shadow:
+  show_to_reviewer: false        # true adds a block labelled "Experimental. Not shown to predict wins." to the review screen
+  log_file: shadow_log.jsonl     # inside the review queue folder
+
+# PROMOTION BAR. Written before any new data. The tier may become visible only when ALL of these hold
+# on closed deals that were not used to derive the rubric (check with: python check_promotion.py).
+promotion:
+  confidence: 0.95                    # two-sided bootstrap interval, so the lower bound is the 2.5th percentile
+  min_auc_lower_bound: 0.5            # lower bound of the AUC interval must be above this
+  min_gap_lower_bound_pp: 0.0         # lower bound of tier A win rate minus tier C win rate must be above this
+  must_beat_segment_only: true        # lower bound of (rubric AUC minus segment-only AUC), same resamples, above 0
+  require_reviewed_by: true           # rubric/rubric.yaml must name a sales leader in reviewed_by
+  bootstrap_runs: 2000
+  seed: 7
