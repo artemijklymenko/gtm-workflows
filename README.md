@@ -1,5 +1,7 @@
 # GTM Workflows
 
+[![tests](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml/badge.svg?branch=integration)](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml)
+
 Worked examples of revenue operations problems on one fictional company, Nethbrook. Each example has a design page written before the code, tests, an independent review and an honest list of what broke.
 
 This repo is not real company data. It is not connected to a CRM. It claims no real-world results.
