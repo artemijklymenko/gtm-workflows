@@ -51,3 +51,6 @@ This change was made after reading the key, so it is logged separately.
 - The segment scorecard now compares each segment with the win rate its own source mix predicts (company rate times the source factors of the segment's deals), not the raw company rate. Probability of being below: Logistics Enterprise 95 percent to 80 percent; Healthcare Mid-Market 97 percent, unchanged. No segment status changed. The memo and tables show the predicted rate.
 - Tests: a two-segment fixture where an all-outbound segment wins exactly what its mix predicts (hand-computed 10 percent) is no longer a candidate.
 - Learned: a single comparison against the company rate hid a mix effect that the cell-level model already handled. The same adjustment belonged at segment level from the start.
+
+## 9. Write-up
+Added `README.md`. Checked every number in it against the final run (401 closed deals, 18 slots left alone, 75 tests, 3 recovered / 13 not enough evidence / 0 wrong, 9 of 12 sensitivity settings). Two sentences were corrected on that check: the exchange disappears in 3 settings, not only at the strictest, and the chart caption now says four slot changes between two AEs.
