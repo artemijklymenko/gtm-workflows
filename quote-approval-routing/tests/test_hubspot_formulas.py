@@ -92,6 +92,12 @@ def test_discount_is_rounded_before_it_is_compared(policy, definitions):
     assert formula_of(definitions, "nb_annual_net") == f"round_nearest(nb_ru_annual_net, {decimals})"
 
 
+def test_sanity_limits_come_from_the_yaml(policy, definitions):
+    formula = formula_of(definitions, "nb_line_bad")
+    assert f"> {policy['sanity_limits']['max_quantity']}" in formula
+    assert f"> {policy['sanity_limits']['max_unit_price']}" in formula
+
+
 def test_billing_frequencies_come_from_the_yaml(policy, definitions):
     formula = formula_of(definitions, "nb_line_billings_per_year")
     for name, count in policy["billings_per_year"].items():

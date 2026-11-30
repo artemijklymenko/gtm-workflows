@@ -26,6 +26,15 @@ billings_per_year:
   quarterly: 4
   annually: 1
 
+# Sanity limits on line values. A value above a limit is treated as a typing
+# mistake or a bad import, not as a real deal: the quote goes to deal desk as
+# malformed input. The limits are far above any real Nethbrook line, so a real
+# quote never hits them. They also keep the maths inside the range the engine
+# can calculate exactly. First-draft numbers for the owner to confirm.
+sanity_limits:
+  max_quantity: 1000000             # units on one line, up to and including this
+  max_unit_price: 10000000          # applies to unit price (credits too, by size) and list unit price
+
 # ---------------------------------------------------------------------------
 # Rule 1: discount matrix
 # Pick the band from the quote's annual list value, then the first tier the

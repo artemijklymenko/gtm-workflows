@@ -72,6 +72,7 @@ The rep gets every message that applies in one go, not one per attempt.
 | A 1-month term that does not auto-renew | The policy only covers month-to-month with auto-renew |
 | Only credit lines | Annual list value is zero, so there is no discount to calculate |
 | A value the engine cannot read | For example text in a number field, a negative quantity, a term that is not a whole number, an unknown billing frequency or line type |
+| A value above a sanity limit | A quantity above 1,000,000, or a unit price or list unit price above 10,000,000 (for a credit, its size is what counts). These are treated as typing mistakes or bad imports |
 
 The last row is the safety net. Anything unknown or malformed goes to a person. If the engine itself hits something unexpected, the quote also goes to deal desk.
 

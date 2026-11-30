@@ -9,7 +9,7 @@ arithmetic or a comparison gives blank; a blank in a condition counts as false.
 """
 
 import re
-from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
+from decimal import ROUND_DOWN, ROUND_HALF_UP, Context, Decimal, localcontext
 
 KEYWORDS = {"if", "then", "elseif", "else", "endif", "and", "or", "not"}
 TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?)|'([^']*)'|(<=|>=|!=|[-+*/<>=(),])|([A-Za-z_][A-Za-z_0-9]*))")
@@ -67,7 +67,8 @@ def call(name, args):
         if args[0] is None:
             return None
         step = Decimal(1).scaleb(-int(args[1]))
-        return args[0].quantize(step, rounding=ROUND_HALF_UP if name == "round_nearest" else ROUND_DOWN)
+        with localcontext(Context(prec=200)):     # wide enough that a huge value rounds instead of raising
+            return args[0].quantize(step, rounding=ROUND_HALF_UP if name == "round_nearest" else ROUND_DOWN)
     raise ValueError(f"Unknown function {name}")
 
 

@@ -282,6 +282,13 @@ BAD_QUOTES = {
     "zero term": make_quote(make_line(term_months=0)),
     "term is a list": make_quote(make_line(term_months=[12])),
     "price is not a finite number": make_quote(make_line(unit_price=float("nan"))),
+    "quantity above the limit": make_quote(make_line(quantity=1000001)),
+    "quantity of 1e30": make_quote(make_line(quantity=1e30)),
+    "unit price above the limit": make_quote(make_line(unit_price=10000001)),
+    "unit price of 1e30": make_quote(make_line(unit_price=1e30)),
+    "list price above the limit": make_quote(make_line(list_unit_price=10000001)),
+    "credit larger than the limit": make_quote(make_line(), make_line("Credit", list_unit_price=None, unit_price=-10000001)),
+    "quantity too big to be a float": make_quote(make_line(quantity=10 ** 400)),
 }
 
 
@@ -292,6 +299,15 @@ def test_malformed_input_goes_to_deal_desk(policy, description):
     assert result["checks_failed"] == ["malformed_input"]
     assert result["required_approver"] is None
     assert result["reasons"]
+
+
+def test_values_exactly_on_the_sanity_limits_are_accepted(policy):
+    line = make_line(quantity=1000000, list_unit_price=10000000, unit_price=10000000)
+    result = route_quote(make_quote(line), policy)
+    assert result["outcome"] == "auto_approved"
+    assert result["numbers"]["annual_list"] == 1e13
+    credit = make_line("Credit", list_unit_price=None, unit_price=-10000000)
+    assert route_quote(make_quote(make_line(), credit), policy)["checks_failed"] == []
 
 
 def test_unexpected_error_inside_the_engine_goes_to_deal_desk():

@@ -85,7 +85,7 @@ def deal_desk_problems(quote, policy):
     longest = policy["payment_terms"]["extended_max_days"]
     if is_number(days) and days > longest:
         problems.append(("payment_terms_too_long", f"Net {days} payment terms are longer than Net {longest}"))
-    for message in malformed_values(quote, list(policy["billings_per_year"])):
+    for message in malformed_values(quote, list(policy["billings_per_year"]), policy["sanity_limits"]):
         problems.append(("malformed_input", message))
     return problems
 

@@ -19,7 +19,9 @@ from fractions import Fraction
 
 
 def _is_number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return isinstance(value, int) or math.isfinite(value)
 
 
 def _is_whole(value):
@@ -102,10 +104,14 @@ def oracle_route(quote):
     for line in recurring:
         if not _is_number(line.get("unit_price")):
             malformed = True
-        if not _is_number(line.get("quantity")) or line.get("quantity") <= 0:
+        if not _is_number(line.get("quantity")) or line.get("quantity") <= 0 or line.get("quantity") > 1000000:
+            malformed = True
+        if _is_number(line.get("unit_price")) and abs(line.get("unit_price")) > 10000000:
             malformed = True
         if line.get("list_unit_price") is not None:
             if not _is_number(line.get("list_unit_price")) or line.get("list_unit_price") < 0:
+                malformed = True
+            elif line.get("list_unit_price") > 10000000:
                 malformed = True
         if line.get("line_discount_pct") is not None:
             if not _is_number(line.get("line_discount_pct")):

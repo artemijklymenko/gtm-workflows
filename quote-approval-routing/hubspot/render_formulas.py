@@ -1,7 +1,7 @@
 """Turn policy/approval_policy.yaml into HubSpot property definitions.
 
 Nothing in the formulas is typed by hand: every band, tier, term row, payment
-limit, billing frequency and the rounding step is read from the YAML. To change
+limit, billing frequency, sanity limit and the rounding step is read from the YAML. To change
 the policy, edit the YAML and run this script again:
 
     python quote-approval-routing/hubspot/render_formulas.py            # rewrite the JSON
@@ -132,11 +132,16 @@ def line_properties(policy):
     disc, term, auto = i["line_discount_pct"], i["term_months"], f"bool({i['auto_renew']})"
     recurring = "nb_line_is_recurring = 1"
     frequencies = list(policy["billings_per_year"])
+    max_quantity = num(policy["sanity_limits"]["max_quantity"])
+    max_price = num(policy["sanity_limits"]["max_unit_price"])
 
     bad_values = any_of([
         f"not is_present({unit})",
         f"not is_present({qty})",
         f"{qty} <= 0",
+        f"{qty} > {max_quantity}",
+        f"({unit} > {max_price} or 0 - {unit} > {max_price})",
+        f"(is_present({list_price}) and {list_price} > {max_price})",
         f"(is_present({list_price}) and {list_price} < 0)",
         f"(is_present({disc}) and ({disc} < 0 or {disc} > 100))",
         "nb_line_billings_per_year = 0",

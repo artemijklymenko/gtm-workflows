@@ -38,3 +38,30 @@ approver) was applied to a scratch copy under /tmp:
 - New test suite on the broken engine: 6 failed, 174 passed. The exhaustive check reported 11,794 mismatches
   in 62,292 quotes.
 - The real engine was not changed by this proof.
+
+## A2. Sanity limits on huge values
+
+Why: a quantity of 1e30 (or a unit price of 1e30) made the engine fail with `engine_error`, because the exact
+decimal maths cannot round a number that large. The independent oracle said `auto_approved` for the same quote.
+Both ended up outside deal desk or in the wrong place, and the two implementations disagreed.
+
+What changed:
+- `policy/approval_policy.yaml`: new `sanity_limits`: `max_quantity: 1000000`, `max_unit_price: 10000000`.
+  They are first-draft numbers, far above any real Nethbrook line, and also keep the maths in the exact range.
+- Engine (`routing/input_checks.py`): a recurring line with a quantity above the limit, or a unit price (by
+  size, so a credit too) or list unit price above the limit, is `malformed_input`, so deal desk. A whole number
+  too large to convert to a float (for example 10 to the power of 400) no longer crashes `is_number`.
+- Oracle (`tests/oracle.py`): the same two limits typed in as literals, and the same large-integer fix.
+- Grid (`tests/quote_grid.py`): six new junk values on every field: 1,000,000, 1,000,001, 10,000,000,
+  10,000,001, 1e30 and -1e30.
+- HubSpot generator (`hubspot/render_formulas.py`): the "line unreadable" formula now has the three limit tests,
+  read from the YAML. The generated JSON was regenerated. The simulator (`hubspot/formula_eval.py`) rounds with
+  a wider precision, so a huge value rounds instead of raising.
+- Tests: 7 new malformed-input cases, one test that values exactly on the limits are still accepted, one test
+  that the formulas read the limits from the YAML.
+- `docs/policy.md`: new row in the deal-desk table. `DESIGN.md` section 7: the limits are listed for Artem.
+
+Before (new tests and grid, old engine): 9 tests failed, 179 passed; the exhaustive check showed 36 mismatches.
+After: 189 passed. Exhaustive check: 62,532 quotes (240 more, from the new junk values), 0 mismatches.
+Formula check: up to date. A one-off run of every representable quote in the full grid through the generated
+formulas in the simulator: 60,786 quotes, 0 differences from the engine.

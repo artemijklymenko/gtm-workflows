@@ -100,7 +100,8 @@ POLICY_FLAGS = list(FLAGS)[:8]
 
 # Values a CRM export or a careless integration might put in any field.
 JUNK = [None, "", "12", "EUR", "monthly", "one_time", True, False, [], {}, float("nan"), float("inf"),
-        -500, -1, 0, 0.001, 1, 2, 12, 12.5, 30, 31, 36, 37, 60, 61, 100, 100.01, 1000000000]
+        -500, -1, 0, 0.001, 1, 2, 12, 12.5, 30, 31, 36, 37, 60, 61, 100, 100.01, 1000000000,
+        1000000, 1000001, 10000000, 10000001, 1e30, -1e30]   # the last six sit on and above the sanity limits
 QUOTE_FIELDS = ["currency", "payment_terms_days", "quote_level_discount_pct", "line_items"]
 LINE_FIELDS = ["name", "kind", "list_unit_price", "unit_price", "quantity", "line_discount_pct",
                "billing_frequency", "term_months", "auto_renew"]

@@ -74,3 +74,4 @@ The workflow is the one HubSpot generates for quote approvals. It only branches 
 - The policy numbers in the YAML are a first draft. Please review them.
 - The approver roles: Sales Manager, VP Sales, Finance, Deal Desk.
 - Should Finance be a second sequential step instead of "highest wins"? Today a quote that needs VP Sales and Finance goes to Finance only.
+- Sanity limits on line values: a quantity above 1,000,000, or a unit price or list unit price above 10,000,000 (by size, for credits too), goes to deal desk as malformed input. The numbers are first-draft guesses and sit in the YAML. Please confirm or change them.

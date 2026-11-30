@@ -175,7 +175,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if not (string(nb_line_kind) = 'recurring' or string(nb_line_kind) = 'one_time') then 1 elseif nb_line_is_recurring = 1 and (not is_present(price) or not is_present(quantity) or quantity <= 0 or (is_present(nb_list_unit_price) and nb_list_unit_price < 0) or (is_present(hs_discount_percentage) and (hs_discount_percentage < 0 or hs_discount_percentage > 100)) or nb_line_billings_per_year = 0 or (is_present(nb_term_months) and (nb_term_months < 1 or round_down(nb_term_months, 0) != nb_term_months))) then 1 else 0 endif",
+      "calculationFormula": "if not (string(nb_line_kind) = 'recurring' or string(nb_line_kind) = 'one_time') then 1 elseif nb_line_is_recurring = 1 and (not is_present(price) or not is_present(quantity) or quantity <= 0 or quantity > 1000000 or (price > 10000000 or 0 - price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price < 0) or (is_present(hs_discount_percentage) and (hs_discount_percentage < 0 or hs_discount_percentage > 100)) or nb_line_billings_per_year = 0 or (is_present(nb_term_months) and (nb_term_months < 1 or round_down(nb_term_months, 0) != nb_term_months))) then 1 else 0 endif",
       "description": "1 when a value cannot be worked with. The quote goes to deal desk"
     },
     {
