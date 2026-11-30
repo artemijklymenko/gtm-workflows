@@ -35,7 +35,7 @@ Added the bubble chart (one bubble per solution), the stage funnel, a request-co
 - Learned: "build now" has 4 entries, not 5, because the value floor and the decline floor remove solutions before the top-5 rule applies.
 
 ## 6. Validation and README
-Opened `data/PLANTED_PATTERNS.md` after the build was committed and wrote VALIDATION.md and README.md. No code or config was changed after reading the key.
+Read `data/PLANTED_PATTERNS.md` after the build was committed and wrote VALIDATION.md and README.md. No code or config was changed between the last build commit and the validation commit (the git diff shows only VALIDATION.md). The key was already in the repository, so "read only afterwards" cannot be proven from the history.
 - Learned from the key: the silent decline flag never fired for a customer who was not already red, and the EUR 50,000 floor sits above the start of the top ARR quarter (EUR 40,128). An experiment with a EUR 40,000 floor (not committed) flags one more amber customer, C0052, and no green customer. The floor stays at 50,000 and is listed as a decision.
 - Learned from the key: revenue at risk per solution leaves out churned customers, which understates Offline mobile mode (20% shown against 61% of requests from at-risk customers).
 
@@ -120,3 +120,12 @@ All four PNGs were opened before and after the changes and checked by eye.
 - Request grid: title now computed from the data ("17 of 25 grid cells", was a fixed "25"); text colour chosen by contrast on each cell.
 - Stage chart: renamed from stage_funnel.png to stage_bars.png because it is a stacked bar, not a funnel; every segment is labelled, each bar has a total, and each stage has its own hatch pattern as well as its colour.
 - Not fixed: none known. The heatmap is long (45 rows) by design.
+
+## R13. Docs honesty and tidy-up
+- Replaced "blind" and "answer key opened only after the build" (README, VALIDATION.md, entry 6) with wording that can be checked: the analysis was written without consulting the key; this cannot be proven from the git history because the key was already in the repository; no code or config changed between the last pre-validation commit (ae7a601) and the validation commit (241f7b5, which added only VALIDATION.md); later changes are listed as post-validation (R9) or review fixes.
+- DESIGN.md: header now says it was edited after it was first written; a dated Amendments section lists every later change, including the two made during the build (cut points 65/45 to 70/55, onboarding rule); "11 churn events" corrected to 15 events (11 churned, 4 downgraded); mermaid labels with colons, commas, slashes or parentheses are quoted; Decisions for Artem rewritten.
+- Revenue non-additivity is now stated under every table that shows revenue per solution (recommendation, both lens tables, churned-customer table).
+- Restored the alert volume table, which fix 5 had dropped by accident; a regression test now checks that the reports keep the sections the review asked for.
+- Dead code removed: `alert_levels`, `is_flagged`, the unused `any_alert` fields, the unused `health_now` parameter of `eligible_requests`, `band_counts`, `effort_offsets`, `quantile`, `baseline_band_fn`, and the config options `build_top_n`, `built_stages` and `min_arr_eur`.
+- README rewritten (about 130 lines) from the real findings, in neutral voice.
+- Tests: 95 passed.

@@ -72,7 +72,7 @@ def test_effort_divides_the_score():
 
 
 def test_eligibility_drops_churned_and_declined():
-    elig, excluded = pr.eligible_requests(REQS, CUSTOMERS, HEALTH, CFG)
+    elig, excluded = pr.eligible_requests(REQS, CUSTOMERS, CFG)
     assert [r["request_id"] for r in elig] == ["r1", "r2", "r3", "r4", "r7"]
     assert excluded["churned customer"] == 1 and excluded["stage Declined"] == 1
 
@@ -101,7 +101,7 @@ def test_rollup_second_solution_hand_computed():
 def test_totals_across_solutions_are_not_additive():
     rows = pr.rollup(REQS, CUSTOMERS, HEALTH, SOLUTIONS, CFG)
     assert sum(r["revenue_eur"] for r in rows) == 270000.0
-    unique_customers = {r["customer_id"] for r in pr.eligible_requests(REQS, CUSTOMERS, HEALTH, CFG)[0]}
+    unique_customers = {r["customer_id"] for r in pr.eligible_requests(REQS, CUSTOMERS, CFG)[0]}
     assert sum(CUSTOMERS[c]["arr_current_eur"] for c in unique_customers) == 170000.0   # C1 appears in both solutions
 
 
@@ -187,7 +187,7 @@ def test_customer_whose_own_request_is_built_is_not_still_waiting():
             req("d", "C3", "S1", 3, 3, "Open", 2)]           # ...even though it also has an Open request
     customers = {"C1": CUSTOMERS["C1"], "C2": CUSTOMERS["C2"], "C3": {"status": "active", "arr_current_eur": 30000.0}}
     health = {c: {"band": "red", "silent_decline": False} for c in customers}
-    elig, excluded = pr.eligible_requests(reqs, customers, health, CFG)
+    elig, excluded = pr.eligible_requests(reqs, customers, CFG)
     assert [r["request_id"] for r in elig] == ["a"]
     assert excluded["already has it"] == 3
     row = pr.rollup(reqs, customers, health, SOLUTIONS, CFG)[0]
@@ -309,5 +309,5 @@ def test_churned_customers_are_excluded_from_ranking_and_scores():
     assert row["retention_score"] == pytest.approx(100000 * 0.8 / 2)
     ranked = pr.ranked([row], "retention")
     assert ranked[0]["customers"] == 1
-    elig, _ = pr.eligible_requests(reqs, CUSTOMERS, HEALTH, CFG)
+    elig, _ = pr.eligible_requests(reqs, CUSTOMERS, CFG)
     assert [r["request_id"] for r in elig] == ["a"]

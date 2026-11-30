@@ -37,7 +37,7 @@ def have_it_pairs(requests, customers, cfg):
             if r["stage"] in cfg["have_it_stages"] and customers[r["customer_id"]]["status"] != "churned"}
 
 
-def eligible_requests(requests, customers, health_now, cfg):
+def eligible_requests(requests, customers, cfg):
     """Requests that still count as demand. Returns (eligible, excluded_counts).
 
     Left out: customers that churned, stages that are not live (Declined, Sold), and any customer that
@@ -109,7 +109,7 @@ def lost_demand(requests_for_solution, customers, health_now):
 
 def rollup(requests, customers, health_now, solutions, cfg):
     """One row per solution with revenue counted once per customer per solution."""
-    eligible, _ = eligible_requests(requests, customers, health_now, cfg)
+    eligible, _ = eligible_requests(requests, customers, cfg)
     have = have_it_pairs(requests, customers, cfg)
     by_sol_all = defaultdict(list)
     for r in requests:

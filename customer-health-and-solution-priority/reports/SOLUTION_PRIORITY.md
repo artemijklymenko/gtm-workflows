@@ -80,6 +80,8 @@ ARR x risk weight (red 1.0, amber 0.4, green 0, silent decline at least 0.6) x v
 | 7 | Multi-language mobile app | 7,737 | 9 | EUR 395,595 | 8% | 3 |
 | 8 | Payroll export | 7,145 | 26 | EUR 2,570,859 | 0% | 2 |
 
+Revenue is the current ARR of the customers behind each solution, counted once per customer per solution. A customer that asks for several solutions appears in each row, so these figures do not add up across rows.
+
 ### Expansion: which requests grow revenue that is healthy?
 
 ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x value to us) / 5, divided by effort.
@@ -94,6 +96,8 @@ ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x va
 | 6 | Skills and certification tracking | 236,352 | 12 | EUR 1,071,792 | 7% | 3 |
 | 7 | Shift swap marketplace | 224,929 | 9 | EUR 1,256,618 | 4% | 3 |
 | 8 | Route optimisation | 182,000 | 24 | EUR 1,180,383 | 5% | 5 |
+
+Revenue is the current ARR of the customers behind each solution, counted once per customer per solution. A customer that asks for several solutions appears in each row, so these figures do not add up across rows.
 
 ### Retention evidence from customers that already left
 

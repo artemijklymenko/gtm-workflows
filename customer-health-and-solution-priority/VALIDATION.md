@@ -1,6 +1,6 @@
 # Validation against the answer key
 
-`data/PLANTED_PATTERNS.md` was opened only after the build, tests and reports were committed (commit "Add charts, generated reports, run command and regression tests"). Sections 8 and 9 of that file are the relevant ones. The hidden customer risk profiles are not in any file, so the comparison uses only what the key states. Nothing in the build was changed after reading the key. Numbers below come from runs in this session.
+The analysis was written without consulting `data/PLANTED_PATTERNS.md`. This cannot be proven from the git history, because the key was already in the repository when the build started. What can be checked: no code or config changed between the last pre-validation commit (ae7a601, "Add charts, generated reports, run command and regression tests") and the validation commit (241f7b5, which added only VALIDATION.md). Anything changed after that is listed under "Post-validation changes" below and in CHANGELOG.md. Sections 8 and 9 of the key are the relevant ones.
 
 ## Summary
 

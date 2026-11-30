@@ -44,26 +44,14 @@ def renewal_points(customers, as_of_date):
     return out
 
 
-def is_flagged(result, flagged_bands):
-    """Looser test: amber or red band."""
-    return result["band"] in flagged_bands
-
-
 def usable(result):
     """A scored month that has a band: it exists and the customer was not too new to score."""
     return result is not None and not result.get("too_new")
 
 
-def alert_levels(result, flagged_bands):
-    """(red, flagged, any_alert) for one scored month. any_alert also counts the silent decline flag."""
-    red = result["band"] == "red"
-    flagged = is_flagged(result, flagged_bands)
-    return red, flagged, flagged or result["silent_decline"]
-
-
 def rates_at_lead(points, scores, k, flagged_bands, lookup=None):
     """Band shares k months before each point. lookup {(customer, month): band} replaces the stored band."""
-    n_total, n_obs, red, flagged, anyalert = len(points), 0, 0, 0, 0
+    n_total, n_obs, red, flagged = len(points), 0, 0, 0
     for cid, m, _ in points:
         res = scores.get(cid, {}).get(add_months(m, -k))
         if not usable(res):
@@ -72,11 +60,9 @@ def rates_at_lead(points, scores, k, flagged_bands, lookup=None):
         n_obs += 1
         red += band == "red"
         flagged += band in flagged_bands
-        anyalert += (band in flagged_bands) or (lookup is None and res["silent_decline"])
     return {"k": k, "n_total": n_total, "n_observed": n_obs, "red": red,
             "red_rate": red / n_obs if n_obs else None,
-            "flagged": flagged, "flagged_rate": flagged / n_obs if n_obs else None,
-            "any_alert": anyalert, "any_alert_rate": anyalert / n_obs if n_obs else None}
+            "flagged": flagged, "flagged_rate": flagged / n_obs if n_obs else None}
 
 
 def lead_times(events, scores, lookback, lookup=None):

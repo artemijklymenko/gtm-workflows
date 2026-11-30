@@ -238,6 +238,7 @@ def health_report(R, chart_dir="charts"):
     au = bt["auc"]
     L.append("- Ranking quality (AUC, 0.5 is chance, 1.0 is perfect), with a 95% bootstrap interval that resamples customers: "
              + "; ".join(f"{METHOD_NAMES[m].lower()} {au[m][0]:.2f} ({au[m][1]:.2f} to {au[m][2]:.2f})" for m in backtest.METHODS) + ".\n")
+    L.append(alert_volume_text(bt))
     L.append(f"Does the composite earn its complexity? {verdict(bt)}\n")
     L.append(f"Caveats. This is {len(ev)} events and {len(rn)} renewals, so one customer moves a rate by 6 to 7 points. {anniv} of the {n_ev} churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see CHANGELOG.md), so neither is a clean out-of-sample choice.\n")
     L.append(cut_point_section(bt, hc))
@@ -332,6 +333,7 @@ def solution_report(R, chart_dir="charts"):
         rk = priority.ranked(rows, lens)[:8]
         L.append(table(["Rank", "Solution", "Score", "Customers", "Revenue behind it", "At risk", "Effort"],
                        [(i + 1, r["name"], f"{r[lens + '_score']:,.0f}", r["customers"], eur(r["revenue_eur"]), pct(r["risk_share"]), r["effort"]) for i, r in enumerate(rk)]) + "\n")
+        L.append(NOT_ADDITIVE + "\n")
     L.append("### Retention evidence from customers that already left\n")
     L.append("The ranking leaves out churned customers, and \"revenue at risk\" counts current customers only. That understates demand that came from customers who have already gone. "
              "This table shows it beside the ranking. It is win-back and \"we lost them waiting for this\" evidence and is not part of any score. "

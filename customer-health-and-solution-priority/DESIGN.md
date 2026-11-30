@@ -1,6 +1,6 @@
 # Design: customer health score and solution request prioritiser
 
-Written before any code. Every number below lives in `config.yaml` once built.
+First written before any code. It was edited later: every later change is listed, with its date, in section 11 (Amendments). The text below is the current wording. Every number below lives in `config.yaml` once built.
 
 ## 1. The problem in three lines
 - Customer Success sees churn late, because risk is spread over usage, tickets, invoices, contacts and surveys that nobody reads together.
@@ -10,21 +10,21 @@ Written before any code. Every number below lives in `config.yaml` once built.
 ## 2. The workflow
 ```mermaid
 flowchart TD
-  A[Monthly signals per customer] --> B[Six health components, 0-100 each]
-  B --> C[Weighted score and band: green / amber / red]
-  A --> D[Silent decline check vs own earlier usage]
-  C --> E[At-risk list for CSMs]
+  A["Monthly signals per customer"] --> B["Six health components (0-100 each)"]
+  B --> C["Weighted score and band: green / amber / red, or too new to score"]
+  A --> D["Second opinion check for large accounts (usage fall)"]
+  C --> E["At-risk list for CSMs: open alerts first"]
   D --> E
-  F[Requests logged with value to customer, value to us, effort, stage] --> G[Join customer health and contract revenue]
+  F["Requests logged with value to customer, value to us, effort, stage"] --> G["Join customer health and contract revenue"]
   C --> G
   D --> G
-  G --> H[Request priority: retention lens and expansion lens]
-  H --> I[Roll up per solution, revenue counted once]
-  I --> J[Ranked lists and bubble chart]
-  J --> K{Decision}
-  K -->|build now| L[Stage: Committed]
-  K -->|sell what is built| M[Stage: Sold]
-  K -->|decline| N[Stage: Declined]
+  G --> H["Request priority: retention lens and expansion lens"]
+  H --> I["Roll up per solution, revenue counted once"]
+  I --> J["Ranked lists and bubble chart"]
+  J --> K{"Decision"}
+  K -->|build now| L["Stage: Committed"]
+  K -->|sell what is built| M["Stage: Sold"]
+  K -->|decline or validate| N["Stage: Declined"]
 ```
 
 ## 3. Health score design
@@ -47,6 +47,8 @@ A clean procedure would be one of two. (a) Fix the cut points in advance from a 
 
 Onboarding: new customers ramp up (usage share starts near 30% and reaches about 75% over three to four months). In the first 3 months after contract start the usage share and trend components are left out, and the silent decline check only uses months after the ramp. This rule was added after looking at the data (see CHANGELOG).
 
+Too new to score: a customer inside the onboarding window, or with data for under 50% of the total weight (`too_new.min_weight_available`), gets no band. It is left out of the band counts and the heatmap colours, and listed on its own with what is known so far. In the priority lenses it counts with retention weight 0 and expansion weight 0.5. This was added after the review found that one late invoice could turn a large new customer from 100 to red.
+
 Missing data: a component with no data is left out and the remaining weights are rescaled to add up to 1. It is not filled with 50, because 50 would pull a good customer down and a bad one up. This covers the survey (only 4 months a year, only if answered), short histories (no ticket baseline, no trend) and a survey older than 6 months. Each score carries a confidence figure: the share of the weight that was available. A non-answer is not scored. It is shown, so a CSM sees "no survey".
 
 ## 4. The hard case: quiet decline
@@ -59,7 +61,7 @@ Per request, per lens. Value on a 1-5 scale is divided by 5. Revenue is the cust
 
 - Retention lens: ARR x risk weight x (value to customer / 5). Risk weight: red 1.0, amber 0.4, green 0.0, silent decline at least 0.6.
 - Expansion lens: ARR x healthy weight x sqrt(value to customer x value to us) / 5. Healthy weight: green 1.0, amber 0.5, red 0.0.
-- Both are divided by effort (1-5). Declined requests and requests from churned customers are out of the ranking.
+- Both are divided by effort (1-5). Declined requests, requests from churned customers and requests from customers that already have the solution (their own request is Built or Sold) are out of the ranking. Requests from churned customers are shown beside it as win-back evidence.
 
 Health does not multiply the score as one number, because an at-risk customer's request can matter more, not less. That is why the two lenses use opposite weights: the retention lens grows with risk, the expansion lens shrinks with it. Keeping them apart stops a red customer's request from being ranked down as "low health".
 
@@ -82,16 +84,17 @@ Scores are whole numbers 1-5 and effort is one value per solution, so request-le
 - Churned customers with open requests: excluded from ranking and listed.
 
 ## 8. What was cut
-- A machine-learning churn model: 131 customers and 11 churn events are too few to train and test one, and a CSM could not explain it.
+- A machine-learning churn model: 131 customers and 15 churn or downgrade events (11 churned, 4 downgraded) are too few to train and test one, and a CSM could not explain it.
 - Sentiment analysis of request text: scores are already given; free text adds noise.
 - Per-segment weights: not enough events per segment.
 - Changing the score by hand: no overrides, so the score stays auditable.
 
 ## 9. How this maps into the CRM later
-A custom object "Solution request" linked to the company, with three score properties, stage and request date. On the company: health score, band, silent decline flag, top reasons, as-of month. A monthly job writes the company properties. Reports: at-risk companies by CSM, requests by solution with revenue, stage funnel.
+A custom object "Solution request" linked to the company, with three score properties, stage and request date. On the company: health score, band, silent decline flag, top reasons, as-of month. A monthly job writes the company properties. Reports: at-risk companies by CSM, requests by solution with revenue, stage chart.
 
 ## 10. Decisions for Artem to confirm
 - Component weights and the 70 / 55 band cut points. Choose a clean procedure (rule fixed in advance, or calibrate on the first half and test on the second) and re-run.
+- Too new to score: the 50% weight-available threshold, and the 3-month onboarding window. Also how a too-new customer's requests count in the lenses (now retention 0, expansion 0.5).
 - The silent decline rule (second opinion for large accounts): large = top quarter of customers under contract by revenue, worked out each month; 12% fall; 6 months of post-onboarding history. The top quarter was chosen after the answer key was known. Is a quarter the right share?
 - Both lens formulas, risk and healthy weights, and dividing by effort.
 - Bubble size = revenue behind it; colour = share at risk.
@@ -103,12 +106,15 @@ A custom object "Solution request" linked to the company, with three score prope
 ## 11. Amendments
 This page was first written before any code. It was edited later. Each later change is listed here, with its date. The sections above show the current wording.
 
+- 2026-11-30 (during the build, commit b516874): band cut points changed from 65 / 45 to 70 / 55 after the first scores had been looked at, and the sentence about "one in six" red changed to "one in seven". Later corrected in review fix 4.
+- 2026-11-30 (during the build, commit df2ff47): onboarding rule added (usage share and trend left out in the first 3 months) after a EUR 166k new customer came out red.
 - 2026-11-30 (review fix 1): the backtest is described as an easy case. Alert volume is reported next to the hit rate.
 - 2026-11-30 (review fix 2): the at-risk list has a status column (open, already downgraded, renewed and red again) and leads with open alerts.
-- 2026-11-30 (review fix 3): new state "too new to score". A customer inside the onboarding window, or with data for under 50% of the weight, gets no band. In the priority lenses it carries retention weight 0 and expansion weight 0.5. See section 3 for the unchanged missing-data rule.
+- 2026-11-30 (review fix 3): new state "too new to score". A customer inside the onboarding window, or with data for under 50% of the weight, gets no band. In the priority lenses it carries retention weight 0 and expansion weight 0.5. Section 3 now describes the state.
 - 2026-11-30 (review fix 4): the claim that cut points were set without reference to outcomes was removed. The text now says they were changed once after first results. Added a clean procedure to section 3 and a sensitivity table to the report. "About one in seven red" now states the measured shares.
 - 2026-11-30 (review fix 5): the backtest compares three methods (composite, usage alone, usage plus trend) with baseline cut points computed only from months up to the month scored, and an AUC with a bootstrap interval. The "Yes" on whether the composite earns its complexity was replaced by what the numbers support.
 - 2026-11-30 (review fix 6): the built rule changed from "any request Built or Sold" to "at least 2 requests at Built, Sold never counts"; a single Built request means "verify release status"; customers that already have the solution are removed from waiting and demand.
 - 2026-11-30 (review fix 7): never auto-decline in three cases (Committed request, large requesting customer, close to the line); these are labelled "validate with the account owner".
 - 2026-11-30 (review fix 8): "build top 5" was replaced by a priority hurdle, a value hurdle and an effort budget. Solutions that clear the hurdles but not the budget are "next". A sensitivity table was added to the solution report.
 - 2026-11-30 (review fix 9, post-validation): the silent decline check now applies to the top quarter of customers by revenue instead of a typed EUR 50,000 floor, because the design said "high-revenue customers". It is labelled "second opinion for large accounts".
+- 2026-11-30 (review fix 13): header corrected to say the page was edited later; "11 churn events" corrected to 15 events (11 churned, 4 downgraded); mermaid labels quoted; the Decisions list rewritten.

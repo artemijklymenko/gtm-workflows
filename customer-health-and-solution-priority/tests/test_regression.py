@@ -71,3 +71,16 @@ def test_revenue_not_additive_in_real_data(R):
 
 def test_no_churned_customer_in_ranking(R):
     assert all(R["customers"][r["customer_id"]]["status"] != "churned" for r in R["eligible"])
+
+
+def test_reports_keep_the_sections_the_review_asked_for(R):
+    from health_priority import reports
+    h = reports.health_report(R)
+    for text in ("Why this is easier than real life", "What a CSM team would face", "Open alerts", "Too new to score",
+                 "Band cut points", "Usage share plus trend", "Second opinion for large accounts", "false alarms cannot be measured"):
+        assert text.lower() in h.lower(), text
+    sol = reports.solution_report(R)
+    for text in ("Sensitivity: what changes the build now list", "Already have it", "Retention evidence from customers that already left",
+                 "do not add up across rows", "Validate with the account owner", "ordinal 1 to 5 scale"):
+        assert text.lower() in sol.lower(), text
+    assert "leavers turn red months before" not in h.lower() and "never from churn outcomes" not in h.lower()

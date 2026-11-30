@@ -27,7 +27,7 @@ def build(data_dir=None, cfg=None):
     roll = priority.add_mix(priority.rollup(requests, customers, now, solutions, cfg["priority"]), cfg["priority"])
     roll = priority.recommend(roll, cfg["priority"])
     sens = priority.sensitivity(requests, customers, now, solutions, cfg["priority"], cfg["priority"]["recommend"]["sensitivity_budgets"])
-    eligible, excluded = priority.eligible_requests(requests, customers, now, cfg["priority"])
+    eligible, excluded = priority.eligible_requests(requests, customers, cfg["priority"])
     return {"cfg": cfg, "customers": customers, "accounts": accounts, "inputs": inputs, "solutions": solutions,
             "requests": requests, "scores": scores, "now": now, "backtest": bt, "rollup": roll,
             "large_threshold": large_threshold, "sensitivity": sens, "eligible": eligible, "excluded": excluded,

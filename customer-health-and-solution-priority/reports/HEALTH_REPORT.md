@@ -115,6 +115,20 @@ Test on 15 customers that churned or downgraded and 16 that renewed. For each, t
 - Lead time, red at some point in the 6 months before the event: composite score: red at some point for 15 of 15, median first red 3 months ahead, usage share alone: red at some point for 14 of 15, median first red 2 months ahead, usage share plus trend: red at some point for 15 of 15, median first red 2 months ahead.
 - Ranking quality (AUC, 0.5 is chance, 1.0 is perfect), with a 95% bootstrap interval that resamples customers: composite score 0.95 (0.93 to 0.98); usage share alone 0.90 (0.84 to 0.95); usage share plus trend 0.94 (0.90 to 0.97).
 
+What a CSM team would face. A hit rate says nothing about how many alerts it takes to get the hits:
+
+| Alert volume and outcome | Value |
+|---|---|
+| Red customers per month (average, highest) | 8.2, 18 |
+| New reds per month (average, highest) | 2.6, 8 |
+| Customers ever red | 26 of 131 |
+| ... of those, ended in a churn or downgrade | 15 |
+| ... of those, renewed | 2 |
+| ... of those, still open (no renewal date passed yet) | 9 |
+| Red customer-months followed by a churn or downgrade within 3 months | 36 of 99 (36%) |
+
+Red counts include customers in their last months before leaving. New reds exclude the first month of the data, where every red would count as new.
+
 Does the composite earn its complexity? The fairer baseline, usage share plus trend, ties or beats the composite at one and two months (15 against 15 of 15, and 14 against 12 of 14). At three months the composite's edge is 3 customers (9 against 6 of 13), on a very small sample. The AUC difference between the composite and usage plus trend is +0.016, with a 95% interval of -0.001 to +0.036, which includes zero. On this data the composite's value is earlier warning at three months, coming from late invoices and executive silence, which move before usage does. That rests on a few customers. A team short on time could start with usage plus trend and add the other components later.
 
 Caveats. This is 15 events and 16 renewals, so one customer moves a rate by 6 to 7 points. 14 of the 15 churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see CHANGELOG.md), so neither is a clean out-of-sample choice.

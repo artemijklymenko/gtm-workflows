@@ -66,10 +66,10 @@ def test_lead_time_is_the_earliest_red_month():
     assert out["events_with_history"] == 2
 
 
-def test_silent_decline_counts_as_any_alert_not_as_red():
+def test_second_opinion_flag_does_not_count_as_red_or_amber():
     scores = {"A": {"2026-04-01": res("green", silent=True)}}
     r = bt.rates_at_lead([("A", "2026-05-01", "churned")], scores, 1, FLAG)
-    assert r["red"] == 0 and r["flagged"] == 0 and r["any_alert"] == 1
+    assert r["red"] == 0 and r["flagged"] == 0
 
 
 def test_auc_hand_computed():
