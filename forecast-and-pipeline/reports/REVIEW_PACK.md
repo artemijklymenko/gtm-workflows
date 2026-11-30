@@ -41,7 +41,9 @@ Weighted EUR = amount times the team's Commit weight at 6 weeks to go (the ranki
 | D00704 | R10 | Proposal | EUR 9,984 | EUR 2,715 | 2026-09-04 | none | 2 of 52 (flagged) |
 | D00759 | R10 | Negotiation | EUR 504 | EUR 137 | 2026-08-22, overdue by 2 days | none | 2 of 52 (flagged) |
 
-On synthetic data, flags raised 4 or more weeks before quarter end covered 21 of 124 deals whose dates later moved out of the quarter (15% of the euros). Within Commit, deal-level flags were right 95% of the time against a 63% base rate, on 20 deals. The flags rank loss risk; they do not separate deals that will slip from deals that will not.
+None of the 3 deals above carries a deal-level flag. Each is listed because of the owner's record, which sits on every deal of that owner (last column), so the deal-level figures in the next paragraph do not describe these deals.
+
+On synthetic data, flags raised 4 or more weeks before quarter end covered 21 of 124 deals whose dates later moved out of the quarter (15% of the euros; all forecast deals, whatever their lead). Within Commit, deal-level flags were right 95% of the time against a 63% base rate, on 20 deals (Commit deals with 4 or more weeks of lead). The flags rank loss risk; they do not separate deals that will slip from deals that will not.
 
 ## Appendix A: reps
 
@@ -135,3 +137,15 @@ The challenge figure landed close to the final number, but two errors of similar
 | D00759 | R10 | EUR 504 | 2026-08-22 | none | slipped, then lost 2026-11-01 |
 
 Of the 3 flagged Commit deals, 0 closed won in the quarter. Of the 6 unflagged Commit deals due this quarter, 1 did. That is a small sample and it says nothing about slipping: see the early-warning section of `BACKTEST.md`.
+
+### Deal-level flags on this date
+
+None of the 3 flagged Commit deals on 2026-08-24 carries a deal-level flag. All are listed because of the owner's record (R10). The example date has not been changed to get a better table.
+
+For comparison, 2026-08-17 (7 weeks to quarter end) is the nearest earlier Monday of the same quarter on which a Commit deal due that quarter carried a deal-level flag. It is a different date, shown only so that a deal-level flag and its outcome can be seen; it is not the pack above. 1 deal on that Monday:
+
+| Deal | Owner | Amount | Expected close on that Monday | Deal-level flags | Outcome |
+|---|---|---|---|---|---|
+| D00437 | R10 | EUR 24,960 | 2026-07-24 | pushed 2 times; last move 2026-06-03 to 2026-07-24 (51 days); 99 days in Negotiation against a typical 17 (6.0x) | lost 2026-08-21, in the quarter |
+
+Of the 1 deal with a deal-level flag on 2026-08-17, 0 closed won in the quarter. That is one deal, so it shows what a deal-level flag looks like and proves nothing about flags in general.

@@ -40,7 +40,9 @@ Weighted EUR = amount times the team's Commit weight at 5 weeks to go (the ranki
 | D00817 | R10 | Proposal | EUR 2,938 | EUR 786 | 2026-12-24 | none | 4 of 67 (flagged) |
 | D00920 | R10 | Proposal | EUR 398 | EUR 106 | 2026-12-05 | none | 4 of 67 (flagged) |
 
-On synthetic data, flags raised 4 or more weeks before quarter end covered 21 of 124 deals whose dates later moved out of the quarter (15% of the euros). Within Commit, deal-level flags were right 95% of the time against a 63% base rate, on 20 deals. The flags rank loss risk; they do not separate deals that will slip from deals that will not.
+1 of the 3 deals above carries a deal-level flag; the rest are listed because of the owner's record only. The deal-level figures in the next paragraph describe the flagged group.
+
+On synthetic data, flags raised 4 or more weeks before quarter end covered 21 of 124 deals whose dates later moved out of the quarter (15% of the euros; all forecast deals, whatever their lead). Within Commit, deal-level flags were right 95% of the time against a 63% base rate, on 20 deals (Commit deals with 4 or more weeks of lead). The flags rank loss risk; they do not separate deals that will slip from deals that will not.
 
 Full appendix (reps, stalled deals, what changed, definitions):
 

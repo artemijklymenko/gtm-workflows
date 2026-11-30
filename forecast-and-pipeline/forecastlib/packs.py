@@ -28,6 +28,18 @@ def _qlabel(q):
     return f"Q{q[1]} {q[0]}"
 
 
+def _deal_level_note(top):
+    """One sentence saying which of the listed deals carry a deal-level flag, so the figures that follow are not read as describing all of them."""
+    n = sum(1 for d in top if d["reasons"])
+    if n == len(top):
+        return ""
+    if n == 0:
+        return (f"None of the {_deals(len(top))} above carries a deal-level flag. Each is listed because of the owner's record, which sits on every deal of that owner "
+                "(last column), so the deal-level figures in the next paragraph do not describe these deals.")
+    return (f"{n} of the {len(top)} deals above {'carries' if n == 1 else 'carry'} a deal-level flag; the rest are listed because of the owner's record only. "
+            "The deal-level figures in the next paragraph describe the flagged group.")
+
+
 def _first_screen(R, rv, warning_text, chart_name=None, charts_dir=None, current=False):
     """The call, the challenge figure, the disclosed bias, the actions and the Commit deals to inspect. Returns lines."""
     cfg = R["cfg"]
@@ -73,7 +85,8 @@ def _first_screen(R, rv, warning_text, chart_name=None, charts_dir=None, current
                       "; ".join(d["reasons"]) or "none", d["owner_record"] + (" (flagged)" if d["owner_flag"] else "")] for d in top]), ""]
     else:
         L += ["No Commit deal carries a flag this week.", ""]
-    L += [warning_text, ""]
+    note = _deal_level_note(top) if top else ""
+    L += ([note, ""] if note else []) + [warning_text, ""]
     return L
 
 
@@ -127,6 +140,34 @@ def _appendix(R, rv, current=False):
     return L
 
 
+def _deal_level_example(rv, wh):
+    """Lines that say plainly whether the example date has a Commit deal with a deal-level flag, and if not show the nearest earlier Monday that has one."""
+    shown = [d for d in wh["inspect"] if d["reasons"]]
+    if not wh["inspect"] or len(shown) == len(wh["inspect"]):
+        return []
+    n_all = len(wh["inspect"])
+    owners = sorted({d["owner"] for d in wh["inspect"]})
+    out = ["### Deal-level flags on this date", "",
+           f"None of the {n_all} flagged Commit deals on {rv['as_of']} carries a deal-level flag. All are listed because of the owner's record ({', '.join(owners)}). "
+           "The example date has not been changed to get a better table." if not shown else
+           f"{len(shown)} of the {n_all} flagged Commit deals on {rv['as_of']} carry a deal-level flag; the others are listed because of the owner's record only.", ""]
+    ex = wh.get("deal_level")
+    if ex and ex["date"] == rv["as_of"]:
+        return out
+    if not ex:
+        out += [f"No Commit deal due this quarter carried a deal-level flag on any Monday from the start of the quarter to {rv['as_of']}.", ""]
+        return out
+    out += [f"For comparison, {ex['date']} ({ex['weeks']} weeks to quarter end) is the nearest earlier Monday of the same quarter on which a Commit deal due that quarter carried a deal-level flag. "
+            f"It is a different date, shown only so that a deal-level flag and its outcome can be seen; it is not the pack above. "
+            f"{_deals(len(ex['rows']))} on that Monday:", "",
+            table(["Deal", "Owner", "Amount", "Expected close on that Monday", "Deal-level flags", "Outcome"],
+                  [[d["deal_id"], d["owner"], eur(d["amount"]), str(d["expected_close"]), "; ".join(d["reasons"]), d["outcome"]] for d in ex["rows"]]), "",
+            f"Of the {_deals(len(ex['rows']))} with a deal-level flag on {ex['date']}, {ex['won']} closed won in the quarter. "
+            + ("That is one deal, so it shows what a deal-level flag looks like and proves nothing about flags in general." if len(ex["rows"]) == 1
+               else "That is a handful of deals and proves nothing about flags in general."), ""]
+    return out
+
+
 def example_pack(R, rv, wh, charts_dir):
     """Worked example: a past Monday, produced as it would have been that day, then a separate hindsight section."""
     cfg = R["cfg"]
@@ -164,6 +205,7 @@ def example_pack(R, rv, wh, charts_dir):
                 [[d["deal_id"], d["owner"], eur(d["amount"]), str(d["expected_close"]), "; ".join(d["reasons"]) or "none", d["outcome"]] for d in wh["inspect"][:cfg["review"]["deals_to_inspect"]]]), "",
           f"Of the {len(wh['inspect'])} flagged Commit deals, {wh['flagged_won']} closed won in the quarter. Of the {wh['unflagged']} unflagged Commit deals due this quarter, {wh['unflagged_won']} did. "
           "That is a small sample and it says nothing about slipping: see the early-warning section of `BACKTEST.md`.", ""]
+    L += _deal_level_example(rv, wh)
     return "\n".join(L)
 
 
@@ -181,7 +223,9 @@ def failure_example(R, rv, wh):
          "## The number that day", "",
          f"- Call (raw rep Commit): {eur(raw['expected'])}.",
          f"- Challenge figure (team weights on Commit + Best Case + Pipeline): {eur(chal['expected'])}, of which {eur(chal['won_to_date'])} was already won.",
-         f"- {rv['bias_note']['sentence']}", "",
+         f"- {rv['bias_note']['sentence']}",
+         f"- On this Monday itself the calculation is different: pull-ins {eur(lw['pull_in'])} / total error {eur(abs(d['error']))} = {p0(lw['pull_in'] / abs(d['error']))}. "
+         "The share in the line above is an average over earlier finished quarters at this horizon; this one is a single Monday, so the two measure different things.", "",
          "## What happened", "",
          f"{q} finally booked **{eur(actual)}**. The challenge figure was {eur(abs(d['error']))} ({p0(abs(d['error']) / actual)}) too low; raw Commit was {eur(abs(wh['decs']['raw_commit']['error']))} "
          f"({p0(abs(wh['decs']['raw_commit']['error']) / actual)}) {'too low' if wh['decs']['raw_commit']['error'] < 0 else 'too high'}.", "",
@@ -198,6 +242,7 @@ def failure_example(R, rv, wh):
          "Pull-ins are lumpy, which is why this is shown as a disclosed bias on every pack and not corrected:", "",
          table(["Deal", "Owner", "Amount", "Date it carried on the Monday", "Closed"],
                [[x["deal_id"], x["owner"], eur(x["amount"]), str(x["dated"]), str(x["closed"])] for x in top]), "",
+         f"{'Top ' + str(len(top)) + ' of ' + str(len(wh['pulled'])) if len(top) < len(wh['pulled']) else 'All ' + str(len(top))} deals are listed above. "
          f"{len(wh['pulled'])} deals made up the {eur(lw['pull_in'])}; the largest two carry {p0((sum(x['amount'] for x in wh['pulled'][:2])) / lw['pull_in']) if lw['pull_in'] else 'n/a'} of it. "
          "See `BACKTEST.md` for the same split on every Monday and for the team-level pull-in term, and `REP_RECORDS.md` for who the pulled-in deals belong to.", ""]
     return "\n".join(L)

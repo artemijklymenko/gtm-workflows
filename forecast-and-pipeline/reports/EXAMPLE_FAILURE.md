@@ -6,7 +6,8 @@ A short example from synthetic Nethbrook data, picked after looking at all thirt
 
 - Call (raw rep Commit): EUR 718,675.
 - Challenge figure (team weights on Commit + Best Case + Pipeline): EUR 671,959, of which EUR 319,432 was already won.
-- The weighted figure has run about 23% low at this horizon, in 2 of 2 finished quarters. About 62% of that gap is deals dated after the quarter that closed inside it anyway (pull-ins).
+- The weighted figure has run about 23% low at this horizon, in 2 of 2 finished quarters. Deals dated after the quarter that closed inside it anyway (pull-ins) were 62% of that average gap (13.9 of 22.6 points of final bookings, mean of 2026-Q1 and 2026-Q2 at this horizon; this is the average of earlier quarters, not the error on any one Monday).
+- On this Monday itself the calculation is different: pull-ins EUR 577,054 / total error EUR 647,784 = 89%. The share in the line above is an average over earlier finished quarters at this horizon; this one is a single Monday, so the two measure different things.
 
 ## What happened
 
@@ -42,4 +43,4 @@ The weighted figure only counts deals dated inside the quarter, so the EUR 577,0
 | D00767 | R07 | EUR 4,560 | 2026-10-14 | 2026-09-19 |
 | D00699 | R07 | EUR 2,117 | 2026-11-03 | 2026-09-19 |
 
-7 deals made up the EUR 577,054; the largest two carry 86% of it. See `BACKTEST.md` for the same split on every Monday and for the team-level pull-in term, and `REP_RECORDS.md` for who the pulled-in deals belong to.
+Top 6 of 7 deals are listed above. 7 deals made up the EUR 577,054; the largest two carry 86% of it. See `BACKTEST.md` for the same split on every Monday and for the team-level pull-in term, and `REP_RECORDS.md` for who the pulled-in deals belong to.

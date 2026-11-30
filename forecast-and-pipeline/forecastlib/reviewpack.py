@@ -1,4 +1,7 @@
 """Builds the content of the weekly review pack for one date. Returns plain dicts."""
+from datetime import timedelta
+
+from .backtest import snapshots_in_quarter
 from .flags import DEAL_FLAGS, OWNER_FLAGS
 from .forecast import METHODS, deals_due_in_quarter
 from .backtest import context_sentence, horizon_context
@@ -143,6 +146,24 @@ def deal_outcome(deal, quarter, data_end):
     if deal["outcome"] == "won":
         return f"slipped, then won {day(deal['closed_ts'])}"
     return f"slipped, still open on {data_end}"
+
+
+def deal_level_example(engine, as_of, backtest_rows=(), components=()):
+    """The nearest Monday on or before `as_of`, in the same quarter, on which a Commit deal due that quarter carried a deal-level flag.
+
+    Returns None if there is no such Monday, else {date, weeks, rows (the Commit deals with a deal-level flag, with their outcomes), won}.
+    Uses hindsight for the outcomes, so it belongs in the hindsight section only.
+    """
+    data, quarter = engine.data, quarter_of(as_of)
+    for snap in sorted((s for s in snapshots_in_quarter(data, quarter) if s <= as_of), reverse=True):
+        due, _ = deals_due_in_quarter(data, snap)
+        category = {d["deal_id"]: d["category"] for d in due}
+        if not any(category.get(k) == "Commit" and any(f in DEAL_FLAGS for f in fl) for k, fl in engine.flags(snap).items()):
+            continue
+        rv = build_review(engine, snap, snap - timedelta(days=7), backtest_rows, components)
+        rows = [{**d, "outcome": deal_outcome(data.deals[d["deal_id"]], quarter, data.current_date)} for d in rv["inspect"] if d["reasons"]]
+        return {"date": snap, "weeks": rv["weeks"], "rows": rows, "won": sum(1 for d in rows if won_in_quarter(data.deals[d["deal_id"]], quarter))}
+    return None
 
 
 def what_happened(engine, rv, components_rows=None):

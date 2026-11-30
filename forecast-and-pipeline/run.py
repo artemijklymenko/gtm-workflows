@@ -17,7 +17,7 @@ from forecastlib.loader import load_data  # noqa: E402
 from forecastlib.pullin import pull_in_deals  # noqa: E402
 from forecastlib.quarters import parse_quarter  # noqa: E402
 from forecastlib.reps import pull_ins_by_owner_and_quarter, push_rate_by_rep, rep_notes, wins_never_in_commit  # noqa: E402
-from forecastlib.reviewpack import build_review, what_happened  # noqa: E402
+from forecastlib.reviewpack import build_review, deal_level_example, what_happened  # noqa: E402
 
 
 def main(out_dir=None, quiet=False):
@@ -46,8 +46,10 @@ def main(out_dir=None, quiet=False):
     reviews = {k: build_review(engine, d, prev(d), bt["rows"], bt["components"])
                for k, d in (("worked", cfg["examples"]["worked"]), ("failure", cfg["examples"]["failure"]), ("current", as_of))}
     R["review"] = reviews["current"]
+    R["review_worked"] = reviews["worked"]
     R["due_prev_by_date"] = {rv["prev_date"]: deals_due_in_quarter(data, rv["prev_date"])[0] for rv in reviews.values()}
     R["hindsight"] = {k: what_happened(engine, reviews[k]) for k in ("worked", "failure")}
+    R["hindsight"]["worked"]["deal_level"] = deal_level_example(engine, cfg["examples"]["worked"], bt["rows"], bt["components"])
 
     # rep records (as of the current state)
     R["habits"] = {"push": push_rate_by_rep(data, engine.pushes, as_of), "wins": wins_never_in_commit(data, as_of, cfg["rep_habits"]["window_start"])}
