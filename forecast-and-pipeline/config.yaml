@@ -13,7 +13,7 @@ push:
   min_days: 7                   # expected close date moved later by this many days or more
 
 stalled:
-  multiplier: 2.0               # stalled when days in stage > multiplier x typical
+  multiplier: 3.0               # stalled when days in stage > multiplier x typical (2.0 in the first build, see CHANGELOG 12)
   typical_statistic: median     # typical = median days of completed forward stays
   min_stays_for_split: 20       # use a more detailed typical (size band, then source) only with this many stays
   closeout_days: 90             # close-out candidate: stalled and this long in stage
@@ -55,3 +55,11 @@ review:
 
 bulk_edit:
   share_of_in_quarter_deals: 0.5    # a snapshot where this share of in-quarter deals was pushed is flagged
+
+rep_habits:                     # added after validation, see CHANGELOG 12
+  window_start: 2025-12-01      # wins counted from here
+  push_rate_multiple: 2.0       # note a rep whose push rate is at least this many times the median rep
+  never_commit_min_share: 0.5   # note a rep when at least this share of wins never passed through Commit ...
+  never_commit_min_wins: 10     # ... and the rep has at least this many wins
+
+new_business_tables_exclude: [expansion]   # win-rate tables by push count and by segment leave these sources out (added after validation, see CHANGELOG 12)

@@ -25,7 +25,7 @@ def test_backtest_headline_errors(result):
     assert bt["team_cb"]["mape"] == pytest.approx(0.2351, abs=5e-4)
     assert bt["team_all"]["mape"] == pytest.approx(0.1893, abs=5e-4)
     assert bt["rep_cal"]["mape"] == pytest.approx(0.2076, abs=5e-4)
-    assert bt["rep_cal_risk"]["mape"] == pytest.approx(0.2378, abs=5e-4)
+    assert bt["rep_cal_risk"]["mape"] == pytest.approx(0.2303, abs=5e-4)    # 0.2378 before the stalled multiplier change
     assert bt["team_cb"]["bias"] == pytest.approx(-0.2317, abs=5e-4)
     assert bt["team_cb"]["coverage"] == pytest.approx(20 / 39)
 
@@ -39,7 +39,7 @@ def test_week_one_forecast_is_nearly_exact(result):
 def test_push_counts(result):
     pa = result[0]["push"]
     assert len(pa["pushes"]) == 331 and pa["deals_pushed"] == 291
-    assert pa["win_by_pushes"][0]["deals"] == 334 and pa["win_by_pushes"][1]["won"] == 8
+    assert pa["win_by_pushes"][0]["deals"] == 290 and pa["win_by_pushes"][1]["won"] == 5     # new business only; with expansion it was 334 and 8
 
 
 def test_commit_track_record(result):
@@ -53,9 +53,9 @@ def test_early_warning_headline(result):
     ew = result[0]["warning"]
     assert (len(ew["units"]), ew["failed"]) == (303, 237)
     four = next(r for r in ew["table"] if r["lead"] == 4)
-    assert (four["flagged"], four["true_flags"]) == (166, 147)
-    assert four["precision"] == pytest.approx(147 / 166) and four["recall"] == pytest.approx(147 / 230)
-    assert (ew["lead"]["flagged"], ew["lead"]["never_flagged"]) == (152, 85)
+    assert (four["flagged"], four["true_flags"]) == (135, 122)
+    assert four["precision"] == pytest.approx(122 / 135) and four["recall"] == pytest.approx(122 / 230)
+    assert (ew["lead"]["flagged"], ew["lead"]["never_flagged"]) == (125, 112)
 
 
 def test_q4_call(result):
@@ -86,3 +86,16 @@ def test_review_pack_has_the_sections_a_vp_needs(result):
         assert heading in text
     rv = result[0]["review"]
     assert 5 <= min(len(rv["inspect"]), 8) <= 10
+
+
+def test_rep_habits(result):
+    h = result[0]["habits"]
+    assert h["push"]["R10"]["pushes"] == 118 and h["push"]["R10"]["per_100"] > 2 * sorted(v["per_100"] for v in h["push"].values())[4]
+    assert (h["wins"]["R07"]["wins"], h["wins"]["R07"]["never"]) == (32, 30)
+
+
+def test_validation_page_builds_with_the_key_numbers():
+    import validate
+    text = validate.build()
+    assert "111 of 401 (27.7%)" in text and "30 of 32 (94%)" in text and "3.6% (28 closed)" in text
+    assert "—" not in text

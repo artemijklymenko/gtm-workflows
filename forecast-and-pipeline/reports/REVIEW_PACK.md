@@ -12,7 +12,7 @@ The headline method is commit + best case, team weights. It was chosen by a rule
 |---|---|---|---|---|
 | Raw rep Commit | EUR 1,782,553 | - | - | EUR 573,348 |
 | Commit + Best Case, team weights | EUR 1,416,779 | EUR 1,209,205 | EUR 1,651,670 | EUR 1,330,238 |
-| Rep-calibrated + risk adjustments | EUR 1,452,807 | EUR 1,218,492 | EUR 1,687,122 | EUR 2,075,671 |
+| Rep-calibrated + risk adjustments | EUR 1,466,164 | EUR 1,230,083 | EUR 1,702,245 | EUR 2,075,671 |
 
 ![Q4 forecast](charts/q4_forecast.png)
 
@@ -22,18 +22,18 @@ Team coverage is not meaningful this week because the quota is already met. Open
 
 ## Deals to inspect this week
 
-17 Commit or Best Case deals due this quarter carry at least one flag. The list below is the 8 with the most EUR resting on them (amount times the team weight), which is the order to take them in the review.
+14 Commit or Best Case deals due this quarter carry at least one flag. The list below is the 8 with the most EUR resting on them (amount times the team weight), which is the order to take them in the review.
 
 | Deal | Owner | Stage | Category | Amount | Expected close | Why |
 |---|---|---|---|---|---|---|
 | D00517 | R04 | Negotiation | Commit | EUR 147,600 | 2026-10-26 | 133 days in Negotiation against a typical 18 (7.5x) |
 | D00282 | R05 | Negotiation | Best Case | EUR 280,592 | 2026-12-11 | 65 days in Negotiation against a typical 18 (3.7x); owner's Best Case deals closed in the quarter: 0 of 17 |
 | D00606 | R04 | Negotiation | Best Case | EUR 279,439 | 2026-12-15 | owner's Best Case deals closed in the quarter: 1 of 19 |
-| D00369 | R05 | Negotiation | Commit | EUR 63,706 | 2026-12-17 | 42 days in Negotiation against a typical 18 (2.4x) |
-| D00131 | R11 | Negotiation | Commit | EUR 36,780 | 2026-12-08 | 42 days in Negotiation against a typical 20 (2.1x) |
 | D00851 | R05 | Proposal | Best Case | EUR 49,453 | 2026-12-27 | owner's Best Case deals closed in the quarter: 0 of 17 |
-| D00730 | R04 | Negotiation | Commit | EUR 11,038 | 2026-12-17 | 48 days in Negotiation against a typical 20 (2.4x) |
 | D00787 | R04 | Proposal | Best Case | EUR 32,875 | 2026-12-25 | owner's Best Case deals closed in the quarter: 1 of 19 |
+| D00799 | R10 | Proposal | Best Case | EUR 27,888 | 2026-11-18 | owner's Best Case deals closed in the quarter: 0 of 37 |
+| D00793 | R09 | Negotiation | Best Case | EUR 21,197 | 2026-12-10 | owner's Best Case deals closed in the quarter: 1 of 23 |
+| D00129 | R06 | Negotiation | Best Case | EUR 13,910 | 2026-12-11 | pushed 2 times; last move 2026-04-16 to 2026-12-11 (239 days) |
 
 Ask for each: is the date real, who is the next step with, and does the category still hold? Outcomes to write back: confirmed, date moved with a reason, category lowered, or closed out.
 
@@ -45,25 +45,41 @@ Track record = deals that were ever in the category during a finished quarter an
 
 | Rep | Won this quarter | Quota | Attainment | Due this quarter (EUR) | Commit (EUR) | Weighted (EUR) | Flagged deals | Coverage of remaining quota | Commit record | Factor |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R04 Jonas Weiler | EUR 387,731 | EUR 175,000 | 222% | EUR 470,952 | EUR 158,638 | EUR 64,805 | 4 of 4 | quota met | 9 of 13 | 1.50 |
-| R05 Lucia Ferrer | EUR 215,390 | EUR 162,500 | 133% | EUR 416,733 | EUR 86,688 | EUR 46,831 | 3 of 4 | quota met | 7 of 14 | 1.25 |
+| R04 Jonas Weiler | EUR 387,731 | EUR 175,000 | 222% | EUR 470,952 | EUR 158,638 | EUR 64,805 | 3 of 4 | quota met | 9 of 13 | 1.50 |
+| R05 Lucia Ferrer | EUR 215,390 | EUR 162,500 | 133% | EUR 416,733 | EUR 86,688 | EUR 46,831 | 2 of 4 | quota met | 7 of 14 | 1.25 |
 | R06 Mateusz Krol | EUR 21,204 | EUR 50,000 | 42% | EUR 25,705 | EUR 0 | EUR 1,842 | 1 of 4 | 0.9x | 7 of 11 | 1.48 |
 | R07 Sofie Dahl | EUR 61,221 | EUR 200,000 | 31% | EUR 5,299 | EUR 0 | EUR 380 | 0 of 1 | 0.0x | 1 of 3 (team rate used) | 1.00 |
 | R08 Niamh Gallagher | EUR 135,239 | EUR 125,000 | 108% | EUR 0 | EUR 0 | EUR 0 | 0 of 0 | quota met | 6 of 16 | 1.00 |
 | R09 Pieter van Dalen | EUR 348,048 | EUR 225,000 | 155% | EUR 309,103 | EUR 287,906 | EUR 78,522 | 1 of 2 | quota met | 8 of 11 | 1.50 |
 | R10 Alina Rusu | EUR 40,372 | EUR 62,500 | 65% | EUR 42,134 | EUR 3,336 | EUR 3,672 | 7 of 7 | 1.9x | 4 of 67 | 0.50 |
-| R11 Hugo Lambert | EUR 0 | EUR 100,000 | 0% | EUR 60,312 | EUR 36,780 | EUR 11,523 | 1 of 4 | 0.6x | 9 of 13 | 1.50 |
+| R11 Hugo Lambert | EUR 0 | EUR 100,000 | 0% | EUR 60,312 | EUR 36,780 | EUR 11,523 | 0 of 4 | 0.6x | 9 of 13 | 1.50 |
+
+
+Habits that the category track record does not show (from the weekly snapshots):
+
+| Rep | Pushes per 100 deal-weeks | Wins since 2025-12-01 | Wins never in Commit |
+|---|---|---|---|
+| R04 Jonas Weiler | 1.9 | 14 | 2 (14%) |
+| R05 Lucia Ferrer | 1.6 | 14 | 2 (14%) |
+| R06 Mateusz Krol | 2.6 | 21 | 6 (29%) |
+| R07 Sofie Dahl | 1.3 | 32 | 30 (94%) |
+| R08 Niamh Gallagher | 2.1 | 11 | 2 (18%) |
+| R09 Pieter van Dalen | 1.6 | 15 | 5 (33%) |
+| R10 Alina Rusu | 6.5 | 6 | 0 (0%) |
+| R11 Hugo Lambert | 1.6 | 13 | 3 (23%) |
 
 - R04 Jonas Weiler: 9 of 13 Commit deals closed in the quarter (69%) against 34% for the team. Commit is weighted at 1.50 times the team rate (the upper limit is 1.5), so this rep's Commit has been more reliable than the team's.
 - R06 Mateusz Krol: 7 of 11 Commit deals closed in the quarter (64%) against 34% for the team. Commit is weighted at 1.48 times the team rate (the upper limit is 1.5), so this rep's Commit has been more reliable than the team's.
 - R07 Sofie Dahl: 3 Commit deals on record, below the minimum of 8, so the team rate is used.
 - R09 Pieter van Dalen: 8 of 11 Commit deals closed in the quarter (73%) against 34% for the team. Commit is weighted at 1.50 times the team rate (the upper limit is 1.5), so this rep's Commit has been more reliable than the team's.
-- R10 Alina Rusu: 4 of 67 Commit deals closed in the quarter (6%) against 34% for the team. Commit is weighted at 0.50 times the team rate. 7 of 7 deals due this quarter are flagged.
+- R10 Alina Rusu: 4 of 67 Commit deals closed in the quarter (6%) against 34% for the team. Commit is weighted at 0.50 times the team rate (the lowest factor allowed; the rep's own record would give less). 7 of 7 deals due this quarter are flagged.
 - R11 Hugo Lambert: 9 of 13 Commit deals closed in the quarter (69%) against 34% for the team. Commit is weighted at 1.50 times the team rate (the upper limit is 1.5), so this rep's Commit has been more reliable than the team's.
+- R10 Alina Rusu: 118 pushes in 1826 deal-weeks, 6.5 per 100 against a median of 1.9 across reps. Dates are moved far more often than for other reps.
+- R07 Sofie Dahl: 30 of 32 wins since 2025-12-01 were never in Commit at any snapshot (team 40%). Commit understates what this rep closes, so look at Best Case and Pipeline for this rep.
 
 ## Stalled deals worth closing out
 
-73 of 236 open deals are stalled (more than 2.0x the typical time in their stage). The ones listed have been in stage 90 days or more, or are 60 days or more past their expected close date. 63 deals meet that test. The company rule is that a deal with no reply for 120 days is closed lost.
+64 of 236 open deals are stalled (more than 3.0x the typical time in their stage). The ones listed have been in stage 90 days or more, or are 60 days or more past their expected close date. 61 deals meet that test. The company rule is that a deal with no reply for 120 days is closed lost.
 
 | Deal | Owner | Stage | Days in stage | Typical | Category | Amount | Expected close |
 |---|---|---|---|---|---|---|---|
@@ -76,7 +92,7 @@ Track record = deals that were ever in the category during a finished quarter an
 | D00291 | R09 | Solution Fit | 313 | 72 | Best Case | EUR 245,000 | 2027-08-06 |
 | D00117 | R08 | Proposal | 310 | 24 | Pipeline | EUR 48,265 | 2027-01-07 |
 
-Closing out stale deals does not change the forecast number much; it cleans the pipeline that coverage is measured on. Together the 63 deals hold EUR 3,988,754.
+Closing out stale deals does not change the forecast number much; it cleans the pipeline that coverage is measured on. Together the 61 deals hold EUR 3,780,170.
 
 ## What changed since 2026-11-23
 
@@ -88,14 +104,14 @@ Closing out stale deals does not change the forecast number much; it cleans the 
 
 - Won: 4 deals, EUR 20,234. Lost: 6 deals, EUR 403,800.
 - Pushed: 6 deals, EUR 107,532; 6 of them moved out of Q4.
-- Entered the Q4 forecast: 0 deals, EUR 0. Newly flagged: 5 deals.
+- Entered the Q4 forecast: 0 deals, EUR 0. Newly flagged: 3 deals.
 - The comparison spans 8 days because the earlier figure is the 00:00 snapshot of the Monday a week ago and the later one is the end of the day.
 
 ## Notes on the number
 
 - Weights are learned from 2025-Q4, 2026-Q1, 2026-Q2, 2026-Q3. Deals closed won in the quarter they were in the category: Commit 51 of 148 (34%), Best Case 15 of 179 (8%), Pipeline 7 of 160 (4%).
 - In the backtest the 80 percent range covered the actual in 51% of forecasts made with this method. Treat the range as narrower than it says.
-- Risk multipliers for method 3: one_flag 0.74, two_plus_flags 0.28. Flagged deals this week: 15 with one flag, 2 with two or more.
+- Risk multipliers for method 3: one_flag 0.78, two_plus_flags 0.22. Flagged deals this week: 12 with one flag, 2 with two or more.
 - 2 open deals have an expected close date before the quarter began and are left out of the forecast. 4 deals due this quarter have an expected date that is already past and are counted.
-- In the backtest the weighted methods came out low on average (mean signed error -23.2%, -20.6%, -23.7%). See `BACKTEST.md`.
+- In the backtest the weighted methods came out low on average (mean signed error -23.2%, -20.6%, -23.0%). See `BACKTEST.md`.
 - Data checks are in `PIPELINE_HEALTH.md`.

@@ -79,3 +79,11 @@ def test_win_rate_by_push_count():
     assert out[1] == {"deals": 2, "won": 2, "win_rate": 1.0}      # b, e
     assert out[2] == {"deals": 1, "won": 0, "win_rate": 0.0}      # a
     assert 3 not in out
+
+
+def test_win_rate_by_push_count_can_exclude_a_source():
+    pushes = detect_pushes(snaps(), 7)
+    deals = {"a": deal("a", outcome="lost", source="inbound"), "e": deal("e", outcome="won", source="expansion"),
+             "b": deal("b", outcome="won", source="inbound")}
+    out = win_rate_by_push_count(deals, pushes, exclude_sources=("expansion",))
+    assert 1 in out and out[1] == {"deals": 1, "won": 1, "win_rate": 1.0}     # e is gone; only b has one push

@@ -79,7 +79,7 @@ def push_analysis(engine):
     return {"pushes": pushes, "deals_pushed": len({p["deal_id"] for p in pushes}),
             "median_days": median(p["days"] for p in pushes), "left_quarter": sum(p["left_quarter"] for p in pushes),
             "by_weeks": push_rate_by_weeks(real, pushes),
-            "win_by_pushes": win_rate_by_push_count(data.deals, pushes),
+            "win_by_pushes": win_rate_by_push_count(data.deals, pushes, exclude_sources=tuple(cfg["new_business_tables_exclude"])),
             "min_move": min(p["days"] for p in detect_pushes(real, 1)),
             "bulk": [{**b, "last_week": weeks_to_quarter_end(b["snapshot_date"]) == 1}
                      for b in bulk_edit_snapshots(real, pushes, cfg["bulk_edit"]["share_of_in_quarter_deals"])]}
@@ -178,6 +178,7 @@ def coverage_analysis(engine, quarters):
 def conversion_analysis(engine):
     """Stage conversion overall and by source and segment."""
     order = engine.cfg["stage_order"] + ["Closed Won"]
-    return {"all": stage_conversion(engine.data, order)["all"],
+    skip = tuple(engine.cfg["new_business_tables_exclude"])
+    return {"all": stage_conversion(engine.data, order, exclude_sources=skip)["all"],
             "source": stage_conversion(engine.data, order, "source"),
-            "segment": stage_conversion(engine.data, order, "segment")}
+            "segment": stage_conversion(engine.data, order, "segment", exclude_sources=skip)}

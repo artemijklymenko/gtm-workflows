@@ -69,17 +69,18 @@ def bulk_edit_snapshots(snapshots, pushes, share):
     return out
 
 
-def win_rate_by_push_count(deals, pushes, cap=3, cohort="in_window"):
+def win_rate_by_push_count(deals, pushes, cap=3, cohort="in_window", exclude_sources=()):
     """Win rate of resolved deals by total pushes before they closed (0, 1, 2, ... cap or more).
 
     Only `cohort` deals are used because pushes before the first snapshot are not observed for older deals.
+    Deals from `exclude_sources` (expansion, in this build) are left out: they win far more often and are pushed less.
     Caveat: a deal that stays open longer has more weeks in which to be pushed.
     Returns {bucket: {"deals", "won", "win_rate"}} with bucket an int (cap means cap or more).
     """
     counts = push_counts(pushes)
     out = defaultdict(lambda: {"deals": 0, "won": 0})
     for d in deals.values():
-        if d["cohort"] != cohort or d["outcome"] == "open":
+        if d["cohort"] != cohort or d["outcome"] == "open" or d["source"] in exclude_sources:
             continue
         b = min(counts.get(d["deal_id"], 0), cap)
         out[b]["deals"] += 1

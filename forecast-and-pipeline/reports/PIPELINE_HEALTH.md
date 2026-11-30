@@ -43,23 +43,36 @@ A push is an expected close date moved later by 7 or more days between two conse
 
 A week where at least 50% of the in-quarter deals were pushed counts as a bulk edit. 4 of 51 weeks qualify: 2025-12-29, 2026-03-30, 2026-06-29, 2026-09-28. All fall in the last week of a quarter, when few deals are still due and the share is naturally high.
 
+Pushes by owner (all open deals, 2025-12-08 to 2026-11-30). A deal-week is one open deal in one weekly snapshot, which is one chance to be pushed:
+
+| Owner | Pushes | Deal-weeks | Pushes per 100 deal-weeks |
+|---|---|---|---|
+| R04 Jonas Weiler | 34 | 1796 | 1.9 |
+| R05 Lucia Ferrer | 32 | 2058 | 1.6 |
+| R06 Mateusz Krol | 35 | 1364 | 2.6 |
+| R07 Sofie Dahl | 27 | 2050 | 1.3 |
+| R08 Niamh Gallagher | 34 | 1632 | 2.1 |
+| R09 Pieter van Dalen | 26 | 1579 | 1.6 |
+| R10 Alina Rusu | 118 | 1826 | 6.5 |
+| R11 Hugo Lambert | 31 | 1887 | 1.6 |
+
 ## Win rate by number of pushes
 
-In-window deals that closed won or lost. Pushes before 2025-12-01 are not observed, so older deals are left out.
+In-window new-business deals that closed won or lost (expansion deals are left out: they win far more often). Pushes before 2025-12-01 are not observed, so older deals are left out.
 
 ![Win rate by number of pushes](charts/win_rate_by_pushes.png)
 
 | Pushes | Resolved deals | Won | Win rate |
 |---|---|---|---|
-| 0 | 334 | 81 | 24.3% |
-| 1 | 111 | 8 | 7.2% |
-| 2 | 18 | 1 | 5.6% |
+| 0 | 290 | 54 | 18.6% |
+| 1 | 94 | 5 | 5.3% |
+| 2 | 17 | 1 | 5.9% |
 
 Caution: a deal that stays open longer has more weeks in which it can be pushed, so part of this gap is survivorship. The push count is a warning, not a cause.
 
 ## Time in stage
 
-Typical = median days of stays that ended in a move forward, using the full history up to 2026-11-30. A deal is stalled above 2.0x the typical.
+Typical = median days of stays that ended in a move forward, using the full history up to 2026-11-30. A deal is stalled above 3.0x the typical.
 
 | Stage | Forward stays | Median days | 75th percentile | Lost from stage | Median days before loss |
 |---|---|---|---|---|---|
@@ -104,21 +117,21 @@ By owner (Solution Fit and Negotiation, cells with 20 or more stays), to check w
 
 ## Stage conversion and win rate by source and segment
 
-In-window deals only. Conversion = reached the next stage / reached this stage, leaving out deals still open in the stage.
+In-window deals only. Conversion = reached the next stage / reached this stage, leaving out deals still open in the stage. The first row and the segment rows leave out expansion deals; the source rows keep them as their own row.
 
 | Group | Discovery to next | Qualified to next | Solution Fit to next | Proposal to next | Negotiation to next | Win rate | Resolved deals |
 |---|---|---|---|---|---|---|---|
-| All deals | 91% | 90% | 82% | 76% | 46% | 19.4% | 463 |
+| All new business | 90% | 88% | 80% | 73% | 39% | 15.0% | 401 |
 | source: expansion | 96% | 97% | 90% | 89% | 68% | 48.4% | 62 |
 | source: inbound | 95% | 92% | 84% | 77% | 46% | 23.8% | 193 |
 | source: outbound_sdr | 81% | 80% | 74% | 65% | 23% | 5.0% | 161 |
 | source: partner | 95% | 95% | 80% | 72% | 35% | 12.8% | 47 |
-| segment: FS_MM | 92% | 91% | 78% | 67% | 36% | 13.6% | 88 |
-| segment: FS_SMB | 89% | 90% | 86% | 72% | 62% | 28.1% | 121 |
-| segment: HC_MM | 91% | 93% | 94% | 68% | 27% | 10.0% | 30 |
-| segment: LOG_ENT | 89% | 84% | 73% | 86% | 38% | 10.0% | 50 |
-| segment: LOG_MM | 93% | 91% | 79% | 89% | 39% | 19.8% | 96 |
-| segment: RET_MM | 90% | 90% | 83% | 78% | 49% | 21.8% | 78 |
+| segment: FS_MM | 91% | 90% | 74% | 62% | 40% | 12.8% | 78 |
+| segment: FS_SMB | 88% | 87% | 82% | 67% | 56% | 20.9% | 91 |
+| segment: HC_MM | 90% | 92% | 94% | 64% | 11% | 3.6% | 28 |
+| segment: LOG_ENT | 88% | 81% | 78% | 85% | 27% | 6.8% | 44 |
+| segment: LOG_MM | 92% | 91% | 79% | 88% | 36% | 18.0% | 89 |
+| segment: RET_MM | 89% | 89% | 80% | 74% | 39% | 15.5% | 71 |
 
 ## Forecast category track record
 

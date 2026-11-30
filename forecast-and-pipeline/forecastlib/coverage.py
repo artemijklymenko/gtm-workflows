@@ -42,7 +42,7 @@ def coverage_series(data, quarter, quarters_per_year):
     return [coverage_at(data, s, quarters_per_year) for s in snapshots_in_quarter(data, quarter)]
 
 
-def stage_conversion(data, stage_order, group_by=None, cohort="in_window"):
+def stage_conversion(data, stage_order, group_by=None, cohort="in_window", exclude_sources=()):
     """Share of deals that reached each stage and then reached the next one.
 
     Deals still open in that stage are left out of the denominator (their outcome is not known yet).
@@ -52,7 +52,7 @@ def stage_conversion(data, stage_order, group_by=None, cohort="in_window"):
     groups = defaultdict(lambda: {"stages": {s: {"reached": 0, "advanced": 0, "open_here": 0} for s in stage_order[:-1]},
                                   "won": 0, "lost": 0})
     for deal_id, d in data.deals.items():
-        if d["cohort"] != cohort:
+        if d["cohort"] != cohort or d["source"] in exclude_sources:
             continue
         reached = [h[2] for h in data.history[deal_id]]
         g = groups[d[group_by] if group_by else "all"]

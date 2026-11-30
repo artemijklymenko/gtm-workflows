@@ -79,3 +79,10 @@ def test_time_in_stage_by_group():
              {"stage": "Qualified", "forward": True, "days": 5, "source": "y"}]
     assert time_in_stage_by(stays, "source") == {("x", "Qualified"): (20, 2), ("y", "Qualified"): (5, 1)}
     assert time_in_stage_by(stays, "source", min_n=2) == {("x", "Qualified"): (20, 2)}
+
+
+def test_stage_conversion_can_exclude_a_source():
+    data, order = conv_fixture()
+    out = stage_conversion(data, order, exclude_sources=("partner",))["all"]
+    # only a and b remain: Discovery reached 2, advanced 2; Qualified reached 2, b open, a advanced
+    assert out["stages"]["Discovery"]["reached"] == 2 and out["win_rate"] == 1.0

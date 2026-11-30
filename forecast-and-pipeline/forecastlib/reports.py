@@ -66,8 +66,11 @@ def pipeline_health(R, charts_dir):
          f"A week where at least {p0(cfg['bulk_edit']['share_of_in_quarter_deals'])} of the in-quarter deals were pushed counts as a bulk edit. "
          f"{len(pa['bulk'])} of 51 weeks qualify: " + ", ".join(str(b["snapshot_date"]) for b in pa["bulk"]) + ". "
          + ("All fall in the last week of a quarter, when few deals are still due and the share is naturally high." if all(b["last_week"] for b in pa["bulk"]) else "") , "",
+         "Pushes by owner (all open deals, 2025-12-08 to " + str(R["as_of"]) + "). A deal-week is one open deal in one weekly snapshot, which is one chance to be pushed:", "",
+         table(["Owner", "Pushes", "Deal-weeks", "Pushes per 100 deal-weeks"],
+               [[R["rep_label"][r], v["pushes"], v["deal_weeks"], f"{v['per_100']:.1f}"] for r, v in R["habits"]["push"].items()]), "",
          "## Win rate by number of pushes", "",
-         "In-window deals that closed won or lost. Pushes before 2025-12-01 are not observed, so older deals are left out.", "",
+         "In-window new-business deals that closed won or lost (expansion deals are left out: they win far more often). Pushes before 2025-12-01 are not observed, so older deals are left out.", "",
          "![Win rate by number of pushes](charts/win_rate_by_pushes.png)", "",
          table(["Pushes", "Resolved deals", "Won", "Win rate"],
                [[f"{k}{'+' if k == 3 else ''}", v["deals"], v["won"], p1(v["win_rate"])] for k, v in wr.items()]), "",
@@ -95,9 +98,9 @@ def pipeline_health(R, charts_dir):
                 [[o] + [f"{sa['by_owner'][(o, s)][0]:.0f} ({sa['by_owner'][(o, s)][1]})" if (o, s) in sa["by_owner"] else "-" for s in ("Solution Fit", "Negotiation")]
                  for o in owners]), "",
           "## Stage conversion and win rate by source and segment", "",
-          "In-window deals only. Conversion = reached the next stage / reached this stage, leaving out deals still open in the stage.", ""]
+          "In-window deals only. Conversion = reached the next stage / reached this stage, leaving out deals still open in the stage. The first row and the segment rows leave out expansion deals; the source rows keep them as their own row.", ""]
     order = cfg["stage_order"]
-    rows = [["All deals"] + [p0(cv["all"]["stages"][s]["rate"]) for s in order] + [p1(cv["all"]["win_rate"]), cv["all"]["won"] + cv["all"]["lost"]]]
+    rows = [["All new business"] + [p0(cv["all"]["stages"][s]["rate"]) for s in order] + [p1(cv["all"]["win_rate"]), cv["all"]["won"] + cv["all"]["lost"]]]
     for grp in ("source", "segment"):
         for k, v in cv[grp].items():
             rows.append([f"{grp}: {k}"] + [p0(v["stages"][s]["rate"]) for s in order] + [p1(v["win_rate"]), v["won"] + v["lost"]])
@@ -309,6 +312,11 @@ def review_pack(R, charts_dir):
                  f"{r['coverage']:.1f}x" if r["coverage"] is not None else "quota met",
                  f"{r['commit'].get('wins', 0)} of {r['commit'].get('n', 0)}" + (" (team rate used)" if r["commit"].get("fallback") else ""),
                  f"{r['commit'].get('factor', 1.0):.2f}"] for r in rv["reps"]]), "",
+         "",
+         "Habits that the category track record does not show (from the weekly snapshots):", "",
+         table(["Rep", "Pushes per 100 deal-weeks", "Wins since " + str(cfg["rep_habits"]["window_start"]), "Wins never in Commit"],
+               [[r["name"], f"{R['habits']['push'][r['rep']]['per_100']:.1f}", R["habits"]["wins"].get(r["rep"], {"wins": 0})["wins"],
+                 (f"{R['habits']['wins'][r['rep']]['never']} ({p0(R['habits']['wins'][r['rep']]['share'])})" if r["rep"] in R["habits"]["wins"] else "-")] for r in rv["reps"]]), "",
          ] + [f"- {n}" for n in R["rep_notes"]] + ["",
          "## Stalled deals worth closing out", "",
          f"{rv['closeout_total_stalled']} of {rv['open_total']} open deals are stalled (more than {cfg['stalled']['multiplier']}x the typical time in their stage). "

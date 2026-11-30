@@ -32,7 +32,7 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 | Weeks to quarter end | Whole weeks from the snapshot Monday to the last day of the quarter, rounded up. Runs 13 to 1. |
 | Forecast | Closed won this quarter so far, plus open deals with an expected close date in the quarter, each weighted by its chance of closing in the quarter. |
 | Push | Expected close date moved later by 7 or more days between two consecutive snapshots in which the deal was open. |
-| Stalled | Days in the current stage are more than 2.0 times the median days that deals spent in that stage before moving forward. The median uses only stays that ended before the snapshot date. It is split by segment size band, then by source, when that cell has 20 or more stays. |
+| Stalled | Days in the current stage are more than 3.0 times the median days (2.0 in the first build, changed after validation) that deals spent in that stage before moving forward. The median uses only stays that ended before the snapshot date. It is split by segment size band, then by source, when that cell has 20 or more stays. |
 | Pipeline coverage | Open pipeline with an expected close date in the quarter, divided by remaining quota (quarterly quota minus closed won so far). Quarterly quota is annual quota divided by 4. |
 | Commit accuracy | Share of deals that were in Commit during the quarter and closed won in that same quarter. Counted per deal, by team and by rep. |
 
@@ -81,7 +81,7 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 | Choice | Value |
 |---|---|
 | Push threshold | 7 days |
-| Stalled multiplier | 2.0 times the median |
+| Stalled multiplier | 3.0 times the median (first build 2.0, changed after validation) |
 | Minimum stays for a size-band split | 20 |
 | Cold-start priors (Commit, Best Case, Pipeline) | 0.80, 0.30, 0.05. Assumptions, not learned. |
 | Prior strength | 10 pseudo-deals at team level |

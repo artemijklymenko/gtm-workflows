@@ -9,6 +9,7 @@ sys.path.insert(0, str(HERE))
 from forecastlib import analysis as an  # noqa: E402
 from forecastlib import reports  # noqa: E402
 from forecastlib.config import REPO_ROOT, load_config  # noqa: E402
+from forecastlib.behaviour import push_rate_by_rep, wins_never_in_commit  # noqa: E402
 from forecastlib.coverage import quarterly_quota  # noqa: E402
 from forecastlib.engine import Engine  # noqa: E402
 from forecastlib.forecast import deals_due_in_quarter  # noqa: E402
@@ -18,7 +19,8 @@ from forecastlib.quarters import parse_quarter  # noqa: E402
 from forecastlib.reviewpack import build_review, pick_headline  # noqa: E402
 
 
-def rep_notes(review, track, data, cfg_max):
+def rep_notes(review, track, data, cfg_max, R_habits, cfg_habits, factor_min):
+    review_names = {r['rep']: r['name'] for r in review['reps']}
     """Plain sentences about reps, each backed by the track record numbers."""
     notes = []
     team = track["team"]["rate"]
@@ -30,10 +32,21 @@ def rep_notes(review, track, data, cfg_max):
             notes.append(f"{r['name']}: {c['n']} Commit deals on record, below the minimum of 8, so the team rate is used.")
         elif c["factor"] <= 0.75:
             notes.append(f"{r['name']}: {c['wins']} of {c['n']} Commit deals closed in the quarter ({reports.p0(c['raw_rate'])}) against {reports.p0(team)} for the team. "
-                         f"Commit is weighted at {c['factor']:.2f} times the team rate. {r['n_flagged']} of {r['n_due']} deals due this quarter are flagged.")
+                         f"Commit is weighted at {c['factor']:.2f} times the team rate" + (" (the lowest factor allowed; the rep's own record would give less)" if c["factor"] <= factor_min else "") + f". {r['n_flagged']} of {r['n_due']} deals due this quarter are flagged.")
         elif c["factor"] >= 1.25:
             notes.append(f"{r['name']}: {c['wins']} of {c['n']} Commit deals closed in the quarter ({reports.p0(c['raw_rate'])}) against {reports.p0(team)} for the team. "
                          f"Commit is weighted at {c['factor']:.2f} times the team rate (the upper limit is {cfg_max}), so this rep's Commit has been more reliable than the team's.")
+    habits, h = R_habits, cfg_habits
+    push = habits["push"]
+    med = sorted(v["per_100"] for v in push.values())[len(push) // 2]
+    team_never = sum(v["never"] for v in habits["wins"].values()) / sum(v["wins"] for v in habits["wins"].values())
+    for rep, v in push.items():
+        if rep in review_names and v["per_100"] >= h["push_rate_multiple"] * med:
+            notes.append(f"{review_names[rep]}: {v['pushes']} pushes in {v['deal_weeks']} deal-weeks, {v['per_100']:.1f} per 100 against a median of {med:.1f} across reps. Dates are moved far more often than for other reps.")
+    for rep, v in habits["wins"].items():
+        if rep in review_names and v["wins"] >= h["never_commit_min_wins"] and v["share"] >= h["never_commit_min_share"]:
+            notes.append(f"{review_names[rep]}: {v['never']} of {v['wins']} wins since {h['window_start']} were never in Commit at any snapshot (team {reports.p0(team_never)}). "
+                         f"Commit understates what this rep closes, so look at Best Case and Pipeline for this rep.")
     return notes
 
 
@@ -69,7 +82,9 @@ def main(out_dir=None, quiet=False):
     R["headline_error"] = sum(by_mw[head][w]["mape"] for w in (6, 5, 4)) / 3
     R["review"] = build_review(engine, as_of, prev_date, head, ("raw_commit", "team_cb", "team_all", "rep_cal", "rep_cal_risk"))
     R["due_prev_count"] = len(deals_due_in_quarter(data, prev_date)[0])
-    R["rep_notes"] = rep_notes(R["review"], R["track"], data, cfg["rep_calibration"]["factor_max"])
+    R["habits"] = {"push": push_rate_by_rep(data, engine.pushes, as_of),
+                   "wins": wins_never_in_commit(data, as_of, cfg["rep_habits"]["window_start"])}
+    R["rep_notes"] = rep_notes(R["review"], R["track"], data, cfg["rep_calibration"]["factor_max"], R["habits"], cfg["rep_habits"], cfg["rep_calibration"]["factor_min"])
 
     (out / "PIPELINE_HEALTH.md").write_text(reports.pipeline_health(R, str(charts_dir)), encoding="utf-8")
     (out / "BACKTEST.md").write_text(reports.backtest_report(R, str(charts_dir)), encoding="utf-8")
