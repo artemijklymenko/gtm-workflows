@@ -113,3 +113,26 @@ Engine size: 262 lines before, 275 after (the new helper, its error message and 
 Before: 195 tests passed. After: 197 passed (one new test for the band helper, one for the percentage display). Exhaustive check: 65,772 quotes, 0 mismatches
 before and after (the oracle does not compare reason text, so this confirms the numbers, outcomes and approvers
 did not move). Formula check: up to date.
+
+## A5. Docs honesty and completeness
+
+Why: the review found claims that said more than the project does, and tables that left out cases the engine
+already handles.
+
+What changed (docs, comments and two test cases; no behaviour change):
+- Reworded the overstated claim "every policy number lives in the YAML, change this file, not the code" in
+  the engine docstring, the YAML header, the formula generator docstring, `docs/policy.md` and DESIGN.md. The
+  new wording: the numbers and thresholds live in the YAML; the structure of the rules is in code, so adding a
+  band or a new check is a code change.
+- `docs/policy.md`, deal-desk table: added a quantity of 0 or below, a line discount outside 0 to 100, and
+  whole-number floats such as 30.0 days or 12.0 months (deal desk today; not changed). Added a note that payment
+  terms of 0 days are accepted with no approval. The two float cases are pinned by new tests.
+- `docs/policy.md`: new "Known gaps" section with nine gaps, each marked accepted, mitigated or open (5 open,
+  3 accepted, 1 accepted for now; none is marked mitigated, because nothing in the build reduces them yet
+  beyond what the entry says).
+- `DESIGN.md` section 7: added month-to-month versus pilot approver, annual versus total contract value for
+  bands, deal splitting and list price source. Together with the A2 and A3 entries and the existing Finance
+  question, section 7 now lists every open decision.
+
+Before: 197 tests passed. After: 199 passed. Exhaustive check: 65,772 quotes, 0 mismatches. Formula check: up to
+date.

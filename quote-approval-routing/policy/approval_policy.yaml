@@ -1,7 +1,10 @@
 # Nethbrook quote approval policy (Nethbrook is a fictional company).
 #
-# This file is the single source of truth. The routing engine reads every
-# number from here. To change the policy, change this file, not the code.
+# This file holds the policy's numbers and thresholds: bands, tiers, terms,
+# payment days, limits and labels. The routing engine and the HubSpot formula
+# generator read them from here, so changing a number means changing this file.
+# The structure of the rules is in the code. Adding a band, a rule or a new
+# check is a code change (engine, independent oracle, formula generator).
 
 currency: EUR               # quotes in any other currency go to deal desk
 

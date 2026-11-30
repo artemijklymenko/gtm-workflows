@@ -35,7 +35,7 @@ The workflow is the one HubSpot generates for quote approvals. It only branches 
 
 - **Native HubSpot fields.** Calculated properties on line items, rollups onto the quote, calculated quote properties. A CRM admin can read and fix fields. Code hidden in a workflow is harder to maintain.
 - **One field drives the workflow.** `nb_required_approver` holds one of: none, sales_manager, vp_sales, finance, fix_and_resubmit, deal_desk. `nb_route_outcome` holds the engine's outcome name. A policy change changes field formulas, never the workflow.
-- **Formulas are generated from the YAML.** A script writes every formula. Nobody types a threshold by hand. Changing policy means editing the YAML and re-running the sync. A test fails if the generated formulas are out of date.
+- **Formulas are generated from the YAML.** A script writes every formula. Thresholds are not typed by hand. Changing a number means editing the YAML and re-running the script. Changing the structure (a new band or check) also means changing code. A test fails if the generated formulas are out of date.
 - **The Python engine is the reference.** Every test quote in HubSpot is also run through the engine from the same raw values. The two answers are compared field by field.
 - **Fail closed.** Any unknown, blank or unreadable input routes to deal desk. A blank `nb_required_approver` never auto-approves. The workflow's default branch is deal desk.
 - **Highest approver wins.** Each rule names an approver. The quote goes to the highest one. Per-rule result fields show a human why.
@@ -74,5 +74,9 @@ The workflow is the one HubSpot generates for quote approvals. It only branches 
 - The policy numbers in the YAML are a first draft. Please review them.
 - The approver roles: Sales Manager, VP Sales, Finance, Deal Desk.
 - Should Finance be a second sequential step instead of "highest wins"? Today a quote that needs VP Sales and Finance goes to Finance only.
+- Month-to-month versus pilot: month-to-month (Sales Manager) needs a lower approver than a 2 to 11 month fixed term (VP Sales). Is that intended? It was a first-draft choice.
+- Bands on annual list value or on total contract value? Today a 36-month deal is sized like a 12-month one.
+- Deal splitting: quotes are judged one at a time, so a deal split into two quotes can stay below a band or tier edge. Is that acceptable, or should related quotes be added up?
+- List price source: the policy trusts the list price on the line. Should it be filled from the product catalogue and locked?
 - One-time credits: a one-time line with a negative price now sends the quote to deal desk (`one_time_credit`). Before, one-time lines were ignored completely, so a one-time credit hid a discount and the quote could auto-approve. Is deal desk the right place, or should the credit count as a discount for the bands? Positive one-time lines stay ignored.
 - Sanity limits on line values: a quantity above 1,000,000, or a unit price or list unit price above 10,000,000 (by size, for credits too), goes to deal desk as malformed input. The numbers are first-draft guesses and sit in the YAML. Please confirm or change them.

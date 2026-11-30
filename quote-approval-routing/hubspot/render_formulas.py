@@ -1,8 +1,9 @@
 """Turn policy/approval_policy.yaml into HubSpot property definitions.
 
-Nothing in the formulas is typed by hand: every band, tier, term row, payment
-limit, billing frequency, sanity limit and the rounding step is read from the YAML. To change
-the policy, edit the YAML and run this script again:
+No number in the formulas is typed by hand: every band, tier, term row, payment
+limit, billing frequency, sanity limit and the rounding step is read from the YAML.
+To change a number, edit the YAML and run this script again. The structure of the
+formulas (which rules and checks exist) is in this script, so a new check is a code change:
 
     python quote-approval-routing/hubspot/render_formulas.py            # rewrite the JSON
     python quote-approval-routing/hubspot/render_formulas.py --check    # fail if the JSON is stale

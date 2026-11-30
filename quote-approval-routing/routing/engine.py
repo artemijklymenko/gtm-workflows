@@ -6,7 +6,9 @@ what happens to this quote, who must approve it, and why.
 
 Read top to bottom: small helpers, the checks that run before routing, the
 quote maths, the three rules, then `route_quote`, which ties them together.
-Every policy number lives in the YAML file. None are typed in here.
+The numbers and thresholds live in the YAML file; none are typed in here. The
+structure of the rules (three rules, bands with tiers, the checks that run
+first) is in this code, so adding a band or a new check is a code change.
 """
 
 from decimal import ROUND_HALF_UP, Decimal
