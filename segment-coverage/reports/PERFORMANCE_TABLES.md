@@ -104,27 +104,41 @@ Expected wins use the segment rate and the source mix of each deal. The best cel
 
 ## 4. Segment scorecard
 
-| Segment | Closed | Won | Win rate | Rate its source mix predicts | P below that | Slots | Deals created (share of slots) | Bookings | Bookings per slot | vs company | Expansion bookings | Open pipeline | Status |
+| Segment | Closed | Won | Win rate | Rate its source mix predicts | P below that | Slots | Deals created (share of slots) | Bookings (won deals) | Bookings per slot | vs company | Expansion bookings | Open pipeline (deals) | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Healthcare Mid-Market | 28 | 1 | 3.6% | 14.7% | 95% | 3 | 52 (0.58x) | EUR 13,056 | EUR 4,352 | 4% | EUR 2,257 | EUR 585,589 | sunset_candidate |
-| Field Services SMB | 91 | 19 | 20.9% | 17.0% | 20% | 3 | 113 (1.26x) | EUR 102,836 | EUR 34,279 | 35% | EUR 39,998 | EUR 101,415 | watch |
-| Retail Mid-Market | 71 | 11 | 15.5% | 13.8% | 38% | 4 | 107 (0.90x) | EUR 191,587 | EUR 47,897 | 49% | EUR 23,832 | EUR 1,115,131 | watch |
-| Field Services Mid-Market | 78 | 10 | 12.8% | 15.6% | 76% | 4 | 109 (0.91x) | EUR 414,978 | EUR 103,744 | 107% | EUR 20,255 | EUR 1,189,559 | keep |
-| Logistics Mid-Market | 89 | 16 | 18.0% | 15.3% | 29% | 3 | 130 (1.45x) | EUR 548,083 | EUR 182,694 | 189% | EUR 8,138 | EUR 1,563,562 | keep |
-| Logistics Enterprise | 44 | 3 | 6.8% | 10.7% | 81% | 3 | 86 (0.96x) | EUR 666,676 | EUR 222,225 | 229% | EUR 34,519 | EUR 7,997,159 | watch |
+| Healthcare Mid-Market | 28 | 1 | 3.6% | 14.7% | 95% | 3 | 52 (0.58x) | EUR 13,056 (1) | EUR 4,352 | 4% | EUR 2,257 | EUR 585,589 (24) | sunset_candidate |
+| Field Services SMB | 91 | 19 | 20.9% | 17.0% | 20% | 3 | 113 (1.26x) | EUR 102,836 (19) | EUR 34,279 | 35% | EUR 39,998 | EUR 101,415 (22) | watch |
+| Retail Mid-Market | 71 | 11 | 15.5% | 13.8% | 38% | 4 | 107 (0.90x) | EUR 191,587 (11) | EUR 47,897 | 49% | EUR 23,832 | EUR 1,115,131 (36) | watch |
+| Field Services Mid-Market | 78 | 10 | 12.8% | 15.6% | 76% | 4 | 109 (0.91x) | EUR 414,978 (10) | EUR 103,744 | 107% | EUR 20,255 | EUR 1,189,559 (31) | keep |
+| Logistics Mid-Market | 89 | 16 | 18.0% | 15.3% | 29% | 3 | 130 (1.45x) | EUR 548,083 (16) | EUR 182,694 | 189% | EUR 8,138 | EUR 1,563,562 (41) | keep |
+| Logistics Enterprise | 44 | 3 | 6.8% | 10.7% | 81% | 3 | 86 (0.96x) | EUR 666,676 (3) | EUR 222,225 | 229% | EUR 34,519 | EUR 7,997,159 (42) | watch |
 
 Company bookings per slot: EUR 96,861. A segment is a sunset candidate only if the probability of being below the rate its source mix predicts is at least 80% and bookings per slot are under 60% of the company figure. Starved means a share of deals created under 0.70 times its share of slots, with a win rate that is not low.
 
-### Alternatives for Healthcare Mid-Market
+### Healthcare Mid-Market: bad segment or starved segment
 
-| Option | Bookings forgone (last 12 months) | Slots freed | Open pipeline to wind down |
-|---|---|---|---|
-| Full sunset | EUR 13,056 | 3 | EUR 585,589 |
-| Inbound and partner only | EUR 13,056 | 2 | - |
-| One AE instead of 3 | EUR 8,704 | 2 | - |
-| Reduce to 2 AEs (the minimum for a kept segment) | EUR 4,352 | 1 | - |
+| Source | Closed | Won | Company win rate for the source | Wins expected at that rate |
+|---|---|---|---|---|
+| inbound | 14 | 0 | 23.8% | 3.3 |
+| outbound_sdr | 13 | 1 | 5.0% | 0.6 |
+| partner | 1 | 0 | 12.8% | 0.1 |
 
-Throughput is assumed proportional to the number of AEs, which is pessimistic where AEs have spare capacity.
+Loss reasons among lost deals (closed new business):
+
+| Loss reason | Healthcare Mid-Market (of 27 lost) | Company (of 341 lost) |
+|---|---|---|
+| Competitor | 2 (7%) | 76 (22%) |
+| No decision | 11 (41%) | 101 (30%) |
+| Price | 5 (19%) | 76 (22%) |
+| Product gap | 4 (15%) | 53 (16%) |
+| Timing | 5 (19%) | 35 (10%) |
+
+| Option | Slots freed | Bookings by AEs who cover the segment (won deals) |
+|---|---|---|
+| Full sunset | 3 | EUR 0 (0) |
+| Reduce to 2 AEs (the minimum for a kept segment) | 1 | EUR 0 (0) |
+
+Open pipeline: 24 deals, EUR 585,589 at creation amount. Weighted by a win-rate range from the segment's own 3.6% to the 14.7% its source mix predicts: EUR 21,000 to EUR 86,000. Open deals finish with their current owners. Throughput is assumed proportional to the number of AEs, which is pessimistic where AEs have spare capacity.
 
 ## 5. Relocation rule (an option, not the recommendation)
 

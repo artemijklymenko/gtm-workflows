@@ -31,18 +31,24 @@ def segment_scorecard(analysis, tables, cfg, coverage):
     total_pipe = sum(pipe.values())
     total_pipe_n = sum(pipe_n.values())
     book, book_src = defaultdict(float), defaultdict(float)
+    won_n, book_cover, won_cover = defaultdict(int), defaultdict(float), defaultdict(int)
     for d in closed:
         if d["outcome"] == "won":
             book[d["segment_id"]] += d["amount_eur"]
             book_src[(d["segment_id"], d["source"])] += d["amount_eur"]
+            won_n[d["segment_id"]] += 1
+            if d["segment_id"] in coverage.get(d["owner_ae_id"], set()):
+                book_cover[d["segment_id"]] += d["amount_eur"]
+                won_cover[d["segment_id"]] += 1
     expansion = defaultdict(float)
     for d in deals_in_scope(tables["deals"], cfg, new_business_only=False):
         if d["source"] == "expansion" and d["outcome"] == "won":
             expansion[d["segment_id"]] += d["amount_eur"]
-    open_amt = defaultdict(float)
+    open_amt, open_n = defaultdict(float), defaultdict(int)
     for d in analysis["pipeline_deals"]:
         if d["outcome"] == "open":
             open_amt[d["segment_id"]] += d["amount_eur"]
+            open_n[d["segment_id"]] += 1
     total_book = sum(book.values())
     company_bps = total_book / total_slots
 
@@ -77,7 +83,8 @@ def segment_scorecard(analysis, tables, cfg, coverage):
             "pipeline": pipe[s], "pipeline_share": pipe_share, "pipeline_ratio": pipe_ratio,
             "pipeline_deals": pipe_n[s], "deal_share": count_share, "deal_count_ratio": count_ratio,
             "pipeline_per_slot": pipe[s] / n_slots if n_slots else 0.0,
-            "bookings": book[s], "bookings_per_slot": bps, "bookings_ratio": ratio,
+            "bookings": book[s], "won_deals": won_n[s], "bookings_by_covering": book_cover[s], "won_by_covering": won_cover[s],
+            "open_deals": open_n[s], "bookings_per_slot": bps, "bookings_ratio": ratio,
             "company_bookings_per_slot": company_bps, "expansion_bookings": expansion[s],
             "open_pipeline": open_amt[s], "status": status,
             "bookings_inbound_partner": sum(book_src[(s, x)] for x in sun["alternative_inbound_sources"]),
@@ -86,17 +93,48 @@ def segment_scorecard(analysis, tables, cfg, coverage):
 
 
 def cost_alternatives(row):
-    """Plain costing of the three options for a segment, from observed bookings.
-    Assumes throughput proportional to AEs, which is pessimistic if AEs have spare capacity."""
-    slots = row["slots"]
-    full = {"option": "Full sunset", "bookings_forgone": row["bookings"], "slots_freed": slots,
-            "open_pipeline_to_wind_down": row["open_pipeline"]}
-    inbound_only = {"option": "Inbound and partner only", "bookings_forgone": row["bookings"] - row["bookings_inbound_partner"],
-                    "slots_freed": max(0, slots - 1), "open_pipeline_to_wind_down": None}
-    one_ae = {"option": "One AE instead of %d" % slots if slots > 1 else "Keep one AE",
-              "bookings_forgone": row["bookings"] * (1 - 1 / slots) if slots > 1 else 0.0,
-              "slots_freed": max(0, slots - 1), "open_pipeline_to_wind_down": None}
-    reduced = {"option": "Reduce to 2 AEs (the minimum for a kept segment)",
-               "bookings_forgone": row["bookings"] * (1 - 2 / slots) if slots > 2 else 0.0,
-               "slots_freed": max(0, slots - 2), "open_pipeline_to_wind_down": None}
-    return [full, inbound_only, one_ae, reduced]
+    """Two options for a sunset candidate, costed from what covering AEs actually booked.
+    Bookings won by an AE who does not cover the segment are not a cost of removing coverage, so they are shown apart.
+    Throughput is assumed proportional to the number of covering AEs, which is pessimistic if AEs have spare capacity.
+    Open deals finish with their owners in both options."""
+    slots, floor = row["slots"], 2
+    keep = min(slots, floor)
+    return [{"option": "Full sunset", "slots_freed": slots, "bookings_at_stake": row["bookings_by_covering"],
+             "won_at_stake": row["won_by_covering"]},
+            {"option": "Reduce to %d AEs (the minimum for a kept segment)" % keep, "slots_freed": slots - keep,
+             "bookings_at_stake": row["bookings_by_covering"] * (1 - keep / slots) if slots else 0.0,
+             "won_at_stake": row["won_by_covering"]}]
+
+
+def weighted_open_pipeline(row, rates):
+    """Open pipeline at creation amount, weighted by a range of win rates. rates is (low, high)."""
+    return tuple(row["open_pipeline"] * r for r in rates)
+
+
+def source_breakdown(closed, segment, company_by_source):
+    """Per source in one segment: closed deals, wins, and the wins expected at the company rate for that source."""
+    out = []
+    for src in sorted(company_by_source):
+        ds = [d for d in closed if d["segment_id"] == segment and d["source"] == src]
+        wins = sum(d["outcome"] == "won" for d in ds)
+        out.append({"source": src, "closed": len(ds), "wins": wins, "company_rate": company_by_source[src],
+                    "expected": len(ds) * company_by_source[src]})
+    return out
+
+
+def company_rate_by_source(closed):
+    """Win rate of each source across all segments."""
+    out = {}
+    for src in {d["source"] for d in closed}:
+        ds = [d for d in closed if d["source"] == src]
+        out[src] = sum(d["outcome"] == "won" for d in ds) / len(ds)
+    return out
+
+
+def loss_reasons(closed, segment=None):
+    """Count of each loss reason among lost deals, in one segment or in all of them."""
+    out = defaultdict(int)
+    for d in closed:
+        if d["outcome"] == "lost" and (segment is None or d["segment_id"] == segment):
+            out[d.get("loss_reason") or "not recorded"] += 1
+    return dict(out)

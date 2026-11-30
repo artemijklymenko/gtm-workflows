@@ -35,14 +35,43 @@ def test_scorecard_statuses_hand_computed():
     assert rows["C"]["status"] == "sunset_candidate"
 
 
-def test_alternatives_costed():
-    row = {"slots": 3, "bookings": 900.0, "bookings_inbound_partner": 600.0, "open_pipeline": 50.0}
-    full, inbound, one, reduced = scorecard.cost_alternatives(row)
-    assert full["bookings_forgone"] == 900 and full["slots_freed"] == 3
-    assert inbound["bookings_forgone"] == 300 and inbound["slots_freed"] == 2
-    assert one["bookings_forgone"] == pytest.approx(600) and one["slots_freed"] == 2
-    assert one["option"] == "One AE instead of 3"
-    assert reduced["bookings_forgone"] == pytest.approx(300) and reduced["slots_freed"] == 1
+def test_alternatives_costed_from_what_covering_aes_booked():
+    row = {"slots": 3, "bookings": 900.0, "bookings_by_covering": 600.0, "won_by_covering": 4, "open_pipeline": 50.0}
+    full, reduced = scorecard.cost_alternatives(row)
+    assert full["bookings_at_stake"] == 600 and full["slots_freed"] == 3 and full["won_at_stake"] == 4
+    assert reduced["bookings_at_stake"] == pytest.approx(200) and reduced["slots_freed"] == 1     # 3 AEs to 2: a third of the covering AEs' bookings
+    assert reduced["option"].startswith("Reduce to 2 AEs")
+
+
+def test_a_win_by_an_ae_who_does_not_cover_the_segment_is_not_a_cost_of_removing_coverage():
+    ds = [make_deal(f"c{i}", "R1", "A", "lost") for i in range(10)] + [make_deal("w", "R2", "A", "won", amount=500)]
+    ds += [make_deal(f"b{i}", "R1", "B", "won" if i < 3 else "lost", amount=200) for i in range(10)]
+    t = {"deals": ds, "history": history_for(ds), "snapshots": [], "segments": [], "accounts": [],
+         "reps": [rep("R1", ["A", "B"]), rep("R2", ["B"])]}
+    a = cells.analyse(t, CFG, k=15)
+    rows = scorecard.segment_scorecard(a, t, CFG, load.current_map(t["reps"]))
+    assert rows["A"]["bookings"] == 500 and rows["A"]["won_deals"] == 1
+    assert rows["A"]["bookings_by_covering"] == 0 and rows["A"]["won_by_covering"] == 0      # R2 won it and does not cover A
+    assert rows["B"]["bookings_by_covering"] == 600 and rows["B"]["won_by_covering"] == 3
+
+
+def test_weighted_open_pipeline_and_source_breakdown_hand_computed():
+    assert scorecard.weighted_open_pipeline({"open_pipeline": 1000.0}, (0.04, 0.15)) == pytest.approx((40.0, 150.0))
+    closed = ([make_deal(f"i{i}", "R1", "A", "won" if i < 2 else "lost", source="inbound") for i in range(10)]
+              + [make_deal(f"o{i}", "R1", "A", "won" if i < 1 else "lost", source="outbound_sdr") for i in range(10)]
+              + [make_deal(f"j{i}", "R1", "B", "won" if i < 4 else "lost", source="inbound") for i in range(10)])
+    by = scorecard.company_rate_by_source(closed)
+    assert by == {"inbound": pytest.approx(6 / 20), "outbound_sdr": pytest.approx(0.1)}
+    rows = {x["source"]: x for x in scorecard.source_breakdown(closed, "A", by)}
+    assert rows["inbound"]["expected"] == pytest.approx(3.0) and rows["inbound"]["wins"] == 2
+    assert rows["outbound_sdr"]["expected"] == pytest.approx(1.0)
+
+
+def test_loss_reasons_count_lost_deals_only():
+    ds = [make_deal("a", "R1", "A", "lost"), make_deal("b", "R1", "A", "lost"), make_deal("c", "R1", "A", "won"), make_deal("d", "R1", "B", "lost")]
+    ds[0]["loss_reason"], ds[1]["loss_reason"], ds[3]["loss_reason"] = "Price", "No decision", "Price"
+    assert scorecard.loss_reasons(ds, "A") == {"Price": 1, "No decision": 1}
+    assert scorecard.loss_reasons(ds) == {"Price": 2, "No decision": 1}
 
 
 def test_slot_counts():

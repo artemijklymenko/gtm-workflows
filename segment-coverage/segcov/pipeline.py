@@ -26,7 +26,8 @@ def run_all(config_path, null_runs=None):
 
     result = assign.propose_map(analysis, current, manager_of, largest, cfg, load_ok)
     proposed = current                      # default: no rep moves this cycle
-    dec = decision.build(analysis, current, result, rows, cfg)
+    cap_now = capacity.load_view(current, demand, cap_per_ae, typical_cap, cfg)
+    dec = decision.build(analysis, current, result, rows, cfg, cap_now)
     for w in dec["watch"]:
         w["colleague_check"] = checks.without_colleague(tables, cfg, w["cell"], w["call"])
     return {

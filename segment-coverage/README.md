@@ -62,7 +62,7 @@ Current coverage. The default recommendation changes no rep assignment.
 ## Recommendation
 
 1. No rep moves this cycle. 4 cells are flagged as leads and none is acted on. The exchange an earlier version proposed came from the rule structure and its constraints.
-2. Healthcare Mid-Market is the only sunset candidate: 1 win in 28 closed deals and 4 percent of company bookings per slot. The model recommends cutting it from 3 AEs to 2 and pausing outbound, not closing it.
+2. Healthcare Mid-Market is the only sunset candidate: 1 win in 28 closed deals and 4 percent of company bookings per slot. The model recommends cutting it from 3 AEs to 2, not closing it. The anomaly is inbound conversion (0 of 14 won, about 3 expected); outbound won 1 of 13, above the company outbound rate, so pausing outbound is not supported.
 3. Watch list: Sofie Dahl in Retail Mid-Market (above), Lucia Ferrer in Field Services Mid-Market (above), Mateusz Krol in Field Services Mid-Market (below), Hugo Lambert in Retail Mid-Market (below), each shown with the same person's other cells. Shuffling owners flags at least one cell in 92 percent of runs, so these are leads.
 4. Optional, for managers: the two removal-side findings, with replacement candidates chosen by managers. No relocation satisfies the constraints on its own.
 5. No hire. After the change no segment is short by half an AE.

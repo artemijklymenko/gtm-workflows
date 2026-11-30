@@ -50,7 +50,20 @@ def test_watch_list_ignores_thin_cells_whatever_their_probability():
     assert [x["cell"]["rep_id"] for x in with_thin] == [x["cell"]["rep_id"] for x in base]
 
 
-def test_segment_action_for_a_sunset_candidate():
-    sc = {"A": {"status": "keep", "slots": 3}, "B": {"status": "sunset_candidate", "slots": 3}}
-    acts = decision.segment_actions(sc, CUR, CFG)
-    assert acts == [{"segment_id": "B", "from_aes": 3, "to_aes": 2, "dropped": 1}]
+def test_segment_action_for_a_sunset_candidate_names_the_anomaly_and_where_capacity_could_go():
+    from fixtures import make_deal
+    closed = ([make_deal(f"i{i}", "R1", "B", "lost", source="inbound") for i in range(10)]
+              + [make_deal(f"o{i}", "R1", "B", "won" if i < 2 else "lost", source="outbound_sdr") for i in range(10)]
+              + [make_deal(f"j{i}", "R2", "A", "won" if i < 6 else "lost", source="inbound") for i in range(10)])
+    for d in closed:
+        d["loss_reason"] = "No decision"
+    sc = {"A": {"status": "keep", "slots": 3},
+          "B": {"status": "sunset_candidate", "slots": 3, "open_deals": 2, "open_pipeline": 1000.0, "win_rate": 0.1, "mix_expected_rate": 0.3}}
+    cap = {"A": {"ae_gap": 0.2}, "B": {"ae_gap": -0.5}, "C": {"ae_gap": 0.4}, "D": {"ae_gap": 0.05}}
+    acts = decision.segment_actions(sc, CUR, CFG, closed, cap)
+    a = acts[0]
+    assert (a["segment_id"], a["from_aes"], a["to_aes"], a["dropped"]) == ("B", 3, 2, 1)
+    assert a["anomaly"]["source"] == "inbound"                      # 0 of 10 won where 3 were expected at the company inbound rate
+    assert a["capacity_targets"] == [("C", 0.4), ("A", 0.2)]       # short segments only, largest first, two of them
+    assert a["open_weighted"] == pytest.approx((100.0, 300.0))
+    assert a["loss_reasons"] == {"No decision": 18}

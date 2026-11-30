@@ -5,7 +5,7 @@ For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months t
 ## Recommendation
 
 1. **No rep moves this cycle.** 4 rep-by-segment cells are flagged. They are leads to watch, not findings to act on. An earlier version of this model proposed an exchange between two AEs; that exchange came from the rule structure and its constraints, not from the data.
-2. **Cut Healthcare Mid-Market back, do not close it yet.** 1 win in 28 closed deals (3.6% against 14.7% that its source mix predicts, 95% probability of being below that rate). Reduce from 3 AEs to 2 (forgoes about EUR 4,000 of observed bookings) and pause SDR outbound. A full sunset would forgo about EUR 13,000 and wind down about EUR 586,000 of open pipeline. Re-check after one more quarter.
+2. **Healthcare Mid-Market: reduce coverage from 3 AEs to 2, do not close it.** 1 win in 28 closed deals (3.6% against 14.7% that its source mix predicts). The anomaly is inbound conversion: 0 of 14 won, about 3 expected. Re-check after one more quarter.
 3. **Watch list.** 4 flagged cells, each with the same person's other cells next to it and the closed deals still needed (table below). Judge them on new deals only.
 4. **Optional, for managers:** Mateusz Krol in Field Services Mid-Market, Hugo Lambert in Retail Mid-Market is the removal-side finding. Managers may choose a replacement from AEs with direct history in the segment; the model does not pick one. Caveats are in the optional section.
 5. **No hire.** After the proposed map no segment is short by half an AE or more (largest gap +0.13 AE).
@@ -28,6 +28,13 @@ Probability: given a starting assumption worth 15 average deals, the chance that
 
 ![Coverage](charts/coverage_current_vs_proposed.png)
 
+## Healthcare Mid-Market
+
+- **Where the shortfall is.** Inbound won 0 of 14 where about 3 were expected at the company inbound rate. SDR outbound won 1 of 13, against a company outbound rate of 5.0%. Outbound does not explain the segment's weakness, so the data do not support pausing it.
+- **Bad segment or starved segment.** Deals created are 8.7% of the total against 15% of slots, which points to starvation. Losses tell a different part: 'No decision' is 41% of its 27 lost deals against 30% for the company, and 'Competitor' is 7% against 22%. Few losses go to competitors and more end in no decision, which fits buyers without a live need more than a product or price problem. With this few losses, treat that as a lead.
+- **What the cut costs.** The segment booked EUR 13,056 from 1 won deal. The won deal was won by an AE who does not cover the segment. Bookings won by the AEs who cover it: EUR 0 from 0 won deals. So the 'bookings forgone' figure is not a real cost of cutting coverage. Open pipeline: 24 deals, EUR 586,000 at creation amount, worth about EUR 21,000 to EUR 86,000 at win rates between 3.6% and 14.7%. Open deals finish with their current owners.
+- **Where the freed capacity could go.** Logistics Mid-Market (+0.13 AE short), Logistics Enterprise (+0.11 AE short): the segments with the largest gap between open deals and capacity. The gaps are small, and where the AE goes is a manager decision.
+
 ## Evidence
 
 401 deals closed in the window, 60 won (15.0%). Across 27 rep-by-segment cells the median cell has 13 closed deals. 4 cells are strong (25 or more deals), 12 moderate, 11 thin. Every rate is pulled toward its segment's rate in proportion to how few deals it rests on.
@@ -37,6 +44,8 @@ A cell is flagged with at least 12 closed deals and 90% probability of being bet
 **How much to trust the flags.** With owners shuffled at random within each segment, the same method flags 1.3 cells below and 1.1 above on average (observed: 2 and 2), and at least one cell in 92% of shuffles. The full rule proposes a slot change in 13% of shuffles (observed: no). A flag is a lead for a closer look. 3 of 4 flags still hold without the colleague who helps them most, and 2 of 4 hold on the mature cohort.
 
 **What the data cannot say.** The shrinkage strength (k = 15) is not pinned down: the data fit k from 5 to 20 equally well, so the size of true rep-by-segment differences cannot be estimated from one year (`SHRINKAGE_NOTE.md`). 196 new-business deals are still open and excluded from every rate, so the closed sample leans toward faster deals (mature cohort: deals created by 2026-03-31, 253 of 295 closed).
+
+**Segments on watch rest on few deals.** Logistics Enterprise: EUR 666,676 of bookings from 3 won deals (229% of the company figure per slot), 6.8% win rate (3 of 44), so one deal moves it.
 
 A rep-level record is not evidence unless it holds without the rep's best cell. Sofie Dahl: 16 wins against 10.2 expected overall, 7 against 6.5 without Retail Mid-Market (9 of 23 wins there).
 

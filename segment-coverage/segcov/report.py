@@ -148,21 +148,32 @@ def tables_md(res):
     L += ["## 4. Segment scorecard", ""]
     sc = res["scorecard"]
     L.append(table(["Segment", "Closed", "Won", "Win rate", "Rate its source mix predicts", "P below that", "Slots", "Deals created (share of slots)",
-                    "Bookings", "Bookings per slot", "vs company", "Expansion bookings", "Open pipeline", "Status"],
+                    "Bookings (won deals)", "Bookings per slot", "vs company", "Expansion bookings", "Open pipeline (deals)", "Status"],
                    [[res["seg_names"][s], r["closed"], r["wins"], pct(r["win_rate"]), pct(r["mix_expected_rate"]), pct(r["p_below_company"], 0), r["slots"],
-                     f"{r['pipeline_deals']} ({r['deal_count_ratio']:.2f}x)", eur(r["bookings"]), eur(r["bookings_per_slot"]),
-                     pct(r["bookings_ratio"], 0), eur(r["expansion_bookings"]), eur(r["open_pipeline"]), r["status"]]
+                     f"{r['pipeline_deals']} ({r['deal_count_ratio']:.2f}x)", f"{eur(r['bookings'])} ({r['won_deals']})", eur(r["bookings_per_slot"]),
+                     pct(r["bookings_ratio"], 0), eur(r["expansion_bookings"]), f"{eur(r['open_pipeline'])} ({r['open_deals']})", r["status"]]
                     for s, r in sorted(sc.items(), key=lambda kv: kv[1]["bookings_ratio"])]))
     L += ["", f"Company bookings per slot: {eur(next(iter(sc.values()))['company_bookings_per_slot'])}. "
           f"A segment is a sunset candidate only if the probability of being below the rate its source mix predicts is at least {pct(cfg['sunset']['win_rate_probability'], 0)} "
           f"and bookings per slot are under {pct(cfg['sunset']['bookings_per_slot_ratio'], 0)} of the company figure. "
           f"Starved means a share of deals created under {cfg['sunset']['starved_pipeline_share_ratio']:.2f} times its share of slots, with a win rate that is not low.", ""]
-    for s, alts in res["alternatives"].items():
-        L += [f"### Alternatives for {res['seg_names'][s]}", ""]
-        L.append(table(["Option", "Bookings forgone (last 12 months)", "Slots freed", "Open pipeline to wind down"],
-                       [[x["option"], eur(x["bookings_forgone"]), x["slots_freed"],
-                         eur(x["open_pipeline_to_wind_down"]) if x["open_pipeline_to_wind_down"] is not None else "-"] for x in alts]))
-        L += ["", "Throughput is assumed proportional to the number of AEs, which is pessimistic where AEs have spare capacity.", ""]
+    for act in res["decision"]["segment_actions"]:
+        s_ = act["segment_id"]
+        L += [f"### {res['seg_names'][s_]}: bad segment or starved segment", ""]
+        L.append(table(["Source", "Closed", "Won", "Company win rate for the source", "Wins expected at that rate"],
+                       [[x["source"], x["closed"], x["wins"], pct(x["company_rate"]), f"{x['expected']:.1f}"] for x in act["sources"]]))
+        reasons = sorted(set(act["company_loss_reasons"]) | set(act["loss_reasons"]))
+        tot_s, tot_c = sum(act["loss_reasons"].values()), sum(act["company_loss_reasons"].values())
+        L += ["", "Loss reasons among lost deals (closed new business):", "",
+              table(["Loss reason", f"{res['seg_names'][s_]} (of {tot_s} lost)", "Company (of %d lost)" % tot_c],
+                    [[x, f"{act['loss_reasons'].get(x, 0)} ({pct(act['loss_reasons'].get(x, 0) / tot_s, 0)})",
+                      f"{act['company_loss_reasons'].get(x, 0)} ({pct(act['company_loss_reasons'].get(x, 0) / tot_c, 0)})"] for x in reasons]), ""]
+        L.append(table(["Option", "Slots freed", "Bookings by AEs who cover the segment (won deals)"],
+                       [[x["option"], x["slots_freed"], f"{eur(x['bookings_at_stake'])} ({x['won_at_stake']})"] for x in res["alternatives"][s_]]))
+        lo, hi = act["open_weighted"]
+        L += ["", f"Open pipeline: {act['open_deals']} deals, {eur(act['open_pipeline'])} at creation amount. Weighted by a win-rate range from the segment's own "
+              f"{pct(sc[s_]['win_rate'])} to the {pct(sc[s_]['mix_expected_rate'])} its source mix predicts: {approx(lo)} to {approx(hi)}. Open deals finish with their current owners. "
+              "Throughput is assumed proportional to the number of AEs, which is pessimistic where AEs have spare capacity.", ""]
     L += ["## 5. Relocation rule (an option, not the recommendation)", "",
           "The default is that no rep moves. The rule below only asks whether any relocation satisfies every constraint on its own. Step log:", ""]
     L += [f"- {x}" for x in res["result"]["log"]] + [""]
@@ -344,15 +355,12 @@ def memo_md(res):
     L.append(f"{n}. **No rep moves this cycle.** {len(dec['watch'])} rep-by-segment cells are flagged. They are leads to watch, not findings to act on. "
              "An earlier version of this model proposed an exchange between two AEs; that exchange came from the rule structure and its constraints, not from the data.")
     n += 1
-    for s in cand:
-        r = sc[s]
-        alts = {x["option"]: x for x in res["alternatives"][s]}
-        red = alts["Reduce to 2 AEs (the minimum for a kept segment)"]
-        full = alts["Full sunset"]
-        L.append(f"{n}. **Cut {res['seg_names'][s]} back, do not close it yet.** {r['wins']} win in {r['closed']} closed deals "
-                 f"({pct(r['win_rate'])} against {pct(r['mix_expected_rate'])} that its source mix predicts, {pct(r['p_below_company'], 0)} probability of being below that rate). "
-                 f"Reduce from {r['slots']} AEs to 2 (forgoes about {approx(red['bookings_forgone'])} of observed bookings) and pause SDR outbound. "
-                 f"A full sunset would forgo about {approx(full['bookings_forgone'])} and wind down about {approx(full['open_pipeline_to_wind_down'])} of open pipeline. Re-check after one more quarter.")
+    for act in dec["segment_actions"]:
+        s = act["segment_id"]
+        r, an = sc[s], act["anomaly"]
+        L.append(f"{n}. **{res['seg_names'][s]}: reduce coverage from {act['from_aes']} AEs to {act['to_aes']}, do not close it.** {r['wins']} win in {r['closed']} closed deals "
+                 f"({pct(r['win_rate'])} against {pct(r['mix_expected_rate'])} that its source mix predicts). The anomaly is {an['source']} conversion: {an['wins']} of {an['closed']} won, about {an['expected']:.0f} expected. "
+                 "Re-check after one more quarter.")
         n += 1
     L.append(f"{n}. **Watch list.** {len(dec['watch'])} flagged cells, each with the same person's other cells next to it and the closed deals still needed (table below). Judge them on new deals only.")
     n += 1
@@ -376,6 +384,35 @@ def memo_md(res):
     if not dec["optional"]:
         L.append("- No removal-side finding.")
     L += ["", "![Coverage](charts/coverage_current_vs_proposed.png)", ""]
+    for act in dec["segment_actions"]:
+        s = act["segment_id"]
+        r = sc[s]
+        L += [f"## {res['seg_names'][s]}", ""]
+        out_ = next((x for x in act["sources"] if x["source"] == "outbound_sdr"), None)
+        inb = next((x for x in act["sources"] if x["source"] == "inbound"), None)
+        L.append(f"- **Where the shortfall is.** Inbound won {inb['wins']} of {inb['closed']} where about {inb['expected']:.0f} were expected at the company inbound rate. "
+                 f"SDR outbound won {out_['wins']} of {out_['closed']}, against a company outbound rate of {pct(out_['company_rate'])}. "
+                 "Outbound does not explain the segment's weakness, so the data do not support pausing it.")
+        lr, cl = act["loss_reasons"], act["company_loss_reasons"]
+        tot_s, tot_c = sum(lr.values()), sum(cl.values())
+        L.append(f"- **Bad segment or starved segment.** Deals created are {pct(r['deal_share'], 1)} of the total against {pct(r['slot_share'], 0)} of slots, which points to starvation. "
+                 f"Losses tell a different part: 'No decision' is {pct(lr.get('No decision', 0) / tot_s, 0)} of its {tot_s} lost deals against {pct(cl.get('No decision', 0) / tot_c, 0)} for the company, "
+                 f"and 'Competitor' is {pct(lr.get('Competitor', 0) / tot_s, 0)} against {pct(cl.get('Competitor', 0) / tot_c, 0)}. "
+                 "Few losses go to competitors and more end in no decision, which fits buyers without a live need more than a product or price problem. With this few losses, treat that as a lead.")
+        w = act["won"]
+        lo, hi = act["open_weighted"]
+        n_off = sum(1 for x in w if not x["covers"])
+        who = ("The won deal was won by an AE who does not cover the segment. " if r["won_deals"] == 1 and n_off == 1
+               else f"{n_off} of the {r['won_deals']} won deals were won by AEs who do not cover the segment. ")
+        L.append(f"- **What the cut costs.** The segment booked {eur(r['bookings'])} from {r['won_deals']} won deal{'s' if r['won_deals'] != 1 else ''}. " + who
+                 + f"Bookings won by the AEs who cover it: {eur(r['bookings_by_covering'])} from {r['won_by_covering']} won deals. So the 'bookings forgone' figure is not a real cost of cutting coverage. "
+                 f"Open pipeline: {act['open_deals']} deals, {approx(r['open_pipeline'])} at creation amount, worth about {approx(lo)} to {approx(hi)} at win rates between {pct(r['win_rate'])} and {pct(r['mix_expected_rate'])}. "
+                 "Open deals finish with their current owners.")
+        cap_t = act["capacity_targets"]
+        L.append("- **Where the freed capacity could go.** " + (", ".join(f"{res['seg_names'][x]} ({g:+.2f} AE short)" for x, g in cap_t) +
+                 ": the segments with the largest gap between open deals and capacity. The gaps are small, and where the AE goes is a manager decision." if cap_t
+                 else "No segment is short of capacity. Where the AE goes is a manager decision."))
+        L.append("")
     colleague, mature, total = survival_counts(res)
     ml = nl["move_level"]
     L += ["## Evidence", "",
@@ -393,6 +430,9 @@ def memo_md(res):
           "so the size of true rep-by-segment differences cannot be estimated from one year (`SHRINKAGE_NOTE.md`). "
           f"{res['open_new_business']} new-business deals are still open and excluded from every rate, so the closed sample leans toward faster deals "
           f"(mature cohort: deals created by {res['mature']['cutoff']}, {res['mature']['closed']} of {res['mature']['created']} closed).", "",
+          "**Segments on watch rest on few deals.** " + " ".join(
+              f"{res['seg_names'][x]}: {eur(r_['bookings'])} of bookings from {r_['won_deals']} won deals ({pct(r_['bookings_ratio'], 0)} of the company figure per slot), {pct(r_['win_rate'])} win rate "
+              f"({r_['wins']} of {r_['closed']}), so one deal moves it." for x, r_ in sorted(sc.items()) if r_["status"] == "watch" and r_["won_deals"] <= 5), "",
           "A rep-level record is not evidence unless it holds without the rep's best cell. "
           + " ".join(f"{res['names'][r]}: {v['wins']} wins against {v['expected']:.1f} expected overall, {v['wins_ex_best']} against {v['expected_ex_best']:.1f} without {res['seg_names'][v['best_segment']]} ({v['best_wins']} of {v['best_closed']} wins there)."
                      for r, v in sorted(a["rep_index"].items()) if v["tail"] <= 1 - ev["bar_probability"]), "",

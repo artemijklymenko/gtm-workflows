@@ -3,7 +3,7 @@ Everything here is computed from the analysis. Nothing is written by hand."""
 import datetime as dt
 import math
 
-from . import impact
+from . import impact, scorecard as scorecard_mod
 from .stability import cell_call
 
 
@@ -85,20 +85,40 @@ def optional_line(analysis, current, result, cfg):
     return out
 
 
-def segment_actions(scorecard, current, cfg):
-    """Segment-level action: a sunset candidate goes from its AEs to the minimum a kept segment needs."""
+def capacity_targets(capacity_view, top=2):
+    """Segments where open-deal demand is above capacity, largest gap first. Descriptive only."""
+    short = [(s, v["ae_gap"]) for s, v in capacity_view.items() if v["ae_gap"] > 0]
+    return sorted(short, key=lambda x: -x[1])[:top]
+
+
+def segment_actions(scorecard, current, cfg, closed, capacity_view):
+    """Segment-level action: a sunset candidate goes from its AEs to the minimum a kept segment needs.
+    Carries the evidence on 'bad segment or starved segment': conversion by source, loss reasons, who won,
+    and the open pipeline weighted by a win-rate range."""
     out = []
     floor = cfg["constraints"]["min_aes_per_segment"]
+    by_source = scorecard_mod.company_rate_by_source(closed)
+    company_losses = scorecard_mod.loss_reasons(closed)
     for s, r in scorecard.items():
-        if r["status"] == "sunset_candidate":
-            out.append({"segment_id": s, "from_aes": r["slots"], "to_aes": min(floor, r["slots"]),
-                        "dropped": max(0, r["slots"] - floor)})
+        if r["status"] != "sunset_candidate":
+            continue
+        src = scorecard_mod.source_breakdown(closed, s, by_source)
+        anomaly = max(src, key=lambda x: x["expected"] - x["wins"])
+        won = [{"rep_id": d["owner_ae_id"], "amount": d["amount_eur"], "source": d["source"],
+                "covers": s in current.get(d["owner_ae_id"], set())}
+               for d in closed if d["segment_id"] == s and d["outcome"] == "won"]
+        out.append({"segment_id": s, "from_aes": r["slots"], "to_aes": min(floor, r["slots"]),
+                    "dropped": max(0, r["slots"] - floor), "sources": src, "anomaly": anomaly,
+                    "loss_reasons": scorecard_mod.loss_reasons(closed, s), "company_loss_reasons": company_losses,
+                    "won": won, "open_deals": r["open_deals"], "open_pipeline": r["open_pipeline"],
+                    "open_weighted": scorecard_mod.weighted_open_pipeline(r, (r["win_rate"], r["mix_expected_rate"])),
+                    "capacity_targets": capacity_targets(capacity_view)})
     return out
 
 
-def build(analysis, current, result, scorecard, cfg):
+def build(analysis, current, result, scorecard, cfg, capacity_view):
     """The whole default recommendation."""
-    actions = segment_actions(scorecard, current, cfg)
+    actions = segment_actions(scorecard, current, cfg, analysis["closed"], capacity_view)
     total = sum(len(v) for v in current.values())
     dropped = sum(a["dropped"] for a in actions)
     return {"rep_moves": 0, "watch": watch_list(analysis, current, cfg), "optional": optional_line(analysis, current, result, cfg),
