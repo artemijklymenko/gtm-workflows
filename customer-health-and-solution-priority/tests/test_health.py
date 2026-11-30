@@ -252,3 +252,12 @@ def test_second_opinion_applies_only_to_the_top_quarter_each_month():
     arr2 = dict(arr, A=900000)                                  # a new largest account: the threshold moves with the data
     flagged2 = {c for c, ms in health.score_all(inputs2, arr2, CFG).items() if ms[month(8)]["silent_decline"]}
     assert flagged2 == {"A"}
+
+
+def test_history_function_filters_out_future_rows():
+    rows = [row(i, active=50 + i) for i in range(1, 7)]
+    assert [r["month"] for r in health.history_up_to(rows, month(3))] == [month(1), month(2), month(3)]
+    assert health.history_up_to(rows, "2025-12-01") == []
+    shuffled = [rows[4], rows[0], rows[5], rows[2], rows[1], rows[3]]
+    assert [r["month"] for r in health.history_up_to(shuffled, month(4))] == [month(i) for i in range(1, 5)]   # sorted too
+    assert all(r["month"] <= month(4) for r in health.history_up_to(rows, month(4)))

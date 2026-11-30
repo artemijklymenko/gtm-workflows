@@ -44,3 +44,17 @@ def test_status_column_splits_open_from_history():
 def test_open_alerts_lead_even_when_history_rows_are_bigger():
     rows = atrisk.at_risk_list(SCORES, CUSTOMERS, ACCOUNTS, M, "2026-11-30")
     assert [r["customer_id"] for r in rows] == ["OPEN_BIG", "GREEN_FLAGGED", "OPEN_SMALL", "RENEWED", "DOWN"]
+
+
+def test_at_risk_list_honours_the_silent_decline_flag():
+    rows = atrisk.at_risk_list(SCORES, CUSTOMERS, ACCOUNTS, M, "2026-11-30")
+    ids = {r["customer_id"] for r in rows}
+    assert "GREEN_FLAGGED" in ids                      # green band, but the second opinion flag puts it on the list
+    assert "GREEN" not in ids                          # green and not flagged stays off
+    flagged = [r for r in rows if r["customer_id"] == "GREEN_FLAGGED"][0]
+    assert flagged["silent_decline"] is True and flagged["band"] == "green"
+
+
+def test_churned_customer_is_never_on_the_at_risk_list():
+    rows = atrisk.at_risk_list(SCORES, CUSTOMERS, ACCOUNTS, M, "2026-11-30")
+    assert "GONE" not in {r["customer_id"] for r in rows}

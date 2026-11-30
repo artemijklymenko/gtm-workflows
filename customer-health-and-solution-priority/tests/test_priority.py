@@ -291,3 +291,23 @@ def test_requests_from_churned_customers_are_counted_beside_the_ranking():
     assert row["churned_open_requests"] == 2                  # the Declined one is not open
     assert row["all_requests"] == 4 and row["lost_or_at_risk_share"] == pytest.approx(1.0 * 3 / 4 + 1 / 4)  # C1 is red too
     assert row["customers"] == 1 and row["revenue_eur"] == 100000.0   # the ranking itself still leaves them out
+
+
+def test_revenue_at_risk_includes_silent_decline_customers():
+    reqs = [req("a", "C2", "S1", 4, 3, "Open", 2), req("b", "C1", "S1", 4, 3, "Open", 2)]
+    health = {"C1": {"band": "green", "silent_decline": False}, "C2": {"band": "green", "silent_decline": True}}
+    row = pr.rollup(reqs, CUSTOMERS, health, SOLUTIONS, CFG)[0]
+    assert row["revenue_at_risk_eur"] == 50000.0       # C2 is green but flagged; C1 (100000) is green and clean
+    assert row["risk_share"] == pytest.approx(50000 / 150000)
+    assert row["retention_score"] == pytest.approx(50000 * 0.6 * 0.8 / 2)   # flagged customer gets the 0.6 risk weight
+
+
+def test_churned_customers_are_excluded_from_ranking_and_scores():
+    reqs = [req("a", "C1", "S1", 4, 3, "Open", 2), req("b", "C4", "S1", 5, 5, "Open", 2)]
+    row = pr.rollup(reqs, CUSTOMERS, HEALTH, SOLUTIONS, CFG)[0]
+    assert row["customers"] == 1 and row["requests"] == 1 and row["revenue_eur"] == 100000.0
+    assert row["retention_score"] == pytest.approx(100000 * 0.8 / 2)
+    ranked = pr.ranked([row], "retention")
+    assert ranked[0]["customers"] == 1
+    elig, _ = pr.eligible_requests(reqs, CUSTOMERS, HEALTH, CFG)
+    assert [r["request_id"] for r in elig] == ["a"]

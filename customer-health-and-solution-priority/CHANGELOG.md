@@ -108,3 +108,7 @@ This change was made after the independent review and with knowledge of the answ
 - Offline mobile mode: 6 of its 18 requests came from 5 churned customers with EUR 224,575 booked ARR, 5 of the 6 still open when the customer left. 61% of its requests came from customers lost or at risk, against 20% across all requests (the key's definition gives the same 61%). Before: the report showed only 18% at risk (current customers) for this solution.
 - Next largest: Route optimisation 3 requests from 3 churned customers (EUR 179,784), Single sign-on 1 customer with EUR 103,421, Fleet telematics 1 request from that same EUR 103,421 customer.
 - Tests: churned requests and booked ARR counted once per customer, open count, lost-or-at-risk share, ranking unchanged.
+
+## R11. Tests the reviewer found missing
+- Added assertions for: the at-risk list honours the second opinion flag (a green flagged customer is listed, a green unflagged one is not) and never lists a churned customer; revenue at risk includes flagged customers and they get the 0.6 retention weight; churned customers are excluded from the ranking, the customer count and the scores; the history function filters out future rows (and sorts); the built rule (added in R6).
+- Test count: 94 (was 89 before this fix, 61 at the start of the review).
