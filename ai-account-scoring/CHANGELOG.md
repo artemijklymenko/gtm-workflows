@@ -45,3 +45,8 @@ What broke: the first version had a hard-coded verdict sentence. Replaced with a
 ## 12. Demo, regression tests, field rename
 Added `run_demo.py`, `tests/test_regression.py` (pins 401/60 training deals, 200/201/37 split, A and C counts, gaps, AUCs, and that the shipped rubric equals a fresh derivation), `examples/`.
 What broke: the demo printed "Why it fits" above negative reasons on a tier C account, which reads wrong. Renamed the brief field `why_it_fits` to `why_this_tier` in schema, prompt, checks, stand-in, CLI and tests. Also removed `__pycache__` files that had been committed before `.gitignore` existed.
+
+## 13. Step 3: validation against the answer key
+Opened `data/PLANTED_PATTERNS.md` only after commit 8aa27df. Added `validation_power.py` (simulation with the planted tooling and hiring odds) and `tests/test_validation_helpers.py` (3 tests passed). Wrote VALIDATION.md. No change to the rubric, config or prompts after reading the key.
+Findings: of the attribute values with a planted effect and enough data, two had the right sign (spreadsheets, competitor tool), one had the wrong sign (legacy software, -11 against a planted +1.1; about 1% of simulations produce a value that low), and the hiring effect was missed. Six of nine nonzero rubric values sit on attributes with no planted effect. A perfect scorer would show an A-minus-C gap that excludes zero in only 27% of simulated runs at this sample size.
+Learned: the validation text first said the rubric AUC of 0.46 was "within the oracle's range". The numbers say it is below the oracle's 5th percentile (0.49). Corrected before commit.
