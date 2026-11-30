@@ -112,18 +112,22 @@ def bias_components_chart(series, path, title, labels):
     _save(fig, path)
 
 
-def commit_by_rep_chart(rows, team_rate, path, title):
-    """Bars: share of each rep's Commit deals that closed won in-quarter, team rate as a line.
-    rows = [(label, rate, n)] sorted by the caller."""
-    fig, ax = _frame(title, "Account executive (number of Commit deals in brackets)", "Commit deals closed won in the same quarter")
-    labels = [f"{r[0]}\n({r[2]})" for r in rows]
-    ax.bar(range(len(rows)), [r[1] for r in rows], color=BLUE, width=0.6)
-    ax.axhline(team_rate, color=VERMILLION, linestyle="--", linewidth=1.2)
-    ax.text(len(rows) - 0.5, team_rate + 0.015, f"Team {team_rate * 100:.0f}%", color=VERMILLION, ha="right", fontsize=8)
+def commit_by_rep_chart(rows, team, small, path, title):
+    """Bars: share of each rep's Commit deals that closed won in the quarter. rows = [(label, won, deals)], team = (won, deals).
+
+    Every bar carries its count ("4 of 67"). Bars resting on fewer than `small` deals are muted and hatched."""
+    fig, ax = _frame(title, "Account executive", "Commit deals closed in the same quarter", size=(8.5, 4.3))
+    for i, (label, won, n) in enumerate(rows):
+        muted = n < small
+        ax.bar(i, won / n, color=BLUE, width=0.6, alpha=0.3 if muted else 1.0, hatch="//" if muted else None, edgecolor="white")
+        ax.text(i, won / n + 0.02, f"{won} of {n}" + ("\nsmall sample" if muted else ""), ha="center", va="bottom", fontsize=8)
+    rate = team[0] / team[1]
+    ax.axhline(rate, color=VERMILLION, linestyle="--", linewidth=1.2)
+    ax.text(0.995, 0.97, f"Dashed line: whole team, {team[0]} of {team[1]} ({rate * 100:.0f}%)", transform=ax.transAxes, color=VERMILLION, ha="right", va="top", fontsize=8)
     ax.set_xticks(range(len(rows)))
-    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_xticklabels([r[0] for r in rows], fontsize=8)
     ax.yaxis.set_major_formatter(FuncFormatter(pct))
-    ax.set_ylim(0, 1)
+    ax.set_ylim(0, 1.1)
     _save(fig, path)
 
 

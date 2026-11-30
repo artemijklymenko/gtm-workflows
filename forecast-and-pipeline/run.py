@@ -9,32 +9,16 @@ sys.path.insert(0, str(HERE))
 from forecastlib import analysis as an  # noqa: E402
 from forecastlib import reports  # noqa: E402
 from forecastlib.config import REPO_ROOT, load_config  # noqa: E402
-from forecastlib.behaviour import push_rate_by_rep, wins_never_in_commit  # noqa: E402
+from forecastlib.reps import pull_ins_by_owner_and_quarter, push_rate_by_rep, rep_notes, wins_never_in_commit  # noqa: E402
+from forecastlib.pullin import pull_in_deals  # noqa: E402
 from forecastlib.coverage import quarterly_quota  # noqa: E402
 from forecastlib.engine import Engine  # noqa: E402
-from forecastlib.forecast import deals_due_in_quarter  # noqa: E402
+from forecastlib.forecast import dated_after_quarter, deals_due_in_quarter  # noqa: E402
 from forecastlib.backtest import snapshots_in_quarter  # noqa: E402
 from forecastlib.loader import load_data  # noqa: E402
 from forecastlib.quarters import parse_quarter  # noqa: E402
 from forecastlib.forecast import METHODS  # noqa: E402
 from forecastlib.reviewpack import build_review  # noqa: E402
-
-
-def rep_notes(review, track, R_habits, cfg_habits):
-    """Plain sentences about reps, each backed by counts."""
-    review_names = {r["rep"]: r["name"] for r in review["reps"]}
-    notes = []
-    habits, h = R_habits, cfg_habits
-    push = habits["push"]
-    med = sorted(v["per_100"] for v in push.values())[len(push) // 2]
-    team_never = sum(v["never"] for v in habits["wins"].values()) / sum(v["wins"] for v in habits["wins"].values())
-    for rep, v in push.items():
-        if rep in review_names and v["per_100"] >= h["push_rate_multiple"] * med:
-            notes.append(f"{review_names[rep]}: {v['pushes']} pushes in {v['deal_weeks']} deal-weeks, {v['per_100']:.1f} per 100 against a median of {med:.1f} across reps.")
-    for rep, v in habits["wins"].items():
-        if rep in review_names and v["wins"] >= h["never_commit_min_wins"] and v["share"] >= h["never_commit_min_share"]:
-            notes.append(f"{review_names[rep]}: {v['never']} of {v['wins']} wins since {h['window_start']} were never in Commit at any snapshot (team {reports.p0(team_never)}).")
-    return notes
 
 
 def main(out_dir=None, quiet=False):
@@ -66,10 +50,29 @@ def main(out_dir=None, quiet=False):
     R["due_prev_count"] = len(deals_due_in_quarter(data, prev_date)[0])
     R["habits"] = {"push": push_rate_by_rep(data, engine.pushes, as_of),
                    "wins": wins_never_in_commit(data, as_of, cfg["rep_habits"]["window_start"])}
-    R["rep_notes"] = rep_notes(R["review"], R["track"], R["habits"], cfg["rep_habits"])
+    R["rep_names"] = {k: f"{k} {r['name']}" for k, r in data.reps.items() if r["annual_quota_eur"]}
+    R["rep_notes"] = rep_notes(R["rep_names"], R["track"]["by_rep"], R["track"]["team"], R["habits"], cfg)
+    finished = engine.weights(as_of)["pull_in"]["quarters"]
+    pi_deals = pull_in_deals(data, finished)
+    by_owner = {}
+    for d in pi_deals:
+        g = by_owner.setdefault(d["owner"], {"deals": 0, "eur": 0, "amounts": []})
+        g["deals"] += 1
+        g["eur"] += d["amount"]
+        g["amounts"].append(d["amount"])
+    top_owner = max(by_owner, key=lambda o: by_owner[o]["deals"])
+    R["pullins"] = {"quarters": finished, "by_quarter": pull_ins_by_owner_and_quarter(data, finished), "by_owner_eur": by_owner,
+                    "top2": sorted(by_owner[top_owner]["amounts"], reverse=True)[:2]}
+    after = {}
+    for item in dated_after_quarter(data, as_of):
+        a_ = after.setdefault(item["owner"], [0, 0])
+        a_[0] += 1
+        a_[1] += item["amount"]
+    R["open_after"] = {k: tuple(v) for k, v in after.items()}
 
     (out / "PIPELINE_HEALTH.md").write_text(reports.pipeline_health(R, str(charts_dir)), encoding="utf-8")
     (out / "BACKTEST.md").write_text(reports.backtest_report(R, str(charts_dir)), encoding="utf-8")
+    (out / "REP_RECORDS.md").write_text(reports.rep_records(R, str(charts_dir)), encoding="utf-8")
     (out / "REVIEW_PACK.md").write_text(reports.review_pack(R, str(charts_dir)), encoding="utf-8")
 
     bt, ew, rv = R["backtest"]["all"], R["warning"], R["review"]
