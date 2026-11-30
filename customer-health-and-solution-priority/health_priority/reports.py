@@ -2,7 +2,7 @@
 import statistics
 from collections import Counter
 
-from . import priority
+from . import atrisk, priority
 
 
 def eur(v):
@@ -131,8 +131,12 @@ def health_report(R, chart_dir="charts"):
     L.append("## What to look at first\n")
     L.append(f"- {n_now} customers under contract: {bands['green'][0]} green, {bands['amber'][0]} amber, {bands['red'][0]} red.")
     L.append(f"- {len(at_risk)} customers are on the at-risk list ({bands['red'][0]} red, {sum(1 for r in at_risk if r['silent_decline'] and r['band'] != 'red')} more with a silent decline flag). Together they hold {eur(ar_arr)} of {eur(total_arr)} ARR ({ar_arr / total_arr:.0%}).")
-    big_risk = [r for r in at_risk if r["arr_eur"] >= 25000]
-    L.append(f"- {len(big_risk)} of them are above EUR 25,000: " + ", ".join(f"{r['name']} ({eur(r['arr_eur'])})" for r in big_risk[:6]) + ".")
+    n_open = sum(1 for r in at_risk if r["status"] == atrisk.OPEN)
+    n_dg = sum(1 for r in at_risk if r["status"] == atrisk.DOWNGRADED)
+    n_rn = sum(1 for r in at_risk if r["status"] == atrisk.RENEWED_RED)
+    L.append(f"- Only {n_open} of them are open alerts with a renewal still ahead. {n_dg} already downgraded and {n_rn} renewed and are red again.")
+    big_risk = [r for r in at_risk if r["arr_eur"] >= 25000 and r["status"] == atrisk.OPEN]
+    L.append(f"- {len(big_risk)} open alerts are above EUR 25,000: " + ", ".join(f"{r['name']} ({eur(r['arr_eur'])})" for r in big_risk[:6]) + ".")
     L.append(f"- Backtest: {ev and bt['lead_composite']['events_with_red']} of {bt['lead_composite']['events_with_history']} customers that churned or downgraded had been red at some point in the six months before, a median of {bt['lead_composite']['median_lead']:.0f} months ahead. Sample is small and the data is easy, see the caveats.\n")
     L.append("## The heatmap\n")
     L.append(f"![Health heatmap]({chart_dir}/health_heatmap.png)\n")
@@ -150,10 +154,22 @@ def health_report(R, chart_dir="charts"):
              f"In the first {hc['onboarding_months']} months of a contract usage share and trend are left out, because every new customer starts low and ramps up. "
              f"Right now {onboarding_now} customers are in that window and {low_conf} have scores built on under 60% of the weight; the at-risk list shows months of history so you can judge them.\n")
     L.append("## At-risk list\n")
-    rows = [(r["name"], r["customer_id"], eur(r["arr_eur"]), r["renewal_date"], r["csm"], f"{r['band']}{' + silent decline' if r['silent_decline'] and r['band'] == 'red' else (' (silent decline)' if r['silent_decline'] else '')}",
-             f"{r['score']:.0f}", "; ".join(x for x in r["reasons"] if x != "Silent decline in usage") or "see silent decline", r["months_of_history"]) for r in at_risk]
-    L.append(table(["Customer", "ID", "ARR", "Renewal", "CSM", "Band", "Score", "Top reasons", "Months of data"], rows) + "\n")
-    L.append("Sorted by ARR. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date.\n")
+    L.append("Open alerts come first: red customers (or silent decline flags) whose renewal is still ahead and who have not downgraded. "
+             "The second table is history: customers that already downgraded, or renewed and are red again.\n")
+    head = ["Customer", "ID", "ARR", "Renewal", "CSM", "Band", "Score", "Top reasons", "Months of data"]
+
+    def risk_row(r):
+        band = r["band"] + (" + silent decline" if r["silent_decline"] and r["band"] == "red" else (" (silent decline)" if r["silent_decline"] else ""))
+        reasons = "; ".join(x for x in r["reasons"] if x != "Silent decline in usage") or "see silent decline"
+        return (r["name"], r["customer_id"], eur(r["arr_eur"]), r["renewal_date"], r["csm"], band, f"{r['score']:.0f}", reasons, r["months_of_history"])
+    open_rows = [r for r in at_risk if r["status"] == atrisk.OPEN]
+    done_rows = [r for r in at_risk if r["status"] != atrisk.OPEN]
+    L.append(f"### Open alerts ({len(open_rows)}, {eur(sum(r['arr_eur'] for r in open_rows))} ARR)\n")
+    L.append(table(head, [risk_row(r) for r in open_rows]) + "\n")
+    L.append(f"### Already downgraded, or renewed and red again ({len(done_rows)}, {eur(sum(r['arr_eur'] for r in done_rows))} ARR)\n")
+    L.append(table(["Status"] + head, [(r["status"],) + risk_row(r) for r in done_rows]) + "\n")
+    L.append("Sorted by ARR within each table. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date. "
+             "Renewed means a renewal date has passed since the contract start; these customers may have been red before or after that renewal.\n")
     L.append("## Did the score flag customers before they left?\n")
     L.append(easier_than_real(bt))
     L.append(f"Test on {len(ev)} customers that churned or downgraded and {len(rn)} that renewed. For each, the band is read 1, 2 and 3 months before the event month using only data up to that month. "

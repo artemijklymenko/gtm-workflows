@@ -6,7 +6,8 @@ As of 2026-11-30. Synthetic data for a fictional company (Nethbrook). Generated 
 
 - 120 customers under contract: 97 green, 7 amber, 16 red.
 - 16 customers are on the at-risk list (16 red, 0 more with a silent decline flag). Together they hold EUR 328,839 of EUR 5,661,294 ARR (6%).
-- 6 of them are above EUR 25,000: Cobalt Maintenance (EUR 55,526), Drummond Field Services (EUR 45,058), Saltmarsh Freight (EUR 40,128), Stonebrook Works Distribution (EUR 39,168), Thornbury Bridge Installations (EUR 30,940), Clearwell Grocers (EUR 27,936).
+- Only 10 of them are open alerts with a renewal still ahead. 4 already downgraded and 2 renewed and are red again.
+- 4 open alerts are above EUR 25,000: Saltmarsh Freight (EUR 40,128), Stonebrook Works Distribution (EUR 39,168), Thornbury Bridge Installations (EUR 30,940), Clearwell Grocers (EUR 27,936).
 - Backtest: 15 of 15 customers that churned or downgraded had been red at some point in the six months before, a median of 3 months ahead. Sample is small and the data is easy, see the caveats.
 
 ## The heatmap
@@ -30,26 +31,35 @@ Score is the weighted average of the components that have data, 0 to 100. Green 
 
 ## At-risk list
 
+Open alerts come first: red customers (or silent decline flags) whose renewal is still ahead and who have not downgraded. The second table is history: customers that already downgraded, or renewed and are red again.
+
+### Open alerts (10, EUR 197,080 ARR)
+
 | Customer | ID | ARR | Renewal | CSM | Band | Score | Top reasons | Months of data |
 |---|---|---|---|---|---|---|---|---|
-| Cobalt Maintenance | C0007 | EUR 55,526 | 2027-03-09 | Rafael Costa | red + silent decline | 36 | Low usage share; No recent executive contact; Falling usage | 12 |
-| Drummond Field Services | C0003 | EUR 45,058 | 2027-02-11 | Rafael Costa | red | 51 | Low usage share; No recent executive contact; Falling usage | 12 |
 | Saltmarsh Freight | C0045 | EUR 40,128 | 2027-01-23 | Yusuf Demir | red | 40 | Low usage share; Falling usage; No recent executive contact | 11 |
 | Stonebrook Works Distribution | C0083 | EUR 39,168 | 2027-05-31 | Rafael Costa | red | 10 | Low usage share; Falling usage; Tickets above own baseline | 7 |
 | Thornbury Bridge Installations | C0056 | EUR 30,940 | 2027-03-08 | Greta Lindholm | red | 16 | Low usage share; Falling usage; No recent executive contact | 9 |
 | Clearwell Grocers | C0098 | EUR 27,936 | 2027-07-30 | Rafael Costa | red | 29 | Low usage share; Tickets above own baseline; Low survey score | 5 |
 | Copperfield Freight | C0058 | EUR 24,019 | 2027-03-12 | Yusuf Demir | red | 17 | Low usage share; Tickets above own baseline; No recent executive contact | 9 |
-| Rowanbank Engineering Services | C0021 | EUR 13,230 | 2027-09-30 | Yusuf Demir | red | 34 | Low usage share; No recent executive contact; Low survey score | 12 |
-| Marlow Installations | C0016 | EUR 12,997 | 2027-07-07 | Greta Lindholm | red | 37 | Low usage share; No recent executive contact; Tickets above own baseline | 12 |
 | Birchfield Stores | C0042 | EUR 12,563 | 2027-01-19 | Rafael Costa | red | 28 | Low usage share; Falling usage; No recent executive contact | 11 |
 | Raventhorpe Stores | C0124 | EUR 8,554 | 2027-11-11 | Rafael Costa | red | 38 | Low survey score; Late invoices | 1 |
 | Ambergate Reach Courier | C0100 | EUR 6,707 | 2027-08-05 | Rafael Costa | red | 42 | Low usage share; Low survey score; No recent executive contact | 4 |
 | Valewood Technical Services | C0075 | EUR 4,990 | 2028-05-14 | Greta Lindholm | red | 14 | Low usage share; Falling usage; No recent executive contact | 7 |
-| Everley Field Services | C0031 | EUR 3,456 | 2027-11-29 | Yusuf Demir | red | 23 | Low usage share; Falling usage; No recent executive contact | 12 |
 | Ambergate Yard Technical Services | C0048 | EUR 2,075 | 2027-01-30 | Rafael Costa | red | 7 | Low usage share; Falling usage; Tickets above own baseline | 11 |
-| Rowanbank Point Installations | C0027 | EUR 1,492 | 2027-11-14 | Greta Lindholm | red | 23 | Low usage share; Falling usage; No recent executive contact | 12 |
 
-Sorted by ARR. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date.
+### Already downgraded, or renewed and red again (6, EUR 131,759 ARR)
+
+| Status | Customer | ID | ARR | Renewal | CSM | Band | Score | Top reasons | Months of data |
+|---|---|---|---|---|---|---|---|---|---|
+| renewed, red again | Cobalt Maintenance | C0007 | EUR 55,526 | 2027-03-09 | Rafael Costa | red + silent decline | 36 | Low usage share; No recent executive contact; Falling usage | 12 |
+| renewed, red again | Drummond Field Services | C0003 | EUR 45,058 | 2027-02-11 | Rafael Costa | red | 51 | Low usage share; No recent executive contact; Falling usage | 12 |
+| already downgraded | Rowanbank Engineering Services | C0021 | EUR 13,230 | 2027-09-30 | Yusuf Demir | red | 34 | Low usage share; No recent executive contact; Low survey score | 12 |
+| already downgraded | Marlow Installations | C0016 | EUR 12,997 | 2027-07-07 | Greta Lindholm | red | 37 | Low usage share; No recent executive contact; Tickets above own baseline | 12 |
+| already downgraded | Everley Field Services | C0031 | EUR 3,456 | 2027-11-29 | Yusuf Demir | red | 23 | Low usage share; Falling usage; No recent executive contact | 12 |
+| already downgraded | Rowanbank Point Installations | C0027 | EUR 1,492 | 2027-11-14 | Greta Lindholm | red | 23 | Low usage share; Falling usage; No recent executive contact | 12 |
+
+Sorted by ARR within each table. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date. Renewed means a renewal date has passed since the contract start; these customers may have been red before or after that renewal.
 
 ## Did the score flag customers before they left?
 

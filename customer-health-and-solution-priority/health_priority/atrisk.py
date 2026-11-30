@@ -1,4 +1,19 @@
 """The current at-risk list and the checks on stale inputs."""
+from . import backtest
+
+OPEN = "open"
+DOWNGRADED = "already downgraded"
+RENEWED_RED = "renewed, red again"
+STATUS_ORDER = {OPEN: 0, RENEWED_RED: 1, DOWNGRADED: 2}
+
+
+def alert_status(cid, customer, renewed_ids):
+    """Where a red customer stands: open (renewal still ahead), already downgraded, or renewed and red again."""
+    if customer["status"] == "downgraded":
+        return DOWNGRADED
+    if cid in renewed_ids:
+        return RENEWED_RED
+    return OPEN
 
 
 def current_results(scores, customers, as_of_month):
@@ -18,8 +33,13 @@ def stale_customers(scores, customers, as_of_month):
             if c["status"] != "churned" and as_of_month not in scores.get(cid, {})]
 
 
-def at_risk_list(scores, customers, accounts, as_of_month):
-    """Red customers and silent decline flags as of the as-of month, largest revenue first."""
+def at_risk_list(scores, customers, accounts, as_of_month, as_of_date):
+    """Red customers and silent decline flags as of the as-of month.
+
+    Open alerts come first, then renewed-and-red-again, then already downgraded; largest revenue first
+    within each status. Renewed means a renewal date has passed since the contract start.
+    """
+    renewed_ids = {cid for cid, _, _ in backtest.renewal_points(customers, as_of_date)}
     rows = []
     for cid, r in current_results(scores, customers, as_of_month).items():
         if r["band"] != "red" and not r["silent_decline"]:
@@ -31,6 +51,7 @@ def at_risk_list(scores, customers, accounts, as_of_month):
             "arr_eur": c["arr_current_eur"],
             "renewal_date": c["renewal_date"],
             "csm": c["csm_name"],
+            "status": alert_status(cid, c, renewed_ids),
             "band": r["band"],
             "score": r["score"],
             "silent_decline": r["silent_decline"],
@@ -38,7 +59,7 @@ def at_risk_list(scores, customers, accounts, as_of_month):
             "confidence": r["confidence"],
             "months_of_history": r["months_of_history"],
         })
-    rows.sort(key=lambda x: -x["arr_eur"])
+    rows.sort(key=lambda x: (STATUS_ORDER[x["status"]], -x["arr_eur"]))
     return rows
 
 

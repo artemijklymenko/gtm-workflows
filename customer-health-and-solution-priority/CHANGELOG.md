@@ -47,3 +47,9 @@ An independent review of the finished build led to the fixes below. Each is one 
 - Added a "Why this is easier than real life" paragraph to HEALTH_REPORT.md and the README (planted signals, 16-customer survivor group, expect fewer catches and more false alarms). The score ranges in it are computed in code.
 - Removed the general claim "Health turns red months before customers leave" and "Leavers turn red months before they go". The heatmap title is now computed: "In this data, 15 of 15 customers that left or downgraded were red the month before".
 - Added alert volume next to the hit rate (before: not shown). Now: 8.6 red customers per month on average (highest 19), 2.8 new reds per month (highest 9), 27 of 131 customers ever red, of which 15 ended in a churn or downgrade, 2 renewed and 10 are still open. 36 of 103 red customer-months (35%) were followed by a churn or downgrade within three months. Hit rates are unchanged (15/15, 12/14, 9/13).
+
+## R2. The at-risk list separates open alerts from history
+- Added a status column: open (renewal still ahead), already downgraded, renewed and red again. The list leads with open alerts.
+- Before: one list of 16 red customers sorted by ARR, with two renewed and four already downgraded mixed in. Now: 10 open, 2 renewed and red again, 4 already downgraded. The report headline says "only 10 are open alerts".
+- "Renewed" means a renewal date has passed since contract start. It does not say whether the customer was red before or after that renewal.
+- Tests: new tests/test_atrisk.py on a seven-customer fixture. The regression test now pins 10 / 2 / 4.

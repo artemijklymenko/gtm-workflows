@@ -18,7 +18,10 @@ def test_current_bands(R):
     counts = {b: sum(1 for r in R["now"].values() if r["band"] == b) for b in ("green", "amber", "red")}
     assert counts == {"green": 97, "amber": 7, "red": 16}
     assert len(R["at_risk"]) == 16
-    assert R["at_risk"][0]["customer_id"] == "C0007" and R["at_risk"][0]["silent_decline"] is True
+    assert {r["customer_id"]: r["silent_decline"] for r in R["at_risk"]}["C0007"] is True
+    statuses = [r["status"] for r in R["at_risk"]]
+    assert [statuses.count(x) for x in ("open", "renewed, red again", "already downgraded")] == [10, 2, 4]
+    assert statuses[:10] == ["open"] * 10
     assert R["stale"] == []
 
 
