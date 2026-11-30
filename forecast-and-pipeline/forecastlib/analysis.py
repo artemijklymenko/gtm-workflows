@@ -1,20 +1,19 @@
 """Runs every analysis once and returns plain dicts that the report writers format."""
 import copy
-from collections import Counter, defaultdict
-from datetime import date
+from collections import defaultdict
 from statistics import median
 
 from .backtest import run_backtest, snapshots_in_quarter, summarize
 from .pullin import bias_components, pull_in_deals
-from .coverage import (coverage_at, coverage_series, quarterly_quota, stage_conversion, time_in_stage_by)
+from .coverage import quarterly_quota
 from .engine import Engine
 from .forecast import METHODS, deals_due_in_quarter
 from .loader import cutoff_ts
 from .outcomes import actual_bookings
-from .pushes import (bulk_edit_snapshots, detect_pushes, push_counts, push_rate_by_weeks, win_rate_by_push_count)
+from .pushes import bulk_edit_snapshots, detect_pushes, push_rate_by_weeks
 from .quarters import weeks_to_quarter_end
 from .stages import completed_stays, stage_summary
-from .track import commit_accuracy, finished_quarters
+from .track import commit_accuracy
 from .flags import DEAL_FLAGS, FLAG_NAMES, OWNER_FLAGS
 from .warning import TARGETS, build_all_units, evaluate, miss_class_table, weeks_of_warning
 
@@ -78,19 +77,15 @@ def push_analysis(engine):
     return {"pushes": pushes, "deals_pushed": len({p["deal_id"] for p in pushes}),
             "median_days": median(p["days"] for p in pushes), "left_quarter": sum(p["left_quarter"] for p in pushes),
             "by_weeks": push_rate_by_weeks(real, pushes),
-            "win_by_pushes": win_rate_by_push_count(data.deals, pushes, exclude_sources=tuple(cfg["new_business_tables_exclude"])),
             "min_move": min(p["days"] for p in detect_pushes(real, 1)),
             "bulk": [{**b, "last_week": weeks_to_quarter_end(b["snapshot_date"]) == 1}
                      for b in bulk_edit_snapshots(real, pushes, cfg["bulk_edit"]["share_of_in_quarter_deals"])]}
 
 
 def stage_analysis(engine, as_of):
-    """Typical stage times, overall and by size band and source."""
+    """Typical stage times per stage, from stays that ended before `as_of`."""
     cut = cutoff_ts(engine.data, as_of)
-    stays = completed_stays(engine.data, cut, engine.cfg["stage_order"])
-    return {"summary": stage_summary(stays), "stays": stays,
-            "by_size": time_in_stage_by(stays, "size_band", 20), "by_source": time_in_stage_by(stays, "source", 20),
-            "by_owner": time_in_stage_by(stays, "owner", 20)}
+    return {"summary": stage_summary(completed_stays(engine.data, cut, engine.cfg["stage_order"]))}
 
 
 def backtest_analysis(engine, quarters):
@@ -152,23 +147,3 @@ def track_analysis(engine, as_of):
             "by_rep": commit_accuracy(w["obs"]), "by_quarter": commit_accuracy(w["obs"], by="quarter"),
             "best_case_by_rep": commit_accuracy(w["obs"], "Best Case"),
             "best_case_team": commit_accuracy(w["obs"], "Best Case", by=None)["team"]}
-
-
-def coverage_analysis(engine, quarters):
-    """Coverage by week for each quarter, with the quarter's final attainment."""
-    q = engine.cfg["quarters_per_year"]
-    out = {}
-    for quarter in quarters:
-        series = coverage_series(engine.data, quarter, q)
-        final = actual_bookings(engine.data.deals, quarter)
-        out[quarter] = {"series": series, "final": final, "quota": series[0]["quota"]}
-    return out
-
-
-def conversion_analysis(engine):
-    """Stage conversion overall and by source and segment."""
-    order = engine.cfg["stage_order"] + ["Closed Won"]
-    skip = tuple(engine.cfg["new_business_tables_exclude"])
-    return {"all": stage_conversion(engine.data, order, exclude_sources=skip)["all"],
-            "source": stage_conversion(engine.data, order, "source"),
-            "segment": stage_conversion(engine.data, order, "segment", exclude_sources=skip)}

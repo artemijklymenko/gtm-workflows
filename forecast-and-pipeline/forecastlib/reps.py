@@ -4,7 +4,6 @@ Counts only: Commit and Best Case deals that closed in the quarter, wins that ne
 moves dates, and how many of a rep's deals closed in a quarter although they were dated after it (pull-ins).
 """
 from collections import Counter, defaultdict
-from datetime import datetime
 
 from .backtest import snapshots_in_quarter
 from .loader import cutoff_ts
@@ -30,16 +29,16 @@ def push_rate_by_rep(data, pushes, as_of):
 def wins_never_in_commit(data, as_of, since):
     """Per owner: deals won between `since` and the end of `as_of`, and the share never in Commit at any snapshot.
 
-    Uses only snapshots up to `as_of`. A high share means the rep does not commit what they close (sandbagging).
+    Uses only snapshots up to `as_of`. A high share means most of the rep's wins were never in Commit.
     """
-    end = datetime.combine(as_of, datetime.min.time()).replace(hour=23, minute=59, second=59)
+    end = cutoff_ts(data, as_of)
     ever = set()
     for d in data.snapshot_dates:
         if d <= as_of:
             ever |= {k for k, r in data.snapshots[d].items() if r["category"] == "Commit"}
     out = defaultdict(lambda: {"wins": 0, "never": 0})
     for deal in data.deals.values():
-        if deal["outcome"] == "won" and deal["closed_ts"] and since <= deal["closed_ts"].date() and deal["closed_ts"] <= end:
+        if deal["outcome"] == "won" and deal["closed_ts"] and since <= deal["closed_ts"].date() and deal["closed_ts"] < end:
             g = out[deal["owner"]]
             g["wins"] += 1
             g["never"] += deal["deal_id"] not in ever
@@ -95,7 +94,7 @@ def rep_notes(names, commit_by_rep, commit_team, habits, cfg):
             notes.append(f"{label}: {c['won']} of {c['deals']} Commit deals closed in the quarter ({rate * 100:.0f}%) against {commit_team['won']} of {commit_team['deals']} "
                          f"({team_rate * 100:.0f}%) for the team. A pattern to raise in a one-to-one: what makes a deal Commit for this rep.")
     if few:
-        notes.append(f"Small sample, no Commit pattern described (fewer than {small} Commit deals on record, closed in the quarter of deals): " + ", ".join(few) + ".")
+        notes.append(f"Small sample (fewer than {small} Commit deals on record), so no Commit pattern is described. Commit deals closed in the quarter: " + ", ".join(few) + ".")
     push = habits["push"]
     med = sorted(v["per_100"] for v in push.values())[len(push) // 2]
     team_never = sum(v["never"] for v in habits["wins"].values()) / sum(v["wins"] for v in habits["wins"].values())

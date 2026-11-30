@@ -42,7 +42,6 @@ def test_week_one_forecast_is_nearly_exact(result):
 def test_push_counts(result):
     pa = result[0]["push"]
     assert len(pa["pushes"]) == 331 and pa["deals_pushed"] == 291
-    assert pa["win_by_pushes"][0]["deals"] == 290 and pa["win_by_pushes"][1]["won"] == 5     # new business only; with expansion it was 334 and 8
 
 
 def test_commit_track_record(result):
@@ -68,18 +67,34 @@ def test_early_warning_headline(result):
     assert (ew["warning"]["caught"], ew["warning"]["moved"]) == (21, 124)
 
 
-def test_q4_call(result):
-    rv = result[0]["review"]
-    raw, chal = rv["forecasts"]["raw_commit"], rv["forecasts"]["team_all"]
+def test_packs_for_three_dates(result):
+    R = result[0]
+    cur = R["review"]
+    raw, chal = cur["forecasts"]["raw_commit"], cur["forecasts"]["team_all"]
     assert raw["won_to_date"] == chal["won_to_date"] == 1209205
     assert round(raw["expected"]) == 1782553                  # the call is raw rep Commit
     assert round(chal["expected"]) == 1448221                 # the challenge figure is the team weights including Pipeline
-    assert rv["context"]["n"] == 3 and rv["context"]["weeks"] == 5
+    assert cur["context"]["n"] == 3 and cur["context"]["weeks"] == 5
+    worked, failure = R["hindsight"]["worked"], R["hindsight"]["failure"]
+    assert worked["actual"] == failure["actual"] == 1319743            # Q3 final bookings
+    for wh in (worked, failure):
+        for m, d in wh["decs"].items():
+            assert sum(d["parts"].values()) == pytest.approx(d["error"])
+
+
+def test_the_worked_example_is_built_as_of_its_date_and_keeps_hindsight_apart(result):
+    """2026-08-24 is six weeks before quarter end: only 2025-Q4 (December), Q1 and Q2 had finished."""
+    text = (result[1] / "REVIEW_PACK.md").read_text(encoding="utf-8")
+    assert "as of Monday 2026-08-24 (6 weeks to quarter end)" in text
+    assert "2 finished quarters" in text                              # Q1 and Q2 only: Q3 had not finished
+    assert text.index("## What happened") > text.index("## Appendix D")      # hindsight is last
+    before = text[:text.index("## What happened")]
+    assert "1,319,743" not in before                                  # Q3's final bookings do not appear before the hindsight section
 
 
 def test_reports_written_and_clean(result):
     _, out = result
-    for name in ("REVIEW_PACK.md", "BACKTEST.md", "PIPELINE_HEALTH.md"):
+    for name in ("REVIEW_PACK.md", "EXAMPLE_FAILURE.md", "CURRENT_QUARTER_CALL.md", "BACKTEST.md", "REP_RECORDS.md"):
         text = (out / name).read_text(encoding="utf-8")
         assert len(text) > 2000
         assert "\u2014" not in text, f"em dash in {name}"
@@ -90,11 +105,15 @@ def test_reports_written_and_clean(result):
 
 def test_review_pack_has_the_sections_a_vp_needs(result):
     text = (result[1] / "REVIEW_PACK.md").read_text(encoding="utf-8")
-    for heading in ("## The call", "## Commit deals to inspect this week", "## Rep notes",
-                    "## Stalled deals worth closing out", "## What changed since"):
+    for heading in ("## This week: the call and what to do", "### What to do this week", "## Commit deals to inspect", "## Appendix A: reps",
+                    "## Appendix B: stalled deals", "## Appendix C: what changed since", "## Appendix D: definitions", "## What happened"):
         assert heading in text
+    assert text.index("### What to do this week") < text.index("## Appendix A")          # the actions come on the first screen
+    assert "days in stage (the data has no activity dates)" in text.lower()
     rv = result[0]["review"]
-    assert all(d["category"] == "Commit" for d in rv["inspect"]) and len(rv["inspect"]) >= 1
+    assert all(d["category"] == "Commit" for d in rv["inspect"])
+    cur = (result[1] / "CURRENT_QUARTER_CALL.md").read_text(encoding="utf-8")
+    assert "Quota is already met" in cur and "110%" in cur and cur.index("Quota is already met") < cur.index("Call (raw rep Commit)")
 
 
 def test_rep_habits(result):

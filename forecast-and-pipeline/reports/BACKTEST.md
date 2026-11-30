@@ -263,3 +263,56 @@ Where a flag came, it came a median of 6 weeks before the date moved.
 - Most deals that miss the quarter are lost (130 in the quarter, 93 lost later), not delayed. Flags do not predict slipping: lift on 'slipped out of the quarter' is 0.84 for deal-level flags, against 1.51 on 'lost in the quarter'.
 - Flagging every Best Case deal catches more misses (higher recall) and is less precise. The flags are for ranking the Commit list, not for finding misses.
 - Three quarters, one synthetic data set. Treat the figures as a check that the method works as designed, not as a benchmark.
+
+## Appendix: data checks and definitions behind the numbers
+
+### Data checks
+
+Run on the input before anything else. A failed check does not stop the run; it is listed so a reader knows what the numbers rest on.
+
+| Check | Result | Status |
+|---|---|---|
+| Snapshot dates exactly 7 days apart | 0 gaps in 51 intervals | ok |
+| Deals that vanish from the snapshots and reappear | 0 of 958 | ok |
+| Snapshot stage differs from stage history | 0 of 14,874 rows | ok |
+| Stage stays shorter than one day | 0 | ok |
+| Deals whose first recorded stage is not Discovery | 0 | ok |
+| Final deal amount differs from last history amount | 0 | ok |
+| Open deals with an expected close date already in the past (latest state) | 6 of 236 | NOTE |
+| Open deals with an expected close before the current quarter began | 2 | NOTE |
+
+Forecast categories are sticky: 337 of 705 deals open for six or more snapshots (48%) never changed category while open.
+
+### How dates move
+
+A push is an expected close date moved later by 7 or more days between two consecutive snapshots. The snapshots hold 331 pushes on 291 deals; 265 moved the deal into a later quarter. The smallest date move in the data is 10 days, so any threshold up to that gives the same pushes here; real CRM data usually has small edits and would not. Pushes cluster at quarter end, which is why the flags and the weights are read by weeks to go:
+
+| Weeks to quarter end | In-quarter deals open two weeks running | Pushed | Push rate |
+|---|---|---|---|
+| 13 | 559 | 14 | 2.5% |
+| 12 | 530 | 16 | 3.0% |
+| 11 | 486 | 16 | 3.3% |
+| 10 | 433 | 19 | 4.4% |
+| 9 | 381 | 13 | 3.4% |
+| 8 | 337 | 19 | 5.6% |
+| 7 | 290 | 13 | 4.5% |
+| 6 | 258 | 16 | 6.2% |
+| 5 | 184 | 33 | 17.9% |
+| 4 | 183 | 57 | 31.1% |
+| 3 | 122 | 44 | 36.1% |
+| 2 | 72 | 27 | 37.5% |
+| 1 | 39 | 30 | 76.9% |
+
+A week where at least 50% of the in-quarter deals were pushed counts as a bulk edit: 4 of 51 weeks, 2025-12-29, 2026-03-30, 2026-06-29, 2026-09-28. All fall in the last week of a quarter, when few deals are still due and the share is naturally high.
+
+### Typical days in stage (the basis of the stalled flag)
+
+Median days of stays that ended in a move forward, using stays that ended before 2026-11-30. A deal is stalled above 3.0 times the typical for its stage (split by size band and source when a cell has 20 or more stays). The data has no activity dates, so days in stage is the only staleness signal.
+
+| Stage | Forward stays | Median days | 75th percentile | Lost from stage | Median days before loss |
+|---|---|---|---|---|---|
+| Discovery | 870 | 16.2 | 24.7 | 66 | 14.0 |
+| Qualified | 737 | 22.9 | 36.5 | 76 | 20.2 |
+| Solution Fit | 560 | 32.3 | 48.3 | 111 | 39.6 |
+| Proposal | 391 | 25.0 | 38.2 | 111 | 24.7 |
+| Negotiation | 161 | 17.6 | 28.5 | 197 | 41.3 |

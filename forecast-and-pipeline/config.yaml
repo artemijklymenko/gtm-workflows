@@ -4,6 +4,9 @@
 data_dir: data/out              # relative to the repo root
 current_state_date: 2026-11-30  # deals.csv is the state at END of this day (last snapshot is the Monday before)
 review_quarter: 2026-Q4
+examples:                       # past Mondays used for the worked example and the failure example
+  worked: 2026-08-24            # Q3 2026, 6 weeks to quarter end, quarter still open on that day
+  failure: 2026-08-10           # Q3 Monday with the largest shortfall of the challenge figure; picked after looking at all 13 Mondays (CHANGELOG 15.6)
 backtest_quarters: [2026-Q1, 2026-Q2, 2026-Q3]
 quarters_per_year: 4            # quarterly quota = annual quota / 4
 stage_order: [Discovery, Qualified, Solution Fit, Proposal, Negotiation]
@@ -39,7 +42,7 @@ flags:                          # early warning, applied to open deals in the fo
   lead_weeks: 4                 # a flag counts as early warning when raised at least this many weeks before quarter end
 
 coverage:
-  healthy_ratio: 3.0            # reference line only
+  min_remaining_share: 0.2      # coverage is "not meaningful" when remaining quota is under this share of the quarterly quota
 
 review:
   deals_to_inspect: 8

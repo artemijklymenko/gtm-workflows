@@ -127,3 +127,17 @@ An independent review reproduced the numbers and found the maths right and the f
 - Notes are written as patterns to raise in a one-to-one, and a test checks that none uses a judging word. New thresholds `record_ratio_low` 0.5 and `record_ratio_high` 1.5 are in `config.yaml` and marked as set after seeing the data.
 - Chart `commit_by_rep.png`: every bar carries its count, bars under 20 deals are muted and hatched. It now shows that only one bar rests on enough deals.
 - Tests: 81 (two new: pull-in counts by owner and quarter; note wording and grouping).
+
+### 15.6 A pack that shows the tool, and one that shows it failing
+
+Before: one review pack for the current quarter, a separate pipeline-health report, five charts of which several were not referenced, and no example of the tool being wrong.
+
+After:
+- REVIEW_PACK.md is a worked example: Q3 2026 as of Monday 2026-08-24 (six weeks to go), built from data available that day. A separate "What happened" section and an outcome column carry the hindsight. Call EUR 1,342,324, challenge figure EUR 1,322,914, final bookings EUR 1,319,743. The challenge figure landed close only because two errors offset: weighting +EUR 247,345 against pull-ins -EUR 244,174.
+- EXAMPLE_FAILURE.md is a short failure example: Monday 2026-08-10 (eight weeks to go), call EUR 718,675, challenge EUR 671,959, which was 49% too low. Pull-ins were EUR 577,054, of which one deal (D00034, EUR 332,880) closed the next day. This Monday was chosen after looking at all 13 Mondays of the quarter; it is the clearest failure, not a typical one.
+- CURRENT_QUARTER_CALL.md (2026-11-30) states first that quota is met: EUR 1,209,205 won (110% of quota), call EUR 1,782,553, challenge figure EUR 1,448,221.
+- Every pack has the same structure: first-screen figures, one definition each of coverage and "due this quarter", an inspect list of Commit deals with weighted euros and overdue days, lost deals labelled by whether they were due this quarter, per-rep notes with counts, and a closing list of what to do this week.
+- Coverage is shown as not meaningful when less than 20% of quota remains open (`coverage.min_remaining_share`).
+- PIPELINE_HEALTH.md was removed; its remaining content sits in the BACKTEST.md appendix.
+- Charts: five remain (backtest error, forecast call, bias by component, early warning, commit by rep); five unreferenced charts were deleted.
+- 82 tests pass.

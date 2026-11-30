@@ -23,7 +23,7 @@ Commit and Best Case: deals that were in the category during a finished quarter 
 ## Patterns to raise in a one-to-one
 
 - R10 Alina Rusu: 4 of 67 Commit deals closed in the quarter (6%) against 51 of 148 (34%) for the team. A pattern to raise in a one-to-one: what makes a deal Commit for this rep.
-- Small sample, no Commit pattern described (fewer than 20 Commit deals on record, closed in the quarter of deals): R04 Jonas Weiler (9 of 13), R05 Lucia Ferrer (7 of 14), R06 Mateusz Krol (7 of 11), R07 Sofie Dahl (1 of 3), R08 Niamh Gallagher (6 of 16), R09 Pieter van Dalen (8 of 11), R11 Hugo Lambert (9 of 13).
+- Small sample (fewer than 20 Commit deals on record), so no Commit pattern is described. Commit deals closed in the quarter: R04 Jonas Weiler (9 of 13), R05 Lucia Ferrer (7 of 14), R06 Mateusz Krol (7 of 11), R07 Sofie Dahl (1 of 3), R08 Niamh Gallagher (6 of 16), R09 Pieter van Dalen (8 of 11), R11 Hugo Lambert (9 of 13).
 - R10 Alina Rusu: 118 pushes in 1826 deal-weeks (6.5 per 100) against a median of 1.9 across reps. A pattern to raise in a one-to-one: how close dates are set.
 - R07 Sofie Dahl: 30 of 32 wins since 2025-12-01 were never in Commit at any snapshot (all reps: 50 of 126, 40%). A pattern to raise in a one-to-one: when a deal moves into Commit.
 
