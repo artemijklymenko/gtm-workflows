@@ -46,6 +46,7 @@ priority:
   recommend:
     build_top_n: 5
     decline_below_mix: 0.10
+    min_value_score: 2.5         # ARR-weighted average of value to customer and value to us; below this never 'build now'
 
 heatmap:
   top_by_arr: 20

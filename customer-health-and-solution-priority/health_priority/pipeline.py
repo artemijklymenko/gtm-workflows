@@ -1,0 +1,33 @@
+"""Run the whole analysis once and return every table the reports and charts need."""
+from . import atrisk, backtest, health, loader, priority
+
+
+def month_start(date_str):
+    """'YYYY-MM-DD' -> 'YYYY-MM-01'."""
+    return date_str[:7] + "-01"
+
+
+def build(data_dir=None, cfg=None):
+    """Load, score, backtest, rank. Returns a dict of results."""
+    cfg = cfg or loader.load_config()
+    customers = loader.load_customers(data_dir)
+    accounts = loader.load_accounts(data_dir)
+    inputs = loader.load_health_inputs(data_dir)
+    solutions = loader.load_solutions(data_dir)
+    requests = loader.load_requests(data_dir)
+    # Revenue used for the historical scores is what was under contract before any downgrade or churn.
+    revenue_hist = {cid: c["arr_booked_eur"] for cid, c in customers.items()}
+    starts = {cid: month_start(c["contract_start_date"]) for cid, c in customers.items()}
+    scores = health.score_all(inputs, revenue_hist, cfg["health"], starts)
+    as_of = cfg["as_of_month"]
+    now = atrisk.current_results(scores, customers, as_of)
+    bt = backtest.run_backtest(scores, customers, cfg, cfg["as_of_date"])
+    roll = priority.add_mix(priority.rollup(requests, customers, now, solutions, cfg["priority"]), cfg["priority"])
+    roll = priority.recommend(roll, cfg["priority"])
+    eligible, excluded = priority.eligible_requests(requests, customers, now, cfg["priority"])
+    return {"cfg": cfg, "customers": customers, "accounts": accounts, "inputs": inputs, "solutions": solutions,
+            "requests": requests, "scores": scores, "now": now, "backtest": bt, "rollup": roll,
+            "eligible": eligible, "excluded": excluded,
+            "at_risk": atrisk.at_risk_list(scores, customers, accounts, as_of),
+            "stale": atrisk.stale_customers(scores, customers, as_of),
+            "months": sorted({m for v in scores.values() for m in v})}

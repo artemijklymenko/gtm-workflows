@@ -19,3 +19,9 @@ Added `backtest.py`: band one, two and three months before each churn or downgra
 - What broke in the comparison: the first baseline had no onboarding rule, so it looked much worse than it should (hit rate at one month 27% red, AUC 0.74). That was unfair. The baseline now gets the same rule. Its AUC is 0.90 against 0.95 for the composite. The composite still wins, by less.
 - Band shares after the fix: 11% red, 7% amber, 82% green of customer-months. Cut points were not changed again.
 - Heatmap (piece d, part 1) and at-risk list code added in the same commit.
+
+## 4. Request priority and solution roll-up (piece e)
+Added `priority.py` (two lenses, roll-up with revenue counted once per customer per solution, mix, recommendation) and `pipeline.py` (one call that builds every table).
+- Tests: 12 on tiny fixtures with hand-computed values: retention rises with risk while expansion falls, silent decline weight, effort divisor, eligibility (churned and Declined out), revenue once per customer per solution (EUR 150,000, not 200,000), totals across solutions not additive, mix, recommendation, and a popular low-value request not outranking one valuable customer.
+- What broke: in the first real run "Custom branding themes" (effort 1, average value score 2.0, 10 customers) came fifth for "build now" only because dividing by effort 1 lifts it and the top-5 rule always fills five slots. Fix: a value floor in config (`min_value_score` 2.5). Below it a solution is "Backlog" however cheap. This follows the design page's risk "a popular low-value request crowding the list". It was added before the answer key was opened.
+- Learned: expansion scores are 5 to 50 times larger than retention scores because most revenue is healthy. That is why each lens is scaled to its own best solution before mixing.
