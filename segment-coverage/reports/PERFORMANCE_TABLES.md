@@ -8,33 +8,33 @@ Evidence label: strong is 25 or more closed deals, moderate 12 to 24, thin under
 
 | AE | Segment | Covers now | Closed | Won | Raw win rate | Shrunk, mix-adjusted (95% interval) | P better | P worse | Avg won deal | Bookings | Pipeline created | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Mateusz Krol | Field Services Mid-Market | yes | 19 | 0 | 0.0% | 7.5% (1% to 18%) | 4% | 96% | - | EUR 0 | EUR 858,200 | moderate |
-| Lucia Ferrer | Field Services Mid-Market | yes | 18 | 5 | 27.8% | 19.7% (8% to 35%) | 97% | 3% | EUR 53,412 | EUR 267,058 | EUR 936,200 | moderate |
-| Niamh Gallagher | Field Services Mid-Market | yes | 18 | 2 | 11.1% | 12.3% (4% to 25%) | 38% | 62% | EUR 41,622 | EUR 83,243 | EUR 1,301,300 | moderate |
-| Alina Rusu | Field Services Mid-Market | yes | 14 | 1 | 7.1% | 10.6% (2% to 24%) | 24% | 76% | EUR 40,372 | EUR 40,372 | EUR 812,700 | moderate |
-| Jonas Weiler | Field Services Mid-Market | no | 9 | 2 | 22.2% | 15.7% (4% to 32%) | 68% | 32% | EUR 12,152 | EUR 24,305 | EUR 416,500 | thin |
-| Sofie Dahl | Field Services SMB | yes | 30 | 6 | 20.0% | 22.3% (12% to 35%) | 54% | 46% | EUR 3,266 | EUR 19,597 | EUR 144,300 | strong |
-| Mateusz Krol | Field Services SMB | yes | 28 | 8 | 28.6% | 21.5% (11% to 35%) | 73% | 27% | EUR 7,256 | EUR 58,044 | EUR 207,200 | strong |
-| Alina Rusu | Field Services SMB | yes | 24 | 3 | 12.5% | 18.4% (8% to 32%) | 18% | 82% | EUR 3,102 | EUR 9,307 | EUR 125,700 | moderate |
-| Pieter van Dalen | Field Services SMB | no | 5 | 2 | 40.0% | 21.8% (7% to 42%) | 55% | 45% | EUR 7,944 | EUR 15,888 | EUR 27,600 | thin |
-| Jonas Weiler | Field Services SMB | no | 4 | 0 | 0.0% | 17.2% (4% to 37%) | 27% | 73% | - | EUR 0 | EUR 25,700 | thin |
-| Alina Rusu | Healthcare Mid-Market | yes | 12 | 0 | 0.0% | 3.5% (0% to 13%) | 17% | 83% | - | EUR 0 | EUR 387,000 | moderate |
-| Hugo Lambert | Healthcare Mid-Market | yes | 7 | 0 | 0.0% | 3.2% (0% to 13%) | 24% | 76% | - | EUR 0 | EUR 420,600 | thin |
-| Sofie Dahl | Healthcare Mid-Market | yes | 6 | 0 | 0.0% | 3.2% (0% to 14%) | 25% | 75% | - | EUR 0 | EUR 522,600 | thin |
-| Pieter van Dalen | Healthcare Mid-Market | no | 3 | 1 | 33.3% | 6.4% (0% to 21%) | 89% | 11% | EUR 13,056 | EUR 13,056 | EUR 174,200 | thin |
-| Pieter van Dalen | Logistics Enterprise | yes | 14 | 1 | 7.1% | 5.9% (1% to 17%) | 34% | 66% | EUR 332,880 | EUR 332,880 | EUR 5,804,600 | moderate |
-| Jonas Weiler | Logistics Enterprise | yes | 13 | 0 | 0.0% | 5.2% (0% to 16%) | 13% | 87% | - | EUR 0 | EUR 5,053,600 | moderate |
-| Sofie Dahl | Logistics Enterprise | no | 10 | 1 | 10.0% | 8.2% (1% to 21%) | 60% | 40% | EUR 165,888 | EUR 165,888 | EUR 2,264,900 | thin |
-| Lucia Ferrer | Logistics Enterprise | yes | 7 | 1 | 14.3% | 6.5% (0% to 20%) | 49% | 51% | EUR 167,908 | EUR 167,908 | EUR 3,847,900 | thin |
-| Jonas Weiler | Logistics Mid-Market | yes | 32 | 6 | 18.8% | 21.1% (11% to 34%) | 71% | 29% | EUR 29,094 | EUR 174,562 | EUR 1,586,900 | strong |
-| Hugo Lambert | Logistics Mid-Market | yes | 28 | 7 | 25.0% | 18.8% (9% to 32%) | 74% | 26% | EUR 23,275 | EUR 162,928 | EUR 1,105,000 | strong |
-| Niamh Gallagher | Logistics Mid-Market | yes | 24 | 3 | 12.5% | 15.1% (6% to 28%) | 19% | 81% | EUR 70,198 | EUR 210,593 | EUR 1,413,000 | moderate |
-| Mateusz Krol | Logistics Mid-Market | no | 5 | 0 | 0.0% | 14.3% (3% to 32%) | 24% | 76% | - | EUR 0 | EUR 483,400 | thin |
+| Mateusz Krol | Field Services Mid-Market | yes | 19 | 0 | 0.0% | 7.5% (1% to 18%) | 7% | 93% | - | EUR 0 | EUR 858,200 | moderate |
+| Lucia Ferrer | Field Services Mid-Market | yes | 18 | 5 | 27.8% | 19.7% (8% to 35%) | 92% | 8% | EUR 53,412 | EUR 267,058 | EUR 936,200 | moderate |
+| Niamh Gallagher | Field Services Mid-Market | yes | 18 | 2 | 11.1% | 12.3% (4% to 25%) | 41% | 59% | EUR 41,622 | EUR 83,243 | EUR 1,301,300 | moderate |
+| Alina Rusu | Field Services Mid-Market | yes | 14 | 1 | 7.1% | 10.6% (2% to 24%) | 28% | 72% | EUR 40,372 | EUR 40,372 | EUR 812,700 | moderate |
+| Jonas Weiler | Field Services Mid-Market | no | 9 | 2 | 22.2% | 15.7% (4% to 32%) | 65% | 35% | EUR 12,152 | EUR 24,305 | EUR 416,500 | thin |
+| Sofie Dahl | Field Services SMB | yes | 30 | 6 | 20.0% | 22.3% (12% to 35%) | 59% | 41% | EUR 3,266 | EUR 19,597 | EUR 144,300 | strong |
+| Mateusz Krol | Field Services SMB | yes | 28 | 8 | 28.6% | 21.5% (11% to 35%) | 72% | 28% | EUR 7,256 | EUR 58,044 | EUR 207,200 | strong |
+| Alina Rusu | Field Services SMB | yes | 24 | 3 | 12.5% | 18.4% (8% to 32%) | 28% | 72% | EUR 3,102 | EUR 9,307 | EUR 125,700 | moderate |
+| Pieter van Dalen | Field Services SMB | no | 5 | 2 | 40.0% | 21.8% (7% to 42%) | 57% | 43% | EUR 7,944 | EUR 15,888 | EUR 27,600 | thin |
+| Jonas Weiler | Field Services SMB | no | 4 | 0 | 0.0% | 17.2% (4% to 37%) | 31% | 69% | - | EUR 0 | EUR 25,700 | thin |
+| Alina Rusu | Healthcare Mid-Market | yes | 12 | 0 | 0.0% | 3.5% (0% to 13%) | 15% | 85% | - | EUR 0 | EUR 387,000 | moderate |
+| Hugo Lambert | Healthcare Mid-Market | yes | 7 | 0 | 0.0% | 3.2% (0% to 13%) | 18% | 82% | - | EUR 0 | EUR 420,600 | thin |
+| Sofie Dahl | Healthcare Mid-Market | yes | 6 | 0 | 0.0% | 3.2% (0% to 14%) | 18% | 82% | - | EUR 0 | EUR 522,600 | thin |
+| Pieter van Dalen | Healthcare Mid-Market | no | 3 | 1 | 33.3% | 6.4% (0% to 21%) | 60% | 40% | EUR 13,056 | EUR 13,056 | EUR 174,200 | thin |
+| Pieter van Dalen | Logistics Enterprise | yes | 14 | 1 | 7.1% | 5.9% (1% to 17%) | 30% | 70% | EUR 332,880 | EUR 332,880 | EUR 5,804,600 | moderate |
+| Jonas Weiler | Logistics Enterprise | yes | 13 | 0 | 0.0% | 5.2% (0% to 16%) | 16% | 84% | - | EUR 0 | EUR 5,053,600 | moderate |
+| Sofie Dahl | Logistics Enterprise | no | 10 | 1 | 10.0% | 8.2% (1% to 21%) | 49% | 51% | EUR 165,888 | EUR 165,888 | EUR 2,264,900 | thin |
+| Lucia Ferrer | Logistics Enterprise | yes | 7 | 1 | 14.3% | 6.5% (0% to 20%) | 40% | 60% | EUR 167,908 | EUR 167,908 | EUR 3,847,900 | thin |
+| Jonas Weiler | Logistics Mid-Market | yes | 32 | 6 | 18.8% | 21.1% (11% to 34%) | 70% | 30% | EUR 29,094 | EUR 174,562 | EUR 1,586,900 | strong |
+| Hugo Lambert | Logistics Mid-Market | yes | 28 | 7 | 25.0% | 18.8% (9% to 32%) | 71% | 29% | EUR 23,275 | EUR 162,928 | EUR 1,105,000 | strong |
+| Niamh Gallagher | Logistics Mid-Market | yes | 24 | 3 | 12.5% | 15.1% (6% to 28%) | 27% | 73% | EUR 70,198 | EUR 210,593 | EUR 1,413,000 | moderate |
+| Mateusz Krol | Logistics Mid-Market | no | 5 | 0 | 0.0% | 14.3% (3% to 32%) | 28% | 72% | - | EUR 0 | EUR 483,400 | thin |
 | Sofie Dahl | Retail Mid-Market | yes | 23 | 9 | 39.1% | 24.4% (12% to 39%) | 100% | 0% | EUR 19,852 | EUR 178,665 | EUR 990,400 | moderate |
-| Hugo Lambert | Retail Mid-Market | yes | 15 | 0 | 0.0% | 9.8% (2% to 23%) | 5% | 95% | - | EUR 0 | EUR 668,400 | moderate |
-| Lucia Ferrer | Retail Mid-Market | yes | 13 | 2 | 15.4% | 15.5% (5% to 31%) | 45% | 55% | EUR 6,461 | EUR 12,922 | EUR 535,000 | moderate |
-| Pieter van Dalen | Retail Mid-Market | yes | 11 | 0 | 0.0% | 10.6% (2% to 25%) | 11% | 89% | - | EUR 0 | EUR 393,000 | thin |
-| Alina Rusu | Retail Mid-Market | no | 9 | 0 | 0.0% | 11.1% (2% to 26%) | 14% | 86% | - | EUR 0 | EUR 456,800 | thin |
+| Hugo Lambert | Retail Mid-Market | yes | 15 | 0 | 0.0% | 9.8% (2% to 23%) | 10% | 90% | - | EUR 0 | EUR 668,400 | moderate |
+| Lucia Ferrer | Retail Mid-Market | yes | 13 | 2 | 15.4% | 15.5% (5% to 31%) | 48% | 52% | EUR 6,461 | EUR 12,922 | EUR 535,000 | moderate |
+| Pieter van Dalen | Retail Mid-Market | yes | 11 | 0 | 0.0% | 10.6% (2% to 25%) | 16% | 84% | - | EUR 0 | EUR 393,000 | thin |
+| Alina Rusu | Retail Mid-Market | no | 9 | 0 | 0.0% | 11.1% (2% to 26%) | 19% | 81% | - | EUR 0 | EUR 456,800 | thin |
 
 Pipeline created is the amount at creation of all new-business deals created in the window, including open ones. The data has no AE-sourced flag, so this is pipeline in the cell, not pipeline the AE generated.
 
@@ -144,11 +144,9 @@ Open pipeline: 24 deals, EUR 585,589 at creation amount. Weighted by a win-rate 
 
 The default is that no rep moves. The rule below only asks whether any relocation satisfies every constraint on its own. Step log:
 
-- Step 1: 2 covered cells clear the drop bar: R06/FS_MM (P worse 96%), R11/RET_MM (P worse 95%)
+- Step 1: 1 covered cells clear the drop bar: R06/FS_MM (P worse 93%)
 - Step 2: R06/FS_MM: 0 replacement(s) with direct evidence clear the bar: none
 - Step 4: R06/FS_MM unchanged: no valid move (break a constraint).
-- Step 2: R11/RET_MM: 0 replacement(s) with direct evidence clear the bar: none
-- Step 4: R11/RET_MM unchanged: no valid move (overload the segment).
 
 Relocations that satisfy every constraint: 0. Constraint violations in the current map: none.
 
@@ -156,26 +154,26 @@ Relocations that satisfy every constraint: 0. Constraint violations in the curre
 
 | AE | Segment | Closed | Shrunk rate | Reason |
 |---|---|---|---|---|
-| Jonas Weiler | Logistics Enterprise | 13 | 5.2% | evidence not conclusive (P worse 87%, P better 13%) |
-| Jonas Weiler | Logistics Mid-Market | 32 | 21.1% | evidence not conclusive (P worse 29%, P better 71%) |
-| Lucia Ferrer | Field Services Mid-Market | 18 | 19.7% | evidence not conclusive (P worse 3%, P better 97%) |
+| Jonas Weiler | Logistics Enterprise | 13 | 5.2% | evidence not conclusive (P worse 84%, P better 16%) |
+| Jonas Weiler | Logistics Mid-Market | 32 | 21.1% | evidence not conclusive (P worse 30%, P better 70%) |
+| Lucia Ferrer | Field Services Mid-Market | 18 | 19.7% | evidence not conclusive (P worse 8%, P better 92%) |
 | Lucia Ferrer | Logistics Enterprise | 7 | 6.5% | evidence too thin (7 closed deals, bar is 12) |
-| Lucia Ferrer | Retail Mid-Market | 13 | 15.5% | evidence not conclusive (P worse 55%, P better 45%) |
+| Lucia Ferrer | Retail Mid-Market | 13 | 15.5% | evidence not conclusive (P worse 52%, P better 48%) |
 | Mateusz Krol | Field Services Mid-Market | 19 | 7.5% | no relocation satisfies the constraints on its own: break a constraint |
-| Mateusz Krol | Field Services SMB | 28 | 21.5% | evidence not conclusive (P worse 27%, P better 73%) |
-| Sofie Dahl | Field Services SMB | 30 | 22.3% | evidence not conclusive (P worse 46%, P better 54%) |
+| Mateusz Krol | Field Services SMB | 28 | 21.5% | evidence not conclusive (P worse 28%, P better 72%) |
+| Sofie Dahl | Field Services SMB | 30 | 22.3% | evidence not conclusive (P worse 41%, P better 59%) |
 | Sofie Dahl | Healthcare Mid-Market | 6 | 3.2% | evidence too thin (6 closed deals, bar is 12) |
 | Sofie Dahl | Retail Mid-Market | 23 | 24.4% | evidence not conclusive (P worse 0%, P better 100%) |
-| Niamh Gallagher | Field Services Mid-Market | 18 | 12.3% | evidence not conclusive (P worse 62%, P better 38%) |
-| Niamh Gallagher | Logistics Mid-Market | 24 | 15.1% | evidence not conclusive (P worse 81%, P better 19%) |
-| Pieter van Dalen | Logistics Enterprise | 14 | 5.9% | evidence not conclusive (P worse 66%, P better 34%) |
+| Niamh Gallagher | Field Services Mid-Market | 18 | 12.3% | evidence not conclusive (P worse 59%, P better 41%) |
+| Niamh Gallagher | Logistics Mid-Market | 24 | 15.1% | evidence not conclusive (P worse 73%, P better 27%) |
+| Pieter van Dalen | Logistics Enterprise | 14 | 5.9% | evidence not conclusive (P worse 70%, P better 30%) |
 | Pieter van Dalen | Retail Mid-Market | 11 | 10.6% | evidence too thin (11 closed deals, bar is 12) |
-| Alina Rusu | Field Services Mid-Market | 14 | 10.6% | evidence not conclusive (P worse 76%, P better 24%) |
-| Alina Rusu | Field Services SMB | 24 | 18.4% | evidence not conclusive (P worse 82%, P better 18%) |
-| Alina Rusu | Healthcare Mid-Market | 12 | 3.5% | evidence not conclusive (P worse 83%, P better 17%) |
+| Alina Rusu | Field Services Mid-Market | 14 | 10.6% | evidence not conclusive (P worse 72%, P better 28%) |
+| Alina Rusu | Field Services SMB | 24 | 18.4% | evidence not conclusive (P worse 72%, P better 28%) |
+| Alina Rusu | Healthcare Mid-Market | 12 | 3.5% | evidence not conclusive (P worse 85%, P better 15%) |
 | Hugo Lambert | Healthcare Mid-Market | 7 | 3.2% | evidence too thin (7 closed deals, bar is 12) |
-| Hugo Lambert | Logistics Mid-Market | 28 | 18.8% | evidence not conclusive (P worse 26%, P better 74%) |
-| Hugo Lambert | Retail Mid-Market | 15 | 9.8% | no relocation satisfies the constraints on its own: overload the segment |
+| Hugo Lambert | Logistics Mid-Market | 28 | 18.8% | evidence not conclusive (P worse 29%, P better 71%) |
+| Hugo Lambert | Retail Mid-Market | 15 | 9.8% | evidence not conclusive (P worse 90%, P better 10%) |
 
 ## 6. Expected effect of the optional line
 
@@ -188,15 +186,6 @@ Mateusz Krol in Field Services Mid-Market: replaced by an AE who performs at the
 
 Share of 2,000 simulated draws in which bookings rise: 83%. Assumptions: next year's closed deals per segment equal the last twelve months (Field Services Mid-Market 78, Field Services SMB 91, Healthcare Mid-Market 28, Logistics Enterprise 44, Logistics Mid-Market 89, Retail Mid-Market 71); deals split evenly among a segment's AEs; the replacement performs at the segment rate; no ramp loss; average won deal size per segment unchanged. This is an estimate, not a promise.
 
-Hugo Lambert in Retail Mid-Market: replaced by an AE who performs at the segment rate.
-
-|  | Today | After the change | Difference: median (80% range) |
-|---|---|---|---|
-| Expected wins | 59.1 | 60.9 | +1.6 (-0.6 to +4.4) |
-| Expected bookings | EUR 1,837,562 | EUR 1,867,926 | EUR 28,178 (-EUR 10,782 to EUR 76,777) |
-
-Share of 2,000 simulated draws in which bookings rise: 81%. Assumptions: next year's closed deals per segment equal the last twelve months (Field Services Mid-Market 78, Field Services SMB 91, Healthcare Mid-Market 28, Logistics Enterprise 44, Logistics Mid-Market 89, Retail Mid-Market 71); deals split evenly among a segment's AEs; the replacement performs at the segment rate; no ramp loss; average won deal size per segment unchanged. This is an estimate, not a promise.
-
 ## 7. Sensitivity
 
 The whole flagging rule and the relocation rule were rerun for every combination of four settings: shrinkage strength k in [5, 15, 30, 60], evidence bar in ['80%', '90%', '95%'], minimum closed deals in [10, 12, 16], and the comparator (the other reps or the whole segment). That is 72 settings. Nothing else was varied. The settings of the main run are k = 15, bar 90%, minimum 12 deals, other reps as comparator.
@@ -205,50 +194,47 @@ How many of the settings flag each cell (in the same direction):
 
 | AE | Segment | Direction | Settings flagging it (of 72) |
 |---|---|---|---|
-| Sofie Dahl | Retail Mid-Market | above | 69 |
-| Lucia Ferrer | Field Services Mid-Market | above | 51 |
-| Mateusz Krol | Field Services Mid-Market | below | 48 |
-| Hugo Lambert | Retail Mid-Market | below | 28 |
-| Jonas Weiler | Logistics Enterprise | below | 14 |
-| Alina Rusu | Healthcare Mid-Market | below | 12 |
-| Pieter van Dalen | Retail Mid-Market | below | 10 |
-| Alina Rusu | Field Services SMB | below | 9 |
-| Niamh Gallagher | Logistics Mid-Market | below | 6 |
-| Alina Rusu | Field Services Mid-Market | below | 2 |
+| Sofie Dahl | Retail Mid-Market | above | 60 |
+| Mateusz Krol | Field Services Mid-Market | below | 36 |
+| Lucia Ferrer | Field Services Mid-Market | above | 30 |
+| Hugo Lambert | Retail Mid-Market | below | 20 |
+| Alina Rusu | Healthcare Mid-Market | below | 16 |
+| Jonas Weiler | Logistics Enterprise | below | 12 |
+| Pieter van Dalen | Retail Mid-Market | below | 6 |
 
-Settings in which the full rule proposes any slot change: 12 of 72.
+Settings in which the full rule proposes any slot change: 16 of 72.
 
 By shrinkage strength k:
 
 | Shrinkage strength k | Settings | Average cells flagged | Settings with a slot change |
 |---|---|---|---|
-| 5 | 18 | 5.3 | 8 |
-| 15 | 18 | 4.0 | 4 |
-| 30 | 18 | 2.6 | 0 |
-| 60 | 18 | 1.9 | 0 |
+| 5 | 18 | 4.6 | 8 |
+| 15 | 18 | 2.9 | 4 |
+| 30 | 18 | 1.8 | 2 |
+| 60 | 18 | 0.6 | 2 |
 
 By evidence bar:
 
 | Evidence bar | Settings | Average cells flagged | Settings with a slot change |
 |---|---|---|---|
-| 80% | 24 | 5.4 | 8 |
-| 90% | 24 | 3.1 | 4 |
-| 95% | 24 | 1.9 | 0 |
+| 80% | 24 | 4.0 | 12 |
+| 90% | 24 | 2.3 | 4 |
+| 95% | 24 | 1.2 | 0 |
 
 By minimum closed deals:
 
 | Minimum closed deals | Settings | Average cells flagged | Settings with a slot change |
 |---|---|---|---|
-| 10 | 24 | 4.1 | 6 |
-| 12 | 24 | 3.7 | 6 |
-| 16 | 24 | 2.5 | 0 |
+| 10 | 24 | 3.0 | 8 |
+| 12 | 24 | 2.8 | 8 |
+| 16 | 24 | 1.8 | 0 |
 
 By comparator:
 
 | Comparator | Settings | Average cells flagged | Settings with a slot change |
 |---|---|---|---|
-| whole segment | 36 | 2.9 | 6 |
-| other reps | 36 | 4.0 | 6 |
+| whole segment | 36 | 2.4 | 10 |
+| other reps | 36 | 2.6 | 6 |
 
 ## 8. Stability: first three quarters versus the full year
 
@@ -258,16 +244,13 @@ Slot changes: held in both = none; only with the full year = none; only on three
 
 Step log of the three-quarter run:
 
-- Step 1: 1 covered cells clear the drop bar: R06/FS_MM (P worse 91%)
-- Step 2: R06/FS_MM: 0 replacement(s) with direct evidence clear the bar: none
-- Step 4: R06/FS_MM unchanged: no valid move (break a constraint).
+- Step 1: 0 covered cells clear the drop bar: none
 
 | AE | Segment | Call, 3 quarters | Call, full year | Flipped |
 |---|---|---|---|---|
-| Lucia Ferrer | Field Services Mid-Market | above | above |  |
-| Mateusz Krol | Field Services Mid-Market | below | below |  |
+| Lucia Ferrer | Field Services Mid-Market | none | above | yes |
+| Mateusz Krol | Field Services Mid-Market | none | below | yes |
 | Sofie Dahl | Retail Mid-Market | above | above |  |
-| Hugo Lambert | Retail Mid-Market | none | below | yes |
 
 | Segment | Status, 3 quarters | Status, full year |
 |---|---|---|
@@ -284,13 +267,13 @@ Owners were shuffled among deals of the same segment 400 times, which removes an
 
 |  | Observed | Shuffled owners (average or share of runs) |
 |---|---|---|
-| Cells flagged below the segment | 2 | 1.30 |
-| Cells flagged above the segment | 2 | 1.14 |
-| Any watch-list entry | yes | 92% |
-| Any removal-side flag | yes | 79% |
-| Any slot change from the full rule (flag, replacement or drop, constraints, change limits, capacity) | no | 13% |
+| Cells flagged below the segment | 1 | 0.38 |
+| Cells flagged above the segment | 2 | 0.47 |
+| Any watch-list entry | yes | 56% |
+| Any removal-side flag | yes | 32% |
+| Any slot change from the full rule (flag, replacement or drop, constraints, change limits, capacity) | no | 5% |
 
-A shuffle produced as many 'below' flags as observed in 37% of runs. The watch list alone is weak: chance produces entries in most shuffles. The move-level rate is the strongest safeguard, because a move needs a flag, a valid relocation, the constraints, the change limit and the capacity guard at once.
+A shuffle produced as many 'below' flags as observed in 32% of runs. The watch list alone is weak: chance produces entries in most shuffles. The move-level rate is the strongest safeguard, because a move needs a flag, a valid relocation, the constraints, the change limit and the capacity guard at once.
 
 ## 9b. Open deals and the mature-cohort check
 
@@ -298,11 +281,9 @@ A shuffle produced as many 'below' flags as observed in 37% of runs. The watch l
 
 | AE | Segment | Call, mature cohort | Call, full year |
 |---|---|---|---|
-| Lucia Ferrer | Field Services Mid-Market | above | above |
+| Lucia Ferrer | Field Services Mid-Market | none | above |
 | Mateusz Krol | Field Services Mid-Market | none | below |
 | Sofie Dahl | Retail Mid-Market | above | above |
-| Hugo Lambert | Logistics Mid-Market | above | none |
-| Hugo Lambert | Retail Mid-Market | none | below |
 
 ## 10. Capacity (descriptive only)
 
@@ -350,6 +331,7 @@ evidence:
   label_moderate_min_deals: 12
   interval_level: 0.95
   leave_one_out: true
+  comparator_prior_weight: 10
   min_prior_rate: 0.01
   min_deals_for_move: 12
   bar_probability: 0.9

@@ -67,11 +67,16 @@ def score_cell(ds, seg, totals, company_rate, factors, ev, k, loo, adjust_mix):
     adj = mix.mix_adjusted_wins(wins, n, expected, ref_rate) if adjust_mix else float(wins)
     a, b = stats.posterior_params(adj, n, ref_rate, k)
     lo, hi = stats.credible_interval(a, b, ev["interval_level"])
-    p_above = stats.prob_above(a, b, ref_rate)
+    n_ref, w_ref = (totals[0][seg] - n, totals[1][seg] - wins) if loo else (totals[0][seg], totals[1][seg])
+    kc = ev["comparator_prior_weight"]
+    centre = min(max(company_rate, ev["min_prior_rate"]), 1 - ev["min_prior_rate"])
+    a_ref, b_ref = w_ref + kc * centre, (n_ref - w_ref) + kc * (1 - centre)
+    p_above = stats.prob_greater(a, b, a_ref, b_ref)           # both rates uncertain
     return {"closed": n, "wins": wins, "raw_rate": wins / n if n else None, "segment_rate": ref_rate,
             "comparator": "other reps" if loo else "whole segment", "expected_wins": expected, "adj_wins": adj,
             "shrunk_adj_rate": stats.beta_mean_sd(a, b)[0], "ci_lo": lo, "ci_hi": hi,
-            "p_above": p_above, "p_below": 1 - p_above, "post_a": a, "post_b": b,
+            "p_above": p_above, "p_below": 1 - p_above, "p_above_fixed_ref": stats.prob_above(a, b, ref_rate),
+            "ref_closed": n_ref, "ref_wins": w_ref, "post_a": a, "post_b": b,
             "label": stats.evidence_label(n, ev["label_strong_min_deals"], ev["label_moderate_min_deals"])}
 
 

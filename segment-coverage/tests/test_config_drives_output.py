@@ -205,3 +205,12 @@ def test_a_thin_cell_with_an_extreme_probability_changes_no_step_of_the_recommen
 
 def stability_flagged(an):
     return [c for c in an["cells"].values() if stability.cell_call(c, CFG) != "none"]
+
+
+def test_the_comparator_prior_weight_decides_how_uncertain_the_other_reps_rate_is():
+    t = planted_tables()
+    loose = cells.analyse(t, override(evidence={"comparator_prior_weight": 1}))["cells"][("R1", "A")]["p_below"]
+    tight = cells.analyse(t, override(evidence={"comparator_prior_weight": 5000}))["cells"][("R1", "A")]["p_below"]
+    assert tight != loose
+    # a huge prior weight pins the comparator at the company rate, not at the other reps' record
+    assert 0 < loose < 1 and 0 < tight < 1

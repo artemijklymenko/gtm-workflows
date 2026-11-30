@@ -98,3 +98,39 @@ def test_beta_quantile_inverts_the_cdf_and_interval_holds_95_percent():
     lo, hi = stats.credible_interval(6.0, 19.0)
     assert stats.beta_cdf(6.0, 19.0, hi) - stats.beta_cdf(6.0, 19.0, lo) == pytest.approx(0.95, abs=1e-6)
     assert stats.beta_quantile(1, 1, 0.37) == pytest.approx(0.37, abs=1e-9)
+
+
+def test_two_sided_probability_of_identical_distributions_is_one_half():
+    assert stats.prob_greater(3, 7, 3, 7) == pytest.approx(0.5, abs=1e-9)
+    assert stats.prob_greater(0.4, 9, 0.4, 9) == pytest.approx(0.5, abs=1e-9)
+
+
+def test_two_sided_probability_swaps_to_one_minus():
+    p = stats.prob_greater(4, 11, 9, 20)
+    assert stats.prob_greater(9, 20, 4, 11) == pytest.approx(1 - p, abs=1e-9)
+
+
+def test_a_very_large_comparator_sample_reproduces_the_one_sided_answer():
+    a, b = 4.0, 11.0
+    rate = 0.2
+    one_sided = stats.prob_above(a, b, rate)
+    two_sided = stats.prob_greater(a, b, rate * 100000, (1 - rate) * 100000)
+    assert two_sided == pytest.approx(one_sided, abs=2e-3)
+
+
+def test_a_small_comparator_sample_pulls_the_answer_toward_one_half():
+    a, b = 8.0, 12.0
+    big = stats.prob_greater(a, b, 0.2 * 10000, 0.8 * 10000)
+    small = stats.prob_greater(a, b, 0.2 * 10, 0.8 * 10)
+    assert 0.5 < small < big
+
+
+def test_two_sided_probability_matches_brute_force_integration_on_a_hand_case():
+    # X ~ Beta(1, 1) (uniform), Y ~ Beta(2, 1) (density 2y): P(X > Y) = integral of (1 - x^2) dx... = 1/3
+    assert stats.prob_greater(1, 1, 2, 1) == pytest.approx(1 / 3, abs=2e-3)
+
+
+def test_beta_from_mean_sd_round_trips():
+    a, b = stats.beta_from_mean_sd(0.2, 0.05)
+    m, sd = stats.beta_mean_sd(a, b)
+    assert m == pytest.approx(0.2) and sd == pytest.approx(0.05)

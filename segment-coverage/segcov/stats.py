@@ -1,5 +1,6 @@
 """Small-sample statistics: shrinkage, intervals, probabilities. Standard library only."""
 import math
+from functools import lru_cache
 
 
 def posterior_params(adj_wins, n, segment_rate, k):
@@ -62,6 +63,36 @@ def prob_above(a, b, threshold):
         mean = a / (a + b) if a + b > 0 else 0.0
         return 0.5 if mean == threshold else float(mean > threshold)
     return 1.0 - beta_cdf(a, b, threshold)
+
+
+def beta_from_mean_sd(mean, sd):
+    """Beta(a, b) with the given mean and standard deviation (method of moments). The sd is capped at what a Beta allows."""
+    mean = min(max(mean, 1e-6), 1 - 1e-6)
+    var = min(sd * sd, mean * (1 - mean) * 0.99)
+    n = mean * (1 - mean) / var - 1
+    return mean * n, (1 - mean) * n
+
+
+@lru_cache(maxsize=200000)
+def prob_greater(a1, b1, a2, b2, points=500):
+    """P(X > Y) for independent X ~ Beta(a1, b1) and Y ~ Beta(a2, b2): both rates uncertain.
+    Numerical integration on a grid that is dense near 0 and 1. Ties count half, so two identical
+    distributions give exactly 0.5 and swapping X and Y gives exactly 1 minus the result."""
+    xs = [0.5 * (1 - math.cos(math.pi * (i + 0.5) / points)) for i in range(points)]
+    edges = [0.5 * (1 - math.cos(math.pi * i / points)) for i in range(points + 1)]
+
+    def masses(a, b):
+        const = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+        m = [math.exp(const + (a - 1) * math.log(x) + (b - 1) * math.log1p(-x)) * (edges[i + 1] - edges[i]) for i, x in enumerate(xs)]
+        t = sum(m)
+        return [v / t for v in m]
+
+    mx, my = masses(a1, b1), masses(a2, b2)
+    below_y, total = 0.0, 0.0
+    for i in range(points):
+        total += mx[i] * (below_y + my[i] / 2)
+        below_y += my[i]
+    return total
 
 
 def beta_quantile(a, b, q):

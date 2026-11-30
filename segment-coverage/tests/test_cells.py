@@ -131,7 +131,8 @@ def test_leave_one_out_compares_each_rep_with_the_other_reps_hand_computed():
 
 def test_a_rep_no_longer_sets_the_bar_they_are_judged_against():
     """R3 wins 0 of 20 and makes up most of the segment, so the whole-segment rate (5 of 30) is dragged down by R3's own deals.
-    Against R4 alone (5 of 10) R3 looks clearly worse, and the leave-one-out call says so."""
+    Against R4 alone (5 of 10) R3 looks worse. The other reps' rate rests on only 10 deals, so the two-sided probability
+    is lower than the one that treats 50 percent as a known number."""
     from fixtures import make_deal, history_for, rep
     ds = [make_deal(f"x{i}", "R3", "S", "lost") for i in range(20)]
     ds += [make_deal(f"y{i}", "R4", "S", "won" if i < 5 else "lost") for i in range(10)]
@@ -141,5 +142,6 @@ def test_a_rep_no_longer_sets_the_bar_they_are_judged_against():
     loo = cells.analyse(t, CFG, k=15, leave_one_out=True)["cells"][("R3", "S")]
     assert whole["segment_rate"] == pytest.approx(5 / 30)
     assert loo["segment_rate"] == pytest.approx(0.5)
-    assert loo["p_below"] > whole["p_below"]
-    assert loo["p_below"] > 0.99
+    assert loo["ref_closed"] == 10 and whole["ref_closed"] == 30
+    assert 1 - loo["p_above_fixed_ref"] > 0.99               # the old one-sided answer
+    assert 0.5 < loo["p_below"] < 1 - loo["p_above_fixed_ref"]   # honest about the 10 deals behind the comparator
