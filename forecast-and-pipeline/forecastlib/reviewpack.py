@@ -1,7 +1,7 @@
 """Builds the content of the weekly review pack for one date. Returns plain dicts."""
 from collections import defaultdict
 
-from .flags import FLAG_NAMES
+from .flags import DEAL_FLAGS, FLAG_NAMES, OWNER_FLAGS
 from .forecast import deals_due_in_quarter
 from .backtest import context_sentence, horizon_context
 from .pullin import bias_note, concentration, pull_in_deals
@@ -50,21 +50,23 @@ def build_review(engine, as_of, prev_date, methods, backtest_rows=(), components
     weights = engine.weights(as_of)
     stalled_rows = engine.stalled(as_of)
     f_head = forecasts["team_all"]
-    p_by_deal = {r["deal_id"]: r["p"] for r in f_head["deals"]}
-    team_cb = {r["deal_id"]: r["p"] for r in forecasts["team_all"]["deals"]}
+    p_by_deal = {r["deal_id"]: r["p"] for r in forecasts["team_all"]["deals"]}
     by_id = {d["deal_id"]: d for d in due}
 
-    inspect = []
+    inspect = []                       # Commit deals only: deal-level flags and the owner record are separate columns
     for deal_id, fl in flags.items():
-        if not fl:
-            continue
         item = by_id[deal_id]
+        if not fl or item["category"] != "Commit":
+            continue
+        rec = weights["reps"].get((item["owner"], "Commit"), {"n": 0, "wins": 0})
         inspect.append({
             "deal_id": deal_id, "owner": item["owner"], "stage": item["stage"], "category": item["category"],
             "amount": item["amount"], "expected_close": item["expected_close"], "flags": fl,
-            "at_stake": item["amount"] * team_cb.get(deal_id, 0.0), "p": p_by_deal.get(deal_id, 0.0),
-            "reasons": [flag_reason(f, deal_id, item, engine, as_of, stalled_rows, weights) for f in fl]})
-    inspect.sort(key=lambda r: (-r["at_stake"], -len(r["flags"])))
+            "deal_flags": [f for f in fl if f in DEAL_FLAGS], "owner_flag": any(f in OWNER_FLAGS for f in fl),
+            "owner_record": f"{rec['wins']} of {rec['n']}", "overdue_days": max((as_of - item["expected_close"]).days, 0),
+            "weighted": item["amount"] * p_by_deal.get(deal_id, 0.0), "p": p_by_deal.get(deal_id, 0.0),
+            "reasons": [flag_reason(f, deal_id, item, engine, as_of, stalled_rows, weights) for f in fl if f in DEAL_FLAGS]})
+    inspect.sort(key=lambda r: (-r["weighted"], -len(r["flags"])))
 
     owners = [k for k, r in data.reps.items() if r["annual_quota_eur"]]
     reps = []

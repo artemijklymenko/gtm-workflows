@@ -78,9 +78,10 @@ def main(out_dir=None, quiet=False):
     log("RUN SUMMARY")
     for m in METHODS:
         log(f"backtest {m}: MAPE {bt[m]['mape']:.4f} bias {bt[m]['bias']:.4f}")
-    for r in ew["table"]:
-        log(f"early warning lead>={r['lead']}: flagged {r['flagged']} failed {r['failed']} precision {r['precision']:.3f} recall {r['recall']:.3f} lift {r['lift']:.2f}")
-    log(f"lead time: median {ew['lead']['median_lead']} flagged {ew['lead']['flagged']} never {ew['lead']['never_flagged']}")
+    for key in (("all", "deal", "missed"), ("commit", "deal", "missed"), ("all", "deal", "slipped"), ("all", "deal", "lost_in_quarter")):
+        r = ew["table"][key]
+        log(f"early warning {key}: flagged {r['flagged']} hits {r['hits']} precision {r['precision']:.3f} base {r['base_rate']:.3f} lift {r['lift']:.2f}")
+    log(f"weeks of warning: {ew['warning']['caught']} of {ew['warning']['moved']} moved-out deals carried a deal-level flag")
     log(f"Q4 as of {as_of}: call (raw Commit) {rv['forecasts']['raw_commit']['expected']:.0f}, challenge figure {f['expected']:.0f}, won {f['won_to_date']}")
     log(f"wrote {out}")
     return R

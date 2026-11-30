@@ -36,7 +36,7 @@ flags:                          # early warning, applied to open deals in the fo
   owner_record_below_team_share: 0.75   # owner flag when the owner's raw rate is below this share of the team's raw rate
   late_weeks: 4                 # expected close inside the last N weeks of the quarter ...
   early_stages: [Discovery, Qualified, Solution Fit]   # ... while still in one of these
-  lead_weeks: [8, 6, 4, 2]      # evaluate precision / recall at these minimum lead times
+  lead_weeks: 4                 # a flag counts as early warning when raised at least this many weeks before quarter end
 
 coverage:
   healthy_ratio: 3.0            # reference line only

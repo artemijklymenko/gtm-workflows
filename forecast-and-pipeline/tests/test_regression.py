@@ -55,10 +55,17 @@ def test_commit_track_record(result):
 def test_early_warning_headline(result):
     ew = result[0]["warning"]
     assert (len(ew["units"]), ew["failed"]) == (303, 237)
-    four = next(r for r in ew["table"] if r["lead"] == 4)
-    assert (four["flagged"], four["true_flags"]) == (94, 87)
-    assert four["precision"] == pytest.approx(87 / 94) and four["recall"] == pytest.approx(87 / 230)
-    assert (ew["lead"]["flagged"], ew["lead"]["never_flagged"]) == (89, 148)
+    m = ew["miss"]
+    assert (m["slipped"], m["slipped_later_won"]) == (107, 6)
+    assert {k: v["deals"] for k, v in m["classes"].items()} == {"lost_in_quarter": 130, "slipped_lost": 93, "slipped_won": 6, "slipped_open": 8}
+    deal = ew["table"][("all", "deal", "missed")]
+    assert (deal["flagged"], deal["hits"], deal["targets"], deal["universe"]) == (63, 60, 230, 295)
+    commit = ew["table"][("commit", "deal", "missed")]
+    assert (commit["flagged"], commit["hits"], commit["universe"]) == (20, 19, 135)
+    assert commit["base_rate"] == pytest.approx(85 / 135)
+    # deal-level flags do not predict slipping (lift below 1) but do rank loss risk (lift above 1)
+    assert ew["table"][("all", "deal", "slipped")]["lift"] < 1 < ew["table"][("all", "deal", "lost_in_quarter")]["lift"]
+    assert (ew["warning"]["caught"], ew["warning"]["moved"]) == (21, 124)
 
 
 def test_q4_call(result):
@@ -83,11 +90,11 @@ def test_reports_written_and_clean(result):
 
 def test_review_pack_has_the_sections_a_vp_needs(result):
     text = (result[1] / "REVIEW_PACK.md").read_text(encoding="utf-8")
-    for heading in ("## The call", "## Deals to inspect this week", "## Rep notes",
+    for heading in ("## The call", "## Commit deals to inspect this week", "## Rep notes",
                     "## Stalled deals worth closing out", "## What changed since"):
         assert heading in text
     rv = result[0]["review"]
-    assert 5 <= min(len(rv["inspect"]), 8) <= 10
+    assert all(d["category"] == "Commit" for d in rv["inspect"]) and len(rv["inspect"]) >= 1
 
 
 def test_rep_habits(result):

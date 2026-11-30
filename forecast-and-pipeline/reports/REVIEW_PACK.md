@@ -35,22 +35,17 @@ Raw rep Commit is EUR 334,332 above the challenge figure. Reps have EUR 573,348 
 
 Team coverage is not meaningful this week because the quota is already met. Open pipeline due this quarter is EUR 2,075,671 across all categories. Per-rep coverage is in the table below.
 
-## Deals to inspect this week
+## Commit deals to inspect this week
 
-11 Commit or Best Case deals due this quarter carry at least one flag. The list below is the 8 with the most EUR resting on them (amount times the team weight), which is the order to take them in the review.
+3 Commit deals due this quarter carry at least one flag. The list shows the 3 with the most weighted euros (amount times the team's Commit weight at this horizon), which is the order to take them in. Deal-level flags and the owner's record are separate columns, because the owner's record is on all of that owner's deals from the first week.
 
-| Deal | Owner | Stage | Category | Amount | Expected close | Why |
-|---|---|---|---|---|---|---|
-| D00517 | R04 | Negotiation | Commit | EUR 147,600 | 2026-10-26 | 133 days in Negotiation against a typical 18 (7.5x) |
-| D00282 | R05 | Negotiation | Best Case | EUR 280,592 | 2026-12-11 | 65 days in Negotiation against a typical 18 (3.7x) |
-| D00799 | R10 | Proposal | Best Case | EUR 27,888 | 2026-11-18 | owner's Best Case deals closed in the quarter: 0 of 37 |
-| D00793 | R09 | Negotiation | Best Case | EUR 21,197 | 2026-12-10 | owner's Best Case deals closed in the quarter: 1 of 23 |
-| D00129 | R06 | Negotiation | Best Case | EUR 13,910 | 2026-12-11 | pushed 2 times; last move 2026-04-16 to 2026-12-11 (239 days) |
-| D00817 | R10 | Proposal | Commit | EUR 2,938 | 2026-12-24 | owner's Commit deals closed in the quarter: 4 of 67 |
-| D00792 | R10 | Solution Fit | Best Case | EUR 6,900 | 2026-11-07 | owner's Best Case deals closed in the quarter: 0 of 37 |
-| D00834 | R10 | Proposal | Best Case | EUR 2,352 | 2026-12-28 | owner's Best Case deals closed in the quarter: 0 of 37 |
+| Deal | Owner | Stage | Amount | Weighted EUR (ranking value) | Expected close | Deal-level flags | Owner record: Commit closed in the quarter |
+|---|---|---|---|---|---|---|---|
+| D00517 | R04 | Negotiation | EUR 147,600 | EUR 39,477 | 2026-10-26, overdue by 35 days | 133 days in Negotiation against a typical 18 (7.5x) | 9 of 13 |
+| D00817 | R10 | Proposal | EUR 2,938 | EUR 786 | 2026-12-24 | none | 4 of 67 (flagged) |
+| D00920 | R10 | Proposal | EUR 398 | EUR 106 | 2026-12-05 | none | 4 of 67 (flagged) |
 
-Ask for each: is the date real, who is the next step with, and does the category still hold? Outcomes to write back: confirmed, date moved with a reason, category lowered, or closed out.
+The flags rank loss risk within Commit. They do not tell a deal that will slip from one that will not. On synthetic data, flags raised 4 or more weeks before quarter end covered 21 of 124 deals whose dates later moved out of the quarter (15% of the euros). Within Commit, deal-level flags were right 95% of the time against a 63% base rate, on 20 deals. The flags rank loss risk; they do not separate deals that will slip from deals that will not. Ask for each deal: is the date real, who is the next step with, and does the category still hold?
 
 ## Rep notes
 

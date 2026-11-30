@@ -9,9 +9,9 @@ Verdicts: **found** (the reports show it, with numbers close to the planted ones
 | Pattern | Verdict | One line |
 |---|---|---|
 | 1. Slippage (pushes cluster at quarter end, pushed deals win less) | found | Pushed share 27.7% against 28 percent planted; pushed deals won 5.4% against 5.4 percent planted. |
-| 2. Rep forecast behaviour (R10 over-commits, R07 sandbags) | partly | The track record shows R10 clearly. R07's sandbagging was not visible in the first build and was added after validation. The calibration floor kept R10 under-corrected. |
+| 2. Rep forecast behaviour (R10 over-commits, R07 sandbags) | partly | The track record shows R10 clearly. R07's sandbagging was not visible in the first build and was added after validation. The first build's rep calibration under-corrected R10 (since removed). |
 | 3. Stalled deals | partly | The first build's 2.0x stalled rule carried no signal (15.6% against 14.7% win rate). Changed to 3.0x after validation. |
-| 4. Rep x segment fit | missed | Not analysed. Out of scope for the forecast. Rep factors absorb part of it. |
+| 4. Rep x segment fit | missed | Not analysed. Out of scope for the forecast. Rep records are descriptive only. |
 | 5. Weak segment (Healthcare MM) | partly | Shown in the first build as 10.0 percent because expansion deals were mixed in. Fixed after validation. |
 | 6. Source effects | found | Win rate by source, amount and stage time match the planted values. |
 | 7 to 10. Account fit, customer health, solution demand, quote exceptions | not relevant | Outside this project. |
@@ -48,9 +48,9 @@ What the build found: R10's Commit record (4 of 67) is the starkest line in the 
 
 What it missed or did badly:
 
-- **The calibration floor under-corrected R10.** Her Commit record is 6 percent against 34 for the team, a factor of about 0.17. The floor in `config.yaml` is 0.5, so her Commit deals are weighted at 0.50 times the team rate. With limits of 0.1 to 3.0 the backtest error of method 3 goes from 23.0% to 22.8% and of method 3a from 20.8% to 21.7%, so the evidence for a wider floor is mixed and the floor was left alone.
-- **R07's sandbagging was invisible in the first build.** R07 has 3 Commit deals on record, below the minimum, so Commit calibration falls back to the team rate. The Best Case factor did register it (5 of 15 Best Case deals won, factor 1.50, which is the cap), but the review pack never said so. A sandbagger's wins mostly never pass through Commit, which no category track record can show. **Post-validation change:** the review pack now has a 'wins never in Commit' column and a note per rep, and a pushes-per-100-deal-weeks column. The design page listed pushes per rep as a check, and the first build did not deliver it.
-- Rep calibration cannot fix a sandbagger inside the forecast number the way it can for an over-committer: a deal that never reaches Commit is only counted if Best Case or Pipeline deals are included, which is method 3 only.
+- **The first build's rep calibration under-corrected R10.** Her Commit record is 4 of 67 against 51 of 148 for the team, but the calibration factor was floored at 0.5. The rep-calibrated method was removed after an independent review (CHANGELOG 15) because it never beat the simpler version, so this no longer affects any number. Rep records are now descriptive only (`reports/REP_RECORDS.md`).
+- **R07's sandbagging was invisible in the first build.** R07 has 3 Commit deals on record. Her Best Case record (5 of 15 won) did register it, but the review pack never said so. A sandbagger's wins mostly never pass through Commit, which no category track record can show. **Post-validation change:** the review pack got a 'wins never in Commit' column and a note per rep, and a pushes-per-100-deal-weeks column. The design page listed pushes per rep as a check, and the first build did not deliver it.
+- A deal that never reaches Commit is only counted by a method that includes Best Case or Pipeline deals.
 
 Where the date habits show up in the forecast error: the key says R07's close dates are 120 to 145 percent of the true cycle, so her deals close before the date she gives. Of the EUR 855,008 won across the three backtest quarters by deals that were open on the first Monday but not due that quarter, R07 accounts for EUR 595,438 (70%). That is the largest share of any rep. It belongs to the under-forecast described in `BACKTEST.md`. The build reported the effect without tracing it to a rep.
 
@@ -69,7 +69,7 @@ The planted stall is 6 to 12 times the usual stage time. The first build called 
 
 ## 4. Rep x segment fit
 
-Not analysed. The key plants a win multiplier and a cycle multiplier for each rep in each segment, strong in some and weak in others. The forecast build has no rep by segment view. The effect is part of why reps' category records differ, so the rep factors absorb some of it, but a rep who is strong in one segment and weak in another gets one factor. The planted structure suggests a factor per rep and segment, but cells hold 7 to 30 closed deals and the small-sample guard would send most of them to the team rate.
+Not analysed. The key plants a win multiplier and a cycle multiplier for each rep in each segment, strong in some and weak in others. The forecast build has no rep by segment view. The effect is part of why reps' category records differ, but a rep who is strong in one segment and weak in another shows one record. Cells hold 7 to 30 closed deals, so a record per rep and segment would mostly sit under the small-sample threshold.
 
 ## 5. Weak segment
 
@@ -102,7 +102,7 @@ Account fit, customer health, solution demand and quote exceptions have no forec
 1. The stalled rule at 2.0x was too loose to mean anything. Found by the key, fixable without it. Changed after validation.
 2. Sandbagging (R07) and date habits per rep were not reported. Added after validation.
 3. Expansion deals were mixed into win-rate tables. Changed after validation.
-4. The calibration floor held R10 at 0.5 times the team rate. Left as designed: the sensitivity run did not give a clear case for moving it.
+4. The first build's calibration floor held R10 at 0.5 times the team rate. Rep calibration was removed after review.
 5. Rep by segment fit was not analysed.
 6. A real slip cannot be told from a catch-up push in snapshot data.
 7. The under-forecast from deals that close earlier than their date was reported but not traced to its main source, R07's late dates.

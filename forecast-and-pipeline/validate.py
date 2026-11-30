@@ -25,7 +25,7 @@ from forecastlib.pushes import push_counts, push_rate_by_weeks  # noqa: E402
 from forecastlib.quarters import parse_quarter, quarter_bounds, quarter_of  # noqa: E402
 from forecastlib.reports import eur, p0, p1, table  # noqa: E402
 from forecastlib.stages import completed_stays, lookup_typical, typical_table  # noqa: E402
-from forecastlib.warning import build_all_units, precision_recall  # noqa: E402
+from forecastlib.warning import build_all_units, evaluate  # noqa: E402
 
 FIRST_BUILD_COMMIT = "7fcd630"      # last commit before the answer key was opened
 
@@ -133,7 +133,7 @@ def stalled_flag_quality(data, cfg, quarters):
         c = copy.deepcopy(cfg)
         c["stalled"]["multiplier"] = m
         units = build_all_units(Engine(data, c), quarters)
-        out[m] = precision_recall(units, 4, flag="stalled")
+        out[m] = evaluate(units, 4, ("stalled",), "missed")
     return out
 
 

@@ -127,16 +127,33 @@ def commit_by_rep_chart(rows, team_rate, path, title):
     _save(fig, path)
 
 
-def lead_time_chart(by_weeks, never, path, title):
-    """Bars: failed deals by weeks to quarter end when first flagged, plus never flagged."""
-    fig, ax = _frame(title, "Weeks to quarter end when the first flag was raised (13 = first week of the quarter)",
-                     "Deals that did not close in the quarter")
-    weeks = list(range(13, 0, -1))
-    ax.bar(range(len(weeks)), [by_weeks.get(w, 0) for w in weeks], color=BLUE, width=0.7)
-    ax.bar(len(weeks) + 0.6, never, color=GREY, width=0.7)
-    ax.set_xticks(list(range(len(weeks))) + [len(weeks) + 0.6])
-    ax.set_xticklabels([str(w) for w in weeks] + ["never\nflagged"], fontsize=8)
-    _save(fig, path)
+def early_warning_chart(groups, base, small, path, title):
+    """Two panels (all forecast deals, Commit only). Bars: share of deals in the group that missed the quarter.
+
+    groups = {scope: [(label, misses, deals_in_group, deals_in_scope)]}; base = {scope: base miss rate}.
+    Bars resting on fewer than `small` deals are muted. Every bar carries its count ("19 of 20")."""
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.4), dpi=150, sharey=True)
+    fig.suptitle(title, x=0.01, y=0.985, ha="left", va="top", fontsize=10.5, fontweight="bold")
+    colours = [BLUE, ORANGE, GREY]
+    for ax, (scope, name) in zip(axes, (("all", "All forecast deals"), ("commit", "Commit deals only"))):
+        for i, (label, miss, n, total) in enumerate(groups[scope]):
+            muted = n < small
+            ax.bar(i, miss / n if n else 0, color=colours[i], alpha=0.35 if muted else 1.0, hatch="//" if muted else None, width=0.62, edgecolor="white")
+            ax.text(i, (miss / n if n else 0) + 0.02, f"{miss} of {n}" + ("\nsmall sample" if muted else ""), ha="center", va="bottom", fontsize=8)
+        ax.axhline(base[scope], color=VERMILLION, linestyle="--", linewidth=1.2)
+        ax.set_xticks(range(3))
+        ax.set_xticklabels([f"{g[0]}\n({g[2] / g[3] * 100:.0f}% of deals)" for g in groups[scope]], fontsize=8)
+        ax.set_title(f"{name} (dashed line: base rate {base[scope] * 100:.0f}%)", loc="left", fontsize=9)
+        ax.set_ylim(0, 1.18)
+        ax.yaxis.set_major_formatter(FuncFormatter(pct))
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.grid(axis="y", color="#e5e5e5", linewidth=0.8)
+        ax.set_axisbelow(True)
+    axes[0].set_ylabel("Deals in the group that missed the quarter")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.savefig(path)
+    plt.close(fig)
 
 
 def push_rate_chart(by_weeks, path, title):

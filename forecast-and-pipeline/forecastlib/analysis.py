@@ -15,8 +15,8 @@ from .pushes import (bulk_edit_snapshots, detect_pushes, push_counts, push_rate_
 from .quarters import weeks_to_quarter_end
 from .stages import completed_stays, stage_summary
 from .track import commit_accuracy, finished_quarters
-from .warning import (baseline_best_case, build_all_units, flag_share_per_snapshot, lead_time_distribution,
-                      precision_recall)
+from .flags import DEAL_FLAGS, FLAG_NAMES, OWNER_FLAGS
+from .warning import TARGETS, build_all_units, evaluate, miss_class_table, weeks_of_warning
 
 
 def data_checks(data, cfg):
@@ -129,24 +129,20 @@ def sensitivity(data, cfg, quarters):
 
 
 def early_warning_analysis(engine, quarters):
-    """Precision, recall, lift and lead times for the flags."""
+    """Miss classes, precision / recall / base rate / lift for deal-level and owner flags, and weeks of warning."""
     units = build_all_units(engine, quarters)
-    leads = engine.cfg["flags"]["lead_weeks"]
-    names = ["pushed", "stalled", "rep_record", "late_early_stage"]
-    by_snap = {s: engine.flags(s) for q in quarters for s in snapshots_in_quarter(engine.data, q)}
-    return {
-        "units": units, "failed": sum(u["failed"] for u in units),
-        "fail_types": Counter(u["fail_type"] for u in units if u["failed"]),
-        "table": [precision_recall(units, L) for L in leads],
-        "event_only": [precision_recall(units, L, ignore=("rep_record",)) for L in leads],
-        "baseline": [baseline_best_case(units, L) for L in leads],
-        "per_flag": {f: precision_recall(units, 4, flag=f) for f in names},
-        "commit_only": precision_recall([u for u in units if u["top_category"] == "Commit"], 4),
-        "best_case_only": precision_recall([u for u in units if u["top_category"] == "Best Case"], 4),
-        "lead": lead_time_distribution(units), "lead_event": lead_time_distribution(units, ignore=("rep_record",)),
-        "flag_share": flag_share_per_snapshot(by_snap),
-        "by_quarter": {q: precision_recall([u for u in units if u["quarter"] == q], 4) for q in quarters},
-    }
+    lead = engine.cfg["flags"]["lead_weeks"]
+    sets = {"deal": DEAL_FLAGS, "owner": OWNER_FLAGS, "any": FLAG_NAMES}
+    table = {}
+    for scope, commit_only in (("all", False), ("commit", True)):
+        for name, flags in sets.items():
+            for target in TARGETS:
+                table[(scope, name, target)] = evaluate(units, lead, flags, target, commit_only)
+    return {"units": units, "lead": lead, "miss": miss_class_table(units), "table": table,
+            "naive": {t: evaluate(units, lead, (), t, naive_best_case=True) for t in TARGETS},
+            "per_flag": {f: evaluate(units, lead, (f,), "missed") for f in FLAG_NAMES},
+            "warning": weeks_of_warning(units, lead), "failed": sum(u["failed"] for u in units),
+            "by_quarter": {q: miss_class_table([u for u in units if u["quarter"] == q]) for q in quarters}}
 
 
 def track_analysis(engine, as_of):

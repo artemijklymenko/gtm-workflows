@@ -148,10 +148,6 @@ def backtest_report(R, charts_dir):
                                  {"team_cb": "2. Commit + Best Case", "team_all": "3. Incl. Pipeline", "team_all_pullin": "4. Incl. Pipeline + pull-in term"})
     charts.backtest_error_chart(by_week, f"{charts_dir}/backtest_error_by_week.png",
                                 f"Error is under 15% for all three methods only within {max(under) if under else 0} weeks of quarter end")
-    lead = ew["lead"]
-    charts.lead_time_chart(lead["by_weeks"], lead["never_flagged"], f"{charts_dir}/early_warning_lead_time.png",
-                           f"Of {lead['failed']} deals that missed the quarter, {lead['by_weeks'].get(13, 0)} were flagged in week 13, "
-                           f"{lead['flagged'] - lead['by_weeks'].get(13, 0)} later and {lead['never_flagged']} never")
     q_names = [qname(q) for q in cfg["_quarters"]]
     sv = R["sensitivity"]
     sens_notes = []
@@ -182,8 +178,7 @@ def backtest_report(R, charts_dir):
          f"The cause is not the weights: pull-ins (deals dated after the quarter that closed inside it) account for {p1(-mean_parts(bt['components'], 'team_all')['pull_in'])} points of the {p1(-all_['team_all']['bias'])} for method 3. "
          f"A team-level pull-in term (method 4) takes the bias to {p1(all_['team_all_pullin']['bias'])} and the mean absolute error to {p1(all_['team_all_pullin']['mape'])}, but it raised the error in one quarter, so it is a note and not a fix. "
          f"Raw Commit has a mean signed error of {p1(all_['raw_commit']['bias'])}; by quarter it is " + ", ".join(f"{qname(q)} {p1(bt['by_quarter'][q]['raw_commit']['bias'])}" for q in cfg["_quarters"]) + ".",
-         f"- Early warning: of {ew['failed']} forecast deals that missed their quarter, {lead['flagged']} carried a flag at some point ({p0(lead['flagged'] / lead['failed'])}). "
-         f"At a 4-week lead the flags have precision {p0(ew['table'][2]['precision'])} and recall {p0(ew['table'][2]['recall'])}, against a miss rate of {p0(ew['table'][2]['prevalence'])} with no flags (lift {ew['table'][2]['lift']:.2f}).", "",
+         "- Early warning: " + warning_sentence(R) + "", "",
          "## Methods", "",
          table(["Method", "What it does"],
                [["1. Raw rep Commit (the call)", "Closed won so far plus every open Commit deal due in the quarter at full value."],
@@ -257,50 +252,84 @@ def backtest_report(R, charts_dir):
                [[k, p1(v["team_cb"][0]), p1(v["team_all"][0])] for k, v in R["sensitivity"].items()]), "",
          ] + ["- " + n for n in sens_notes] + [""] + [
 
-         "## Early warning", "",
-         f"Unit: a deal in a quarter, counted if it was in Commit or Best Case with an expected close inside the quarter at some Monday. "
-         f"It missed the quarter if it did not close won inside it: lost ({ew['fail_types']['lost']}) or slipped ({ew['fail_types']['slipped']}). "
-         f"There are {len(ew['units'])} such deals across the three quarters and {ew['failed']} missed ({p0(ew['failed'] / len(ew['units']))}). "
-         f"Flags: pushed {cfg['flags']['pushed_count']} or more times; stalled; owner record (owner has {cfg['flags']['owner_record_min_deals']} or more deals in the category and a rate below {p0(cfg['flags']['owner_record_below_team_share'])} of the team's); "
-         f"expected close in the last {cfg['flags']['late_weeks']} weeks while still before Proposal.", "",
-         "Precision = share of flagged deals that missed. Recall = share of missed deals that were flagged. Lead = flag raised at least this many weeks before quarter end. "
-         "Prevalence is the miss rate with no flags at all; lift is precision / prevalence.", "",
-         table(["Lead (weeks)", "Deals in scope", "Flagged", "Missed", "Precision", "Recall", "Prevalence", "Lift"],
-               [[r["lead"], r["universe"], r["flagged"], r["failed"], p0(r["precision"]), p0(r["recall"]), p0(r["prevalence"]), f"{r['lift']:.2f}"] for r in ew["table"]]), "",
-         "Baseline, flag every Best Case deal: " + "; ".join(f"lead {b['lead']}: precision {p0(b['precision'])}, recall {p0(b['recall'])}" for b in ew["baseline"]) + ".", "",
-         "Without the owner-record flag (only flags tied to what happened to the deal itself):", "",
-         table(["Lead (weeks)", "Flagged", "Precision", "Recall", "Lift"],
-               [[r["lead"], r["flagged"], p0(r["precision"]), p0(r["recall"]), f"{r['lift']:.2f}"] for r in ew["event_only"]]), "",
-         "By flag, at a lead of 4 weeks or more:", "",
-         table(["Flag", "Flagged deals", "Precision", "Recall", "Lift"],
-               [[f, r["flagged"], p0(r["precision"]), p0(r["recall"]), f"{r['lift']:.2f}"] for f, r in ew["per_flag"].items()]), "",
-         "By category of the deal, all flags, lead 4 weeks or more:", "",
-         table(["Deals that were in", "Deals in scope", "Missed rate with no flags", "Precision", "Recall", "Lift"],
-               [[n, r["universe"], p0(r["prevalence"]), p0(r["precision"]), p0(r["recall"]), f"{r['lift']:.2f}"] for n, r in (("Commit at some point", ew["commit_only"]), ("Best Case only", ew["best_case_only"]))]), "",
-         "### Lead time", "",
-         "![Lead time of the first flag](charts/early_warning_lead_time.png)", "",
-         f"Of {lead['failed']} missed deals, {lead['flagged']} were flagged at some point and {lead['never_flagged']} never. "
-         f"The median first flag came {lead['median_lead']:.0f} weeks before quarter end, and {lead['lead_4_plus']} of the {lead['flagged']} flagged deals "
-         f"were flagged at least 4 weeks ahead. Ignoring the owner-record flag, which sits on a rep's deals from the first week, "
-         f"{ew['lead_event']['flagged']} were flagged, median {ew['lead_event']['median_lead']:.0f} weeks, {ew['lead_event']['lead_4_plus']} at least 4 weeks ahead. "
-         f"On average {p0(ew['flag_share'])} of in-forecast deals carry a flag on a given Monday.", "",
-         "### What this does and does not show", "",
-         f"- {lead['flagged']} of {lead['failed']} missed deals were flagged at some point, {lead['lead_4_plus']} of them at least 4 weeks before quarter end. "
-         f"But {lead['by_weeks'].get(13, 0)} of those {lead['flagged']} were already flagged in week 13. The flags mostly describe deals that start the quarter stalled, "
-         "pushed or owned by a rep with a poor record. They catch deterioration during the quarter much less often.",
-         f"- They are not sharp. Precision is {p0(ew['table'][2]['precision'])} against a miss rate of {p0(ew['table'][2]['prevalence'])} with no flags at a 4-week lead. "
-         f"Most Best Case deals miss the quarter anyway, and within Best Case the flags add almost nothing (lift {ew['best_case_only']['lift']:.2f}). "
-         f"Within Commit, where a miss is less usual, they help more (lift {ew['commit_only']['lift']:.2f}).",
-         f"- Flagging every Best Case deal at a 4-week lead gives precision {p0(ew['baseline'][2]['precision'])} and recall {p0(ew['baseline'][2]['recall'])}; "
-         f"the flags give {p0(ew['table'][2]['precision'])} and {p0(ew['table'][2]['recall'])}. "
-         + ("The flags are more precise and miss more. " if ew['table'][2]['precision'] > ew['baseline'][2]['precision'] and ew['table'][2]['recall'] < ew['baseline'][2]['recall'] else "")
-         + ("Their value is in ordering the Commit list, not in finding misses among Best Case." if ew['commit_only']['lift'] > ew['best_case_only']['lift'] else ""),
-         "- 'Missed' includes deals that closed a few days after quarter end. A slipped deal is not a lost deal.",
-         "- Three quarters, one synthetic data set. Treat the figures as a check that the method works as designed, not as a benchmark.", "",
-]
+         ] + early_warning_section(R, charts_dir)
     return "\n".join(L)
 
 
+def warning_sentence(R):
+    """The one sentence used in the README, the backtest and the pack. Numbers come from the run."""
+    ew, cfg = R["warning"], R["cfg"]
+    w, c = ew["warning"], ew["table"][("commit", "deal", "missed")]
+    return (f"On synthetic data, flags raised {ew['lead']} or more weeks before quarter end covered {w['caught']} of {w['moved']} deals whose dates later moved out of the quarter "
+            f"({p0(w['eur_share'])} of the euros). Within Commit, deal-level flags were right {p0(c['precision'])} of the time against a {p0(c['base_rate'])} base rate, on {c['flagged']} deals. "
+            "The flags rank loss risk; they do not separate deals that will slip from deals that will not.")
+
+
+def _ew_row(label, r, small):
+    """One row of the precision / recall table, with a small-sample marker instead of a verdict."""
+    mark = f" (small sample: {r['flagged']} flagged, under {small})" if r["flagged"] < small else ""
+    return [label + mark, f"{r['hits']} of {r['flagged']}", p0(r["precision"]), f"{r['hits']} of {r['targets']}", p0(r["recall"]),
+            f"{r['targets']} of {r['universe']}", p0(r["base_rate"]), f"{r['lift']:.2f}" if r["lift"] is not None else "n/a"]
+
+
+def early_warning_section(R, charts_dir):
+    """BACKTEST.md early-warning section (and its chart). Returns a list of lines."""
+    ew, cfg = R["warning"], R["cfg"]
+    small, lead, T = cfg["small_sample_deals"], ew["lead"], ew["table"]
+    m = ew["miss"]
+    names = {"missed": "Missed the quarter", "slipped": "Slipped out of the quarter", "lost_in_quarter": "Lost in the quarter"}
+    groups = {}
+    for scope in ("all", "commit"):
+        a, d, o = T[(scope, "any", "missed")], T[(scope, "deal", "missed")], T[(scope, "owner", "missed")]
+        groups[scope] = [("Deal-level flag", d["hits"], d["flagged"], d["universe"]), ("Owner-record flag", o["hits"], o["flagged"], o["universe"]),
+                         ("No flag", a["targets"] - a["hits"], a["unflagged"], a["universe"])]
+    base = {s: T[(s, "any", "missed")]["base_rate"] for s in groups}
+    charts.early_warning_chart(groups, base, small, f"{charts_dir}/early_warning.png",
+                               f"Flags sit on a minority of deals and most misses carry none ({T[('all', 'any', 'missed')]['unflagged_hits']} of {T[('all', 'any', 'missed')]['targets']})")
+    rows_miss = [[n, m["classes"][k]["deals"], eur(m["classes"][k]["eur"])] for k, n in
+                 (("lost_in_quarter", "Lost in the quarter"), ("slipped_lost", "Slipped, then lost"), ("slipped_won", "Slipped, then won"), ("slipped_open", "Slipped, still open at the end of the data"))]
+    out = ["## Early warning", "",
+           f"Unit: a deal in a quarter, counted if it was in Commit or Best Case with an expected close inside the quarter at some Monday. "
+           f"There are {len(ew['units'])} such deals across the three quarters and {ew['failed']} missed the quarter ({p0(ew['failed'] / len(ew['units']))}). "
+           f"Deal-level flags: pushed {cfg['flags']['pushed_count']} or more times; stalled (more than {cfg['stalled']['multiplier']} times the typical days in stage); "
+           f"expected close in the last {cfg['flags']['late_weeks']} weeks while still before Proposal. "
+           f"Owner-record flag: the owner has {cfg['flags']['owner_record_min_deals']} or more deals in the category on record and a rate below {p0(cfg['flags']['owner_record_below_team_share'])} of the team's. "
+           "It sits on every deal of that owner from the first week, so it is kept apart from the deal-level flags.", "",
+           "### What kind of miss", "",
+           table(["Outcome of a forecast deal", "Deals", "Euros"], [["Won in the quarter", m["won"]["deals"], eur(m["won"]["eur"])]] + rows_miss), "",
+           f"{m['slipped']} deals slipped out of the quarter and only {m['slipped_later_won']} of them later won. Most deals that miss are lost, not delayed: "
+           "a slip is usually a deal that is going away, not a deal that is late. Wording that treats a miss as a slip overstates the case.", "",
+           f"### Precision, recall and lift at a lead of {lead} weeks or more", "",
+           "Precision = share of flagged deals that hit the outcome. Recall = share of all deals with the outcome that were flagged. Base rate = share of all deals in scope with the outcome. "
+           "Lift = precision / base rate; a lift above 1 means above the base rate. Rows resting on fewer flagged deals than the small-sample threshold are marked.", ""]
+    for scope, title in (("all", "All forecast deals"), ("commit", "Commit deals only")):
+        rows = []
+        for key, label in (("deal", "Deal-level flags"), ("owner", "Owner-record flag"), ("any", "Any flag")):
+            for tgt, tname in names.items():
+                rows.append(_ew_row(f"{label}: {tname.lower()}", T[(scope, key, tgt)], small))
+        if scope == "all":
+            for tgt, tname in names.items():
+                rows.append(_ew_row(f"Naive, flag every Best Case deal: {tname.lower()}", ew["naive"][tgt], small))
+        out += [f"**{title}**", "", table(["Flags and outcome", "Hits of flagged", "Precision", "Hits of all with the outcome", "Recall", "Deals with the outcome (base)", "Base rate", "Lift"], rows), ""]
+    out += ["By deal-level flag alone (all forecast deals, outcome: missed the quarter):", "",
+            table(["Flag", "Hits of flagged", "Precision", "Hits of all misses", "Recall", "Deals with the outcome (base)", "Base rate", "Lift"],
+                  [_ew_row({"rep_record": "owner record"}.get(f, f), ew["per_flag"][f], small) for f in ("pushed", "stalled", "late_early_stage", "rep_record")]), "",
+            "The stalled multiplier was picked after reading the answer key, and on closed deals, so the stalled row is in-sample for the deals it was tuned on. See the footnote in the README.", "",
+            "![Early warning](charts/early_warning.png)", "",
+            "### Weeks of warning before the date moved", "",
+            f"Of the deals whose expected close date was later moved out of the quarter, how many carried a deal-level flag at least {lead} weeks before quarter end:", "",
+            table(["Measure", "Deals", "Euros"],
+                  [["Date later moved out of the quarter", ew["warning"]["moved"], eur(ew["warning"]["eur"])],
+                   [f"Carried a deal-level flag {lead} or more weeks before quarter end", ew["warning"]["caught"], eur(ew["warning"]["eur_caught"])],
+                   ["Share", p0(ew["warning"]["share"]), p0(ew["warning"]["eur_share"])]]), "",
+            (f"Where a flag came, it came a median of {ew['warning']['median_weeks']:.0f} weeks before the date moved." if ew["warning"]["median_weeks"] is not None else ""), "",
+            "### What this does and does not show", "",
+            "- " + warning_sentence(R),
+            f"- Most deals that miss the quarter are lost ({m['classes']['lost_in_quarter']['deals']} in the quarter, {m['classes']['slipped_lost']['deals']} lost later), not delayed. Flags do not predict slipping: "
+            f"lift on 'slipped out of the quarter' is {T[('all', 'deal', 'slipped')]['lift']:.2f} for deal-level flags, against {T[('all', 'deal', 'lost_in_quarter')]['lift']:.2f} on 'lost in the quarter'.",
+            "- Flagging every Best Case deal catches more misses (higher recall) and is less precise. The flags are for ranking the Commit list, not for finding misses.",
+            "- Three quarters, one synthetic data set. Treat the figures as a check that the method works as designed, not as a benchmark.", ""]
+    return out
 # ---------------------------------------------------------------- review pack
 def review_pack(R, charts_dir):
     """REVIEW_PACK.md text (and its charts)."""
@@ -353,12 +382,16 @@ def review_pack(R, charts_dir):
          f"At the team's record, {p0(ta['team']['rate'])} of Commit deals close in the quarter they are committed in.", "",
          f"Team coverage is not meaningful this week because the quota is already met. Open pipeline due this quarter is {eur(sum(d['amount'] for d in rv['due']))} "
          f"across all categories. Per-rep coverage is in the table below.", "",
-         "## Deals to inspect this week", "",
-         f"{len(rv['inspect'])} Commit or Best Case deals due this quarter carry at least one flag. The list below is the {min(cfg['review']['deals_to_inspect'], len(rv['inspect']))} "
-         "with the most EUR resting on them (amount times the team weight), which is the order to take them in the review.", "",
-         table(["Deal", "Owner", "Stage", "Category", "Amount", "Expected close", "Why"],
-               [[d["deal_id"], d["owner"], d["stage"], d["category"], eur(d["amount"]), str(d["expected_close"]), "; ".join(d["reasons"])] for d in rv["inspect"][:cfg["review"]["deals_to_inspect"]]]), "",
-         "Ask for each: is the date real, who is the next step with, and does the category still hold? Outcomes to write back: confirmed, date moved with a reason, category lowered, or closed out.", "",
+         "## Commit deals to inspect this week", "",
+         f"{len(rv['inspect'])} Commit deals due this quarter carry at least one flag. The list shows the {min(cfg['review']['deals_to_inspect'], len(rv['inspect']))} "
+         "with the most weighted euros (amount times the team's Commit weight at this horizon), which is the order to take them in. "
+         "Deal-level flags and the owner's record are separate columns, because the owner's record is on all of that owner's deals from the first week.", "",
+         table(["Deal", "Owner", "Stage", "Amount", "Weighted EUR (ranking value)", "Expected close", "Deal-level flags", "Owner record: Commit closed in the quarter"],
+               [[d["deal_id"], d["owner"], d["stage"], eur(d["amount"]), eur(d["weighted"]),
+                 f"{d['expected_close']}" + (f", overdue by {d['overdue_days']} days" if d["overdue_days"] else ""),
+                 "; ".join(d["reasons"]) or "none", d["owner_record"] + (" (flagged)" if d["owner_flag"] else "")] for d in rv["inspect"][:cfg["review"]["deals_to_inspect"]]]), "",
+         "The flags rank loss risk within Commit. They do not tell a deal that will slip from one that will not. "
+         + warning_sentence(R) + " Ask for each deal: is the date real, who is the next step with, and does the category still hold?", "",
          "## Rep notes", "",
          "Track record = deals that were ever in the category during a finished quarter and closed won in that quarter (since 2025-12).", "",
          "![Commit track record by rep](charts/commit_by_rep.png)", "",
