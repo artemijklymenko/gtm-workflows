@@ -35,11 +35,13 @@ brief_limits:
   max_sentences: 6
   hype_words: [amazing, incredible, revolutionary, game-changing, best-in-class, world-class, cutting-edge, unparalleled, groundbreaking, perfect]
   banned_patterns:
-    contact: ['[\w.+-]+@[\w-]+\.[\w.]+', '\+?\d[\d\s().-]{8,}\d']
+    contact: ['[\w.+-]+@[\w-]+\.[\w.]+', '(?:\+?\d[\s().-]?){9,}']
     news: ['\brecently (announced|launched|raised|acquired|opened|won)\b', '\bin the news\b', '\bpress release\b', '\bannounced\b', '\bfunding round\b', '\braised\b']
     competitor: ['\b(switching|moving|leaving) (from|away)\b', '\bunhappy with\b', '\bdissatisfied\b']
     financial: ['\brevenue of\b', '\bannual revenue\b', '\bvaluation\b', '\bprofit\b']
   max_retries: 1
+  allowed_words: [Nethbrook, CRM, SDR, AE, Tier, Who, What, How, When, Where, Which]   # capitalised words that need no source
+  max_headline_words: 15
 
 review:
   reviewers: [mina.okafor, tomas.brandt, elena.marchetti, ingrid.solheim]
