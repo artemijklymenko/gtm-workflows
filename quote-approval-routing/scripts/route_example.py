@@ -30,7 +30,8 @@ def print_result(quote, result, policy):
     print(f"  Annual net value     {numbers['annual_net']:>12,.2f} {policy['currency']}")
     print(f"  Effective discount   {numbers['effective_discount_pct']:>12.2f} %")
     print(f"  Band                 {numbers['band']:>12}")
-    print(f"  Term                 {numbers['term_months']:>5} months ({numbers['term_type']})")
+    unit = "month" if numbers["term_months"] == 1 else "months"
+    print(f"  Term                 {numbers['term_months']:>5} {unit} ({numbers['term_type']})")
     print(f"  Payment terms        {'Net ' + str(numbers['payment_terms_days']):>12}")
     print("What each rule said on its own:")
     for rule, approver in result["rule_results"].items():

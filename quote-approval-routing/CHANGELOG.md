@@ -108,7 +108,7 @@ What changed (all in `routing/engine.py`, plus the tests that assert reason text
   `unroutable`.
 - Renamed `exact` to `to_decimal` and `stopped` to `result_before_rules`, at every call site.
 
-Engine size: 262 lines before, 275 after (the new helper, its error message and the extra comments).
+Engine size: 262 lines before, 277 after (the new helper, its error message and the extra comments).
 
 Before: 195 tests passed. After: 197 passed (one new test for the band helper, one for the percentage display). Exhaustive check: 65,772 quotes, 0 mismatches
 before and after (the oracle does not compare reason text, so this confirms the numbers, outcomes and approvers
@@ -145,3 +145,14 @@ root `README.md` now describes the repo and lists the one build on this branch w
 number in the README comes from the runs recorded above: 199 tests, 65,772 generated quotes, 0 mismatches,
 56 generated HubSpot properties, and the breakage proof re-run on the final code (6 tests fail, 11,794
 mismatches). The proof against the pre-review suite: 164 tests pass.
+
+## C. Docs consistency pass
+
+Documentation only, plus one cosmetic print fix. Engine behaviour is unchanged.
+
+- `README.md`, `DESIGN.md`: mermaid labels with parentheses, colons or commas are now in double quotes (README nodes B and C, edge labels with commas; DESIGN node H and one edge label). The diagrams are otherwise unchanged.
+- `hubspot/BUILD_LOG.md`: dated note at the end with the current counts (56 properties, 9 examples, 13 formula tests, 63,954 representable quotes). The old entry is kept as written.
+- `DESIGN.md`: sections 2, 3 and 4 now say what is built (offline) and what is planned (workflow, compare script, test quotes in the CRM). The design itself is unchanged. The blank-input question is first in section 6.
+- `hubspot/NOTES.md`: the blank-input assumption is now item 1 and marked as the first thing to verify, with what would change if blanks blank the result.
+- `CHANGELOG.md`: engine size corrected to 277 lines (was 275).
+- `scripts/route_example.py`: prints "1 month" for a one-month term (was "1 months").

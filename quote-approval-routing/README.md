@@ -16,13 +16,13 @@ Every company, price and policy here is fictional.
 
 ```mermaid
 flowchart TD
-  A[Rep builds quote] --> B[Line and quote fields calculate<br/>(HubSpot calculated fields)]
-  B --> C[One field is set: Required approver]
+  A[Rep builds quote] --> B["Line and quote fields calculate<br/>(HubSpot calculated fields)"]
+  B --> C["One field is set: Required approver"]
   C --> D{What does it say?}
   D -->|none| E[Auto-approved]
-  D -->|Sales Manager, VP Sales or Finance| F[Approval request goes to that approver]
+  D -->|"Sales Manager, VP Sales or Finance"| F[Approval request goes to that approver]
   D -->|fix and resubmit| G[Back to the rep with what to fix]
-  D -->|deal desk, or blank| H[Deal desk decides]
+  D -->|"deal desk, or blank"| H[Deal desk decides]
   F --> I[Approver decides]
   H --> I
   E --> J[Rep is told the outcome]

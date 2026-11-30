@@ -18,7 +18,7 @@ flowchart TD
   D --> E[Rep sets Internal quote status to Pending approval]
   E --> F{Workflow reads Required approver}
   F -->|none| G[Auto-approve]
-  F -->|Sales Manager, VP Sales or Finance| H[Add approval step, then start approval flow]
+  F -->|"Sales Manager, VP Sales or Finance"| H["Add approval step, then start approval flow"]
   F -->|fix and resubmit| I[Back to rep with the message]
   F -->|deal desk| J[Deal desk review]
   F -->|blank or anything else| J
@@ -29,31 +29,35 @@ flowchart TD
   I --> L
 ```
 
-The workflow is the one HubSpot generates for quote approvals. It only branches on `nb_required_approver`.
+Planned, not built: this whole workflow. No workflow exists in HubSpot yet. The design is that it is the one HubSpot generates for quote approvals and only branches on `nb_required_approver`.
 
 ## 3. Decisions and why
 
-- **Native HubSpot fields.** Calculated properties on line items, rollups onto the quote, calculated quote properties. A CRM admin can read and fix fields. Code hidden in a workflow is harder to maintain.
-- **One field drives the workflow.** `nb_required_approver` holds one of: none, sales_manager, vp_sales, finance, fix_and_resubmit, deal_desk. `nb_route_outcome` holds the engine's outcome name. A policy change changes field formulas, never the workflow.
-- **Formulas are generated from the YAML.** A script writes every formula. Thresholds are not typed by hand. Changing a number means editing the YAML and re-running the script. Changing the structure (a new band or check) also means changing code. A test fails if the generated formulas are out of date.
-- **The Python engine is the reference.** Every test quote in HubSpot is also run through the engine from the same raw values. The two answers are compared field by field.
-- **Fail closed.** Any unknown, blank or unreadable input routes to deal desk. A blank `nb_required_approver` never auto-approves. The workflow's default branch is deal desk.
-- **Highest approver wins.** Each rule names an approver. The quote goes to the highest one. Per-rule result fields show a human why.
-- **Quote totals are not trusted.** HubSpot totals can include fees and taxes. The maths uses stored list price, unit price, quantity, discount and billing frequency from each line.
+Each item says what exists in the repo today and what is planned.
+
+- **Native HubSpot fields.** Calculated properties on line items, rollups onto the quote, calculated quote properties. A CRM admin can read and fix fields. Code hidden in a workflow is harder to maintain. Built: the property definitions (56) in `hubspot/generated/property_definitions.json`. Planned: creating them in HubSpot.
+- **One field drives the workflow.** `nb_required_approver` holds one of: none, sales_manager, vp_sales, finance, fix_and_resubmit, deal_desk. `nb_route_outcome` holds the engine's outcome name. A policy change changes field formulas, never the workflow. Built: both fields are defined and tested in the offline simulator. Planned: the workflow that reads them.
+- **Formulas are generated from the YAML.** A script writes every formula. Thresholds are not typed by hand. Changing a number means editing the YAML and re-running the script. Changing the structure (a new band or check) also means changing code. A test fails if the generated formulas are out of date. Built and tested.
+- **The Python engine is the reference.** Built: the simulator runs the generated formulas and a test compares them with the engine on the examples, a slice of the grid and every rule edge. Planned: running each test quote in HubSpot from the same raw values and comparing the two answers field by field. No compare script and no test quotes exist in HubSpot yet.
+- **Fail closed.** Any unknown, blank or unreadable input routes to deal desk. A blank `nb_required_approver` never auto-approves. Built: the formulas and a test for blank inputs, in the simulator only. This relies on a blank counting as false in a condition, which is not verified in HubSpot (see section 6). Planned: the workflow's default branch is deal desk.
+- **Highest approver wins.** Each rule names an approver. The quote goes to the highest one. Per-rule result fields show a human why. Built in the engine and the formulas.
+- **Quote totals are not trusted.** HubSpot totals can include fees and taxes. The maths uses stored list price, unit price, quantity, discount and billing frequency from each line. Built in the engine and the formulas.
 
 ## 4. What breaks first, and the guard
 
-| Risk | Guard or check |
-| --- | --- |
-| Calculated fields lag when the rep submits | Compare script polls and reports fill time. Workflow waits, then re-checks that `nb_route_outcome` is not blank. |
-| Rep edits a line's unit price | List price is stored apart on the line (`nb_list_unit_price`). Lower price counts as discount. |
-| Quote-level discount or fees hide in totals | Totals are never used. A quote-level discount sends the quote back to the rep. |
-| Rounding differs at exact thresholds | Test quotes sit on each edge. Compare checks the rounded list, net and discount. Exact-half case is open. |
-| Policy drifts between YAML and HubSpot | Generated formulas plus a test that fails when stale. |
-| Lines with mixed terms | Mixed terms route to deal desk. A test quote covers it. |
-| Payment terms missing | Routes to fix and resubmit. A test quote covers it. |
-| Quote made outside the quote tool, totals blank | Blank inputs route to deal desk. Run-time check: outcome field must not be blank. |
-| Field is renamed or deleted in the portal | Compare run reads each field and fails on a missing one. |
+Status: Built means it exists in the repo and is tested offline. Planned means it is not built yet.
+
+| Risk | Guard or check | Status |
+| --- | --- | --- |
+| Calculated fields lag when the rep submits | A compare script polls and reports fill time. The workflow waits, then re-checks that `nb_route_outcome` is not blank. | Planned. No compare script or workflow exists. |
+| Rep edits a line's unit price | List price is stored apart on the line (`nb_list_unit_price`). Lower price counts as discount. | Built (engine and formulas). |
+| Quote-level discount or fees hide in totals | Totals are never used. A quote-level discount sends the quote back to the rep. | Built (engine and formulas). |
+| Rounding differs at exact thresholds | Test quotes sit on each edge in the offline tests. In HubSpot, the compare would check the rounded list, net and discount. Exact-half case is open. | Edge tests built. HubSpot compare planned. |
+| Policy drifts between YAML and HubSpot | Generated formulas plus a test that fails when stale. | Built for the generated file. Drift inside HubSpot is not checked yet. |
+| Lines with mixed terms | Mixed terms route to deal desk. | Built. Covered by the engine tests. A test quote in HubSpot is planned. |
+| Payment terms missing | Routes to fix and resubmit. | Built. Covered by the engine tests. A test quote in HubSpot is planned. |
+| Quote made outside the quote tool, totals blank | Blank inputs route to deal desk. The workflow also checks that the outcome field is not blank. | Formulas built (simulator only). Workflow check planned. |
+| Field is renamed or deleted in the portal | The compare run reads each field and fails on a missing one. | Planned. No compare script exists. |
 
 ## 5. What was cut and why
 
@@ -63,6 +67,7 @@ The workflow is the one HubSpot generates for quote approvals. It only branches 
 
 ## 6. Open questions (not yet verified)
 
+- First thing to verify in a live run: does a blank input count as false in a condition? The fail-closed formulas rely on it (the `else` branch runs). The same HubSpot docs say a blank number input can blank a whole equation (hubspot/NOTES.md). If blanks do blank the result, the formulas must wrap each input so a blank becomes an explicit value, and the workflow must treat a blank `nb_required_approver` as deal desk.
 - Can a custom calculated quote property be used in a branch of HubSpot's generated approval workflow?
 - Can rollup properties be created through the API, or only in the UI?
 - How does HubSpot round an exact half (for example 10.005)? Does it match halves up?

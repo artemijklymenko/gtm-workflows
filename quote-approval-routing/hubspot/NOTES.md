@@ -40,7 +40,9 @@ Source: https://knowledge.hubspot.com/properties/create-calculation-properties
 
 ## Assumptions the generated formulas make (to verify with the live API)
 
-1. The API grammar accepts `round_nearest(x, 2)`, `round_down(x, 0)` and `is_present(x)`. If not, rounding needs another form.
-2. In a condition, a blank value counts as false (the `else` branch runs). The offline simulator assumes this.
+Verify first: item 1 below. It decides whether the fail-closed behaviour holds at all.
+
+1. In a condition, a blank value counts as false (the `else` branch runs). The offline simulator assumes this. The notes above also say a blank number input can blank a whole equation. The two statements conflict until tested. If blanks do blank the result, wrap each input so a blank becomes an explicit value, and treat a blank Required approver (`nb_required_approver`) as deal desk in the workflow.
+2. The API grammar accepts `round_nearest(x, 2)`, `round_down(x, 0)` and `is_present(x)`. If not, rounding needs another form.
 3. Quotes and line items accept calculation properties.
 4. HubSpot's `round_nearest` rounds halves up. HubSpot works in floating point, so an exact half such as 10.005 may land on either side. The Python engine uses exact decimals.

@@ -23,3 +23,14 @@ One entry per change: what changed, what the run showed, what came next. Failure
   2. A deliberate bug (`<= 10` changed to `< 10` in the discount formula) is not caught by the thin random slice but is caught by the edge test. So both tests stay.
 - Not proven: that HubSpot accepts this syntax, that quotes and line items accept calculated properties, that rollups can be created through the API, and how HubSpot rounds an exact half (it works in floating point; the engine uses exact decimals). These need the live account.
 - Not done: steps 1 (discover), 3 (create properties), 4 (seed data), 5 (compare). No `step_*.py` or `compare.py` was written, because untested code against a live API that I could not reach would be guesses. To resume: add the `HUBSPOT_TOKEN` secret, put `ping` in `run_request.yaml`, push.
+
+## Note, 2026-11-30: numbers above are stale
+
+The Step 2 entry gives the numbers as they were when it was written. They changed after the review fixes (see CHANGELOG.md, sections A1 to A5). Current numbers, counted on this branch:
+
+- Property definitions: 56 (entries in `generated/property_definitions.json`), not 50.
+- Example quotes: 9 files in `examples/quotes`, not 8.
+- Tests in `tests/test_hubspot_formulas.py`: 13, not 12.
+- Representable quotes in the full exhaustive grid: 63,954, not 60,630. No script reports this number. It was counted by filtering the 65,772-quote grid with the `representable` function in `tests/test_hubspot_formulas.py`. The same figure is in CHANGELOG.md, section A3.
+
+Nothing was created in HubSpot after this entry. The live build is still not done.
