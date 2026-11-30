@@ -130,6 +130,7 @@ def _appendix(R, rv, current=False):
 def example_pack(R, rv, wh, charts_dir):
     """Worked example: a past Monday, produced as it would have been that day, then a separate hindsight section."""
     cfg = R["cfg"]
+    cfg = R["cfg"]
     from .reports import warning_sentence
     raw, chal = rv["forecasts"]["raw_commit"], rv["forecasts"]["team_all"]
     quota = R["quota"]
@@ -157,7 +158,7 @@ def example_pack(R, rv, wh, charts_dir):
                  (("weighting", "Weighting of counted deals"), ("ignored", "Categories not counted"), ("pull_in", "Pull-ins"), ("new", "Created and closed in the quarter"))]), "",
           ("The challenge figure landed close to the final number, but two errors of similar size cancelled: weighting of dated deals ran high by "
            f"{eur(wh['decs']['team_all']['parts']['weighting'])} while pull-ins ran {eur(-wh['decs']['team_all']['parts']['pull_in'])} below. Treat a close hit like this one as luck, not as proof."
-           if abs(wh["decs"]["team_all"]["error"]) < 0.05 * actual and abs(wh["decs"]["team_all"]["parts"]["pull_in"]) > 0.05 * actual else ""), "",
+           if abs(wh["decs"]["team_all"]["error"]) < cfg["review"]["close_hit_share"] * actual and abs(wh["decs"]["team_all"]["parts"]["pull_in"]) > cfg["review"]["close_hit_share"] * actual else ""), "",
           "### The flagged Commit deals", "",
           table(["Deal", "Owner", "Amount", "Expected close on the day", "Deal-level flags", "Outcome"],
                 [[d["deal_id"], d["owner"], eur(d["amount"]), str(d["expected_close"]), "; ".join(d["reasons"]) or "none", d["outcome"]] for d in wh["inspect"][:cfg["review"]["deals_to_inspect"]]]), "",
@@ -168,11 +169,12 @@ def example_pack(R, rv, wh, charts_dir):
 
 def failure_example(R, rv, wh):
     """Short example of the weighted figure far too low, with the decomposition for that Monday."""
+    cfg = R["cfg"]
     raw, chal = rv["forecasts"]["raw_commit"], rv["forecasts"]["team_all"]
     actual, d = wh["actual"], wh["decs"]["team_all"]
     q = _qlabel(rv["quarter"])
     lw = wh["late_wins"]
-    top = wh["pulled"][:6]
+    top = wh["pulled"][:cfg["review"]["pull_in_list"]]
     L = [f"# Where the weighted figure failed: {q}, as of Monday {rv['as_of']} ({rv['weeks']} weeks to quarter end)", "",
          "A short example from synthetic Nethbrook data, picked after looking at all thirteen Mondays of the quarter as the one with the largest shortfall of the challenge figure "
          f"(selection after the fact, on purpose: the point is to show the failure). The figures before the final section are what the pack showed on {rv['as_of']}.", "",

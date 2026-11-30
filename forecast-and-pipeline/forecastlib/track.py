@@ -24,7 +24,7 @@ def build_observations(data, as_of_date, categories, buckets):
     """
     rank = {c: i for i, c in enumerate(categories)}
     finished = set(finished_quarters(data, as_of_date))
-    best = {}      # (deal, quarter, bucket) -> best category
+    best, seen_amount = {}, {}      # (deal, quarter, bucket) -> best category, and the snapshot amount when it was set
     for snap_date in data.snapshot_dates:
         quarter = quarter_of(snap_date)
         if quarter not in finished:
@@ -35,9 +35,9 @@ def build_observations(data, as_of_date, categories, buckets):
                 continue
             for key in ((deal_id, quarter, b), (deal_id, quarter, None)):
                 if key not in best or rank[row["category"]] < rank[best[key]]:
-                    best[key] = row["category"]
+                    best[key], seen_amount[key] = row["category"], row["amount"]
     return [{"deal_id": d, "quarter": q, "bucket": b, "category": c, "owner": data.deals[d]["owner"],
-             "amount": data.deals[d]["amount"], "won": won_in_quarter(data.deals[d], q)}
+             "amount": seen_amount[(d, q, b)], "won": won_in_quarter(data.deals[d], q)}
             for (d, q, b), c in best.items()]
 
 

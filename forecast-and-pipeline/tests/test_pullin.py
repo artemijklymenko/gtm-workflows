@@ -72,3 +72,24 @@ def test_concentration_and_bias_note():
     n = bias_note(rows, 5, date(2026, 8, 24))          # Q3 not finished on 24 Aug: only Q1 and Q2 count
     assert n["n"] == 2 and n["low_quarters"] == 1 and n["mean"] == pytest.approx(-0.025)
     assert n["pull_in_part"] == pytest.approx(-0.065)
+
+
+def test_pull_in_rates_use_only_finished_quarters():
+    from forecastlib.pullin import pull_in_rates
+    # Q1 is finished at AS_OF. Two open deals dated after Q1 on the Q1 Monday; one closes inside Q1 after that Monday.
+    # The same pattern in Q2 (not finished at AS_OF) must not count.
+    q1, q2 = date(2026, 1, 12), date(2026, 5, 4)
+    deals = {"p": deal("p", outcome="won", closed_ts=ts("2026-02-20T10:00")),
+             "q": deal("q", outcome="lost", closed_ts=ts("2026-05-30T10:00")),
+             "r": deal("r", outcome="won", closed_ts=ts("2026-06-20T10:00")),
+             "s": deal("s", outcome="open")}
+    snaps = {q1: {"p": snap_row(expected=date(2026, 4, 20)), "q": snap_row(expected=date(2026, 4, 20))},
+             q2: {"r": snap_row(expected=date(2026, 7, 20)), "s": snap_row(expected=date(2026, 7, 20))}}
+    data = make_data(deals=deals, snapshots=snaps)
+    out = pull_in_rates(data, date(2026, 4, 6), [[13, 9], [8, 1]])
+    assert out["quarters"] == [(2026, 1)]
+    assert out["bucket"][0] == {"rate": 0.5, "obs": 2, "pulled": 1, "deals": 1, "eur": 1000}
+    assert out["bucket"][1]["obs"] == 0 and out["bucket"][1]["rate"] == 0.0        # the Q2 rows are not used
+    # a later date adds Q2 to the finished quarters and the rate changes: the quarter enters only once it is over
+    later = pull_in_rates(data, date(2026, 7, 6), [[13, 9], [8, 1]])
+    assert later["quarters"] == [(2026, 1), (2026, 2)] and later["bucket"][0]["obs"] == 4 and later["bucket"][0]["pulled"] == 2

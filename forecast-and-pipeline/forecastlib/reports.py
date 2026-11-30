@@ -49,14 +49,14 @@ def backtest_report(R, charts_dir):
     bt, ew, cfg = R["backtest"], R["warning"], R["cfg"]
     main = MAIN_METHODS
     all_ = bt["all"]
-    under = [w for w in range(1, 14) if all(all_[m]["by_week"][v]["mape"] < 0.15 for m in main for v in range(1, w + 1))]
+    under = [w for w in range(1, 14) if all(all_[m]["by_week"][v]["mape"] < cfg["review"]["mape_target"] for m in main for v in range(1, w + 1))]
     by_week = {m: {w: v["mape"] for w, v in all_[m]["by_week"].items()} for m in main}
     comp_series = {m: mean_parts(bt["components"], m) for m in ("team_cb", "team_all", "team_all_pullin")}
     charts.bias_components_chart(comp_series, f"{charts_dir}/bias_by_component.png",
                                  f"Method 3 runs {-mean_parts(bt['components'], 'team_all')['total'] * 100:.1f} points low; pull-ins alone are {-mean_parts(bt['components'], 'team_all')['pull_in'] * 100:.1f} points",
                                  {"team_cb": "2. Commit + Best Case", "team_all": "3. Incl. Pipeline", "team_all_pullin": "4. Incl. Pipeline + pull-in term"})
     charts.backtest_error_chart(by_week, f"{charts_dir}/backtest_error_by_week.png",
-                                f"Error is under 15% for all three methods only within {max(under) if under else 0} weeks of quarter end")
+                                f"Error is under {p0(cfg['review']['mape_target'])} for all three methods only within {max(under) if under else 0} weeks of quarter end")
     q_names = [qname(q) for q in cfg["_quarters"]]
     sv = R["sensitivity"]
     sens_notes = []

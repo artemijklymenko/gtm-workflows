@@ -86,3 +86,14 @@ def test_loader_reads_tiny_csvs(tmp_path):
     assert data.snapshot_dates == [date(2026, 1, 5), date(2026, 1, 12)]
     assert list(data.snapshots[date(2026, 1, 12)]) == ["D2"]
     assert data.snapshots[date(2026, 1, 12)]["D2"]["category"] == "Commit"
+
+
+def test_weeks_to_go_buckets_for_every_monday_of_a_quarter():
+    # Q2 2026 Mondays from 6 April: 13 weeks to go down to 1.
+    mondays = [date(2026, 4, 6) + __import__("datetime").timedelta(days=7 * i) for i in range(13)]
+    weeks = [q.weeks_to_quarter_end(m) for m in mondays]
+    assert weeks == list(range(13, 0, -1))
+    buckets = [[13, 9], [8, 5], [4, 1]]
+    assert [q.bucket_for(w, buckets) for w in weeks] == [0] * 5 + [1] * 4 + [2] * 4
+    fine = [[13, 9], [8, 5], [4, 4], [3, 3], [2, 2], [1, 1]]
+    assert [q.bucket_for(w, fine) for w in (9, 8, 5, 4, 3, 2, 1)] == [0, 1, 1, 2, 3, 4, 5]

@@ -16,11 +16,11 @@ def fixture():
     q1 = (date(2026, 1, 5), date(2026, 2, 9), date(2026, 3, 30))     # 13, 8, 1 weeks to go
     inq = date(2026, 3, 20)
     snaps = {
-        q1[0]: {"a": snap_row(category="Commit", expected=inq), "b": snap_row(category="Best Case", expected=inq),
+        q1[0]: {"a": snap_row(category="Commit", expected=inq, amount=100), "b": snap_row(category="Best Case", expected=inq, amount=300),
                 "c": snap_row(category="Commit", expected=date(2026, 5, 1))},
-        q1[1]: {"a": snap_row(category="Commit", expected=inq), "b": snap_row(category="Best Case", expected=inq),
+        q1[1]: {"a": snap_row(category="Commit", expected=inq, amount=100), "b": snap_row(category="Best Case", expected=inq, amount=300),
                 "d": snap_row(category="Best Case", expected=inq)},
-        q1[2]: {"b": snap_row(category="Commit", expected=inq), "d": snap_row(category="Best Case", expected=inq)},
+        q1[2]: {"b": snap_row(category="Commit", expected=inq, amount=300), "d": snap_row(category="Best Case", expected=inq)},
         date(2026, 4, 6): {"b": snap_row(category="Commit", expected=date(2026, 4, 20))},
     }
     deals = {"a": deal("a", owner="R04", outcome="won", closed_ts=ts("2026-03-10T10:00"), amount=100),
@@ -84,6 +84,13 @@ def test_owner_records_are_plain_counts():
 def test_shrink():
     assert shrink(0, 0, 0.8, 10) == 0.8
     assert shrink(10, 10, 0.0, 10) == 0.5
+
+
+def test_observation_amount_is_the_snapshot_amount_not_the_final_deal_amount():
+    data = fixture()
+    data.deals["a"]["amount"] = 99999                       # changed after the quarter: must not enter the observation
+    obs = [o for o in build_observations(data, AS_OF, CATS, BUCKETS) if o["deal_id"] == "a" and o["bucket"] is None]
+    assert obs[0]["amount"] == 100
 
 
 def test_commit_accuracy_by_rep_and_euro():

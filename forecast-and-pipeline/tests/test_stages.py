@@ -76,3 +76,15 @@ def test_stalled_detection_hand_computed():
 def test_stage_summary():
     s = stage_summary(completed_stays(fixture(), CUT, OPEN))["Qualified"]
     assert s["forward_n"] == 3 and s["forward_median"] == 20 and s["lost_n"] == 1 and s["lost_median"] == 100
+
+
+def test_typical_time_is_the_median_not_the_mean():
+    # Forward Qualified stays of 5, 6 and 100 days: median 6, mean 37. One long stay must not move the typical.
+    from datetime import timedelta
+    history, deals = {}, {}
+    for name, days in (("a", 5), ("b", 6), ("c", 100)):
+        t0 = ts("2026-01-01T00:00")
+        history[name] = [(t0, None, "Qualified", 1), (t0 + timedelta(days=days), "Qualified", "Proposal", 1)]
+        deals[name] = deal(name)
+    table = typical_table(completed_stays(make_data(deals=deals, history=history), CUT, OPEN))
+    assert table[("Qualified", None, None)] == (6, 3)

@@ -152,3 +152,15 @@ After:
 - Wording: the key was in the repository throughout; the first analysis was written without consulting it, which cannot be proven from git history. Replaced in README, DESIGN and `validate.py`; VALIDATION.md regenerated.
 - README sentence "the forecast and the backtest were not changed" corrected: they were changed after an independent review (CHANGELOG 15), not because of the key.
 - DESIGN: "written before any code" qualified; a dated Amendments section lists every later change; the statement on past-dated open deals now matches the code (dated before the quarter began: stale and excluded; dated inside the quarter but past: overdue and counted); superseded bullets are marked.
+
+### 15.8 A no-lookahead test that changes the future
+
+Before: the no-lookahead test cut stage history at the snapshot and overwrote later snapshots. It checked only the expected value, won to date and flags, at three Mondays. Run against a scratch copy in which `completed_stays` counted a stay that ended after the cut-off (`t0 >= cutoff` in place of `t1 >= cutoff`), the old test still passed (5 of 5 passed): it had no teeth for this leak.
+
+After:
+- `tests/test_no_lookahead.py` runs at five Mondays (2026-01-12, 02-16, 05-18, 08-24, 09-28) with two kinds of damage. Mutation: later snapshots, stage-history times and stages after the cut-off, outcomes, amounts and closing times of deals that close later, owner and amount of deals created later, and the present-day fields of open deals are all changed. Removal: everything after the cut-off is deleted. For each, the forecasts for all four methods, the weights, the typical stage times, the stalled rows and the flags must be identical to the undamaged run. 10 cases.
+- Proof of teeth: with the same leak in a scratch copy, 10 of 10 cases fail (the old test: 0 of 5). The scratch copy was not committed.
+- The new test found one real leak: observations used the deal's final amount, so a later amendment of a deal's amount changed the stored observation. Observations now use the amount on the snapshot row that set the category. No report number changed; the euro-weighted Commit rates are descriptive only.
+- Hand-fixture tests added: median against mean for typical stage time (stays of 5, 6 and 100 days give 6, not 37); the pull-in rate uses only finished quarters (a Q2 pattern is ignored on 2026-04-06 and counted on 2026-07-06); weeks-to-go buckets for each of the 13 Mondays of a quarter, in both the coarse and the fine bucket sets; observation amount comes from the snapshot. The early-warning lead window is covered in `tests/test_warning.py` (15.4).
+- Choices moved into `config.yaml` (`review.mape_target`, `review.close_hit_share`, `review.pull_in_list`). Some presentation constants remain in code (for example the two largest deals named in a concentration sentence); the README claim is worded accordingly.
+- 93 tests pass (90 before the hand fixtures).

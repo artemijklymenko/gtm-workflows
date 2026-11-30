@@ -45,6 +45,9 @@ coverage:
   min_remaining_share: 0.2      # coverage is "not meaningful" when remaining quota is under this share of the quarterly quota
 
 review:
+  mape_target: 0.15               # the backtest report asks from which weeks-to-go every method's mean error is under this
+  close_hit_share: 0.05           # a call within this share of the final number counts as a close hit; parts above this share are named as offsetting
+  pull_in_list: 6                 # deals listed under "what happened" in the worked example
   deals_to_inspect: 8
   stalled_closeout_list: 8
 
