@@ -15,7 +15,9 @@ def slot_counts(coverage):
 
 
 def segment_scorecard(analysis, tables, cfg, coverage):
-    """One row per segment with the measures the sunset rule needs, and a status."""
+    """One row per segment with the measures the sunset rule needs, and a status.
+    The win-rate test compares the segment with the rate its own source mix predicts (company rate x source factors),
+    so a segment heavy in cold outbound is not called weak for that reason alone."""
     ev, sun = cfg["evidence"], cfg["sunset"]
     k = analysis["k"]
     closed = analysis["closed"]
@@ -46,8 +48,10 @@ def segment_scorecard(analysis, tables, cfg, coverage):
 
     rows = {}
     for s, info in analysis["segments"].items():
-        a, b = stats.posterior_params(info["wins"], info["closed"], company, k)
-        p_below = 1 - stats.prob_above(a, b, company)
+        seg_deals = [d for d in closed if d["segment_id"] == s]
+        mix_expected = company * sum(analysis["source_factors"][d["source"]] for d in seg_deals) / len(seg_deals)
+        a, b = stats.posterior_params(info["wins"], info["closed"], mix_expected, k)
+        p_below = 1 - stats.prob_above(a, b, mix_expected)
         n_slots = slots.get(s, 0)
         bps = book[s] / n_slots if n_slots else 0.0
         ratio = bps / company_bps if company_bps else 0.0
@@ -69,7 +73,7 @@ def segment_scorecard(analysis, tables, cfg, coverage):
             status = "keep"
         rows[s] = {
             "segment_id": s, "closed": info["closed"], "wins": info["wins"], "win_rate": info["rate"],
-            "p_below_company": p_below, "slots": n_slots, "slot_share": slot_share,
+            "mix_expected_rate": mix_expected, "p_below_company": p_below, "slots": n_slots, "slot_share": slot_share,
             "pipeline": pipe[s], "pipeline_share": pipe_share, "pipeline_ratio": pipe_ratio,
             "pipeline_deals": pipe_n[s], "deal_share": count_share, "deal_count_ratio": count_ratio,
             "pipeline_per_slot": pipe[s] / n_slots if n_slots else 0.0,

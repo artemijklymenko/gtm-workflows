@@ -137,14 +137,14 @@ def tables_md(res):
     L += ["", "Expected wins use the segment rate and the source mix of each deal, so a rep is not credited for working inbound or an easy segment.", ""]
     L += ["## 4. Segment scorecard", ""]
     sc = res["scorecard"]
-    L.append(table(["Segment", "Closed", "Won", "Win rate", "P below company", "Slots", "Deals created (share of slots)",
+    L.append(table(["Segment", "Closed", "Won", "Win rate", "Rate its source mix predicts", "P below that", "Slots", "Deals created (share of slots)",
                     "Bookings", "Bookings per slot", "vs company", "Expansion bookings", "Open pipeline", "Status"],
-                   [[res["seg_names"][s], r["closed"], r["wins"], pct(r["win_rate"]), pct(r["p_below_company"], 0), r["slots"],
+                   [[res["seg_names"][s], r["closed"], r["wins"], pct(r["win_rate"]), pct(r["mix_expected_rate"]), pct(r["p_below_company"], 0), r["slots"],
                      f"{r['pipeline_deals']} ({r['deal_count_ratio']:.2f}x)", eur(r["bookings"]), eur(r["bookings_per_slot"]),
                      pct(r["bookings_ratio"], 0), eur(r["expansion_bookings"]), eur(r["open_pipeline"]), r["status"]]
                     for s, r in sorted(sc.items(), key=lambda kv: kv[1]["bookings_ratio"])]))
     L += ["", f"Company bookings per slot: {eur(next(iter(sc.values()))['company_bookings_per_slot'])}. "
-          f"A segment is a sunset candidate only if P below company is at least {pct(cfg['sunset']['win_rate_probability'], 0)} "
+          f"A segment is a sunset candidate only if the probability of being below the rate its source mix predicts is at least {pct(cfg['sunset']['win_rate_probability'], 0)} "
           f"and bookings per slot are under {pct(cfg['sunset']['bookings_per_slot_ratio'], 0)} of the company figure. "
           f"Starved means a share of deals created under {cfg['sunset']['starved_pipeline_share_ratio']:.2f} times its share of slots, with a win rate that is not low.", ""]
     for s, alts in res["alternatives"].items():
@@ -268,7 +268,7 @@ def memo_md(res):
         red = alts["Reduce to 2 AEs (the minimum for a kept segment)"]
         full = alts["Full sunset"]
         L.append(f"{n}. **Cut {res['seg_names'][s]} back, do not close it yet.** {r['wins']} win in {r['closed']} closed deals "
-                 f"({pct(r['win_rate'])} against {pct(a['company_rate'])} for the company, {pct(r['p_below_company'], 0)} probability of being below), "
+                 f"({pct(r['win_rate'])} against {pct(r['mix_expected_rate'])} that its source mix predicts and {pct(a['company_rate'])} for the company, {pct(r['p_below_company'], 0)} probability of being below the predicted rate), "
                  f"and {pct(r['bookings_ratio'], 0)} of company bookings per slot. Reduce from {r['slots']} AEs to 2 (forgoes about {approx(red['bookings_forgone'])} of observed bookings) and pause SDR outbound. "
                  f"A full sunset would forgo about {approx(full['bookings_forgone'])} and wind down about {approx(full['open_pipeline_to_wind_down'])} of open pipeline. Re-check after one more quarter.")
         n += 1
@@ -303,7 +303,7 @@ def memo_md(res):
           f"The Healthcare Mid-Market finding is different in kind: it rests on a whole segment ({sc['HC_MM']['closed'] if 'HC_MM' in sc else ''} deals), not one rep, "
           "and it shows on win rate, bookings and share of deals created.", "",
           "![Scorecard](charts/segment_scorecard.png)", "",
-          f"Logistics Enterprise has a low win rate too ({sc['LOG_ENT']['wins']} of {sc['LOG_ENT']['closed']}) but books {pct(sc['LOG_ENT']['bookings_ratio'], 0)} of the company figure per slot, "
+          f"Logistics Enterprise has a low win rate too ({sc['LOG_ENT']['wins']} of {sc['LOG_ENT']['closed']}, against {pct(sc['LOG_ENT']['mix_expected_rate'])} that its cold-outbound-heavy mix predicts) and books {pct(sc['LOG_ENT']['bookings_ratio'], 0)} of the company figure per slot, "
           "because deals are large. It stays on watch, not on the cut list. Field Services SMB and Retail Mid-Market book little per slot but win at or near the company rate; "
           "they are small-deal or pipeline questions, not coverage questions.", ""]
     L += ["## Risks", "",

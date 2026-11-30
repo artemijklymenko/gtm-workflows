@@ -104,16 +104,16 @@ Expected wins use the segment rate and the source mix of each deal, so a rep is 
 
 ## 4. Segment scorecard
 
-| Segment | Closed | Won | Win rate | P below company | Slots | Deals created (share of slots) | Bookings | Bookings per slot | vs company | Expansion bookings | Open pipeline | Status |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Healthcare Mid-Market | 28 | 1 | 3.6% | 97% | 3 | 52 (0.58x) | EUR 13,056 | EUR 4,352 | 4% | EUR 2,257 | EUR 585,589 | sunset_candidate |
-| Field Services SMB | 91 | 19 | 20.9% | 9% | 3 | 113 (1.26x) | EUR 102,836 | EUR 34,279 | 35% | EUR 39,998 | EUR 101,415 | watch |
-| Retail Mid-Market | 71 | 11 | 15.5% | 45% | 4 | 107 (0.90x) | EUR 191,587 | EUR 47,897 | 49% | EUR 23,832 | EUR 1,115,131 | watch |
-| Field Services Mid-Market | 78 | 10 | 12.8% | 70% | 4 | 109 (0.91x) | EUR 414,978 | EUR 103,744 | 107% | EUR 20,255 | EUR 1,189,559 | keep |
-| Logistics Mid-Market | 89 | 16 | 18.0% | 24% | 3 | 130 (1.45x) | EUR 548,083 | EUR 182,694 | 189% | EUR 8,138 | EUR 1,563,562 | keep |
-| Logistics Enterprise | 44 | 3 | 6.8% | 95% | 3 | 86 (0.96x) | EUR 666,676 | EUR 222,225 | 229% | EUR 34,519 | EUR 7,997,159 | watch |
+| Segment | Closed | Won | Win rate | Rate its source mix predicts | P below that | Slots | Deals created (share of slots) | Bookings | Bookings per slot | vs company | Expansion bookings | Open pipeline | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Healthcare Mid-Market | 28 | 1 | 3.6% | 14.7% | 97% | 3 | 52 (0.58x) | EUR 13,056 | EUR 4,352 | 4% | EUR 2,257 | EUR 585,589 | sunset_candidate |
+| Field Services SMB | 91 | 19 | 20.9% | 17.0% | 20% | 3 | 113 (1.26x) | EUR 102,836 | EUR 34,279 | 35% | EUR 39,998 | EUR 101,415 | watch |
+| Retail Mid-Market | 71 | 11 | 15.5% | 13.8% | 36% | 4 | 107 (0.90x) | EUR 191,587 | EUR 47,897 | 49% | EUR 23,832 | EUR 1,115,131 | watch |
+| Field Services Mid-Market | 78 | 10 | 12.8% | 15.6% | 75% | 4 | 109 (0.91x) | EUR 414,978 | EUR 103,744 | 107% | EUR 20,255 | EUR 1,189,559 | keep |
+| Logistics Mid-Market | 89 | 16 | 18.0% | 15.3% | 27% | 3 | 130 (1.45x) | EUR 548,083 | EUR 182,694 | 189% | EUR 8,138 | EUR 1,563,562 | keep |
+| Logistics Enterprise | 44 | 3 | 6.8% | 10.7% | 80% | 3 | 86 (0.96x) | EUR 666,676 | EUR 222,225 | 229% | EUR 34,519 | EUR 7,997,159 | watch |
 
-Company bookings per slot: EUR 96,861. A segment is a sunset candidate only if P below company is at least 80% and bookings per slot are under 60% of the company figure. Starved means a share of deals created under 0.70 times its share of slots, with a win rate that is not low.
+Company bookings per slot: EUR 96,861. A segment is a sunset candidate only if the probability of being below the rate its source mix predicts is at least 80% and bookings per slot are under 60% of the company figure. Starved means a share of deals created under 0.70 times its share of slots, with a win rate that is not low.
 
 ### Alternatives for Healthcare Mid-Market
 
@@ -225,7 +225,7 @@ Step log of the three-quarter run:
 | Healthcare Mid-Market | sunset_candidate | sunset_candidate |
 | Logistics Enterprise | sunset_candidate | watch |
 | Logistics Mid-Market | keep | keep |
-| Retail Mid-Market | sunset_candidate | watch |
+| Retail Mid-Market | watch | watch |
 
 ## 9. Null test: how many cells would clear the bar by chance
 

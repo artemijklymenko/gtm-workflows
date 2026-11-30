@@ -54,3 +54,16 @@ def test_regression_committed_data_scorecard():
     assert rows["HC_MM"]["wins"] == 1 and rows["HC_MM"]["closed"] == 28
     assert rows["LOG_ENT"]["status"] == "watch"        # low win rate, but large deals carry the bookings
     assert sum(r["slots"] for r in rows.values()) == 20
+
+
+def test_segment_test_uses_the_rate_its_source_mix_predicts():
+    ds = [make_deal(f"a{i}", "R1" if i % 2 else "R2", "A", "won" if i < 10 else "lost", source="inbound") for i in range(20)]
+    ds += [make_deal(f"b{i}", "R1" if i % 2 else "R2", "B", "won" if i < 2 else "lost", source="outbound_sdr") for i in range(20)]
+    t = {"deals": ds, "history": history_for(ds), "snapshots": [], "reps": [rep("R1", ["A", "B"]), rep("R2", ["A", "B"])],
+         "segments": [], "accounts": []}
+    a = cells.analyse(t, CFG, k=15)
+    rows = scorecard.segment_scorecard(a, t, CFG, load.current_map(t["reps"]))
+    # company 12 of 40 = 0.30; outbound factor 0.10 / 0.30; B predicted 0.30 x 1/3 = 0.10 = its actual rate
+    assert rows["B"]["mix_expected_rate"] == pytest.approx(0.10)
+    assert rows["B"]["p_below_company"] == pytest.approx(0.5, abs=0.02)
+    assert rows["B"]["status"] != "sunset_candidate"
