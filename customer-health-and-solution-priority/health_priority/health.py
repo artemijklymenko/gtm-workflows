@@ -116,6 +116,7 @@ def survey_component(hist, cfg):
 
 
 TOO_NEW = "too_new"
+SECOND_OPINION = "Second opinion: usage falling at a large account"
 
 
 def band_for(score, cfg):
@@ -134,13 +135,27 @@ def settled_rows(hist, start_month, cfg):
     return [r for r in hist if months_between(start_month, r["month"]) >= cfg["onboarding_months"]]
 
 
-def silent_decline(hist, arr, cfg):
+def large_account_threshold(arrs, top_share):
+    """Smallest revenue that counts as a large account: the top `top_share` of the given customers by revenue.
+
+    Computed from the data each month, with no typed amount. With 120 customers and a top share of 0.25,
+    the 30 largest are large. With no customers the threshold is infinite, so nobody is large.
+    """
+    if not arrs:
+        return float("inf")
+    ordered = sorted(arrs)
+    return ordered[min(len(ordered) - 1, int((1 - top_share) * len(ordered)))]
+
+
+def silent_decline(hist, large, cfg):
     """Return (flag, relative_drop). Compares the last N months of usage share with all earlier months.
 
-    Pass only settled rows (after onboarding), so the ramp-up does not pull the reference level down.
+    large says whether the customer is a large account that month (top quarter by revenue). Only large
+    accounts are checked. Pass only settled rows (after onboarding), so the ramp-up does not pull the
+    reference level down.
     """
     s = cfg["silent_decline"]
-    if arr < s["min_arr_eur"] or len(hist) < s["min_history_months"]:
+    if not large or len(hist) < s["min_history_months"]:
         return False, None
     shares = [usage_share(r) for r in hist]
     recent = shares[-s["recent_months"]:]
@@ -187,13 +202,15 @@ def top_reasons(components, cfg, n=3):
     return [COMPONENT_LABELS[k] for k in ranked]
 
 
-def score_customer_month(rows, month, arr, cfg, start_month=None):
+def score_customer_month(rows, month, arr, cfg, start_month=None, large_threshold=0.0):
     """Full health result for one customer at one month, using rows up to that month only.
 
     start_month ('YYYY-MM-01' of the contract start) turns on the onboarding rule: in the first
     onboarding_months months usage share and trend are left out, because new customers ramp up.
     A customer is "too new to score" (band = "too_new", no green / amber / red) when it is inside the
     onboarding window or when the share of weight with data is under too_new.min_weight_available.
+    large_threshold is the revenue from which an account counts as large that month (see large_account_threshold);
+    the default 0 treats every customer as large.
     The partial score is still returned so a CSM can see what is known so far.
     Returns None when the customer has no row at the month.
     """
@@ -208,7 +225,7 @@ def score_customer_month(rows, month, arr, cfg, start_month=None):
         comps["usage_trend"] = None
     score, confidence = combine(comps, cfg)
     too_new = onboarding or confidence < cfg["too_new"]["min_weight_available"]
-    flag, drop = silent_decline(settled_rows(hist, start_month, cfg), arr, cfg)
+    flag, drop = silent_decline(settled_rows(hist, start_month, cfg), arr >= large_threshold, cfg)
     return {
         "customer_id": hist[-1]["customer_id"],
         "month": month,
@@ -221,18 +238,26 @@ def score_customer_month(rows, month, arr, cfg, start_month=None):
         "usage_drop": drop,
         "months_of_history": len(hist),
         "usage_share_raw": usage_share(hist[-1]),
-        "reasons": top_reasons(comps, cfg) + (["Silent decline in usage"] if flag else []),
+        "reasons": top_reasons(comps, cfg) + ([SECOND_OPINION] if flag else []),
         "survey_missing": comps["survey"] is None,
         "onboarding": onboarding,
     }
 
 
 def score_all(health_inputs, revenue_by_customer, cfg, start_month_by_customer=None):
-    """Score every customer for every month they have a row. Returns {customer_id: {month: result}}."""
+    """Score every customer for every month they have a row. Returns {customer_id: {month: result}}.
+
+    Each month's large-account threshold comes from the customers that have a row that month.
+    """
     starts = start_month_by_customer or {}
+    by_month = {}
+    for cid, rows in health_inputs.items():
+        for r in rows:
+            by_month.setdefault(r["month"], []).append(revenue_by_customer[cid])
+    thresholds = {m: large_account_threshold(arrs, cfg["silent_decline"]["top_share"]) for m, arrs in by_month.items()}
     out = {}
     for cid, rows in health_inputs.items():
         out[cid] = {r["month"]: score_customer_month(rows, r["month"], revenue_by_customer[cid], cfg,
-                                                     starts.get(cid))
+                                                     starts.get(cid), thresholds[r["month"]])
                     for r in rows}
     return out

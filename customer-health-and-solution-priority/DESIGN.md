@@ -50,7 +50,9 @@ Onboarding: new customers ramp up (usage share starts near 30% and reaches about
 Missing data: a component with no data is left out and the remaining weights are rescaled to add up to 1. It is not filled with 50, because 50 would pull a good customer down and a bad one up. This covers the survey (only 4 months a year, only if answered), short histories (no ticket baseline, no trend) and a survey older than 6 months. Each score carries a confidence figure: the share of the weight that was available. A non-answer is not scored. It is shown, so a CSM sees "no survey".
 
 ## 4. The hard case: quiet decline
-A large customer, usage sliding a little each month, no tickets, no late invoices, decent survey. Every component except usage looks fine and usage moves slowly, so the composite stays amber or green. Fix: a separate flag, not part of the score. For customers at or above 50,000 EUR ARR with at least 6 months of history, compare the average usage share of the last 3 months with the average of all earlier months. A fall of 12% or more (relative) raises "silent decline". The flag does not change the band. It puts the customer on the at-risk list with the reason. Cost: it will fire on seasonal dips and on customers who rolled out seats and then settled. The backtest reports how many renewed large customers it flagged.
+A large customer, usage sliding a little each month, no tickets, no late invoices, decent survey. Every component except usage looks fine and usage moves slowly, so the composite stays amber or green. Fix: a separate check, not part of the score, shown in reports as the "second opinion for large accounts". A large account is one in the top quarter of customers under contract by revenue, worked out from the data each month (no typed amount). For large accounts with at least 6 months of post-onboarding history, compare the average usage share of the last 3 months with the average of all earlier months. A fall of 12% or more (relative) raises the flag. The flag does not change the band. It puts the customer on the at-risk list with the reason. Cost: it will fire on seasonal dips and on customers who rolled out seats and then settled, and false alarms cannot be measured on this data.
+
+The first build used a typed floor of EUR 50,000 instead of the top quarter. That floor was changed after the independent review (see Amendments).
 
 ## 5. Priority design
 Per request, per lens. Value on a 1-5 scale is divided by 5. Revenue is the customer's current ARR.
@@ -90,7 +92,7 @@ A custom object "Solution request" linked to the company, with three score prope
 
 ## 10. Decisions for Artem to confirm
 - Component weights and the 70 / 55 band cut points. Choose a clean procedure (rule fixed in advance, or calibrate on the first half and test on the second) and re-run.
-- The silent decline rule: 50,000 EUR, 12% fall, 6 months of history.
+- The silent decline rule (second opinion for large accounts): large = top quarter of customers under contract by revenue, worked out each month; 12% fall; 6 months of post-onboarding history. The top quarter was chosen after the answer key was known. Is a quarter the right share?
 - Both lens formulas, risk and healthy weights, and dividing by effort.
 - Bubble size = revenue behind it; colour = share at risk.
 - Stage meanings: Open (logged), Qualified (value and effort scored, customer confirmed), Committed (build decision taken), Built (shipped), Sold (a customer has bought it), Declined (decision not to build). Built needs a release; Sold needs a signed order.
@@ -109,3 +111,4 @@ This page was first written before any code. It was edited later. Each later cha
 - 2026-11-30 (review fix 6): the built rule changed from "any request Built or Sold" to "at least 2 requests at Built, Sold never counts"; a single Built request means "verify release status"; customers that already have the solution are removed from waiting and demand.
 - 2026-11-30 (review fix 7): never auto-decline in three cases (Committed request, large requesting customer, close to the line); these are labelled "validate with the account owner".
 - 2026-11-30 (review fix 8): "build top 5" was replaced by a priority hurdle, a value hurdle and an effort budget. Solutions that clear the hurdles but not the budget are "next". A sensitivity table was added to the solution report.
+- 2026-11-30 (review fix 9, post-validation): the silent decline check now applies to the top quarter of customers by revenue instead of a typed EUR 50,000 floor, because the design said "high-revenue customers". It is labelled "second opinion for large accounts".

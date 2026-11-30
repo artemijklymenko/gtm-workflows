@@ -93,3 +93,12 @@ An independent review of the finished build led to the fixes below. Each is one 
 - Sensitivity table (12 settings, one choice changed at a time): Shift swap marketplace is build now in 12 of 12. Offline mobile mode and Route optimisation in 11 of 12 (Offline mobile mode drops out under expansion only; Route optimisation drops to next at a budget of 8). Overtime and labour-law alerts in 3 of 12 (budget 15 and 20, and expansion only). So only one of three build-now calls is robust to these choices.
 - Two modelling limits are stated in the report: effort is an ordinal 1 to 5 scale used as a ratio, and "value to us" may already reflect customer size, so revenue can count twice in the expansion lens.
 - Tests: hurdle, value gate, budget order and stopping rule, empty build-now allowed, sensitivity changes one choice at a time.
+
+## R9. The silent decline flag, redefined (POST-VALIDATION change)
+This change was made after the independent review and with knowledge of the answer key. It is not a blind result.
+- Reason: the design said the check was for "high-revenue customers", but the build used a typed EUR 50,000 floor that was never derived from the data. The definition now follows the design's wording: a large account is in the top quarter of customers under contract by revenue, computed from the data each month (`silent_decline.top_share` 0.25, no typed amount). The 12% fall and six months of history are unchanged.
+- The old floor never caught anyone the score had not already caught. The key showed that C0003, C0045 and C0052 sat below it (the top quarter started at EUR 40,128 in 2026-11).
+- Before: flagged at some point 3 customers (C0007, C0017, C0018); flagged now 1 (C0007), already red. After: flagged at some point 6 (C0003, C0007, C0017, C0018, C0045, C0052); flagged now 4 (C0003, C0007, C0045, C0052), of which 1 was not already red: C0052 (Marlow Stores, EUR 44,939, amber since August). The at-risk list grows from 15 to 16.
+- False alarms cannot be measured on this data: no flagged customer has yet reached a renewal date after being flagged (two churned, four renew in 2027). The report says it will fire on rollouts that settle and on seasonal dips.
+- Labelled "second opinion for large accounts" in reports and charts. VALIDATION.md lists this as a post-validation change.
+- Tests: threshold is the top quarter; only the top quarter is checked and the threshold moves with the data; regression pins the four flagged customers and that only C0052 was not red.

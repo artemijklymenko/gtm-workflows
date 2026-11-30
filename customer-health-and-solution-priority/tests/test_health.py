@@ -121,21 +121,21 @@ def _shares(*pairs):
 
 def test_silent_decline_flags_large_customer_with_slow_slide():
     hist = _shares((5, 80), (3, 60))  # earlier 0.80, recent 0.60 -> drop 25%
-    flag, drop = health.silent_decline(hist, 120000, CFG)
+    flag, drop = health.silent_decline(hist, True, CFG)
     assert flag is True
     assert drop == pytest.approx(0.25)
 
 
 def test_silent_decline_ignores_small_customer():
-    assert health.silent_decline(_shares((5, 80), (3, 60)), 40000, CFG)[0] is False
+    assert health.silent_decline(_shares((5, 80), (3, 60)), False, CFG)[0] is False
 
 
 def test_silent_decline_needs_history():
-    assert health.silent_decline(_shares((3, 80), (2, 60)), 120000, CFG)[0] is False
+    assert health.silent_decline(_shares((3, 80), (2, 60)), True, CFG)[0] is False
 
 
 def test_silent_decline_small_drop_not_flagged():
-    flag, drop = health.silent_decline(_shares((5, 80), (3, 72)), 120000, CFG)  # drop 10%
+    flag, drop = health.silent_decline(_shares((5, 80), (3, 72)), True, CFG)  # drop 10%
     assert flag is False and drop == pytest.approx(0.10)
 
 
@@ -147,7 +147,7 @@ def test_quiet_decline_customer_stays_green_but_is_flagged():
     res = health.score_customer_month(rows, month(8), 150000, CFG)
     assert res["band"] == "green"
     assert res["silent_decline"] is True
-    assert "Silent decline in usage" in res["reasons"]
+    assert health.SECOND_OPINION in res["reasons"]
 
 
 def test_score_customer_month_returns_none_without_that_month():
@@ -230,3 +230,25 @@ def test_settled_customer_still_gets_a_band():
     rows = [row(i, active=70, tickets=2, survey=8) for i in range(1, 8)]
     res = health.score_customer_month(rows, month(7), 1000, CFG, start_month=month(1))
     assert res["too_new"] is False and res["band"] in ("green", "amber", "red")
+
+
+def test_large_account_threshold_is_the_top_quarter():
+    arrs = [10, 20, 30, 40, 50, 60, 70, 80]
+    t = health.large_account_threshold(arrs, 0.25)
+    assert t == 70 and sum(a >= t for a in arrs) == 2          # top quarter of 8 customers is 2
+    assert health.large_account_threshold([], 0.25) == float("inf")
+    assert health.large_account_threshold([5], 0.25) == 5
+
+
+def test_second_opinion_applies_only_to_the_top_quarter_each_month():
+    slide = [85, 85, 84, 84, 83, 78, 74, 70]
+    inputs = {c: [row(i, active=a, cid=c, tickets=1, touch=f"2026-{i:02d}-01") for i, a in enumerate(slide, start=1)]
+              for c in ("A", "B", "C", "D")}
+    arr = {"A": 10000, "B": 20000, "C": 30000, "D": 400000}
+    scores = health.score_all(inputs, arr, CFG)
+    flagged = {c for c, ms in scores.items() if ms[month(8)]["silent_decline"]}
+    assert flagged == {"D"}                                     # same slide, only the largest account is checked
+    inputs2 = dict(inputs)
+    arr2 = dict(arr, A=900000)                                  # a new largest account: the threshold moves with the data
+    flagged2 = {c for c, ms in health.score_all(inputs2, arr2, CFG).items() if ms[month(8)]["silent_decline"]}
+    assert flagged2 == {"A"}

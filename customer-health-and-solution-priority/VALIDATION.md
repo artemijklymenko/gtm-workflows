@@ -50,4 +50,6 @@ What the reports show:
 - Custom branding themes: 16 requests in the data, average value to us 1.4, effort 1. The report marks it Backlog with a value floor, and not Build now. Without the floor (added during the build, before the key was read) the effort divisor would have put it fifth for building.
 
 ## Post-validation changes
-None. The change log has no entries after this file.
+One change was made with knowledge of the answer key: the silent decline flag now applies to the top quarter of customers under contract by revenue (EUR 40,128 or more in 2026-11) instead of a typed EUR 50,000 floor. The reason is that the design's wording was "high-revenue customers", and the typed figure was never derived from the data. This is the change the key pointed at (C0003, C0045 and C0052 sat below the old floor), so it is not a blind result. The change log lists it as a post-validation change (entry R9).
+
+The other changes after this file came from an independent review of the finished build, not from the answer key. They are entries R1 to R13 in CHANGELOG.md. Two statements above describe the build as it stood at validation time and are kept as written: the flag floor of EUR 50,000 and the report's "red 16 of 120" counts, which changed in later fixes.

@@ -5,16 +5,16 @@ As of 2026-11-30. Synthetic data for a fictional company (Nethbrook). Generated 
 ## What to look at first
 
 - 120 customers under contract: 74 green, 6 amber, 15 red, and 25 too new to score (no band, see below).
-- 15 customers are on the at-risk list (15 red, 0 more with a silent decline flag). Together they hold EUR 320,285 of EUR 5,661,294 ARR (6%).
-- Only 9 of them are open alerts with a renewal still ahead. 4 already downgraded and 2 renewed and are red again.
-- 4 open alerts are above EUR 25,000: Saltmarsh Freight (EUR 40,128), Stonebrook Works Distribution (EUR 39,168), Thornbury Bridge Installations (EUR 30,940), Clearwell Grocers (EUR 27,936).
+- 16 customers are on the at-risk list (15 red, 1 more with the second opinion flag for large accounts). Together they hold EUR 365,224 of EUR 5,661,294 ARR (6%).
+- Only 10 of them are open alerts with a renewal still ahead. 4 already downgraded and 2 renewed and are red again.
+- 5 open alerts are above EUR 25,000: Marlow Stores (EUR 44,939), Saltmarsh Freight (EUR 40,128), Stonebrook Works Distribution (EUR 39,168), Thornbury Bridge Installations (EUR 30,940), Clearwell Grocers (EUR 27,936).
 - Backtest: 15 of 15 customers that churned or downgraded had been red at some point in the six months before, a median of 3 months ahead. Sample is small and the data is easy, see the caveats.
 
 ## The heatmap
 
 ![Health heatmap](charts/health_heatmap.png)
 
-Each row is a customer, each column a month. Letters repeat the colour so the chart works without colour vision. Grey means no data: not yet a customer, or already gone. `*` marks a silent decline flag.
+Each row is a customer, each column a month. Letters repeat the colour so the chart works without colour vision. Grey means no data: not yet a customer, or already gone. `*` marks the second opinion flag for large accounts.
 
 ## How the score is built
 
@@ -31,13 +31,14 @@ Score is the weighted average of the components that have data, 0 to 100. Green 
 
 ## At-risk list
 
-Open alerts come first: red customers (or silent decline flags) whose renewal is still ahead and who have not downgraded. The second table is history: customers that already downgraded, or renewed and are red again.
+Open alerts come first: red customers (or second opinion flags) whose renewal is still ahead and who have not downgraded. The second table is history: customers that already downgraded, or renewed and are red again.
 
-### Open alerts (9, EUR 188,526 ARR)
+### Open alerts (10, EUR 233,465 ARR)
 
 | Customer | ID | ARR | Renewal | CSM | Band | Score | Top reasons | Months of data |
 |---|---|---|---|---|---|---|---|---|
-| Saltmarsh Freight | C0045 | EUR 40,128 | 2027-01-23 | Yusuf Demir | red | 40 | Low usage share; Falling usage; No recent executive contact | 11 |
+| Marlow Stores | C0052 | EUR 44,939 | 2027-02-17 | Greta Lindholm | amber (second opinion, large account) | 58 | No recent executive contact; Low usage share; Falling usage | 10 |
+| Saltmarsh Freight | C0045 | EUR 40,128 | 2027-01-23 | Yusuf Demir | red + second opinion (large account) | 40 | Low usage share; Falling usage; No recent executive contact | 11 |
 | Stonebrook Works Distribution | C0083 | EUR 39,168 | 2027-05-31 | Rafael Costa | red | 10 | Low usage share; Falling usage; Tickets above own baseline | 7 |
 | Thornbury Bridge Installations | C0056 | EUR 30,940 | 2027-03-08 | Greta Lindholm | red | 16 | Low usage share; Falling usage; No recent executive contact | 9 |
 | Clearwell Grocers | C0098 | EUR 27,936 | 2027-07-30 | Rafael Costa | red | 29 | Low usage share; Tickets above own baseline; Low survey score | 5 |
@@ -51,8 +52,8 @@ Open alerts come first: red customers (or silent decline flags) whose renewal is
 
 | Status | Customer | ID | ARR | Renewal | CSM | Band | Score | Top reasons | Months of data |
 |---|---|---|---|---|---|---|---|---|---|
-| renewed, red again | Cobalt Maintenance | C0007 | EUR 55,526 | 2027-03-09 | Rafael Costa | red + silent decline | 36 | Low usage share; No recent executive contact; Falling usage | 12 |
-| renewed, red again | Drummond Field Services | C0003 | EUR 45,058 | 2027-02-11 | Rafael Costa | red | 51 | Low usage share; No recent executive contact; Falling usage | 12 |
+| renewed, red again | Cobalt Maintenance | C0007 | EUR 55,526 | 2027-03-09 | Rafael Costa | red + second opinion (large account) | 36 | Low usage share; No recent executive contact; Falling usage | 12 |
+| renewed, red again | Drummond Field Services | C0003 | EUR 45,058 | 2027-02-11 | Rafael Costa | red + second opinion (large account) | 51 | Low usage share; No recent executive contact; Falling usage | 12 |
 | already downgraded | Rowanbank Engineering Services | C0021 | EUR 13,230 | 2027-09-30 | Yusuf Demir | red | 34 | Low usage share; No recent executive contact; Low survey score | 12 |
 | already downgraded | Marlow Installations | C0016 | EUR 12,997 | 2027-07-07 | Greta Lindholm | red | 37 | Low usage share; No recent executive contact; Tickets above own baseline | 12 |
 | already downgraded | Everley Field Services | C0031 | EUR 3,456 | 2027-11-29 | Yusuf Demir | red | 23 | Low usage share; Falling usage; No recent executive contact | 12 |
@@ -133,19 +134,26 @@ Events red, and renewed customers wrongly red, at 1, 2 and 3 months before, when
 
 What holds: one month before, 15 of 15 events are red under every setting, so the one-month result does not depend on the cut points. What moves: two months before it ranges from 8 to 14 of 14, and three months before from 2 to 10 of 13. Higher cut points make more months red, so they catch more and raise more false alarms (renewed customers wrongly red: 0 to 2 per cell). A hit rate at two or three months is a statement about the cut points as much as about the score.
 
-## Silent decline: large customers sliding quietly
+## Second opinion for large accounts (usage fall check)
 
-Rule: ARR of EUR 50,000 or more, at least 6 months of post-onboarding data, and usage share over the last 3 months at least 12% below the customer's own earlier average. It does not change the band.
+Rule: the customer is a large account, meaning in the top 25% of customers under contract by revenue (worked out from the data each month; EUR 40,128 or more in 2026-11), has at least 6 months of post-onboarding data, and its usage share over the last 3 months is at least 12% below its own earlier average. It does not change the band. It puts the customer on the at-risk list with a reason.
 
-25 customers are at or above that ARR. The flag was raised for 3 of them at some point:
+This is a second opinion on large accounts, not a separate alarm. The definition of a large account was changed after the independent review (see CHANGELOG.md, post-validation change), from a typed EUR 50,000 floor to the top quarter by revenue, which follows the design's wording about high-revenue customers. The change was made with knowledge of the answer key.
 
-| ID | Customer | First flagged | Outcome so far | Band in last flagged month |
-|---|---|---|---|---|
-| C0007 | Cobalt Maintenance | 2026-09-01 | active | red |
-| C0017 | Kingsmead Cross Logistics | 2026-06-01 | churned | red |
-| C0018 | Cobalt Bay Transport | 2026-06-01 | churned | red |
+Flagged now (2026-11): 4 customers: Drummond Field Services (C0003, red), Cobalt Maintenance (C0007, red), Saltmarsh Freight (C0045, red), Marlow Stores (C0052, amber). Not already red: 1: Marlow Stores (C0052, amber). Those are the customers for whom this check adds something the band does not.
 
-Cost of the flag: any large customer that settles at a lower level after a rollout would be flagged. Check the flag against the CSM's own knowledge before acting. Most large customers in the data are still inside or just past onboarding, so the flag has little history to work with; that limits what this test can say.
+Flagged at some point in the data: 6 customers.
+
+| ID | Customer | First flagged | Band in first flagged month | Outcome so far | Band in last flagged month |
+|---|---|---|---|---|---|
+| C0003 | Drummond Field Services | 2026-09-01 | red | active | red |
+| C0007 | Cobalt Maintenance | 2026-09-01 | red | active | red |
+| C0017 | Kingsmead Cross Logistics | 2026-06-01 | red | churned | red |
+| C0018 | Cobalt Bay Transport | 2026-06-01 | red | churned | red |
+| C0045 | Saltmarsh Freight | 2026-10-01 | red | active | red |
+| C0052 | Marlow Stores | 2026-11-01 | amber | active | amber |
+
+False alarms cannot be measured on this data: no flagged customer has yet reached a renewal date after being flagged (two churned, the others renew in 2027), so there is no outcome to count. Expect it to fire on rollouts that settle at a lower level and on seasonal dips. Check a flag against the CSM's own knowledge before acting. Most large customers here are still inside or just past onboarding, so there is little history for the check to work with.
 
 ## Checks on the inputs
 

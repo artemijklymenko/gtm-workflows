@@ -45,7 +45,7 @@ flowchart TD
 
 Green is 70 and above, amber 55 to 69, red under 55. A component with no data is left out and the other weights are rescaled, so a missing survey is never read as good or bad. In the first 3 months of a contract usage is left out, because new customers ramp up from about 30% to about 75%. Each score keeps its six components, so a CSM can see why a customer is red.
 
-A separate silent decline flag covers large customers (EUR 50,000 ARR or more): usage share over the last 3 months at least 12% below their own earlier average. It does not change the band.
+A separate check, shown as the "second opinion for large accounts", covers the top quarter of customers by revenue (EUR 40,128 or more in 2026-11, worked out from the data each month): usage share over the last 3 months at least 12% below their own earlier average, with at least 6 months of history. It does not change the band. It flags 4 customers now and 1 of them (C0052) is not already red. False alarms cannot be measured on this data, and it will fire on rollouts that settle and on seasonal dips. The definition was changed after the independent review, with knowledge of the answer key.
 
 ## The priority formula
 

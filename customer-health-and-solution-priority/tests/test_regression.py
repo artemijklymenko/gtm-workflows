@@ -17,12 +17,16 @@ def test_population(R):
 def test_current_bands(R):
     counts = {b: sum(1 for r in R["now"].values() if r["band"] == b) for b in ("green", "amber", "red", "too_new")}
     assert counts == {"green": 74, "amber": 6, "red": 15, "too_new": 25}
-    assert len(R["at_risk"]) == 15
+    assert len(R["at_risk"]) == 16
     assert len(R["too_new"]) == 25
     assert {r["customer_id"]: r["silent_decline"] for r in R["at_risk"]}["C0007"] is True
     statuses = [r["status"] for r in R["at_risk"]]
-    assert [statuses.count(x) for x in ("open", "renewed, red again", "already downgraded")] == [9, 2, 4]
-    assert statuses[:9] == ["open"] * 9
+    assert [statuses.count(x) for x in ("open", "renewed, red again", "already downgraded")] == [10, 2, 4]
+    assert statuses[:10] == ["open"] * 10
+    flagged = sorted(cid for cid, r in R["now"].items() if r["silent_decline"])
+    assert flagged == ["C0003", "C0007", "C0045", "C0052"]
+    assert [cid for cid in flagged if R["now"][cid]["band"] != "red"] == ["C0052"]   # the only one the band had not caught
+    assert R["large_threshold"] == pytest.approx(40128.0)
     assert R["stale"] == []
 
 

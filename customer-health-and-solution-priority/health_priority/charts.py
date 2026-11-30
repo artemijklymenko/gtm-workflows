@@ -85,7 +85,7 @@ def health_heatmap(scores, customers, accounts, rows, months, path, title="Custo
                        Patch(color=style.BAND_COLOURS["red"], label="R  red (under 55)"),
                        Patch(facecolor=style.TOO_NEW_COLOUR, edgecolor="#8a8aa0", hatch="////", label="N  too new to score (no band)"),
                        Patch(color="#f2f2f2", label="no data (not yet a customer, or already left)"),
-                       Line2D([], [], color="none", label="*  silent decline flag")],
+                       Line2D([], [], color="none", label="*  second opinion flag (large account)")],
               loc="upper center", bbox_to_anchor=(0.4, -0.01), ncol=3, frameon=False, fontsize=8)
     fig.text(0.01, 0.005, "Rows: current at-risk customers, customers that left, and the largest by ARR. "
              "Label shows ARR (EUR).", fontsize=7, color=style.GREY)
