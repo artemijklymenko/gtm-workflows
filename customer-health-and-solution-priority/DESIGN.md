@@ -43,6 +43,8 @@ Tickets are compared with the customer's own past, not with other customers, bec
 
 Bands: green at 70 and above, amber from 55 to under 70, red under 55. The cut points are set from the spread of scores (about one customer-month in seven is red), not from churn outcomes.
 
+Onboarding: new customers ramp up (usage share starts near 30% and reaches about 75% over three to four months). In the first 3 months after contract start the usage share and trend components are left out, and the silent decline check only uses months after the ramp. This rule was added after looking at the data (see CHANGELOG).
+
 Missing data: a component with no data is left out and the remaining weights are rescaled to add up to 1. It is not filled with 50, because 50 would pull a good customer down and a bad one up. This covers the survey (only 4 months a year, only if answered), short histories (no ticket baseline, no trend) and a survey older than 6 months. Each score carries a confidence figure: the share of the weight that was available. A non-answer is not scored. It is shown, so a CSM sees "no survey".
 
 ## 4. The hard case: quiet decline

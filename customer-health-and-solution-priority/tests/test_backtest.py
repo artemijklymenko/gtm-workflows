@@ -1,0 +1,107 @@
+import pytest
+from health_priority import backtest as bt, health
+from tests.helpers import TEST_HEALTH_CFG as HCFG, row
+
+FLAG = ["amber", "red"]
+
+
+def res(band, silent=False, score=50.0, share=0.5):
+    return {"band": band, "silent_decline": silent, "score": score, "usage_share_raw": share}
+
+
+def cust(status, event=None, start="2025-03-10", term=12, renewal="2027-03-10"):
+    return {"status": status, "churn_or_downgrade_date": event or "", "contract_start_date": start,
+            "contract_term_months": str(term), "renewal_date": renewal}
+
+
+SCORES = {
+    "A": {"2026-02-01": res("green"), "2026-03-01": res("amber"), "2026-04-01": res("red")},
+    "B": {"2026-04-01": res("red"), "2026-05-01": res("red")},
+    "C": {"2026-02-01": res("red"), "2026-03-01": res("green")},
+}
+CUSTOMERS = {
+    "A": cust("churned", "2026-05-16"),
+    "B": cust("downgraded", "2026-06-02"),
+    "C": cust("active", renewal="2027-03-10"),               # renewed 2026-03-10
+    "D": cust("active", start="2026-06-01", renewal="2027-06-01"),  # first term, no renewal yet
+    "E": cust("active", start="2024-12-26", term=36, renewal="2027-12-26"),  # not renewed yet
+}
+
+
+def test_add_months_crosses_years():
+    assert bt.add_months("2026-02-01", -3) == "2025-11-01"
+    assert bt.add_months("2026-11-01", 2) == "2027-01-01"
+
+
+def test_events_and_renewals_are_picked_correctly():
+    assert [e[0] for e in bt.event_customers(CUSTOMERS)] == ["A", "B"]
+    assert bt.renewal_points(CUSTOMERS, "2026-11-30") == [("C", "2026-03-01", "renewed")]
+
+
+def test_hit_rates_by_lead_hand_computed():
+    events = bt.event_customers(CUSTOMERS)
+    k1 = bt.rates_at_lead(events, SCORES, 1, FLAG)
+    assert (k1["n_observed"], k1["red"], k1["flagged"]) == (2, 2, 2)
+    k2 = bt.rates_at_lead(events, SCORES, 2, FLAG)
+    assert (k2["n_observed"], k2["red"], k2["flagged"]) == (2, 1, 2)
+    k3 = bt.rates_at_lead(events, SCORES, 3, FLAG)  # B has no history 3 months before
+    assert (k3["n_total"], k3["n_observed"], k3["red"], k3["flagged"]) == (2, 1, 0, 0)
+    assert k3["red_rate"] == 0.0
+
+
+def test_false_alarm_rate_on_renewed_customers():
+    renewals = bt.renewal_points(CUSTOMERS, "2026-11-30")
+    k1 = bt.rates_at_lead(renewals, SCORES, 1, FLAG)   # Feb: red
+    k2 = bt.rates_at_lead(renewals, SCORES, 2, FLAG)   # Jan: no history
+    assert k1["red_rate"] == 1.0
+    assert k2["n_observed"] == 0 and k2["red_rate"] is None
+
+
+def test_lead_time_is_the_earliest_red_month():
+    events = bt.event_customers(CUSTOMERS)
+    out = bt.lead_times(events, SCORES, lookback=6)
+    # A: red only at k=1. B: red at k=2 (Apr) and k=1 -> earliest is 2
+    assert sorted(out["leads"]) == [1, 2]
+    assert out["median_lead"] == 1.5
+    assert out["events_with_history"] == 2
+
+
+def test_silent_decline_counts_as_any_alert_not_as_red():
+    scores = {"A": {"2026-04-01": res("green", silent=True)}}
+    r = bt.rates_at_lead([("A", "2026-05-01", "churned")], scores, 1, FLAG)
+    assert r["red"] == 0 and r["flagged"] == 0 and r["any_alert"] == 1
+
+
+def test_auc_hand_computed():
+    assert bt.auc([10, 20], [15, 30]) == 0.75
+    assert bt.auc([10], [10]) == 0.5
+    assert bt.auc([], [1]) is None
+
+
+def test_baseline_matches_alert_volume_of_composite():
+    scores = {"X": {f"2026-{i:02d}-01": res("red" if i <= 2 else "green", share=i / 10) for i in range(1, 11)}}
+    base = bt.baseline_band_fn(scores, FLAG)
+    bands = [base(r) for r in scores["X"].values()]
+    assert bands.count("red") == 2  # composite had 2 of 10 months red
+
+
+def test_no_lookahead_band_before_event_ignores_what_came_after():
+    healthy = [row(i, active=85, tickets=1, touch=f"2026-{i:02d}-01") for i in range(1, 4)]
+    crash = [row(i, active=10, tickets=30, late=60, touch="2025-01-01", trend=-40) for i in range(4, 7)]
+    full = health.score_customer_month(healthy + crash, "2026-03-01", 1000, HCFG)
+    cut = health.score_customer_month(healthy, "2026-03-01", 1000, HCFG)
+    assert full == cut
+    assert full["band"] == "green"
+    scores = health.score_all({"C1": healthy + crash}, {"C1": 1000}, HCFG)
+    # event in June: three months before is March, and that month is still green
+    assert scores["C1"]["2026-03-01"]["band"] == "green"
+    assert scores["C1"]["2026-05-01"]["band"] == "red"
+
+
+def test_baseline_does_not_judge_onboarding_months():
+    scores = {"X": {f"2026-{i:02d}-01": {**res("green", share=0.1 * i), "onboarding": i <= 2} for i in range(1, 9)}}
+    scores["X"]["2026-03-01"]["band"] = "red"  # composite red count is 1 over 6 settled months
+    base = bt.baseline_band_fn(scores, FLAG)
+    assert base(scores["X"]["2026-01-01"]) == "green"          # onboarding, not judged despite 10% usage
+    assert base(scores["X"]["2026-03-01"]) == "red"            # lowest settled share
+    assert base(scores["X"]["2026-04-01"]) == "green"

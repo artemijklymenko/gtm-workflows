@@ -17,6 +17,7 @@ health:
   trend_months: 3
   tickets_recent_months: 2
   tickets_min_baseline_months: 3 # fewer earlier months than this: no ticket component
+  onboarding_months: 3           # first months after contract start: usage share and trend are left out
   survey_max_age_months: 6       # an older answer is treated as missing
   bands:
     green_min: 70                # score >= 70 is green

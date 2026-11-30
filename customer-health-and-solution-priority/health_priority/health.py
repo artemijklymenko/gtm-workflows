@@ -124,8 +124,18 @@ def band_for(score, cfg):
     return "red"
 
 
+def settled_rows(hist, start_month, cfg):
+    """Rows after the onboarding ramp. With no start month, every row counts."""
+    if start_month is None:
+        return hist
+    return [r for r in hist if months_between(start_month, r["month"]) >= cfg["onboarding_months"]]
+
+
 def silent_decline(hist, arr, cfg):
-    """Return (flag, relative_drop). Compares the last N months of usage share with all earlier months."""
+    """Return (flag, relative_drop). Compares the last N months of usage share with all earlier months.
+
+    Pass only settled rows (after onboarding), so the ramp-up does not pull the reference level down.
+    """
     s = cfg["silent_decline"]
     if arr < s["min_arr_eur"] or len(hist) < s["min_history_months"]:
         return False, None
@@ -174,17 +184,24 @@ def top_reasons(components, cfg, n=3):
     return [COMPONENT_LABELS[k] for k in ranked]
 
 
-def score_customer_month(rows, month, arr, cfg):
+def score_customer_month(rows, month, arr, cfg, start_month=None):
     """Full health result for one customer at one month, using rows up to that month only.
 
-    Returns None when the customer has no row at or before the month.
+    start_month ('YYYY-MM-01' of the contract start) turns on the onboarding rule: in the first
+    onboarding_months months usage share and trend are left out, because new customers ramp up.
+    Returns None when the customer has no row at the month.
     """
     hist = history_up_to(rows, month)
     if not hist or hist[-1]["month"] != month:
         return None
     comps = compute_components(hist, cfg)
+    onboarding = (start_month is not None
+                  and months_between(start_month, month) < cfg["onboarding_months"])
+    if onboarding:
+        comps["usage_share"] = None
+        comps["usage_trend"] = None
     score, confidence = combine(comps, cfg)
-    flag, drop = silent_decline(hist, arr, cfg)
+    flag, drop = silent_decline(settled_rows(hist, start_month, cfg), arr, cfg)
     return {
         "customer_id": hist[-1]["customer_id"],
         "month": month,
@@ -198,13 +215,16 @@ def score_customer_month(rows, month, arr, cfg):
         "usage_share_raw": usage_share(hist[-1]),
         "reasons": top_reasons(comps, cfg) + (["Silent decline in usage"] if flag else []),
         "survey_missing": comps["survey"] is None,
+        "onboarding": onboarding,
     }
 
 
-def score_all(health_inputs, revenue_by_customer, cfg):
+def score_all(health_inputs, revenue_by_customer, cfg, start_month_by_customer=None):
     """Score every customer for every month they have a row. Returns {customer_id: {month: result}}."""
+    starts = start_month_by_customer or {}
     out = {}
     for cid, rows in health_inputs.items():
-        out[cid] = {r["month"]: score_customer_month(rows, r["month"], revenue_by_customer[cid], cfg)
+        out[cid] = {r["month"]: score_customer_month(rows, r["month"], revenue_by_customer[cid], cfg,
+                                                     starts.get(cid))
                     for r in rows}
     return out

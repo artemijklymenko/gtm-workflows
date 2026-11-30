@@ -14,6 +14,7 @@ TEST_HEALTH_CFG = {
     "trend_months": 3,
     "tickets_recent_months": 2,
     "tickets_min_baseline_months": 3,
+    "onboarding_months": 3,
     "survey_max_age_months": 6,
     "bands": {"green_min": 70, "amber_min": 55},
     "silent_decline": {"min_arr_eur": 50000, "min_history_months": 6,

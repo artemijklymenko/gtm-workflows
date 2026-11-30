@@ -169,3 +169,33 @@ def test_reasons_name_the_costliest_components():
     # exec contact is 0 days from... Jan 31 minus Jan 1 = 30 days -> 100; usage share 0.4 -> 11, trend -> 0
     assert res["reasons"][0] in ("Falling usage", "Low usage share")
     assert "Late invoices" not in res["reasons"]
+
+
+def test_onboarding_leaves_out_usage_components():
+    rows = [row(1, active=20), row(2, active=30)]  # ramping up, share 0.2 and 0.3
+    res = health.score_customer_month(rows, month(2), 1000, CFG, start_month=month(1))
+    assert res["onboarding"] is True
+    assert res["components"]["usage_share"] is None and res["components"]["usage_trend"] is None
+    assert res["confidence"] == pytest.approx(0.25)  # only invoice (0.10) and exec (0.15) remain
+    # same rows without the rule: the low usage drags the customer to red
+    plain = health.score_customer_month(rows, month(2), 1000, CFG)
+    assert plain["band"] == "red" and res["score"] > plain["score"]
+
+
+def test_onboarding_ends_after_configured_months():
+    rows = [row(i, active=60) for i in range(1, 6)]
+    res = health.score_customer_month(rows, month(4), 1000, CFG, start_month=month(1))  # 3 months after start
+    assert res["onboarding"] is False
+    assert res["components"]["usage_share"] is not None
+
+
+def test_silent_decline_reference_ignores_onboarding_ramp():
+    # ramp 30, 50, 70 then settled 80 x3, then 62 x3: drop vs settled level is 22.5%.
+    shares = [30, 50, 70, 80, 80, 80, 62, 62, 62]
+    rows = [row(i, active=a) for i, a in enumerate(shares, start=1)]
+    with_rule = health.score_customer_month(rows, month(9), 150000, CFG, start_month=month(1))
+    assert with_rule["silent_decline"] is True
+    assert with_rule["usage_drop"] == pytest.approx((0.80 - 0.62) / 0.80)
+    # not enough settled months (3 recent + 3 earlier = 6 needed) -> no flag
+    short = health.score_customer_month(rows[:8], month(8), 150000, CFG, start_month=month(1))
+    assert short["silent_decline"] is False

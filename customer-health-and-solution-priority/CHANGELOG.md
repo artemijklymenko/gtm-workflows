@@ -10,3 +10,12 @@ Added the loader, config.yaml, and `health.py` with the six components, the weig
 - Tests: 30 unit tests on hand-made fixtures, including missing survey (score lies between survey=0 and survey=100), the quiet decline case (green band but flagged), and a no-lookahead test (rows after the scored month do not change the result).
 - Learned: with the first-draft cut points (65 / 45) only 8% of customer-months were red and 15% amber. DESIGN.md said about one in six. Cut points were moved to 70 / 55 (13.5% red, 14.7% amber) by looking at the spread of scores only. Churn outcomes were not used. DESIGN.md was updated to match.
 - Learned: the monthly usage trend value is very noisy (range -45% to +125%), so each value is capped at +/-15% before averaging.
+
+## 3. Backtest (piece c) and the onboarding fix
+Added `backtest.py`: band one, two and three months before each churn or downgrade and before each renewal, lead time (earliest red month in the six months before the event), a usage-share-only baseline with alert volume matched to the composite, and an AUC (chance an event customer scores lower than a non-event customer).
+- Tests: hand-computed hit rates, lead time, false-alarm rate, AUC, baseline matching, and a no-lookahead test (bad months after the scored month do not change the band).
+- What broke: the first heatmap and at-risk list showed a EUR 166k customer in red with two months of history. Looking at the largest customers showed that every new customer ramps from about 30% usage share to about 75% over three to four months. A raw usage score turns every new customer red. It also pulls the "earlier level" down, so the silent decline check could never fire for a customer that ramped and then slid.
+- Fix: onboarding rule (usage share and trend left out in the first 3 months after contract start; silent decline reference uses only post-onboarding months). This was found from looking at the data, not from churn outcomes. Churned and downgraded customers were all past month 12 of their contract, so the rule did not change who is an event.
+- What broke in the comparison: the first baseline had no onboarding rule, so it looked much worse than it should (hit rate at one month 27% red, AUC 0.74). That was unfair. The baseline now gets the same rule. Its AUC is 0.90 against 0.95 for the composite. The composite still wins, by less.
+- Band shares after the fix: 11% red, 7% amber, 82% green of customer-months. Cut points were not changed again.
+- Heatmap (piece d, part 1) and at-risk list code added in the same commit.
