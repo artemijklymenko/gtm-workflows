@@ -370,22 +370,21 @@ def memo_md(res):
          "This is a planning model run on invented data. It shows how the call would be made, not a real result.", ""]
     L += ["## Recommendation", ""]
     n = 1
-    L.append(f"{n}. **No rep moves this cycle.** {len(dec['watch'])} rep-by-segment cells are flagged. They are leads to watch, not findings to act on. "
-             "An earlier version of this model proposed an exchange between two AEs; that exchange came from the rule structure and its constraints, not from the data.")
+    L.append(f"{n}. **No rep moves this cycle.** {len(dec['watch'])} rep-by-segment cells stand out from their colleagues. They are leads, listed below with each person's other results beside them.")
     n += 1
     for act in dec["segment_actions"]:
         s = act["segment_id"]
-        r, an = sc[s], act["anomaly"]
-        L.append(f"{n}. **{res['seg_names'][s]}: reduce coverage from {act['from_aes']} AEs to {act['to_aes']}, do not close it.** {r['wins']} win in {r['closed']} closed deals "
-                 f"({pct(r['win_rate'])} against {pct(r['mix_expected_rate'])} that its source mix predicts). The anomaly is {an['source']} conversion: {an['wins']} of {an['closed']} won, about {an['expected']:.0f} expected. "
-                 "Re-check after one more quarter.")
+        r = sc[s]
+        L.append(f"{n}. **{res['seg_names'][s]}: go from {act['from_aes']} AEs to {act['to_aes']}, do not close it.** Win rate {pct(r['win_rate'])}, against {pct(r['mix_expected_rate'])} expected from its deal mix.")
         n += 1
-    L.append(f"{n}. **Watch list.** {len(dec['watch'])} flagged cells, each with the same person's other cells next to it and the closed deals still needed (table below). Judge them on new deals only.")
+    L.append(f"{n}. **Judge the watch list on new deals only,** after the next quarter closes. Each cell needs about {max(w['more_deals'] for w in dec['watch'])} more closed deals first.")
     n += 1
     if dec["optional"]:
-        names = ", ".join(cell_label(res, x["cell"]["rep_id"], x["cell"]["segment_id"]) for x in dec["optional"])
-        L.append(f"{n}. **Optional, for managers:** {names} is the removal-side finding. Managers may choose a replacement from AEs with direct history in the segment; the model does not pick one. Caveats are in the optional section.")
+        names = " and ".join(cell_label(res, x["cell"]["rep_id"], x["cell"]["segment_id"]) for x in dec["optional"])
+        L.append(f"{n}. **Optional, for managers:** the weakest-looking cells are {names}. Replacement candidates with direct history are listed below. The model does not choose one.")
         n += 1
+    L.append(f"{n}. **No hiring call.** The data cannot support one (see Hiring below).")
+    L += ["", "An earlier version of this model proposed an exchange between two AEs. That exchange came from the rule structure and its constraints, not from the data, and it is withdrawn."]
     L += ["", "## Watch list", "", table(WATCH_HEADERS, watch_rows(res)), "",
           f"Probability: given a starting assumption worth {k} average deals, the chance that the person's true rate is above or below the rate of the segment's other reps by any margin. "
           "It describes the evidence, not the person.", ""]
@@ -393,7 +392,7 @@ def memo_md(res):
     for o in dec["optional"]:
         c, im = o["cell"], o["impact"]
         L.append(f"- {cell_label(res, c['rep_id'], c['segment_id'])}: {c['wins']} of {c['closed']}, {pct(o['watch']['probability'], 0)} likely to be below the segment's other reps. "
-                 f"Replaced by an average AE the expected change is {approx(im['eur_diff']['median'])} a year (80% range {approx(im['eur_diff']['lo'])} to {approx(im['eur_diff']['hi'])}). "
+                 "Effect of a replacement is in the next section. "
                  + ("Replacement candidates with direct history: " + ", ".join(f"{res['names'][x['rep_id']]} ({x['wins']} of {x['closed']})" for x in o["candidates"]) + ". "
                     if o["candidates"] else "No AE outside the segment has direct history there. ")
                  + (f"A relocation that satisfies the constraints on its own: {res['names'][o['relocation']['add_ae']] if o['relocation']['add_ae'] else 'none needed'}. " if o["relocation"]
@@ -482,6 +481,9 @@ def memo_md(res):
     L += ["## Open decisions", "",
           "1. Which AE leaves Healthcare Mid-Market, and where the freed capacity goes.",
           "2. Whether to act on the optional line at all.",
-          "3. The evidence bar and the minimum number of deals.",
+          "3. The evidence bar, the shrinkage strength and the leave-one-out comparator.",
+          "4. Whether a rep-level record should ever count as evidence (it is not used now).",
+          "5. Whether the weak-segment action is a cut to two AEs or waiting one more quarter.",
+          "6. Which constraints to relax, if any, and what would settle each watch cell (about 12 more closed deals).",
           "", "Detail: `PERFORMANCE_TABLES.md`. Method: `DESIGN.md`. Shrinkage note: `SHRINKAGE_NOTE.md`.", ""]
     return "\n".join(L)

@@ -44,7 +44,7 @@ Added `segcov/pipeline.py`, `segcov/charts.py`, `segcov/report.py`, `run.py`, te
 Opened `data/PLANTED_PATTERNS.md` for the first time after commit `Add impact, stability, null test, reports, charts and run command`. Added `validate.py` and generated `VALIDATION.md`.
 - Result: of 16 planted rep-by-segment pairs (10 strong, 6 weak), 3 recovered, 13 not enough evidence, 0 wrong at the 90 percent bar; 4 recovered, 12 not enough, 0 wrong at the original 80 percent bar. All 3 cells the model flagged are planted effects in the flagged direction. The weak segment (Healthcare Mid-Market) was recovered.
 - What the key showed that the build did not: (1) the rep-level "inferred" tier assumes skill transfers between segments, and in the key skill belongs to the pair. The proposed exchange puts a rep with no planted effect into a segment, replacing a planted weak rep. It helps, but not for the reason the memo gives. (2) the segment test compared raw win rates and called Logistics Enterprise weak partly because of its cold-outbound mix.
-- Not changed: the inferred tier stays, labelled, and is listed as a decision for Artem. No threshold was changed after reading the key.
+- Not changed: the inferred tier stays, labelled, and is listed as an open decision. No threshold was changed after reading the key.
 
 ## 8. Post-validation fix (prompted by the answer key)
 This change was made after reading the key, so it is logged separately.
@@ -124,3 +124,11 @@ Changed `segcov/charts.py`, `segcov/pipeline.py`, `tests/test_pipeline_reports.p
 - Impact chart: one row per optional line, with the median and both ends of the range labelled in the memo's EUR format, and a subtitle on scope and exclusions.
 - The `proposed` alias of the current map and `violations_proposed` are removed from the pipeline; the test now checks `violations_current`.
 - Tests: 117 to 121. Added: heatmap outlines equal the watch list; the coverage chart shows only the sunset segment leaving and the slot sentence matches; scorecard label position and order; impact rows equal the optional lines.
+
+## 18. Review fix 9: memo, README, design page
+Changed `segcov/report.py`, `README.md`, `DESIGN.md`, `CHANGELOG.md`, and the regenerated `reports/`.
+- Memo: the recommendation is five short items on the first screen (no rep moves; Healthcare Mid-Market 3 AEs to 2 with win rate 3.6 percent against 14.7 percent expected; judge the watch list on new deals only, about 12 more closed deals each; optional line for managers; no hiring call), each with at most two numbers. Uncertainty is stated once, in the evidence section. The earlier exchange is named as a rule-structure artifact in two sentences. Ranges are no longer repeated between the optional and effect sections. Open decisions grew from 3 to 6.
+- README: rewritten to about 150 lines: summary, status, new workflow diagram, method table, heatmap, recommendation in five lines, what breaks and how it was found, what was cut and why, tests, validation scorecard, how to run. Every number was checked against the run after this fix: 401 closed deals, 60 won; null rates 1.3 below, 1.1 above, 92 percent any flag, 13 percent any move; sensitivity 69, 51, 48 and 28 of 72; 4 recovered, 12 not enough evidence, 0 wrong; 121 tests.
+- DESIGN: workflow diagram replaced with the README diagram; section 11 renamed "Open decisions (owner to confirm)" and rewritten; amendment 8 added.
+- "Decision for Artem" wording replaced by "open decision" in all files.
+- Tests: 121 (unchanged).

@@ -10,19 +10,21 @@ This model makes the call only where the evidence supports it, and says "keep an
 ## 2. The workflow
 ```mermaid
 flowchart TD
-  A[Closed deals and open pipeline] --> B[Rep-by-segment table with evidence strength]
-  B --> C[Mix-adjusted, shrunk rates]
-  C --> D[Segment scorecard and sunset test]
-  C --> E[Proposed coverage map under constraints]
-  D --> E
-  E --> F[Capacity and hiring view]
-  E --> G[Expected impact with a range]
-  E --> H[Stability check: first three quarters only]
-  F --> I[Decision memo]
-  G --> I
-  H --> I
-  I --> J[Review with the two sales managers]
-  J --> K[CRM changes: owner fields, routing rules, quotas]
+  A["Closed deals and open pipeline"] --> B["Rep-by-segment cells with evidence labels"]
+  B --> C["Mix-adjusted, shrunk rates (exact Beta)"]
+  C --> D["Flags against the segment's other reps"]
+  C --> E["Segment scorecard and sunset test"]
+  D --> F["Watch list with counter-evidence"]
+  D --> G["Optional line for managers"]
+  E --> H["Segment action: 3 AEs to 2"]
+  G --> I["Impact range (optional line only)"]
+  D --> J["Checks: shuffled owners, colleague removed, mature deals, 72-setting grid, first three quarters"]
+  F --> K["Decision memo"]
+  H --> K
+  I --> K
+  J --> K
+  K --> L["Review with the two sales managers"]
+  L --> M["CRM changes: owner fields and routing rules"]
 ```
 
 ## 3. Measures
@@ -70,8 +72,8 @@ Small samples (shrinkage, labels). Deal mix (adjustment, compare raw and adjuste
 ## 10. What was cut and why
 An optimisation solver: the constraints are few and a greedy rule can be explained to managers line by line. Machine learning: 463 closed deals cannot support it and nobody could defend its output. Account-level territory balancing: it is a different project (account scoring, geography) and would hide the AE-by-segment question. Also cut: a rep-level skill model pooled across segments (used only as the "inferred" evidence tier).
 
-## 11. Decisions for Artem to confirm
-Shrinkage k = 15. Labels 25 and 12. Bar 80 percent (90 percent inferred). Minimum 12 deals for a move. Sunset: 80 percent probability and 60 percent of company bookings per slot. Constraints in section 6, including the 6-change limit. Capacity percentile 75. Hire threshold half an AE. Stability cutoff after the third window quarter (close date on or before 2026-08-31). New business only for rates.
+## 11. Open decisions (owner to confirm)
+Shrinkage strength (k = 15; the data fit 5 to 20). Labels 25 and 12. Evidence bar (90 percent) and minimum 12 closed deals. The leave-one-out comparator. Whether a rep-level record should ever count as evidence (none does now). The weak-segment action: cut to two AEs, or wait one more quarter. Sunset: 80 percent probability and 60 percent of company bookings per slot. Constraints in section 6, including the 6-change limit, which matter only for the optional line. What would settle each watch cell: about 12 more closed deals, judged on new deals only. Stability cutoff after the third window quarter. New business only for rates.
 
 ## Amendments after the build (details in CHANGELOG.md)
 - Starved test uses the share of deals created, not EUR pipeline (entry 3).
@@ -88,3 +90,4 @@ Shrinkage k = 15. Labels 25 and 12. Bar 80 percent (90 percent inferred). Minimu
 - Amendment 5 (Fix 5): the hiring call is removed (section 8 above no longer applies). Capacity is calibrated on each AE's own load in the same year, so loads sit near 1 by construction, and a small deal counts the same as a large one. The capacity table stays as descriptive context, and the memo says what a hiring call would need. The impact estimate applies only to the optional line: point value and median with one sentence on why they differ, the 80 percent range, and what is not included. Flow uses closed deals only and is therefore understated.
 - Amendment 6 (Fix 7): cut what no decision uses. The cycle ratio (stage-time comparison, size bands) and the average-deal-size shrinkage are removed from the code, tables and config; sections 3 and 4 above still describe them as originally designed. The Wilson interval (a second interval beside the Beta interval), the pass-through wrappers and two rows of the alternatives table are removed. The cell analysis and the relocation rule are split into named steps. Kept: a shrunk rate with an honest interval, a null test, one segment-level finding, the constraints, and a default of doing nothing without evidence.
 - Amendment 7 (Fix 8, 2026-11-30): charts follow the new default. Evidence is a separate bar on the heatmap, flagged cells are outlined, the coverage chart shows no rep moves and one segment going from 3 AEs to 2, the scorecard states won deals beside every figure, and the impact chart covers the optional line only.
+- Amendment 8 (Fix 9, 2026-11-30): the memo and README are rewritten around the default recommendation (five short items on the first screen, uncertainty stated once in the evidence section). The workflow diagram above is updated: no capacity and hiring box, no proposed map. Section 11 is renamed "Open decisions (owner to confirm)" and lists the choices the review left open. Sections 3, 4, 5, 8 and 9 still describe the first build in places (cycle ratio, inferred tier, hiring); amendments 1 to 7 override them.

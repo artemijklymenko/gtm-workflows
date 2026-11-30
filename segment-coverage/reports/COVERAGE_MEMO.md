@@ -4,10 +4,13 @@ For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months t
 
 ## Recommendation
 
-1. **No rep moves this cycle.** 4 rep-by-segment cells are flagged. They are leads to watch, not findings to act on. An earlier version of this model proposed an exchange between two AEs; that exchange came from the rule structure and its constraints, not from the data.
-2. **Healthcare Mid-Market: reduce coverage from 3 AEs to 2, do not close it.** 1 win in 28 closed deals (3.6% against 14.7% that its source mix predicts). The anomaly is inbound conversion: 0 of 14 won, about 3 expected. Re-check after one more quarter.
-3. **Watch list.** 4 flagged cells, each with the same person's other cells next to it and the closed deals still needed (table below). Judge them on new deals only.
-4. **Optional, for managers:** Mateusz Krol in Field Services Mid-Market, Hugo Lambert in Retail Mid-Market is the removal-side finding. Managers may choose a replacement from AEs with direct history in the segment; the model does not pick one. Caveats are in the optional section.
+1. **No rep moves this cycle.** 4 rep-by-segment cells stand out from their colleagues. They are leads, listed below with each person's other results beside them.
+2. **Healthcare Mid-Market: go from 3 AEs to 2, do not close it.** Win rate 3.6%, against 14.7% expected from its deal mix.
+3. **Judge the watch list on new deals only,** after the next quarter closes. Each cell needs about 12 more closed deals first.
+4. **Optional, for managers:** the weakest-looking cells are Mateusz Krol in Field Services Mid-Market and Hugo Lambert in Retail Mid-Market. Replacement candidates with direct history are listed below. The model does not choose one.
+5. **No hiring call.** The data cannot support one (see Hiring below).
+
+An earlier version of this model proposed an exchange between two AEs. That exchange came from the rule structure and its constraints, not from the data, and it is withdrawn.
 
 ## Watch list
 
@@ -22,8 +25,8 @@ Probability: given a starting assumption worth 15 average deals, the chance that
 
 ## Optional line for managers
 
-- Mateusz Krol in Field Services Mid-Market: 0 of 19, 96% likely to be below the segment's other reps. Replaced by an average AE the expected change is EUR 69,000 a year (80% range -EUR 23,000 to EUR 191,000). Replacement candidates with direct history: Jonas Weiler (2 of 9). No relocation satisfies the constraints on its own: break a constraint.
-- Hugo Lambert in Retail Mid-Market: 0 of 15, 95% likely to be below the segment's other reps. Replaced by an average AE the expected change is EUR 28,000 a year (80% range -EUR 11,000 to EUR 77,000). Replacement candidates with direct history: Alina Rusu (0 of 9). No relocation satisfies the constraints on its own: overload the segment.
+- Mateusz Krol in Field Services Mid-Market: 0 of 19, 96% likely to be below the segment's other reps. Effect of a replacement is in the next section. Replacement candidates with direct history: Jonas Weiler (2 of 9). No relocation satisfies the constraints on its own: break a constraint.
+- Hugo Lambert in Retail Mid-Market: 0 of 15, 95% likely to be below the segment's other reps. Effect of a replacement is in the next section. Replacement candidates with direct history: Alina Rusu (0 of 9). No relocation satisfies the constraints on its own: overload the segment.
 
 ## Expected effect of the optional line
 
@@ -85,6 +88,9 @@ The capacity table is descriptive. Capacity is calibrated on each AE's own open-
 
 1. Which AE leaves Healthcare Mid-Market, and where the freed capacity goes.
 2. Whether to act on the optional line at all.
-3. The evidence bar and the minimum number of deals.
+3. The evidence bar, the shrinkage strength and the leave-one-out comparator.
+4. Whether a rep-level record should ever count as evidence (it is not used now).
+5. Whether the weak-segment action is a cut to two AEs or waiting one more quarter.
+6. Which constraints to relax, if any, and what would settle each watch cell (about 12 more closed deals).
 
 Detail: `PERFORMANCE_TABLES.md`. Method: `DESIGN.md`. Shrinkage note: `SHRINKAGE_NOTE.md`.
