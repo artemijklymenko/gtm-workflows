@@ -52,3 +52,6 @@ coverage:
 review:
   deals_to_inspect: 8
   stalled_closeout_list: 8
+
+bulk_edit:
+  share_of_in_quarter_deals: 0.5    # a snapshot where this share of in-quarter deals was pushed is flagged
