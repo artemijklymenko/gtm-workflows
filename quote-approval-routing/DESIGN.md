@@ -1,6 +1,6 @@
 # HubSpot design: Nethbrook quote approvals
 
-Status: design, written before the build. Facts marked "open" are not yet verified.
+Status: design written before the build. The formula generator is built and tested offline. Nothing is created in HubSpot yet: the `HUBSPOT_TOKEN` secret was missing (see hubspot/BUILD_LOG.md). Facts marked "open" are not verified.
 
 ## 1. The problem
 
@@ -67,6 +67,7 @@ The workflow is the one HubSpot generates for quote approvals. It only branches 
 - Can rollup properties be created through the API, or only in the UI?
 - How does HubSpot round an exact half (for example 10.005)? Does it match halves up?
 - How long do calculated and rollup fields take to fill after a line change?
+- Does the API formula grammar accept `round_nearest` and `round_down`? The docs list them only for the UI grammar (hubspot/NOTES.md).
 
 ## 7. Decisions for Artem to confirm
 

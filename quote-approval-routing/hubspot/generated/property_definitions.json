@@ -1,0 +1,680 @@
+{
+  "generated_from": "policy/approval_policy.yaml",
+  "do_not_edit": "Run render_formulas.py to regenerate this file",
+  "group": {
+    "name": "nb_approval",
+    "label": "Nethbrook approval"
+  },
+  "inputs": {
+    "line_items": {
+      "kind": {
+        "name": "nb_line_kind",
+        "native": false
+      },
+      "list_unit_price": {
+        "name": "nb_list_unit_price",
+        "native": false
+      },
+      "unit_price": {
+        "name": "price",
+        "native": true
+      },
+      "quantity": {
+        "name": "quantity",
+        "native": true
+      },
+      "line_discount_pct": {
+        "name": "hs_discount_percentage",
+        "native": true
+      },
+      "billing_frequency": {
+        "name": "recurringbillingfrequency",
+        "native": true
+      },
+      "term_months": {
+        "name": "nb_term_months",
+        "native": false
+      },
+      "auto_renew": {
+        "name": "nb_auto_renew",
+        "native": false
+      }
+    },
+    "quotes": {
+      "currency": {
+        "name": "hs_currency",
+        "native": true
+      },
+      "payment_terms_days": {
+        "name": "nb_payment_terms_days",
+        "native": false
+      },
+      "quote_level_discount_pct": {
+        "name": "nb_quote_discount_pct",
+        "native": false
+      }
+    },
+    "billing_frequencies": [
+      "monthly",
+      "quarterly",
+      "annually"
+    ]
+  },
+  "properties": [
+    {
+      "name": "nb_line_kind",
+      "label": "NB line kind",
+      "kind": "input",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "enumeration",
+      "fieldType": "select",
+      "options": [
+        "recurring",
+        "one_time"
+      ],
+      "description": "recurring counts for approval; one_time is ignored"
+    },
+    {
+      "name": "nb_list_unit_price",
+      "label": "NB list unit price",
+      "kind": "input",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "number",
+      "description": "List price per billing period. Stored apart because reps can edit the unit price"
+    },
+    {
+      "name": "nb_term_months",
+      "label": "NB term (months)",
+      "kind": "input",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "number"
+    },
+    {
+      "name": "nb_auto_renew",
+      "label": "NB auto-renew",
+      "kind": "input",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "bool",
+      "fieldType": "booleancheckbox"
+    },
+    {
+      "name": "nb_payment_terms_days",
+      "label": "NB payment terms (days)",
+      "kind": "input",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "30 means Net 30"
+    },
+    {
+      "name": "nb_quote_discount_pct",
+      "label": "NB quote-level discount (%)",
+      "kind": "input",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "Any value above 0 sends the quote back to the rep"
+    },
+    {
+      "name": "nb_line_is_recurring",
+      "label": "NB line is recurring",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if string(nb_line_kind) = 'recurring' then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_line_is_credit",
+      "label": "NB line is credit",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(price) and price < 0 then 1 else 0 endif",
+      "description": "A recurring line with a negative unit price"
+    },
+    {
+      "name": "nb_line_billings_per_year",
+      "label": "NB billings per year",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if string(recurringbillingfrequency) = 'monthly' then 12 elseif string(recurringbillingfrequency) = 'quarterly' then 4 elseif string(recurringbillingfrequency) = 'annually' then 1 else 0 endif",
+      "description": "0 means the billing frequency is not one the policy knows"
+    },
+    {
+      "name": "nb_line_discount_used",
+      "label": "NB line discount used (%)",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if is_present(hs_discount_percentage) then hs_discount_percentage else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_line_bad",
+      "label": "NB line unreadable",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if not (string(nb_line_kind) = 'recurring' or string(nb_line_kind) = 'one_time') then 1 elseif nb_line_is_recurring = 1 and (not is_present(price) or not is_present(quantity) or quantity <= 0 or (is_present(nb_list_unit_price) and nb_list_unit_price < 0) or (is_present(hs_discount_percentage) and (hs_discount_percentage < 0 or hs_discount_percentage > 100)) or nb_line_billings_per_year = 0 or (is_present(nb_term_months) and (nb_term_months < 1 or round_down(nb_term_months, 0) != nb_term_months))) then 1 else 0 endif",
+      "description": "1 when a value cannot be worked with. The quote goes to deal desk"
+    },
+    {
+      "name": "nb_line_missing_term",
+      "label": "NB line missing term",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_line_is_recurring = 1 and not is_present(nb_term_months) then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_line_no_list_price",
+      "label": "NB line without list price",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_line_is_recurring = 1 and nb_line_is_credit = 0 and (not is_present(nb_list_unit_price) or nb_list_unit_price = 0) then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_line_no_autorenew",
+      "label": "NB line not auto-renewing",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_line_is_recurring = 1 and not bool(nb_auto_renew) then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_line_term_hi",
+      "label": "NB line term (for max)",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(nb_term_months) then nb_term_months else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_line_term_lo",
+      "label": "NB line term (for min)",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(nb_term_months) then nb_term_months else 1000000 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_line_annual_list",
+      "label": "NB line annual list value",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_line_is_recurring = 1 and nb_line_is_credit = 0 and is_present(nb_list_unit_price) and is_present(quantity) then nb_list_unit_price * quantity * nb_line_billings_per_year else 0 endif",
+      "description": "List price x quantity x billings per year. Credits add nothing"
+    },
+    {
+      "name": "nb_line_annual_net",
+      "label": "NB line annual net value",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "line_items",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(price) and is_present(quantity) then if nb_line_is_credit = 1 then price * quantity * nb_line_billings_per_year else price * quantity * nb_line_billings_per_year * (1 - nb_line_discount_used / 100) endif else 0 endif",
+      "description": "Unit price x quantity x billings per year, less the line discount. A credit's own discount is ignored"
+    },
+    {
+      "name": "nb_ru_annual_list",
+      "label": "NB annual list (raw)",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_annual_list",
+        "function": "sum"
+      }
+    },
+    {
+      "name": "nb_ru_annual_net",
+      "label": "NB annual net (raw)",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_annual_net",
+        "function": "sum"
+      }
+    },
+    {
+      "name": "nb_ru_recurring_lines",
+      "label": "NB recurring lines",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_is_recurring",
+        "function": "sum"
+      }
+    },
+    {
+      "name": "nb_ru_bad_lines",
+      "label": "NB unreadable lines",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_bad",
+        "function": "sum"
+      }
+    },
+    {
+      "name": "nb_ru_missing_term_lines",
+      "label": "NB lines missing a term",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_missing_term",
+        "function": "sum"
+      }
+    },
+    {
+      "name": "nb_ru_no_list_price_lines",
+      "label": "NB lines without list price",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_no_list_price",
+        "function": "sum"
+      }
+    },
+    {
+      "name": "nb_ru_no_autorenew_lines",
+      "label": "NB lines not auto-renewing",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_no_autorenew",
+        "function": "sum"
+      }
+    },
+    {
+      "name": "nb_ru_term_max",
+      "label": "NB longest term",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_term_hi",
+        "function": "max"
+      }
+    },
+    {
+      "name": "nb_ru_term_min",
+      "label": "NB shortest term",
+      "kind": "rollup",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "number",
+      "description": "",
+      "rollup": {
+        "source_object": "line_items",
+        "source_property": "nb_line_term_lo",
+        "function": "min"
+      }
+    },
+    {
+      "name": "nb_annual_list",
+      "label": "NB annual list value",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "round_nearest(nb_ru_annual_list, 2)",
+      "description": "Rounded before any comparison"
+    },
+    {
+      "name": "nb_annual_net",
+      "label": "NB annual net value",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "round_nearest(nb_ru_annual_net, 2)",
+      "description": ""
+    },
+    {
+      "name": "nb_effective_discount_pct",
+      "label": "NB effective discount (%)",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_annual_list > 0 then round_nearest((nb_annual_list - nb_annual_net) / nb_annual_list * 100, 2) else 0 endif",
+      "description": "Calculated from the rounded totals, then rounded"
+    },
+    {
+      "name": "nb_rule_discount",
+      "label": "NB rule 1: discount",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "string",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_annual_list <= 20000 then if nb_effective_discount_pct <= 10 then 'none' elseif nb_effective_discount_pct <= 20 then 'sales_manager' elseif nb_effective_discount_pct <= 30 then 'vp_sales' else 'finance' endif elseif nb_annual_list <= 75000 then if nb_effective_discount_pct <= 10 then 'none' elseif nb_effective_discount_pct <= 25 then 'sales_manager' elseif nb_effective_discount_pct <= 35 then 'vp_sales' else 'finance' endif else if nb_effective_discount_pct <= 5 then 'none' elseif nb_effective_discount_pct <= 15 then 'sales_manager' elseif nb_effective_discount_pct <= 30 then 'vp_sales' else 'finance' endif endif",
+      "description": ""
+    },
+    {
+      "name": "nb_rule_term",
+      "label": "NB rule 2: contract term",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "string",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_ru_term_max >= 1 and nb_ru_term_max <= 1 and nb_ru_no_autorenew_lines = 0 then 'sales_manager' elseif nb_ru_term_max >= 2 and nb_ru_term_max <= 11 then 'vp_sales' elseif nb_ru_term_max >= 12 and nb_ru_term_max <= 12 then 'none' elseif nb_ru_term_max >= 13 and nb_ru_term_max <= 23 then 'vp_sales' elseif nb_ru_term_max >= 24 and nb_ru_term_max <= 24 then 'none' elseif nb_ru_term_max >= 25 and nb_ru_term_max <= 35 then 'vp_sales' elseif nb_ru_term_max >= 36 and nb_ru_term_max <= 36 then 'vp_sales' elseif nb_ru_term_max >= 37 then 'finance' else 'uncovered' endif",
+      "description": ""
+    },
+    {
+      "name": "nb_rule_payment_terms",
+      "label": "NB rule 3: payment terms",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "string",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if is_present(nb_payment_terms_days) then if nb_payment_terms_days <= 30 then 'none' elseif nb_payment_terms_days <= 60 then 'finance' else 'too_long' endif else 'missing' endif",
+      "description": ""
+    },
+    {
+      "name": "nb_rank_discount",
+      "label": "NB rank: discount",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_rule_discount = 'none' then 0 elseif nb_rule_discount = 'sales_manager' then 1 elseif nb_rule_discount = 'vp_sales' then 2 elseif nb_rule_discount = 'finance' then 3 else 3 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_rank_term",
+      "label": "NB rank: term",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_rule_term = 'none' then 0 elseif nb_rule_term = 'sales_manager' then 1 elseif nb_rule_term = 'vp_sales' then 2 elseif nb_rule_term = 'finance' then 3 else 3 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_rank_payment_terms",
+      "label": "NB rank: payment terms",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_rule_payment_terms = 'none' then 0 elseif nb_rule_payment_terms = 'sales_manager' then 1 elseif nb_rule_payment_terms = 'vp_sales' then 2 elseif nb_rule_payment_terms = 'finance' then 3 else 3 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_required_rank",
+      "label": "NB required rank",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "max(nb_rank_discount, nb_rank_term, nb_rank_payment_terms)",
+      "description": "Highest approver any rule names"
+    },
+    {
+      "name": "nb_fix_no_payment_terms",
+      "label": "NB fix: no payment terms",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if is_present(nb_payment_terms_days) then 0 else 1 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_fix_missing_term",
+      "label": "NB fix: line without term",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_ru_missing_term_lines > 0 then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_fix_quote_discount",
+      "label": "NB fix: quote-level discount",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if is_present(nb_quote_discount_pct) and nb_quote_discount_pct > 0 then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_fix_total",
+      "label": "NB fix: total",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "nb_fix_no_payment_terms + nb_fix_missing_term + nb_fix_quote_discount",
+      "description": ""
+    },
+    {
+      "name": "nb_fix_messages",
+      "label": "NB fix: message to rep",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "string",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 0 then 'Add payment terms to the quote (for example Net 30).' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 0 then 'Add a contract term to every recurring line.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 0 then 'Add payment terms to the quote (for example Net 30). Add a contract term to every recurring line.' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 1 then 'Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 1 then 'Add payment terms to the quote (for example Net 30). Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 1 then 'Add a contract term to every recurring line. Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 1 then 'Add payment terms to the quote (for example Net 30). Add a contract term to every recurring line. Remove the quote-level discount and put it on the line items.' else '' endif",
+      "description": ""
+    },
+    {
+      "name": "nb_dd_currency",
+      "label": "NB deal desk: currency",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if string(hs_currency) = 'EUR' then 0 else 1 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_dd_no_recurring",
+      "label": "NB deal desk: no recurring lines",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_ru_recurring_lines > 0 then 0 else 1 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_dd_mixed_terms",
+      "label": "NB deal desk: mixed terms",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_ru_term_max = nb_ru_term_min then 0 else 1 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_dd_no_list_price",
+      "label": "NB deal desk: line without list price",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_ru_no_list_price_lines > 0 then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_dd_payment_too_long",
+      "label": "NB deal desk: payment terms too long",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if is_present(nb_payment_terms_days) and nb_payment_terms_days > 60 then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_dd_zero_list",
+      "label": "NB deal desk: no annual list value",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_annual_list > 0 then 0 else 1 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_dd_term_not_covered",
+      "label": "NB deal desk: term not in policy",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_rule_term = 'uncovered' then 1 else 0 endif",
+      "description": ""
+    },
+    {
+      "name": "nb_dd_unreadable",
+      "label": "NB deal desk: unreadable or blank input",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if is_present(nb_ru_annual_list) and is_present(nb_ru_annual_net) and is_present(nb_ru_bad_lines) and is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and is_present(nb_ru_no_autorenew_lines) and is_present(nb_ru_no_list_price_lines) and nb_ru_bad_lines = 0 and not (is_present(nb_payment_terms_days) and (nb_payment_terms_days < 0 or round_down(nb_payment_terms_days, 0) != nb_payment_terms_days)) and not (is_present(nb_quote_discount_pct) and nb_quote_discount_pct < 0) then 0 else 1 endif",
+      "description": "Safety net: any blank rollup or unreadable value counts"
+    },
+    {
+      "name": "nb_dd_total",
+      "label": "NB deal desk: total",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "number",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "nb_dd_currency + nb_dd_no_recurring + nb_dd_mixed_terms + nb_dd_no_list_price + nb_dd_payment_too_long + nb_dd_zero_list + nb_dd_term_not_covered + nb_dd_unreadable",
+      "description": ""
+    },
+    {
+      "name": "nb_required_approver",
+      "label": "Required approver",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "string",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_fix_total > 0 then 'fix_and_resubmit' elseif nb_dd_total = 0 and is_present(nb_required_rank) then if nb_required_rank = 0 then 'none' elseif nb_required_rank = 1 then 'sales_manager' elseif nb_required_rank = 2 then 'vp_sales' elseif nb_required_rank = 3 then 'finance' else 'deal_desk' endif else 'deal_desk' endif",
+      "description": "The one field the approval workflow branches on"
+    },
+    {
+      "name": "nb_route_outcome",
+      "label": "Route outcome",
+      "kind": "calculated",
+      "groupName": "nb_approval",
+      "objectType": "quotes",
+      "type": "string",
+      "fieldType": "calculation_equation",
+      "calculationFormula": "if nb_fix_total > 0 then 'fix_and_resubmit' elseif nb_dd_total = 0 and is_present(nb_required_rank) then if nb_required_rank = 0 then 'auto_approved' else 'approval_required' endif else 'deal_desk' endif",
+      "description": ""
+    }
+  ]
+}

@@ -35,6 +35,9 @@ def main():
     request = yaml.safe_load((HERE / "run_request.yaml").read_text(encoding="utf-8"))
     steps = request.get("steps") or []
     print(f"Steps requested: {steps}")
+    if not steps:
+        print("No steps requested, so HubSpot is not contacted.")
+        return
     try:
         client = connect()
         for name in steps:
