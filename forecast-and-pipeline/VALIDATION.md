@@ -44,7 +44,7 @@ What the build could not see: the key separates a real slip (odds multiplied by 
 | Other reps, same measure | 21% | 21 percent |
 | Pushes per 100 deal-weeks, R10 / R07 / others | 6.5 / 1.3 / 1.6 to 2.6 | R10 expects dates too early and gets pushed; R07 too late |
 
-What the build found: R10's Commit record (4 of 67) is the starkest line in the track record, and the rep calibration is built to act on it. The date habit shows up as R10 having by far the highest push rate and R07 the lowest.
+What the build found: R10's Commit record (4 of 67) is the starkest line in the track record (REP_RECORDS.md reports it as a descriptive count). The date habit shows up as R10 having by far the highest push rate and R07 the lowest.
 
 What it missed or did badly:
 
@@ -107,6 +107,9 @@ Account fit, customer health, solution demand and quote exceptions have no forec
 6. A real slip cannot be told from a catch-up push in snapshot data.
 7. The under-forecast from deals that close earlier than their date was reported but not traced to its main source, R07's late dates.
 
-## What was not tuned
+## Choices made after reading the key
 
-The forecast, the backtest method and the weights were not changed after reading the key. Methods 1, 2, 2b and 3a give the same numbers as before; method 3 and the early-warning figures changed only because the stalled multiplier changed (see CHANGELOG 12).
+- Stalled multiplier 2.0 to 3.0, chosen on closed deals after the key was read. Tables that depend on it (stalled flags, stalled lists, early warning) are not independent tests, and the stalled precision is in-sample.
+- Rep-habit thresholds (push-rate multiple, wins never in Commit) and the Commit-record limits were set after reading the key.
+- Expansion deals were left out of win-rate tables after the key showed them distorting segment rates. Those tables were later removed from the build, so the exclusion no longer applies (CHANGELOG 15 and DESIGN Amendments).
+- The forecast and backtest were changed later too, after an independent review rather than the key: see CHANGELOG 15 and DESIGN Amendments. This file was regenerated from the current code.

@@ -1,6 +1,6 @@
 # Design: forecast accuracy and pipeline governance
 
-Written before any code. Company: Nethbrook (fictional, EUR). Data: `data/out/*.csv`.
+First written before the analysis code, then amended; every later change is listed under Amendments at the end, with a date. The answer key (`data/PLANTED_PATTERNS.md`) was in the repository throughout; the first analysis was written without consulting it, which git history cannot prove. Company: Nethbrook (fictional, EUR). Data: `data/out/*.csv`.
 
 ## 1. The problem in three lines
 
@@ -40,10 +40,10 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 
 - **Simple weights, not a model.** The forecast is a sum of amount times a win rate per category. A VP can check it with a calculator and a rep can see why a deal is weighted the way it is.
 - **Weights come from history, in layers.** Cold-start prior, then team rate per category, then team rate per category and weeks-to-go bucket. Each layer starts from the one above and moves toward the data as samples grow. The priors are assumptions and are labelled as such.
-- **Rep calibration is a factor, not a new rate.** A rep's factor is their shrunk win rate in a category divided by the team's. A rep with fewer than 8 deals in a category gets factor 1.0 (the team rate).
+- **(Superseded, see Amendments.) Rep calibration is a factor, not a new rate.** A rep's factor is their shrunk win rate in a category divided by the team's. A rep with fewer than 8 deals in a category gets factor 1.0 (the team rate).
 - **No lookahead.** Every number for snapshot date S uses only rows dated before S. Weights come only from quarters that ended before S. A test changes later data and checks the forecast does not move.
-- **Risk adjustments are learned.** For each flag, the multiplier is observed wins divided by the wins the category weight predicted, over flagged deals in finished quarters. Fewer than 15 flagged deals means multiplier 1.0. Multipliers can only lower a weight.
-- **The range reflects two sources of doubt:** deal-by-deal chance (a deal either closes or it does not) and uncertainty in the win rates. It is an 80 percent range. The backtest reports how often the actual landed inside.
+- **(Superseded, see Amendments.) Risk adjustments are learned.** For each flag, the multiplier is observed wins divided by the wins the category weight predicted, over flagged deals in finished quarters. Fewer than 15 flagged deals means multiplier 1.0. Multipliers can only lower a weight.
+- **(Superseded, see Amendments.) The range reflects two sources of doubt:** deal-by-deal chance (a deal either closes or it does not) and uncertainty in the win rates. It is an 80 percent range. The backtest reports how often the actual landed inside.
 - **Rates count deals, not euros.** Deal counts give larger samples. The amounts enter when the weights are applied.
 - **The 2026-11-30 state comes from `deals.csv`.** The last weekly snapshot is 2026-11-23. The pack uses `deals.csv` as the state at end of day 2026-11-30 and compares it with 2026-11-23.
 
@@ -58,7 +58,7 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 | Snapshot gaps | A deal open on both sides of a missing Monday. Check dates are weekly and deals do not vanish and reappear. |
 | Quota changes mid-year | Coverage jumps without a pipeline change. The data holds one quota per rep, so this build cannot see it. |
 | Tiny samples per rep | Wide gap between rep rate and team rate on a handful of deals. The guard falls back to team rate. |
-| Open deals with a past close date | Expected date earlier than the snapshot date. Counted and reported as stale. |
+| Open deals with a past close date | Expected date earlier than the snapshot date. Deals dated before the quarter began are stale: reported and left out of the forecast. Deals dated inside the quarter but already past are overdue: counted in the forecast and marked. |
 
 ## 6. What was cut and why
 
@@ -95,3 +95,16 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 | Minimum flagged deals to learn a multiplier | 15 |
 | Rates exclude legacy customer deals; push-to-win analysis uses in-window deals only | yes |
 | Quarterly quota | annual divided by 4, all 8 AEs |
+
+## 8. Amendments
+
+Dated list of changes after the first version of this page. The CHANGELOG has the numbers.
+
+- First build (undated in the log, CHANGELOG 12): stalled multiplier 2.0 to 3.0, rep-habit thresholds added, and expansion deals left out of win-rate tables, all after the answer key was read. The win-rate tables by push count and by segment were removed later, so the expansion exclusion no longer applies.
+- 2026-11-30 (CHANGELOG 15.1): the forecast call is raw rep Commit. The challenge figure is team weights on Commit, Best Case and Pipeline. The headline rule, the rep-calibrated method and the risk-adjusted method were removed. Three backtest methods remain, plus an optional fourth with a pull-in term.
+- 2026-11-30 (15.2): no probabilistic range. The pack shows past signed errors at the horizon and a scenario band. A real range needs about eight finished quarters.
+- 2026-11-30 (15.3): the decomposition of bias into weighting, categories not counted, pull-ins and created-and-closed deals. A team-level pull-in term is reported as a disclosed bias note. A per-rep date correction and a create-and-close term were cut (section 6).
+- 2026-11-30 (15.4): early warning measured by miss class, with precision, recall, base rate and lift, deal-level flags kept apart from the owner-record flag, and weeks of warning.
+- 2026-11-30 (15.5): rep track records are descriptive, with counts and a small-sample marker. No multipliers.
+- 2026-11-30 (15.6): worked example, failure example and a short current call. The pipeline-health report was folded into the backtest appendix.
+- 2026-11-30 (15.7): threshold footnotes and wording about the answer key corrected.

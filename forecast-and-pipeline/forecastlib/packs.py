@@ -4,7 +4,7 @@ Every number comes from the dicts that `reviewpack.build_review` and `what_happe
 """
 from . import charts
 from .forecast import MAIN_METHODS
-from .reports import LABEL, eur, p0, p1, qname, table
+from .reports import LABEL, THRESHOLD_NOTE, eur, p0, p1, qname, table
 
 DEF_DUE = "Due this quarter: an open deal whose expected close date falls inside the quarter, overdue deals included."
 DEF_COVERAGE = "Coverage: open pipeline due this quarter, any category, divided by remaining quota (quarterly quota minus closed won so far)."
@@ -122,7 +122,7 @@ def _appendix(R, rv, current=False):
          + ", ".join(f"{c} {v['wins']} of {v['n']} ({p0(v['wins'] / v['n'])})" for c, v in rv["weights"]["team"]["all"].items()) + ".",
          f"- {rv['stale']} open deals have an expected close date before the quarter began and are left out. "
          f"{sum(1 for d in rv['due'] if d['overdue'])} deals due this quarter have an expected date that is already past and are counted.",
-         "- The stalled threshold was chosen after the answer key was read, on closed deals (README, honesty section). Rep thresholds were also set after reading it.",
+         "- " + THRESHOLD_NOTE,
          "- Backtest, definitions and data checks are in `BACKTEST.md`.", ""]
     return L
 

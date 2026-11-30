@@ -1,8 +1,8 @@
 """Compare the build's findings with the planted behaviours. Writes VALIDATION.md.
 
 Run: python forecast-and-pipeline/validate.py
-The planted values below are copied by hand from data/PLANTED_PATTERNS.md (the answer key), which was opened only
-after the build was committed. Everything labelled "this build" is computed here with the library code.
+The planted values below are copied by hand from data/PLANTED_PATTERNS.md (the answer key). The key was in the
+repository throughout; the analysis was written without consulting it, which cannot be proven from git history. Everything labelled "this build" is computed here with the library code.
 """
 import copy
 import sys
@@ -27,7 +27,7 @@ from forecastlib.reports import eur, p0, p1, table  # noqa: E402
 from forecastlib.stages import completed_stays, lookup_typical, typical_table  # noqa: E402
 from forecastlib.warning import build_all_units, evaluate  # noqa: E402
 
-FIRST_BUILD_COMMIT = "7fcd630"      # last commit before the answer key was opened
+FIRST_BUILD_COMMIT = "7fcd630"      # last commit of the first build, written without consulting the answer key (not provable from history)
 
 
 def new_business_closed(data):
@@ -221,7 +221,7 @@ def build():
                ["R07 wins since 2025-12-01 never in Commit", f"{B['wins']['R07']['never']} of {B['wins']['R07']['wins']} ({p0(B['wins']['R07']['share'])})", "94 percent"],
                ["Other reps, same measure", p0(B["others_never"]), "21 percent"],
                ["Pushes per 100 deal-weeks, R10 / R07 / others", f"{B['push']['R10']['per_100']:.1f} / {B['push']['R07']['per_100']:.1f} / {min(v['per_100'] for k, v in B['push'].items() if k not in ('R10', 'R07')):.1f} to {max(v['per_100'] for k, v in B['push'].items() if k not in ('R10', 'R07')):.1f}", "R10 expects dates too early and gets pushed; R07 too late"]]), "",
-        "What the build found: R10's Commit record (4 of 67) is the starkest line in the track record, and the rep calibration is built to act on it. "
+        "What the build found: R10's Commit record (4 of 67) is the starkest line in the track record (REP_RECORDS.md reports it as a descriptive count). "
         "The date habit shows up as R10 having by far the highest push rate and R07 the lowest.", "",
         "What it missed or did badly:", "",
         "- **The first build's rep calibration under-corrected R10.** Her Commit record is 4 of 67 against 51 of 148 for the team, but the calibration factor was floored at 0.5. "
@@ -282,8 +282,11 @@ def build():
         "5. Rep by segment fit was not analysed.",
         "6. A real slip cannot be told from a catch-up push in snapshot data.",
         "7. The under-forecast from deals that close earlier than their date was reported but not traced to its main source, R07's late dates.", "",
-        "## What was not tuned", "",
-        "The forecast, the backtest method and the weights were not changed after reading the key. Methods 1, 2, 2b and 3a give the same numbers as before; method 3 and the early-warning figures changed only because the stalled multiplier changed (see CHANGELOG 12).", ""]
+        "## Choices made after reading the key", "",
+        "- Stalled multiplier 2.0 to 3.0, chosen on closed deals after the key was read. Tables that depend on it (stalled flags, stalled lists, early warning) are not independent tests, and the stalled precision is in-sample.",
+        "- Rep-habit thresholds (push-rate multiple, wins never in Commit) and the Commit-record limits were set after reading the key.",
+        "- Expansion deals were left out of win-rate tables after the key showed them distorting segment rates. Those tables were later removed from the build, so the exclusion no longer applies (CHANGELOG 15 and DESIGN Amendments).",
+        "- The forecast and backtest were changed later too, after an independent review rather than the key: see CHANGELOG 15 and DESIGN Amendments. This file was regenerated from the current code.", ""]
     return "\n".join(L)
 
 

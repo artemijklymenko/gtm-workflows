@@ -141,3 +141,14 @@ After:
 - PIPELINE_HEALTH.md was removed; its remaining content sits in the BACKTEST.md appendix.
 - Charts: five remain (backtest error, forecast call, bias by component, early warning, commit by rep); five unreferenced charts were deleted.
 - 82 tests pass.
+
+### 15.7 Thresholds set after the answer key, and wording about the key
+
+Before: tables that depend on the stalled multiplier (3.0), the rep-habit limits and the Commit-record limits carried no note that these were set after the key was read. The stalled precision was presented without saying it is in-sample. README, VALIDATION.md and `validate.py` said the build was "blind" and that the key was "opened only after" the build, and that the forecast and backtest were unchanged. DESIGN said it was written before any code and stated that past-dated open deals are all stale.
+
+After:
+- One threshold note (`THRESHOLD_NOTE` in `forecastlib/reports.py`) appears in the early-warning section of BACKTEST.md, in REP_RECORDS.md and in the appendix of the packs. It names the stalled multiplier, the rep-habit limits and the Commit-record limits, and says the stalled precision is in-sample (stalled: 35 of 36 flagged deals missed the quarter, in the deals the multiplier was chosen on). The multiplier was not re-chosen from earlier quarters only; it is marked instead.
+- The expansion exclusion no longer applies: the win-rate tables by push count and by segment were removed in earlier fixes, and the unused `new_business_tables_exclude` key was removed from `config.yaml`.
+- Wording: the key was in the repository throughout; the first analysis was written without consulting it, which cannot be proven from git history. Replaced in README, DESIGN and `validate.py`; VALIDATION.md regenerated.
+- README sentence "the forecast and the backtest were not changed" corrected: they were changed after an independent review (CHANGELOG 15), not because of the key.
+- DESIGN: "written before any code" qualified; a dated Amendments section lists every later change; the statement on past-dated open deals now matches the code (dated before the quarter began: stale and excluded; dated inside the quarter but past: overdue and counted); superseded bullets are marked.

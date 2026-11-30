@@ -185,6 +185,8 @@ One setting changed at a time, mean absolute error over the 39 forecasts. The he
 
 Unit: a deal in a quarter, counted if it was in Commit or Best Case with an expected close inside the quarter at some Monday. There are 303 such deals across the three quarters and 237 missed the quarter (78%). Deal-level flags: pushed 2 or more times; stalled (more than 3.0 times the typical days in stage); expected close in the last 4 weeks while still before Proposal. Owner-record flag: the owner has 20 or more deals in the category on record and a rate below 75% of the team's. It sits on every deal of that owner from the first week, so it is kept apart from the deal-level flags.
 
+Note on thresholds: Thresholds set after the answer key was read: the stalled multiplier (3.0, raised from 2.0 after the key showed stalls at 6 to 12 times the typical stage time, and chosen on closed deals), the rep-habit limits (push-rate multiple, wins never in Commit) and the Commit-record limits for describing a rep. The answer key was in the repository throughout; these choices were made after reading it, so tables that depend on them are not independent tests. Precision for the stalled flag is in-sample: the multiplier was picked on deals that are also in these quarters.
+
 ### What kind of miss
 
 | Outcome of a forecast deal | Deals | Euros |
@@ -241,7 +243,7 @@ By deal-level flag alone (all forecast deals, outcome: missed the quarter):
 | late_early_stage | 18 of 20 | 90% | 18 of 230 | 8% | 230 of 295 | 78% | 1.15 |
 | owner record | 43 of 47 | 91% | 43 of 230 | 19% | 230 of 295 | 78% | 1.17 |
 
-The stalled multiplier was picked after reading the answer key, and on closed deals, so the stalled row is in-sample for the deals it was tuned on. See the footnote in the README.
+The stalled row is in-sample (see the note on thresholds above).
 
 ![Early warning](charts/early_warning.png)
 

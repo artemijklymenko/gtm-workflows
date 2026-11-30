@@ -6,6 +6,11 @@ from .pullin import concentration, late_wins_shares, mean_parts
 from .forecast import MAIN_METHODS, METHODS
 from .quarters import bucket_name, parse_quarter, quarter_label
 
+THRESHOLD_NOTE = ("Thresholds set after the answer key was read: the stalled multiplier (3.0, raised from 2.0 after the key showed stalls at 6 to 12 times the typical stage time, and chosen on closed deals), "
+                  "the rep-habit limits (push-rate multiple, wins never in Commit) and the Commit-record limits for describing a rep. The answer key was in the repository throughout; "
+                  "these choices were made after reading it, so tables that depend on them are not independent tests. "
+                  "Precision for the stalled flag is in-sample: the multiplier was picked on deals that are also in these quarters.")
+
 LABEL = {"raw_commit": "1. Raw rep Commit", "team_cb": "2. Team weights, Commit + Best Case",
          "team_all": "3. Team weights, Commit + Best Case + Pipeline (challenge figure)",
          "team_all_pullin": "4. As 3, plus a team-level pull-in term (optional line)"}
@@ -226,6 +231,7 @@ def early_warning_section(R, charts_dir):
            f"expected close in the last {cfg['flags']['late_weeks']} weeks while still before Proposal. "
            f"Owner-record flag: the owner has {cfg['flags']['owner_record_min_deals']} or more deals in the category on record and a rate below {p0(cfg['flags']['owner_record_below_team_share'])} of the team's. "
            "It sits on every deal of that owner from the first week, so it is kept apart from the deal-level flags.", "",
+           "Note on thresholds: " + THRESHOLD_NOTE, "",
            "### What kind of miss", "",
            table(["Outcome of a forecast deal", "Deals", "Euros"], [["Won in the quarter", m["won"]["deals"], eur(m["won"]["eur"])]] + rows_miss), "",
            f"{m['slipped']} deals slipped out of the quarter and only {m['slipped_later_won']} of them later won. Most deals that miss are lost, not delayed: "
@@ -245,7 +251,7 @@ def early_warning_section(R, charts_dir):
     out += ["By deal-level flag alone (all forecast deals, outcome: missed the quarter):", "",
             table(["Flag", "Hits of flagged", "Precision", "Hits of all misses", "Recall", "Deals with the outcome (base)", "Base rate", "Lift"],
                   [_ew_row({"rep_record": "owner record"}.get(f, f), ew["per_flag"][f], small) for f in ("pushed", "stalled", "late_early_stage", "rep_record")]), "",
-            "The stalled multiplier was picked after reading the answer key, and on closed deals, so the stalled row is in-sample for the deals it was tuned on. See the footnote in the README.", "",
+            "The stalled row is in-sample (see the note on thresholds above).", "",
             "![Early warning](charts/early_warning.png)", "",
             "### Weeks of warning before the date moved", "",
             f"Of the deals whose expected close date was later moved out of the quarter, how many carried a deal-level flag at least {lead} weeks before quarter end:", "",
@@ -313,6 +319,6 @@ def rep_records(R, charts_dir):
          f"The two largest of the {names[top].split(' ')[0]} pull-ins are EUR {pi['top2'][0]:,.0f} and EUR {pi['top2'][1]:,.0f}, {p0((pi['top2'][0] + pi['top2'][1]) / pi['by_owner_eur'][top]['eur'])} of that rep's pull-in euros, so a rate per rep rests on very few deals. "
          f"As of {R['as_of']} {names[top]} has {oa[0]} open deals dated after the quarter end, worth {eur(oa[1])}, none of which the weighted figure counts.", "",
          "## Footnote on thresholds", "",
-         "The thresholds for the pushes and wins-never-in-Commit patterns, and for describing a Commit record against the team rate, were set after the answer key was read (README, honesty section). "
+         THRESHOLD_NOTE + " "
          f"The small-sample threshold of {small} is a judgment.", ""]
     return "\n".join(L)

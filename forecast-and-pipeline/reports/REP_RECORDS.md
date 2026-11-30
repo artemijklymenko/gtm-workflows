@@ -43,4 +43,4 @@ R07 Sofie Dahl has the most. Deals that closed in a quarter among those dated af
 
 ## Footnote on thresholds
 
-The thresholds for the pushes and wins-never-in-Commit patterns, and for describing a Commit record against the team rate, were set after the answer key was read (README, honesty section). The small-sample threshold of 20 is a judgment.
+Thresholds set after the answer key was read: the stalled multiplier (3.0, raised from 2.0 after the key showed stalls at 6 to 12 times the typical stage time, and chosen on closed deals), the rep-habit limits (push-rate multiple, wins never in Commit) and the Commit-record limits for describing a rep. The answer key was in the repository throughout; these choices were made after reading it, so tables that depend on them are not independent tests. Precision for the stalled flag is in-sample: the multiplier was picked on deals that are also in these quarters. The small-sample threshold of 20 is a judgment.

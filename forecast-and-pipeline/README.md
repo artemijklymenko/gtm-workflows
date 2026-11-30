@@ -8,7 +8,7 @@ This build turns a weekly CRM snapshot into a forecast with a range, a list of d
 
 ## Status
 
-Built on synthetic data for a fictional company (Nethbrook, EUR). The data has behaviours planted in it, and a blind build rule was followed: the analysis was written and committed before the file describing those behaviours was opened. Nothing here is a claim about a real company or a real result. It is not connected to a CRM.
+Built on synthetic data for a fictional company (Nethbrook, EUR). The data has behaviours planted in it, and the file describing those behaviours (the answer key) was in the repository throughout. The first analysis was written without consulting it, which cannot be proven from git history. Nothing here is a claim about a real company or a real result. It is not connected to a CRM.
 
 ## The workflow
 
@@ -131,12 +131,12 @@ The flags help most inside the Commit list, which is where a manager has to deci
 
 ## Validation against the planted behaviours
 
-Compared with the answer key after the build was committed. Full numbers are in [VALIDATION.md](VALIDATION.md).
+Compared with the answer key after the first build. Some thresholds were then set after reading it (see the footnote in the reports and CHANGELOG 12), so tables that depend on them are not independent tests. Full numbers are in [VALIDATION.md](VALIDATION.md).
 
 - Found: slippage (28 percent of closed deals pushed, those deals won 5.4 percent), source effects (win rate, size and stage time match), and the over-committing rep (4 of 67 Commit deals closed).
 - Partly found: the sandbagging rep and the weak segment were not visible in the first build and were fixed after validation. The stalled rule was too loose.
 - Missed: rep by segment fit was not analysed, and a real slip cannot be separated from a catch-up push.
-- Changes made after reading the key are listed in the change log under "Post-validation changes". The forecast and the backtest were not changed.
+- Changes made after reading the key are listed in the change log under "Post-validation changes". The forecast and the backtest were later changed after an independent review, not because of the key (CHANGELOG 15).
 
 ## Run it
 

@@ -51,12 +51,10 @@ review:
 bulk_edit:
   share_of_in_quarter_deals: 0.5    # a snapshot where this share of in-quarter deals was pushed is flagged
 
-rep_habits:                     # added after validation, see CHANGELOG 12. All thresholds below were set after reading the answer key.
+rep_habits:                     # set after reading the answer key (see CHANGELOG 12 and the threshold note in the reports)
   window_start: 2025-12-01      # wins counted from here
   push_rate_multiple: 2.0       # note a rep whose push rate is at least this many times the median rep
   never_commit_min_share: 0.5   # note a rep when at least this share of wins never passed through Commit ...
   never_commit_min_wins: 10     # ... and the rep has at least this many wins
   record_ratio_low: 0.5         # describe a Commit record at or below this share of the team rate (rep with at least small_sample_deals deals); added in CHANGELOG 15.5
   record_ratio_high: 1.5        # or at or above this multiple of it
-
-new_business_tables_exclude: [expansion]   # win-rate tables by push count and by segment leave these sources out (added after validation, see CHANGELOG 12)
