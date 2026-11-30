@@ -8,6 +8,16 @@ permissions:
   contents: read
 
 jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r data/requirements.txt
+      - run: python -m pytest data/tests -q
+
   quote-approval-routing:
     runs-on: ubuntu-latest
     defaults:
@@ -18,9 +28,62 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install requirements
-        run: pip install -r requirements.txt
-      - name: Run tests
-        run: python -m pytest -q
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
       - name: Run the full exhaustive check
         run: python scripts/exhaustive_check.py
+      - name: Check the generated HubSpot formulas are up to date
+        run: python hubspot/render_formulas.py --check
+
+  forecast-and-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r forecast-and-pipeline/requirements.txt
+      - run: python -m pytest forecast-and-pipeline -q
+      - run: python forecast-and-pipeline/run.py
+      - name: Generated reports are unchanged
+        run: git diff --exit-code
+
+  customer-health-and-solution-priority:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r customer-health-and-solution-priority/requirements.txt
+      - run: python -m pytest customer-health-and-solution-priority -q
+      - run: python customer-health-and-solution-priority/run.py
+      - name: Generated reports are unchanged
+        run: git diff --exit-code
+
+  segment-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r segment-coverage/requirements.txt
+      - run: python -m pytest segment-coverage/tests -q
+      - run: python segment-coverage/run.py
+      - run: python segment-coverage/validate.py
+      - name: Generated reports are unchanged
+        run: git diff --exit-code
+
+  ai-account-scoring:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r ai-account-scoring/requirements.txt
+      - run: python -m pytest ai-account-scoring -q
+      - run: python ai-account-scoring/run_demo.py
+      - name: Generated reports are unchanged
+        run: git diff --exit-code

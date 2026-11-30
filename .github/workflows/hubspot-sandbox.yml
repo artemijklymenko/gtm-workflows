@@ -1,14 +1,14 @@
 name: hubspot-sandbox
 
+# MANUAL ONLY on the integration branch. This workflow can write to a HubSpot
+# sandbox when the HUBSPOT_TOKEN secret is present, so it must never start from
+# a push to the combined branch. The push trigger was removed on purpose.
+
 # Runs the HubSpot build steps listed in quote-approval-routing/hubspot/run_request.yaml.
 # Only on the quote-approval-hubspot branch. Talks to the developer test account only
 # (the scripts check the portal ID before doing anything).
 
 on:
-  push:
-    branches: [quote-approval-hubspot]
-    paths:
-      - "quote-approval-routing/hubspot/**"
   workflow_dispatch:
 
 permissions:
