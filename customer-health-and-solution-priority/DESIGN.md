@@ -1,0 +1,93 @@
+# Design: customer health score and solution request prioritiser
+
+Written before any code. Every number below lives in `config.yaml` once built.
+
+## 1. The problem in three lines
+- Customer Success sees churn late, because risk is spread over usage, tickets, invoices, contacts and surveys that nobody reads together.
+- Requests for new solutions are logged by CSMs with a 1-5 score or two, but nobody ranks them against who is asking and how healthy that customer is.
+- This build scores health from raw monthly signals in a way a CSM can read, and ranks requested solutions for two questions: what keeps revenue, and what grows it.
+
+## 2. The workflow
+```mermaid
+flowchart TD
+  A[Monthly signals per customer] --> B[Six health components, 0-100 each]
+  B --> C[Weighted score and band: green / amber / red]
+  A --> D[Silent decline check vs own earlier usage]
+  C --> E[At-risk list for CSMs]
+  D --> E
+  F[Requests logged with value to customer, value to us, effort, stage] --> G[Join customer health and contract revenue]
+  C --> G
+  D --> G
+  G --> H[Request priority: retention lens and expansion lens]
+  H --> I[Roll up per solution, revenue counted once]
+  I --> J[Ranked lists and bubble chart]
+  J --> K{Decision}
+  K -->|build now| L[Stage: Committed]
+  K -->|sell what is built| M[Stage: Sold]
+  K -->|decline| N[Stage: Declined]
+```
+
+## 3. Health score design
+Each component is scaled to 0 (bad) to 100 (good) with a straight line between a "bad" and a "good" point.
+
+| Component | Measured as | 0 at | 100 at | Weight |
+|---|---|---|---|---|
+| Usage share | active seats / seats bought, latest month | 35% | 80% | 0.25 |
+| Usage trend | average of the last 3 monthly trend values, each capped at +/-15% | -15% | +5% | 0.20 |
+| Tickets vs own baseline | (recent 2 months avg + 1) / (earlier months avg + 1) | ratio 2.5 | ratio 1.0 | 0.15 |
+| Invoice lateness | average days late, latest month | 20 days | 0 days | 0.10 |
+| Executive contact | days from last contact to month end | 180 days | 30 days | 0.15 |
+| Survey | latest answer in the last 6 months, 0-10 | 4 | 9 | 0.15 |
+
+Tickets are compared with the customer's own past, not with other customers, because a 700-seat customer always logs more tickets than a 20-seat one. The "+1" stops one extra ticket from a quiet customer looking like a spike. At least 3 earlier months are needed for a baseline.
+
+Bands: green at 65 and above, amber from 45 to under 65, red under 45. The cut points are set from the spread of scores (about one customer-month in six should be red), not from churn outcomes.
+
+Missing data: a component with no data is left out and the remaining weights are rescaled to add up to 1. It is not filled with 50, because 50 would pull a good customer down and a bad one up. This covers the survey (only 4 months a year, only if answered), short histories (no ticket baseline, no trend) and a survey older than 6 months. Each score carries a confidence figure: the share of the weight that was available. A non-answer is not scored. It is shown, so a CSM sees "no survey".
+
+## 4. The hard case: quiet decline
+A large customer, usage sliding a little each month, no tickets, no late invoices, decent survey. Every component except usage looks fine and usage moves slowly, so the composite stays amber or green. Fix: a separate flag, not part of the score. For customers at or above 50,000 EUR ARR with at least 6 months of history, compare the average usage share of the last 3 months with the average of all earlier months. A fall of 12% or more (relative) raises "silent decline". The flag does not change the band. It puts the customer on the at-risk list with the reason. Cost: it will fire on seasonal dips and on customers who rolled out seats and then settled. The backtest reports how many renewed large customers it flagged.
+
+## 5. Priority design
+Per request, per lens. Value on a 1-5 scale is divided by 5. Revenue is the customer's current ARR.
+
+- Retention lens: ARR x risk weight x (value to customer / 5). Risk weight: red 1.0, amber 0.4, green 0.0, silent decline at least 0.6.
+- Expansion lens: ARR x healthy weight x sqrt(value to customer x value to us) / 5. Healthy weight: green 1.0, amber 0.5, red 0.0.
+- Both are divided by effort (1-5). Declined requests and requests from churned customers are out of the ranking.
+
+Health does not multiply the score as one number, because an at-risk customer's request can matter more, not less. That is why the two lenses use opposite weights: the retention lens grows with risk, the expansion lens shrinks with it. Keeping them apart stops a red customer's request from being ranked down as "low health".
+
+Revenue is counted once per customer per solution, even if the customer logged the request twice. A customer asking for three solutions counts in all three. Totals across solutions are therefore not additive, and the report says so.
+
+Roll-up per solution: customers asking, requests, revenue behind it, revenue at risk (red or silent decline), averages of the three scores, stage mix, both lens scores. The recommended order mixes the two lenses (retention 0.5, expansion 0.5, each scaled to the best solution = 1).
+
+A solution counts as built if at least one request for it is Built or Sold. Rule: built means "sell what is already built"; unbuilt in the top 5 of the mix means "build now"; scaled mix under 0.10 means "decline"; the rest is "backlog".
+
+## 6. The chart problem and the fix
+Scores are whole numbers 1-5 and effort is one value per solution, so request-level points sit on a grid and hide how many requests are behind each one. Fix: one bubble per solution. x = effort (1-5, with a small fixed offset per solution so equal efforts do not overlap), y = ARR-weighted value score (average of value to customer and value to us, 1-5), size = revenue behind the solution, colour = share of that revenue at risk, plus a label and a marker shape for the top share group. Request-level view: a grid showing the count of requests per cell instead of points.
+
+## 7. What breaks first and how it would be found
+- Scores entered by different people mean different things: compare average scores per CSM; a CSM whose average is far from the rest is a calibration issue.
+- Stale health inputs: the latest month per customer must be the as-of month; a check lists customers where it is not.
+- Revenue double counting: a test pins "counted once per customer per solution".
+- A popular, low-value request crowding the list: request count is not in the formula; the report shows count beside the score so a reader can see the difference.
+- Survey non-response bias: unhappy customers may not reply. Report the answer rate and the score gap between answered and missing months.
+- Short history: confidence figure; backtest shows how many events had no history.
+- Churned customers with open requests: excluded from ranking and listed.
+
+## 8. What was cut
+- A machine-learning churn model: 131 customers and 11 churn events are too few to train and test one, and a CSM could not explain it.
+- Sentiment analysis of request text: scores are already given; free text adds noise.
+- Per-segment weights: not enough events per segment.
+- Changing the score by hand: no overrides, so the score stays auditable.
+
+## 9. How this maps into the CRM later
+A custom object "Solution request" linked to the company, with three score properties, stage and request date. On the company: health score, band, silent decline flag, top reasons, as-of month. A monthly job writes the company properties. Reports: at-risk companies by CSM, requests by solution with revenue, stage funnel.
+
+## 10. Decisions for Artem to confirm
+- Component weights and the 65 / 45 band cut points.
+- The silent decline rule: 50,000 EUR, 12% fall, 6 months of history.
+- Both lens formulas, risk and healthy weights, and dividing by effort.
+- Bubble size = revenue behind it; colour = share at risk.
+- Stage meanings: Open (logged), Qualified (value and effort scored, customer confirmed), Committed (build decision taken), Built (shipped), Sold (a customer has bought it), Declined (decision not to build). Built needs a release; Sold needs a signed order.
+- Whether a solution counts as built when any single request reaches Built.
