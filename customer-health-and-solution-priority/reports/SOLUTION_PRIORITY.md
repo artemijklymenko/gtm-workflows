@@ -121,7 +121,7 @@ Why health is not one multiplier: an at-risk customer's request can matter more,
 
 ![Solutions by effort, value and revenue](charts/solution_bubbles.png)
 
-One bubble per solution, because request-level points land on whole-number grid cells and hide how many requests are behind them. Size is the revenue behind the solution, colour is the share of that revenue at risk, square means already built.
+One bubble per solution, because request-level points land on whole-number grid cells and hide how many requests are behind them. Size is the revenue behind the solution, colour is the share of that revenue at risk, square means released, diamond means verify release status.
 
 ![Request counts per grid cell](charts/request_grid.png)
 
@@ -129,7 +129,7 @@ The same problem at request level: counts per cell instead of dots.
 
 ## Where requests stand
 
-![Stage funnel per solution](charts/stage_funnel.png)
+![Requests by stage per solution (stacked bars)](charts/stage_bars.png)
 
 Stage meaning (to be confirmed): Open = logged. Qualified = scores agreed and customer confirmed. Committed = build decision taken. Built = shipped. Sold = a customer has bought it. Declined = decided not to build.
 

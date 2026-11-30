@@ -112,3 +112,11 @@ This change was made after the independent review and with knowledge of the answ
 ## R11. Tests the reviewer found missing
 - Added assertions for: the at-risk list honours the second opinion flag (a green flagged customer is listed, a green unflagged one is not) and never lists a churned customer; revenue at risk includes flagged customers and they get the 0.6 retention weight; churned customers are excluded from the ranking, the customer count and the scores; the history function filters out future rows (and sorts); the built rule (added in R6).
 - Test count: 94 (was 89 before this fix, 61 at the start of the review).
+
+## R12. Charts
+All four PNGs were opened before and after the changes and checked by eye.
+- Bubble chart: size and shape legends moved out of the plot into a key panel on the right, drawn in points so legend circles have room and no text overlaps them; key lines are no longer truncated and nothing touches the colour bar; overlapping squares and diamonds are moved apart sideways (y, the value score, stays exact); small bubbles carry their id beside them. Diamonds mark "verify release status". Title computed from the data.
+- Heatmap: legend words now match the colours (healthy, watch, at risk, with score ranges and the letters kept); full customer names with ids, no cut names (the figure is wider); too-new cells hatched with N; footnote says rows were chosen (15 of 15 leavers shown, 45 rows of 131 customers); title states what this data shows.
+- Request grid: title now computed from the data ("17 of 25 grid cells", was a fixed "25"); text colour chosen by contrast on each cell.
+- Stage chart: renamed from stage_funnel.png to stage_bars.png because it is a stacked bar, not a funnel; every segment is labelled, each bar has a total, and each stage has its own hatch pattern as well as its colour.
+- Not fixed: none known. The heatmap is long (45 rows) by design.

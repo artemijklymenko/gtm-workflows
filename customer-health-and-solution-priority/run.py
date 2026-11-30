@@ -22,9 +22,9 @@ def main():
     title = (f"In this data, {cb['red']} of {cb['n_observed']} customers that left or downgraded "
              f"were red the month before")
     charts.health_heatmap(R["scores"], R["customers"], R["accounts"], rows, R["months"],
-                          chart_dir / "health_heatmap.png", title)
-    charts.bubble_chart(R["rollup"], chart_dir / "solution_bubbles.png")
-    charts.stage_funnel(R["rollup"], chart_dir / "stage_funnel.png")
+                          chart_dir / "health_heatmap.png", title, R["cfg"]["health"]["bands"])
+    charts.bubble_chart(R["rollup"], chart_dir / "solution_bubbles.png", R["cfg"]["priority"]["min_built_requests"])
+    charts.stage_bars(R["rollup"], chart_dir / "stage_bars.png")
     charts.grid_counts(R["requests"], chart_dir / "request_grid.png")
     (out / "HEALTH_REPORT.md").write_text(reports.health_report(R), encoding="utf-8")
     (out / "SOLUTION_PRIORITY.md").write_text(reports.solution_report(R), encoding="utf-8")

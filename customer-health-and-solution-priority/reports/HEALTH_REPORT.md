@@ -14,7 +14,7 @@ As of 2026-11-30. Synthetic data for a fictional company (Nethbrook). Generated 
 
 ![Health heatmap](charts/health_heatmap.png)
 
-Each row is a customer, each column a month. Letters repeat the colour so the chart works without colour vision. Grey means no data: not yet a customer, or already gone. `*` marks the second opinion flag for large accounts.
+Each row is a customer, each column a month. Letters repeat the colour so the chart works without colour vision. Blue is the green band (healthy), yellow is amber (watch), red is red (at risk). Hatched N is too new to score and has no band. Plain light grey means no data: not yet a customer, or already gone. `*` marks the second opinion flag for large accounts.
 
 ## How the score is built
 

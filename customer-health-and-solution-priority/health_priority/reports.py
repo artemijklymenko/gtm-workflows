@@ -176,7 +176,7 @@ def health_report(R, chart_dir="charts"):
     L.append(f"- Backtest: {bt['methods']['composite']['lead']['events_with_red']} of {bt['methods']['composite']['lead']['events_with_history']} customers that churned or downgraded had been red at some point in the six months before, a median of {bt['methods']['composite']['lead']['median_lead']:.0f} months ahead. Sample is small and the data is easy, see the caveats.\n")
     L.append("## The heatmap\n")
     L.append(f"![Health heatmap]({chart_dir}/health_heatmap.png)\n")
-    L.append("Each row is a customer, each column a month. Letters repeat the colour so the chart works without colour vision. Grey means no data: not yet a customer, or already gone. `*` marks the second opinion flag for large accounts.\n")
+    L.append("Each row is a customer, each column a month. Letters repeat the colour so the chart works without colour vision. Blue is the green band (healthy), yellow is amber (watch), red is red (at risk). Hatched N is too new to score and has no band. Plain light grey means no data: not yet a customer, or already gone. `*` marks the second opinion flag for large accounts.\n")
     L.append("## How the score is built\n")
     rows = []
     desc = {"usage_share": "Active seats / seats bought", "usage_trend": "Average of last 3 monthly usage trends (capped)",
@@ -351,11 +351,11 @@ def solution_report(R, chart_dir="charts"):
     L.append("Why health is not one multiplier: an at-risk customer's request can matter more, not less. The retention lens rises with risk and the expansion lens falls with it, so a red customer's request is never ranked down for being unhealthy.\n")
     L.append("## The chart\n")
     L.append(f"![Solutions by effort, value and revenue]({chart_dir}/solution_bubbles.png)\n")
-    L.append("One bubble per solution, because request-level points land on whole-number grid cells and hide how many requests are behind them. Size is the revenue behind the solution, colour is the share of that revenue at risk, square means already built.\n")
+    L.append("One bubble per solution, because request-level points land on whole-number grid cells and hide how many requests are behind them. Size is the revenue behind the solution, colour is the share of that revenue at risk, square means released, diamond means verify release status.\n")
     L.append(f"![Request counts per grid cell]({chart_dir}/request_grid.png)\n")
     L.append("The same problem at request level: counts per cell instead of dots.\n")
     L.append("## Where requests stand\n")
-    L.append(f"![Stage funnel per solution]({chart_dir}/stage_funnel.png)\n")
+    L.append(f"![Requests by stage per solution (stacked bars)]({chart_dir}/stage_bars.png)\n")
     L.append("Stage meaning (to be confirmed): Open = logged. Qualified = scores agreed and customer confirmed. Committed = build decision taken. Built = shipped. Sold = a customer has bought it. Declined = decided not to build.\n")
     L.append("## How revenue is counted\n")
     uniq = {r["customer_id"] for r in elig}
