@@ -20,18 +20,24 @@ def months_between(start, end):
     return (end.year - start.year) * 12 + end.month - start.month - (1 if end.day < start.day else 0)
 
 
-def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True):
+def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True, leave_one_out=None, created_by=None):
     """Build every cell metric. closed_by limits closed deals (and pipeline created) to a date.
     k overrides the shrinkage strength (used by the sensitivity check).
-    adjust_mix=False skips the source-mix adjustment (used to show what the adjustment changes)."""
+    adjust_mix=False skips the source-mix adjustment (used to show what the adjustment changes).
+    created_by keeps only deals created on or before a date (the mature-cohort check).
+    leave_one_out compares each rep with the segment's other reps (default from config); False compares with the whole segment."""
     ev = cfg["evidence"]
     k = ev["shrinkage_k"] if k is None else k
+    loo = ev["leave_one_out"] if leave_one_out is None else leave_one_out
     as_of = dt.date.fromisoformat(str(cfg["as_of"]))
     closed = deals_in_scope(tables["deals"], cfg, closed_only=True) if closed_by is None \
         else deals_in_scope(tables["deals"], cfg, closed_by=closed_by)
     created_scope = deals_in_scope(tables["deals"], cfg)
     if closed_by is not None:
         created_scope = [d for d in created_scope if d["created_date"] <= closed_by]
+    if created_by is not None:
+        closed = [d for d in closed if d["created_date"] <= created_by]
+        created_scope = [d for d in created_scope if d["created_date"] <= created_by]
     first_amt = creation_amounts(tables["history"])
 
     company_rate = mix.win_rate(closed)
@@ -60,6 +66,12 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True):
     for d in created_scope:
         pipe[(d["owner_ae_id"], d["segment_id"])] += first_amt.get(d["deal_id"], d["amount_eur"])
 
+    seg_n, seg_w, seg_f = defaultdict(int), defaultdict(int), defaultdict(float)
+    for d in closed:
+        seg_n[d["segment_id"]] += 1
+        seg_w[d["segment_id"]] += d["outcome"] == "won"
+        seg_f[d["segment_id"]] += factors[d["source"]]
+
     covers = current_map(tables["reps"])
     rep_by_id = {r["rep_id"]: r for r in tables["reps"]}
     keys = set(groups) | {(a, s) for a, segs in covers.items() for s in segs}
@@ -68,13 +80,13 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True):
         ds = groups.get((ae, seg), [])
         n = len(ds)
         wins = sum(d["outcome"] == "won" for d in ds)
-        p_seg = max(seg_rate[seg], ev["min_prior_rate"])
-        e_wins = sum(probs[d["deal_id"]] for d in ds)
+        f_cell = sum(factors[d["source"]] for d in ds)
+        p_seg, e_wins = mix.reference_for_cell(seg_n[seg], seg_w[seg], seg_f[seg], n, wins, f_cell, company_rate,
+                                               ev["min_prior_rate"], loo)
         adj = mix.mix_adjusted_wins(wins, n, e_wins, p_seg) if adjust_mix else float(wins)
         a, b = stats.posterior_params(adj, n, p_seg, k)
         mean, _ = stats.beta_mean_sd(a, b)
-        lo, hi = stats.credible_interval(a, b, ev["interval_z"])
-        w_lo, w_hi = stats.wilson_interval(wins, n, ev["interval_z"])
+        lo, hi = stats.credible_interval(a, b, ev["interval_level"])
         won_amts = [d["amount_eur"] for d in ds if d["outcome"] == "won"]
         m = ev["size_shrinkage_wins"]
         size = (sum(won_amts) + m * seg_avg_won[seg]) / (len(won_amts) + m)
@@ -86,12 +98,11 @@ def analyse(tables, cfg, closed_by=None, k=None, adjust_mix=True):
         tenure = months_between(rep_by_id[ae]["start_date"], as_of)
         cells[(ae, seg)] = {
             "rep_id": ae, "segment_id": seg, "covers_now": seg in covers.get(ae, set()),
-            "closed": n, "wins": wins, "raw_rate": stats.raw_rate(wins, n),
-            "raw_lo": w_lo, "raw_hi": w_hi,
+            "closed": n, "wins": wins, "raw_rate": wins / n if n else None,
             "segment_rate": p_seg, "expected_wins": e_wins, "adj_wins": adj,
             "adj_rate": adj / n if n else None,
             "shrunk_rate": stats.shrunk_rate(wins, n, p_seg, k), "shrunk_adj_rate": mean,
-            "ci_lo": lo, "ci_hi": hi,
+            "ci_lo": lo, "ci_hi": hi, "comparator": "other reps" if loo else "whole segment",
             "p_above": stats.prob_above(a, b, p_seg), "p_below": 1 - stats.prob_above(a, b, p_seg),
             "post_a": a, "post_b": b,
             "cycle_ratio": act / exp if exp else None,

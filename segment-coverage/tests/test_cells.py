@@ -10,7 +10,7 @@ CFG = load.load_config(os.path.join(HERE, "..", "config.yaml"))
 
 
 def test_tiny_cells_hand_computed():
-    a = cells.analyse(tiny_tables(), CFG, k=15)
+    a = cells.analyse(tiny_tables(), CFG, k=15, leave_one_out=False)
     assert a["company_rate"] == pytest.approx(0.3)
     r1, r2 = a["cells"][("R1", "S1")], a["cells"][("R2", "S1")]
     assert (r1["closed"], r1["wins"]) == (4, 2)
@@ -23,7 +23,7 @@ def test_tiny_cells_hand_computed():
 
 
 def test_single_source_means_mix_adjustment_changes_nothing():
-    a = cells.analyse(tiny_tables(), CFG, k=15)
+    a = cells.analyse(tiny_tables(), CFG, k=15, leave_one_out=False)
     c = a["cells"][("R1", "S1")]
     assert c["adj_wins"] == pytest.approx(2.0)
     assert c["shrunk_adj_rate"] == pytest.approx(c["shrunk_rate"])
@@ -37,8 +37,8 @@ def test_open_deal_counts_in_pipeline_not_in_rates():
 
 
 def test_larger_k_pulls_cell_closer_to_segment():
-    lo = cells.analyse(tiny_tables(), CFG, k=2)["cells"][("R1", "S1")]["shrunk_rate"]
-    hi = cells.analyse(tiny_tables(), CFG, k=60)["cells"][("R1", "S1")]["shrunk_rate"]
+    lo = cells.analyse(tiny_tables(), CFG, k=2, leave_one_out=False)["cells"][("R1", "S1")]["shrunk_rate"]
+    hi = cells.analyse(tiny_tables(), CFG, k=60, leave_one_out=False)["cells"][("R1", "S1")]["shrunk_rate"]
     assert abs(hi - 0.3) < abs(lo - 0.3)
 
 
@@ -47,9 +47,9 @@ def test_cell_with_no_deals_gets_segment_rate():
     t["reps"].append({"rep_id": "R3", "role": "Account Executive", "manager_id": "M1",
                       "start_date": t["reps"][0]["start_date"], "covered": ["S1"],
                       "segments_covered": "S1", "quota": 1.0})
-    c = cells.analyse(t, CFG, k=15)["cells"][("R3", "S1")]
+    c = cells.analyse(t, CFG, k=15, leave_one_out=False)["cells"][("R3", "S1")]
     assert c["closed"] == 0 and c["shrunk_adj_rate"] == pytest.approx(0.3)
-    assert c["p_above"] == pytest.approx(0.5)
+    assert 0.4 < c["p_above"] < 0.6
 
 
 def test_ramping_flag():
@@ -68,8 +68,8 @@ def test_mix_adjustment_moves_a_cell_that_had_an_easy_mix():
     t["deals"] += ds
     t["history"] += history_for(ds)
     t["reps"] += [rep("R3", ["S1"]), rep("R4", ["S1"])]
-    adj = cells.analyse(t, CFG, k=15)["cells"]
-    raw = cells.analyse(t, CFG, k=15, adjust_mix=False)["cells"]
+    adj = cells.analyse(t, CFG, k=15, leave_one_out=False)["cells"]
+    raw = cells.analyse(t, CFG, k=15, adjust_mix=False, leave_one_out=False)["cells"]
     assert adj[("R3", "S1")]["shrunk_adj_rate"] < raw[("R3", "S1")]["shrunk_adj_rate"]
     assert adj[("R4", "S1")]["shrunk_adj_rate"] > raw[("R4", "S1")]["shrunk_adj_rate"]
 
@@ -116,3 +116,30 @@ def test_excluding_the_best_cell_removes_only_that_cells_deals():
     assert (ri["closed"], ri["wins"]) == (20, 9)
     assert (ri["closed_ex_best"], ri["wins_ex_best"]) == (10, 4)
     assert ri["best_segment"] == "A"
+
+
+def test_leave_one_out_compares_each_rep_with_the_other_reps_hand_computed():
+    a = cells.analyse(tiny_tables(), CFG, k=15, leave_one_out=True)
+    r1, r2 = a["cells"][("R1", "S1")], a["cells"][("R2", "S1")]
+    # R1 (2 of 4) is compared with R2's 1 of 6; R2 (1 of 6) with R1's 2 of 4
+    assert r1["segment_rate"] == pytest.approx(1 / 6)
+    assert r2["segment_rate"] == pytest.approx(0.5)
+    assert r1["shrunk_rate"] == pytest.approx((2 + 15 / 6) / 19)
+    assert r2["shrunk_rate"] == pytest.approx((1 + 7.5) / 21)
+    assert r1["comparator"] == "other reps"
+
+
+def test_a_rep_no_longer_sets_the_bar_they_are_judged_against():
+    """R3 wins 0 of 20 and makes up most of the segment, so the whole-segment rate (5 of 30) is dragged down by R3's own deals.
+    Against R4 alone (5 of 10) R3 looks clearly worse, and the leave-one-out call says so."""
+    from fixtures import make_deal, history_for, rep
+    ds = [make_deal(f"x{i}", "R3", "S", "lost") for i in range(20)]
+    ds += [make_deal(f"y{i}", "R4", "S", "won" if i < 5 else "lost") for i in range(10)]
+    t = {"deals": ds, "history": history_for(ds), "snapshots": [], "segments": [], "accounts": [],
+         "reps": [rep("R3", ["S"]), rep("R4", ["S"])]}
+    whole = cells.analyse(t, CFG, k=15, leave_one_out=False)["cells"][("R3", "S")]
+    loo = cells.analyse(t, CFG, k=15, leave_one_out=True)["cells"][("R3", "S")]
+    assert whole["segment_rate"] == pytest.approx(5 / 30)
+    assert loo["segment_rate"] == pytest.approx(0.5)
+    assert loo["p_below"] > whole["p_below"]
+    assert loo["p_below"] > 0.99

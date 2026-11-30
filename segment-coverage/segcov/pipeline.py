@@ -1,8 +1,8 @@
 """Run every piece in order and return one results dict."""
-from . import assign, capacity, cells as cells_mod, decision, impact, load, nulltest, scorecard, stability
+from . import assign, capacity, cells as cells_mod, checks, decision, impact, load, nulltest, scorecard, shrinkage, stability
 
 
-def run_all(config_path, null_runs=200):
+def run_all(config_path, null_runs=None):
     """Load data, build tables, propose the map, estimate impact, check stability and sensitivity."""
     cfg = load.load_config(config_path)
     tables = load.load_tables(cfg["data_dir_abs"])
@@ -27,6 +27,8 @@ def run_all(config_path, null_runs=200):
     result = assign.propose_map(analysis, current, manager_of, largest, cfg, load_ok)
     proposed = current                      # default: no rep moves this cycle
     dec = decision.build(analysis, current, result, rows, cfg)
+    for w in dec["watch"]:
+        w["colleague_check"] = checks.without_colleague(tables, cfg, w["cell"], w["call"])
     return {
         "cfg": cfg, "tables": tables, "names": names, "seg_names": seg_names, "manager_of": manager_of,
         "current": current, "analysis": analysis, "raw_analysis": raw_analysis, "scorecard": rows,
@@ -36,9 +38,12 @@ def run_all(config_path, null_runs=200):
         "violations_proposed": assign.check_constraints(proposed, manager_of, largest, cfg),
         "alternatives": {s: scorecard.cost_alternatives(r) for s, r in rows.items() if r["status"] == "sunset_candidate"},
         "impact": dec["optional"][0]["impact"] if dec["optional"] else None,
+        "mature": checks.mature_cohort(tables, cfg, analysis), "k_scan": {"others": shrinkage.scan(analysis, cfg["shrinkage_scan"]),
+                   "whole": shrinkage.scan(cells_mod.analyse(tables, cfg, leave_one_out=False), cfg["shrinkage_scan"])},
+        "open_new_business": sum(d["outcome"] == "open" for d in analysis["pipeline_deals"]),
         "sensitivity": impact.sensitivity_grid(tables, cfg, current, manager_of, largest, load_ok),
         "stability": stability.stability_check(tables, cfg, current, manager_of, largest, load_ok, analysis, result),
-        "null": nulltest.null_test(tables, cfg, runs=null_runs),
+        "null": nulltest.null_test(tables, cfg, runs=null_runs, rule=lambda a: assign.propose_map(a, current, manager_of, largest, cfg, load_ok)),
         "capacity": {"per_ae": cap_per_ae, "typical": typical_cap, "demand": demand, "weeks": len(weeks),
                      "current": capacity.load_view(current, demand, cap_per_ae, typical_cap, cfg),
                      "proposed": capacity.load_view(proposed, demand, cap_per_ae, typical_cap, cfg),

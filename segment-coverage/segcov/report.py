@@ -96,17 +96,17 @@ def tables_md(res):
          "Scope: new-business deals created in the window (`cohort = in_window`) and closed by 2026-11-30, "
          f"{len(a['closed'])} closed deals. Shrinkage strength k = {a['k']} deals.", "",
          "Evidence label: strong is 25 or more closed deals, moderate 12 to 24, thin under 12. "
-         "P better and P worse are the probability that the AE's true rate is above or below the segment rate after shrinkage.", ""]
+         "P better and P worse: given a starting assumption worth k average deals, the chance that the AE's true rate is above or below the rate of the segment's other reps by any margin (exact Beta calculation).", ""]
     L += ["## 1. Rep-by-segment table", ""]
     rows = []
     for (ae, s), c in sorted(a["cells"].items(), key=lambda kv: (kv[0][1], -kv[1]["closed"])):
         rows.append([res["names"][ae], res["seg_names"][s], "yes" if c["covers_now"] else "no", c["closed"], c["wins"],
-                     f"{pct(c['raw_rate'])} ({pct(c['raw_lo'], 0)} to {pct(c['raw_hi'], 0)})" if c["closed"] else "-",
+                     pct(c["raw_rate"]) if c["closed"] else "-",
                      f"{pct(c['shrunk_adj_rate'])} ({pct(c['ci_lo'], 0)} to {pct(c['ci_hi'], 0)})",
                      pct(c["p_above"], 0), pct(c["p_below"], 0), f"{c['cycle_ratio_shrunk']:.2f}",
                      eur(c["avg_won_size"]) if c["avg_won_size"] else "-", eur(c["bookings"]), eur(c["pipeline"]), c["label"]
                      + (" (ramping)" if c["ramping"] else "")])
-    L.append(table(["AE", "Segment", "Covers now", "Closed", "Won", "Raw win rate (95% Wilson)", "Shrunk, mix-adjusted (95%)",
+    L.append(table(["AE", "Segment", "Covers now", "Closed", "Won", "Raw win rate", "Shrunk, mix-adjusted (95% interval)",
                     "P better", "P worse", "Cycle ratio", "Avg won deal", "Bookings", "Pipeline created", "Evidence"], rows))
     L += ["", "Cycle ratio: actual stage time divided by the typical time for the same stage, size band and source, "
           "shrunk toward 1.0 (above 1 is slower). Pipeline created is the amount at creation of all new-business deals created in the window, including open ones. "
@@ -208,12 +208,29 @@ def tables_md(res):
     L += ["", table(["Segment", "Status, 3 quarters", "Status, full year"],
                     [[res["seg_names"][s], v[0], v[1]] for s, v in sorted(st["status"].items())]), ""]
     nl = res["null"]
-    L += ["## 9. Null test: how many cells would clear the bar by chance", "",
+    ml = nl["move_level"]
+    L += ["## 9. Null test: how often would the rule flag something by chance", "",
           f"Owners were shuffled among deals of the same segment {nl['runs']} times, which removes any rep effect and keeps segment and source effects. "
-          f"Cells called below the segment: observed {nl['observed_below']}, average under the shuffle {nl['null_below_mean']:.2f}. "
-          f"Cells called above: observed {nl['observed_above']}, shuffle {nl['null_above_mean']:.2f}. "
-          f"A shuffle produced at least one call in {pct(nl['null_share_with_any_call'], 0)} of runs. "
-          f"A shuffle produced as many 'below' calls as observed in {pct(nl['null_below_ge_observed'], 0)} of runs.", ""]
+          "Each shuffle is run through the same method: exact Beta probabilities, the other-reps comparator and the same bar.", "",
+          table(["", "Observed", "Shuffled owners (average or share of runs)"],
+                [["Cells flagged below the segment", nl["observed_below"], f"{nl['null_below_mean']:.2f}"],
+                 ["Cells flagged above the segment", nl["observed_above"], f"{nl['null_above_mean']:.2f}"],
+                 ["Any watch-list entry", "yes" if nl["observed_any_flag"] else "no", pct(ml["any_flag"], 0)],
+                 ["Any removal-side flag", "yes" if nl["observed_any_removal_flag"] else "no", pct(ml["any_removal_flag"], 0)],
+                 ["Any slot change from the full rule (flag, replacement or drop, constraints, change limits, capacity)",
+                  "yes" if nl["observed_any_move"] else "no", pct(ml["any_move"], 0)]]), "",
+          f"A shuffle produced as many 'below' flags as observed in {pct(nl['null_below_ge_observed'], 0)} of runs. "
+          "The watch list alone is weak: chance produces entries in most shuffles. The move-level rate is the strongest safeguard, because a move needs a flag, "
+          "a valid relocation, the constraints, the change limit and the capacity guard at once.", ""]
+    mt = res["mature"]
+    L += ["## 9b. Open deals and the mature-cohort check", "",
+          f"{res['open_new_business']} new-business deals created in the window are still open and are excluded from every rate, so the closed sample leans toward faster deals. "
+          f"Mature cohort: deals created on or before {mt['cutoff']}: {mt['created']} created, {mt['closed']} closed, {mt['open']} still open. "
+          "Most of them have closed, so the lean is small. Calls on that cohort against the full run:", ""]
+    L.append(table(["AE", "Segment", "Call, mature cohort", "Call, full year"],
+                   [[res["names"][x["cell"][0]], res["seg_names"][x["cell"][1]], x["partial"], x["full"]]
+                    for x in mt["calls"] if x["partial"] != "none" or x["full"] != "none"]))
+    L.append("")
     cp = res["capacity"]
     L += ["## 10. Capacity and hiring", "",
           f"Capacity per AE is the {int(100 * cfg['capacity']['load_percentile'])}th percentile of the AE's weekly open deals over {cp['weeks']} weeks; "
@@ -238,6 +255,21 @@ def tables_md(res):
     return "\n".join(L)
 
 
+def prob_phrase(call, p, k, comparator="the segment's other reps"):
+    """How a probability is read: a statement about the evidence under a stated starting assumption, not about a person."""
+    side = "below" if call == "below" else "above"
+    return f"given a starting assumption worth {k} average deals, about {pct(p, 0)} likely to be {side} {comparator} by any margin"
+
+
+def colleague_text(res, w):
+    """Result of the check that removes the single colleague who helps the flag most."""
+    cc = w.get("colleague_check")
+    if not cc:
+        return "-"
+    verdict = "still flagged" if cc["still_flagged"] else "not flagged"
+    return f"{verdict} ({pct(w['probability'], 0)} to {pct(cc['probability'], 0)}) without {res['names'][cc['colleague']]}"
+
+
 def watch_rows(res):
     """Rows of the watch table: the flagged cell, what it rests on, and the same person's other cells."""
     rows = []
@@ -245,25 +277,54 @@ def watch_rows(res):
         c = w["cell"]
         others = "; ".join(f"{o['wins']} of {o['closed']} in {res['seg_names'][o['segment_id']]}" for o in w["other_cells"][:3]) or "none"
         rows.append([cell_label(res, c["rep_id"], c["segment_id"]), f"{c['wins']} of {c['closed']}",
-                     f"{pct(c['shrunk_adj_rate'], 0)} against {pct(c['segment_rate'], 0)}", w["call"], pct(w["probability"], 0),
-                     others, f"{w['more_deals']} (about {w['quarters']} quarters)"])
+                     f"{pct(c['shrunk_adj_rate'], 0)} against {pct(c['segment_rate'], 0)} (other reps)", w["call"], pct(w["probability"], 0),
+                     colleague_text(res, w), others, f"{w['more_deals']} (about {w['quarters']} quarters)"])
     return rows
 
 
-WATCH_HEADERS = ["Cell", "Won of closed", "Shrunk rate against segment", "Direction", "Probability", "Same person, other cells",
-                 "More closed deals before it can be judged"]
+WATCH_HEADERS = ["Cell", "Won of closed", "Shrunk rate against the segment's other reps", "Direction", "Probability",
+                 "Without the colleague who helps the flag most", "Same person, other cells", "More closed deals before it can be judged"]
+
+
+def shrinkage_note_md(res):
+    """SHRINKAGE_NOTE.md: what the data say about the shrinkage strength."""
+    cfg = res["cfg"]
+    o, w = res["k_scan"]["others"], res["k_scan"]["whole"]
+    L = ["# Shrinkage strength: what the data can and cannot say", "",
+         "Generated by `python segment-coverage/run.py`. Every rate in the model is pulled toward its segment's rate as if k average deals were added. "
+         f"The model uses k = {cfg['evidence']['shrinkage_k']}. This note scans k and asks which values the data prefer.", "",
+         "Method: each cell's wins are scored against a prior centred on the comparator rate with strength k (beta-binomial likelihood), and the scores of all "
+         f"{o['cells']} cells with closed deals are added. A gap of 0 is the best k on the grid. A gap under 2 log units is a value the data cannot rule out, roughly a 95 percent range. "
+         "Raw wins are used; the source-mix adjustment is not applied here.", ""]
+    rows = [[r["k"], f"{r['loglik']:.1f}", f"{r['gap']:.1f}", f"{rw['gap']:.1f}"] for r, rw in zip(o["rows"], w["rows"])]
+    L.append(table(["k", "Log-likelihood (other reps as comparator)", "Gap to best, other reps", "Gap to best, whole segment as comparator"], rows))
+    L += ["", f"With the other reps as comparator the best k on the grid is {o['best_k']} and the data cannot rule out k from {o['plausible_min']} to {o['plausible_max']}. "
+          f"With the whole segment as comparator (which includes the rep's own deals in the target) the curve is flat: k from {w['plausible_min']} to {w['plausible_max']} are all within 2 log units. "
+          f"The chosen k = {cfg['evidence']['shrinkage_k']} sits inside both ranges.", "",
+          "What this means: one year of data cannot say how large true rep-by-segment differences are. "
+          f"A k of {o['plausible_min']} lets a cell move far from its segment; a k of {o['plausible_max']} keeps it close. Both fit equally well. "
+          "Any call that appears at one end of that range and not at the other should be read as fragile. "
+          "The sensitivity grid in `PERFORMANCE_TABLES.md` shows which calls are.", ""]
+    return "\n".join(L)
+
+
+def survival_counts(res):
+    """How many flags hold without the helping colleague and on the mature cohort."""
+    dec = res["decision"]
+    colleague = sum(1 for w in dec["watch"] if w["colleague_check"] and w["colleague_check"]["still_flagged"])
+    mature = sum(1 for w in dec["watch"] if any(x["cell"] == (w["cell"]["rep_id"], w["cell"]["segment_id"]) and x["partial"] == w["call"]
+                                                 for x in res["mature"]["calls"]))
+    return colleague, mature, len(dec["watch"])
 
 
 def memo_md(res):
     """COVERAGE_MEMO.md: recommendation first."""
     cfg, a, sc = res["cfg"], res["analysis"], res["scorecard"]
-    ev = cfg["evidence"]
-    dec = res["decision"]
+    ev, dec, nl, k = cfg["evidence"], res["decision"], res["null"], res["analysis"]["k"]
     lab = counts_by_label(res)
     cand = [s for s, r in sc.items() if r["status"] == "sunset_candidate"]
     cp = res["capacity"]
-    nl, st = res["null"], res["stability"]
-    total = dec["slots_total"]
+    n_cells = sorted(c["closed"] for c in a["cells"].values())
     L = ["# Segment coverage: decision memo", "",
          "For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months to 2026-11-30, new-business deals only. "
          "This is a planning model run on invented data. It shows how the call would be made, not a real result.", ""]
@@ -285,17 +346,17 @@ def memo_md(res):
     L.append(f"{n}. **Watch list.** {len(dec['watch'])} flagged cells, each with the same person's other cells next to it and the closed deals still needed (table below). Judge them on new deals only.")
     n += 1
     if dec["optional"]:
-        o = dec["optional"][0]
         names = ", ".join(cell_label(res, x["cell"]["rep_id"], x["cell"]["segment_id"]) for x in dec["optional"])
         L.append(f"{n}. **Optional, for managers:** {names} is the removal-side finding. Managers may choose a replacement from AEs with direct history in the segment; the model does not pick one. Caveats are in the optional section.")
         n += 1
     L.append(f"{n}. **No hire.** After the proposed map no segment is short by half an AE or more (largest gap {max(v['ae_gap'] for v in cp['proposed'].values()):+.2f} AE).")
     L += ["", "## Watch list", "", table(WATCH_HEADERS, watch_rows(res)), "",
-          f"Probability: given a starting assumption worth {a['k']} average deals, the chance that the person's true rate is {'above or below'} the segment's other reps by any margin. It is not a statement about the person.", ""]
+          f"Probability: given a starting assumption worth {k} average deals, the chance that the person's true rate is above or below the rate of the segment's other reps by any margin. "
+          "It describes the evidence, not the person.", ""]
     L += ["## Optional line for managers", ""]
     for o in dec["optional"]:
         c, im = o["cell"], o["impact"]
-        L.append(f"- {cell_label(res, c['rep_id'], c['segment_id'])}: {c['wins']} of {c['closed']}, {pct(o['watch']['probability'], 0)} probability of being below the segment. "
+        L.append(f"- {cell_label(res, c['rep_id'], c['segment_id'])}: {c['wins']} of {c['closed']}, {pct(o['watch']['probability'], 0)} likely to be below the segment's other reps. "
                  f"Replaced by an average AE the expected change is {approx(im['eur_diff']['median'])} a year (80% range {approx(im['eur_diff']['lo'])} to {approx(im['eur_diff']['hi'])}). "
                  + ("Replacement candidates with direct history: " + ", ".join(f"{res['names'][x['rep_id']]} ({x['wins']} of {x['closed']})" for x in o["candidates"]) + ". "
                     if o["candidates"] else "No AE outside the segment has direct history there. ")
@@ -303,22 +364,30 @@ def memo_md(res):
                     else f"{cap(o['blocked'] or 'no relocation was tested')}."))
     if not dec["optional"]:
         L.append("- No removal-side finding.")
-    L += ["", f"![Coverage](charts/coverage_current_vs_proposed.png)", ""]
+    L += ["", "![Coverage](charts/coverage_current_vs_proposed.png)", ""]
+    colleague, mature, total = survival_counts(res)
+    ml = nl["move_level"]
     L += ["## Evidence", "",
           f"{len(a['closed'])} deals closed in the window, {sum(1 for d_ in a['closed'] if d_['outcome']=='won')} won ({pct(a['company_rate'])}). "
-          f"Across {len(a['cells'])} rep-by-segment cells the median cell has {sorted(c['closed'] for c in a['cells'].values())[len(a['cells'])//2]} closed deals. "
+          f"Across {len(a['cells'])} rep-by-segment cells the median cell has {n_cells[len(n_cells)//2]} closed deals. "
           f"{lab['strong']} cells are strong (25 or more deals), {lab['moderate']} moderate, {lab['thin']} thin. "
           "Every rate is pulled toward its segment's rate in proportion to how few deals it rests on.", "",
-          f"A cell is flagged with at least {ev['min_deals_for_move']} closed deals and {pct(ev['bar_probability'], 0)} probability of being better or worse than the segment. "
+          f"A cell is flagged with at least {ev['min_deals_for_move']} closed deals and {pct(ev['bar_probability'], 0)} probability of being better or worse than the segment's other reps (exact Beta calculation). "
           f"{len(dec['watch'])} cells clear the bar.", "",
-          f"**These are leads, not verdicts.** With owners shuffled at random, the same rule flags {nl['null_below_mean']:.1f} cells 'below' and {nl['null_above_mean']:.1f} 'above' on average, "
-          f"and flags at least one cell in {pct(nl['null_share_with_any_call'], 0)} of shuffles. Observed: {nl['observed_below']} below, {nl['observed_above']} above.", "",
+          f"**How much to trust the flags.** With owners shuffled at random within each segment, the same method flags {nl['null_below_mean']:.1f} cells below and {nl['null_above_mean']:.1f} above on average "
+          f"(observed: {nl['observed_below']} and {nl['observed_above']}), and at least one cell in {pct(ml['any_flag'], 0)} of shuffles. "
+          f"The full rule proposes a slot change in {pct(ml['any_move'], 0)} of shuffles (observed: {'yes' if nl['observed_any_move'] else 'no'}). "
+          f"A flag is a lead for a closer look. {colleague} of {total} flags still hold without the colleague who helps them most, and {mature} of {total} hold on the mature cohort.", "",
+          f"**What the data cannot say.** The shrinkage strength (k = {k}) is not pinned down: the data fit k from {res['k_scan']['others']['plausible_min']} to {res['k_scan']['others']['plausible_max']} equally well, "
+          "so the size of true rep-by-segment differences cannot be estimated from one year (`SHRINKAGE_NOTE.md`). "
+          f"{res['open_new_business']} new-business deals are still open and excluded from every rate, so the closed sample leans toward faster deals "
+          f"(mature cohort: deals created by {res['mature']['cutoff']}, {res['mature']['closed']} of {res['mature']['created']} closed).", "",
           "A rep-level record is not evidence unless it holds without the rep's best cell. "
           + " ".join(f"{res['names'][r]}: {v['wins']} wins against {v['expected']:.1f} expected overall, {v['wins_ex_best']} against {v['expected_ex_best']:.1f} without {res['seg_names'][v['best_segment']]} ({v['best_wins']} of {v['best_closed']} wins there)."
                      for r, v in sorted(a["rep_index"].items()) if v["tail"] <= 1 - ev["bar_probability"]), "",
           "![Scorecard](charts/segment_scorecard.png)", ""]
     L += ["## Risks", "",
-          f"- **Small samples.** The largest cell has {max(c['closed'] for c in a['cells'].values())} closed deals and the median cell {sorted(c['closed'] for c in a['cells'].values())[len(a['cells'])//2]}.",
+          f"- **Small samples.** The largest cell has {n_cells[-1]} closed deals and the median cell {n_cells[len(n_cells)//2]}.",
           "- **Deal mix and best accounts.** Wins are adjusted for source mix. Account quality is not adjusted.",
           "- **Pipeline generated** is pipeline in the cell, not pipeline the AE created; the data has no AE-sourced flag.", ""]
     L += ["## What to re-check and when", "",
@@ -333,5 +402,5 @@ def memo_md(res):
           "1. Which AE leaves Healthcare Mid-Market, and where the freed capacity goes.",
           "2. Whether to act on the optional line at all.",
           "3. The evidence bar and the minimum number of deals.",
-          "", "Detail: `PERFORMANCE_TABLES.md`. Method: `DESIGN.md`.", ""]
+          "", "Detail: `PERFORMANCE_TABLES.md`. Method: `DESIGN.md`. Shrinkage note: `SHRINKAGE_NOTE.md`.", ""]
     return "\n".join(L)

@@ -14,7 +14,8 @@ evidence:
   size_shrinkage_wins: 5         # same idea for average won deal size
   label_strong_min_deals: 25
   label_moderate_min_deals: 12
-  interval_z: 1.96               # 95 percent interval
+  interval_level: 0.95           # credible interval shown next to every shrunk rate
+  leave_one_out: true            # compare each rep with the segment's other reps (false: the whole segment)
   min_prior_rate: 0.01           # floor for the segment rate used as the shrinkage target (a segment with no wins)
   min_deals_for_move: 12
   bar_probability: 0.90          # P(rep better/worse than segment) needed to flag a cell
@@ -45,6 +46,15 @@ impact:
   seed: 20260101
   interval: [0.10, 0.90]
   forward_months: 12
+
+null_test:
+  runs: 400                      # owner shuffles within each segment
+  seed: 7
+
+maturity:
+  created_on_or_before: 2026-03-31   # mature cohort: deals old enough that most have closed
+
+shrinkage_scan: [1, 2, 5, 10, 15, 20, 30, 50, 100, 200, 500, 1000]
 
 sensitivity:
   shrinkage_k: [5, 15, 30, 60]

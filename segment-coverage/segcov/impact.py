@@ -108,9 +108,13 @@ def sensitivity_grid(tables, cfg, current, manager_of, largest, load_ok, closed_
 
 def replacement_impact(analysis, current, cell, cfg):
     """Expected effect of the optional line only: the flagged AE leaves the segment and an AE who performs at
-    the segment rate takes the same share of deals. Same method and draws as impact_estimate."""
+    the rate of the segment's other reps takes the same share of deals. Same method and draws as impact_estimate."""
     ae, seg = cell["rep_id"], cell["segment_id"]
+    stand_in = "AVERAGE:" + ae
     proposed = {a: set(s) for a, s in current.items()}
     proposed[ae].discard(seg)
-    proposed["AVERAGE:" + ae] = {seg}
-    return impact_estimate(analysis, current, proposed, cfg)
+    proposed[stand_in] = {seg}
+    p, k = cell["segment_rate"], analysis["k"]
+    cells = dict(analysis["cells"])
+    cells[(stand_in, seg)] = {"post_a": k * p, "post_b": k * (1 - p)}
+    return impact_estimate(dict(analysis, cells=cells), current, proposed, cfg)

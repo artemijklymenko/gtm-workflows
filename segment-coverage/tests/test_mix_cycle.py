@@ -89,3 +89,18 @@ def test_size_band_edges_and_band():
     edges = cycle.size_band_edges([1, 2, 3, 4, 5, 6], [0.3333, 0.6667])
     assert edges == [3, 5]
     assert [cycle.size_band(x, edges) for x in (1, 3, 4, 5, 9)] == [0, 1, 1, 2, 2]
+
+
+def test_reference_for_cell_whole_segment_and_leave_one_out():
+    # segment: 30 deals, 6 wins, factor sum 30 (all one source). Cell: 10 deals, 0 wins, factor sum 10.
+    rate, exp = mix.reference_for_cell(30, 6, 30.0, 10, 0, 10.0, 0.15, 0.01, leave_one_out=False)
+    assert rate == pytest.approx(0.2) and exp == pytest.approx(2.0)
+    rate, exp = mix.reference_for_cell(30, 6, 30.0, 10, 0, 10.0, 0.15, 0.01, leave_one_out=True)
+    assert rate == pytest.approx(0.3) and exp == pytest.approx(3.0)      # the other 20 deals won 6
+
+
+def test_reference_for_cell_floor_and_empty_rest_of_segment():
+    rate, _ = mix.reference_for_cell(10, 0, 10.0, 4, 0, 4.0, 0.15, 0.01, leave_one_out=True)
+    assert rate == 0.01
+    rate, exp = mix.reference_for_cell(10, 3, 10.0, 10, 3, 10.0, 0.15, 0.01, leave_one_out=True)   # no other reps
+    assert rate == 0.15 and exp == 0.0

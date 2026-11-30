@@ -25,7 +25,7 @@ def shuffle_owners(deals, rng):
 
 
 def count_calls(analysis, cfg):
-    """Number of covered cells called 'below' and 'above' (cells that could trigger a move)."""
+    """Number of cells called 'below' and 'above' (cells that go on the watch list)."""
     below = above = 0
     for c in analysis["cells"].values():
         call = cell_call(c, cfg)
@@ -34,19 +34,36 @@ def count_calls(analysis, cfg):
     return below, above
 
 
-def null_test(tables, cfg, runs=100, seed=7):
-    """Observed calls versus the average under random owner shuffles. Returns a dict."""
-    rng = random.Random(seed)
-    obs = count_calls(cells_mod.analyse(tables, cfg), cfg)
+def summarise(analysis, cfg, rule):
+    """What one analysis produces: cells flagged below, cells flagged above, and whether the full rule
+    proposes any slot change. 'rule' maps an analysis to a propose_map style result, or is None."""
+    below, above = count_calls(analysis, cfg)
+    moves = len(rule(analysis)["changes"]) if rule else 0
+    return {"below": below, "above": above, "any_flag": below + above > 0, "any_removal_flag": below > 0, "any_move": moves > 0}
+
+
+def null_test(tables, cfg, runs=None, seed=None, rule=None):
+    """Observed calls versus the same counts when owners are shuffled within each segment.
+    Cell level: how many cells are flagged. Move level: how often there is any flag at all, any removal-side flag,
+    and any slot change from the full rule. Returns a dict with the observed values and the shuffle rates."""
+    nt = cfg["null_test"]
+    runs = nt["runs"] if runs is None else runs
+    rng = random.Random(nt["seed"] if seed is None else seed)
+    obs = summarise(cells_mod.analyse(tables, cfg), cfg, rule)
     t = dict(tables)
-    below, above, any_call = [], [], 0
+    tally = {"below": [], "above": [], "any_flag": 0, "any_removal_flag": 0, "any_move": 0}
     for _ in range(runs):
         t["deals"] = shuffle_owners(tables["deals"], rng)
-        b, a = count_calls(cells_mod.analyse(t, cfg), cfg)
-        below.append(b)
-        above.append(a)
-        any_call += (b + a) > 0
-    return {"runs": runs, "observed_below": obs[0], "observed_above": obs[1],
-            "null_below_mean": sum(below) / runs, "null_above_mean": sum(above) / runs,
-            "null_share_with_any_call": any_call / runs,
-            "null_below_ge_observed": sum(x >= obs[0] for x in below) / runs}
+        r = summarise(cells_mod.analyse(t, cfg), cfg, rule)
+        tally["below"].append(r["below"])
+        tally["above"].append(r["above"])
+        for key in ("any_flag", "any_removal_flag", "any_move"):
+            tally[key] += r[key]
+    return {"runs": runs, "observed_below": obs["below"], "observed_above": obs["above"],
+            "null_below_mean": sum(tally["below"]) / runs, "null_above_mean": sum(tally["above"]) / runs,
+            "null_share_with_any_call": tally["any_flag"] / runs,
+            "null_below_ge_observed": sum(x >= obs["below"] for x in tally["below"]) / runs,
+            "observed_any_flag": obs["any_flag"], "observed_any_removal_flag": obs["any_removal_flag"],
+            "observed_any_move": obs["any_move"],
+            "move_level": {"any_flag": tally["any_flag"] / runs, "any_removal_flag": tally["any_removal_flag"] / runs,
+                           "any_move": tally["any_move"] / runs}}

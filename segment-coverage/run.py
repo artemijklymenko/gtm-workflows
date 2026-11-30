@@ -16,6 +16,8 @@ def main():
     charts.make_all(res, os.path.join(out, "charts"))
     with open(os.path.join(out, "PERFORMANCE_TABLES.md"), "w") as f:
         f.write(report.tables_md(res))
+    with open(os.path.join(out, "SHRINKAGE_NOTE.md"), "w") as f:
+        f.write(report.shrinkage_note_md(res))
     with open(os.path.join(out, "COVERAGE_MEMO.md"), "w") as f:
         f.write(report.memo_md(res))
     c = res["result"]

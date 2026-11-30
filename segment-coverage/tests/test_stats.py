@@ -20,16 +20,6 @@ def test_shrunk_rate_with_no_deals_is_segment_rate():
     assert stats.shrunk_rate(0, 0, 0.2, 15) == pytest.approx(0.2)
 
 
-def test_wilson_interval_five_of_ten():
-    lo, hi = stats.wilson_interval(5, 10)
-    assert lo == pytest.approx(0.2366, abs=1e-3)
-    assert hi == pytest.approx(0.7634, abs=1e-3)
-
-
-def test_wilson_interval_no_deals_is_everything():
-    assert stats.wilson_interval(0, 0) == (0.0, 1.0)
-
-
 def test_posterior_params_and_mean():
     a, b = stats.posterior_params(3, 10, 0.2, 15)
     assert (a, b) == pytest.approx((6.0, 19.0))
@@ -69,3 +59,42 @@ def test_poisson_binomial_tail_two_coins_hand_computed():
     assert stats.poisson_binomial_tail(1, [0.5, 0.2]) == pytest.approx(0.6)
     assert stats.poisson_binomial_tail(2, [0.5, 0.2]) == pytest.approx(0.1)
     assert stats.poisson_binomial_tail(0, [0.5, 0.2]) == pytest.approx(1.0)
+
+
+def _numeric_cdf(a, b, x, steps=200000):
+    """Independent check: midpoint-rule integral of the Beta density."""
+    import math
+    norm = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b))
+    h = x / steps
+    return sum(norm * ((i + 0.5) * h) ** (a - 1) * (1 - (i + 0.5) * h) ** (b - 1) for i in range(steps)) * h
+
+
+def test_beta_cdf_hand_checked_values():
+    assert stats.beta_cdf(1, 1, 0.3) == pytest.approx(0.3)
+    assert stats.beta_cdf(1, 4, 0.2) == pytest.approx(1 - 0.8 ** 4)            # Beta(1, b): 1 - (1 - x)^b
+    assert stats.beta_cdf(2, 3, 0.4) == pytest.approx(6 * 0.16 - 8 * 0.064 + 3 * 0.0256)   # 0.5248, worked by hand
+    assert stats.beta_cdf(5, 5, 0.5) == pytest.approx(0.5)
+    assert stats.beta_cdf(3, 7, 0.0) == 0.0 and stats.beta_cdf(3, 7, 1.0) == 1.0
+
+
+def test_beta_cdf_agrees_with_numerical_integration():
+    for a, b, x in [(2.5, 30.0, 0.05), (3.2, 39.8, 0.147), (8.0, 20.0, 0.3), (1.2, 6.0, 0.5), (25.0, 4.0, 0.8)]:
+        assert stats.beta_cdf(a, b, x) == pytest.approx(_numeric_cdf(a, b, x), abs=1e-5)
+
+
+def test_exact_probability_differs_from_the_normal_approximation_in_the_tail():
+    # A skewed posterior near zero: Beta(2.5, 30) above 0.2. The exact value (checked by numerical integration)
+    # is 1.75 percent. A normal curve with the same mean and spread says 0.4 percent, more than four times too small.
+    import math
+    a, b = 2.5, 30.0
+    mean, sd = stats.beta_mean_sd(a, b)
+    normal = 1 - 0.5 * (1 + math.erf((0.2 - mean) / sd / math.sqrt(2)))
+    assert stats.prob_above(a, b, 0.2) == pytest.approx(1 - _numeric_cdf(a, b, 0.2, 400000), abs=1e-6)
+    assert stats.prob_above(a, b, 0.2) == pytest.approx(0.0175, abs=5e-4)
+    assert stats.prob_above(a, b, 0.2) > 4 * normal
+
+
+def test_beta_quantile_inverts_the_cdf_and_interval_holds_95_percent():
+    lo, hi = stats.credible_interval(6.0, 19.0)
+    assert stats.beta_cdf(6.0, 19.0, hi) - stats.beta_cdf(6.0, 19.0, lo) == pytest.approx(0.95, abs=1e-6)
+    assert stats.beta_quantile(1, 1, 0.37) == pytest.approx(0.37, abs=1e-9)

@@ -4,6 +4,8 @@ from fixtures import history_for, make_deal, rep
 from segcov import cells, load, scorecard
 import os
 
+from test_stats import _numeric_cdf
+
 CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
 
 
@@ -26,7 +28,8 @@ def test_scorecard_statuses_hand_computed():
     assert rows["A"]["slots"] == rows["B"]["slots"] == rows["C"]["slots"] == 2
     assert rows["A"]["bookings_per_slot"] == pytest.approx(300)
     assert rows["B"]["deal_count_ratio"] == pytest.approx(0.2 / (1 / 3))
-    assert rows["C"]["p_below_company"] == pytest.approx(0.9897, abs=2e-3)
+    # segment C: 0 of 20, shrunk toward the company rate 0.18 -> Beta(2.7, 32.3); exact P(below 0.18), checked by numerical integration
+    assert rows["C"]["p_below_company"] == pytest.approx(_numeric_cdf(2.7, 32.3, 0.18, 400000), abs=1e-5)
     assert rows["A"]["status"] == "keep"
     assert rows["B"]["status"] == "starved"
     assert rows["C"]["status"] == "sunset_candidate"
@@ -65,5 +68,7 @@ def test_segment_test_uses_the_rate_its_source_mix_predicts():
     rows = scorecard.segment_scorecard(a, t, CFG, load.current_map(t["reps"]))
     # company 12 of 40 = 0.30; outbound factor 0.10 / 0.30; B predicted 0.30 x 1/3 = 0.10 = its actual rate
     assert rows["B"]["mix_expected_rate"] == pytest.approx(0.10)
-    assert rows["B"]["p_below_company"] == pytest.approx(0.5, abs=0.02)
+    # B: 2 of 20 at a predicted 0.10 -> Beta(3.5, 31.5); exact P(below 0.10) is a little above one half because the density is skewed
+    assert rows["B"]["p_below_company"] == pytest.approx(_numeric_cdf(3.5, 31.5, 0.10, 400000), abs=1e-5)
+    assert 0.5 < rows["B"]["p_below_company"] < 0.6
     assert rows["B"]["status"] != "sunset_candidate"

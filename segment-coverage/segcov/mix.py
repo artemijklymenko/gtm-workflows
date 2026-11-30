@@ -49,3 +49,18 @@ def mix_adjusted_wins(wins, n, expected_wins, segment_rate):
     if expected_wins <= 0:
         return float(wins)
     return wins * (n * segment_rate) / expected_wins
+
+
+def reference_for_cell(seg_n, seg_w, seg_f, n, w, f, fallback_rate, floor, leave_one_out):
+    """Rate the cell is compared with, and the wins its deals would earn at that rate.
+    seg_n, seg_w, seg_f: closed deals, wins and the sum of source factors in the whole segment.
+    n, w, f: the same for the cell. With leave_one_out the cell's own deals are removed from the segment first,
+    so a rep is judged against the other reps; otherwise against the whole segment.
+    The expected wins give each deal its source factor's share of the reference wins."""
+    if leave_one_out:
+        n_ref, w_ref, f_ref = seg_n - n, seg_w - w, seg_f - f
+    else:
+        n_ref, w_ref, f_ref = seg_n, seg_w, seg_f
+    rate = w_ref / n_ref if n_ref > 0 else fallback_rate
+    expected = w_ref * f / f_ref if f_ref > 0 else 0.0
+    return max(rate, floor), expected
