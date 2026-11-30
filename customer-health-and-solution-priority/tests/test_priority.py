@@ -10,7 +10,8 @@ CFG = {
     "expansion": {"healthy_weight": {"green": 1.0, "amber": 0.5, "red": 0.0, "too_new": 0.5}},
     "effort_exponent": 1.0,
     "mix_weights": {"retention": 0.5, "expansion": 0.5},
-    "recommend": {"build_top_n": 1, "decline_below_mix": 0.10, "min_value_score": 2.5},
+    "recommend": {"build_top_n": 1, "decline_below_mix": 0.10, "min_value_score": 2.5,
+                  "decline_large_customer_arr_eur": 100000, "decline_margin": 0.05},
 }
 CUSTOMERS = {
     "C1": {"status": "active", "arr_current_eur": 100000.0},
@@ -118,8 +119,8 @@ def test_built_solution_is_sold_not_built_and_low_mix_is_declined():
              "risk_share": 0.0, "stages": {"Built": 2, "Sold": 0}, "built": True, "built_requests": 2, "have_it_customers": 1, "mix": 0.5,
              "retention_norm": 0.5, "expansion_norm": 0.5, "value_score": 4.0},
             {"solution_id": "B", "name": "B", "effort": 5, "customers": 1, "requests": 1, "revenue_eur": 10.0,
-             "risk_share": 0.0, "stages": {"Built": 0, "Sold": 0}, "built": False, "mix": 0.05,
-             "retention_norm": 0.0, "expansion_norm": 0.1, "value_score": 4.0}]
+             "risk_share": 0.0, "stages": {"Built": 0, "Sold": 0}, "built": False, "mix": 0.02,
+             "retention_norm": 0.0, "expansion_norm": 0.04, "value_score": 4.0}]
     out = {r["solution_id"]: r["action"] for r in pr.recommend(rows, CFG)}
     assert out == {"A": "Sell what is already built", "B": "Decline"}
 
@@ -193,3 +194,42 @@ def test_customer_whose_own_request_is_built_is_not_still_waiting():
     assert row["customers"] == 1 and row["revenue_eur"] == 100000.0          # only C1 is still waiting
     assert row["have_it_customers"] == 2 and row["have_it_revenue_eur"] == 80000.0
     assert row["retention_score"] == pytest.approx(100000 * 1.0 * 0.8 / 2)   # C2 and C3 add nothing
+
+
+def low_row(**kw):
+    row = {"solution_id": "L", "name": "L", "effort": 3, "customers": 1, "requests": 1, "revenue_eur": 5000.0,
+           "risk_share": 0.0, "stages": {"Built": 0, "Sold": 0}, "built": False, "verify": False, "built_requests": 0,
+           "have_it_customers": 0, "mix": 0.01, "retention_norm": 0.0, "expansion_norm": 0.02, "value_score": 4.0,
+           "has_committed": False, "largest_customer_arr_eur": 5000.0}
+    row.update(kw)
+    return row
+
+
+def test_plain_low_demand_solution_is_still_declined():
+    out = pr.recommend([low_row()], CFG)[0]
+    assert out["action"] == "Decline"
+
+
+def test_committed_request_blocks_auto_decline():
+    out = pr.recommend([low_row(has_committed=True)], CFG)[0]
+    assert out["action"] == "Validate with the account owner"
+    assert "Committed" in out["reason"]
+
+
+def test_large_requesting_customer_blocks_auto_decline():
+    out = pr.recommend([low_row(largest_customer_arr_eur=100000.0)], CFG)[0]
+    assert out["action"] == "Validate with the account owner"
+    assert "EUR 100,000" in out["reason"] and "threshold" in out["reason"]
+    assert pr.recommend([low_row(largest_customer_arr_eur=99999.0)], CFG)[0]["action"] == "Decline"
+
+
+def test_mix_near_the_decline_line_blocks_auto_decline():
+    out = pr.recommend([low_row(mix=0.06)], CFG)[0]          # 0.10 - 0.05 = 0.05 or above is too close
+    assert out["action"] == "Validate with the account owner" and "within 0.05" in out["reason"]
+    assert pr.recommend([low_row(mix=0.04)], CFG)[0]["action"] == "Decline"
+
+
+def test_rollup_reports_committed_and_largest_customer():
+    reqs = [req("a", "C1", "S1", 4, 3, "Committed", 2), req("b", "C2", "S1", 5, 4, "Open", 2)]
+    row = pr.rollup(reqs, CUSTOMERS, HEALTH, SOLUTIONS, CFG)[0]
+    assert row["has_committed"] is True and row["largest_customer_arr_eur"] == 100000.0

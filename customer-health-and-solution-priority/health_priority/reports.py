@@ -273,13 +273,15 @@ def solution_report(R, chart_dir="charts"):
     sell = [r["name"] for r in rows if r["action"] == "Sell what is already built"]
     decl = [r["name"] for r in rows if r["action"] == "Decline"]
     back = [r["name"] for r in rows if r["action"] == "Backlog"]
+    valid = [r["name"] for r in rows if r["action"] == "Validate with the account owner"]
     verify = [r["name"] for r in rows if r["action"] == "Verify release status"]
     L.append(f"- Build now ({len(build)}): {', '.join(build)}.")
     L.append(f"- Sell what is already built ({len(sell)}): {', '.join(sell)}.")
     L.append(f"- Verify release status ({len(verify)}): {', '.join(verify) or 'none'}.")
     L.append(f"- Backlog ({len(back)}): {', '.join(back) or 'none'}.")
+    L.append(f"- Validate with the account owner ({len(valid)}): {', '.join(valid) or 'none'}.")
     L.append(f"- Decline ({len(decl)}): {', '.join(decl) or 'none'}.\n")
-    L.append("Order in the table: build now, then sell, then verify release status, then backlog, then decline; within each, highest mix first. Mix is half the retention score and half the expansion score, each scaled so the best solution is 1.\n")
+    L.append("Order in the table: build now, then sell, then verify release status, then backlog, then validate with the account owner, then decline; within each, highest mix first. Mix is half the retention score and half the expansion score, each scaled so the best solution is 1.\n")
     L.append("## Two questions, two lists\n")
     for lens, title, note in (("retention", "Retention: which requests protect revenue that is at risk?", "ARR x risk weight (red 1.0, amber 0.4, green 0, silent decline at least 0.6) x value to customer / 5, divided by effort."),
                               ("expansion", "Expansion: which requests grow revenue that is healthy?", "ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x value to us) / 5, divided by effort.")):
@@ -309,6 +311,7 @@ def solution_report(R, chart_dir="charts"):
     L.append(f"- {len(elig)} of {len(R['requests'])} requests are ranked. Left out: {ex['churned customer']} from churned customers ({len(churned_open)} of them still Open, Qualified or Committed and worth closing in the tracker), {ex['already has it']} from customers that already have the solution (their own request is Built or Sold), {ex['stage Declined']} Declined, {ex['stage Sold']} Sold.")
     L.append(f"- A solution counts as released only if at least {cfg['min_built_requests']} requests for it are at stage Built. Sold never counts, because a signed order does not mean the solution shipped. "
              "A solution with exactly one Built request is labelled \"verify release status\". In the data, stage sits on the request, so one solution has requests in several stages.")
+    L.append(f"- Never declined automatically: a solution under the decline line is labelled \"validate with the account owner\" instead if a request for it is Committed, if a requesting customer holds {eur(cfg['recommend']['decline_large_customer_arr_eur'])} or more, or if its mix is within {cfg['recommend']['decline_margin']:.2f} of the line.")
     L.append("- A customer whose own request is Built or Sold is not still waiting. It is removed from the demand scores for that solution and shown in the \"Already have it\" column.\n")
     L.append("## Checks\n")
     by_csm = {}

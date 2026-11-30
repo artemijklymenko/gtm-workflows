@@ -123,6 +123,8 @@ def rollup(requests, customers, health_now, solutions, cfg):
             "built": release_status(by_sol_all.get(sid, []), cfg) == "released",
             "verify": release_status(by_sol_all.get(sid, []), cfg) == "verify",
             "built_requests": sum(1 for r in by_sol_all.get(sid, []) if r["stage"] == "Built"),
+            "has_committed": any(r["stage"] == "Committed" for r in reqs),
+            "largest_customer_arr_eur": max((customers[r["customer_id"]]["arr_current_eur"] for r in uniq), default=0.0),
             "have_it_customers": len(have_ids),
             "have_it_revenue_eur": sum(customers[c]["arr_current_eur"] for c in have_ids),
         })
@@ -145,6 +147,23 @@ def _eur(v):
     return f"EUR {v:,.0f}"
 
 
+def decline_guards(row, rec):
+    """Reasons a solution under the decline line must not be declined automatically (empty list: safe to decline).
+
+    1. A request is already Committed: a build decision was taken.
+    2. A requesting customer is above the revenue threshold: the account owner should hear the answer first.
+    3. The mix is within a small margin of the decline line: too close to call.
+    """
+    why = []
+    if row.get("has_committed"):
+        why.append("a request for it is already Committed, so a build decision was taken")
+    if row.get("largest_customer_arr_eur", 0.0) >= rec["decline_large_customer_arr_eur"]:
+        why.append(f"a requesting customer holds {_eur(row['largest_customer_arr_eur'])}, above the {_eur(rec['decline_large_customer_arr_eur'])} threshold")
+    if row["mix"] >= rec["decline_below_mix"] - rec["decline_margin"]:
+        why.append(f"its mix of {row['mix']:.2f} is within {rec['decline_margin']:.2f} of the decline line at {rec['decline_below_mix']:.2f}")
+    return why
+
+
 def recommend(rows, cfg):
     """Add action and one-line reason. Sorted: built solutions to sell, then build now, backlog, decline."""
     rec = dict(cfg["recommend"], min_built_requests=cfg["min_built_requests"])
@@ -163,9 +182,15 @@ def recommend(rows, cfg):
                            f"Confirm with product before selling it or building it. {r['customers']} customer(s) with {_eur(r['revenue_eur'])} "
                            f"are waiting; {r['have_it_customers']} already have it.")
         elif r["mix"] < rec["decline_below_mix"]:
-            r["action"] = "Decline"
-            r["reason"] = (f"Thin demand: {r['customers']} customer(s), {_eur(r['revenue_eur'])} behind it, "
-                           f"effort {r['effort']}; scores {r['mix']:.2f} of the best solution.")
+            why = decline_guards(r, rec)
+            thin = (f"Thin demand: {r['customers']} customer(s), {_eur(r['revenue_eur'])} behind it, "
+                    f"effort {r['effort']}; scores {r['mix']:.2f} of the best solution.")
+            if why:
+                r["action"] = "Validate with the account owner"
+                r["reason"] = f"{thin} Not declined automatically because " + "; ".join(why) + "."
+            else:
+                r["action"] = "Decline"
+                r["reason"] = thin
         elif r["value_score"] < rec["min_value_score"]:
             r["action"] = "Backlog"
             r["reason"] = (f"Low value (score {r['value_score']:.1f} of 5, floor {rec['min_value_score']}); "
@@ -178,7 +203,7 @@ def recommend(rows, cfg):
         else:
             r["action"] = "Backlog"
             r["reason"] = f"{live} live request(s), mix {r['mix']:.2f} of the best; not in the top {rec['build_top_n']}."
-    order = {"Build now": 0, "Sell what is already built": 1, "Verify release status": 2, "Backlog": 3, "Decline": 4}
+    order = {"Build now": 0, "Sell what is already built": 1, "Verify release status": 2, "Backlog": 3, "Validate with the account owner": 4, "Decline": 5}
     rows.sort(key=lambda r: (order[r["action"]], -r["mix"]))
     return rows
 

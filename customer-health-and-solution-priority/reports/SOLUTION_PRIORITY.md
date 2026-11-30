@@ -18,9 +18,9 @@ As of 2026-11-30. Synthetic data for a fictional company (Nethbrook). Generated 
 | Verify release status | S10 Multi-language mobile app | 3 | 9 | 1 | EUR 395,595 | 8% | 0.20 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 9 customer(s) with EUR 395,595 are waiting; 1 already have it. |
 | Verify release status | S05 Custom report builder | 3 | 10 | 1 | EUR 1,707,986 | 0% | 0.17 | Only 1 request at Built (the rule needs 2), so it may not have shipped. Confirm with product before selling it or building it. 10 customer(s) with EUR 1,707,986 are waiting; 1 already have it. |
 | Backlog | S09 Custom branding themes | 1 | 10 | 0 | EUR 443,180 | 3% | 0.19 | Low value (score 2.0 of 5, floor 2.5); 10 customer(s) ask but the ranking is driven by low effort. Only with spare capacity. |
-| Decline | S12 Fleet telematics integration | 4 | 2 | 0 | EUR 339,888 | 0% | 0.04 | Thin demand: 2 customer(s), EUR 339,888 behind it, effort 4; scores 0.04 of the best solution. |
-| Decline | S13 Time-off calendar sync | 2 | 2 | 0 | EUR 182,596 | 0% | 0.01 | Thin demand: 2 customer(s), EUR 182,596 behind it, effort 2; scores 0.01 of the best solution. |
-| Decline | S14 Customer self-service booking portal | 4 | 4 | 0 | EUR 49,476 | 0% | 0.00 | Thin demand: 4 customer(s), EUR 49,476 behind it, effort 4; scores 0.00 of the best solution. |
+| Validate with the account owner | S12 Fleet telematics integration | 4 | 2 | 0 | EUR 339,888 | 0% | 0.04 | Thin demand: 2 customer(s), EUR 339,888 behind it, effort 4; scores 0.04 of the best solution. Not declined automatically because a requesting customer holds EUR 332,880, above the EUR 100,000 threshold. |
+| Validate with the account owner | S13 Time-off calendar sync | 2 | 2 | 0 | EUR 182,596 | 0% | 0.01 | Thin demand: 2 customer(s), EUR 182,596 behind it, effort 2; scores 0.01 of the best solution. Not declined automatically because a requesting customer holds EUR 167,908, above the EUR 100,000 threshold. |
+| Validate with the account owner | S14 Customer self-service booking portal | 4 | 4 | 0 | EUR 49,476 | 0% | 0.00 | Thin demand: 4 customer(s), EUR 49,476 behind it, effort 4; scores 0.00 of the best solution. Not declined automatically because a request for it is already Committed, so a build decision was taken. |
 
 Revenue is the current ARR of the customers behind each solution, counted once per customer per solution. A customer that asks for several solutions appears in each row, so these figures do not add up across rows.
 
@@ -28,9 +28,10 @@ Revenue is the current ARR of the customers behind each solution, counted once p
 - Sell what is already built (2): Customer SMS notifications, Single sign-on.
 - Verify release status (4): Payroll export, Skills and certification tracking, Multi-language mobile app, Custom report builder.
 - Backlog (1): Custom branding themes.
-- Decline (3): Fleet telematics integration, Time-off calendar sync, Customer self-service booking portal.
+- Validate with the account owner (3): Fleet telematics integration, Time-off calendar sync, Customer self-service booking portal.
+- Decline (0): none.
 
-Order in the table: build now, then sell, then verify release status, then backlog, then decline; within each, highest mix first. Mix is half the retention score and half the expansion score, each scaled so the best solution is 1.
+Order in the table: build now, then sell, then verify release status, then backlog, then validate with the account owner, then decline; within each, highest mix first. Mix is half the retention score and half the expansion score, each scaled so the best solution is 1.
 
 ## Two questions, two lists
 
@@ -90,6 +91,7 @@ Revenue behind a solution is the current ARR of each customer that asked for it,
 
 - 170 of 220 requests are ranked. Left out: 19 from churned customers (15 of them still Open, Qualified or Committed and worth closing in the tracker), 17 from customers that already have the solution (their own request is Built or Sold), 14 Declined, 0 Sold.
 - A solution counts as released only if at least 2 requests for it are at stage Built. Sold never counts, because a signed order does not mean the solution shipped. A solution with exactly one Built request is labelled "verify release status". In the data, stage sits on the request, so one solution has requests in several stages.
+- Never declined automatically: a solution under the decline line is labelled "validate with the account owner" instead if a request for it is Committed, if a requesting customer holds EUR 100,000 or more, or if its mix is within 0.05 of the line.
 - A customer whose own request is Built or Sold is not still waiting. It is removed from the demand scores for that solution and shown in the "Already have it" column.
 
 ## Checks

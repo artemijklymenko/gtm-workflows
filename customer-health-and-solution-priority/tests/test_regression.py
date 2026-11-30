@@ -51,6 +51,8 @@ def test_priority_headlines(R):
     assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Build now"} == {"S11", "S08", "S02", "S06", "S15"}
     assert rows["S09"]["action"] == "Backlog"
     assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Sell what is already built"} == {"S03", "S04"}
+    assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Validate with the account owner"} == {"S12", "S13", "S14"}
+    assert not [r for r in R["rollup"] if r["action"] == "Decline"]
     assert {r["solution_id"] for r in R["rollup"] if r["action"] == "Verify release status"} == {"S01", "S05", "S07", "S10"}
 
 

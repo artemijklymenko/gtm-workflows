@@ -52,6 +52,8 @@ priority:
   recommend:
     build_top_n: 5
     decline_below_mix: 0.10
+    decline_large_customer_arr_eur: 100000   # a requesting customer at or above this: never auto-decline
+    decline_margin: 0.05         # mix within this of the decline line: never auto-decline
     min_value_score: 2.5         # ARR-weighted average of value to customer and value to us; below this never 'build now'
 
 heatmap:
