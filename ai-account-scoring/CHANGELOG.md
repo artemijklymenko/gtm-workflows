@@ -74,3 +74,10 @@ Changed: `clean_value` and a fenced `<facts>` block in `model_interface.py`; val
 Tests (`tests/test_prompt_injection.py`, 8 new): the newline attack no longer makes a fake fact line; a value cannot close the fence; "ignore previous instructions" is rendered as one data line inside the fence; instruction phrases in a brief are flagged; an echoed instruction passes the facts check but fails the instruction check; the retry note is quoted data.
 Found while doing it: when the schema check fails, the other checks were skipped (account A0238 failed only on headline length). Fixed in fix 4.
 Tests: 98 passed before, 107 passed after.
+
+## 18. Review fix 4: output checks, and honesty about their limits
+Why: the reviewer wrote 22 bad briefs and about 16 passed.
+Changed (`checks.py`): numbers are matched to the field they claim ("300 sites" fails when 300 is employees); numbers found only in the date, id or account notes are refused; number words are flagged; all checks run on every text field including `missing_facts`; unknown keys are rejected; a non-dict output is a schema failure and no check can raise; the other checks still run when the schema fails; an English check (share of common words, minimum 20 percent; the 600 stand-in briefs sit at 31 percent or more) and a markup check were added. The stand-in now writes "1 site" instead of "1 sites".
+Red team: `eval/red_team_briefs.yaml` (29 briefs, reconstructed because the reviewer's file was not kept) and `eval/run_red_team.py`. Before this fix the old checks caught 12 of the 29, crashed on 1 (None) and passed 16. After: 22 caught, 7 missed, all 7 expected. The misses: a reworded fact, plain-words news, a lowercase invented person, an indirect competitor claim, empty filler, unsupported praise, a contradiction.
+Written in README and DESIGN: the checks reduce reviewer load and do not make a brief trustworthy; the human approval step is the control; a second model as a judge was considered and not built, with trade-offs.
+Tests: 107 passed before, 120 passed after (10 new in `test_checks.py`, 3 in `test_red_team.py`).

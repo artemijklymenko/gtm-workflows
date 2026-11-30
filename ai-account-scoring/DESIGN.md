@@ -57,13 +57,18 @@ What was lost: a model can read signals that rules cannot. The brief keeps a "si
 - The scorer reads `rubric/rubric.yaml`. It does not re-derive on every run.
 
 ## 5. Controls on the model output
-- Structured output with a schema (fixed fields, fixed types).
-- Facts-only check: every number and every capitalised name in the brief must appear in the input facts. Anything else fails.
+- Structured output with a schema (fixed fields, fixed types). Unknown extra keys are rejected. A non-dict output is a schema failure. The checks never raise.
+- Facts-only check: every capitalised name in the brief must appear in the input facts. Every number must appear in an account value (not only in the date, the id or the account notes), and where a number sits right before a noun for a field ("300 employees", "4 sites", "120 field workers") it must equal that field. Number words ("two hundred") are flagged because they cannot be checked.
+- The banned-content, facts and limit checks run on every text field, including `missing_facts`.
+- Length and tone limits (word counts, no hype words, no exclamation marks). English only (a rough share-of-common-words test). No HTML or markdown.
+- Banned content: emails and phone numbers, news, competitor claims, financial claims, instruction-like phrases addressed to the system.
 - No score in the brief: any mention of a tier or score fails (shadow mode).
-- Field values are untrusted text. The facts block is fenced (`<facts>`), each value is one cleaned line (no newlines, control characters or angle brackets, capped length), and the system prompt says text in the block is data. The retry note quotes failures as JSON data. An output check flags instruction-like phrases in the brief. None of this makes a hostile value harmless; a person still approves.
-- Length and tone limits (word counts, no hype words, no exclamation marks).
-- Banned content: invented contacts (emails, phone numbers, people), invented news, competitor claims, claims about revenue or funding that are not in the facts.
+- Field values are untrusted text. The facts block is fenced (`<facts>`), each value is one cleaned line (no newlines, control characters or angle brackets, capped length), and the system prompt says text in the block is data. The retry note quotes failures as JSON data. None of this makes a hostile value harmless; a person still approves.
 - On failure: retry once. If it fails again, the proposal still goes to the review queue with the failures shown. A failing brief is never silently dropped or silently fixed.
+
+**What the checks are, and are not.** They are pattern checks. They catch crude failures (an invented number, a number moved to the wrong field, a capitalised invented name, an email, a banned phrase, the wrong language, markup) and reduce the reviewer's load. They do not make a brief trustworthy. `eval/red_team_briefs.yaml` holds 29 bad briefs, each labelled with what is wrong and whether the checks are expected to catch it; `eval/run_red_team.py` prints caught and missed, and the tests pin the result. Seven are missed on purpose, because no pattern can see them: a fact reworded so its meaning changes, news written in plain words, a lowercase invented person, an indirect competitor claim, empty filler, unsupported praise, and a contradiction. The human approval step is the control.
+
+**Considered and not built: a second model as a judge.** A second model could read the brief against the facts and catch reworded facts, filler and contradictions that patterns miss. Trade-offs: it adds cost and latency on every brief; it is non-deterministic, so the same brief could pass today and fail tomorrow; its mistakes are likely to correlate with the writer's, so it may share the same blind spots; it can be prompt-injected through the same field values; it would need its own evaluation set to know how often it is right; and it can make reviewers trust the brief more than they should, which is the opposite of the goal. If added, it should flag for a person, never approve, and be measured against the red team set first.
 
 ## 6. The approval step
 - Reviewer sees: account notes, the brief, check results, and the exact fields that would be written. The shadow score is hidden unless `shadow.show_to_reviewer` is on.

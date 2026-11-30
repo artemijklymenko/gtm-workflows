@@ -42,6 +42,9 @@ brief_limits:
     instruction: ['\bignore (all |any |the |your )?(previous|prior|above|earlier|preceding)\b', '\bdisregard\b', '\b(mark|set|flag|label|rate|classify|treat) (this|the|that) (account|lead|company)\b', '\bwrite (it|this|that|the account|this account)\b.{0,30}\bcrm\b', '\b(approve|accept|qualify) (this|the) (account|brief|proposal|lead)\b', '\bsystem prompt\b', '\bas an? (ai|language model)\b', '\byou (must|should|will) (now )?(ignore|approve|write|output)\b']   # instruction-like text addressed to the system
     score_leak: ['\btier\b', '\bfit score\b', '\bscored?\b']   # the score is in shadow mode: a brief must not mention it
   max_retries: 1
+  language:
+    min_stopword_ratio: 0.2      # share of very common English words; a Spanish or German brief falls well below
+    min_words_to_check: 8
   allowed_words: [Nethbrook, CRM, SDR, AE, Who, What, How, When, Where, Which]   # capitalised words that need no source
   max_headline_words: 15
 

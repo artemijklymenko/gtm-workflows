@@ -70,30 +70,18 @@ This is a finding, not a bug. See [VALIDATION.md](VALIDATION.md): the planted fi
 
 ## Controls on model output
 
-`acctscore/checks.py` runs on every brief. Failures are returned as a list, never raised.
+`acctscore/checks.py` runs on every brief. Failures are returned as a list, never raised, whatever the output is (a string, None or a list is a schema failure).
 
-- **Schema:** required fields, types, list sizes, headline length.
-- **Facts-only:** every number and every capitalised name must appear in the input facts. A name at the very start of a sentence is only checked when the next word is capitalised, and a fact reworded in other words is not detected. These limits are written in the code.
-- **Limits:** 25 to 120 words, summary of at most 6 sentences, hype words and exclamation marks refused.
-- **Banned content:** emails and phone numbers, news ("recently announced"), competitor claims, financial claims.
-- **Field values are untrusted:** the facts are fenced in `<facts>`, each value is one cleaned line (no newlines, control characters or angle brackets, at most 120 characters), and the system prompt says the block is data. The retry note quotes failures as JSON data. An output check flags instruction-like phrases ("mark this account", "write this to the CRM", "ignore previous instructions").
+- **Schema:** required fields, types, list sizes, headline length, no unknown keys.
+- **Facts-only:** every capitalised name must appear in the input facts. Every number must appear in an account value, and a number next to a field noun ("300 employees", "4 sites") must equal that field. Numbers found only in the date, the id or the account notes are refused. Number words ("two hundred") are flagged. Runs on every text field, including `missing_facts`.
+- **Limits:** 25 to 120 words, summary of at most 6 sentences, hype words and exclamation marks refused, English only, no HTML or markdown.
+- **Banned content:** emails and phone numbers, news, competitor claims, financial claims, instruction-like phrases, any mention of a tier or score.
+- **Field values are untrusted:** the facts are fenced in `<facts>`, each value is one cleaned line (no newlines, control characters or angle brackets, at most 120 characters), and the system prompt says the block is data. The retry note quotes failures as JSON data.
 - **On failure:** one retry with the failures quoted as data in the prompt, then the queue with the failures shown.
 
-Bad briefs the tests confirm are caught (`tests/test_checks.py`):
+**What this does and does not do.** The red team set (`eval/red_team_briefs.yaml`, run with `python eval/run_red_team.py`) has 29 bad briefs. The checks catch 22 and miss 7. The set was reconstructed from the reviewer's findings, so its counts are not the reviewer's counts. The 7 misses are listed on purpose: a fact reworded so the meaning changes, invented news in plain words, a lowercase invented person, an indirect competitor claim, empty filler, unsupported praise, and a contradiction. Pattern checks cannot see these.
 
-| Bad brief | Caught by |
-|---|---|
-| Invented number ("85 depots") | facts-only |
-| Invented person ("Maria Gonzalez") | facts-only |
-| Invented news ("recently announced a new depot") | banned content |
-| Over-long brief | limits |
-| Missing field | schema |
-| Wrong list size or type | schema |
-| Email and phone number | banned content |
-| Competitor claim ("unhappy with its vendor") | banned content |
-| Hype word and exclamation mark | limits |
-
-A good brief passes, a date in the facts is not mistaken for a phone number, and the retry path is tested both when it fixes the problem and when it does not.
+The automatic checks catch crude failures and reduce reviewer load. They do not make a brief trustworthy. The human approval step is the control. A second model acting as a judge was considered and not built (DESIGN.md section 5 gives the trade-offs).
 
 ## The approval gate
 

@@ -114,7 +114,7 @@ def standin_writer(facts, cfg=None, retry_note=""):
     elif f["employees"] != "not provided":
         parts.append(f"It has {f['employees']} employees. The number of field workers is not provided.")
     if f["number_of_sites"] != "not provided":
-        parts.append(f"It runs {f['number_of_sites']} sites.")
+        parts.append(f"It runs {f['number_of_sites']} {'site' if f['number_of_sites'] == 1 else 'sites'}.")
     if f["current_tooling"] != "not provided":
         parts.append(f"Current tooling: {f['current_tooling']}.")
     tool = f["current_tooling"]
