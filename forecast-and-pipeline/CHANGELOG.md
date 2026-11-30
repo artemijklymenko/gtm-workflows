@@ -63,3 +63,6 @@ Wrote `DESIGN.md` before any code. Definitions and thresholds fixed in `config.y
 - Headline method for the Q4 call: the rule is lowest mean error at 6 to 4 weeks to go among the three main methods. The rule was written after I had seen the first backtest table, so it is not independent of it. It picks method 2 (team weights). The pack shows all three methods side by side.
 - Honest result to carry forward: the 80 percent range covered the actual in only 51 percent of method 2 forecasts and 41 percent of method 3 forecasts. The range allows for deal-level chance and rate uncertainty but not for the systematic under-forecast, so it is too narrow. The pack says so.
 - Sensitivity runs (in `BACKTEST.md`, not used for the headline): a heavier prior lowers error (method 3a from 20.8 to 15.9 percent at strength 30), but it works by lifting weights in a forecast that is biased low, so it is reported and not adopted.
+
+## 11. Housekeeping
+- What broke: the previous commits included compiled Python files (`__pycache__`). They were removed from tracking and a `.gitignore` was added. No history was rewritten.
