@@ -137,3 +137,18 @@ def test_no_change_list_gives_reasons():
     reasons = {(x["cell"]["rep_id"]): x["reason"] for x in out}
     assert reasons["R1"].startswith("evidence too thin")
     assert reasons["R2"].startswith("evidence not conclusive")
+
+
+def test_exchange_hands_over_cell_is_not_listed_as_no_change():
+    a = analysis([cell("R1", "A", 20, 0.05), cell("R3", "D", 15, 0.5)], {"R3": {"closed": 40, "p_better": 0.97}})
+    c = cov(R1="ABC", R2="ABD", R3="BCD", R4="AC")
+    res = assign.propose_map(a, c, MGR, set(), CFG)
+    left = {(x["cell"]["rep_id"], x["cell"]["segment_id"]) for x in assign.no_change_cells(a, c, res, CFG)}
+    assert ("R3", "D") not in left and ("R1", "A") not in left
+
+
+def test_unresolved_reason_names_the_blocker():
+    a = analysis([cell("R1", "A", 20, 0.05)])
+    c = cov(R1="ABC", R2="AB", R3="BC", R4="AC")
+    res = assign.propose_map(a, c, MGR, set(), CFG, load_ok=lambda m: False)
+    assert "overload the segment" in res["unresolved"][0]["reason"]

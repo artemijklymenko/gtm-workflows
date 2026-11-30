@@ -145,9 +145,17 @@ def propose_map(analysis, current, manager_of, largest, cfg, load_ok=None):
                           "add_probability": None, "add_cell": None, "handed_segment": None})
             log.append(f"Step 4: {ae} leaves {seg} outright; the segment keeps enough capacity.")
         else:
-            unresolved.append({"cell": cell, "reason": "supported drop, but no replacement clears the bar and "
-                                                       "dropping outright breaks a constraint, the change limit or capacity"})
-            log.append(f"Step 4: {ae}/{seg} unchanged: no valid move.")
+            why = []
+            if check_constraints(trial, manager_of, largest, cfg):
+                why.append("break a constraint")
+            if not within_change_limits(current, trial, cfg):
+                why.append("exceed the change limit")
+            if load_ok is not None and not load_ok(trial):
+                why.append("overload the segment")
+            unresolved.append({"cell": cell, "reason": ("supported drop, but no replacement clears the bar and dropping outright would "
+                                                        + " and ".join(why)) if not cands else
+                               "supported drop, but the replacement was blocked by a constraint, the change limit or capacity"})
+            log.append(f"Step 4: {ae}/{seg} unchanged: no valid move ({', '.join(why)}).")
     return {"proposed": proposed, "moves": moves, "unresolved": unresolved, "log": log,
             "changes": slot_changes(current, proposed)}
 
@@ -156,6 +164,7 @@ def no_change_cells(analysis, current, result, cfg):
     """Every covered cell the model leaves alone, with the reason."""
     ev = cfg["evidence"]
     moved = {(m["drop"]["rep_id"], m["segment_id"]) for m in result["moves"]}
+    moved |= {(m["add_ae"], m["handed_segment"]) for m in result["moves"] if m["handed_segment"]}
     unresolved = {(u["cell"]["rep_id"], u["cell"]["segment_id"]): u["reason"] for u in result["unresolved"]}
     out = []
     for (ae, s), c in sorted(analysis["cells"].items()):

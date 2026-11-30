@@ -17,8 +17,8 @@ evidence:
   interval_z: 1.96               # 95 percent interval
   min_prior_rate: 0.01           # floor for the segment rate used as the shrinkage target (a segment with no wins)
   min_deals_for_move: 12
-  bar_probability: 0.80          # P(rep better/worse than segment) needed for a direct move
-  bar_probability_inferred: 0.90 # same, for a move into a segment with no history (rep-level evidence)
+  bar_probability: 0.90          # P(rep better/worse than segment) needed for a direct move
+  bar_probability_inferred: 0.95 # same, for a move into a segment with no history (rep-level evidence)
   new_rep_months: 12             # rep with less tenure at window end is flagged as ramping
 
 sunset:
@@ -45,7 +45,7 @@ impact:
 
 sensitivity:
   shrinkage_k: [5, 15, 30, 60]
-  bar_probability: [0.70, 0.80, 0.90]
+  bar_probability: [0.80, 0.90, 0.95]
 
 capacity:
   load_percentile: 0.75

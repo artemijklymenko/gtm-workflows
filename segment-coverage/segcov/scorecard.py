@@ -92,4 +92,7 @@ def cost_alternatives(row):
     one_ae = {"option": "One AE instead of %d" % slots if slots > 1 else "Keep one AE",
               "bookings_forgone": row["bookings"] * (1 - 1 / slots) if slots > 1 else 0.0,
               "slots_freed": max(0, slots - 1), "open_pipeline_to_wind_down": None}
-    return [full, inbound_only, one_ae]
+    reduced = {"option": "Reduce to 2 AEs (the minimum for a kept segment)",
+               "bookings_forgone": row["bookings"] * (1 - 2 / slots) if slots > 2 else 0.0,
+               "slots_freed": max(0, slots - 2), "open_pipeline_to_wind_down": None}
+    return [full, inbound_only, one_ae, reduced]

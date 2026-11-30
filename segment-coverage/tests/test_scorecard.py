@@ -34,11 +34,12 @@ def test_scorecard_statuses_hand_computed():
 
 def test_alternatives_costed():
     row = {"slots": 3, "bookings": 900.0, "bookings_inbound_partner": 600.0, "open_pipeline": 50.0}
-    full, inbound, one = scorecard.cost_alternatives(row)
+    full, inbound, one, reduced = scorecard.cost_alternatives(row)
     assert full["bookings_forgone"] == 900 and full["slots_freed"] == 3
     assert inbound["bookings_forgone"] == 300 and inbound["slots_freed"] == 2
     assert one["bookings_forgone"] == pytest.approx(600) and one["slots_freed"] == 2
     assert one["option"] == "One AE instead of 3"
+    assert reduced["bookings_forgone"] == pytest.approx(300) and reduced["slots_freed"] == 1
 
 
 def test_slot_counts():

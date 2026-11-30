@@ -1,0 +1,30 @@
+"""One command regenerates everything: python segment-coverage/run.py"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+from segcov import charts, pipeline, report  # noqa: E402
+
+
+def main():
+    """Run the model, write charts and the two reports."""
+    res = pipeline.run_all(os.path.join(HERE, "config.yaml"))
+    out = os.path.join(HERE, "reports")
+    os.makedirs(os.path.join(out, "charts"), exist_ok=True)
+    charts.make_all(res, os.path.join(out, "charts"))
+    with open(os.path.join(out, "PERFORMANCE_TABLES.md"), "w") as f:
+        f.write(report.tables_md(res))
+    with open(os.path.join(out, "COVERAGE_MEMO.md"), "w") as f:
+        f.write(report.memo_md(res))
+    c = res["result"]
+    print("closed deals:", len(res["analysis"]["closed"]), "| company win rate: %.1f%%" % (100 * res["analysis"]["company_rate"]))
+    print("slot changes:", len(c["changes"]), "| unresolved supported drops:", len(c["unresolved"]))
+    print("sunset candidates:", [s for s, r in res["scorecard"].items() if r["status"] == "sunset_candidate"])
+    print("hire implied:", res["capacity"]["hire_proposed"] or "none")
+    print("wrote", os.path.join(out, "COVERAGE_MEMO.md"), "and PERFORMANCE_TABLES.md")
+
+
+if __name__ == "__main__":
+    main()
