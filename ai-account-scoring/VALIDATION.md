@@ -42,7 +42,7 @@ A perfect scorer that knows the planted multipliers, on the 201 later deals (its
 - tier A beat tier C with z above 1.96 in 27% of runs;
 - its AUC was below 0.5 in 6% of runs.
 
-The measured results are rubric AUC 0.46 (interval 0.36 to 0.57) and A-minus-C -4.5 points. These are lower than the perfect scorer's typical result but the oracle's own 5th percentile is about 0.49 and -1.6, so 0.46 is below the oracle's 5th percentile. The segment-only baseline's AUC of 0.59 equals the oracle's mean. That is a coincidence of this sample, not a sign that segment explains more than account fit.
+The measured results are rubric AUC 0.46 (interval 0.36 to 0.57) and A-minus-C -4.5 points. Both are below the perfect scorer's 5th percentile (AUC 0.49, gap -1.6 points). A rubric with no real signal would be expected to land near 0.50 and 0, so this result is a little worse than no signal, though inside the rubric's own wide interval. The segment-only baseline's AUC of 0.59 equals the oracle's mean. That is a coincidence of this sample, not a sign that segment explains more than account fit.
 
 Noise in deriving the rubric (200 training deals, planted effects present, 2000 runs):
 - spreadsheets: points between -4 and +9 (5th to 95th percentile); positive in 66% of runs, negative in 13%;
