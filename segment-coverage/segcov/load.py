@@ -45,6 +45,8 @@ def load_tables(data_dir):
         d["amount_eur"] = float(d["amount_eur"])
         d["created_date"] = parse_date(d["created_date"])
         d["close_date"] = parse_date(d["close_date"]) if d["close_date"] else None
+    for sn in snapshots:
+        sn["snapshot_date"] = parse_date(sn["snapshot_date"])
     for h in history:
         h["changed_at"] = parse_ts(h["changed_at"])
         h["change_seq"] = int(h["change_seq"])
