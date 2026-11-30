@@ -25,3 +25,11 @@ Added `priority.py` (two lenses, roll-up with revenue counted once per customer 
 - Tests: 12 on tiny fixtures with hand-computed values: retention rises with risk while expansion falls, silent decline weight, effort divisor, eligibility (churned and Declined out), revenue once per customer per solution (EUR 150,000, not 200,000), totals across solutions not additive, mix, recommendation, and a popular low-value request not outranking one valuable customer.
 - What broke: in the first real run "Custom branding themes" (effort 1, average value score 2.0, 10 customers) came fifth for "build now" only because dividing by effort 1 lifts it and the top-5 rule always fills five slots. Fix: a value floor in config (`min_value_score` 2.5). Below it a solution is "Backlog" however cheap. This follows the design page's risk "a popular low-value request crowding the list". It was added before the answer key was opened.
 - Learned: expansion scores are 5 to 50 times larger than retention scores because most revenue is healthy. That is why each lens is scaled to its own best solution before mixing.
+
+## 5. Charts, reports and run command (pieces f and g)
+Added the bubble chart (one bubble per solution), the stage funnel, a request-count grid, `reports.py`, and `run.py`. Reports are written to `reports/`, charts to `reports/charts/`.
+- Tests: 6 regression tests pin headline numbers from the committed data (131 customers, 16 at-risk, backtest hits 15/12/9, AUC 0.955 and 0.896, 183 ranked requests, top solutions by lens).
+- What broke: the first bubble chart put 15 text labels on top of overlapping bubbles and was unreadable. Fix: solution ids inside the bubbles and a key on the right. A second bug: the legend bubbles were drawn at the wrong size (point area used as diameter).
+- What broke: the first report draft said "every churn and downgrade happened at a contract renewal date" before it was checked. One of 15 (C0024) did not. The report now computes the count.
+- Reworded the "decline" reason: "Only EUR 339,888 behind it" read oddly for two large customers. It now says "Thin demand".
+- Learned: "build now" has 4 entries, not 5, because the value floor and the decline floor remove solutions before the top-5 rule applies.

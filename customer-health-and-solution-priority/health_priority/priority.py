@@ -132,8 +132,8 @@ def recommend(rows, cfg):
                            f"{r['customers']} customer(s) with {_eur(r['revenue_eur'])} are still waiting.")
         elif r["mix"] < rec["decline_below_mix"]:
             r["action"] = "Decline"
-            r["reason"] = (f"Only {_eur(r['revenue_eur'])} behind it from {r['customers']} customer(s) "
-                           f"at effort {r['effort']}; scores {r['mix']:.2f} of the best.")
+            r["reason"] = (f"Thin demand: {r['customers']} customer(s), {_eur(r['revenue_eur'])} behind it, "
+                           f"effort {r['effort']}; scores {r['mix']:.2f} of the best solution.")
         elif r["value_score"] < rec["min_value_score"]:
             r["action"] = "Backlog"
             r["reason"] = (f"Low value (score {r['value_score']:.1f} of 5, floor {rec['min_value_score']}); "
