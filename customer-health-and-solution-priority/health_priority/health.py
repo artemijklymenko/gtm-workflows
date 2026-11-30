@@ -115,8 +115,11 @@ def survey_component(hist, cfg):
     return scale(s, c["bad"], c["good"])
 
 
+TOO_NEW = "too_new"
+
+
 def band_for(score, cfg):
-    """green / amber / red from the score."""
+    """green / amber / red from the score. Callers decide first whether the customer is too new to score."""
     if score >= cfg["bands"]["green_min"]:
         return "green"
     if score >= cfg["bands"]["amber_min"]:
@@ -189,6 +192,9 @@ def score_customer_month(rows, month, arr, cfg, start_month=None):
 
     start_month ('YYYY-MM-01' of the contract start) turns on the onboarding rule: in the first
     onboarding_months months usage share and trend are left out, because new customers ramp up.
+    A customer is "too new to score" (band = "too_new", no green / amber / red) when it is inside the
+    onboarding window or when the share of weight with data is under too_new.min_weight_available.
+    The partial score is still returned so a CSM can see what is known so far.
     Returns None when the customer has no row at the month.
     """
     hist = history_up_to(rows, month)
@@ -201,6 +207,7 @@ def score_customer_month(rows, month, arr, cfg, start_month=None):
         comps["usage_share"] = None
         comps["usage_trend"] = None
     score, confidence = combine(comps, cfg)
+    too_new = onboarding or confidence < cfg["too_new"]["min_weight_available"]
     flag, drop = silent_decline(settled_rows(hist, start_month, cfg), arr, cfg)
     return {
         "customer_id": hist[-1]["customer_id"],
@@ -208,7 +215,8 @@ def score_customer_month(rows, month, arr, cfg, start_month=None):
         "components": comps,
         "score": score,
         "confidence": confidence,
-        "band": band_for(score, cfg),
+        "band": TOO_NEW if too_new else band_for(score, cfg),
+        "too_new": too_new,
         "silent_decline": flag,
         "usage_drop": drop,
         "months_of_history": len(hist),

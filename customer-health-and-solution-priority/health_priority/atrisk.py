@@ -63,10 +63,18 @@ def at_risk_list(scores, customers, accounts, as_of_month, as_of_date):
     return rows
 
 
-def band_counts(results):
-    """Count and ARR-free tally of bands for a dict of results."""
-    out = {"green": 0, "amber": 0, "red": 0, "silent": 0}
-    for r in results.values():
-        out[r["band"]] += 1
-        out["silent"] += r["silent_decline"]
-    return out
+def too_new_list(scores, customers, accounts, as_of_month):
+    """Customers too new to score at the as-of month, with what is known so far. Largest revenue first."""
+    rows = []
+    for cid, r in current_results(scores, customers, as_of_month).items():
+        if not r["too_new"]:
+            continue
+        c = customers[cid]
+        rows.append({"customer_id": cid, "name": accounts[c["account_id"]]["name"],
+                     "arr_eur": c["arr_current_eur"], "start": c["contract_start_date"], "csm": c["csm_name"],
+                     "renewal_date": c["renewal_date"], "months_of_history": r["months_of_history"],
+                     "weight_available": r["confidence"], "partial_score": r["score"],
+                     "onboarding": r["onboarding"], "components": r["components"],
+                     "usage_share_raw": r["usage_share_raw"]})
+    rows.sort(key=lambda x: -x["arr_eur"])
+    return rows

@@ -99,7 +99,7 @@ def test_no_lookahead_band_before_event_ignores_what_came_after():
 
 
 def test_baseline_does_not_judge_onboarding_months():
-    scores = {"X": {f"2026-{i:02d}-01": {**res("green", share=0.1 * i), "onboarding": i <= 2} for i in range(1, 9)}}
+    scores = {"X": {f"2026-{i:02d}-01": {**res("green", share=0.1 * i), "too_new": i <= 2} for i in range(1, 9)}}
     scores["X"]["2026-03-01"]["band"] = "red"  # composite red count is 1 over 6 settled months
     base = bt.baseline_band_fn(scores, FLAG)
     assert base(scores["X"]["2026-01-01"]) == "green"          # onboarding, not judged despite 10% usage

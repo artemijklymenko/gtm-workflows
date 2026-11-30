@@ -5,8 +5,8 @@ from health_priority import priority as pr
 CFG = {
     "live_stages": ["Open", "Qualified", "Committed", "Built"],
     "built_stages": ["Built", "Sold"],
-    "retention": {"risk_weight": {"red": 1.0, "amber": 0.4, "green": 0.0}, "silent_decline_weight": 0.6},
-    "expansion": {"healthy_weight": {"green": 1.0, "amber": 0.5, "red": 0.0}},
+    "retention": {"risk_weight": {"red": 1.0, "amber": 0.4, "green": 0.0, "too_new": 0.0}, "silent_decline_weight": 0.6},
+    "expansion": {"healthy_weight": {"green": 1.0, "amber": 0.5, "red": 0.0, "too_new": 0.5}},
     "effort_exponent": 1.0,
     "mix_weights": {"retention": 0.5, "expansion": 0.5},
     "recommend": {"build_top_n": 1, "decline_below_mix": 0.10, "min_value_score": 2.5},
@@ -142,3 +142,10 @@ def test_cheap_popular_low_value_solution_is_not_build_now():
                 "retention_norm": mix, "expansion_norm": mix, "value_score": value}
     out = {r["solution_id"]: r["action"] for r in pr.recommend([row("cheap", 0.9, 1.9), row("good", 0.5, 4.0)], CFG)}
     assert out == {"cheap": "Backlog", "good": "Build now"}
+
+
+def test_too_new_customer_is_neither_at_risk_nor_called_healthy():
+    r = req("x", "C1", "S1", 4, 3, "Open", 2)
+    s = pr.score_request(r, 100000, "too_new", False, CFG)
+    assert s["retention"] == 0.0
+    assert s["expansion"] == pytest.approx(100000 * 0.5 * math.sqrt(12) / 5 / 2)

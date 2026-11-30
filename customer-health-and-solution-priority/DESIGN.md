@@ -93,3 +93,10 @@ A custom object "Solution request" linked to the company, with three score prope
 - Bubble size = revenue behind it; colour = share at risk.
 - Stage meanings: Open (logged), Qualified (value and effort scored, customer confirmed), Committed (build decision taken), Built (shipped), Sold (a customer has bought it), Declined (decision not to build). Built needs a release; Sold needs a signed order.
 - Whether a solution counts as built when any single request reaches Built.
+
+## 11. Amendments
+This page was first written before any code. It was edited later. Each later change is listed here, with its date. The sections above show the current wording.
+
+- 2026-11-30 (review fix 1): the backtest is described as an easy case. Alert volume is reported next to the hit rate.
+- 2026-11-30 (review fix 2): the at-risk list has a status column (open, already downgraded, renewed and red again) and leads with open alerts.
+- 2026-11-30 (review fix 3): new state "too new to score". A customer inside the onboarding window, or with data for under 50% of the weight, gets no band. In the priority lenses it carries retention weight 0 and expansion weight 0.5. See section 3 for the unchanged missing-data rule.

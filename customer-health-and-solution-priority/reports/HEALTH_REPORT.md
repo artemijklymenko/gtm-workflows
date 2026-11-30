@@ -4,9 +4,9 @@ As of 2026-11-30. Synthetic data for a fictional company (Nethbrook). Generated 
 
 ## What to look at first
 
-- 120 customers under contract: 97 green, 7 amber, 16 red.
-- 16 customers are on the at-risk list (16 red, 0 more with a silent decline flag). Together they hold EUR 328,839 of EUR 5,661,294 ARR (6%).
-- Only 10 of them are open alerts with a renewal still ahead. 4 already downgraded and 2 renewed and are red again.
+- 120 customers under contract: 74 green, 6 amber, 15 red, and 25 too new to score (no band, see below).
+- 15 customers are on the at-risk list (15 red, 0 more with a silent decline flag). Together they hold EUR 320,285 of EUR 5,661,294 ARR (6%).
+- Only 9 of them are open alerts with a renewal still ahead. 4 already downgraded and 2 renewed and are red again.
 - 4 open alerts are above EUR 25,000: Saltmarsh Freight (EUR 40,128), Stonebrook Works Distribution (EUR 39,168), Thornbury Bridge Installations (EUR 30,940), Clearwell Grocers (EUR 27,936).
 - Backtest: 15 of 15 customers that churned or downgraded had been red at some point in the six months before, a median of 3 months ahead. Sample is small and the data is easy, see the caveats.
 
@@ -27,13 +27,13 @@ Each row is a customer, each column a month. Letters repeat the colour so the ch
 | exec contact | Days since last executive contact | 0.15 | 180 | 30 |
 | survey | Latest survey answer (0-10), up to 6 months old | 0.15 | 4 | 9 |
 
-Score is the weighted average of the components that have data, 0 to 100. Green is 70 and above, amber 55 to under 70, red under 55. A missing component (no survey this quarter, no ticket baseline yet) is left out and the other weights are rescaled. It is never filled with a neutral number. In the first 3 months of a contract usage share and trend are left out, because every new customer starts low and ramps up. Right now 25 customers are in that window and 25 have scores built on under 60% of the weight; the at-risk list shows months of history so you can judge them.
+Score is the weighted average of the components that have data, 0 to 100. Green is 70 and above, amber 55 to under 70, red under 55. A missing component (no survey this quarter, no ticket baseline yet) is left out and the other weights are rescaled. It is never filled with a neutral number. In the first 3 months of a contract usage share and trend are left out, because every new customer starts low and ramps up. A customer inside that window, or with data for under 50% of the weight, is too new to score: it gets no band and is listed separately. Right now that is 25 customers (25 inside the onboarding window, 0 on low weight alone). Customers past the window with data for 50% or more of the weight are scored on what they have. A customer with a thin but sufficient history (for example no survey and no ticket baseline) is therefore scored on fewer components, and its band is less certain.
 
 ## At-risk list
 
 Open alerts come first: red customers (or silent decline flags) whose renewal is still ahead and who have not downgraded. The second table is history: customers that already downgraded, or renewed and are red again.
 
-### Open alerts (10, EUR 197,080 ARR)
+### Open alerts (9, EUR 188,526 ARR)
 
 | Customer | ID | ARR | Renewal | CSM | Band | Score | Top reasons | Months of data |
 |---|---|---|---|---|---|---|---|---|
@@ -43,7 +43,6 @@ Open alerts come first: red customers (or silent decline flags) whose renewal is
 | Clearwell Grocers | C0098 | EUR 27,936 | 2027-07-30 | Rafael Costa | red | 29 | Low usage share; Tickets above own baseline; Low survey score | 5 |
 | Copperfield Freight | C0058 | EUR 24,019 | 2027-03-12 | Yusuf Demir | red | 17 | Low usage share; Tickets above own baseline; No recent executive contact | 9 |
 | Birchfield Stores | C0042 | EUR 12,563 | 2027-01-19 | Rafael Costa | red | 28 | Low usage share; Falling usage; No recent executive contact | 11 |
-| Raventhorpe Stores | C0124 | EUR 8,554 | 2027-11-11 | Rafael Costa | red | 38 | Low survey score; Late invoices | 1 |
 | Ambergate Reach Courier | C0100 | EUR 6,707 | 2027-08-05 | Rafael Costa | red | 42 | Low usage share; Low survey score; No recent executive contact | 4 |
 | Valewood Technical Services | C0075 | EUR 4,990 | 2028-05-14 | Greta Lindholm | red | 14 | Low usage share; Falling usage; No recent executive contact | 7 |
 | Ambergate Yard Technical Services | C0048 | EUR 2,075 | 2027-01-30 | Rafael Costa | red | 7 | Low usage share; Falling usage; Tickets above own baseline | 11 |
@@ -61,6 +60,38 @@ Open alerts come first: red customers (or silent decline flags) whose renewal is
 
 Sorted by ARR within each table. Reasons are the components that cost the most points. Renewal date is the next renewal after the as-of date. Renewed means a renewal date has passed since the contract start; these customers may have been red before or after that renewal.
 
+## Too new to score
+
+These 25 customers are in their first 3 months, or have too little data. They get no band, are left out of the band counts and show as hatched N cells in the heatmap. A partial score is shown only so a CSM can see what is known so far; do not read it as a band. Usage share is shown but not scored while a customer ramps up.
+
+| Customer | ID | ARR | Contract start | Months of data | Weight with data | Usage share now (not scored) | Days late | Components scored (0-100) | Partial score (no band) |
+|---|---|---|---|---|---|---|---|---|---|
+| Greywater Distribution | C0123 | EUR 332,880 | 2026-11-10 | 1 | 25% | 28% | 0 | invoices 100, exec contact 100 | 100 |
+| Inglenook Logistics | C0121 | EUR 275,150 | 2026-11-06 | 1 | 40% | 31% | 0 | invoices 100, exec contact 100, survey 100 | 100 |
+| Umber Works Courier | C0126 | EUR 167,908 | 2026-11-20 | 1 | 40% | 37% | 0 | invoices 100, exec contact 100, survey 100 | 100 |
+| Umber Cross Cargo | C0111 | EUR 165,888 | 2026-10-07 | 2 | 40% | 24% | 0 | invoices 100, exec contact 84, survey 20 | 64 |
+| Saltmarsh Cross Cargo | C0122 | EUR 78,888 | 2026-11-07 | 1 | 40% | 35% | 0 | invoices 100, exec contact 100, survey 100 | 100 |
+| Stonebrook Freight | C0115 | EUR 72,835 | 2026-10-17 | 2 | 40% | 56% | 0 | invoices 100, exec contact 93, survey 100 | 98 |
+| Otterburn Bridge Stores | C0108 | EUR 43,277 | 2026-09-18 | 3 | 40% | 68% | 0 | invoices 100, exec contact 71, survey 100 | 89 |
+| Summerfield Reach Installations | C0127 | EUR 40,372 | 2026-11-21 | 1 | 25% | 33% | 0 | invoices 100, exec contact 100 | 100 |
+| Yarrow Quay Cargo | C0113 | EUR 39,456 | 2026-10-14 | 2 | 40% | 61% | 0 | invoices 100, exec contact 89, survey 80 | 88 |
+| Fernhill Maintenance | C0129 | EUR 31,200 | 2026-11-23 | 1 | 25% | 34% | 0 | invoices 100, exec contact 100 | 100 |
+| Willowmere Ridge Transport | C0117 | EUR 27,662 | 2026-10-24 | 2 | 40% | 55% | 0 | invoices 100, exec contact 95, survey 100 | 98 |
+| Ashgrove Market | C0109 | EUR 26,604 | 2026-09-25 | 3 | 40% | 63% | 0 | invoices 100, exec contact 76, survey 60 | 76 |
+| Merrow Bay Home & Garden | C0128 | EUR 23,134 | 2026-11-22 | 1 | 40% | 30% | 0 | invoices 100, exec contact 100, survey 100 | 100 |
+| Lockwood Yard Stores | C0120 | EUR 17,299 | 2026-11-06 | 1 | 40% | 35% | 0 | invoices 100, exec contact 100, survey 80 | 92 |
+| Yarrow Logistics | C0107 | EUR 14,688 | 2026-09-03 | 3 | 40% | 63% | 0 | invoices 100, exec contact 95, survey 100 | 98 |
+| Larchmoor Freight | C0131 | EUR 12,084 | 2026-11-30 | 1 | 40% | 35% | 0 | invoices 100, exec contact 100, survey 60 | 85 |
+| Gresham Point Retail | C0114 | EUR 9,850 | 2026-10-14 | 2 | 40% | 56% | 0 | invoices 100, exec contact 100, survey 80 | 92 |
+| Raventhorpe Stores | C0124 | EUR 8,554 | 2026-11-11 | 1 | 40% | 12% | 30 | invoices 0, exec contact 100, survey 0 | 38 |
+| Quillgate Bridge Engineering Services | C0119 | EUR 5,855 | 2026-11-04 | 1 | 25% | 12% | 0 | invoices 100, exec contact 100 | 100 |
+| Bellwether Line Installations | C0112 | EUR 5,426 | 2026-10-08 | 2 | 40% | 53% | 0 | invoices 100, exec contact 85, survey 100 | 94 |
+| Oakhurst Stores | C0116 | EUR 4,368 | 2026-10-17 | 2 | 40% | 23% | 0 | invoices 100, exec contact 91, survey 60 | 81 |
+| Pendle Cross Installations | C0110 | EUR 2,117 | 2026-09-29 | 3 | 40% | 71% | 0 | invoices 100, exec contact 79, survey 100 | 92 |
+| Cobalt Vale Maintenance | C0130 | EUR 2,016 | 2026-11-29 | 1 | 40% | 42% | 0 | invoices 100, exec contact 100, survey 100 | 100 |
+| Harbor Engineering Services | C0118 | EUR 1,999 | 2026-11-02 | 1 | 40% | 29% | 3 | invoices 85, exec contact 100, survey 60 | 81 |
+| Pinecrest Installations | C0125 | EUR 1,966 | 2026-11-14 | 1 | 40% | 33% | 0 | invoices 100, exec contact 100, survey 100 | 100 |
+
 ## Did the score flag customers before they left?
 
 **Why this is easier than real life.** The data is synthetic and the warning signals are strong and clean by construction. One month before an event, event customers score 9 to 37 and renewed customers 53 to 91, with no overlap. Real signals are noisier. The renewed comparison group is only 16 customers, and it is a survivor group: customers whose renewal falls after the data window are not in it. A real version should be expected to catch fewer leavers and to raise more false alarms. Read the hit rates below as what happened in this data, not as a measure of how the score would perform elsewhere.
@@ -69,29 +100,29 @@ Test on 15 customers that churned or downgraded and 16 that renewed. For each, t
 
 | When | Composite: red (hit) | Composite: amber or red | Baseline: red | Renewed, composite: red (false alarm) | Renewed, composite: amber or red | Renewed, baseline: red |
 |---|---|---|---|---|---|---|
-| 1 month(s) before | 15 of 15 (100%) | 15 of 15 (100%) | 14 of 15 (93%) | 1 of 16 (6%) | 4 of 16 (25%) | 1 of 16 (6%) |
-| 2 month(s) before | 12 of 14 (86%) | 14 of 14 (100%) | 11 of 14 (79%) | 2 of 16 (12%) | 2 of 16 (12%) | 1 of 16 (6%) |
-| 3 month(s) before | 9 of 13 (69%) | 11 of 13 (85%) | 6 of 13 (46%) | 1 of 14 (7%) | 2 of 14 (14%) | 1 of 14 (7%) |
+| 1 month(s) before | 15 of 15 (100%) | 15 of 15 (100%) | 14 of 15 (93%) | 1 of 15 (7%) | 4 of 15 (27%) | 1 of 15 (7%) |
+| 2 month(s) before | 12 of 14 (86%) | 14 of 14 (100%) | 10 of 14 (71%) | 2 of 15 (13%) | 2 of 15 (13%) | 1 of 15 (7%) |
+| 3 month(s) before | 9 of 13 (69%) | 11 of 13 (85%) | 4 of 13 (31%) | 1 of 13 (8%) | 2 of 13 (15%) | 1 of 13 (8%) |
 
 - Lead time: the composite was red at some point in the 6 months before the event for 15 of 15 events, first red a median of 3 months ahead (mean 2.7). The baseline managed 14 of 15, median 2.0.
-- Baseline: usage share alone, with onboarding handled the same way and cut points chosen to raise as many red and amber months as the composite (red below 61% usage, amber below 66%).
+- Baseline: usage share alone, with onboarding handled the same way and cut points chosen to raise as many red and amber months as the composite (red below 60% usage, amber below 65%).
 - Ranking quality (AUC, 0.5 is chance, 1.0 is perfect): composite 0.95, baseline 0.90.
 
 What a CSM team would face. A hit rate says nothing about how many alerts it takes to get the hits:
 
 | Alert volume and outcome | Value |
 |---|---|
-| Red customers per month (average, highest) | 8.6, 19 |
-| New reds per month (average, highest) | 2.8, 9 |
-| Customers ever red | 27 of 131 |
+| Red customers per month (average, highest) | 8.2, 18 |
+| New reds per month (average, highest) | 2.6, 8 |
+| Customers ever red | 26 of 131 |
 | ... of those, ended in a churn or downgrade | 15 |
 | ... of those, renewed | 2 |
-| ... of those, still open (no renewal date passed yet) | 10 |
-| Red customer-months followed by a churn or downgrade within 3 months | 36 of 103 (35%) |
+| ... of those, still open (no renewal date passed yet) | 9 |
+| Red customer-months followed by a churn or downgrade within 3 months | 36 of 99 (36%) |
 
 Red counts include customers in their last months before leaving. New reds exclude the first month of the data, where every red would count as new.
 
-Does the composite earn its complexity? Yes, for early warning. One month ahead the two are close (100% against 93% red), because usage has already collapsed by then. Three months ahead the composite catches 69% against 46% for usage share alone, at the same number of alarms. AUC is 0.95 against 0.90.
+Does the composite earn its complexity? Yes, for early warning. One month ahead the two are close (100% against 93% red), because usage has already collapsed by then. Three months ahead the composite catches 69% against 31% for usage share alone, at the same number of alarms. AUC is 0.95 against 0.90.
 
 Caveats. This is 15 events and 16 renewals, so one customer moves a rate by 6 to 7 points. 14 of the 15 churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The thresholds were set from the spread of scores, not tuned to these outcomes, but the onboarding rule was added after looking at the data (see CHANGELOG.md).
 

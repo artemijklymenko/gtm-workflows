@@ -19,6 +19,8 @@ health:
   tickets_min_baseline_months: 3 # fewer earlier months than this: no ticket component
   onboarding_months: 3           # first months after contract start: usage share and trend are left out
   survey_max_age_months: 6       # an older answer is treated as missing
+  too_new:
+    min_weight_available: 0.5    # under this share of the total weight with data: too new to score, no band
   bands:
     green_min: 70                # score >= 70 is green
     amber_min: 55                # 55 to under 70 is amber, under 55 is red
@@ -37,10 +39,10 @@ priority:
   live_stages: [Open, Qualified, Committed, Built]   # Declined and Sold are out of the ranking
   built_stages: [Built, Sold]                        # a solution with any request here counts as built
   retention:
-    risk_weight: {red: 1.0, amber: 0.4, green: 0.0}
+    risk_weight: {red: 1.0, amber: 0.4, green: 0.0, too_new: 0.0}   # too new to score: no evidence of risk, so no retention weight
     silent_decline_weight: 0.6   # silent decline counts at least this much
   expansion:
-    healthy_weight: {green: 1.0, amber: 0.5, red: 0.0}
+    healthy_weight: {green: 1.0, amber: 0.5, red: 0.0, too_new: 0.5}   # too new to score: not called healthy yet, so half weight like amber
   effort_exponent: 1.0           # impact / effort ** exponent
   mix_weights: {retention: 0.5, expansion: 0.5}
   recommend:

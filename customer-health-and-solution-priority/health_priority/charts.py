@@ -52,11 +52,16 @@ def health_heatmap(scores, customers, accounts, rows, months, path, title="Custo
             if r is None:
                 ax.add_patch(plt.Rectangle((j, i), 1, 1, facecolor="#f2f2f2", edgecolor="white", lw=1))
                 continue
-            ax.add_patch(plt.Rectangle((j, i), 1, 1, facecolor=style.BAND_COLOURS[r["band"]],
-                                       edgecolor="white", lw=1))
+            if r["too_new"]:   # neutral hatched cell: not a band, not "no data"
+                ax.add_patch(plt.Rectangle((j, i), 1, 1, facecolor=style.TOO_NEW_COLOUR, edgecolor="#8a8aa0",
+                                           hatch="////", lw=0))
+                ax.add_patch(plt.Rectangle((j, i), 1, 1, fill=False, edgecolor="white", lw=1))
+            else:
+                ax.add_patch(plt.Rectangle((j, i), 1, 1, facecolor=style.BAND_COLOURS[r["band"]],
+                                           edgecolor="white", lw=1))
             txt = style.BAND_LETTERS[r["band"]] + ("*" if r["silent_decline"] else "")
             ax.text(j + 0.5, i + 0.52, txt, ha="center", va="center", fontsize=6.5,
-                    color="black" if r["band"] == "amber" else "white")
+                    color="black" if r["band"] in ("amber", "too_new") else "white")
     ax.set_xlim(0, len(months))
     ax.set_ylim(len(rows), 0)
     ax.set_xticks([j + 0.5 for j in range(len(months))])
@@ -78,6 +83,7 @@ def health_heatmap(scores, customers, accounts, rows, months, path, title="Custo
     ax.legend(handles=[Patch(color=style.BAND_COLOURS["green"], label="G  green (70+)"),
                        Patch(color=style.BAND_COLOURS["amber"], label="A  amber (55-69)"),
                        Patch(color=style.BAND_COLOURS["red"], label="R  red (under 55)"),
+                       Patch(facecolor=style.TOO_NEW_COLOUR, edgecolor="#8a8aa0", hatch="////", label="N  too new to score (no band)"),
                        Patch(color="#f2f2f2", label="no data (not yet a customer, or already left)"),
                        Line2D([], [], color="none", label="*  silent decline flag")],
               loc="upper center", bbox_to_anchor=(0.4, -0.01), ncol=3, frameon=False, fontsize=8)

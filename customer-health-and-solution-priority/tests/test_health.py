@@ -199,3 +199,34 @@ def test_silent_decline_reference_ignores_onboarding_ramp():
     # not enough settled months (3 recent + 3 earlier = 6 needed) -> no flag
     short = health.score_customer_month(rows[:8], month(8), 150000, CFG, start_month=month(1))
     assert short["silent_decline"] is False
+
+
+def test_two_component_onboarding_customer_gets_no_band():
+    res = health.score_customer_month([row(1, active=20)], month(1), 1000, CFG, start_month=month(1))
+    assert [k for k, v in res["components"].items() if v is not None] == ["invoice_late", "exec_contact"]
+    assert res["too_new"] is True and res["band"] == "too_new"
+
+
+def test_one_late_invoice_cannot_turn_an_onboarding_customer_red():
+    # 20 days late scores 0 on invoices; exec contact 100 days ago scores 53. On two components that is a red score.
+    rows = [row(1, active=30, late=20, touch="2025-10-23")]
+    res = health.score_customer_month(rows, month(1), 400000, CFG, start_month=month(1))
+    assert health.band_for(res["score"], CFG) == "red"      # the number alone would say red
+    assert res["band"] == "too_new" and res["band"] != "red"
+
+
+def test_low_weight_available_means_too_new_even_after_onboarding():
+    # Month 4 of a contract, past onboarding, but with no ticket baseline and no survey: 0.70 of the weight.
+    rows = [row(i, active=70) for i in range(1, 5)]
+    res = health.score_customer_month(rows, month(4), 1000, CFG, start_month=month(1))
+    assert res["onboarding"] is False and res["confidence"] == pytest.approx(0.70)  # no survey, and tickets need 5 months
+    strict = dict(CFG, too_new={"min_weight_available": 0.9})
+    res2 = health.score_customer_month(rows, month(4), 1000, strict, start_month=month(1))
+    assert res2["too_new"] is True and res2["band"] == "too_new"
+    assert res["band"] in ("green", "amber", "red")
+
+
+def test_settled_customer_still_gets_a_band():
+    rows = [row(i, active=70, tickets=2, survey=8) for i in range(1, 8)]
+    res = health.score_customer_month(rows, month(7), 1000, CFG, start_month=month(1))
+    assert res["too_new"] is False and res["band"] in ("green", "amber", "red")

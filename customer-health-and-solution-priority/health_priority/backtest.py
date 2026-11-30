@@ -47,6 +47,11 @@ def is_flagged(result, flagged_bands):
     return result["band"] in flagged_bands
 
 
+def usable(result):
+    """A scored month that has a band: it exists and the customer was not too new to score."""
+    return result is not None and not result.get("too_new")
+
+
 def alert_levels(result, flagged_bands):
     """(red, flagged, any_alert) for one scored month. any_alert also counts the silent decline flag."""
     red = result["band"] == "red"
@@ -59,7 +64,7 @@ def rates_at_lead(points, scores, k, flagged_bands, bands_fn=None):
     n_total, n_obs, red, flagged, anyalert = len(points), 0, 0, 0, 0
     for cid, m, _ in points:
         res = scores.get(cid, {}).get(add_months(m, -k))
-        if res is None:
+        if not usable(res):
             continue
         band = bands_fn(res) if bands_fn else res["band"]
         n_obs += 1
@@ -77,7 +82,7 @@ def lead_times(events, scores, lookback, bands_fn=None):
     leads, with_history = [], 0
     for cid, m, _ in events:
         window = [(k, scores.get(cid, {}).get(add_months(m, -k))) for k in range(lookback, 0, -1)]
-        window = [(k, r) for k, r in window if r is not None]
+        window = [(k, r) for k, r in window if usable(r)]
         if not window:
             continue
         with_history += 1
@@ -116,13 +121,13 @@ def baseline_band_fn(scores, flagged_bands):
     usage share values that give the baseline as many red and amber months as the composite has.
     """
     results = [r for m in scores.values() for r in m.values()]
-    settled = [r["usage_share_raw"] for r in results if not r.get("onboarding")]
+    settled = [r["usage_share_raw"] for r in results if not r.get("too_new")]
     red_share = sum(r["band"] == "red" for r in results) / len(settled)
     flag_share = sum(r["band"] in flagged_bands for r in results) / len(settled)
     red_cut, flag_cut = quantile(settled, red_share), quantile(settled, flag_share)
 
     def band(r):
-        if r.get("onboarding"):
+        if r.get("too_new"):
             return "green"
         s = r["usage_share_raw"]
         return "red" if s < red_cut else ("amber" if s < flag_cut else "green")
@@ -180,7 +185,7 @@ def score_ranges(scores, events, renewals, k):
     """Lowest and highest composite score k months before, for event customers and for renewed customers."""
     def vals(points):
         got = [scores[cid][add_months(m, -k)]["score"] for cid, m, _ in points
-               if scores.get(cid, {}).get(add_months(m, -k))]
+               if usable(scores.get(cid, {}).get(add_months(m, -k)))]
         return (min(got), max(got)) if got else (None, None)
     return {"events": vals(events), "renewed": vals(renewals)}
 
@@ -207,10 +212,10 @@ def run_backtest(scores, customers, cfg, as_of_date):
     out["lead_baseline"] = lead_times(events, scores, bt["first_red_lookback_months"], base)
     event_ids = {e[0] for e in events}
     neg = [r for cid, m in scores.items() if cid not in event_ids and customers[cid]["status"] == "active"
-           for r in m.values() if not r.get("onboarding")]
+           for r in m.values() if not r.get("too_new")]
     out["auc"] = {}
     for name, key in (("composite", lambda r: r["score"]), ("baseline", lambda r: r["usage_share_raw"])):
         pos = [key(scores[cid][add_months(m, -k)]) for cid, m, _ in events for k in bt["event_lead_months"]
-               if scores.get(cid, {}).get(add_months(m, -k))]
+               if usable(scores.get(cid, {}).get(add_months(m, -k)))]
         out["auc"][name] = auc(pos, [key(r) for r in neg])
     return out

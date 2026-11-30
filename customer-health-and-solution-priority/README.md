@@ -68,10 +68,10 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 
 ## Results from this run
 
-- Health as of 2026-11-30: 120 customers under contract, 97 green, 7 amber, 16 red. The 16 red hold EUR 328,839 of EUR 5.66 million ARR (6%).
+- Health as of 2026-11-30: 120 customers under contract, 74 green, 6 amber, 15 red, 25 too new to score. The 15 red hold EUR 320,285 of EUR 5.66 million ARR (6%). Only 9 of the 15 are open alerts with a renewal still ahead; 4 already downgraded and 2 renewed and are red again.
 - Backtest (band read before the event, no lookahead): red one month before for 15 of 15 events, two months before 12 of 14, three months before 9 of 13. First red came a median of 3 months ahead.
 - Against usage share alone, matched on the number of alarms: 14, 11 and 6 hits at the same distances. AUC 0.95 against 0.90. The composite wins, mostly at three months, where late invoices and executive silence move before usage does. At one month the two are close.
-- Alert volume a CSM team would face: on average 8.6 red customers per month and 2.8 new reds per month. 27 customers were ever red: 15 ended in a churn or downgrade, 2 renewed, 10 are still open. 36 of 103 red customer-months (35%) were followed by a churn or downgrade within three months.
+- Alert volume a CSM team would face: on average 8.2 red customers per month and 2.6 new reds per month. 26 customers were ever red: 15 ended in a churn or downgrade, 2 renewed, 9 are still open. 36 of 99 red customer-months (36%) were followed by a churn or downgrade within three months.
 - Why this is easier than real life: the signals are strong and clean by construction (one month before an event, event scores are 9 to 37 and renewed scores 53 to 91, no overlap). The renewed group is only 16 customers and is a survivor group, because customers whose renewal falls after the window are not in it. A real version should catch fewer and raise more false alarms.
 - False alarms: 1 of 16 renewed customers was red the month before renewal (4 of 16 amber or red).
 - Recommended: build now Offline mobile mode, Shift swap marketplace, Route optimisation, Overtime and labour-law alerts. Sell what is built: Payroll export, Customer SMS notifications, Single sign-on, Custom report builder, Multi-language mobile app, Skills and certification tracking. Backlog: Custom branding themes. Decline: ERP connector, Fleet telematics, Time-off calendar sync, Booking portal.
@@ -80,7 +80,7 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 ## Design decisions and why
 
 - Tickets are compared with the customer's own past. A 700-seat customer always logs more tickets than a 20-seat one.
-- Missing data is dropped, not filled. A neutral fill of 50 would pull good customers down and bad ones up.
+- Missing data is dropped, not filled, and the other weights are rescaled. A neutral fill of 50 would pull good customers down and bad ones up. What is handled: a missing survey, no ticket baseline, a stale survey. What is not: a customer in its first 3 months, or with data for under 50% of the weight, is "too new to score". It gets no band, is left out of the band counts and is listed on its own with what is known so far. A customer past that point with a thin history is still scored on fewer components, so its band is less certain.
 - Silent decline is a flag outside the score, so the score stays simple and the flag has its own false alarm cost.
 - Two lenses, not one score, so retention and expansion are not mixed up.
 - A value floor stops a cheap, low-value, popular request from reaching "build now".

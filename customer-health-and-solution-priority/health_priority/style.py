@@ -4,8 +4,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-BAND_COLOURS = {"green": "#3b78b5", "amber": "#f0c04a", "red": "#c23b22"}  # blue / yellow / vermillion
-BAND_LETTERS = {"green": "G", "amber": "A", "red": "R"}
+TOO_NEW_COLOUR = "#c9c9d6"   # neutral grey-lilac, hatched in charts, so it is not mistaken for a band or for no data
+BAND_COLOURS = {"green": "#3b78b5", "amber": "#f0c04a", "red": "#c23b22", "too_new": TOO_NEW_COLOUR}  # blue / yellow / vermillion
+BAND_LETTERS = {"green": "G", "amber": "A", "red": "R", "too_new": "N"}
 GREY = "#6b6b6b"
 LIGHT_GREY = "#d9d9d9"
 

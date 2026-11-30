@@ -29,5 +29,6 @@ def build(data_dir=None, cfg=None):
             "requests": requests, "scores": scores, "now": now, "backtest": bt, "rollup": roll,
             "eligible": eligible, "excluded": excluded,
             "at_risk": atrisk.at_risk_list(scores, customers, accounts, as_of, cfg["as_of_date"]),
+            "too_new": atrisk.too_new_list(scores, customers, accounts, as_of),
             "stale": atrisk.stale_customers(scores, customers, as_of),
             "months": sorted({m for v in scores.values() for m in v})}
