@@ -1,0 +1,36 @@
+# Build log
+
+One entry per change: what changed, what the run showed, what came next. Failures are kept.
+
+## Step 0: ping
+
+- Changed: added `.github/workflows/hubspot-sandbox.yml`, `client.py` (token read, account check, retries), `run.py` and `run_request.yaml` (`ping` only).
+- Safety built in: the first call is GET /account-info/v3/details. The scripts stop unless portal ID is 000000000 and the account type is a developer test account. Writes are refused until that check passes.
+- Run 1 (46505487623): FAILED before any HubSpot call. `ModuleNotFoundError: No module named 'requests'`. The CI requirements file did not list `requests`. The step env line showed `HUBSPOT_TOKEN:` empty, a first hint that the secret may be missing, but the token check had not run yet.
+- Next: add `requests` to requirements.txt and re-run ping.
+- Run 2 (46505621260): FAILED as designed. Output: `Steps requested: ['ping']`, then `STOP: HUBSPOT_TOKEN is not set`, exit code 2. The job env showed `HUBSPOT_TOKEN:` empty. So the repository secret `HUBSPOT_TOKEN` does not exist, or it is empty, or it is not visible to this workflow. No HubSpot call was made, so the portal check never ran.
+- I could not confirm from the outside: `gh secret list` is blocked in this environment (HTTP 403 from the proxy).
+- Decision: STOP all HubSpot work, as the brief says. No retry loop. `run_request.yaml` is now `steps: []` and `run.py` does nothing (and does not contact HubSpot) when it is empty, so later pushes do not cause failing runs.
+- Next: finish the offline parts (formula generator and tests, docs notes). Steps 1 to 5 (discover, create properties, seed data, compare) are NOT done and need the secret first.
+
+## Step 2: formula generator (offline, done while HubSpot work is stopped)
+
+- Changed: `render_formulas.py` (policy YAML to property definitions with formulas, writes `generated/property_definitions.json`, `--check` flag), `formula_eval.py` (a small interpreter for the generated formula dialect), `quote_mapping.py` (engine quote to HubSpot raw values and back), `tests/test_hubspot_formulas.py` (12 tests, in the normal pytest suite), `NOTES.md` (what HubSpot's docs say), `teardown.py` (written, NOT run). `pytest.ini` now also puts `hubspot/` on the import path.
+- Result: 50 properties defined. Line items: 4 custom inputs plus 12 calculated. Quotes: 2 custom inputs, 9 rollups (sum, min, max, no filters) and 25 calculated, ending in `nb_required_approver` and `nb_route_outcome`.
+- Test run: all pass. The formulas, run in the simulator, give the same outcome, required approver, annual list, annual net and effective discount as the Python engine on all 8 example quotes and on every one of 60,630 representable quotes in the full exhaustive grid (one-off run, 0 mismatches). The pytest suite runs a sampled slice plus every policy-edge quote from the rules grid.
+- Two things found while doing this:
+  1. First big run showed 1 mismatch. It was the test's own filter (`1 == True` in Python made an integer pass as a checkbox value), not a formula bug. Fixed the filter.
+  2. A deliberate bug (`<= 10` changed to `< 10` in the discount formula) is not caught by the thin random slice but is caught by the edge test. So both tests stay.
+- Not proven: that HubSpot accepts this syntax, that quotes and line items accept calculated properties, that rollups can be created through the API, and how HubSpot rounds an exact half (it works in floating point; the engine uses exact decimals). These need the live account.
+- Not done: steps 1 (discover), 3 (create properties), 4 (seed data), 5 (compare). No `step_*.py` or `compare.py` was written, because untested code against a live API that I could not reach would be guesses. To resume: add the `HUBSPOT_TOKEN` secret, put `ping` in `run_request.yaml`, push.
+
+## Note, 2026-11-30: numbers above are stale
+
+The Step 2 entry gives the numbers as they were when it was written. They changed after the review fixes (see CHANGELOG.md, sections A1 to A5). Current numbers, counted on this branch:
+
+- Property definitions: 56 (entries in `generated/property_definitions.json`), not 50.
+- Example quotes: 9 files in `examples/quotes`, not 8.
+- Tests in `tests/test_hubspot_formulas.py`: 13, not 12.
+- Representable quotes in the full exhaustive grid: 63,954, not 60,630. No script reports this number. It was counted by filtering the 65,772-quote grid with the `representable` function in `tests/test_hubspot_formulas.py`. The same figure is in CHANGELOG.md, section A3.
+
+Nothing was created in HubSpot after this entry. The live build is still not done.

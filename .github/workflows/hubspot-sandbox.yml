@@ -1,0 +1,45 @@
+name: hubspot-sandbox
+
+# Runs the HubSpot build steps listed in quote-approval-routing/hubspot/run_request.yaml.
+# Only on the quote-approval-hubspot branch. Talks to the developer test account only
+# (the scripts check the portal ID before doing anything).
+
+on:
+  push:
+    branches: [quote-approval-hubspot]
+    paths:
+      - "quote-approval-routing/hubspot/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hubspot-sandbox
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: github.ref == 'refs/heads/quote-approval-hubspot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        run: pip install -r quote-approval-routing/requirements.txt
+      - name: Run the requested HubSpot steps
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+        run: python quote-approval-routing/hubspot/run.py
+      - name: Commit result files back to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add quote-approval-routing/hubspot/discovery quote-approval-routing/hubspot/results quote-approval-routing/hubspot/state 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No result files to commit"; exit 0; fi
+          git commit -m "HubSpot run results [skip ci]"
+          git pull --rebase origin quote-approval-hubspot
+          git push origin HEAD:quote-approval-hubspot

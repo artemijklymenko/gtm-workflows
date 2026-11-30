@@ -1,0 +1,48 @@
+# Notes: what HubSpot's documentation says (read 2026-11-30)
+
+These notes come from reading the docs only. Nothing here was tried against the sandbox, because the
+`HUBSPOT_TOKEN` secret was missing (see BUILD_LOG.md). Where the docs and the live API disagree, the API wins.
+
+## Calculated properties through the properties API
+
+Source: https://developers.hubspot.com/docs/api-reference/latest/crm/properties/guide
+and https://developers.hubspot.com/docs/api-reference/legacy/crm/properties/guide
+
+- Create with `POST /crm/properties/{version}/{objectType}`.
+- Required fields: `groupName`, `name`, `label`, `type`, `fieldType`.
+- A calculated property uses `fieldType: "calculation_equation"`, `type` of `number`, `bool`, `string` or `enumeration`, and the formula in `calculationFormula`.
+- Properties created through the API can only be edited through the API, not in the HubSpot UI.
+- API formula grammar (differs from the UI grammar):
+  - Properties are referenced by bare internal name, for example `price * quantity`. A bare name reads as a number. Wrap with `string(x)` for text and `bool(x)` for booleans.
+  - Literals: `'text'` or `"text"`, numbers with an optional decimal point, `true`, `false`.
+  - Operators: `+ - * /`, `< > <= >= = equals !=`, `and or not`. Everything except strings is case sensitive.
+  - Conditionals: `if ... then ... [elseif ... then ...]* [else ...] endif`.
+  - Functions listed: `max`, `min` (2 to 100 numbers), `is_present`, `contains`, `concatenate` (2 to 100 strings), `number_to_string`, `string_to_number`.
+  - `round` is NOT listed for the API grammar. The UI grammar lists `round_nearest`, `round_up`, `round_down`, `coalesce`, `is_known`. Whether the API accepts them is open.
+- Known community report (https://community.hubspot.com/t/error-creating-calculation-property-with-properties-api/73442): creating a calculation property that references other properties once returned a generic "There was a problem with the request." error. The suggested workaround was to create the property in the UI first and then set `calculationFormula` through the update endpoint.
+- Not documented: which objects accept calculation properties. Discovery must test quotes and line items.
+
+## Calculation properties in the UI
+
+Source: https://knowledge.hubspot.com/properties/create-calculation-properties
+
+- The UI grammar writes references as `[properties.name]` and conditionals as `if(cond, a, b)`.
+- Functions: `abs max min power sqrt round_down round_nearest round_up if ifs coalesce is_known concatenate contains lowercase uppercase starts_with string_length number_to_string string_to_number` and date and currency functions.
+- If any number property in a custom equation is empty, the result is empty, even with a constant in the formula. This matters: a blank input blanks the output. The design treats a blank `nb_required_approver` as deal desk.
+- Custom equations can only use properties of the same object. That is why line values must be rolled up onto the quote.
+
+## Rollup properties
+
+- The UI article describes rollups (min, max, count, sum, average, earliest, latest) of associated records, with filters.
+- The properties API reference (create property) has no rollup field and no rollup note. No documented way to create a rollup through the API.
+- Plan: try the API in step 3. If it refuses, the rollups listed in `generated/property_definitions.json` (`kind: "rollup"`) must be created in the UI.
+- Design choice that helps: the formulas use only sum, min and max rollups with no filters. Line-level helper fields (for example `nb_line_term_lo`, which is 1000000 on one-time lines) make filters unnecessary.
+
+## Assumptions the generated formulas make (to verify with the live API)
+
+Verify first: item 1 below. It decides whether the fail-closed behaviour holds at all.
+
+1. In a condition, a blank value counts as false (the `else` branch runs). The offline simulator assumes this. The notes above also say a blank number input can blank a whole equation. The two statements conflict until tested. If blanks do blank the result, wrap each input so a blank becomes an explicit value, and treat a blank Required approver (`nb_required_approver`) as deal desk in the workflow.
+2. The API grammar accepts `round_nearest(x, 2)`, `round_down(x, 0)` and `is_present(x)`. If not, rounding needs another form.
+3. Quotes and line items accept calculation properties.
+4. HubSpot's `round_nearest` rounds halves up. HubSpot works in floating point, so an exact half such as 10.005 may land on either side. The Python engine uses exact decimals.

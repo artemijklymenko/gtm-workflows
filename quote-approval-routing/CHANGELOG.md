@@ -1,0 +1,158 @@
+# Change log
+
+One entry per change, in the order the changes were made. Each entry says what changed, why, and what the
+test runs showed before and after. Every number comes from a real run of `python -m pytest -q`,
+`python scripts/exhaustive_check.py` and `python hubspot/render_formulas.py --check`.
+
+These changes follow an independent review of the project. Rule changes that need the owner's decision are
+marked "for Artem to confirm" and are also listed in DESIGN.md section 7.
+
+Baseline before any change in this log: 164 tests passed. The exhaustive check ran 62,292 generated quotes
+with 0 mismatches. The formula file was up to date.
+
+## A1. Reasons are tested
+
+Why: the review changed the payment-terms reason to name the discount rule's approver. All 164 tests and the
+exhaustive check still passed, because nothing looked at the reason text.
+
+What changed:
+- New `tests/test_reasons.py` (16 tests). Exact-text tests for each kind of reason: discount (Sales Manager,
+  VP Sales, Finance), term with a note, term without a note, payment terms, and "No approval needed". Plus tests
+  where the three rules ask for three different approvers, and where two rules ask for the same approver.
+  The approver labels in these tests are typed in, not read from the YAML.
+- New grid-wide structural check, `reason_problems` in `tests/quote_grid.py`, called for every quote by
+  `find_mismatches` (so by pytest and by the exhaustive check). Each rule that asks for an approver must have
+  exactly one reason, in the order discount, term, payment terms. That reason must name the label of the approver
+  that rule asked for, and no other approver's label. When no rule asks, there is one "No approval needed" reason.
+
+Choice: structural check, not oracle-written reasons. An oracle that writes its own reason text would need the
+same wording logic as the engine, so it would become a copy of the engine and agree with it even when both are
+wrong. The structural check states only what must be true (right rule, right label) and shares no wording code.
+
+Tests: 164 passed before, 180 passed after. Exhaustive check: 62,292 quotes, 0 mismatches before and after.
+Formula check: up to date.
+
+Proof that the new checks can fail. The review's breakage (payment-terms reason names the discount rule's
+approver) was applied to a scratch copy under /tmp:
+- Old test suite and old exhaustive check on the broken engine: 164 passed, 0 mismatches. The bug was invisible.
+- New test suite on the broken engine: 6 failed, 174 passed. The exhaustive check reported 11,794 mismatches
+  in 62,292 quotes.
+- The real engine was not changed by this proof.
+
+## A2. Sanity limits on huge values
+
+Why: a quantity of 1e30 (or a unit price of 1e30) made the engine fail with `engine_error`, because the exact
+decimal maths cannot round a number that large. The independent oracle said `auto_approved` for the same quote.
+A quote like that must go to deal desk. The engine did, by accident, with a misleading code. The oracle approved it.
+
+What changed:
+- `policy/approval_policy.yaml`: new `sanity_limits`: `max_quantity: 1000000`, `max_unit_price: 10000000`.
+  They are first-draft numbers, far above any real Nethbrook line, and also keep the maths in the exact range.
+- Engine (`routing/input_checks.py`): a recurring line with a quantity above the limit, or a unit price (by
+  size, so a credit too) or list unit price above the limit, is `malformed_input`, so deal desk. A whole number
+  too large to convert to a float (for example 10 to the power of 400) no longer crashes `is_number`.
+- Oracle (`tests/oracle.py`): the same two limits typed in as literals, and the same large-integer fix.
+- Grid (`tests/quote_grid.py`): six new junk values on every field: 1,000,000, 1,000,001, 10,000,000,
+  10,000,001, 1e30 and -1e30.
+- HubSpot generator (`hubspot/render_formulas.py`): the "line unreadable" formula now has the three limit tests,
+  read from the YAML. The generated JSON was regenerated. The simulator (`hubspot/formula_eval.py`) rounds with
+  a wider precision, so a huge value rounds instead of raising.
+- Tests: 7 new malformed-input cases, one test that values exactly on the limits are still accepted, one test
+  that the formulas read the limits from the YAML.
+- `docs/policy.md`: new row in the deal-desk table. `DESIGN.md` section 7: the limits are listed for Artem.
+
+Before (new tests and grid, old engine): 9 tests failed, 179 passed; the exhaustive check showed 36 mismatches.
+After: 189 passed. Exhaustive check: 62,532 quotes (240 more, from the new junk values), 0 mismatches.
+Formula check: up to date. A one-off run of every representable quote in the full grid through the generated
+formulas in the simulator: 60,786 quotes, 0 differences from the engine.
+
+## A3. A negative one-time line goes to deal desk (rule change, for Artem to confirm)
+
+Why: the policy ignored one-time lines completely, so a negative one-time line (a "one-time credit") hid a
+discount. Example `09_deal_desk_one_time_credit.json`: 40,000 a year at list price plus a one-time credit of
+-8,000. That is a 20% discount in effect. The old engine said `auto_approved`, "discount 0.0%".
+
+What changed:
+- New rule: a one-time line with a negative unit price sends the quote to deal desk with check code
+  `one_time_credit` and the reason "One-time line '<name>' is a credit. A one-time credit can hide a discount,
+  so a person must look at it". Positive and free one-time lines stay ignored. A quote that also needs fixing
+  by the rep still goes back to the rep first, like every other deal-desk check.
+- Engine (`routing/engine.py`), oracle (`tests/oracle.py`, typed in), grid (new `one_time_credit` flag in the
+  pre-check grid, now 9 policy flags), example 09, tests (5 new, example table updated).
+- HubSpot: new line field `nb_line_one_time_credit`, new quote rollup `nb_ru_one_time_credit_lines`, new
+  `nb_dd_one_time_credit`, added to the deal-desk total and to the blank-input safety net. Generated JSON
+  regenerated (properties went from 53 to 56).
+- Docs: YAML comment on line types, `docs/policy.md` (maths section, deal-desk table, choices made),
+  `DESIGN.md` section 7 (decision for Artem: deal desk, or count the credit as a discount for the bands).
+
+Before (new tests and grid, old engine): 5 tests failed, 190 passed; the exhaustive check showed 1,988
+mismatches. After: 195 passed. Exhaustive check: 65,772 quotes (3,240 more, from the new flag), 0 mismatches.
+Formula check: up to date. One-off run of every representable quote in the full grid through the generated
+formulas in the simulator: 63,954 quotes, 0 differences from the engine.
+
+## A4. Engine readability (behaviour unchanged except the percentage display)
+
+Why: the review found places in `routing/engine.py` that were harder to read than they need to be.
+
+What changed (all in `routing/engine.py`, plus the tests that assert reason text):
+- `discount_rule` no longer loops with a `break` and reuses the last `band` variable. A new helper, `band_for`,
+  returns the band and raises a clear `ValueError` if none fits, so a broken YAML (a last band that has an upper
+  limit) cannot silently use the last band. `route_quote` turns that error into deal desk (`engine_error`),
+  like any other unexpected error. New test for this.
+- Reasons format the percentage from the exact decimal, not from a float, with two decimals: "22.00%", "10.01%",
+  "0.00%". Before, the text was "22.0%" or "10.01%", depending on the value. `build_reasons` now receives the
+  decimals directly. Tests that assert text were updated; one new test covers the display at the 10% edge.
+- The mixed-terms check is now `lines and any(...)`, with a comment that says why an empty list is safe.
+- Comment on `list_unit_price in (None, 0)`: it matches a missing price and 0 or 0.0.
+- In `evaluate_quote` (the function the review called `route_quote`) the second use of `problems` is now
+  `unroutable`.
+- Renamed `exact` to `to_decimal` and `stopped` to `result_before_rules`, at every call site.
+
+Engine size: 262 lines before, 277 after (the new helper, its error message and the extra comments).
+
+Before: 195 tests passed. After: 197 passed (one new test for the band helper, one for the percentage display). Exhaustive check: 65,772 quotes, 0 mismatches
+before and after (the oracle does not compare reason text, so this confirms the numbers, outcomes and approvers
+did not move). Formula check: up to date.
+
+## A5. Docs honesty and completeness
+
+Why: the review found claims that said more than the project does, and tables that left out cases the engine
+already handles.
+
+What changed (docs, comments and two test cases; no behaviour change):
+- Reworded the overstated claim "every policy number lives in the YAML, change this file, not the code" in
+  the engine docstring, the YAML header, the formula generator docstring, `docs/policy.md` and DESIGN.md. The
+  new wording: the numbers and thresholds live in the YAML; the structure of the rules is in code, so adding a
+  band or a new check is a code change.
+- `docs/policy.md`, deal-desk table: added a quantity of 0 or below, a line discount outside 0 to 100, and
+  whole-number floats such as 30.0 days or 12.0 months (deal desk today; not changed). Added a note that payment
+  terms of 0 days are accepted with no approval. The two float cases are pinned by new tests.
+- `docs/policy.md`: new "Known gaps" section with nine gaps, each marked accepted, mitigated or open (5 open,
+  3 accepted, 1 accepted for now; none is marked mitigated, because nothing in the build reduces them yet
+  beyond what the entry says).
+- `DESIGN.md` section 7: added month-to-month versus pilot approver, annual versus total contract value for
+  bands, deal splitting and list price source. Together with the A2 and A3 entries and the existing Finance
+  question, section 7 now lists every open decision.
+
+Before: 197 tests passed. After: 199 passed. Exhaustive check: 65,772 quotes, 0 mismatches. Formula check: up to
+date.
+
+## B. README and root index
+
+Documentation only. `quote-approval-routing/README.md` replaces the placeholder (status, workflow diagram,
+policy summary, design decisions, what breaks, what was cut, known gaps, how it is tested, how to run it). The
+root `README.md` now describes the repo and lists the one build on this branch with its real status. Every
+number in the README comes from the runs recorded above: 199 tests, 65,772 generated quotes, 0 mismatches,
+56 generated HubSpot properties, and the breakage proof re-run on the final code (6 tests fail, 11,794
+mismatches). The proof against the pre-review suite: 164 tests pass.
+
+## C. Docs consistency pass
+
+Documentation only, plus one cosmetic print fix. Engine behaviour is unchanged.
+
+- `README.md`, `DESIGN.md`: mermaid labels with parentheses, colons or commas are now in double quotes (README nodes B and C, edge labels with commas; DESIGN node H and one edge label). The diagrams are otherwise unchanged.
+- `hubspot/BUILD_LOG.md`: dated note at the end with the current counts (56 properties, 9 examples, 13 formula tests, 63,954 representable quotes). The old entry is kept as written.
+- `DESIGN.md`: sections 2, 3 and 4 now say what is built (offline) and what is planned (workflow, compare script, test quotes in the CRM). The design itself is unchanged. The blank-input question is first in section 6.
+- `hubspot/NOTES.md`: the blank-input assumption is now item 1 and marked as the first thing to verify, with what would change if blanks blank the result.
+- `CHANGELOG.md`: engine size corrected to 277 lines (was 275).
+- `scripts/route_example.py`: prints "1 month" for a one-month term (was "1 months").
