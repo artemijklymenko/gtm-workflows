@@ -13,10 +13,10 @@ Items marked "Not verified" were not tried or not read.
 
 ## Calculated properties
 
-- Learned: quotes and line items both accept calculation properties. Create is `POST /crm/v3/properties/{object}` with `fieldType: calculation_equation`, `type`, `groupName` and `calculationFormula`. Created so far: 13 line item calculations and 6 quote calculations. (`state/properties.json`)
+- Learned: quotes and line items both accept calculation properties. Create is `POST /crm/v3/properties/{object}` with `fieldType: calculation_equation`, `type`, `groupName` and `calculationFormula`. Created: 13 line item calculations and 27 quote calculations (all 56 properties exist). (`state/properties.json`, run 46681662580)
 - Learned: a calculation can read another calculation on the same object (`c_mul + 1` gave 15 for input 7). (run 46662368333)
 - Learned: HubSpot stores `=` as `equals` in the saved formula text. Sent `string(x) = 'a'`, stored `string(x) equals 'a'`. Both are accepted on input. (`results/create_properties.json`, run 46668171809)
-- Learned: the longest formula accepted so far is 692 characters (`nb_line_bad`). The longest generated formula, `nb_fix_messages` (1,343 characters), has not been tried: it waits for the rollups.
+- Learned: the API accepted `nb_fix_messages` (1,343 characters) and `nb_rule_term` (1,279 characters), `max` with three arguments, a parenthesised `if` as a function argument, and a parenthesised `if` as the first operand of a comparison chain. All 21 quote calculations were created on the first try (run 46681662580). No length limit was reached. Created is not the same as correct: the values were checked in compare.
 
 ### Formula grammar the API accepted
 
@@ -49,8 +49,11 @@ Assumption 1 was that a blank in a condition counts as false. It does not. (roun
 
 - Learned: rollups cannot be created through the properties API. `fieldType: calculation_rollup` is refused with: `Invalid input JSON on line 1, column 91: Enum type must be one of: [calculation_equation, checkbox, phonenumber, number, textarea, booleancheckbox, file, text, date, html, select, radio]`. Three body shapes were tried; the error comes before any body field is read. (run 46662368333)
 - Learned: HubSpot's own rollups show `fieldType: calculation_rollup` on read, with no rollup settings in the reply. (`discovery/line_items_calculated_properties.json`)
-- So the 10 rollups must be made in the UI. The list is in `results/ROLLUPS_TO_CREATE_IN_UI.md`. The 21 quote calculations that read them are not created yet.
-- Not verified: whether the UI lets the internal name be set, and what a sum, min or max rollup gives for a quote with no lines (blank or 0). The generator copes with either.
+- So the 10 rollups were made by hand in the UI (list in `results/ROLLUPS_TO_CREATE_IN_UI.md`). The API confirms each exists with the exact internal name, `type` number, `fieldType` `calculation_rollup`, group `nb_approval`, `numberDisplayHint` unformatted, read only value. (`discovery/rollups.json`, run 46681458420)
+- Learned: the API does NOT show a rollup's aggregation, source object, source property or conditions. The v3 detail and the legacy v2 `named` read return the same keys for a rollup as for any other property, and nothing differs between the 10. The sources can only be proven by values: all 10 returned the sum, max or min of the intended line property on all 44 seeded quotes (`results/ROLLUP_CHECK.md`). `nb_ru_bad_lines` and `nb_ru_one_time_credit_lines` returned 0 everywhere, so for those two the data cannot tell a right source from a wrong one.
+- Learned: a rollup over a quote with no associated lines is blank, not 0 (all 10, on 4 quotes). The rollups also worked for the 9 that showed a red outline on the source property in the UI edit view. What the outline means is not known.
+- Learned: a rollup can sum, min and max a calculated line item property (all 10 sources are calculated properties).
+- Learned: rollups were filled by the first read of compare, about a minute after association. Not measured closer.
 
 ## Property definitions
 
@@ -63,14 +66,14 @@ Assumption 1 was that a blank in a condition counts as false. It does not. (roun
 
 - Learned: a quote can be created through the API with `hs_title` and `hs_expiration_date` (value `2027-12-31`). A line item can be created with `name`, `price`, `quantity` and custom inputs, with no association. (rounds 3 and 4)
 - Learned: a calculated property is filled in on a record created after the property exists, within seconds. A record that existed before the property was created was not recalculated within 60 seconds (run 46663411433, blank line item). Create the records after the properties.
-- Not verified: how long a rollup takes to fill, because none exists.
-- Not verified: associating a line item with a quote. No probe did it: every probe line item was created with no association (`results/probe_results_run1.json` to `run4.json`). The seed step uses the default association call and reads it back.
-- Not verified: creating a quote with `hs_currency` set to `EUR`. The account's company currency is USD (`discovery/account.json`), and no probe set a currency. The seed step stops on the first error and records the reply.
-- Not verified: whether a rollup can sum, min or max a calculated line item property. The UI source list will show it when the rollups are made.
+- Learned: `PUT /crm/v4/objects/line_items/{id}/associations/default/quotes/{quote id}` associates a line with a quote. 85 calls worked, and the quote's association list read back each line. (seed runs 46682107478 and 46685274210)
+- Learned: a quote can be created with `hs_currency` `EUR` in a USD account, no setup needed. (seed run 46682107478; compare read the currency back unchanged.)
+- Learned: a line item `price` must not be negative, on create or on update. Exact text: `Price: '-15000' was not valid (must not be negative)`, subCategory `INVALID_PRICE`, HTTP 400. Tried: create with -15000, -8000, -1000, -11875; update from 0 to -5 and -0.5. (`results/seed.json`, `results/probe_price.json`, run 46683100767.) So a credit cannot be a negative price. Not tried: a negative quantity (the formulas would call it unreadable), a discount amount field, or another property.
+- Learned: compare read all 44 seeded quotes on the first read. Calculated line and quote values were present about a minute after creation, so no wait was needed. Forced recalculation was not used and was not needed.
 
 ## Rounding
 
-- Not verified: how HubSpot rounds an exact half such as 10.005. No half case was run.
+- Learned: for list 40,000 and net 35,998, `nb_effective_discount_pct` came back `10.01` and `nb_route_outcome` `approval_required`, approver `sales_manager`. The engine also gives 10.01. So `round_nearest(10.005, 2)` rounded the half up here. One case only; other halves were not tried, and HubSpot's floating point may treat other halves differently. (case `rounding-probe-exact-half`, run 46685964311)
 
 ## Where the docs were wrong or silent
 
@@ -81,4 +84,4 @@ Assumption 1 was that a blank in a condition counts as false. It does not. (roun
 
 ## Probe history
 
-Four probe rounds, each in its own file under `results/`: `probe_results_run1.json` to `probe_results_run4.json`. All `nb_probe_*` properties were archived. The NB-TEST probe records stay (no deletes allowed).
+Four probe rounds, each in its own file under `results/`: `probe_results_run1.json` to `probe_results_run4.json`. All `nb_probe_*` properties were archived. The NB-TEST probe records stay (no deletes allowed). A fifth probe, `probe_price`, left one line named `NB-TEST probe-negative-price` (price 0, no association).

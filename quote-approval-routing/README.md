@@ -6,12 +6,12 @@ It is a reference build for review. It is not a finished CRM integration, and it
 
 ## Status
 
-- Done: the written policy, a Python reference engine, and the test suite (269 tests).
+- Done: the written policy, a Python reference engine, and the test suite (273 tests).
 - Done: HubSpot field definitions (56 properties) generated from the policy and checked in a small simulator. The formula grammar was corrected after probing the live developer test account (see CHANGELOG D1 to D4).
-- Done in HubSpot (developer test account): the property group, 6 inputs (4 on line items, 2 on quotes), 13 line item calculations and 6 quote calculations. 25 of the 56 properties exist. Re-running the step changes nothing.
-- Blocked: the 10 rollups cannot be created through the HubSpot API. They must be created in the HubSpot UI (list in `hubspot/results/ROLLUPS_TO_CREATE_IN_UI.md`). The other 21 quote calculations read them, so they do not exist yet.
-- Written and tested offline, NOT run: the seed step (47 test quotes with line items, from `hubspot/seed_cases.yaml`) and the compare step (reads the calculated values back and compares them with the engine and the simulator, writes `hubspot/results/COMPARE.md`). Both need the rollups. Neither has contacted HubSpot. See DESIGN.md section 8.
-- Not done: running seed and compare, and the approval workflow. Six NB-TEST probe quotes and eight probe line items exist from the probes, but they carry no approval data.
+- Done in HubSpot (developer test account): all 56 properties exist. The 10 rollups were created by hand in the UI and are confirmed by the API (name, type, group). 46 properties were created through the API; re-running `create_properties` changes nothing.
+- Done in HubSpot: 44 seeded test quotes with 85 line items (`hubspot/seed_cases.yaml`). The compare step read all 44 back: 44 of 44 matched the Python engine and the simulator, 1,325 of 1,325 values (`hubspot/results/COMPARE.md`). The 10 rollups returned the expected sum, max or min on every quote (`hubspot/results/ROLLUP_CHECK.md`). An exact-half rounding case (10.005 percent) came back as 10.01, the same as the engine.
+- Limits of that result: HubSpot refuses a negative line item price, so the 4 credit cases (examples 05 and 09, a credit-only quote, a one-time credit) could not be seeded and are not tested live. Two rollups (`nb_ru_bad_lines`, `nb_ru_one_time_credit_lines`) returned 0 on every seeded quote, so the data cannot show that their source property is right.
+- Not done: the approval workflow in HubSpot. Nothing in HubSpot reads `nb_route_outcome` yet. Leftovers in the test account that cannot be deleted by this build: probe records and four half-made credit quotes (see `hubspot/BUILD_LOG.md`).
 
 Every company, price and policy here is fictional.
 
@@ -77,7 +77,9 @@ Each item below is real. The change log has the details and the test numbers: [C
 - The result files of the first live run were never committed. The commit-back step passed three folder names to `git add`, two of which did not exist yet, so git added nothing and the `|| true` hid it. Changed: each folder is added only if it exists.
 - A blank input did not behave as designed. The design assumed a blank in a condition counts as false, so the else branch runs. The live account returned blank for the whole `if`. In the simulator, 31 of 63,954 grid quotes then gave a wrong answer, including a blank line kind that approved a quote the engine sends to deal desk. Changed: every comparison sits behind an `is_present` check (CHANGELOG D2).
 - The API refused the first formulas. `else ... endif` gave a `ParserException` (D1). A bare reference to a text calculation gave `String is not compatible with input type: BigDecimal` (D3). `is_present(x)` on a select or checkbox was false even when set (D2). Each was found in a live run, fixed in the generator and pinned by a test.
-- Rollups cannot be created through the API: `Invalid input JSON ... Enum type must be one of: [calculation_equation, checkbox, ...]`. They need the HubSpot UI.
+- Rollups cannot be created through the API: `Invalid input JSON ... Enum type must be one of: [calculation_equation, checkbox, ...]`. They were created in the HubSpot UI. The API shows their type and group but not their aggregation or source property, so the sources were proven by values (`hubspot/results/ROLLUP_CHECK.md`).
+- HubSpot refuses a negative line item price. The first seed run failed 4 cases with `Price: '-15000' was not valid (must not be negative)`. A probe showed that updating a line to a negative price fails the same way. The credit cases cannot be seeded, so the credit rules are covered by the engine and the simulator only. A policy question follows for the owner: credits cannot be entered as a negative price in HubSpot at all.
+- A check that looks complete was not. The first compare passed 43 of 43 but read only five quote values, so 8 of 10 rollups were checked only through their effect on the approver. A separate read-only check of all 10 rollups was added. It also showed that two rollups cannot be told from a wrong source with the seeded data.
 
 ## What was cut and why
 

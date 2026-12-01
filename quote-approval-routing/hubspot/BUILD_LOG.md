@@ -248,3 +248,8 @@ Suspected, not proven (open points, none can be settled offline):
 ## Live build, step 5: compare with the rounding probe (2026-12-01)
 
 - Run 46685462953: SUCCESS. `results/COMPARE.md`: PASS, 44 of 44 matched, 0 mismatched, 0 not calculated, 1,325 values matched. The rounding probe quote came back `approval_required` with approver `sales_manager`, the same as the engine. A discount of 10.00 would have given `auto_approved`, so HubSpot did not round the half down. The exact returned discount text was not in the report, so compare now writes it for the probe case (small change, own commit) and runs once more, read only.
+
+## Live build, step 5: compare, run 2 (2026-12-01)
+
+- Run 46685964311: SUCCESS. PASS, 44 of 44 matched, 1,325 values. `## Rounding probe` in `results/COMPARE.md`: `nb_annual_list 40000.00, nb_annual_net 35998.00, nb_effective_discount_pct 10.01`. HubSpot rounded the half up, as the engine does. The approver `sales_manager` follows from the 10.01. Recorded as a finding for this one case, not as a general rule for HubSpot.
+- Next: a last read-only `discover` for the account counts, then `steps: []`.

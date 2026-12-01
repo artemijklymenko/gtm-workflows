@@ -1,6 +1,6 @@
 # HubSpot design: Nethbrook quote approvals
 
-Status: design written before the build, amended on 2026-12-01 after live probes (section 8). The formula generator is built and tested offline. The seed and compare steps are written and tested offline against a fake client; they have not run (amendment of 2026-12-01, "seed and compare"). In the developer test account, 25 of 56 properties exist. The 10 rollups cannot be created through the API and need the UI, so the 21 quote calculations that read them do not exist yet. No workflow exists. Facts marked "open" are not verified.
+Status: design written before the build, amended on 2026-12-01 after live probes and the first live seed and compare runs (section 8). Built and run in the developer test account: all 56 properties, 44 seeded quotes with 85 lines, compare 44 of 44 matched. The 4 credit cases could not be seeded because HubSpot refuses a negative line item price. The approval workflow is not built. Facts marked "open" are not verified.
 
 ## 1. The problem
 
@@ -77,9 +77,9 @@ Answered by the live probe on 2026-12-01 (details in hubspot/NOTES.md):
 Still open:
 
 - Can a custom calculated quote property be used in a branch of HubSpot's generated approval workflow? Not tried.
-- How does HubSpot round an exact half (for example 10.005)? Not tried.
-- How long do rollup fields take to fill after a line change? Not tried. No rollup exists.
-- What does a sum, min or max rollup give for a quote with no lines? Not tried.
+- How does HubSpot round an exact half (for example 10.005)? Answered on 2026-12-01: `nb_effective_discount_pct` came back 10.01 for 10.005, the same as the engine (case `rounding-probe-exact-half`). One case only.
+- How long do rollup fields take to fill after a line change? Upper bound only: every rollup was filled on the first read of compare, about one minute after the lines were associated. Not measured closer.
+- What does a sum, min or max rollup give for a quote with no lines? Answered on 2026-12-01: blank, for all 10 (4 quotes without lines).
 
 ## 7. Decisions for Artem to confirm
 
@@ -109,8 +109,7 @@ Why this order: one step at a time, so that a failure points at one change. Quot
 
 ### 2026-12-01: seed and compare (steps 5 and 6), written before the code, not run
 
-Status: this amendment describes two steps that are written and tested offline. Neither has run. `run_request.yaml` stays `steps: []`.
-No HubSpot call is made until a person lists the steps. Nothing below is verified against the live account unless it says so.
+Status: written before the code on 2026-12-01. Both steps have since run (BUILD_LOG.md). Differences from this text: 4 of the 47 cases were dropped because HubSpot refuses a negative line item price, and one rounding probe case was added, so 44 cases are seeded. `step_probe_price.py` and `step_rollup_check.py` were added. The text below is the plan as written.
 
 **Order and gate.** The order is: create the 10 rollups in the UI, run `create_properties`, run `seed`, run `compare`. `seed` reads the property
 lists of quotes and line items first. If any of the 56 properties is missing, it stops and creates nothing. Reason: HubSpot did not
