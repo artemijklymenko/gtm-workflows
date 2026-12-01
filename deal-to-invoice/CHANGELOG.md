@@ -149,3 +149,8 @@ A separate reviewer that had not seen the build being made found the evidence we
 - Before: README and DESIGN.md named first-period proration as the step to cut, and did not say that the default config leaves it on for monthly and quarterly billing, or that it is the source of the one-day stub invoice in open decision 13.
 - Change: both facts are stated in the README (the "one step to cut" line, decisions 2 and 13) and in DESIGN.md (section 11 and section 12, item 2), with the decision marked as the owner's. No code or config changed.
 - Tests: 474 before, 474 after (not re-run for this entry alone).
+
+## 27. Run times as measured ranges, and the CI note
+- Before: entry 13 of this log says that `run.py` takes about 40 seconds. That was the figure at that entry and is kept as history. The README gave no run time. The README also still said that this folder is not in the repo's CI file, which stopped being true when the integration branch added a job for it.
+- Change: the README gives measured ranges: `run.py` 75 seconds to 2 minutes 16 seconds, the tests 2 minutes 55 seconds to 4.5 minutes, on shared machines (75 seconds and 2 minutes 55 seconds from one run on the integration branch, 2 minutes 16 seconds and 3.5 to 4.5 minutes from another run on a different machine). The CI note now says the job exists. The test that required the old CI sentence now requires the new one.
+- Tests: 474 before, 474 after.

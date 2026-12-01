@@ -145,6 +145,8 @@ python deal-to-invoice/run.py            # inputs, answer files, reports, charts
 python -m pytest deal-to-invoice -q
 ```
 
+Measured on shared machines: `run.py` took 75 seconds to 2 minutes 16 seconds, and the tests took 2 minutes 55 seconds to 4.5 minutes. The CI job has a 20 minute limit.
+
 Python 3.12 or later; standard library (SQLite included), PyYAML, matplotlib and pytest only. No pandas. No network calls. The shared data is read, never changed. The repo's CI file has a job for this folder: it installs the requirements, runs the tests and `run.py` on Python 3.12, and fails if a generated text report changes (PNG files are not compared).
 
 Built with an AI coding assistant. The change log lists every change in order.
