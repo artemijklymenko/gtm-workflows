@@ -97,7 +97,7 @@ All are rebuilt by one command and are identical on every run (PNG bytes may dif
 - Writing the invoice number back to the CRM and routing alerts to people.
 - A fix that introduces a new gap. In the simulation every fix works.
 
-The one step to cut first, if scope has to shrink: calendar proration of the first period (`DESIGN.md` section 11). Setting its three flags to false is a tested path.
+The one step to cut first, if scope has to shrink: calendar proration of the first period (`DESIGN.md` section 11). Setting its three flags to false is a tested path. The default config leaves proration on for monthly and quarterly billing, so the build recommends a cut that it does not make. Proration is also the source of the one-day first invoice in open decision 13. Whether it stays in is the owner's decision (open decision 2).
 
 ## What a real hand-off has that this does not
 
@@ -122,7 +122,7 @@ The one step to cut first, if scope has to shrink: calendar proration of the fir
 ## Open decisions (owner to confirm)
 
 1. Seller country and the VAT table. `company/` does not say where Nethbrook is based. Config assumes Germany.
-2. Whether first-period proration stays in.
+2. Whether first-period proration stays in. It is the step recommended to cut, but the default config leaves it on, and it is the source of the one-day stub invoice in decision 13. This is the owner's decision.
 3. Which gate checks block invoicing and which only warn. All block here. Also whether a customer billing record may fill a blank payment term on the quote (it does not here).
 4. Retry limit, backoff, and the daily dead-letter redrive (6 attempts, 5 redrives). The waits between the 6 attempts are 15, 30, 60, 120, 240 minutes. `config.yaml` also sets a cap of 480 minutes (8 hours), which is never reached with 6 attempts, so the cap does nothing at this setting.
 5. Monitor thresholds (queue age 120 minutes, error rate 50 percent over 60 minutes with at least 4 calls, any missing invoice after 12 hours) and who receives the alerts.
@@ -135,7 +135,7 @@ The one step to cut first, if scope has to shrink: calendar proration of the fir
 11. Whether the real finance API can look up an invoice by idempotency key, and for how long it keeps keys. The sender relies on both: after any ambiguous result and before the first send it lists invoices filtered by key, and the stand-in supports that filter. If the real API cannot filter by key, the lookup rule needs another route, such as a search on the deal and period, and the duplicate defense changes. If keys expire, a key must stay valid for the whole retry window: with the settings in `config.yaml` that is up to 5.6 days from the first attempt to the last possible redrive (an upper bound computed from the retry limit, the backoff and the redrive limit). A key that expires inside that window turns a replay into a new invoice. The stand-in never expires keys.
 12. What a re-quote or an edit after ready should do. Here it stops and waits for a person. The credit note path that would amend an invoice is not built.
 
-13. Whether a stub period below some length should be merged into the next period, and the length. There is no rule today: a first period can be one day long (the worked example in `reports/READINESS.md`).
+13. Whether a stub period below some length should be merged into the next period, and the length. There is no rule today: a first period can be one day long (the worked example in `reports/READINESS.md`), and that stub exists because proration is on (decision 2).
 
 ## Run it
 

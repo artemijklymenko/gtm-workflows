@@ -144,3 +144,8 @@ A separate reviewer that had not seen the build being made found the evidence we
 - Before: open decision 4 said "15 minutes doubling to 8 hours". With 6 attempts there are 5 waits, and the 480-minute cap in `config.yaml` is not reached.
 - Change: README and DESIGN.md give the waits (15, 30, 60, 120, 240 minutes) and say the cap does nothing at this setting. Two new lines in `reports/SUMMARY.md`, computed from `config.yaml`: the retry waits and the cap. The README number test checks both.
 - Tests: 474 before, 474 after (the README number test gained two keys).
+
+## 26. The step to cut is on by default, and it causes the one-day stub
+- Before: README and DESIGN.md named first-period proration as the step to cut, and did not say that the default config leaves it on for monthly and quarterly billing, or that it is the source of the one-day stub invoice in open decision 13.
+- Change: both facts are stated in the README (the "one step to cut" line, decisions 2 and 13) and in DESIGN.md (section 11 and section 12, item 2), with the decision marked as the owner's. No code or config changed.
+- Tests: 474 before, 474 after (not re-run for this entry alone).
