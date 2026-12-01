@@ -1,6 +1,6 @@
 # HubSpot design: Nethbrook quote approvals
 
-Status: design written before the build. The formula generator is built and tested offline. Nothing is created in HubSpot yet: the `HUBSPOT_TOKEN` secret was missing (see hubspot/BUILD_LOG.md). Facts marked "open" are not verified.
+Status: design written before the build, amended on 2026-12-01 after live probes (section 8). The formula generator is built and tested offline. In the developer test account, 25 of 56 properties exist. The 10 rollups cannot be created through the API and need the UI, so the 21 quote calculations that read them do not exist yet. No workflow exists. Facts marked "open" are not verified.
 
 ## 1. The problem
 
@@ -35,11 +35,11 @@ Planned, not built: this whole workflow. No workflow exists in HubSpot yet. The 
 
 Each item says what exists in the repo today and what is planned.
 
-- **Native HubSpot fields.** Calculated properties on line items, rollups onto the quote, calculated quote properties. A CRM admin can read and fix fields. Code hidden in a workflow is harder to maintain. Built: the property definitions (56) in `hubspot/generated/property_definitions.json`. Planned: creating them in HubSpot.
+- **Native HubSpot fields.** Calculated properties on line items, rollups onto the quote, calculated quote properties. A CRM admin can read and fix fields. Code hidden in a workflow is harder to maintain. Built: the property definitions (56) in `hubspot/generated/property_definitions.json`. Created in HubSpot: 25 (inputs, line item calculations, 6 quote calculations). Blocked: the 10 rollups (the API refuses them; UI needed) and the 21 quote calculations that read them.
 - **One field drives the workflow.** `nb_required_approver` holds one of: none, sales_manager, vp_sales, finance, fix_and_resubmit, deal_desk. `nb_route_outcome` holds the engine's outcome name. A policy change changes field formulas, never the workflow. Built: both fields are defined and tested in the offline simulator. Planned: the workflow that reads them.
 - **Formulas are generated from the YAML.** A script writes every formula. Thresholds are not typed by hand. Changing a number means editing the YAML and re-running the script. Changing the structure (a new band or check) also means changing code. A test fails if the generated formulas are out of date. Built and tested.
 - **The Python engine is the reference.** Built: the simulator runs the generated formulas and a test compares them with the engine on the examples, a slice of the grid and every rule edge. Planned: running each test quote in HubSpot from the same raw values and comparing the two answers field by field. No compare script and no test quotes exist in HubSpot yet.
-- **Fail closed.** Any unknown, blank or unreadable input routes to deal desk. A blank `nb_required_approver` never auto-approves. Built: the formulas and a test for blank inputs, in the simulator only. This relies on a blank counting as false in a condition, which is not verified in HubSpot (see section 6). Planned: the workflow's default branch is deal desk.
+- **Fail closed.** Any unknown, blank or unreadable input routes to deal desk. A blank `nb_required_approver` never auto-approves. Built: the formulas and tests for blank inputs, in the simulator only. The live account showed that a blank in a comparison blanks the whole `if` (it does not count as false), so each comparison is written behind an `is_present` check (section 6, CHANGELOG D2). The formulas that read rollups have not run in HubSpot. Planned: the workflow's default branch is deal desk, and a blank `nb_required_approver` is treated as deal desk.
 - **Highest approver wins.** Each rule names an approver. The quote goes to the highest one. Per-rule result fields show a human why. Built in the engine and the formulas.
 - **Quote totals are not trusted.** HubSpot totals can include fees and taxes. The maths uses stored list price, unit price, quantity, discount and billing frequency from each line. Built in the engine and the formulas.
 
@@ -49,14 +49,14 @@ Status: Built means it exists in the repo and is tested offline. Planned means i
 
 | Risk | Guard or check | Status |
 | --- | --- | --- |
-| Calculated fields lag when the rep submits | A compare script polls and reports fill time. The workflow waits, then re-checks that `nb_route_outcome` is not blank. | Planned. No compare script or workflow exists. |
+| Calculated fields lag when the rep submits | A compare script polls and reports fill time. The workflow waits, then re-checks that `nb_route_outcome` is not blank. | Planned. No compare script or workflow exists. Probe: a calculation on a new record filled within seconds; a record that existed before the property was not recalculated in 60 seconds. |
 | Rep edits a line's unit price | List price is stored apart on the line (`nb_list_unit_price`). Lower price counts as discount. | Built (engine and formulas). |
 | Quote-level discount or fees hide in totals | Totals are never used. A quote-level discount sends the quote back to the rep. | Built (engine and formulas). |
 | Rounding differs at exact thresholds | Test quotes sit on each edge in the offline tests. In HubSpot, the compare would check the rounded list, net and discount. Exact-half case is open. | Edge tests built. HubSpot compare planned. |
 | Policy drifts between YAML and HubSpot | Generated formulas plus a test that fails when stale. | Built for the generated file. Drift inside HubSpot is not checked yet. |
 | Lines with mixed terms | Mixed terms route to deal desk. | Built. Covered by the engine tests. A test quote in HubSpot is planned. |
 | Payment terms missing | Routes to fix and resubmit. | Built. Covered by the engine tests. A test quote in HubSpot is planned. |
-| Quote made outside the quote tool, totals blank | Blank inputs route to deal desk. The workflow also checks that the outcome field is not blank. | Formulas built (simulator only). Workflow check planned. |
+| Quote made outside the quote tool, totals blank | Blank inputs route to deal desk. The workflow also checks that the outcome field is not blank. | Formulas built and tested in the simulator for one blank field at a time. Not run in HubSpot yet. Workflow check planned. |
 | Field is renamed or deleted in the portal | The compare run reads each field and fails on a missing one. | Planned. No compare script exists. |
 
 ## 5. What was cut and why
@@ -67,12 +67,19 @@ Status: Built means it exists in the repo and is tested offline. Planned means i
 
 ## 6. Open questions (not yet verified)
 
-- First thing to verify in a live run: does a blank input count as false in a condition? The fail-closed formulas rely on it (the `else` branch runs). The same HubSpot docs say a blank number input can blank a whole equation (hubspot/NOTES.md). If blanks do blank the result, the formulas must wrap each input so a blank becomes an explicit value, and the workflow must treat a blank `nb_required_approver` as deal desk.
-- Can a custom calculated quote property be used in a branch of HubSpot's generated approval workflow?
-- Can rollup properties be created through the API, or only in the UI?
-- How does HubSpot round an exact half (for example 10.005)? Does it match halves up?
-- How long do calculated and rollup fields take to fill after a line change?
-- Does the API formula grammar accept `round_nearest` and `round_down`? The docs list them only for the UI grammar (hubspot/NOTES.md).
+Answered by the live probe on 2026-12-01 (details in hubspot/NOTES.md):
+
+- Does a blank input count as false in a condition? No. A blank comparison blanks the whole `if`. The formulas were changed (CHANGELOG D2). Answered.
+- Can rollup properties be created through the API? No. The `fieldType` enum refuses `calculation_rollup`. Answered. The 10 rollups need the UI.
+- Does the API formula grammar accept `round_nearest` and `round_down`? Yes, with values read back. Answered.
+- Do quotes and line items accept calculation properties? Yes. Answered.
+
+Still open:
+
+- Can a custom calculated quote property be used in a branch of HubSpot's generated approval workflow? Not tried.
+- How does HubSpot round an exact half (for example 10.005)? Not tried.
+- How long do rollup fields take to fill after a line change? Not tried. No rollup exists.
+- What does a sum, min or max rollup give for a quote with no lines? Not tried.
 
 ## 7. Decisions for Artem to confirm
 

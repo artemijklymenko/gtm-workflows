@@ -136,3 +136,18 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - A problem with the step, not with HubSpot: the same run reported 15 properties as `updated (calculationFormula)` although the formulas had not changed. Cause, read from run 3 (`results/create_properties.json`, `sent_formula` and `stored_formula`): HubSpot stores `=` as `equals`. Sent: `... string(nb_line_kind) = 'recurring' ...`. Stored: `... string(nb_line_kind) equals 'recurring' ...`. So the exact text never matches for a formula that has `=`. The update itself is harmless (HTTP 200).
 - Fix: the state file keeps a hash of the formula last sent for each property (`sent_formula_sha` in `state/properties.json`). A formula whose hash has not changed counts as unchanged.
 - Run 46668171809 (run 3): 15 updates, 10 unchanged, which wrote the hashes. Run 4 (next) is the idempotency check: every property should read `unchanged`.
+
+## Step 4: create_properties, run 4 (idempotency check)
+
+- Run 46668361387: SUCCESS. `results/create_properties.json`: 0 creates, 0 updates, 25 unchanged. Safe to run twice.
+- State after this run (`state/properties.json`): group `nb_approval` on quotes and line items. Line items: 4 inputs and 13 calculations. Quotes: 2 inputs and 6 calculations (`nb_rule_payment_terms`, `nb_rank_payment_terms`, `nb_fix_no_payment_terms`, `nb_fix_quote_discount`, `nb_dd_currency`, `nb_dd_payment_too_long`). Rollups: 0 of 10. 25 of 56 properties exist.
+- Why it stops here: the 10 rollups cannot be created through the API (probe round 1). 21 quote calculations read them, directly or through another calculation, so they were not sent. `results/ROLLUPS_TO_CREATE_IN_UI.md` lists each rollup with object, internal name, label, aggregation, source object and source property. No other route was tried, as the brief says.
+- Records in the account, counted from the probe logs: 6 NB-TEST probe quotes and 8 NB-TEST probe line items (all with `NB-TEST` in the name, no approval inputs, not archived because deletes are not allowed). A final read-only discover run checks the counts. Steps 5 (seed) and 6 (compare) were not started: they need the quote calculations.
+- To resume: someone creates the 10 rollups in the UI, then a push with `steps: [create_properties]` creates the 21 quote calculations, then `seed`, then `compare`. The seed and compare steps are not written yet.
+- `run_request.yaml` is `steps: []`.
+
+## Final state, 2026-12-01
+
+- Tests: 205 passed. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
+- Not done: step 5 (seed), step 6 (compare). No `step_seed.py` or `step_compare.py` exists. No test quotes with line items from `examples/quotes` exist in HubSpot. No `COMPARE.md`.
+- Done: steps 0 to 4 as far as the API allows.

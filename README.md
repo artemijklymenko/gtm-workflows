@@ -8,4 +8,4 @@ Each folder is one build. It has a design page, the tests and a write-up. Each b
 
 | Build | What it does | Status |
 | --- | --- | --- |
-| [quote-approval-routing](quote-approval-routing/) | Decides who must approve a sales quote (discount, contract term, payment terms) and explains why | Policy, reference engine and tests done. HubSpot field definitions generated and checked in a simulator. The live HubSpot build has not been run |
+| [quote-approval-routing](quote-approval-routing/) | Decides who must approve a sales quote (discount, contract term, payment terms) and explains why | Policy, reference engine and tests done. 25 of 56 HubSpot properties created in the developer test account. The 10 rollups need the HubSpot UI, so the quote calculations, test quotes, comparison and workflow are not done |

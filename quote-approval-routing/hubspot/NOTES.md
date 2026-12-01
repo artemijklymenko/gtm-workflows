@@ -1,97 +1,81 @@
-# Notes: what HubSpot's documentation says (read 2026-11-30)
+# Notes: what HubSpot's API actually did
 
-These notes come from reading the docs only. Nothing here was tried against the sandbox, because the
-`HUBSPOT_TOKEN` secret was missing (see BUILD_LOG.md). Where the docs and the live API disagree, the API wins.
+Everything marked "Learned" was read from the developer test account (portal 000000000) on 2026-12-01. The source is
+named for each item: a run ID, and a file in `results/` or `discovery/`. Where the docs and the API disagree, the API wins.
+Items marked "Not verified" were not tried or not read.
 
-## Calculated properties through the properties API
+## Account
 
-Source: https://developers.hubspot.com/docs/api-reference/latest/crm/properties/guide
-and https://developers.hubspot.com/docs/api-reference/legacy/crm/properties/guide
+- Learned: `accountType` is `DEVELOPER_TEST`, data hosting `eu1`, company currency USD. The account-info reply has no hub or tier fields. (`discovery/account.json`, run 46661825118)
+- Learned: the account held 0 quotes, 0 line items, 0 deals and 0 products before the build. Quotes had 209 properties and line items 140, none custom. (`discovery/properties_summary.json`)
+- Learned: the 7 standard properties the mapping uses all exist: `hs_title`, `hs_currency` on quotes; `name`, `price`, `quantity`, `hs_discount_percentage`, `recurringbillingfrequency` on line items.
+- Learned: a quote created through the API without a currency has a blank `hs_currency` (run 46664544142). The seed step must set it.
 
-- Create with `POST /crm/properties/{version}/{objectType}`.
-- Required fields: `groupName`, `name`, `label`, `type`, `fieldType`.
-- A calculated property uses `fieldType: "calculation_equation"`, `type` of `number`, `bool`, `string` or `enumeration`, and the formula in `calculationFormula`.
-- Properties created through the API can only be edited through the API, not in the HubSpot UI.
-- API formula grammar (differs from the UI grammar):
-  - Properties are referenced by bare internal name, for example `price * quantity`. A bare name reads as a number. Wrap with `string(x)` for text and `bool(x)` for booleans.
-  - Literals: `'text'` or `"text"`, numbers with an optional decimal point, `true`, `false`.
-  - Operators: `+ - * /`, `< > <= >= = equals !=`, `and or not`. Everything except strings is case sensitive.
-  - Conditionals: `if ... then ... [elseif ... then ...]* [else ...] endif`.
-  - Functions listed: `max`, `min` (2 to 100 numbers), `is_present`, `contains`, `concatenate` (2 to 100 strings), `number_to_string`, `string_to_number`.
-  - `round` is NOT listed for the API grammar. The UI grammar lists `round_nearest`, `round_up`, `round_down`, `coalesce`, `is_known`. Whether the API accepts them is open.
-- Known community report (https://community.hubspot.com/t/error-creating-calculation-property-with-properties-api/73442): creating a calculation property that references other properties once returned a generic "There was a problem with the request." error. The suggested workaround was to create the property in the UI first and then set `calculationFormula` through the update endpoint.
-- Not documented: which objects accept calculation properties. Discovery must test quotes and line items.
+## Calculated properties
 
-## Calculation properties in the UI
+- Learned: quotes and line items both accept calculation properties. Create is `POST /crm/v3/properties/{object}` with `fieldType: calculation_equation`, `type`, `groupName` and `calculationFormula`. Created so far: 13 line item calculations and 6 quote calculations. (`state/properties.json`)
+- Learned: a calculation can read another calculation on the same object (`c_mul + 1` gave 15 for input 7). (run 46662368333)
+- Learned: HubSpot stores `=` as `equals` in the saved formula text. Sent `string(x) = 'a'`, stored `string(x) equals 'a'`. Both are accepted on input. (`results/create_properties.json`, run 46668171809)
+- Learned: the longest formula accepted so far is 692 characters (`nb_line_bad`). The longest generated formula, `nb_fix_messages` (1,343 characters), has not been tried: it waits for the rollups.
 
-Source: https://knowledge.hubspot.com/properties/create-calculation-properties
+### Formula grammar the API accepted
 
-- The UI grammar writes references as `[properties.name]` and conditionals as `if(cond, a, b)`.
-- Functions: `abs max min power sqrt round_down round_nearest round_up if ifs coalesce is_known concatenate contains lowercase uppercase starts_with string_length number_to_string string_to_number` and date and currency functions.
-- If any number property in a custom equation is empty, the result is empty, even with a constant in the formula. This matters: a blank input blanks the output. The design treats a blank `nb_required_approver` as deal desk.
-- Custom equations can only use properties of the same object. That is why line values must be rolled up onto the quote.
+- `if c then a else b`, with no `endif`. `if c then a elseif d then b else z`. (run 46663411433)
+- `if c then a endif` (no else) is accepted. A false condition gives blank. (run 46663411433)
+- Nested `if` in parentheses: `if a then (if b then 'x' else 'y') else 'z'`. Without parentheses it also parsed; the generator always uses them. (run 46663411433)
+- `=`, `equals`, `!=`, `<`, `<=`, `>`, `>=`, `and`, `or`, `not`. (rounds 2 to 4)
+- `round_nearest(x, 2)`, `round_down(x, 0)`, `max(a, b)`, `is_present`, `string()`, `bool()`. (rounds 1 to 4)
+- `(if is_present(x) then x else 0) + 1`. (run 46664138134)
+- `round_nearest(0 / 3, 2)` was read back as the text `0.00`; `round_nearest(7 / 3, 2)` as `2.33`. Property values come back as strings. (run 46663411433)
 
-## Rollup properties
+### Formula grammar the API refused
 
-- The UI article describes rollups (min, max, count, sum, average, earliest, latest) of associated records, with filters.
-- The properties API reference (create property) has no rollup field and no rollup note. No documented way to create a rollup through the API.
-- Plan: try the API in step 3. If it refuses, the rollups listed in `generated/property_definitions.json` (`kind: "rollup"`) must be created in the UI.
-- Design choice that helps: the formulas use only sum, min and max rollups with no filters. Line-level helper fields (for example `nb_line_term_lo`, which is 1000000 on one-time lines) make filters unnecessary.
+- `... else ... endif`. Exact text: `Unable to parse calculation formula in line 1 and column 45 (ParserException)`, the column on `endif`. (run 46662368333, `results/probe_results_run1.json`)
+- A bare reference to a text calculation: `if nb_rule_payment_terms = 'none' ...`. Exact text: `Sub-expression output type: String is not compatible with input type: BigDecimal`. Text must be read as `string(name)`. (run 46667609333)
 
-## Assumptions the generated formulas make (to verify with the live API)
+### Blank inputs (this decided the fail-closed design)
 
-Verify first: item 1 below. It decides whether the fail-closed behaviour holds at all.
+Assumption 1 was that a blank in a condition counts as false. It does not. (rounds 3 and 4)
 
-1. In a condition, a blank value counts as false (the `else` branch runs). The offline simulator assumes this. The notes above also say a blank number input can blank a whole equation. The two statements conflict until tested. If blanks do blank the result, wrap each input so a blank becomes an explicit value, and treat a blank Required approver (`nb_required_approver`) as deal desk in the workflow.
-2. The API grammar accepts `round_nearest(x, 2)`, `round_down(x, 0)` and `is_present(x)`. If not, rounding needs another form.
-3. Quotes and line items accept calculation properties.
-4. HubSpot's `round_nearest` rounds halves up. HubSpot works in floating point, so an exact half such as 10.005 may land on either side. The Python engine uses exact decimals.
+- A comparison with a blank gives blank, and an `if` with a blank condition gives blank. The else branch does not run.
+- `and` and `or` read left to right. `false and x` is false and `true or x` is true, whatever x is. A blank on the left gives blank. `true and blank` and `false or blank` give blank.
+- `not (blank comparison)`, `bool(blank)`, `string(blank) = 'a'` and arithmetic, `max` and rounding with a blank give blank.
+- `is_present(x)` is false for blank and true for 0.
+- `is_present(x)` on a select, text or checkbox property is false even when a value is set. Use `is_present(string(x))` and `is_present(bool(x))`.
+- Consequence, now in the generator: every comparison on a value that can be blank sits behind its own `is_present`, or the value is wrapped as `(if is_present(x) then x else 0)`. See CHANGELOG D2.
+- Not verified: how `elseif` conditions and `max` behave with a blank (the simulator assumes blank), and the blank-input answer of a quote calculation that reads a real rollup.
 
-## Probe plan, 2026-12-01 (written before step 2 runs)
+## Rollups
 
-What discover showed first (read from the sandbox, files in `discovery/`):
+- Learned: rollups cannot be created through the properties API. `fieldType: calculation_rollup` is refused with: `Invalid input JSON on line 1, column 91: Enum type must be one of: [calculation_equation, checkbox, phonenumber, number, textarea, booleancheckbox, file, text, date, html, select, radio]`. Three body shapes were tried; the error comes before any body field is read. (run 46662368333)
+- Learned: HubSpot's own rollups show `fieldType: calculation_rollup` on read, with no rollup settings in the reply. (`discovery/line_items_calculated_properties.json`)
+- So the 10 rollups must be made in the UI. The list is in `results/ROLLUPS_TO_CREATE_IN_UI.md`. The 21 quote calculations that read them are not created yet.
+- Not verified: whether the UI lets the internal name be set, and what a sum, min or max rollup gives for a quote with no lines (blank or 0). The generator copes with either.
 
-- The account is `DEVELOPER_TEST`, portal 000000000, data hosting eu1. The API does not report hubs or tiers. The only reply of that kind is `accountType`.
-- Quotes have 209 properties and line items have 140. Neither has custom properties. Neither has an `nb_` property or a `nb_approval` group.
-- HubSpot's own calculated properties exist on both objects (11 on quotes, 32 on line items). Their `calculationFormula` text shows grammar that the API itself uses: `if ... then ... elseif ... else ... endif`, `round_nearest(x, n)`, `round_up`, `is_present`, `min`, `equals`, `string(x)`, `bool(x)`. `round_down` and `max` are not used by any built-in formula.
-- Built-in rollups report `fieldType: calculation_rollup`. Their definitions show no rollup settings (no source object, no aggregation), so the create shape cannot be read from the API.
-- Standard properties used by the mapping all exist: `hs_title`, `hs_currency` on quotes; `name`, `price`, `quantity`, `hs_discount_percentage`, `recurringbillingfrequency` on line items.
-- The account has no quotes, line items, deals or products.
+## Property definitions
 
-What the probe will create (all names start with `nb_probe_`, all in group `nb_approval`):
+- Learned: a select needs `options` as `{label, value, displayOrder}` objects. A checkbox (`type: bool`, `fieldType: booleancheckbox`) was accepted with Yes and No options (`value` true and false). The generated JSON keeps plain strings; `step_create_properties.py` converts them.
+- Learned: the group is created with `POST /crm/v3/properties/{object}/groups`. A second create returns 409 `GROUP_EXISTS`.
+- Learned: archiving a property is `DELETE /crm/v3/properties/{object}/{name}`, 204.
+- Learned: updating a calculation formula with `PATCH` returns 200.
 
-- The group `nb_approval` on quotes and on line items.
-- Line items: three inputs (number, checkbox, select) and about 15 calculated properties, each testing one construct from the real formulas: arithmetic, `if`/`elseif`/`else`/`endif`, `round_nearest`, `round_down`, `is_present`, `bool()`, `string()` with `=`, a calculation that reads another calculation, a native property reference, and four blank-input cases.
-- Quotes: one number input and about 6 calculated properties (arithmetic, blank conditions, nested `if`, rounding).
-- Rollups: up to three create attempts with different request shapes. Only the error texts are kept if all fail. No other route is tried.
-- Records: two NB-TEST quotes and two NB-TEST line items (one blank input, one set), to read back how a blank input behaves in a condition. This is assumption 1 below.
-- At the end every `nb_probe_*` property that the run created is archived. NB-TEST probe records stay and are counted in the report.
+## Records
 
-Why: 56 properties are about to be created. A grammar or shape error found now costs one probe, not a half-built schema.
+- Learned: a quote can be created through the API with `hs_title` and `hs_expiration_date` (value `2027-12-31`). A line item can be created with `name`, `price`, `quantity` and custom inputs, with no association. (rounds 3 and 4)
+- Learned: a calculated property is filled in on a record created after the property exists, within seconds. A record that existed before the property was created was not recalculated within 60 seconds (run 46663411433, blank line item). Create the records after the properties.
+- Not verified: how long a rollup takes to fill, because none exists.
 
-## Probe plan, round 2, 2026-12-01 (written before the second probe run)
+## Rounding
 
-Round 1 (run 46662368333, `results/probe_results_run1.json`) showed three things:
+- Not verified: how HubSpot rounds an exact half such as 10.005. No half case was run.
 
-- Every `if` formula with an `else` failed with `Unable to parse calculation formula ... (ParserException)`. The column in each error points at the final `endif`. HubSpot's own formulas end an `if ... else ...` without `endif`. Only an `if` with no `else` ends with `endif` (for example `hs_is_parent`).
-- The `fieldType` enum refuses `calculation_rollup`. No request body can get past that check.
-- Arithmetic, `round_nearest`, `round_down`, `max`, a calculation that reads another calculation, a checkbox with options and a select with options were accepted.
+## Where the docs were wrong or silent
 
-Round 2 creates new probes (names `nb_probe_v2_*`, because the round 1 names were archived) to test:
+- The docs list only `max`, `min`, `is_present`, `contains`, `concatenate`, `number_to_string`, `string_to_number` for the API grammar. The API also accepted `round_nearest`, `round_down`, `string()`, `bool()`, `equals`, `not` and `elseif`.
+- The docs show `if ... endif` for every `if`. The API accepts `endif` only on an `if` with no `else`.
+- The docs do not say which objects accept calculations. Quotes and line items do.
+- The docs do not mention rollups in the properties API. The API refuses them.
 
-- the `if` forms without `endif`: plain, `elseif` chain, nested with parentheses, nested without parentheses, and one `if` with no `else` and `endif`;
-- `=` and `equals` on text;
-- the blank-input cases that round 1 could not reach: `>`, `<`, `and`, `or`, `=`, `!=`, `is_present`, and the wrapper `(if is_present(x) then x else 0) + 1`;
-- the same cases with the value 0, to show 0 and blank apart.
+## Probe history
 
-Records: three NB-TEST probe quotes and three NB-TEST probe line items (blank, 7, 0). The two records from round 1 are reused and updated. No rollup attempts are repeated.
-
-## Probe plan, round 3, 2026-12-01 (written before the third probe run)
-
-Round 2 (run 46663411433, `results/probe_results_run2.json`) showed that every `if` form without `endif` parses, with `=` and `equals`, nested `if` with and without parentheses, `!=`, `and`, `or`, `not`, and the wrapper `(if is_present(x) then x else 0) + 1`. It also gave a first blank reading: on the blank quote, `if x > 5 then 'big' else 'else_branch'` returned null, and `if not is_present(x) then 'blank' else 'set'` returned `blank`. The blank line item was never recalculated, so line items have no blank reading yet.
-
-Round 3 creates new probes (`nb_probe_v3_*`) and two new NB-TEST probe quotes and line items (blank and 7), created after the properties exist so that HubSpot calculates them on create. It tests, with a blank input: a bare comparison, a comparison behind an `is_present` guard (both operand orders), `or` and `and` with a blank side, and the wrapper forms. Why: the fail-closed design in the generated formulas relies on `not is_present(x) or x <= 0` giving a true result for a blank x. If a blank in any comparison blanks the whole result, the guards would need a different form.
-
-## Probe plan, round 4, 2026-12-01 (written before the fourth probe run)
-
-Round 3 (run 46664138134, `results/probe_results_run3.json`) settled blank numbers. See BUILD_LOG.md. The line formulas also read text (`string(nb_line_kind)`, `string(recurringbillingfrequency)`) and a checkbox (`bool(nb_auto_renew)`), and no round has read a blank one. Round 4 creates `nb_probe_v4_*` properties and three line items (blank, all set, one_time with the checkbox false) and one quote, created after the properties exist. It reads `string()`, `bool()` and `is_present()` on blank inputs, `not` on a blank comparison, `true and blank`, and `hs_currency` on a quote created without a currency. No grammar or rollup attempts are repeated.
+Four probe rounds, each in its own file under `results/`: `probe_results_run1.json` to `probe_results_run4.json`. All `nb_probe_*` properties were archived. The NB-TEST probe records stay (no deletes allowed).
