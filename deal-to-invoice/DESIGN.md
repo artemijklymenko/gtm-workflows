@@ -202,6 +202,14 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 5. Monitor thresholds and the reconciliation grace period.
 6. Whether finance can honor idempotency keys. The whole duplicate defense depends on it, with reconciliation as the fallback.
 7. Who owns each fix-queue role and the target fix times.
+8. The manual baseline (median 6 days, sigma 0.6, 15 percent long tail). It is a placeholder to be replaced by a measured lag.
+9. Whether the deal-amount check blocks or only warns, and its tolerance (1 percent here, mode `warn`). The shared data ties the quote's annual recurring value to the deal amount closely but not exactly (largest gap 1.33 percent), and a real CRM may not tie them at all.
+10. What happens to a closed-won deal with no accepted quote. Here it fails the gate and waits for sales ops. No correction path is built.
+11. Whether the real finance API can look up an invoice by idempotency key, and for how long it keeps keys. The sender relies on both: after any ambiguous result and before the first send it lists invoices filtered by key, and the stand-in supports that filter. If the real API cannot filter by key, the lookup rule needs another route, such as a search on the deal and period, and the duplicate defense changes. If keys expire, a key must stay valid for the whole retry window: with the settings in `config.yaml` that is up to 5.6 days from the first attempt to the last possible redrive (an upper bound computed from the retry limit, the backoff and the redrive limit). A key that expires inside that window turns a replay into a new invoice. The stand-in never expires keys.
+12. What a re-quote or an edit after ready should do. Here it stops and waits for a person. The credit note path that would amend an invoice is not built.
+13. Whether a stub period below some length should be merged into the next period, and the length. There is no rule today: a first period can be one day long (the worked example in `reports/READINESS.md`), and that stub exists because proration is on (decision 2).
+
+The README lists the same 13 decisions. Items 1 to 7 are shorter here. Where they differ, the README has the longer wording.
 
 ## Amendments
 

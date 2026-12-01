@@ -154,3 +154,8 @@ A separate reviewer that had not seen the build being made found the evidence we
 - Before: entry 13 of this log says that `run.py` takes about 40 seconds. That was the figure at that entry and is kept as history. The README gave no run time. The README also still said that this folder is not in the repo's CI file, which stopped being true when the integration branch added a job for it.
 - Change: the README gives measured ranges: `run.py` 75 seconds to 2 minutes 16 seconds, the tests 2 minutes 55 seconds to 4.5 minutes, on shared machines (75 seconds and 2 minutes 55 seconds from one run on the integration branch, 2 minutes 16 seconds and 3.5 to 4.5 minutes from another run on a different machine). The CI note now says the job exists. The test that required the old CI sentence now requires the new one.
 - Tests: 474 before, 474 after.
+
+## 28. DESIGN.md lists all 13 open decisions
+- Before: DESIGN.md section 12 listed 7 open decisions and the README listed 13.
+- Change: items 8 to 13 are copied into DESIGN.md section 12 with the README's wording, and a line says that items 1 to 7 are shorter in DESIGN.md.
+- Tests: 474 before, 474 after (not re-run for this entry alone).
