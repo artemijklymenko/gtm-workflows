@@ -181,3 +181,12 @@ Suspected, not proven (open points, none can be settled offline):
 5. `elseif` with a blank condition and `max` with a blank argument were never probed (already listed in NOTES.md). The formulas do not rely on either: every `elseif` condition and every `max` argument is non-blank by construction.
 6. Rollups. The rollup of a quote with no lines (blank or 0), and whether the UI offers a calculated line item property as a rollup source, are not known. The formulas cope with blank and 0.
 7. Exact-half rounding: `round_nearest` works in floating point in HubSpot. Compare reports a one-cent difference as a mismatch, on purpose. No seeded case sits on an exact half.
+
+## Live build, step 1: discover with rollup check (2026-12-01)
+
+- Changed: `step_discover.py` now reads each of the 10 `nb_ru_*` properties (v3 detail and the legacy v2 `named` read), saves `discovery/rollups.json`, and stops if one is missing.
+- Run 46681458420: SUCCESS. `rollups expected: 10 found: 10 missing: []`. Each rollup: `type` number, `fieldType` `calculation_rollup`, `calculated` true, group `nb_approval`, `numberDisplayHint` `unformatted`, `readOnlyValue` true (v2). Names are exactly the ones in `ROLLUPS_TO_CREATE_IN_UI.md`. The `differs_from_expected=['fieldType']` log text is only the generated JSON saying `number` for a rollup; it is not a fault.
+- The log line `unexpected nb_ru or custom rollup names: ['nb_rule_payment_terms']` is a false alarm of the check: that name is a quote calculation that starts with `nb_ru`.
+- What the API does NOT show: aggregation (sum, max, min), source object, source property, conditions. Neither the v3 nor the v2 read returns any rollup settings. So the sources picked by label in the UI cannot be confirmed from the definition. They can only be confirmed from values, in compare.
+- Meaning of the red outline in the UI: not learned here. The API shows nothing that differs between the 10 rollups (identical key sets, no error field).
+- Next: `create_properties`.
