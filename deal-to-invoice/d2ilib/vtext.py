@@ -45,6 +45,10 @@ def validation_md(cfg, g, r):
         "Only the oracle tests, a second calculation written apart from the builder, catch that (`tests/test_reconcile_monitor.py` pins the case). "
         "Reconciliation was not switched to take its totals from the oracle: the oracle gives exact fractions, not the cent amounts per invoice that finance holds, "
         "so comparing with it would need a tolerance that this check refuses.",
+        "- Two different checks, with and without a tolerance. Reconciliation compares finance with the builder's own cent amounts, invoice by invoice, so two cent amounts must agree exactly and a cent is a finding. "
+        "The chaos test (`tests/test_chaos.py`) compares the total net of each invoiced deal in finance with the oracle's total, which is in exact fractions. "
+        "It allows half a cent per quote line, because the builder rounds each line to the cent and the sum of rounded lines can differ from the exact total by up to half a cent per line. "
+        "The tolerance belongs to that second check only. It cannot hide a cent error in reconciliation, which has none.",
         "- Reconciliation compares net, VAT, gross, VAT rate, currency, customer, legal entity, VAT ID, period dates, payment terms, the invoice date of later periods and the due date, "
         "and treats a void or cancelled invoice as missing. It does not compare invoice lines, the PO number or the billing contact. A change in those passes.",
         "- The finance errors are injected by the same build, one per invoice, with two overlapping patterns. Real errors are less tidy and more varied.",
