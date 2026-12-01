@@ -288,3 +288,11 @@ def test_the_counts_add_up(seeded):
         numbers[key] = int(text.split(f"- {key}: ")[1].split("\n")[0])
     assert sum(numbers.values()) == 44
     assert list(numbers.values()) == [41, 1, 1, 1, 0]
+
+
+def test_the_rounding_probe_values_are_written_as_text(seeded):
+    fake, tmp_path = seeded
+    run(fake)
+    text = report(tmp_path)
+    assert "## Rounding probe" in text
+    assert "rounding-probe-exact-half: nb_annual_list" in text and "nb_effective_discount_pct 10.01" in text

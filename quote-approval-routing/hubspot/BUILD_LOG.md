@@ -244,3 +244,7 @@ Suspected, not proven (open points, none can be settled offline):
 ## Live build, step 5: seed the rounding probe (2026-12-01)
 
 - Run 46685274210: SUCCESS. 1 quote and 2 lines created for `rounding-probe-exact-half`, 2 associations, all other cases found in state with 0 creates. Next: compare.
+
+## Live build, step 5: compare with the rounding probe (2026-12-01)
+
+- Run 46685462953: SUCCESS. `results/COMPARE.md`: PASS, 44 of 44 matched, 0 mismatched, 0 not calculated, 1,325 values matched. The rounding probe quote came back `approval_required` with approver `sales_manager`, the same as the engine. A discount of 10.00 would have given `auto_approved`, so HubSpot did not round the half down. The exact returned discount text was not in the report, so compare now writes it for the probe case (small change, own commit) and runs once more, read only.

@@ -142,6 +142,9 @@ def judge_case(case, entry, data, expectation, quote_ok, line_names, tolerance):
         for name in QUOTE_VALUES:
             checks.append(("quote", name, data["quote"].get(name), quote_exp[name]))
         result["actual"] = {name: data["quote"].get(name) for name in ("nb_route_outcome", "nb_required_approver")}
+        if case["category"] == "rounding_probe":          # keep the raw text HubSpot returned, for the report
+            result["probe_values"] = {name: data["quote"].get(name) for name in
+                                      ("nb_annual_list", "nb_annual_net", "nb_effective_discount_pct")}
         result["expected"] = {name: quote_exp[name]["simulator"] for name in ("nb_route_outcome", "nb_required_approver")}
     for position, (raw, wanted, written) in enumerate(zip(data["lines"], line_exp, line_written), start=1):
         label = f"line {written['name'].split(' / ', 1)[-1]}"          # "line L1 Platform"
@@ -200,6 +203,11 @@ def write_report(mode, mode_note, results, global_problems, rounds, tolerance, t
         lines.append(f"| {r['id']} | {r['category']} | {e.get('nb_route_outcome', '-')} | {a.get('nb_route_outcome') or '-'} | "
                      f"{e.get('nb_required_approver', '-')} | {a.get('nb_required_approver') or '-'} | "
                      f"{r['matched']} of {r['checked']} | {r['status'].replace('_', ' ')} |")
+    probes = [r for r in results if r.get("probe_values")]
+    if probes:
+        lines += ["", "## Rounding probe (what HubSpot returned, as text)", ""]
+        for r in probes:
+            lines.append(f"- {r['id']}: " + ", ".join(f"{k} {v}" for k, v in r["probe_values"].items()))
     lines += ["", "## Mismatches", ""]
     items = [(r["id"], m) for r in results for m in r["mismatches"]]
     lines += [f"- {case}, {m['object']}, {m['property']}: expected {shown(m['expected'])}; actual {m['actual']!r}" for case, m in items] or ["None."]
