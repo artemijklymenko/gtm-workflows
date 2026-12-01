@@ -63,3 +63,47 @@ def test_every_tied_signal_is_counted_once_and_every_block_has_a_blocker(review_
     assert sum(fate.values()) == len(tied)
     assert sum(blockers.values()) == fate["suppression: recently_alerted"]
     assert "no earlier alert found" not in blockers
+
+
+# ---- fix 4: what sits behind the volume headline
+
+@pytest.fixture(scope="session")
+def volume_extras(cfg, full_run):
+    from routing import volume
+    return volume.stage_table(full_run["result"], full_run["ctx"], cfg), volume.extras(full_run["result"], full_run["ctx"], cfg)
+
+
+def test_the_pre_cap_maximum_is_reported_next_to_the_capped_one(cfg, volume_extras):
+    table, x = volume_extras
+    rows = {r["stage"]: r for r in table["rows"]}
+    assert x["pre_cap_max_receiver"] >= rows["instant"]["max"]
+    assert rows["instant"]["max"] <= cfg["routing"]["daily_cap"]            # holds by construction
+    assert x["pre_cap_rep_days_over_cap"] >= 0
+
+
+def test_weekdays_and_weekends_add_up_to_the_stage_totals(volume_extras):
+    table, x = volume_extras
+    for w, r in zip(x["weekday_rows"], table["rows"]):
+        assert w["weekday"] + w["weekend"] == r["total"]
+    assert x["weekdays"] + x["weekend_days"] == x["days"] == 365
+    assert x["weekday_rows"][0]["mean_weekday_equivalent"] > x["weekday_rows"][0]["mean_calendar"]
+
+
+def test_the_stage_shares_of_the_reduction_add_up(volume_extras):
+    _, x = volume_extras
+    red = x["reduction"]
+    assert sum(red["removed"].values()) == red["from_all"]
+    assert red["from_matched"] == red["removed"]["dedupe"] + red["removed"]["suppression"] + red["removed"]["scoring"] + red["removed"]["routing"]
+
+
+def test_the_busiest_rep_day_is_a_burst(volume_extras):
+    table, x = volume_extras
+    assert x["busiest"]["items"] == table["rows"][0]["max"]
+    assert x["busiest"]["largest_group"] >= x["burst"]["min"]
+    assert x["busiest"]["after_dedupe"] < x["busiest"]["items"]
+
+
+def test_the_per_rep_table_covers_every_alert(full_run, volume_extras):
+    _, x = volume_extras
+    assert sum(r["alerts"] for r in x["per_rep"]) == len(full_run["result"]["alerts"])
+    assert sum(r["owned_alerts"] for r in x["per_rep"]) == len(full_run["result"]["alerts"])

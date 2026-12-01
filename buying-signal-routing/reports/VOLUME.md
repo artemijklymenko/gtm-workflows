@@ -17,7 +17,7 @@ A day is a calendar day. 8 account executives and 365 days make 2,920 rep-days. 
 | After the cap: individual alerts | 1,246 | 0.427 | 2 | 3 | 0.0% | 34.4% |
 | After the cap: digest items | 10 | 0.003 | 0 | 2 | 0.0% | 0.3% |
 
-'Matched' is what reps would get today if every signal that can be tied to an account became an alert. It excludes rows that failed intake and rows that were queued or unmatched.
+'Matched' is what reps would get today if every signal that can be tied to an account became an alert. That is an assumption about the old process, not a measurement: nothing here says what reps get today or whether it is too many. It excludes rows that failed intake and rows that were queued or unmatched.
 
 ![Items per rep per day by stage](charts/volume_by_stage.png)
 
@@ -35,6 +35,67 @@ A day is a calendar day. 8 account executives and 365 days make 2,920 rep-days. 
 | routing | 1,256 | 0 | 0.0% | none |
 
 Reasons in plain words: `ambiguous` is queued for a person; `no_account` is a company that is not an account; `duplicate_cross_source` and `duplicate_same_feed` are the same event again; `open_deal` and `existing_customer` mean a rep already has the account; `recently_alerted` means the account was alerted in the last 14 days; `below_threshold` means the score is under 50.
+
+## The maximum before the cap, and the cap
+
+| Measure | Maximum items on one rep-day |
+|---|---|
+| Alerts decided, by account owner, before routing | 5 |
+| Alerts decided, by receiving rep, before the cap | 5 |
+| After the cap: individual alerts (cap 3) | 3 |
+
+The 3 after the cap is the cap value, so it holds by construction. The number that carries information is the maximum before the cap, 5. 9 rep-days have more than 3 alerts decided. The cap almost never binds.
+
+## Where the busiest rep-day comes from
+
+The busiest rep-day before any stage has 29 items (R09, 2026-11-13). 20 of them are the same type (`web_visit`) on one account, one burst. The generator plants bursts of website visits on one account in one day (`DESIGN.md` section 4). After dedupe that rep-day has 8 items, and the highest rep-day after dedupe is 11. Before the cap the highest is 5.
+
+20 account-days have 10 or more signals of one type on one account. They hold 397 of the matched items (4.7%), and dedupe keeps one of each. The mean at the matched stage is 2.899 with them and 2.770 if each counted once. So the maximum of 29 comes from a burst, not from steady volume, and the mean is affected a little.
+
+## Per rep
+
+Accounts owned, matched items on the owner's accounts, and alerts received. After the cap, an alert belongs to the rep who received it.
+
+| Rep | Accounts owned | Matched items | Alerts on own accounts | Alerts received | Mean alerts received per day | Most alerts on one day | Days at or over the cap |
+|---|---|---|---|---|---|---|---|
+| R04 | 67 | 943 | 110 | 116 | 0.318 | 4 | 2 |
+| R05 | 82 | 1,174 | 158 | 167 | 0.458 | 3 | 2 |
+| R06 | 63 | 879 | 140 | 109 | 0.299 | 4 | 4 |
+| R07 | 91 | 1,296 | 203 | 220 | 0.603 | 5 | 8 |
+| R08 | 63 | 965 | 105 | 107 | 0.293 | 2 | 0 |
+| R09 | 55 | 781 | 105 | 98 | 0.268 | 3 | 2 |
+| R10 | 90 | 1,181 | 236 | 239 | 0.655 | 4 | 12 |
+| R11 | 89 | 1,247 | 199 | 200 | 0.548 | 4 | 6 |
+
+Alerts are uneven across reps. Received: 239 for the busiest and 98 for the quietest. On own accounts: 236 and 105. The cap works per rep, so a mean over all reps hides the busiest one.
+
+## Weekdays and weekends
+
+Signals arrive on every day of the week, and the means above are taken over 365 calendar days. 261 of them are weekdays and 104 are weekend days. The last column counts every item against weekdays only, as if weekend items waited for Monday.
+
+| Stage | Items arriving on a weekday | Items arriving on a Saturday or Sunday | Weekend share | Mean per rep-day, calendar days | Mean per rep-day, weekday-equivalent |
+|---|---|---|---|---|---|
+| Matched to an account (what reps get today) | 6,073 | 2,393 | 28.3% | 2.899 | 4.055 |
+| After dedupe | 5,337 | 2,132 | 28.5% | 2.558 | 3.577 |
+| After suppression | 1,486 | 615 | 29.3% | 0.720 | 1.006 |
+| After scoring (alert decided) | 883 | 373 | 29.7% | 0.430 | 0.602 |
+
+If alerts that arrive on a weekend wait for Monday, the most on one rep-day is 7 and 28 of 2,088 rep-weekdays are above 3. Weekend handling is not designed. It is an open decision.
+
+## Which stage does the work
+
+Shares of the reduction from all 9,657 rows to 1,256 alerts, and from the matched items to alerts.
+
+| Stage | Removed | Share of the reduction from all rows | Share of the reduction from matched items |
+|---|---|---|---|
+| intake | 204 | 2.4% | not in this count |
+| matching | 987 | 11.7% | not in this count |
+| dedupe | 997 | 11.9% | 13.8% |
+| suppression | 5,368 | 63.9% | 74.5% |
+| scoring | 845 | 10.1% | 11.7% |
+| routing | 0 | 0.0% | 0.0% |
+
+Suppression does the work: 74.5% of the reduction from matched items to alerts. Most of it is account state (an open deal or a customer), not anything about the signal. The cap removes nothing and moves 10 of 1,256 alerts into a digest. The cap almost never binds.
 
 ## The cap at several values
 

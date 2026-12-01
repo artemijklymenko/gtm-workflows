@@ -38,6 +38,7 @@ def main(quiet=False):
     crm.write_outputs(result, ctx, cfg, HERE / "out")
     bt = backtest.run_backtest(result, ctx, cfg)
     vol = volume.stage_table(result, ctx, cfg)
+    vol["extras"] = volume.extras(result, ctx, cfg)
     caps = volume.cap_sensitivity(ctx, raw, cfg)
     new, cmp = whatif.run_change(ctx, raw, cfg, result, WHATIF_PATH, WHATIF_VALUE)
     w = {"description": f"web_visit type points {cfg['scoring']['type_points']['web_visit']} to {WHATIF_VALUE} (`scoring.type_points.web_visit`)", "cmp": cmp,

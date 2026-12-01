@@ -159,9 +159,10 @@ def volume_report(R):
            f"A day is a calendar day. {t['reps']} account executives and {t['days']} days make {num(t['rep_days'])} rep-days. Zeros are counted. Before routing, an item belongs to the account owner on record. After the cap, it belongs to the rep who received it. The cap is {cap} individual alerts per rep per day, an assumption.", "",
            table(["Stage", "Items", "Mean per rep-day", "95th percentile", "Maximum", f"Rep-days above {cap}", "Rep-days with at least 1"],
                  [[r["label"], num(r["total"]), f"{r['mean']:.3f}", r["p95"], r["max"], pct(r["share_over_cap"]), pct(r["share_any"])] for r in t["rows"]]), "",
-           "'Matched' is what reps would get today if every signal that can be tied to an account became an alert. It excludes rows that failed intake and rows that were queued or unmatched.", "",
+           "'Matched' is what reps would get today if every signal that can be tied to an account became an alert. That is an assumption about the old process, not a measurement: nothing here says what reps get today or whether it is too many. It excludes rows that failed intake and rows that were queued or unmatched.", "",
            "![Items per rep per day by stage](charts/volume_by_stage.png)", "", "![Share of rep-days by number of items](charts/rep_day_distribution.png)", "",
            "## How much each stage removed, and why", ""]
+    X = R["volume"]["extras"]
     rows = []
     for r in R["result"]["stages"]["rows"]:
         removed = sum(r["removed"].values())
@@ -169,6 +170,7 @@ def volume_report(R):
     out += [table(["Stage", "In", "Removed", "Share of what came in", "Reasons"], rows), "",
             "Reasons in plain words: `ambiguous` is queued for a person; `no_account` is a company that is not an account; `duplicate_cross_source` and `duplicate_same_feed` are the same event again; `open_deal` and `existing_customer` mean a rep already has the account; `recently_alerted` means the account was alerted in the last "
             f"{cfg['suppression']['recently_alerted_days']} days; `below_threshold` means the score is under {cfg['scoring']['alert_threshold']}.", "",
+            *volume_extras(R, X),
             "## The cap at several values", "",
             "The same replay at each cap. Alerts do not change with the cap, only how they are delivered.", "",
             table(["Cap per rep per day", "Alerts", "Individual", "Digest items", "Share in the digest", "Rep-days that overflow", "Share of rep-days"],
@@ -176,3 +178,38 @@ def volume_report(R):
             "![Digest share by cap](charts/cap_sensitivity.png)", "",
             f"At the current cap of {cap}, {num(cur['rep_days_over'])} rep-days overflow ({pct(cur['share_rep_days_over'], 2)} of {num(t['rep_days'])}) and {num(cur['digest'])} alerts go to the digest. The data cannot say how many alerts a person can take in a day, so the cap stays an assumption.", ""]
     return "\n".join(out)
+
+
+def volume_extras(R, X):
+    """Sections that say what sits behind the headline volume numbers. Every number comes from `volume.extras`."""
+    t, cap = R["volume"], R["volume"]["cap"]
+    rows_by = {r["stage"]: r for r in t["rows"]}
+    matched, deduped, instant = rows_by["matched"], rows_by["deduped"], rows_by["instant"]
+    b, bz = X["burst"], X["busiest"]
+    red = X["reduction"]
+    out = ["## The maximum before the cap, and the cap", "",
+           table(["Measure", "Maximum items on one rep-day"],
+                 [["Alerts decided, by account owner, before routing", X["pre_cap_max_owner"]],
+                  ["Alerts decided, by receiving rep, before the cap", X["pre_cap_max_receiver"]],
+                  [f"After the cap: individual alerts (cap {cap})", instant["max"]]]), "",
+           f"The {instant['max']} after the cap is the cap value, so it holds by construction. The number that carries information is the maximum before the cap, {X['pre_cap_max_receiver']}. {num(X['pre_cap_rep_days_over_cap'])} rep-days have more than {cap} alerts decided. The cap almost never binds.", "",
+           "## Where the busiest rep-day comes from", "",
+           f"The busiest rep-day before any stage has {matched['max']} items ({bz['rep']}, {bz['day'].isoformat()}). {bz['largest_group']} of them are the same type (`{bz['largest_type']}`) on one account, one burst. The generator plants bursts of website visits on one account in one day (`DESIGN.md` section 4). After dedupe that rep-day has {bz['after_dedupe']} items, and the highest rep-day after dedupe is {deduped['max']}. Before the cap the highest is {X['pre_cap_max_receiver']}.", "",
+           f"{num(b['groups'])} account-days have {b['min']} or more signals of one type on one account. They hold {num(b['items'])} of the matched items ({pct(b['share'])}), and dedupe keeps one of each. The mean at the matched stage is {b['mean_with']:.3f} with them and {b['mean_without']:.3f} if each counted once. So the maximum of {matched['max']} comes from a burst, not from steady volume, and the mean is affected a little.", "",
+           "## Per rep", "",
+           "Accounts owned, matched items on the owner's accounts, and alerts received. After the cap, an alert belongs to the rep who received it.", "",
+           table(["Rep", "Accounts owned", "Matched items", "Alerts on own accounts", "Alerts received", "Mean alerts received per day", "Most alerts on one day", "Days at or over the cap"],
+                 [[r["rep"], r["accounts"], num(r["matched"]), num(r["owned_alerts"]), num(r["alerts"]), f"{r['mean']:.3f}", r["max"], r["days_at_cap"]] for r in X["per_rep"]]), "",
+           f"Alerts are uneven across reps. Received: {num(max(r['alerts'] for r in X['per_rep']))} for the busiest and {num(min(r['alerts'] for r in X['per_rep']))} for the quietest. On own accounts: {num(max(r['owned_alerts'] for r in X['per_rep']))} and {num(min(r['owned_alerts'] for r in X['per_rep']))}. The cap works per rep, so a mean over all reps hides the busiest one.", "",
+           "## Weekdays and weekends", "",
+           f"Signals arrive on every day of the week, and the means above are taken over {t['days']} calendar days. {X['weekdays']} of them are weekdays and {X['weekend_days']} are weekend days. The last column counts every item against weekdays only, as if weekend items waited for Monday.", "",
+           table(["Stage", "Items arriving on a weekday", "Items arriving on a Saturday or Sunday", "Weekend share", "Mean per rep-day, calendar days", "Mean per rep-day, weekday-equivalent"],
+                 [[r["label"], num(r["weekday"]), num(r["weekend"]), pct(r["share_weekend"]), f"{r['mean_calendar']:.3f}", f"{r['mean_weekday_equivalent']:.3f}"] for r in X["weekday_rows"]]), "",
+           f"If alerts that arrive on a weekend wait for Monday, the most on one rep-day is {X['rolled_max']} and {num(X['rolled_over_cap'])} of {num(X['rolled_rep_days'])} rep-weekdays are above {cap}. Weekend handling is not designed. It is an open decision.", "",
+           "## Which stage does the work", "",
+           f"Shares of the reduction from all {num(R['result']['stages']['total_in'])} rows to {num(red['alerts'])} alerts, and from the matched items to alerts.", "",
+           table(["Stage", "Removed", "Share of the reduction from all rows", "Share of the reduction from matched items"],
+                 [[s, num(red["removed"][s]), pct(red["removed"][s] / red["from_all"]), pct(red["removed"][s] / red["from_matched"]) if s in ("dedupe", "suppression", "scoring", "routing") else "not in this count"]
+                  for s in ("intake", "matching", "dedupe", "suppression", "scoring", "routing")]), "",
+           f"Suppression does the work: {pct(red['removed']['suppression'] / red['from_matched'])} of the reduction from matched items to alerts. Most of it is account state (an open deal or a customer), not anything about the signal. The cap removes nothing and moves {num(red['digest'])} of {num(red['alerts'])} alerts into a digest. The cap almost never binds.", ""]
+    return out

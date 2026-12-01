@@ -12,9 +12,10 @@ The design is in [DESIGN.md](DESIGN.md), written before the code. Changes after 
 
 ## What it found on the synthetic data
 
-- **Volume.** Of 9,657 signal rows, 1,256 become alerts. Per rep per day (8 account executives, 365 days), the mean falls from 2.899 items (every signal tied to an account) to 0.430, and the busiest rep-day from 29 items to 3. On 31.7% of rep-days a rep would get more than 3 items today. After the rules, none gets more than 3 individual alerts.
-- **Where the volume goes.** Intake rejects 204 rows. Matching sets aside 987 (548 queued for a person, 439 not accounts). Dedupe removes 997. Suppression removes 5,368, mostly because the account already has an open deal (3,454) or is a customer (962). Scoring removes 845.
-- **The cap barely binds.** At 3 alerts per rep per day, 10 alerts go to a digest on 9 rep-days. At 1, 251 do. The data cannot say how many alerts a person can take in a day, so the cap is an assumption.
+- **Volume.** Of 9,657 signal rows, 1,256 become alerts. Per rep per day (8 account executives, 365 days), the mean falls from 2.899 items to 0.430. The 2.899 is an assumption about the old process: it treats every signal tied to an account as an alert, and nothing here measures what reps get today or whether it is too many. The busiest rep-day falls from 29 items to 5 before the cap and to 3 after it. The 3 is the cap value, so it holds by construction. The 29 includes one burst of 20 website visits on one account in one day, and dedupe alone takes the maximum to 11. On 31.7% of rep-days a rep would get more than 3 items under that assumed baseline.
+- **Where the volume goes.** Intake rejects 204 rows. Matching sets aside 987 (548 queued for a person, 439 not accounts). Dedupe removes 997. Suppression removes 5,368, mostly because the account already has an open deal (3,454) or is a customer (962). Scoring removes 845. Suppression does the work: 74.5% of the reduction from matched items to alerts, and 63.9% of the reduction from all rows.
+- **Uneven, and a weekend effect.** Alerts are uneven across reps: 239 received by the busiest and 98 by the quietest. 373 of 1,256 alerts (29.7%) arrive on a Saturday or Sunday, and the means above are taken over 365 calendar days. Counted over weekdays only, the mean is 0.602 alerts per rep-day (4.055 for the assumed baseline). If weekend alerts waited for Monday, the most on one rep-day would be 7 and 28 of 2,088 rep-weekdays would be above 3.
+- **The cap almost never binds.** At 3 alerts per rep per day, 10 alerts go to a digest on 9 rep-days. At 1, 251 do. The data cannot say how many alerts a person can take in a day, so the cap is an assumption.
 - **The backtest recovers what was planted, and shows little else.** Of 997 alerts with a full 60-day window, 427 (42.8%) were followed by a new-business deal, against 33.9% for comparable accounts that were not alerted (lift 1.26). Only the answer file knows which alerts sit on a signal that the generator placed before a real deal. Call them tied alerts. 141 alerts are tied, and all 141 opened a deal, by construction: the longest lead is 40 days and the outcome window is 60. The other 856 alerts opened a deal in 286 cases (33.4%), against 32.5% for comparable accounts. That is a lift of 1.03, and chance gives that many or more in 0.2799 of the shuffles. So the whole-rule lift of 1.26 restates the share of planted signals among the alerts. It is a setting of the generator and not a finding. The same holds for `new_hire` (1.70) and `job_advert` (1.59): without their tied alerts the lifts are 0.87 and 1.13.
 - **What the backtest does show is narrower.** The measuring code recovers a planted effect. It ranks the planted types in the planted order (`new_hire`, `job_advert`, `partner_post`), and it finds no effect in the noise types. It does not show that the alert rule picks better accounts than the rest.
 - **The scoring threshold adds nothing measurable.** Account-days that cleared suppression and scored at or above the threshold opened a new deal 427 of 997 times (42.8%). Account-days that cleared suppression and scored below it, and so were not alerted, opened one 291 of 668 times (43.6%). On this data the scoring step shows no gain over alerting on everything that clears suppression.
@@ -103,7 +104,7 @@ The cap is not the step to cut. It binds on 9 rep-days and costs almost nothing.
 ## What was cut
 
 - A real CRM, chat tool or email, and any AI model. The CRM is CSV files and the alert text is a template.
-- Working hours and time zones. A day is a calendar day, and signals arrive on every day of the week.
+- Working hours, time zones and weekend handling. A day is a calendar day, and signals arrive on every day of the week. 29.7% of alerts arrive on a weekend and go out at once. Weekend handling is not designed.
 - Ranking alerts inside a day. The cap takes alerts in arrival order, so an early weak alert can use a slot that a later strong one would need.
 - Letting a stronger new signal through the 14-day "recently alerted" window.
 - A person's workflow for the ambiguous queue, and creating accounts from companies that are not accounts.
@@ -126,6 +127,7 @@ None of these is confirmed. The current values are in `config.yaml`.
 7. Fallback when the owner is away: covering AE with the fewest alerts that day, then the manager.
 8. Digest delivery at 08:00 on the next weekday, and response expiry after 72 hours.
 9. The source of the do-not-contact list and the leave calendar. Both are invented inputs here.
+10. Weekend handling: whether an alert that arrives on a Saturday or Sunday goes out at once (now), waits for Monday or goes into a digest, and whether the volume baseline counts weekdays only.
 
 ## How it is tested
 

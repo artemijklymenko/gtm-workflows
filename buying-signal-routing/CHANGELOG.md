@@ -94,3 +94,11 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - The README weak-spot text carries one sentence with these numbers. No rule or weight changed.
 - Tests: 1 more (every tied signal is counted once; every block has an earlier alert).
 
+## 17. Review fix 4: the volume headline
+- Review finding: the maximum of 29 items on one rep-day is a burst and the 3 after the cap is the cap value. The mean treats weekends as working days. Alerts are uneven across reps. Suppression, not the cap, does the work.
+- Before: `reports/VOLUME.md` showed one stage table (matched 2.899 mean and 29 maximum, alerts 0.430 and 5, after the cap 0.427 and 3) and the README said the busiest rep-day fell from 29 to 3.
+- After, all from `volume.extras`: the maximum before the cap (5, by owner and by receiving rep) next to the capped 3, with the note that 3 holds by construction. The busiest rep-day (R09, 2026-11-13) holds 29 items, 20 of them one type on one account; after dedupe that rep-day has 8, and the highest rep-day after dedupe is 11. 20 account-days have 10 or more signals of one type; they hold 397 matched items (4.7%), and without them the matched mean is 2.770 and not 2.899.
+- Per rep: 239 alerts received by the busiest rep and 98 by the quietest (236 and 105 on own accounts). Weekdays against weekends: 373 of 1,256 alerts (29.7%) arrive on a Saturday or Sunday; over 261 weekdays the mean is 0.602 per rep-day against 0.430 over 365 calendar days (4.055 against 2.899 for the baseline). If weekend alerts waited for Monday the most on one rep-day is 7, and 28 of 2,088 rep-weekdays are above 3. Share of the reduction: suppression 74.5% of the reduction from matched items to alerts (63.9% from all rows), dedupe 13.8% and scoring 11.7%, the cap 0.0%. The cap moves 10 alerts into a digest on 9 rep-days.
+- The 2.899 baseline is marked as an assumption in `VOLUME.md`, the README and `DESIGN.md` (section 1 item 2 is a premise, not a measurement). Weekend handling is added to the README "What was cut", to the open decisions in both documents.
+- Tests: 5 more (pre-cap maximum next to the capped one; weekdays plus weekends equal the stage totals; shares of the reduction add up; the busiest rep-day is a burst; the per-rep table covers every alert).
+
