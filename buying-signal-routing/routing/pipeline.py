@@ -6,7 +6,7 @@ from .common import fmt_ts
 from .dedupe import Deduper
 from .intake import validate_all
 from .matching import Matcher
-from .outcomes import end_of_day, simulate_states
+from .outcomes import NOT_DELIVERED, end_of_day, simulate_states
 from .route import Router, digest_delivery_time
 from .scoring import Scorer
 from .suppress import Suppressor
@@ -79,7 +79,8 @@ def run_pipeline(ctx, raw_rows, cfg, simulate=True):
         cutoff = end_of_day(cfg["window"]["end"])
         for a in alerts:
             a["history"] = simulate_states(a, cfg, cutoff)
-            a["final_state"] = a["history"][-1][0]
+            # A digest created on the last day of the data is delivered after the data ends: its history is empty.
+            a["final_state"] = a["history"][-1][0] if a["history"] else NOT_DELIVERED
     ordered = [decisions[k] for k in sorted(decisions)]
     return {"decisions": ordered, "rejects": rejects, "queue": queue, "unmatched": unmatched, "unrouted": unrouted, "alerts": alerts,
             "stages": stage_counts(ordered, alerts)}

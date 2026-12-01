@@ -69,7 +69,7 @@ def pipeline_report(R):
     out += ["## Outcome states (simulated)", "",
             "A simulated rep response model exercises the states. No real rep ever saw an alert. The probabilities are fixed in `config.yaml` and nothing else feeds them. No conclusion about rep behaviour can be drawn from these counts. Every file in `out/` that carries a response (`alerts.csv`, `crm_tasks.csv`, `crm_signal_log.csv`) has a `simulated` column that reads true on every row that has one.", ""]
     fin = Counter(a["final_state"] for a in alerts)
-    out += [table(["State at the end of the data", "Alerts"], [[s, num(fin[s])] for s in ("sent", "digested", "acknowledged", "acted", "dismissed", "expired")]), ""]
+    out += [table(["State at the end of the data", "Alerts"], [[s, num(fin[s])] for s in ("sent", "digested", "acknowledged", "acted", "dismissed", "expired") + (("not_delivered_in_window",) if fin["not_delivered_in_window"] else ())]), ""]
     dis = Counter(h[2] for a in alerts for h in a["history"] if h[0] == "dismissed")
     out += [f"Dismiss reasons used: {reasons(dis)}.", ""]
     out += ["## Example alerts", "", "Three alerts from this run, as written to the account note. The text comes from a fixed template in `config.yaml`.", ""]

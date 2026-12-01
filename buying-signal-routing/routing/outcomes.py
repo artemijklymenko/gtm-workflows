@@ -7,6 +7,10 @@ import random
 from datetime import datetime, timedelta
 
 
+# Final state of a digest item whose delivery falls after the end of the data. It has no history inside the window.
+NOT_DELIVERED = "not_delivered_in_window"
+
+
 def check_transitions(history, cfg):
     """True when every step in a list of (state, at, reason) follows the allowed transitions."""
     allowed = cfg["outcomes"]["transitions"]

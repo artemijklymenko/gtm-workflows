@@ -221,3 +221,23 @@ def test_crm_files_are_byte_identical_on_a_second_write(cfg, full_run, tmp_path)
     crm.write_outputs(full_run["result"], full_run["ctx"], cfg, tmp_path / "a")
     crm.write_outputs(run_pipeline(full_run["ctx"], full_run["raw"], cfg), full_run["ctx"], cfg, tmp_path / "b")
     assert _digests(tmp_path / "a") == _digests(tmp_path / "b")
+
+
+def test_digest_delivered_after_the_end_of_the_data_is_not_delivered_in_the_window(cfg):
+    """A digest alert made on the last day is delivered the next weekday, after the data ends. It has no history and no crash."""
+    import copy
+    c = copy.deepcopy(cfg)
+    c["scoring"]["alert_threshold"] = 0
+    c["suppression"]["recently_alerted_days"] = 7
+    names = ["Alpha Freight", "Bravo Logistics", "Cargo Nine", "Delta Haulage"]
+    ctx = make_ctx([acct(f"A{i}", n, fw=50) for i, n in enumerate(names, 1)])
+    last = "2026-11-30T09:00:00"
+    rows = [raw(feed="hire_tracker", typ="new_hire", name=n, event=last, arrived=last, sid=f"S{i:06d}") for i, n in enumerate(names, 1)]
+    res = run_pipeline(ctx, rows, c)
+    digests = [a for a in res["alerts"] if a["delivery"] == "digest"]
+    assert len(res["alerts"]) == 4 and len(digests) == 1
+    d = digests[0]
+    assert d["deliver_at"].date() > date(2026, 11, 30)
+    assert d["history"] == [] and d["final_state"] == outcomes.NOT_DELIVERED
+    assert all(a["final_state"] != outcomes.NOT_DELIVERED and a["history"] for a in res["alerts"] if a is not d)
+    assert crm.TASK_STATUS.get(d["final_state"], "open") == "open"

@@ -204,3 +204,10 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - Before: the README called the review "independent" and never said who the reviewer was.
 - After: the README describes the reviewer in the words of the root README: a separate reviewer that had not seen the build being made. Nothing more is claimed about the reviewer.
 - Tests: 1 more in `tests/test_small_fixes.py`.
+
+## 35. A digest alert whose delivery falls after the end of the data (found when the branches were merged, fixed on the integration branch)
+- Before: with `alert_threshold` 0 and `recently_alerted_days` 7 together, `run_pipeline` stopped with an `IndexError` at `routing/pipeline.py` line 82. A digest alert created on the last day of the data (2026-11-30) is delivered the next weekday, after the data ends. Its simulated history is cut at the end of the data, so it was empty, and the code read `history[-1]`.
+- After: such an alert has an empty history and the final state `not_delivered_in_window` (not delivered within the window). Its task status is `open`. The state table in `reports/PIPELINE_REPORT.md` shows the new row only when at least one alert is in it, so the default reports are unchanged. With the two settings above, the full pipeline runs on the generated data: 2,145 alerts, 1 of them not delivered in the window.
+- Default reports: byte-identical (a full `run.py` left no text or chart file changed).
+- Run times, measured on one machine with Python 3.13: the test suite took 203 seconds (197 tests) and `run.py` 50 seconds. The README range for the suite is now 100 to 205 seconds.
+- Tests: 1 more in `tests/test_pipeline.py`. It fails with the same `IndexError` without the fix.
