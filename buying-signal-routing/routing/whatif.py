@@ -50,7 +50,7 @@ def compare_rules(base, new, ctx, cfg, half_split=date(2026, 6, 1)):
             d = sum(pooled[:len(kept)]) / len(kept) - sum(pooled[len(kept):]) / len(removed)
             ge += d >= obs
     out["difference"] = obs
-    out["p_value"] = (1 + ge) / (1 + P)
+    out["p_value"] = (1 + ge) / (1 + P) if kept and removed else None      # no shuffle when a group is empty
     out["alerts_before"], out["alerts_after"] = len(base["alerts"]), len(new["alerts"])
     for k in ("kept", "removed", "added"):
         out[k].pop("flags")

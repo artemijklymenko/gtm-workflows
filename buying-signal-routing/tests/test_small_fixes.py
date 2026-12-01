@@ -1,5 +1,11 @@
 """Small fixes found by a reader who ran the build on scratch copies (CHANGELOG 28 and later)."""
-from routing import backtest, reports
+import copy
+from datetime import date
+
+import pytest
+
+from routing import backtest, monitor, reports, volume, whatif
+from routing.pipeline import run_pipeline
 
 
 def _vc(alerted, cleared, difference, p_least, p_most):
@@ -40,3 +46,36 @@ def test_the_generated_report_sentence_matches_the_numbers_in_the_same_section(c
     kind, _ = reports.threshold_verdict(vc, cfg["backtest"]["permutations"])
     expected = "gain" if vc["difference"] > 0 and vc["p_at_least"] < 0.05 else "loss" if vc["difference"] < 0 and vc["p_at_most"] < 0.05 else "none"
     assert kind == expected == "none"
+
+
+# ---- fix 2: the threshold can be 0
+
+def test_an_empty_cleared_group_gives_no_difference_and_no_crash(cfg):
+    day = date(2026, 3, 2)
+    elig = [("A1", day, "new_hire"), ("A2", day, "web_visit")]
+    v = backtest.alerted_vs_cleared(elig, list(elig), {"A1": [date(2026, 3, 20)]}, cfg)
+    assert v["groups"]["cleared, not alerted"]["units"] == 0 and v["groups"]["alerted"]["units"] == 2
+    assert v["difference"] is None and v["p_at_least"] is None and v["p_at_most"] is None
+    kind, text = reports.threshold_verdict(v, 2000)
+    assert kind == "empty" and "is empty" in text
+
+
+def test_the_pipeline_and_the_reports_run_with_the_threshold_at_zero(cfg, full_run):
+    cfg0 = copy.deepcopy(cfg)
+    cfg0["scoring"]["alert_threshold"] = 0
+    ctx, raw = full_run["ctx"], full_run["raw"]
+    result = run_pipeline(ctx, raw, cfg0)
+    assert not any(d["reason"] == "below_threshold" for d in result["decisions"])
+    bt = backtest.run_backtest(result, ctx, cfg0)
+    assert bt["alerted_vs_cleared"]["groups"]["cleared, not alerted"]["units"] == 0
+    import run
+    vol = volume.stage_table(result, ctx, cfg0)
+    vol["extras"] = volume.extras(result, ctx, cfg0)
+    new, cmp = whatif.run_change(ctx, raw, cfg0, result, run.WHATIF_PATH, run.WHATIF_VALUE)
+    w = {"type": run.WHATIF_PATH[-1], "description": "web_visit type points changed", "cmp": cmp,
+         "mean_before": len(result["alerts"]) / vol["rep_days"], "mean_after": len(new["alerts"]) / vol["rep_days"]}
+    R = {"cfg": cfg0, "ctx": ctx, "raw": raw, "result": result, "backtest": bt, "volume": vol, "cap_rows": volume.cap_sensitivity(ctx, raw, cfg0),
+         "whatif": w, "monitor": monitor.run_monitor(result, cfg0), "examples": run.pick_examples(result["alerts"])}
+    text = reports.backtest_report(R)
+    assert "is empty" in text and "nan" not in text.lower()
+    assert reports.pipeline_report(R) and reports.volume_report(R)

@@ -173,3 +173,9 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - Before: the sentence was fixed text.
 - After: `reports.threshold_verdict` picks the sentence from the numbers. A gain if the alerted rate is higher and the shuffle result in that direction is under 0.05, a loss if it is lower and the shuffle result in that direction is under 0.05, otherwise no measurable gain. The rule is printed after the sentence. On the shared data the sentence now reads "no measurable gain" (difference minus 0.7 points, shuffle results 0.6277 and 0.4208), the same verdict as before. No rule, window, cap or generator setting changed.
 - Tests: 5 more in `tests/test_small_fixes.py` (each of the three cases, the rule and its edge at exactly 0.05, and the shared data).
+
+## 29. Small fixes from a reader's scratch runs, 2: the scoring threshold can be 0
+- Found by setting `scoring.alert_threshold` to 0 on a scratch copy. `run.py` stopped with a ZeroDivisionError in `alerted_vs_cleared`, because no account-day scores below 0 and the "cleared, not alerted" group is empty. The README recommends cutting the threshold, so the build has to run without one.
+- Before: the label shuffle divided by the size of each group.
+- After: if either group is empty, no difference and no shuffle are computed (the values are `None`), and `reports/BACKTEST.md` says that the group is empty. The one-rule demonstration had the same gap (nothing removed gives "nan points" and a shuffle result at the floor); it now prints n/a and says which group is empty. With the shared data the reports are byte-identical to before. With the threshold at 0 the run completes: every signal that clears suppression alerts, and the three reports and the validation page are written. No rule, window, cap or generator setting changed.
+- Tests: 2 more in `tests/test_small_fixes.py` (the empty group by hand; the pipeline and the three text reports at threshold 0 on the full data).

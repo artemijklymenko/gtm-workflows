@@ -163,14 +163,20 @@ def alerted_vs_cleared(eligible, alerted, nb, cfg):
 
     out = {g: stats(u) for g, u in groups.items()}
     x, y = out["alerted"]["flags"], out["cleared, not alerted"]["flags"]
-    obs = out["alerted"]["rate"] - out["cleared, not alerted"]["rate"]
-    rng = random.Random(f"{b['permutation_seed']}:alerted-vs-cleared")
-    pooled, P, ge, lo_ge = x + y, b["permutations"], 0, 0
-    for _ in range(P):
-        rng.shuffle(pooled)
-        diff = sum(pooled[:len(x)]) / len(x) - sum(pooled[len(x):]) / len(y)
-        ge += diff >= obs
-        lo_ge += diff <= obs
+    P = b["permutations"]
+    if x and y:
+        obs = out["alerted"]["rate"] - out["cleared, not alerted"]["rate"]
+        rng = random.Random(f"{b['permutation_seed']}:alerted-vs-cleared")
+        pooled, ge, lo_ge = x + y, 0, 0
+        for _ in range(P):
+            rng.shuffle(pooled)
+            diff = sum(pooled[:len(x)]) / len(x) - sum(pooled[len(x):]) / len(y)
+            ge += diff >= obs
+            lo_ge += diff <= obs
+        p_at_least, p_at_most = (1 + ge) / (1 + P), (1 + lo_ge) / (1 + P)
+    else:
+        # One group is empty (for example with alert_threshold at 0, nothing scores below it): no difference and no shuffle.
+        obs = p_at_least = p_at_most = None
     by_type = {}
     for typ in cfg["signal_types"]:
         a_t = sorted({(a, d) for a, d, ty in alerted if ty == typ})
@@ -181,7 +187,7 @@ def alerted_vs_cleared(eligible, alerted, nb, cfg):
     for r in by_type.values():
         for g in r.values():
             g.pop("flags")
-    return {"groups": out, "difference": obs, "p_at_least": (1 + ge) / (1 + P), "p_at_most": (1 + lo_ge) / (1 + P), "by_type": by_type}
+    return {"groups": out, "difference": obs, "p_at_least": p_at_least, "p_at_most": p_at_most, "by_type": by_type}
 
 
 def first_alert_per_account(units):

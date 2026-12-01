@@ -93,7 +93,13 @@ def threshold_verdict(vc, perms):
     """One sentence on the scoring threshold, chosen from the numbers of `backtest.alerted_vs_cleared`.
 
     Rule: a gain if the alerted rate is above the not-alerted rate and the shuffle result in that direction is under 0.05;
-    a loss if it is below and the shuffle result the other way is under 0.05; otherwise no measurable gain."""
+    a loss if it is below and the shuffle result the other way is under 0.05; otherwise no measurable gain. If either group
+    is empty there is nothing to compare."""
+    ga, gc = vc["groups"]["alerted"], vc["groups"]["cleared, not alerted"]
+    if ga["units"] == 0 or gc["units"] == 0:
+        empty = "alerted" if ga["units"] == 0 else "cleared, not alerted"
+        why = ("no account-day scored below the threshold" if empty == "cleared, not alerted" else "no account-day scored at or above the threshold")
+        return ("empty", f"The group '{empty}' is empty ({why}), so no difference or shuffle result can be computed and the threshold cannot be compared with alerting on everything that clears suppression.")
     rule = (f"Rule used: a gain if the alerted rate is higher and the shuffle result in that direction is under {THRESHOLD_ALPHA}; "
             f"a loss if it is lower and the shuffle result in that direction is under {THRESHOLD_ALPHA}; otherwise no measurable gain.")
     if vc["difference"] > 0 and vc["p_at_least"] < THRESHOLD_ALPHA:
@@ -101,6 +107,26 @@ def threshold_verdict(vc, perms):
     if vc["difference"] < 0 and vc["p_at_most"] < THRESHOLD_ALPHA:
         return ("loss", f"The data shows a loss from the scoring threshold against alerting on everything that clears suppression: the alerted group opened deals less often, and the shuffle result in that direction is {pfmt(vc['p_at_most'], perms)}. {rule}")
     return ("none", f"The data shows no measurable gain from the scoring threshold over alerting on everything that clears suppression. {rule}")
+
+
+def _difference_text(vc, perms):
+    if vc["difference"] is None:
+        return threshold_verdict(vc, perms)[1]
+    return (f"Difference in rate, alerted minus not alerted: {vc['difference'] * 100:.1f} points. In {num(perms)} label shuffles, a difference at least this large in favour of the alerted group came up in {pfmt(vc['p_at_least'], perms)} of them, and one at least this large the other way in {pfmt(vc['p_at_most'], perms)}. "
+            + threshold_verdict(vc, perms)[1])
+
+
+def _kept_removed_text(cmp, perms):
+    if cmp["p_value"] is None:
+        empty = "removed" if cmp["removed"]["n"] == 0 else "kept"
+        return f"Difference in rate, kept minus removed: n/a, because the {empty} group is empty. No shuffle was run."
+    return f"Difference in rate, kept minus removed: {cmp['difference'] * 100:.1f} points. Share of {num(perms)} label shuffles with a difference at least that large: {pfmt(cmp['p_value'], perms)}."
+
+
+def _group_row(g, r):
+    if r["units"] == 0:
+        return [g, num(0), num(0), "n/a (the group is empty)", "n/a"]
+    return [g, num(r["units"]), num(r["hits"]), pct(r["rate"]), f"{pct(r['ci'][0])} to {pct(r['ci'][1])}"]
 
 def _half_rate(h):
     return pct(h["hits"] / h["n"]) if h["n"] else "n/a"
@@ -152,8 +178,8 @@ def backtest_report(R):
     out += ["## Does the scoring threshold add anything?", "",
             "Two groups of account-days, both carrying a signal that cleared dedupe and suppression: those that scored at or above the threshold and were alerted, and those that scored below it and were not. If the score picked better account-days, the first group would open deals more often than the second. This is not a comparison with other accounts, so no matching is involved.", "",
             table(["Group", "Account-days", "Opened a deal", "Rate", "95% interval"],
-                  [[g, num(r["units"]), num(r["hits"]), pct(r["rate"]), f"{pct(r['ci'][0])} to {pct(r['ci'][1])}"] for g, r in (("alerted", ga), ("cleared suppression, below the threshold, not alerted", gc))]), "",
-            f"Difference in rate, alerted minus not alerted: {vc['difference'] * 100:.1f} points. In {num(b['permutations'])} label shuffles, a difference at least this large in favour of the alerted group came up in {pfmt(vc['p_at_least'], b['permutations'])} of them, and one at least this large the other way in {pfmt(vc['p_at_most'], b['permutations'])}. " + threshold_verdict(vc, b["permutations"])[1], "",
+                  [_group_row(g, r) for g, r in (("alerted", ga), ("cleared suppression, below the threshold, not alerted", gc))]), "",
+            _difference_text(vc, b["permutations"]), "",
             "By trigger type. The type points decide most of the score, so the mix of types differs between the two groups.", "",
             table(["Type", "Alerted: account-days", "Alerted: opened a deal", "Alerted: rate", "Not alerted: account-days", "Not alerted: opened a deal", "Not alerted: rate"],
                   [[g, num(vc["by_type"][g]["alerted"]["units"]), num(vc["by_type"][g]["alerted"]["hits"]), pct(vc["by_type"][g]["alerted"]["rate"]),
@@ -183,7 +209,7 @@ def backtest_report(R):
                   [[k, num(w["cmp"][k]["n"]), num(w["cmp"][k]["hits"]), pct(w["cmp"][k]["hits"] / w["cmp"][k]["n"]) if w["cmp"][k]["n"] else "n/a",
                     f"{w['cmp'][k]['h1']['n']}, {w['cmp'][k]['h1']['hits']}, {_half_rate(w['cmp'][k]['h1'])}", f"{w['cmp'][k]['h2']['n']}, {w['cmp'][k]['h2']['hits']}, {_half_rate(w['cmp'][k]['h2'])}"] for k in ("kept", "removed", "added")]), "",
             f"This demonstration is circular. It lowers the points of `{w['type']}`, {'which has the lowest lift of the five types on alerts' if w['type'] == min(cfg['signal_types'], key=lambda g: bt['alerts'][g]['lift']) else 'whose lift on alerts is'} ({bt['alerts'][w['type']]['lift']:.2f}), so removing its alerts raises the hit rate of what is left, whichever way the data fall. It shows nothing about whether the new points are better. It is in-sample, not applied to `config.yaml`, and for the owner to decide. In the half-year split the kept alerts hit {_half_rate(w['cmp']['kept']['h1'])} of the time in the first half and {_half_rate(w['cmp']['kept']['h2'])} in the second, in line with the fall of the base rate over the year (see the section on the base rate).", "",
-            f"All alerts before the change: {num(w['cmp']['alerts_before'])}. After: {num(w['cmp']['alerts_after'])}. Difference in rate, kept minus removed: {w['cmp']['difference'] * 100:.1f} points. Share of {num(b['permutations'])} label shuffles with a difference at least that large: {pfmt(w['cmp']['p_value'], b['permutations'])}.",
+            f"All alerts before the change: {num(w['cmp']['alerts_before'])}. After: {num(w['cmp']['alerts_after'])}. " + _kept_removed_text(w["cmp"], b["permutations"]),
             "Alerts per rep per day, mean over 2,920 rep-days: "
             f"{w['mean_before']:.3f} before, {w['mean_after']:.3f} after.", ""]
     out += ["![Alerted accounts against comparable accounts](charts/backtest_by_type.png)", ""]
