@@ -54,6 +54,26 @@ def test_the_two_workflow_fields_exist(definitions):
     assert {"nb_required_approver", "nb_route_outcome"} <= names
 
 
+def test_no_formula_has_an_endif_after_an_else_and_nested_ifs_are_in_parentheses(definitions):
+    """Probe round 1: HubSpot's API refuses `else ... endif`. Rounds 2 and 3: parenthesised nested ifs parse."""
+    import re
+    for definition in definitions:
+        formula = definition.get("calculationFormula")
+        if formula:
+            assert "endif" not in formula, definition["name"]
+            assert not re.search(r"\b(then|else) if ", formula), definition["name"]
+
+
+def test_the_simulator_follows_the_api_if_grammar():
+    from formula_eval import evaluate
+    assert evaluate("if x > 5 then 'big' else 'small'", {"x": Decimal(7)}) == "big"
+    assert evaluate("if x > 5 then 'big' endif", {"x": Decimal(1)}) is None          # no else: false gives blank
+    with pytest.raises(ValueError):
+        evaluate("if x > 5 then 'big' else 'small' endif", {"x": Decimal(7)})        # the API's ParserException
+    with pytest.raises(ValueError):
+        evaluate("if x > 5 then 'big'", {"x": Decimal(7)})                           # neither else nor endif
+
+
 # --- 2. Numbers come from the YAML ---------------------------------------------------------
 
 def test_every_matrix_and_term_number_appears_in_the_formulas(policy, definitions):

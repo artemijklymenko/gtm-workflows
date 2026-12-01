@@ -97,6 +97,11 @@ class Parser:
         return self.conditional() if self.at("kw", "if") else self.or_expression()
 
     def conditional(self):
+        """`if c then a [elseif c then b]* else z`, or `if c then a endif` when there is no else.
+
+        HubSpot's API rejects `endif` after an `else` (ParserException, probe round 1). An `if` with
+        neither `else` nor `endif` is also an error. With no else, a false condition gives blank.
+        """
         self.take("kw", "if")
         chosen, done = None, False
         while True:
@@ -114,7 +119,8 @@ class Parser:
             value = self.expression()
             if not done:
                 chosen = value
-        self.take("kw", "endif")
+        else:
+            self.take("kw", "endif")
         return chosen
 
     def or_expression(self):

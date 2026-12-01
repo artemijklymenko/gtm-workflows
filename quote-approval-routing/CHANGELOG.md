@@ -156,3 +156,26 @@ Documentation only, plus one cosmetic print fix. Engine behaviour is unchanged.
 - `hubspot/NOTES.md`: the blank-input assumption is now item 1 and marked as the first thing to verify, with what would change if blanks blank the result.
 - `CHANGELOG.md`: engine size corrected to 277 lines (was 275).
 - `scripts/route_example.py`: prints "1 month" for a one-month term (was "1 months").
+
+## D1. Formula grammar: no `endif` after an `else` (found by the live probe, 2026-12-01)
+
+Why: the first probe run against the developer test account (run 46662368333, `hubspot/results/probe_results_run1.json`)
+refused every `if` formula that had an `else` and ended in `endif`. The error was
+`Unable to parse calculation formula in line 1 and column 45 (ParserException)`, with the column on the `endif`.
+HubSpot's own formulas end an `if ... else ...` without `endif`. Round 2 (run 46663411433) showed the forms
+without `endif` parse, including `elseif` chains and nested `if` with and without parentheses.
+
+What changed:
+- `render_formulas.py`: `if_chain` no longer writes `endif`. A value that is itself an `if` is put in
+  parentheses (`group`). The four inline formulas that used `endif` (`nb_line_annual_net`, `nb_rule_payment_terms`,
+  `nb_required_approver`, `nb_route_outcome`) were rewritten the same way. No policy number changed.
+- `formula_eval.py`: the simulator now takes `endif` only on an `if` that has no `else`, and raises an error on
+  `else ... endif` or on an `if` with neither, as the API does.
+- `tests/test_hubspot_formulas.py`: two new tests. No generated formula contains `endif` or a bare nested `if`.
+  The simulator rejects `else ... endif`.
+- `generated/property_definitions.json` regenerated.
+
+Tests: 199 passed before, 201 after. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
+One-off run of the generated formulas in the simulator over the full grid: 63,954 representable quotes of 65,772,
+0 mismatches against the engine (before this change the same figure was 0 as well).
+Not covered: that HubSpot accepts the full generated formulas. The create step is the first test of that.
