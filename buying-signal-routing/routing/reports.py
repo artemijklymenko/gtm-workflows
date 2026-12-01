@@ -21,6 +21,11 @@ def num(n):
     return f"{n:,}"
 
 
+def pfmt(p, perms, d=4):
+    """A shuffle p value. The smallest value that `perms` shuffles can give is written as a floor, never as 0.0005 alone."""
+    return f"below 0.0005 (the floor of {perms:,} shuffles)" if p <= 1 / (1 + perms) + 1e-12 else f"{p:.{d}f}"
+
+
 def reasons(d):
     return ", ".join(f"{k} {num(v)}" for k, v in sorted(d.items(), key=lambda kv: (-kv[1], kv[0]))) or "none"
 
@@ -80,10 +85,10 @@ def pipeline_report(R):
 
 # ---------------------------------------------------------------- backtest
 
-def _row(g, label):
+def _row(g, label, P):
     return [label, num(g["units"]), num(g["hits"]), pct(g["rate"]), f"{pct(g['ci'][0])} to {pct(g['ci'][1])}",
             f"{num(g['ctrl_hits'])} of {num(g['ctrl_units'])}", pct(g["ctrl_rate"]), pct(g["matched_rate"]),
-            f"{g['lift']:.2f}", f"{g['null_mean_hits']:.1f}", f"{g['null_hi_hits']}", f"{g['p_value']:.4f}" + (" (small sample)" if g["small"] else "")]
+            f"{g['lift']:.2f}", f"{g['null_mean_hits']:.1f}", f"{g['null_hi_hits']}", pfmt(g["p_value"], P) + (" (small sample)" if g["small"] else "")]
 
 
 HEAD = ["Group", "Alerted account-days", "Opened a deal", "Rate", "95% interval", "Comparable account-days, not alerted: with a deal of total", "Rate (pooled)",
@@ -102,19 +107,26 @@ def backtest_report(R):
            f"The shuffle test picks the same number of accounts at random from the same date and band, {num(b['permutations'])} times, and counts the deals. The last column is the share of shuffles that gave at least as many deals as were observed (with the observed run counted once). It is the chance of a result this large from random choice alone. It is not a probability that the alerts work.", "",
            "## The alert rule as a whole, and by trigger type", ""]
     order = ["all"] + cfg["signal_types"]
-    out += [table(HEAD, [_row(bt["alerts"][g], g) for g in order]), "",
+    out += [table(HEAD, [_row(bt["alerts"][g], g, b["permutations"]) for g in order]), "",
             "'Trigger type' is the type of the signal that produced the alert. A small sample is under "
             f"{b['small_sample_units']} alerts. Read the Lift column together with 'What the backtest shows, and what it does not' below: a lift above 1 here is the planted share counted back.", "",
             "## Every signal that cleared suppression, by type", "",
             "The same test on all signals that survived dedupe and suppression, whatever their score. 'Alerted account-days' in this table means account-days with such a signal. This separates what the type carries from what the score rule chose.", "",
-            table(HEAD, [_row(bt["eligible"][g], g) for g in order]), ""]
+            table(HEAD, [_row(bt["eligible"][g], g, b["permutations"]) for g in order]), ""]
+    acc = bt["account_level"]
+    out += ["## The same test with one unit per account", "",
+            f"The alert-level test above counts every alerted account-day. The {num(bt['alerts']['all']['units'])} alerted account-days sit on {num(bt['alert_accounts'])} accounts, and the shuffle draws accounts on the same date and fit band without knowing that. The account-level version keeps the first alert of each account (and of each type, in the rows for a type) and runs the same shuffle on those units, so that no account counts twice. The chance maximum is the largest number of deals in any of the {num(b['permutations'])} shuffles.", "",
+            table(["Group", "Alert-level: units", "Opened a deal", "Chance mean", "Chance maximum", "Chance gives this many or more", "Account-level: units", "Opened a deal", "Rate", "Lift", "Chance mean", "Chance maximum", "Chance gives this many or more"],
+                  [[g, num(bt["alerts"][g]["units"]), num(bt["alerts"][g]["hits"]), f"{bt['alerts'][g]['null_mean_hits']:.1f}", bt["alerts"][g]["null_max_hits"], pfmt(bt["alerts"][g]["p_value"], b["permutations"]),
+                    num(acc[g]["units"]), num(acc[g]["hits"]), pct(acc[g]["rate"]), f"{acc[g]['lift']:.2f}", f"{acc[g]['null_mean_hits']:.1f}", acc[g]["null_max_hits"], pfmt(acc[g]["p_value"], b["permutations"])] for g in order]), "",
+            "The account-level test is the stricter one. It does not fix the other limits: the date and band strata are still treated as independent, and the effect was planted.", ""]
     vc = bt["alerted_vs_cleared"]
     ga, gc = vc["groups"]["alerted"], vc["groups"]["cleared, not alerted"]
     out += ["## Does the scoring threshold add anything?", "",
             "Two groups of account-days, both carrying a signal that cleared dedupe and suppression: those that scored at or above the threshold and were alerted, and those that scored below it and were not. If the score picked better account-days, the first group would open deals more often than the second. This is not a comparison with other accounts, so no matching is involved.", "",
             table(["Group", "Account-days", "Opened a deal", "Rate", "95% interval"],
                   [[g, num(r["units"]), num(r["hits"]), pct(r["rate"]), f"{pct(r['ci'][0])} to {pct(r['ci'][1])}"] for g, r in (("alerted", ga), ("cleared suppression, below the threshold, not alerted", gc))]), "",
-            f"Difference in rate, alerted minus not alerted: {vc['difference'] * 100:.1f} points. In {num(b['permutations'])} label shuffles, a difference at least this large in favour of the alerted group came up in {vc['p_at_least']:.4f} of them, and one at least this large the other way in {vc['p_at_most']:.4f}. The data shows no gain from the scoring threshold over alerting on everything that clears suppression.", "",
+            f"Difference in rate, alerted minus not alerted: {vc['difference'] * 100:.1f} points. In {num(b['permutations'])} label shuffles, a difference at least this large in favour of the alerted group came up in {pfmt(vc['p_at_least'], b['permutations'])} of them, and one at least this large the other way in {pfmt(vc['p_at_most'], b['permutations'])}. The data shows no gain from the scoring threshold over alerting on everything that clears suppression.", "",
             "By trigger type. The type points decide most of the score, so the mix of types differs between the two groups.", "",
             table(["Type", "Alerted: account-days", "Alerted: opened a deal", "Alerted: rate", "Not alerted: account-days", "Not alerted: opened a deal", "Not alerted: rate"],
                   [[g, num(vc["by_type"][g]["alerted"]["units"]), num(vc["by_type"][g]["alerted"]["hits"]), pct(vc["by_type"][g]["alerted"]["rate"]),
@@ -122,16 +134,18 @@ def backtest_report(R):
             "Limits. The generator ties planted signals to deals by type only. It places no tie between deals and account fit, signal freshness or stacking, so the data cannot show a gain from those parts of the score, in either direction. Only the type points can be tested here, and they put the noise type first. This is in-sample, on synthetic data, and the threshold is not changed.", ""]
     sig_a = [g for g in cfg["signal_types"] if bt["alerts"][g]["p_value"] < 0.05 and bt["alerts"][g]["lift"] > 1]
     sig_e = [g for g in cfg["signal_types"] if bt["eligible"][g]["p_value"] < 0.05 and bt["eligible"][g]["lift"] > 1]
+    sig_c = [g for g in cfg["signal_types"] if bt["account_level"][g]["p_value"] < 0.05 and bt["account_level"][g]["lift"] > 1]
     all_ = bt["alerts"]["all"]
     out += ["## What the backtest shows, and what it does not", "",
             "- Shows: the measuring code recovers a planted effect. It ranks the planted types in the planted order, and it finds no effect in the types that were planted with none.",
             "- Does not show: that the alert rule picks accounts that are better than the rest. The generator places the planted signals before real deals on the same account, and the longest lead is shorter than the outcome window. So an alert on a planted signal opens a deal by construction, and any other alert sits at the base rate. The whole-rule lift is the share of planted signals among the alerts, written as a ratio. It is a setting of the generator and not a finding. The split into tied and not tied alerts is in `VALIDATION.md` section 6, because only the answer file knows which alerts are tied.",
             "- The same holds for the lift of each type. A lift above 1 for a type is that type's planted signals counted back.", "",
             "## Reading", "",
-            f"- Whole rule: {all_['hits']} of {all_['units']} alerted accounts opened a deal ({pct(all_['rate'])}), against {pct(all_['matched_rate'])} for matched comparable accounts (lift {all_['lift']:.2f}, shuffle result {all_['p_value']:.4f}). Read this with the section above: the lift restates the planted share.",
+            f"- Whole rule: {all_['hits']} of {all_['units']} alerted accounts opened a deal ({pct(all_['rate'])}), against {pct(all_['matched_rate'])} for matched comparable accounts (lift {all_['lift']:.2f}, p {pfmt(all_['p_value'], b['permutations'])}). Read this with the section above: the lift restates the planted share.",
             f"- Types with a lift above 1 and a shuffle result under 0.05, on alerts: {', '.join(sig_a) or 'none'}. On all signals that cleared suppression: {', '.join(sig_e) or 'none'}. These are the types that were planted with a tie to deals.",
+            f"- On the first alert per account: types with a lift above 1 and a shuffle result under 0.05: {', '.join(sig_c) or 'none'}. A type that was planted with no tie and shows up here is a false positive of the test, and `VALIDATION.md` section 6 says whether that happened.",
             f"- Share of alerts by trigger type: " + ", ".join(f"{g} {pct(bt['alerts'][g]['units'] / bt['alerts']['all']['units'], 0)}" for g in cfg["signal_types"]) + ".",
-            f"- A shuffle result of {1 / (1 + b['permutations']):.4f} means that none of the {num(b['permutations'])} shuffles reached the observed number of deals. It is the smallest value this test can give, not zero.",
+            f"- 'Below 0.0005 (the floor of {num(b['permutations'])} shuffles)' means that none of the {num(b['permutations'])} shuffles reached the observed number of deals. It is the smallest value this test can give, not zero, and with more shuffles it would be smaller. It says that the result is not a fluke of the draw, not how small the chance is.",
             "- Alerts on one account are not independent. Several accounts get several alerts and several deals. The shuffle test works by date and band and does not remove this, so its p value may be too small.",
             "- Account fields have no history in the shared data. Fit uses field workers and tooling as if they were known from the account's created date.",
             "- The effect was planted by the same build that measures it. A lift here shows that the pipeline can see a planted effect. It says nothing about real buyers.", ""]
@@ -141,7 +155,7 @@ def backtest_report(R):
             table(["Group of alerts (in the evaluation window)", "Alerts", "Opened a deal", "Rate", "First half of the year (alerts, deals)", "Second half (alerts, deals)"],
                   [[k, num(w["cmp"][k]["n"]), num(w["cmp"][k]["hits"]), pct(w["cmp"][k]["hits"] / w["cmp"][k]["n"]) if w["cmp"][k]["n"] else "n/a",
                     f"{w['cmp'][k]['h1']['n']}, {w['cmp'][k]['h1']['hits']}", f"{w['cmp'][k]['h2']['n']}, {w['cmp'][k]['h2']['hits']}"] for k in ("kept", "removed", "added")]), "",
-            f"All alerts before the change: {num(w['cmp']['alerts_before'])}. After: {num(w['cmp']['alerts_after'])}. Difference in rate, kept minus removed: {w['cmp']['difference'] * 100:.1f} points. Chance gave a difference at least that large in {w['cmp']['p_value']:.4f} of {num(b['permutations'])} label shuffles.",
+            f"All alerts before the change: {num(w['cmp']['alerts_before'])}. After: {num(w['cmp']['alerts_after'])}. Difference in rate, kept minus removed: {w['cmp']['difference'] * 100:.1f} points. Chance gave a difference at least that large in {pfmt(w['cmp']['p_value'], b['permutations'])} of {num(b['permutations'])} label shuffles.",
             "Alerts per rep per day, mean over 2,920 rep-days: "
             f"{w['mean_before']:.3f} before, {w['mean_after']:.3f} after.", ""]
     out += ["![Alerted accounts against comparable accounts](charts/backtest_by_type.png)", ""]

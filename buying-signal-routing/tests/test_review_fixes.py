@@ -119,3 +119,35 @@ def test_matching_by_feed_adds_up(review_R):
     assert sum(queue.values()) == len(review_R["result"]["queue"])
     assert all(f["right"] <= f["auto"] for f in feeds.values())
     assert feeds["site_analytics"]["right"] / feeds["site_analytics"]["auto"] < min(f["right"] / f["auto"] for k, f in feeds.items() if k != "site_analytics")
+
+
+# ---- fix 7: the chance test, its floor and its unit
+
+def test_the_floor_is_written_as_a_floor():
+    from routing.reports import pfmt
+    assert pfmt(1 / 2001, 2000) == "below 0.0005 (the floor of 2,000 shuffles)"
+    assert pfmt(0.2584, 2000) == "0.2584"
+
+
+def test_no_document_writes_the_floor_as_a_bare_number():
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    for path in [root / "README.md", root / "VALIDATION.md"] + list((root / "reports").glob("*.md")):
+        for m in re.finditer(r"0\.0005", path.read_text(encoding="utf-8")):
+            before = path.read_text(encoding="utf-8")[max(0, m.start() - 6):m.start()]
+            assert before.lower().endswith("below "), f"{path.name}: bare 0.0005"
+
+
+def test_first_alert_per_account_keeps_one_unit_per_account():
+    from datetime import date
+    u = [("A1", date(2026, 3, 9), "web_visit"), ("A1", date(2026, 3, 2), "new_hire"), ("A2", date(2026, 3, 5), "web_visit")]
+    assert backtest.first_alert_per_account(u) == [("A1", date(2026, 3, 2), "new_hire"), ("A2", date(2026, 3, 5), "web_visit")]
+
+
+def test_the_account_level_test_has_one_unit_per_account_and_a_chance_maximum(review_R):
+    bt = review_R["backtest"]
+    assert bt["account_level"]["all"]["units"] == bt["alert_accounts"] < bt["alerts"]["all"]["units"]
+    for g, c in bt["account_level"].items():
+        assert c["null_max_hits"] >= c["null_mean_hits"] >= 0
+        assert c["hits"] <= c["units"]

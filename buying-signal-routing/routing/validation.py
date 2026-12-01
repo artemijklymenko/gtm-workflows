@@ -4,10 +4,10 @@ from datetime import datetime
 from unittest import mock
 
 from . import lookahead, suppress
-from .backtest import evaluate_group, hit, last_unit_date, new_business_dates
+from .backtest import evaluate_group, first_alert_per_account, hit, last_unit_date, new_business_dates
 from .common import REPO_ROOT, daterange, parse_ts, read_csv
 from .context import Context
-from .reports import SYNTH, num, pct, reasons, table
+from .reports import SYNTH, num, pct, pfmt, reasons, table
 
 ORDER = ["do_not_contact", "existing_customer", "open_deal", "too_old"]
 
@@ -288,6 +288,22 @@ def match_by_feed(dec, T, result):
     return feeds, alert_feed, queue
 
 
+def account_level_overlap(R, T):
+    """For each type: of the accounts in its account-level test (first alert of that type per account), how many also have
+    a tied alert of another type in the evaluation window."""
+    last = last_unit_date(R["cfg"])
+    tied_accts = defaultdict(set)
+    for a in R["result"]["alerts"]:
+        t = T[a["row"]]
+        if a["arrived_at"].date() <= last and t["planted_kind"] == "tied" and a["account_id"] == t["true_account_id"]:
+            tied_accts[a["account_id"]].add(a["type"])
+    out = {}
+    for typ in R["cfg"]["signal_types"]:
+        first = first_alert_per_account([(a["account_id"], a["arrived_at"].date(), a["type"]) for a in R["result"]["alerts"] if a["type"] == typ and a["arrived_at"].date() <= last])
+        out[typ] = (len(first), sum(1 for u in first if tied_accts.get(u[0], set()) - {typ}))
+    return out
+
+
 def lookahead_section(R):
     cfg, ctx, raw = R["cfg"], R["ctx"], R["raw"]
     cuts = [datetime(2026, 3, 15).date(), datetime(2026, 6, 30).date(), datetime(2026, 9, 15).date()]
@@ -309,6 +325,7 @@ def lookahead_section(R):
 
 def build(R, answer_dir, gcfg):
     cfg, result = R["cfg"], R["result"]
+    P = cfg["backtest"]["permutations"]
     T = load_truth(answer_dir)
     dec = {d["row"]: d for d in result["decisions"]}
     raw_events = {}
@@ -392,7 +409,7 @@ def build(R, answer_dir, gcfg):
         else:
             verdict = "false positive" if detected else "at chance, as planted"
         found[typ] = verdict
-        rows.append([typ, pct(planted, 0), num(e["units"]), f"{e['lift']:.2f}", f"{e['p_value']:.4f}", num(a["units"]), f"{a['lift']:.2f}", f"{a['p_value']:.4f}", verdict])
+        rows.append([typ, pct(planted, 0), num(e["units"]), f"{e['lift']:.2f}", pfmt(e["p_value"], P), num(a["units"]), f"{a['lift']:.2f}", pfmt(a["p_value"], P), verdict])
     order_obs = sorted(cfg["signal_types"], key=lambda t: -bt["eligible"][t]["lift"])
     planted_pos = sorted([t for t in cfg["signal_types"] if gcfg["types"][t]["tied_fraction"] > 0], key=lambda t: -gcfg["types"][t]["tied_fraction"])
     obs_pos = sorted(planted_pos, key=lambda t: -bt["eligible"][t]["lift"])
@@ -404,15 +421,34 @@ def build(R, answer_dir, gcfg):
             f"- Order of the planted types by tied share: {', '.join(planted_pos)}. Order by observed lift among them: {', '.join(obs_pos)}. Same order: {'yes' if obs_pos == planted_pos else 'no'}.",
             f"- Observed order of all five by lift: {', '.join(order_obs)}.",
             f"- Noise types: " + "; ".join(f"{t} lift {bt['eligible'][t]['lift']:.2f}, shuffle result {bt['eligible'][t]['p_value']:.3f}" for t in noise) + f". {weakest} was planted with a tied share of {pct(gcfg['types'][weakest]['tied_fraction'], 0)}: lift {bt['eligible'][weakest]['lift']:.2f}, shuffle result {bt['eligible'][weakest]['p_value']:.3f}, which is {'separable' if found[weakest] == 'found' else 'not separable'} from the noise types on this data.",
-            f"- `web_visit` produces {pct(bt['alerts']['web_visit']['units'] / bt['alerts']['all']['units'], 0)} of the alerts, and its lift on alerts is {bt['alerts']['web_visit']['lift']:.2f} (shuffle result {bt['alerts']['web_visit']['p_value']:.3f}).",
+            f"- `web_visit` produces {pct(bt['alerts']['web_visit']['units'] / bt['alerts']['all']['units'], 0)} of the alerts, and its lift on alerts is {bt['alerts']['web_visit']['lift']:.2f} (shuffle result {pfmt(bt['alerts']['web_visit']['p_value'], P, 3)}).",
             "- No weight, threshold or rule was changed after these numbers were seen. Where a planted effect is not separable from chance, the rule is left as designed.", ""]
+    acc, ov = bt["account_level"], account_level_overlap(R, T)
+    rows = []
+    for typ in ["all"] + cfg["signal_types"]:
+        a, c = bt["alerts"][typ], acc[typ]
+        planted = gcfg["types"][typ]["tied_fraction"] if typ != "all" else None
+        flag = "all alerts" if planted is None else ("planted" if planted > 0 else "planted with no tie")
+        under = c["p_value"] < 0.05 and c["lift"] > 1
+        verdict = "under 0.05" if under else "not under 0.05"
+        if planted == 0 and under:
+            verdict += " (false positive: planted with no tie)"
+        rows.append([typ, flag, num(a["units"]), pfmt(a["p_value"], P), num(c["units"]), c["hits"], f"{c['null_mean_hits']:.1f}", c["null_max_hits"], pfmt(c["p_value"], P), verdict])
+    ac, al_ = acc["all"], bt["alerts"]["all"]
+    noise_under = [t for t in cfg["signal_types"] if gcfg["types"][t]["tied_fraction"] == 0 and acc[t]["p_value"] < 0.05 and acc[t]["lift"] > 1]
+    out += ["### The chance test: its floor and its unit", "",
+            f"- A shuffle result written 'below 0.0005 (the floor of {num(P)} shuffles)' means that none of the {num(P)} shuffles reached the observed number of deals. It is the smallest value the test can give. It is not zero, and it does not say how small the chance is.",
+            f"- The shuffle draws accounts from the eligible pool on the same date and fit band. It ignores that {num(al_['units'])} alerted account-days sit on {num(bt['alert_accounts'])} accounts, so alerts on one account are counted as independent.",
+            f"- Account-level version: one unit per account, its first alert (or its first alert of the type), shuffled the same way. Whole rule: {num(ac['hits'])} of {num(ac['units'])} accounts opened a deal against a chance mean of {ac['null_mean_hits']:.1f} and a chance maximum of {ac['null_max_hits']}. Result: {pfmt(ac['p_value'], P)}. The whole-rule result stays at the floor, which is what the planted tied alerts give by construction.", "",
+            table(["Group", "Planted", "Alert-level units", "Alert-level: chance gives this or more", "Account-level units", "Opened a deal", "Chance mean", "Chance maximum", "Account-level: chance gives this or more", "Verdict at account level"], rows), "",
+            "- " + (f"At account level, {', '.join(noise_under)} falls under 0.05 although it was planted with no tie. Of the {num(ov[noise_under[0]][0])} accounts in that test, {num(ov[noise_under[0]][1])} also carry a tied alert of another type in the window. Five types are tested, and a result just under 0.05 can come up among five by chance. The alert-level test does not show it. The result for a noise type depends on the unit of the test." if noise_under else "No type that was planted with no tie falls under 0.05 at account level."), ""]
     ts = tied_split(R, T)
     srows = []
     for g in ["all"] + cfg["signal_types"]:
         r = ts[g]
         o = r["other"]
         srows.append([g, num(r["all"]["units"]), num(r["tied"]), f"{r['tied_hits']} of {r['tied']}", num(o["units"]), f"{o['hits']} of {o['units']}", pct(o["rate"]),
-                      pct(o["matched_rate"]), f"{o['lift']:.2f}", f"{o['p_value']:.4f}", f"{r['all']['lift']:.2f}"])
+                      pct(o["matched_rate"]), f"{o['lift']:.2f}", pfmt(o["p_value"], P), f"{r['all']['lift']:.2f}"])
     al, ao = ts["all"], ts["all"]["other"]
     lead_max, win = gcfg["lead_days"]["max"], cfg["backtest"]["outcome_window_days"]
     expect = al["tied"] + ao["units"] * ao["matched_rate"]
@@ -423,7 +459,7 @@ def build(R, answer_dir, gcfg):
             f"A tied alert is an alert on a signal that the generator placed {gcfg['lead_days']['min']} to {lead_max} days before the creation date of a real new-business deal on the same account, and the alert is on that account. The longest lead ({lead_max} days) is shorter than the outcome window ({win} days), so a tied alert is inside the window of its own deal. It hits by construction. The not-tied group is evaluated like any other group, against comparable accounts on the same date and fit band.", "",
             table(["Type", "Alerts", "Tied alerts", "Tied: opened a deal", "Not tied alerts", "Not tied: opened a deal", "Not tied rate", "Not tied matched rate", "Not tied lift", "Not tied: chance gives this or more", "Lift on all alerts"], srows), "",
             f"- Tied alerts: {num(al['tied'])} of {num(n_all)} ({pct(al['tied'] / n_all)}). {num(al['tied_hits'])} of them opened a deal, by construction.",
-            f"- Not tied alerts: {num(ao['units'])}. {num(ao['hits'])} opened a deal ({pct(ao['rate'])}), against {pct(ao['matched_rate'])} for matched comparable accounts. Lift {ao['lift']:.2f}, chance gives this many or more in {ao['p_value']:.4f} of the shuffles. That is the base rate.",
+            f"- Not tied alerts: {num(ao['units'])}. {num(ao['hits'])} opened a deal ({pct(ao['rate'])}), against {pct(ao['matched_rate'])} for matched comparable accounts. Lift {ao['lift']:.2f}, chance gives this many or more in {pfmt(ao['p_value'], P)} of the shuffles. That is the base rate.",
             f"- Check by arithmetic: tied alerts counted as hits plus every other alert at the matched comparable rate gives {expect:.0f} of {num(n_all)} ({pct(expect / n_all)}). Observed: {num(al['all']['hits'])} ({pct(al['all']['rate'])}). The whole-rule lift of {al['all']['lift']:.2f} is the share of planted signals among the alerts, written as a ratio.",
             "- Lift on the not tied alerts of the planted types: " + ", ".join(f"{t} {ts[t]['other']['lift']:.2f}" for t in planted_types) + (". " + (", ".join(above) + " has" if above else "None has") + " a shuffle result under 0.05 and a lift above 1 once the tied alerts are taken out."),
             "- What the backtest does show is narrower. The measuring code recovers a planted effect (the tied signals), it ranks the planted types in the planted order, and it finds no effect in the noise types. It does not show that the rule picks accounts that are better than the rest.", ""]

@@ -115,3 +115,11 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - After: owner, segment and name are listed next to the fit fields in the README, `DESIGN.md`, `routing/lookahead.py` and the docstring of `tests/test_no_lookahead.py`. `VALIDATION.md` section 7 has a generated table: changing each field for every account moves decisions dated on or before 2026-06-30 (5,180 compared): owner 640 (12.4%), segment 6 (0.1%), name 3,348 (64.6%), fit fields 989 (19.1%).
 - Tests: 4 more, one per field, that assert earlier decisions do move, so the limit is recorded in code.
 
+## 20. Review fix 7: the chance test
+- Review finding: 0.0005 is the floor of 2,000 shuffles and not a measured value. The shuffle draws accounts on the same date and fit band and ignores that 997 alerted account-days sit on 401 accounts. An account-level redo (first alert per account, 401 units) was still at the floor.
+- Before: tables and prose printed 0.0005 as a p value for the whole rule, `new_hire` and `job_advert`. The account caveat was in `reports/BACKTEST.md` and `DESIGN.md` only.
+- After: every p value at the floor reads "below 0.0005 (the floor of 2,000 shuffles)" (`reports.pfmt`), in the reports, `VALIDATION.md` and the README. `backtest.run_backtest` adds an account-level version (`account_level`) and the chance maximum; `reports/BACKTEST.md` shows it beside the alert-level one. Whole rule: 217 of 401 accounts opened a deal against a chance mean of 169.0 and a chance maximum of 204, again at the floor. `new_hire` 116 of 178 and `job_advert` 50 of 94 stay at the floor. `partner_post` 0.2979 and `company_news` 0.2734 stay at chance.
+- What the account-level version also shows, and the README says: `web_visit` gives 0.0465, under 0.05, although it was planted with no tie (the alert-level result is 0.2584). 68 of its 316 accounts also carry a tied alert of another type. Five types are tested, so this may be chance. `VALIDATION.md` section 6 marks it as a false positive at account level.
+- The caveat on alerts per account is now in the README and `VALIDATION.md` as well as `reports/BACKTEST.md` and `DESIGN.md`. Earlier entries 9 and 11 are history and keep the old "0.0005".
+- Tests: 4 more (the floor is written as a floor; no document has a bare 0.0005; one unit per account; the account-level test has a chance maximum).
+

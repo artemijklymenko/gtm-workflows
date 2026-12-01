@@ -132,7 +132,7 @@ def evaluate_group(units, pools, bands, cfg, name):
     return {"name": name, "units": n, "hits": hits, "rate": rate, "ci": (lo, hi), "ctrl_units": ctrl_n, "ctrl_hits": ctrl_hits,
             "ctrl_rate": ctrl_hits / ctrl_n if ctrl_n else float("nan"), "matched_rate": exp_rate,
             "lift": rate / exp_rate if exp_rate and exp_rate == exp_rate else float("nan"),
-            "null_mean_hits": sum(sims) / P, "null_hi_hits": sims[int(0.975 * P) - 1], "null_hi_lift": (sims[int(0.975 * P) - 1] / n) / exp_rate if n and exp_rate else float("nan"),
+            "null_mean_hits": sum(sims) / P, "null_max_hits": sims[-1], "null_hi_hits": sims[int(0.975 * P) - 1], "null_hi_lift": (sims[int(0.975 * P) - 1] / n) / exp_rate if n and exp_rate else float("nan"),
             "p_value": (1 + at_least) / (1 + P), "permutations": P, "not_in_pool": skipped, "small": n < b["small_sample_units"]}
 
 
@@ -177,6 +177,14 @@ def alerted_vs_cleared(eligible, alerted, nb, cfg):
     return {"groups": out, "difference": obs, "p_at_least": (1 + ge) / (1 + P), "p_at_most": (1 + lo_ge) / (1 + P), "by_type": by_type}
 
 
+def first_alert_per_account(units):
+    """One unit per account: its first alert (by date, then type) among `units`, each (account, date, type)."""
+    first = {}
+    for u in sorted(units, key=lambda u: (u[1], u[2], u[0])):
+        first.setdefault(u[0], u)
+    return sorted(first.values())
+
+
 def run_backtest(result, ctx, cfg, groups_only=None):
     """Evaluate the rule as a whole and each signal type, on alerts and on signals that cleared suppression."""
     last = last_unit_date(cfg)
@@ -191,10 +199,13 @@ def run_backtest(result, ctx, cfg, groups_only=None):
            "eligible_in_window": len(eligible), "alerts": {}, "eligible": {}, "pools": pools, "bands": bands,
            "alerted_in_window": alerted_in, "eligible_units": eligible}
     out["alerted_vs_cleared"] = alerted_vs_cleared(eligible, alerted_in, nb, cfg)
+    out["account_level"] = {}
+    out["alert_accounts"] = len({a for a, _, _ in alerted_in})
     wanted = groups_only or ["all"] + list(cfg["signal_types"])
     for g in wanted:
         sel = (lambda u: True) if g == "all" else (lambda u, g=g: u[2] == g)
         out["alerts"][g] = evaluate_group([u for u in alerted_in if sel(u)], pools, bands, cfg, f"alerts:{g}")
+        out["account_level"][g] = evaluate_group(first_alert_per_account([u for u in alerted_in if sel(u)]), pools, bands, cfg, f"accounts:{g}")
         if groups_only is None:
             out["eligible"][g] = evaluate_group([u for u in eligible if sel(u)], pools, bands, cfg, f"eligible:{g}")
     return out

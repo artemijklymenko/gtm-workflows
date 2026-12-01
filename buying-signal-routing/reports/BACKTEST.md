@@ -18,9 +18,9 @@ The shuffle test picks the same number of accounts at random from the same date 
 
 | Group | Alerted account-days | Opened a deal | Rate | 95% interval | Comparable account-days, not alerted: with a deal of total | Rate (pooled) | Rate (matched) | Lift | Deals expected by chance | Chance 97.5th percentile | Chance gives this many or more |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all | 997 | 427 | 42.8% | 39.8% to 45.9% | 10,920 of 33,621 | 32.5% | 33.9% | 1.26 | 341.0 | 369 | 0.0005 |
-| new_hire | 199 | 131 | 65.8% | 59.0% to 72.1% | 4,286 of 12,269 | 34.9% | 38.8% | 1.70 | 78.8 | 92 | 0.0005 |
-| job_advert | 107 | 57 | 53.3% | 43.9% to 62.4% | 2,539 of 8,181 | 31.0% | 33.5% | 1.59 | 36.3 | 45 | 0.0005 |
+| all | 997 | 427 | 42.8% | 39.8% to 45.9% | 10,920 of 33,621 | 32.5% | 33.9% | 1.26 | 341.0 | 369 | below 0.0005 (the floor of 2,000 shuffles) |
+| new_hire | 199 | 131 | 65.8% | 59.0% to 72.1% | 4,286 of 12,269 | 34.9% | 38.8% | 1.70 | 78.8 | 92 | below 0.0005 (the floor of 2,000 shuffles) |
+| job_advert | 107 | 57 | 53.3% | 43.9% to 62.4% | 2,539 of 8,181 | 31.0% | 33.5% | 1.59 | 36.3 | 45 | below 0.0005 (the floor of 2,000 shuffles) |
 | partner_post | 47 | 19 | 40.4% | 27.6% to 54.7% | 1,372 of 4,241 | 32.4% | 35.1% | 1.15 | 16.6 | 23 | 0.2669 |
 | company_news | 45 | 16 | 35.6% | 23.2% to 50.2% | 1,170 of 4,041 | 29.0% | 30.0% | 1.18 | 13.6 | 20 | 0.2569 |
 | web_visit | 599 | 204 | 34.1% | 30.4% to 37.9% | 8,853 of 27,947 | 31.7% | 32.8% | 1.04 | 196.0 | 217 | 0.2584 |
@@ -33,12 +33,27 @@ The same test on all signals that survived dedupe and suppression, whatever thei
 
 | Group | Alerted account-days | Opened a deal | Rate | 95% interval | Comparable account-days, not alerted: with a deal of total | Rate (pooled) | Rate (matched) | Lift | Deals expected by chance | Chance 97.5th percentile | Chance gives this many or more |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all | 1,665 | 718 | 43.1% | 40.8% to 45.5% | 12,203 of 37,379 | 32.6% | 34.4% | 1.25 | 580.9 | 616 | 0.0005 |
-| new_hire | 238 | 159 | 66.8% | 60.6% to 72.5% | 4,844 of 13,843 | 35.0% | 39.8% | 1.68 | 96.5 | 110 | 0.0005 |
-| job_advert | 314 | 186 | 59.2% | 53.7% to 64.5% | 6,276 of 19,253 | 32.6% | 36.0% | 1.64 | 115.8 | 131 | 0.0005 |
+| all | 1,665 | 718 | 43.1% | 40.8% to 45.5% | 12,203 of 37,379 | 32.6% | 34.4% | 1.25 | 580.9 | 616 | below 0.0005 (the floor of 2,000 shuffles) |
+| new_hire | 238 | 159 | 66.8% | 60.6% to 72.5% | 4,844 of 13,843 | 35.0% | 39.8% | 1.68 | 96.5 | 110 | below 0.0005 (the floor of 2,000 shuffles) |
+| job_advert | 314 | 186 | 59.2% | 53.7% to 64.5% | 6,276 of 19,253 | 32.6% | 36.0% | 1.64 | 115.8 | 131 | below 0.0005 (the floor of 2,000 shuffles) |
 | partner_post | 164 | 62 | 37.8% | 30.7% to 45.4% | 3,516 of 10,939 | 32.1% | 34.7% | 1.09 | 57.1 | 69 | 0.2214 |
 | company_news | 337 | 109 | 32.3% | 27.6% to 37.5% | 6,312 of 20,094 | 31.4% | 33.1% | 0.98 | 111.1 | 127 | 0.6322 |
 | web_visit | 627 | 213 | 34.0% | 30.4% to 37.8% | 8,974 of 28,396 | 31.6% | 33.0% | 1.03 | 204.8 | 227 | 0.2364 |
+
+## The same test with one unit per account
+
+The alert-level test above counts every alerted account-day. The 997 alerted account-days sit on 401 accounts, and the shuffle draws accounts on the same date and fit band without knowing that. The account-level version keeps the first alert of each account (and of each type, in the rows for a type) and runs the same shuffle on those units, so that no account counts twice. The chance maximum is the largest number of deals in any of the 2,000 shuffles.
+
+| Group | Alert-level: units | Opened a deal | Chance mean | Chance maximum | Chance gives this many or more | Account-level: units | Opened a deal | Rate | Lift | Chance mean | Chance maximum | Chance gives this many or more |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 997 | 427 | 341.0 | 390 | below 0.0005 (the floor of 2,000 shuffles) | 401 | 217 | 54.1% | 1.29 | 169.0 | 204 | below 0.0005 (the floor of 2,000 shuffles) |
+| new_hire | 199 | 131 | 78.8 | 104 | below 0.0005 (the floor of 2,000 shuffles) | 178 | 116 | 65.2% | 1.63 | 72.8 | 95 | below 0.0005 (the floor of 2,000 shuffles) |
+| job_advert | 107 | 57 | 36.3 | 50 | below 0.0005 (the floor of 2,000 shuffles) | 94 | 50 | 53.2% | 1.55 | 32.6 | 47 | below 0.0005 (the floor of 2,000 shuffles) |
+| partner_post | 47 | 19 | 16.6 | 28 | 0.2669 | 45 | 18 | 40.0% | 1.12 | 16.0 | 26 | 0.2979 |
+| company_news | 45 | 16 | 13.6 | 24 | 0.2569 | 41 | 15 | 36.6% | 1.19 | 12.7 | 23 | 0.2734 |
+| web_visit | 599 | 204 | 196.0 | 230 | 0.2584 | 316 | 133 | 42.1% | 1.12 | 119.0 | 148 | 0.0465 |
+
+The account-level test is the stricter one. It does not fix the other limits: the date and band strata are still treated as independent, and the effect was planted.
 
 ## Does the scoring threshold add anything?
 
@@ -71,10 +86,11 @@ Limits. The generator ties planted signals to deals by type only. It places no t
 
 ## Reading
 
-- Whole rule: 427 of 997 alerted accounts opened a deal (42.8%), against 33.9% for matched comparable accounts (lift 1.26, shuffle result 0.0005). Read this with the section above: the lift restates the planted share.
+- Whole rule: 427 of 997 alerted accounts opened a deal (42.8%), against 33.9% for matched comparable accounts (lift 1.26, p below 0.0005 (the floor of 2,000 shuffles)). Read this with the section above: the lift restates the planted share.
 - Types with a lift above 1 and a shuffle result under 0.05, on alerts: new_hire, job_advert. On all signals that cleared suppression: new_hire, job_advert. These are the types that were planted with a tie to deals.
+- On the first alert per account: types with a lift above 1 and a shuffle result under 0.05: new_hire, job_advert, web_visit. A type that was planted with no tie and shows up here is a false positive of the test, and `VALIDATION.md` section 6 says whether that happened.
 - Share of alerts by trigger type: new_hire 20%, job_advert 11%, partner_post 5%, company_news 5%, web_visit 60%.
-- A shuffle result of 0.0005 means that none of the 2,000 shuffles reached the observed number of deals. It is the smallest value this test can give, not zero.
+- 'Below 0.0005 (the floor of 2,000 shuffles)' means that none of the 2,000 shuffles reached the observed number of deals. It is the smallest value this test can give, not zero, and with more shuffles it would be smaller. It says that the result is not a fluke of the draw, not how small the chance is.
 - Alerts on one account are not independent. Several accounts get several alerts and several deals. The shuffle test works by date and band and does not remove this, so its p value may be too small.
 - Account fields have no history in the shared data. Fit uses field workers and tooling as if they were known from the account's created date.
 - The effect was planted by the same build that measures it. A lift here shows that the pipeline can see a planted effect. It says nothing about real buyers.
@@ -89,7 +105,7 @@ Change: web_visit type points 45 to 25 (`scoring.type_points.web_visit`). Method
 | removed | 439 | 143 | 32.6% | 228, 100 | 211, 43 |
 | added | 90 | 43 | 47.8% | 53, 30 | 37, 13 |
 
-All alerts before the change: 1,256. After: 824. Difference in rate, kept minus removed: 18.3 points. Chance gave a difference at least that large in 0.0005 of 2,000 label shuffles.
+All alerts before the change: 1,256. After: 824. Difference in rate, kept minus removed: 18.3 points. Chance gave a difference at least that large in below 0.0005 (the floor of 2,000 shuffles) of 2,000 label shuffles.
 Alerts per rep per day, mean over 2,920 rep-days: 0.430 before, 0.282 after.
 
 ![Alerted accounts against comparable accounts](charts/backtest_by_type.png)

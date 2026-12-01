@@ -109,8 +109,8 @@ Planted: a share of each type's signals was placed 3 to 40 days before a real ne
 
 | Type | Planted tied share | Cleared suppression | Lift | Chance gives this or more | Alerts | Lift | Chance gives this or more | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| new_hire | 25% | 238 | 1.68 | 0.0005 | 199 | 1.70 | 0.0005 | found |
-| job_advert | 12% | 314 | 1.64 | 0.0005 | 107 | 1.59 | 0.0005 | found |
+| new_hire | 25% | 238 | 1.68 | below 0.0005 (the floor of 2,000 shuffles) | 199 | 1.70 | below 0.0005 (the floor of 2,000 shuffles) | found |
+| job_advert | 12% | 314 | 1.64 | below 0.0005 (the floor of 2,000 shuffles) | 107 | 1.59 | below 0.0005 (the floor of 2,000 shuffles) | found |
 | partner_post | 5% | 164 | 1.09 | 0.2214 | 47 | 1.15 | 0.2669 | not separable from chance |
 | company_news | 0% | 337 | 0.98 | 0.6322 | 45 | 1.18 | 0.2569 | at chance, as planted |
 | web_visit | 0% | 627 | 1.03 | 0.2364 | 599 | 1.04 | 0.2584 | at chance, as planted |
@@ -120,6 +120,23 @@ Planted: a share of each type's signals was placed 3 to 40 days before a real ne
 - Noise types: company_news lift 0.98, shuffle result 0.632; web_visit lift 1.03, shuffle result 0.236. partner_post was planted with a tied share of 5%: lift 1.09, shuffle result 0.221, which is not separable from the noise types on this data.
 - `web_visit` produces 60% of the alerts, and its lift on alerts is 1.04 (shuffle result 0.258).
 - No weight, threshold or rule was changed after these numbers were seen. Where a planted effect is not separable from chance, the rule is left as designed.
+
+### The chance test: its floor and its unit
+
+- A shuffle result written 'below 0.0005 (the floor of 2,000 shuffles)' means that none of the 2,000 shuffles reached the observed number of deals. It is the smallest value the test can give. It is not zero, and it does not say how small the chance is.
+- The shuffle draws accounts from the eligible pool on the same date and fit band. It ignores that 997 alerted account-days sit on 401 accounts, so alerts on one account are counted as independent.
+- Account-level version: one unit per account, its first alert (or its first alert of the type), shuffled the same way. Whole rule: 217 of 401 accounts opened a deal against a chance mean of 169.0 and a chance maximum of 204. Result: below 0.0005 (the floor of 2,000 shuffles). The whole-rule result stays at the floor, which is what the planted tied alerts give by construction.
+
+| Group | Planted | Alert-level units | Alert-level: chance gives this or more | Account-level units | Opened a deal | Chance mean | Chance maximum | Account-level: chance gives this or more | Verdict at account level |
+|---|---|---|---|---|---|---|---|---|---|
+| all | all alerts | 997 | below 0.0005 (the floor of 2,000 shuffles) | 401 | 217 | 169.0 | 204 | below 0.0005 (the floor of 2,000 shuffles) | under 0.05 |
+| new_hire | planted | 199 | below 0.0005 (the floor of 2,000 shuffles) | 178 | 116 | 72.8 | 95 | below 0.0005 (the floor of 2,000 shuffles) | under 0.05 |
+| job_advert | planted | 107 | below 0.0005 (the floor of 2,000 shuffles) | 94 | 50 | 32.6 | 47 | below 0.0005 (the floor of 2,000 shuffles) | under 0.05 |
+| partner_post | planted | 47 | 0.2669 | 45 | 18 | 16.0 | 26 | 0.2979 | not under 0.05 |
+| company_news | planted with no tie | 45 | 0.2569 | 41 | 15 | 12.7 | 23 | 0.2734 | not under 0.05 |
+| web_visit | planted with no tie | 599 | 0.2584 | 316 | 133 | 119.0 | 148 | 0.0465 | under 0.05 (false positive: planted with no tie) |
+
+- At account level, web_visit falls under 0.05 although it was planted with no tie. Of the 316 accounts in that test, 68 also carry a tied alert of another type in the window. Five types are tested, and a result just under 0.05 can come up among five by chance. The alert-level test does not show it. The result for a noise type depends on the unit of the test.
 
 ### Alerts split into tied and not tied
 
