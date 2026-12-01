@@ -106,3 +106,90 @@ What will be created in the developer test account, and why:
 - A state file `state/properties.json` lists what exists after the run.
 
 Why this order: one step at a time, so that a failure points at one change. Quote calculations come last because they depend on everything else.
+
+### 2026-12-01: seed and compare (steps 5 and 6), written before the code, not run
+
+Status: this amendment describes two steps that are written and tested offline. Neither has run. `run_request.yaml` stays `steps: []`.
+No HubSpot call is made until a person lists the steps. Nothing below is verified against the live account unless it says so.
+
+**Order and gate.** The order is: create the 10 rollups in the UI, run `create_properties`, run `seed`, run `compare`. `seed` reads the property
+lists of quotes and line items first. If any of the 56 properties is missing, it stops and creates nothing. Reason: HubSpot did not
+calculate a record that existed before the property (NOTES.md, run 46663411433), and no step may delete a record. A quote seeded before
+the 21 quote calculations exist would stay blank for good. A switch in `step_seed.py` (`ALLOW_SEED_WITHOUT_QUOTE_CALCULATIONS`, off) would lift
+the gate. It stays off.
+
+**What is seeded, and why.** Each case is one quote with its lines, taken from `hubspot/seed_cases.yaml` (one readable list, with a reason per case).
+Numbers in the policy-edge cases are read from the policy file when the cases are built, not typed in. A case is seeded only if HubSpot can hold
+its values (the `representable` rule the formula tests use, now kept in `hubspot/seed_cases.py`).
+
+| Category | What | Why |
+| --- | --- | --- |
+| example | The 9 files in `examples/quotes` | The reference quotes the owner knows. Each outcome and approver is covered. |
+| discount_band_edge | Annual list at the band limit and one cent over it (20,000 and 75,000), same discount | The band changes at the limit, so the approver changes. A rounding or comparison slip shows here. |
+| discount_tier_edge | In each band, the first tier limit and the last tier limit, each at the limit and 0.01 points over | The approver changes at each limit. Tests `<=` against `<` and the rounded discount. |
+| term_edge | Each edge of the term table: the first and last month of every row, and one month without auto-renew | The term rule picks a row by range. Covers the row that does not exist (1 month without auto-renew). |
+| payment_edge | Net 30, 31, 60 and 61 | The two payment limits and the first day over each. |
+| precheck_fix | No payment terms, a recurring line without a term, a quote-level discount | The three reasons that send a quote back to the rep. |
+| precheck_deal_desk | Currency other than the policy currency, no recurring lines, mixed terms, a recurring line without a list price, an annual list of zero | The deal desk reasons that a rep cannot fix alone. |
+| one_time_credit | A one-time line with a negative price | The credit that could hide a discount (DESIGN section 7). |
+
+The exact count per category is printed by the seed step and written to `results/seed.json`. Cases that overlap an example are not repeated.
+No case sits on an exact half of the rounding step, because how HubSpot rounds a half is still an open question (section 6). A separate case
+for that is a proposal, not part of this build.
+
+**Names and finding them again.** A seeded quote has the title `NB-TEST <case id>`. Its lines are named `NB-TEST <case id> / L<n> <line name>`, where `<n>` is the
+line's place in the case. Case ids are fixed text in the data file and never start with `probe`, so no seeded name equals a probe record's name.
+`state/seed.json` maps each case id to the quote ID and the line IDs. A run looks in the state file first. If a case is not in it, the run searches for
+the exact title once (a record made by an earlier run that died before the state was saved). One hit is adopted. Two hits stop the run and nothing is
+written for that case. The state file is saved after every case.
+
+**Writes.** `seed` creates quotes, creates line items, and associates a line item with its quote through the default association
+(`PUT /crm/v4/objects/line_items/{id}/associations/default/quotes/{quote id}`). It never updates, archives or deletes a record. A record found by
+search or by state is used as it is. Every write is checked first: the title or name must start with `NB-TEST`. A quote is created with an explicit
+`hs_currency` (the currency of the case, `EUR` by default), because a quote made without one has a blank `hs_currency` (NOTES.md, run 46664544142). A second run
+sends no create and no association. The six probe quotes are never searched for or read.
+After each association the step reads it back. The first failure stops the run. Two failed cases in a row also stop it.
+
+Not proven by any probe: the association call (no probe associated anything), and `hs_currency` `EUR` (the account's company currency is USD, and a currency
+may need to be enabled first). Both are first-run risks. The step stops on the first error and records the exact reply.
+
+**What compare reads.** For each seeded quote, from `state/seed.json`: the inputs (to detect a value that HubSpot changed), the associated line items,
+and the nb_ calculated values. Per line, the 13 line calculations. Per quote, `nb_required_approver`, `nb_route_outcome`, `nb_annual_list`, `nb_annual_net`
+and `nb_effective_discount_pct`. It uses GET only.
+
+**What is expected.** The simulator runs the generated formulas on the raw strings that were written, as HubSpot would, and gives all 13 line values and all five quote
+values. The Python engine gives outcome and approver for every quote, and the three numbers when the quote reaches the rules. A quote value must agree with every
+expected value that exists. A line value is checked against the simulator only (the engine has no line values).
+
+**What counts as a match.**
+- `nb_route_outcome` and `nb_required_approver`: exact text.
+- Counts, flags, term, billings per year and discount used: exact number. HubSpot returns every value as a string, so `"0.00"`, `"0"` and `"0.0"` are the same number.
+- `nb_annual_list`, `nb_annual_net`, `nb_effective_discount_pct`, `nb_line_annual_list` and `nb_line_annual_net`: equal within an absolute difference smaller than half of the rounding
+  step. With `rounding_decimals: 2` that is 0.005. Why: both sides round to two decimals, so a correct answer is equal to the cent. HubSpot works in floating point and may
+  return `35995.99999999999` or `35996.00`. Float error on these seeded values is far below 0.005 (a double holds about 15 digits, and no seeded value is above 1,000,000).
+  A difference of a full step, 0.01, is a mismatch, not noise. That is the size of an exact-half rounding difference, which is what the open question in section 6 is about,
+  and it can move a quote across a limit. A tolerance of 0.01 or more would hide it. The tolerance is read from the policy's `rounding_decimals`.
+  The unrounded line values are checked with the same rule.
+- A value that HubSpot returns but the simulator expects blank, and the reverse, is not a match.
+
+**Waiting and blanks.** HubSpot fills a calculation within seconds on a new record, and a rollup after the lines are associated. The time for a rollup is not measured. Compare reads every
+quote and line, then re-reads only those with a value that is blank or not yet equal. At most 6 reads, 15 seconds apart (75 seconds of waiting at most). The numbers are constants in
+`step_compare.py`. A value that differs on an early read is re-read too, because a rollup can be half filled. A blank that is still blank at the last read is reported as
+"not calculated", never as a mismatch. A value that is present but wrong at the last read is a mismatch. The report lists every quote that was still blank and which values.
+Waiting cannot help a record that existed before its property did (NOTES.md: not recalculated in 60 seconds). Seeding after the properties exist avoids that case.
+
+**Two modes, chosen by what exists.** Compare reads the quote property list. If all five quote values exist, the mode is FULL. If any is missing, the mode is LINE-ONLY: only the
+13 line values are compared, quote-level values are not read, and the first line of `results/COMPARE.md` says `Mode: LINE-ONLY` with the missing property names.
+A missing line calculation is a failure in either mode.
+
+**Report.** `results/COMPARE.md`: first line is the mode. Then exact counts at quote level (matched, mismatched, not calculated, other failures) and at value level.
+Then one table row per quote. Then every mismatch with the expected and the actual value, and every quote still blank. Compare writes nothing to HubSpot.
+
+**What counts as a failed comparison.** Any one of: a mismatch on any compared value; any value still blank at the last read; a case missing from the state file; a quote or line that cannot be read;
+the lines of a quote not associated with it; an input that HubSpot returns different from what was written; a missing line calculation. The step prints the result and exits with an error when it fails.
+A pass needs every seeded quote matched and no other class above zero. A LINE-ONLY pass is not a pass of the quote calculations, and the report says so.
+
+**Open point, switched off: forcing a recalculation.** If a seeded quote is still blank after the last read, a way to force a calculation would be one write: change one input on
+that record to another value and back (for example `nb_payment_terms_days`). It is not known whether HubSpot recalculates a property on such a write or whether the record would be
+calculated at all. The only record it may touch is a seeded `NB-TEST` quote or line. This is proposed only. It is not implemented, compare has no write path, and a test asserts that compare sends only GET requests.
+It should be built only if a real run leaves seeded records blank.
