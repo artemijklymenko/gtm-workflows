@@ -86,7 +86,7 @@ Fix-queue handling in the simulation: each row gets a fix delay drawn from a ran
 - One-time lines are billed once, on the first invoice.
 - Service start is the close date plus a number of days from config (an assumption).
 - Invoice date: the first invoice is dated the day it is created. Later invoices are dated the first day of their period and are created in advance with status `scheduled`.
-- Invoice key: `<deal_id>:<quote_id>:<period_no>`. It is the idempotency key and the reconciliation join key.
+- Invoice key: `<deal_id>:<quote_id>:<period_no>`. It is the idempotency key. Reconciliation does not join on it: it joins on deal and period, so a copy made by hand under another key is still found.
 - Test oracle: a second calculation, written separately in the tests with `fractions.Fraction` and a day-by-day count, checks every invoice total and the sum per deal, the way `quote-approval-routing` uses an oracle. The oracle shares no code with the builder.
 
 ### 5.3 Sender that is safe to retry
@@ -97,7 +97,7 @@ Fix-queue handling in the simulation: each row gets a fix delay drawn from a ran
   - Rejected with a reason: not retried, because the same payload fails again. Goes straight to the dead-letter queue with the reason.
   - Service unavailable: definite failure, nothing created. Retry after backoff.
   - Timeout or connection lost: ambiguous. The invoice may or may not exist.
-- The lost-response rule: after any ambiguous outcome, the next action is a lookup by key in finance, never a blind resend. If the lookup finds the invoice, the item is done. If it finds nothing, the next attempt is a normal send. If the lookup itself fails, the lookup is retried. This rule holds in the dead-letter redrive too: a redrive starts with a lookup.
+- The lost-response rule (also applied to a new item and to an item found mid-send after a restart): after any ambiguous outcome, the next action is a lookup by key in finance, never a blind resend. If the lookup finds the invoice, the item is done. If it finds nothing, the next attempt is a normal send. If the lookup itself fails, the lookup is retried. This rule holds in the dead-letter redrive too: a redrive starts with a lookup.
 - Backoff: base, factor and cap in config, on a simulated clock. No real sleeping. A bounded number of attempts, then dead letter.
 - The finance stub honors idempotency keys by default (config). A request with a known key returns the original invoice. With that switched off, a duplicated delivery creates a second invoice. The chaos tests show both cases, and the second case is what reconciliation is for.
 - Dead-letter queue: items with a reason (`rejected:<reason>` or `retries_exhausted`). A daily redrive (config hour, limited number of redrives per item) gives retries-exhausted items a fresh budget. Rejected items are not redriven. They wait for a person.
@@ -107,10 +107,12 @@ Fix-queue handling in the simulation: each row gets a fix delay drawn from a ran
 - Runs once a day at a config hour. Compares the expected invoices (from the CRM side and the builder, for every deal that passed the gate) with the finance list.
 - Findings:
   - `missing`: expected invoice not in finance, and the deal passed the gate more than a grace period ago. Each missing finding says whether the item sits in a named queue. A missing invoice that sits in no queue is a silent failure.
-  - `duplicate`: more than one finance invoice for one key.
-  - `amount_mismatch`: net or gross differs from the expected value by more than a cent.
-  - `wrong_customer`: customer id differs from the deal's customer.
-  - `invoice_without_deal`: a finance invoice whose deal is not a closed-won deal in scope, or whose key is unknown.
+  - `duplicate`: more than one active finance invoice for one deal and period. The key is not used, so a copy under another key counts. A void or cancelled invoice is not active and counts as missing.
+  - `amount_mismatch`: net, VAT, gross or VAT rate differs from the expected value. No tolerance.
+  - `currency_mismatch`, `wrong_customer`.
+  - `field_mismatch`: legal entity, VAT ID, period dates, payment terms, the invoice date of a later period, or the due date differs.
+  - `invoice_without_deal`: a finance invoice whose deal is not a closed-won deal in scope, or whose period is not on the schedule.
+- The expected values come from the builder, so a wrong builder passes. Only the oracle tests catch that.
 - This is the control that finds a silent failure, because it reads finance and the CRM and ignores what the sender believes.
 
 ### 5.5 Monitor and runbook
@@ -150,23 +152,25 @@ The runbook (`reports/RUNBOOK.md`, generated with the config values) says what t
 - Close time of day: the shared data has dates only. The generator adds a close time per deal.
 - The generator (own seed, own tests) writes:
   - `inputs/billing_details.csv`: per customer, legal entity, billing contact name and email, VAT ID, PO required and PO number, billing frequency, payment terms, billing currency, with gaps.
-  - `inputs/billing_corrections.csv`: what an owner would enter when a fix row is worked.
+  - `inputs/corrections.csv`: what an owner would enter when a fix row is worked.
   - `inputs/crm_edits.csv`: edits applied to quote lines after acceptance (the "CRM state"). The corrections undo them.
   - `inputs/crm_close_times.csv` and `inputs/manual_baseline.csv` (date the old process issued the invoice by hand).
-  - `answer/injected_problems.csv`: every gap and edit, by deal. The pipeline code never reads it. A test proves that two ways: pipeline output does not change when the file is deleted or altered, and no file open during a run touches it. Only `validate.py` reads it.
-- Some injected gaps cannot be seen by the gate on purpose (a wrong VAT ID with a valid format, a wrong contact with a valid email). They show up as misses in `VALIDATION.md`.
+  - `answer/injected_problems.csv`: every gap and edit, by deal. The pipeline code never reads it. A test proves that two ways: pipeline output does not change when the file is deleted or altered, and no file open during a run touches it. Only the validation code (`d2ilib/validation.py`, called by `run.py`) reads it.
+- Some injected gaps cannot be seen by the gate on purpose (a wrong VAT ID with a valid format, a wrong contact with a valid email). They are listed apart in `VALIDATION.md` and are not counted as misses.
 - Baseline lag: drawn from a distribution in config (a log-normal body plus a share of long-tail deals). It is an assumption.
-- Finance-side errors for the reconciliation validation (a deleted invoice, a changed amount, a changed customer, a duplicate, an orphan) are injected after a run into the stub store by a separate injector, which writes its own answer file.
+- Finance-side errors for the reconciliation validation (14 single kinds, such as a deleted or voided invoice, a changed amount, VAT, currency or customer, a duplicate, an orphan, and two overlapping patterns) are injected after a run into the stub store by a separate injector, which writes its own answer file.
 
 ## 8. Evidence
 
 - Chaos tests: the whole pipeline under each fault alone and under all together, with several seeds, at stress rates from config. Invariants:
-  1. Every deal is in exactly one named place. Every deal that passed the gate ends with all its invoices once each, or has the missing invoices in the send queue or the dead-letter queue.
-  2. No finance invoice key appears twice.
+  1. Every deal is in exactly one named place (fix queue, send queue, dead-letter queue or invoiced). A deal that is invoiced has each key in finance. A deal in the fix queue has an open row and no invoice. A deal that is not ready has no invoice.
+  2. Finance honors keys: no key appears twice. Finance ignores keys: the sender created no key twice, every extra invoice came from a duplicate delivery, and reconciliation reports exactly those.
   3. For deals with all invoices in finance, the sum of finance net and gross equals the schedule built from the quote (checked against the oracle). This compares finance with the builder's own output and the oracle, not with the CRM deal amount.
+  4. No item goes past its attempt limit without being dead-lettered.
+  5. Reconciliation finds only duplicates and missing invoices that sit in a named queue.
 - If an invariant fails, that is a finding. The cause is fixed and the CHANGELOG records it.
-- Lag: closed-won to invoice issued, simulated pipeline against the baseline, split by ready at close and waited in the fix queue.
-- Detection time for the injected outage: time to the first monitor alert and time to the first reconciliation finding, with the thresholds used.
+- Lag: closed-won to invoice issued in the simulated pipeline, by group. It does not support a comparison with the assumed baseline (see the amendment on the lag report).
+- Detection time for the injected outage: time to the first monitor alert and to the first reconciliation finding, from the start of the outage and from the first affected invoice, with the thresholds used.
 - `VALIDATION.md`: gate against injected gaps (caught, missed, false alarms) and reconciliation against injected finance errors. All counts come from code.
 
 ## 9. Tax, simplified
@@ -250,3 +254,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 ### 2026-12-01: detection reported on two clocks (after the independent review)
 
 - Section 8 says "time to the first monitor alert and time to the first reconciliation finding". Both are now given from the start of the window and from the first affected invoice, because the first invoice can be hours after the start and a traffic-fed monitor cannot fire before it. The failure modes table gains the no-traffic row. The detection report also repeats the event over seeds and moves the outage window in 14-day steps. Each scenario is still one kind of event.
+
+### 2026-12-01: the body made to describe what exists (after the independent review)
+
+- Section 5.4 now lists the findings as built (deal and period, not key, for duplicates; the compared fields), section 5.2 says reconciliation does not join on the key, section 7 names the files and the validation module as they are (`corrections.csv`, `d2ilib/validation.py`) and says undetectable gaps are listed apart and not counted as misses, and section 8 lists the invariants that the code checks. Two checks that could never fire were removed from the invariant function. Earlier amendments above record each change on the day it was made.

@@ -86,6 +86,8 @@ All are rebuilt by one command and are identical on every run (PNG bytes may dif
 
 - Credit notes and mid-term changes. Designed in `DESIGN.md` section 10, not built: the shared data has no amendment records. A re-quote on an invoiced period, or a change after ready, stops and goes to the fix queue for a person.
 - Real tax. VAT rates are placeholders. No registry lookup of VAT IDs, no place-of-supply rules, no e-invoicing format, no legal numbering.
+- Creating each invoice at the start of its period. The builder creates every invoice of a deal in finance at close: 89 invoices at the end of the default run, 56 of them dated in the future, and up to 13 for one deal (a 36-month term billed monthly would give 36). Real systems usually create an invoice at the start of its period or keep a schedule object. The consequences here: invoice numbers are taken at close, not in period order; voiding a future invoice if the contract changes needs a finance action per invoice; a change to the deal after close has to be pushed into invoices that already exist (it stops and goes to a person today).
+- A minimum billed period. A stub period can be one day long and then gets its own invoice: the report's worked example is EUR 3839.28 for one day. The shortest period in this data is 3 days (EUR 4469.04, deal D00367). Merging a short stub into the next period is an open decision.
 - A fix path for a deal with no accepted quote. The 91 such deals fail the gate and stay in the fix queue for good in the simulation.
 - A comparison of the deal amount with the quote total. It is not meaningful (see above). The check compares annual recurring values and only warns.
 - The error rate of the manual process (wrong invoices). Only its lag is assumed.
@@ -96,6 +98,14 @@ All are rebuilt by one command and are identical on every run (PNG bytes may dif
 - A fix that introduces a new gap. In the simulation every fix works.
 
 The one step to cut first, if scope has to shrink: calendar proration of the first period (`DESIGN.md` section 11). Setting its three flags to false is a tested path.
+
+## What a real hand-off has that this does not
+
+- Amendments and re-quotes after close. Here a re-quote on an invoiced period stops and waits for a person, and there is no watch on a deal after its invoices exist beyond the send-time check. Real hand-offs get upsells, downgrades, early terminations and renewals, each needing credit notes or new schedules.
+- Billing schedules and invoice numbering owned by the finance system. Here the pipeline builds every invoice and finance only stores it, with a number taken from a counter.
+- Key expiry in real finance APIs. The stand-in keeps every key for ever. Real systems expire keys, and a key that expires inside the retry window turns a replay into a new invoice (open decision 11).
+- Master data for the purchase order and the legal entity. Here both come from a generated billing record. Real billing details sit in a finance master that can disagree with the CRM, and a customer can be missing there (the stand-in has one rejection reason for it).
+- Real tax: place-of-supply rules, rates in force on the invoice date, VAT ID validation against a registry, e-invoicing formats and legal numbering. The VAT here is a placeholder table.
 
 ## How it is tested
 
@@ -125,6 +135,8 @@ The one step to cut first, if scope has to shrink: calendar proration of the fir
 11. Whether the real finance API can look up an invoice by idempotency key, and for how long it keeps keys. The sender relies on both: after any ambiguous result and before the first send it lists invoices filtered by key, and the stand-in supports that filter. If the real API cannot filter by key, the lookup rule needs another route, such as a search on the deal and period, and the duplicate defense changes. If keys expire, a key must stay valid for the whole retry window: with the settings in `config.yaml` that is up to 5.6 days from the first attempt to the last possible redrive (an upper bound computed from the retry limit, the backoff and the redrive limit). A key that expires inside that window turns a replay into a new invoice. The stand-in never expires keys.
 12. What a re-quote or an edit after ready should do. Here it stops and waits for a person. The credit note path that would amend an invoice is not built.
 
+13. Whether a stub period below some length should be merged into the next period, and the length. There is no rule today: a first period can be one day long (the worked example in `reports/READINESS.md`).
+
 ## Run it
 
 ```
@@ -133,6 +145,6 @@ python deal-to-invoice/run.py            # inputs, answer files, reports, charts
 python -m pytest deal-to-invoice -q
 ```
 
-Python 3.12 or later; standard library, PyYAML, matplotlib and pytest only. No pandas. No network calls. The shared data is read, never changed.
+Python 3.12 or later; standard library (SQLite included), PyYAML, matplotlib and pytest only. No pandas. No network calls. The shared data is read, never changed. This folder is not in the repo's CI file yet. It will be added at integration, so until then the tests run only where this command is run by hand.
 
 Built with an AI coding assistant. The change log lists every change in order.

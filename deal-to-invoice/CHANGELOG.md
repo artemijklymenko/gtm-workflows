@@ -55,7 +55,7 @@ Wrote `DESIGN.md` first and committed it alone, before any code: workflow diagra
 ## 12. Finance-side error injector and validation
 - Added `d2ilib/finance_errors.py`, `d2ilib/validation.py`, `d2ilib/vtext.py`; `VALIDATION.md` is generated.
 - First run crashed on a deleted invoice (a None left in a list). Fixed.
-- Result: gate caught 28 of 28 expected failures, 0 missed, 0 false alarms; reconciliation caught 315 of 315 injected errors, 0 false alarms. Four injected problems are invisible to the gate by design.
+- Result: gate caught 28 of 28 expected failures, 0 missed, 0 false alarms (a check of the code against its own generator, not an accuracy figure); reconciliation caught 315 of 315 injected errors, 0 false alarms. Four injected problems are invisible to the gate by design.
 
 ## 13. Reports, charts, one command
 - Added `d2ilib/analysis.py`, `d2ilib/reports.py`, `d2ilib/charts.py`, `run.py`, `reports/`.
@@ -127,3 +127,10 @@ The review found the evidence weaker than the headline. The entries below are th
 - Change: both clocks are reported. Run on the default seed: the monitor fired 9.0 hours after the outage began (0.5 after the first affected invoice) and the reconciliation 36.2 hours after (27.8 after). The report states that the scenario is a single event and repeats it. Over the default seed and 20 more seeds the numbers do not move (21 of 21 runs have the same deal ready in the window), which is stated as one event repeated, not as evidence. Moving the same 36-hour window in 14-day steps (20 windows): 1 of 20 had any invoice ready inside it (monitor 2.0 hours after that invoice and 13.0 after the window start), so 19 of 20 windows had nothing that could fire. Worker stopped: 17 of 21 runs had traffic, the monitor fired 2.0 to 2.8 hours after the first affected invoice (4.0 to 58.0 after the window start) and the reconciliation 12.2 to 35.8 hours after. An alert after the window plus 3 days is no longer counted as detection of the window. The no-traffic blind spot is a row in the failure modes table in `DESIGN.md` and a sentence in the README.
 - Not done: a heartbeat or a synthetic call that would detect an outage with no traffic is not built.
 - Tests: 472 before, 473 after (run).
+
+## 23. D9: smaller items
+- Before: the README had no open decision on very short billed periods and no mention that every future-period invoice is created in finance at close. SUMMARY.md listed "gate: caught: 28" with no note that the count checks the code against its own generator. The README had no section on what a real hand-off adds, and no word on CI. DESIGN.md still described the old key and join, the old file names and the two invariant checks that could never fail.
+- Change: new open decision 13 (minimum billed period) and a "What was cut" entry on creating all invoices at close, with the consequences for numbering, voiding and changes. A new section, "What a real hand-off has that this does not" (amendments and re-quotes, finance-owned schedules and numbering, key expiry, master data, real tax). READINESS.md gets an "Invoice periods" section. SUMMARY.md carries the tautology note. The README says the folder is not in the repo's CI file and will be added at integration. DESIGN.md body brought in line with the code.
+- After (run): shortest billed period 3 days (EUR 4469.04, D00367); worked one-day stub D00193 quarterly, EUR 3839.28 over 5 invoices; 89 invoices in finance at the end of the default run, 56 dated in the future, up to 13 for one deal. The 28 of 28 gate count stays labelled as a check against the generator.
+- Also recorded: the two invariant checks that could not fail (dead in every mode) were removed in D1, not here.
+- Tests: 473 before, 474 after (run), plus 6 new keys in the README number check.

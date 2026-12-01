@@ -103,6 +103,36 @@ def detection(res, start, end):
             "recon_read_failures": res.recon_failed}
 
 
+def period_facts(res, crm, cfg):
+    """Facts about billed periods in the primary run: the shortest ones, how many invoices are created in finance at close for a future date, and a
+    worked one-day stub (a deal in this data, billed from the last day of March: the first invoice covers one day)."""
+    from datetime import timedelta as _td
+    from .builder import build_invoices
+    items = []
+    for k, i in sorted(res.sender.items.items()):
+        p = i.payload
+        days = (date.fromisoformat(p["period_end"]) - date.fromisoformat(p["period_start"])).days + 1
+        items.append((days, D(p["net"]), p["deal_id"], p["period_no"], p["period_count"]))
+    items.sort(key=lambda x: (x[0], x[2], x[3]))
+    snap = res.finance.snapshot()
+    per_deal = Counter(i["deal_id"] for i in snap)
+    out = {"shortest": items[:3], "invoices": len(snap), "scheduled": sum(1 for i in snap if i["status"] == "scheduled"),
+           "most_per_deal": max(per_deal.values()) if per_deal else 0, "example": None}
+    for d, rec in sorted(res.recs.items()):
+        if rec.ready_at is None:
+            continue
+        q = res.store.lines(crm.quote_by_deal[d]["quote_id"])
+        rec_lines = [ln for ln in q if ln["kind"] == "recurring"]
+        freq = rec_lines[0]["billing_frequency"] if rec_lines else ""
+        if freq in ("monthly", "quarterly") and cfg["builder"]["prorate_first_period"][freq]:
+            start = date(2026, 3, 31)
+            inv = build_invoices(d, crm, res.store, cfg, start - _td(days=cfg["builder"]["service_start_offset_days"]))[0]
+            days = (date.fromisoformat(inv["period_end"]) - date.fromisoformat(inv["period_start"])).days + 1
+            out["example"] = {"deal": d, "freq": freq, "start": start.isoformat(), "days": days, "net": D(inv["net"]), "periods": inv["period_count"]}
+            break
+    return out
+
+
 def detection_spread(dets):
     """Spread of the detection times over several runs of the same scenario. A run with no invoice that became ready inside the window has no traffic and nothing to detect."""
     def col(key):
@@ -206,7 +236,7 @@ def retry_window_days(cfg):
     return (2 * budget + 1440 * cfg["dlq"]["max_redrives"]) / 1440
 
 
-def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp, spread_o=None, spread_w=None, spread_m=None):
+def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp, spread_o=None, spread_w=None, spread_m=None, pf=None):
     """The numbers the README quotes."""
     from collections import OrderedDict
     s = OrderedDict()
@@ -253,6 +283,15 @@ def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary
         s[f"chaos duplicate deliveries that made an extra invoice, {label}"] = sum(a["delivery_extras"] for a in m)
         s[f"chaos duplicates reported by reconciliation, {label}"] = sum(a["recon_dups"] for a in m)
     s["longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)"] = f"{retry_window_days(cfg):.1f}"
+    if pf:
+        s["shortest billed period, days"] = pf["shortest"][0][0]
+        s["shortest billed period, net EUR"] = pf["shortest"][0][1]
+        s["invoices in finance at the end of the default run"] = pf["invoices"]
+        s["of which dated in the future (scheduled)"] = pf["scheduled"]
+        s["most invoices created in finance for one deal"] = pf["most_per_deal"]
+        if pf["example"]:
+            s["worked stub: days in the first invoice"] = pf["example"]["days"]
+            s["worked stub: net EUR of the first invoice"] = pf["example"]["net"]
     s["chaos runs"] = sum(a["runs"] for m in matrix.values() for a in m)
     s["chaos runs with invariants held"] = sum(a["held"] for m in matrix.values() for a in m)
     s["outage: monitor first alert, hours after first affected invoice ready"] = f1(det_o["monitor_from_ready_h"])

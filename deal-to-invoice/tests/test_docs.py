@@ -12,7 +12,9 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
                 "deal amount against quote total: differs by more than 1 EUR", "deal amount against quote total: differs by more than 10 percent",
                 "deal amount against quote annual recurring: differs by more than 1 EUR",
                 "longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)", "chaos runs", "chaos runs with invariants held",
-                "chaos duplicate deliveries that made an extra invoice, finance ignores keys", "chaos duplicates reported by reconciliation, finance ignores keys", "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
+                "chaos duplicate deliveries that made an extra invoice, finance ignores keys", "chaos duplicates reported by reconciliation, finance ignores keys", "shortest billed period, net EUR", "invoices in finance at the end of the default run", "of which dated in the future (scheduled)", "most invoices created in finance for one deal",
+                "worked stub: days in the first invoice", "worked stub: net EUR of the first invoice",
+                "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
         assert str(s[key]) in readme, key
     for key in ("ready: invoiced in the tick of the close (zero by construction), one seed", "ready: delayed by a fault, one seed", "ready: deal runs delayed by a fault, pooled seeds",
                 "ready: deal runs, pooled seeds", "waited: pipeline median days (one seed)", "waited: pipeline p90 days (one seed)", "all with a quote: assumed baseline median days",
@@ -38,9 +40,9 @@ def test_no_first_person_in_the_documents():
         assert not re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", re.sub(r"`[^`]*`", "", text)), name
 
 
-
-
-def test_no_first_person_in_the_documents():
-    for name in ("README.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md"):
-        text = (HERE / name).read_text(encoding="utf-8")
-        assert not re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", re.sub(r"`[^`]*`", "", text)), name
+def test_readme_has_the_hand_off_section_and_the_ci_note():
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    assert "## What a real hand-off has that this does not" in readme
+    assert "not in the repo's CI file yet" in readme
+    summary = (HERE / "reports" / "SUMMARY.md").read_text(encoding="utf-8")
+    assert "not accuracy figures" in summary

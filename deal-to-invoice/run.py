@@ -42,6 +42,7 @@ def main(out_dir=None, quiet=False):
         primary = runs["primary"]
         scope = scope_counts(crm, cfg)
         rd = an.readiness(primary)
+        pf = an.period_facts(primary, crm, cfg)
         cmp = an.amount_comparison(crm, cfg, invoiceable_deals(crm, cfg))
         lag = an.lag_tables(runs, inputs, cfg["report"]["small_sample_deals"], cfg["sim"]["tick_minutes"])
         o = cfg["faults"]["outage"]
@@ -56,9 +57,9 @@ def main(out_dir=None, quiet=False):
         gate_v = validation.validate_gate(primary, crm, answer)
         seeds = [cfg["seed"]] + list(range(1, n_seeds + 1))
         recon_v = validation.validate_recon(cfg, crm, inputs, sf, work, seeds, cfg["seed"], REPO_ROOT / cfg["answer_dir"])
-        summary = an.headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp, spread_o, spread_w, spread_m)
+        summary = an.headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp, spread_o, spread_w, spread_m, pf)
         charts.detection_chart(primary, det_o, cfg, out / "charts" / "detection_outage.png")
-        files = {"READINESS.md": reports.readiness_md(scope, rd, cfg, cmp), "LAG.md": reports.lag_md(lag, cfg), "DETECTION.md": reports.detection_md(cfg, det_o, det_w, alerts_all, spread_o, spread_w, spread_m),
+        files = {"READINESS.md": reports.readiness_md(scope, rd, cfg, cmp, pf), "LAG.md": reports.lag_md(lag, cfg), "DETECTION.md": reports.detection_md(cfg, det_o, det_w, alerts_all, spread_o, spread_w, spread_m),
                  "CHAOS.md": reports.chaos_md(matrix, cfg), "RUNBOOK.md": reports.runbook_md(cfg), "SUMMARY.md": reports.summary_md(summary)}
         for name, text in files.items():
             (out / name).write_text(text, encoding="utf-8")

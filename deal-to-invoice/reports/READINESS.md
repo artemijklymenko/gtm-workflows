@@ -80,4 +80,18 @@ Of the 35 deals, 3 have a term other than 12 months and 23 have a one-time line.
 
 The check in the gate compares the deal amount with the quote's annual recurring value rebuilt from the lines, with a tolerance of 1.0 percent. Its mode is `warn`: a difference is reported and nothing is blocked. Whether it should block is an open decision. The shared data does not make the quote and the deal amount equal by construction, only close, so a warning here is not a finding about the business.
 
+## Invoice periods
+
+The builder makes every invoice of a deal at close: 89 invoices in finance at the end of the default run, 56 of them dated in the future (status scheduled), and up to 13 for one deal. Real systems usually create each invoice at the start of its period or keep a schedule object.
+
+Shortest billed periods in the data:
+
+| Days | Net EUR | Deal | Period | Of |
+| --- | --- | --- | --- | --- |
+| 3 | 4469.04 | D00367 | 1 | 13 |
+| 8 | 848.52 | D00683 | 13 | 13 |
+| 15 | 4596.92 | D00402 | 1 | 5 |
+
+A stub period can be as short as one day. Worked example: D00193 is billed quarterly. If its service started on 2026-03-31, the first invoice would cover 1 day and be EUR 3839.28, one of 5 invoices. There is no minimum-period rule: whether a stub below some length should be merged into the next period is an open decision.
+
 Deals with a deal-amount warning at ready: 1: D00219: deal amount 30940, quote annual recurring 30529.71, difference 1.33 percent.
