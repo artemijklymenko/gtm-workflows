@@ -1,39 +1,21 @@
 {
   "adopted_by_search": 0,
-  "associations_created": 83,
-  "associations_existing": 0,
+  "associations_created": 0,
+  "associations_existing": 83,
   "by_category": {
     "discount_band_edge": 4,
     "discount_tier_edge": 12,
-    "example": 9,
-    "one_time_credit": 1,
+    "example": 7,
     "payment_edge": 4,
-    "precheck_deal_desk": 3,
+    "precheck_deal_desk": 2,
     "precheck_fix": 2,
     "term_edge": 12
   },
-  "cases": 47,
-  "failures": [
-    {
-      "case": "ex05-finance-hidden-discount-and-credit",
-      "error": "POST /crm/v3/objects/line_items -> 400: {'status': 'error', 'message': \"Price: '-15000' was not valid (must not be negative): Price: '-15000' was not valid (must not be negative)\", 'correlationId': '01a23245-0cb0-759d-886c-45d4e3ccf384', 'errors': [{'subCategory': 'INVALID_PRICE', 'message': \"Price: '-15000' was not valid (must not be negative)\", 'context': {'price': ['-15000']}}], 'category': 'VALIDATION_ERROR'}"
-    },
-    {
-      "case": "ex09-deal-desk-one-time-credit",
-      "error": "POST /crm/v3/objects/line_items -> 400: {'status': 'error', 'message': \"Price: '-8000' was not valid (must not be negative): Price: '-8000' was not valid (must not be negative)\", 'correlationId': '01a23245-3cd9-77c7-832e-4b5c6a7d1d6c', 'errors': [{'subCategory': 'INVALID_PRICE', 'message': \"Price: '-8000' was not valid (must not be negative)\", 'context': {'price': ['-8000']}}], 'category': 'VALIDATION_ERROR'}"
-    },
-    {
-      "case": "dd-credit-only-zero-list",
-      "error": "POST /crm/v3/objects/line_items -> 400: {'status': 'error', 'message': \"Price: '-1000' was not valid (must not be negative): Price: '-1000' was not valid (must not be negative)\", 'correlationId': '01a23247-391d-755c-9bd8-e31b8db11d31', 'errors': [{'subCategory': 'INVALID_PRICE', 'message': \"Price: '-1000' was not valid (must not be negative)\", 'context': {'price': ['-1000']}}], 'category': 'VALIDATION_ERROR'}"
-    },
-    {
-      "case": "one-time-credit",
-      "error": "POST /crm/v3/objects/line_items -> 400: {'status': 'error', 'message': \"Price: '-11875' was not valid (must not be negative): Price: '-11875' was not valid (must not be negative)\", 'correlationId': '01a23247-415e-703e-9f1d-553d7b48e4bf', 'errors': [{'subCategory': 'INVALID_PRICE', 'message': \"Price: '-11875' was not valid (must not be negative)\", 'context': {'price': ['-11875']}}], 'category': 'VALIDATION_ERROR'}"
-    }
-  ],
-  "lines_created": 86,
-  "lines_existing": 0,
-  "quotes_created": 47,
-  "quotes_existing": 0,
-  "skipped_cases": 0
+  "cases": 43,
+  "failures": [],
+  "lines_created": 0,
+  "lines_existing": 83,
+  "quotes_created": 0,
+  "quotes_existing": 43,
+  "skipped_cases": 4
 }
