@@ -69,3 +69,6 @@ cases:
 
   # The one-time credit that could hide a discount.
   - {id: one-time-credit, category: one_time_credit, recipe: precheck, check: one_time_credit, why: "A one-time line with a negative price next to a full-price recurring line"}
+
+  # The rounding probe: an exact half of the rounding step. A mismatch here is a finding, not something to fix.
+  - {id: rounding-probe-exact-half, category: rounding_probe, recipe: rounding_probe, why: "List 40000, net 35998: effective discount 10.005 percent, an exact half; the engine rounds to 10.01"}

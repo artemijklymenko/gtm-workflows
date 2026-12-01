@@ -184,6 +184,17 @@ def build_precheck(policy, case):
     raise ValueError(f"Unknown pre-check {check}")
 
 
+def build_rounding_probe(policy, case):
+    """List 40,000, net 35,998: the effective discount is 10.005 percent, an exact half of the rounding step.
+
+    The engine rounds half up and gets 10.01, which is over the 10 percent limit of the first tier in band B (Sales Manager).
+    A floating point round_nearest could give 10.00 (nobody). This case is a probe: a difference is a finding, not a fault to fix.
+    """
+    line = platform(40000, 0)
+    line["unit_price"] = 35998
+    return base_quote(policy, case, [line, onboarding()])
+
+
 def build_example(policy, case):
     quote = json.loads((EXAMPLES / case["file"]).read_text(encoding="utf-8"))
     quote["name"] = case["why"]
@@ -192,7 +203,8 @@ def build_example(policy, case):
 
 
 RECIPES = {"example": build_example, "band_edge": build_band_edge, "tier_edge": build_tier_edge,
-           "term_edge": build_term_edge, "payment_edge": build_payment_edge, "precheck": build_precheck}
+           "term_edge": build_term_edge, "payment_edge": build_payment_edge, "precheck": build_precheck,
+           "rounding_probe": build_rounding_probe}
 
 
 def load_entries(path=CASES_PATH):

@@ -93,8 +93,8 @@ def test_a_correct_hubspot_matches_on_every_quote(seeded):
     text = report(tmp_path)
     assert text.splitlines()[0].startswith("Mode: FULL")
     assert "Result: PASS" in text
-    assert "- Matched: 43" in text and "- Mismatched: 0" in text and "- Not calculated (still blank at the last read): 0" in text
-    assert len([line for line in text.splitlines() if line.startswith("| ") and line.split("|")[8].strip() == "match"]) == 43
+    assert "- Matched: 44" in text and "- Mismatched: 0" in text and "- Not calculated (still blank at the last read): 0" in text
+    assert len([line for line in text.splitlines() if line.startswith("| ") and line.split("|")[8].strip() == "match"]) == 44
     assert waits == []                                                     # nothing was blank, so no waiting
     assert "- Reads used: 1 of at most 6" in text
 
@@ -122,7 +122,7 @@ def test_a_wrong_text_value_is_a_mismatch_with_both_expected_values(seeded):
     with pytest.raises(HubSpotError):
         run(fake)
     text = report(tmp_path)
-    assert "Result: FAIL" in text and "- Mismatched: 1" in text and "- Matched: 42" in text
+    assert "Result: FAIL" in text and "- Mismatched: 1" in text and "- Matched: 43" in text
     assert "- tier-B-first-at, quote, nb_required_approver: expected engine none, simulator none; actual 'sales_manager'" in text
 
 
@@ -157,7 +157,7 @@ def test_blank_values_are_re_read_and_then_match(seeded):
     waits = []
     run(fake, waits)
     text = report(tmp_path)
-    assert "Result: PASS" in text and "- Matched: 43" in text
+    assert "Result: PASS" in text and "- Matched: 44" in text
     assert len(waits) == 2 and set(waits) == {step_compare.WAIT_SECONDS}
     assert "- Reads used: 3 of at most 6" in text
 
@@ -171,7 +171,7 @@ def test_a_value_that_stays_blank_is_not_calculated_and_not_a_mismatch(seeded):
         run(fake, waits)
     text = report(tmp_path)
     assert "Result: FAIL" in text
-    assert "- Matched: 41" in text and "- Mismatched: 0" in text
+    assert "- Matched: 42" in text and "- Mismatched: 0" in text
     assert "- Not calculated (still blank at the last read): 2" in text
     assert "- net-61, quote, nb_required_approver: expected engine deal_desk, simulator deal_desk; actual blank" in text
     assert "- ex01-auto-approved-standard, line L1 Seats, nb_line_annual_net: expected simulator" in text
@@ -221,7 +221,7 @@ def test_line_only_mode_does_not_judge_quote_values(seeded):
     qid = record_id(tmp_path, "net-61")
     fake.override[(qid, "nb_required_approver")] = "finance"                  # wrong, but not looked at in this mode
     run(fake)
-    assert "Mode: LINE-ONLY" in report(tmp_path).splitlines()[0] and "- Matched: 43" in report(tmp_path)
+    assert "Mode: LINE-ONLY" in report(tmp_path).splitlines()[0] and "- Matched: 44" in report(tmp_path)
 
 
 def test_a_missing_line_calculation_is_a_failure_in_either_mode(seeded):
@@ -271,7 +271,7 @@ def test_an_unreadable_quote_is_a_failure_and_the_rest_are_still_compared(seeded
     with pytest.raises(HubSpotError):
         run(fake)
     text = report(tmp_path)
-    assert "- Matched: 42" in text and "could not read" in text
+    assert "- Matched: 43" in text and "could not read" in text
 
 
 def test_the_counts_add_up(seeded):
@@ -286,5 +286,5 @@ def test_the_counts_add_up(seeded):
     for key in ("Matched", "Mismatched", "Not calculated (still blank at the last read)",
                 "Failed another check (association, input changed by HubSpot, unreadable)", "Not seeded or not read"):
         numbers[key] = int(text.split(f"- {key}: ")[1].split("\n")[0])
-    assert sum(numbers.values()) == 43
-    assert list(numbers.values()) == [40, 1, 1, 1, 0]
+    assert sum(numbers.values()) == 44
+    assert list(numbers.values()) == [41, 1, 1, 1, 0]

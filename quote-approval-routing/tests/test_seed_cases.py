@@ -38,8 +38,8 @@ def test_the_case_list_is_the_expected_size_and_has_every_category(cases):
     counts = Counter(c["category"] for c in cases)
     assert 30 <= len(cases) <= 50
     assert counts == {"example": 7, "discount_band_edge": 4, "discount_tier_edge": 12, "term_edge": 12, "payment_edge": 4,
-                      "precheck_fix": 2, "precheck_deal_desk": 2}
-    assert len(cases) == 43
+                      "precheck_fix": 2, "precheck_deal_desk": 2, "rounding_probe": 1}
+    assert len(cases) == 44
 
 
 def test_every_example_file_is_a_case(cases):
@@ -160,3 +160,13 @@ def test_raw_values_are_plain_numbers_without_exponents(cases):
         for props in [quote_props] + line_props:
             for name, value in props.items():
                 assert not re.fullmatch(r"-?[0-9.]+e[-+]?[0-9]+", value.lower()), (case["id"], name, value)
+
+
+def test_the_rounding_probe_sits_on_an_exact_half_and_over_a_tier_limit(cases, policy):
+    case = next(c for c in cases if c["id"] == "rounding-probe-exact-half")
+    line = case["quote"]["line_items"][0]
+    assert (line["list_unit_price"], line["unit_price"]) == (40000, 35998)
+    assert Decimal(40000 - 35998) / Decimal(40000) * 100 == Decimal("10.005")
+    result = outcome(case, policy)
+    assert result["numbers"]["effective_discount_pct"] == 10.01          # the engine rounds half up
+    assert result["required_approver"] == "sales_manager"                # 10.00 would need nobody: the probe changes the answer

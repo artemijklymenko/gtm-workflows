@@ -284,3 +284,11 @@ What changed:
 - Not changed: the policy, the engine, the formulas, the tolerance, the expected values. The engine still handles credits. HubSpot cannot hold them as a negative price, so the credit rules (`nb_line_is_credit`, `nb_ru_one_time_credit_lines`, `zero_annual_list` from a credit) cannot be tested live with this data model.
 
 Test run after: 269 passed. Exhaustive check: 0 mismatches. `render_formulas.py --check`: up to date.
+
+## E3. Rounding probe case (added after 43 of 43 matched, 2026-12-01)
+
+Why: DESIGN section 6 and NOTES.md left open how HubSpot rounds an exact half. Added one seed case, `rounding-probe-exact-half`: list 40,000, net 35,998, effective discount 10.005 percent. The engine rounds half up to 10.01, which is over the 10 percent first tier of band B (Sales Manager). 10.00 would need nobody, so a different rounding changes the approver. `hubspot/seed_cases.py` (new recipe `rounding_probe`), `seed_cases.yaml`, one new test. Seed and compare tests count 44. No change to the policy, engine, formulas, tolerance or expected values. A mismatch on this case is a finding, not a fault to fix.
+
+Also in this commit: `hubspot/step_rollup_check.py` (read only) with `tests/test_rollup_check_step.py`.
+
+Test run after: 272 passed. Exhaustive check: 0 mismatches. `render_formulas.py --check`: up to date.
