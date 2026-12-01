@@ -215,3 +215,20 @@ simulator over the full grid (63,954 representable quotes): 31 mismatches with t
 blank rules, 0 after.
 Not verified: how a HubSpot rollup treats a quote with no lines (blank or 0), and `not`, `elseif` conditions
 and `max` with a blank (the sim assumes blank for each). The guards do not depend on the answer.
+
+## D3. Formula grammar: read a text calculation through `string()` (found by the first create run, 2026-12-01)
+
+Why: the first `create_properties` run (run 46667609333, `hubspot/results/create_properties.json`) was refused for
+`nb_rank_payment_terms` with `Sub-expression output type: String is not compatible with input type: BigDecimal`.
+The formula compared the calculated text property `nb_rule_payment_terms` by its bare name. A bare name reads as a number
+(the docs say so, and no probe covered a calculated text property). The same mistake sat in `nb_rank_discount`,
+`nb_rank_term` and `nb_dd_term_not_covered`. Those were not tried yet, because they wait for the rollups.
+
+What changed:
+- `render_formulas.py`: `rank_formula` and `nb_dd_term_not_covered` write `string(nb_rule_...) = '...'`.
+- `tests/test_hubspot_formulas.py`: new test. Every use of a text or select property in a formula, including
+  calculated ones, sits directly inside `string(`.
+- `generated/property_definitions.json` regenerated. No policy number changed.
+
+Tests: 204 passed before, 205 after. `render_formulas.py --check`: up to date.
+Live result: see BUILD_LOG.md, step 4, second run.

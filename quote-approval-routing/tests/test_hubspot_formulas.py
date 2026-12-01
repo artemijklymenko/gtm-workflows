@@ -267,6 +267,18 @@ def test_is_present_is_only_used_on_numbers_or_wrapped_text_and_checkboxes(defin
             assert name not in not_numbers, (definition["name"], name)
 
 
+def test_text_properties_are_read_through_string(definitions):
+    """The create run refused `nb_rule_payment_terms = 'none'`: 'Sub-expression output type: String is not
+    compatible with input type: BigDecimal'. A bare name reads as a number, so text needs string()."""
+    import re
+    text_names = {d["name"] for d in definitions if d["type"] in ("string", "enumeration")}
+    for definition in definitions:
+        formula = definition.get("calculationFormula") or ""
+        for name in text_names:
+            for match in re.finditer(rf"(?<![A-Za-z_0-9]){name}(?![A-Za-z_0-9])", formula):
+                assert formula[:match.start()].endswith("string("), (definition["name"], name)
+
+
 def test_blank_rules_in_the_simulator():
     """Each case below was read from HubSpot (probe rounds 3 and 4)."""
     from formula_eval import evaluate

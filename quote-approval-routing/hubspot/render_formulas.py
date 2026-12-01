@@ -91,6 +91,7 @@ def any_of(conditions):
 
 # Blank rules, read from the live account (NOTES.md, probe rounds 2 to 4): a blank in a comparison blanks the
 # whole `if`, `and` and `or` read left to right, and `is_present` on text or a checkbox needs string() or bool().
+# A bare name reads as a number, so a calculated text property read in another formula needs string() too.
 # So every comparison on a possibly blank value is written behind its own is_present check, or the value is
 # wrapped so a blank becomes an explicit default.
 
@@ -280,7 +281,7 @@ def payment_formula(policy):
 def rank_formula(source, policy):
     """Turn an approver name into its place on the ladder. Anything unknown ranks highest (fail closed)."""
     ladder = policy["approver_ladder"]
-    pairs = [(f"{source} = {quoted(name)}", str(index)) for index, name in enumerate(ladder)]
+    pairs = [(f"string({source}) = {quoted(name)}", str(index)) for index, name in enumerate(ladder)]
     return if_chain(pairs, str(len(ladder) - 1))
 
 
@@ -362,7 +363,7 @@ def quote_properties(policy):
         calc("quotes", "nb_dd_zero_list", "NB deal desk: no annual list value",
              "if nb_annual_list > 0 then 0 else 1"),
         calc("quotes", "nb_dd_term_not_covered", "NB deal desk: term not in policy",
-             "if nb_rule_term = 'uncovered' then 1 else 0"),
+             "if string(nb_rule_term) = 'uncovered' then 1 else 0"),
         calc("quotes", "nb_dd_unreadable", "NB deal desk: unreadable or blank input",
              f"if {readable} then 0 else 1",
              description="Safety net: any blank rollup or unreadable value counts"),

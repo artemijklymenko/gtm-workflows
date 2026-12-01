@@ -121,3 +121,11 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - Not changed: the policy numbers, the property count (56), the rollup definitions.
 - `run_request.yaml` is `steps: []` for this push, so no HubSpot run is triggered by the formula work.
 - Next: step 4, create_properties. Rollups cannot be created through the API (probe round 1), so that step creates the group, the inputs and the line item calculations, and writes `results/ROLLUPS_TO_CREATE_IN_UI.md`. The 27 quote calculations read the rollups, so they cannot exist until the rollups do.
+
+## Step 4: create_properties, first run
+
+- Changed: `step_create_properties.py`, DESIGN.md section 8 (amendment written before the run). The step creates in dependency order, creates a calculation only when every `nb_` property it reads exists, never creates rollups, and writes `state/properties.json`, `results/create_properties.json` and `results/ROLLUPS_TO_CREATE_IN_UI.md`.
+- Run 46667609333: the step finished, with one refusal. Created (201): 4 line item inputs, 2 quote inputs, 13 line item calculations, and 5 quote calculations (`nb_rule_payment_terms`, `nb_fix_no_payment_terms`, `nb_fix_quote_discount`, `nb_dd_currency`, `nb_dd_payment_too_long`). Result in the log: `line_items calculated: 13 of 13`, `line_items input: 4 of 4`, `quotes calculated: 5 of 27`, `quotes input: 2 of 2`, `quotes rollup: 0 of 10`.
+- Refused, exact text: `create quotes.nb_rank_payment_terms -> Sub-expression output type: String is not compatible with input type: BigDecimal` (propertiesErrorCode PROPERTY_INVALID). Cause: the formula compared the text calculation `nb_rule_payment_terms` by its bare name. Fixed in CHANGELOG D3 (`string(...)`).
+- The 13 line item formulas, with their `is_present(string(...))` guards, nested parentheses and the 1,343-character `nb_fix_messages` (waiting for rollups, not tried yet), were accepted or not yet reached. The 13 line formulas and 5 quote formulas created are accepted by the API. Longest accepted so far: 692 characters (`nb_line_bad`).
+- Next: run the step again with the corrected formulas. It is idempotent: existing properties are checked and left alone.

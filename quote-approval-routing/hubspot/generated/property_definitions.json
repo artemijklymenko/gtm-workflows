@@ -490,7 +490,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_rule_discount = 'none' then 0 elseif nb_rule_discount = 'sales_manager' then 1 elseif nb_rule_discount = 'vp_sales' then 2 elseif nb_rule_discount = 'finance' then 3 else 3",
+      "calculationFormula": "if string(nb_rule_discount) = 'none' then 0 elseif string(nb_rule_discount) = 'sales_manager' then 1 elseif string(nb_rule_discount) = 'vp_sales' then 2 elseif string(nb_rule_discount) = 'finance' then 3 else 3",
       "description": ""
     },
     {
@@ -501,7 +501,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_rule_term = 'none' then 0 elseif nb_rule_term = 'sales_manager' then 1 elseif nb_rule_term = 'vp_sales' then 2 elseif nb_rule_term = 'finance' then 3 else 3",
+      "calculationFormula": "if string(nb_rule_term) = 'none' then 0 elseif string(nb_rule_term) = 'sales_manager' then 1 elseif string(nb_rule_term) = 'vp_sales' then 2 elseif string(nb_rule_term) = 'finance' then 3 else 3",
       "description": ""
     },
     {
@@ -512,7 +512,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_rule_payment_terms = 'none' then 0 elseif nb_rule_payment_terms = 'sales_manager' then 1 elseif nb_rule_payment_terms = 'vp_sales' then 2 elseif nb_rule_payment_terms = 'finance' then 3 else 3",
+      "calculationFormula": "if string(nb_rule_payment_terms) = 'none' then 0 elseif string(nb_rule_payment_terms) = 'sales_manager' then 1 elseif string(nb_rule_payment_terms) = 'vp_sales' then 2 elseif string(nb_rule_payment_terms) = 'finance' then 3 else 3",
       "description": ""
     },
     {
@@ -666,7 +666,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_rule_term = 'uncovered' then 1 else 0",
+      "calculationFormula": "if string(nb_rule_term) = 'uncovered' then 1 else 0",
       "description": ""
     },
     {
