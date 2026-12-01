@@ -219,3 +219,9 @@ Suspected, not proven (open points, none can be settled offline):
 - Consequence: 4 of the 47 cases cannot be represented. They are now skipped by `build_cases`, with the reason, in its own commit (CHANGELOG E2). 43 cases remain. The credit rules cannot be tested live with this data model. The policy and engine are not changed.
 - Half-made records from seed run 1 stay (no deletes): quotes `NB-TEST ex05-finance-hidden-discount-and-credit`, `NB-TEST ex09-deal-desk-one-time-credit` and `NB-TEST one-time-credit` each with their first line unassociated, and `NB-TEST dd-credit-only-zero-list` with no line. The IDs are in `state/seed.json`; compare ignores them because they are not in the case list.
 - Next: run `seed` again. Expected: 0 quotes created, 0 lines created, 0 associations created, 4 skipped.
+
+## Live build, step 3: seed, run 2 (idempotency check)
+
+- Run 46683860775: SUCCESS. 43 cases, 0 quotes created, 0 lines created, 0 associations created (83 existing), 4 skipped, 0 failures. Safe to run twice.
+- Account now holds from seed: 43 seeded quotes with 83 associated lines, plus the 4 half-made credit quotes above and 4 loose lines (3 positive lines of the credit cases, 1 probe price line).
+- Next: `compare`.
