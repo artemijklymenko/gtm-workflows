@@ -1,0 +1,116 @@
+[
+  {
+    "label": "group quotes.nb_approval exists",
+    "status": 200
+  },
+  {
+    "label": "group line_items.nb_approval exists",
+    "status": 200
+  },
+  {
+    "label": "create line_items.nb_line_kind",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_list_unit_price",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_term_months",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_auto_renew",
+    "status": 201
+  },
+  {
+    "label": "create quotes.nb_payment_terms_days",
+    "status": 201
+  },
+  {
+    "label": "create quotes.nb_quote_discount_pct",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_is_recurring",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_is_credit",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_one_time_credit",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_billings_per_year",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_discount_used",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_bad",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_missing_term",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_no_list_price",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_no_autorenew",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_term_hi",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_term_lo",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_annual_list",
+    "status": 201
+  },
+  {
+    "label": "create line_items.nb_line_annual_net",
+    "status": 201
+  },
+  {
+    "label": "create quotes.nb_rule_payment_terms",
+    "status": 201
+  },
+  {
+    "label": "create quotes.nb_rank_payment_terms",
+    "status": 400,
+    "reply": {
+      "status": "error",
+      "message": "Sub-expression output type: String is not compatible with input type: BigDecimal",
+      "correlationId": "01a23201-5c72-74bf-a0a8-53685f629321",
+      "propertiesErrorCode": "PROPERTY_INVALID"
+    }
+  },
+  {
+    "label": "create quotes.nb_fix_no_payment_terms",
+    "status": 201
+  },
+  {
+    "label": "create quotes.nb_fix_quote_discount",
+    "status": 201
+  },
+  {
+    "label": "create quotes.nb_dd_currency",
+    "status": 201
+  },
+  {
+    "label": "create quotes.nb_dd_payment_too_long",
+    "status": 201
+  }
+]
