@@ -11,7 +11,7 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
     for key in ("closed-won deals in the window (all enter the pipeline)", "deals with an accepted quote", "deals with no accepted quote", "ready at close", "ready at close, percent of the window deals", "in the fix queue at close", "fix-queue rows",
                 "deal amount against quote total: differs by more than 1 EUR", "deal amount against quote total: differs by more than 10 percent",
                 "deal amount against quote annual recurring: differs by more than 1 EUR",
-                "longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)", "chaos runs", "chaos runs with invariants held",
+                "longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)", "chaos runs", "chaos runs with invariants held", "retry waits between attempts, minutes, from config", "retry wait cap, minutes, from config",
                 "chaos duplicate deliveries that made an extra invoice, finance ignores keys", "chaos duplicates reported by reconciliation, finance ignores keys", "shortest billed period, net EUR", "invoices in finance at the end of the default run", "of which dated in the future (scheduled)", "most invoices created in finance for one deal",
                 "worked stub: days in the first invoice", "worked stub: net EUR of the first invoice",
                 "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):

@@ -198,7 +198,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 1. Seller country and the VAT table.
 2. Whether proration stays in at all (section 11).
 3. Which gate checks block invoicing and which only warn. All block in this build.
-4. Retry limit, backoff and the daily dead-letter redrive.
+4. Retry limit, backoff and the daily dead-letter redrive. With 6 attempts the waits are 15, 30, 60, 120 and 240 minutes. The 8-hour cap in `config.yaml` is never reached at this setting.
 5. Monitor thresholds and the reconciliation grace period.
 6. Whether finance can honor idempotency keys. The whole duplicate defense depends on it, with reconciliation as the fallback.
 7. Who owns each fix-queue role and the target fix times.

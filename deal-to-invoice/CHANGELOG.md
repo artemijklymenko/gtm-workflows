@@ -139,3 +139,8 @@ A separate reviewer that had not seen the build being made found the evidence we
 - Before: the README, DESIGN.md and this log said "the independent review" or "an independent review".
 - Change: the same words as the root README: a separate reviewer that had not seen the build being made. Nothing more is claimed about the reviewer. No test required the old words (the test that requires "not blind and not independent" in VALIDATION.md is about the data, and is unchanged).
 - Tests: 474 before, 474 after (not re-run for this entry alone; the full run is in entry 31).
+
+## 25. Open decision 4: the 8-hour backoff cap is never reached
+- Before: open decision 4 said "15 minutes doubling to 8 hours". With 6 attempts there are 5 waits, and the 480-minute cap in `config.yaml` is not reached.
+- Change: README and DESIGN.md give the waits (15, 30, 60, 120, 240 minutes) and say the cap does nothing at this setting. Two new lines in `reports/SUMMARY.md`, computed from `config.yaml`: the retry waits and the cap. The README number test checks both.
+- Tests: 474 before, 474 after (the README number test gained two keys).

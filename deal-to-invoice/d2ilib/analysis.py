@@ -282,6 +282,10 @@ def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary
         s[f"chaos sender-caused duplicates, {label}"] = sum(a["sender_dups"] for a in m)
         s[f"chaos duplicate deliveries that made an extra invoice, {label}"] = sum(a["delivery_extras"] for a in m)
         s[f"chaos duplicates reported by reconciliation, {label}"] = sum(a["recon_dups"] for a in m)
+    c = cfg["sender"]
+    s["retry waits between attempts, minutes, from config"] = ", ".join(
+        str(min(c["backoff_cap_minutes"], c["backoff_base_minutes"] * c["backoff_factor"] ** (a - 1))) for a in range(1, c["max_attempts"]))
+    s["retry wait cap, minutes, from config"] = c["backoff_cap_minutes"]
     s["longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)"] = f"{retry_window_days(cfg):.1f}"
     if pf:
         s["shortest billed period, days"] = pf["shortest"][0][0]

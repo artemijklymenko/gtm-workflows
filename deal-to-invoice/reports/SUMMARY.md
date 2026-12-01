@@ -60,6 +60,8 @@ The gate and reconciliation counts (caught, missed, false alarms) are a check of
 - chaos sender-caused duplicates, finance ignores keys: 0
 - chaos duplicate deliveries that made an extra invoice, finance ignores keys: 213
 - chaos duplicates reported by reconciliation, finance ignores keys: 213
+- retry waits between attempts, minutes, from config: 15, 30, 60, 120, 240
+- retry wait cap, minutes, from config: 480
 - longest window in which a key must stay valid in finance (days from first attempt to last possible attempt): 5.6
 - shortest billed period, days: 3
 - shortest billed period, net EUR: 4469.04

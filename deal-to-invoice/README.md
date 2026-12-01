@@ -124,7 +124,7 @@ The one step to cut first, if scope has to shrink: calendar proration of the fir
 1. Seller country and the VAT table. `company/` does not say where Nethbrook is based. Config assumes Germany.
 2. Whether first-period proration stays in.
 3. Which gate checks block invoicing and which only warn. All block here. Also whether a customer billing record may fill a blank payment term on the quote (it does not here).
-4. Retry limit, backoff, and the daily dead-letter redrive (6 attempts, 15 minutes doubling to 8 hours, 5 redrives).
+4. Retry limit, backoff, and the daily dead-letter redrive (6 attempts, 5 redrives). The waits between the 6 attempts are 15, 30, 60, 120, 240 minutes. `config.yaml` also sets a cap of 480 minutes (8 hours), which is never reached with 6 attempts, so the cap does nothing at this setting.
 5. Monitor thresholds (queue age 120 minutes, error rate 50 percent over 60 minutes with at least 4 calls, any missing invoice after 12 hours) and who receives the alerts.
 6. Whether finance can honor idempotency keys. The duplicate defense depends on it.
 7. Who owns each fix-queue role, and target fix times. The simulated fix delays are assumptions.
