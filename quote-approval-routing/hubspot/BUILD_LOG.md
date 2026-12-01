@@ -240,3 +240,7 @@ Suspected, not proven (open points, none can be settled offline):
 - Rollup with no matching lines: all 10 returned blank (not 0) on the 4 quotes with no associated line item. The formulas already handle blank.
 - The red outline: all 10 rollups returned correct values, including the 9 that showed the outline. So the outline did not stop any rollup from calculating. What it means is not learned. The API shows the same definition keys for all 10.
 - Next: the optional rounding probe. Added case `rounding-probe-exact-half` (list 40000, net 35998, effective discount 10.005 percent). The engine rounds half up to 10.01, which gives Sales Manager. A result of 10.00 would give nobody. Case list is now 44. Seed first, then compare.
+
+## Live build, step 5: seed the rounding probe (2026-12-01)
+
+- Run 46685274210: SUCCESS. 1 quote and 2 lines created for `rounding-probe-exact-half`, 2 associations, all other cases found in state with 0 creates. Next: compare.
