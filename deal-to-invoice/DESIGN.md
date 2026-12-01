@@ -233,3 +233,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 ### 2026-12-01: reconciliation compares more fields (after the independent review)
 
 - Reconciliation joins on deal and period (not on the key; the duplicate finding is per deal and period, so a hand-made copy with another key is found) and compares net, VAT, gross, VAT rate, currency, customer, legal entity, VAT ID, period dates, payment terms, the invoice date of later periods and the due date. Amounts have no tolerance. A void or cancelled invoice counts as missing. The expectation still comes from the builder, so a wrong builder passes it. Section 5.4 above lists the findings as first written.
+
+### 2026-12-01: gate hardening (after the independent review)
+
+- Added reasons: `no_accepted_quote` (first, and alone when it applies), `invalid_payment_terms`, `invalid_term` (whole number within bounds in config), `gate_error` and `build_failed` (an exception in the gate or the builder for one deal). The VAT ID is normalised (whitespace removed, upper-cased) before the format check and on the invoice. Each deal is gated and built on its own, so one deal's failure is a fix-queue row and not a stopped batch. The table in section 5.1 lists the eleven original checks.

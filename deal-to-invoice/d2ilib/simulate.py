@@ -12,7 +12,7 @@ from pathlib import Path
 from .builder import build_invoices, totals
 from .crm import load_crm, scope_deals
 from .finance_stub import FinanceStub, FinanceError
-from .gate import check_deal, warnings_for
+from .gate import Failure, check_deal, warnings_for
 from .inputs import RecordStore, load_inputs
 from .money import D
 from .monitor import Monitor
@@ -81,12 +81,29 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
     redriven, recon_failed = 0, 0
 
     def make_ready(rec, now):
-        rec.ready_at = now
         invs = build_invoices(rec.deal_id, crm, store, cfg, datetime.fromisoformat(crm.deals[rec.deal_id]["close_date"]).date())
+        rec.ready_at = now                       # only after the build worked: a failed build leaves the deal where it was
         rec.keys = [i["idempotency_key"] for i in invs]
         expected.update(expected_from_invoices(invs, now))
         for i in invs:
             sender.enqueue(i, now)
+
+    def run_gate(rec, now):
+        """Gate, then build, for one deal. Whatever goes wrong with this deal (a failed check, an error in the gate, an error in the builder)
+        becomes fix-queue failures for this deal. Nothing here can stop the other deals."""
+        roles = cfg["gate"]["owner_roles"]
+        try:
+            failures = check_deal(rec.deal_id, crm, store, cfg)
+        except Exception as e:
+            return [Failure(rec.deal_id, "gate_error", roles["gate_error"], f"{type(e).__name__}: {e}")]
+        if failures:
+            return failures
+        try:
+            rec.warnings = warnings_for(rec.deal_id, crm, store, cfg)
+            make_ready(rec, now)
+        except Exception as e:
+            return [Failure(rec.deal_id, "build_failed", roles["build_failed"], f"{type(e).__name__}: {e}")]
+        return []
 
     def open_rows(rec, failures, now):
         for f in failures:
@@ -102,14 +119,11 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
         # 1. deals that closed since the last tick enter the gate
         while waiting_close and recs[waiting_close[0]].closed_at <= t:
             rec = recs[waiting_close.pop(0)]
-            failures = check_deal(rec.deal_id, crm, store, cfg)
+            failures = run_gate(rec, t)
             rec.reasons_at_close = [f.reason for f in failures]
             rec.ready_at_close = not failures
             if failures:
                 open_rows(rec, failures, t)
-            else:
-                rec.warnings = warnings_for(rec.deal_id, crm, store, cfg)
-                make_ready(rec, t)
         # 2. fix rows that are due: the owner corrects the record, then the gate runs again for that deal
         touched = set()
         for row in fix_rows:
@@ -120,12 +134,9 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
         for d in sorted(touched):
             rec = recs[d]
             if rec.ready_at is None and all(r["resolved_at"] for r in rec.fix_rows):
-                failures = check_deal(d, crm, store, cfg)
+                failures = run_gate(rec, t)
                 if failures:
                     open_rows(rec, failures, t)
-                else:
-                    rec.warnings = warnings_for(d, crm, store, cfg)
-                    make_ready(rec, t)
         # 3. sender, unless the worker is down
         if not any(a <= t <= b for a, b in worker_down):
             while True:

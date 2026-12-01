@@ -56,8 +56,14 @@ gate:
   deal_amount_check:            # the deal amount (annual recurring) against the quote's annual recurring value rebuilt from its lines
     mode: warn                  # warn: reported, nothing blocked. block: a difference above the tolerance goes to the fix queue. OPEN DECISION.
     tolerance_pct: 1.0          # ASSUMPTION: a difference above this share of the deal amount is reported. The shared data ties them to within 1.4 percent.
-  manual_only: [no_accepted_quote, deal_amount_differs_from_quote]   # fix rows no owner correction in this simulation can close: they stay open
+  manual_only: [no_accepted_quote, deal_amount_differs_from_quote, invalid_payment_terms, invalid_term, build_failed, gate_error]   # fix rows no owner correction in this simulation can close: they stay open
+  payment_terms_days: {min: 1, max: 365}   # a whole number of days within these bounds. ASSUMPTION: bounds are a choice, not learned from data
+  term_months: {min: 1, max: 60}           # a whole number of months within these bounds, on the quote and on every recurring line. ASSUMPTION
   owner_roles:
+    invalid_payment_terms: sales_ops
+    invalid_term: sales_ops
+    build_failed: sales_ops
+    gate_error: sales_ops
     no_accepted_quote: sales_ops
     deal_amount_differs_from_quote: sales_ops
     no_legal_entity: finance_ops
@@ -72,6 +78,10 @@ gate:
     no_billing_frequency: sales_ops
     billing_frequency_conflict: finance_ops
   fix_fields:                   # which corrected fields a fix row for each reason brings in (scope:field)
+    invalid_payment_terms: []
+    invalid_term: []
+    build_failed: []
+    gate_error: []
     no_accepted_quote: []
     deal_amount_differs_from_quote: []
     no_legal_entity: ["billing:legal_entity"]

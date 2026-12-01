@@ -7,6 +7,7 @@ import calendar
 from datetime import date, timedelta
 from decimal import Decimal
 
+from .gate import normalise_vat_id
 from .money import D, cents
 
 
@@ -90,7 +91,8 @@ def build_invoices(deal_id, crm, store, cfg, close_date):
     periods, p = make_periods(start, term, period_months, prorate)
     n = len(periods)
     per_line = [(ln, split_amount(cents(D(ln["line_value_eur"]) * term / 12 * keep), periods, p, term, prorate, period_months)) for ln in recurring]
-    rate, tax_note = vat_for(country, billing["vat_id"].strip(), cfg)
+    vat_id = normalise_vat_id(billing["vat_id"])
+    rate, tax_note = vat_for(country, vat_id, cfg)
     invoices = []
     for i, (a, b) in enumerate(periods):
         last_day = b - timedelta(days=1)
@@ -101,7 +103,7 @@ def build_invoices(deal_id, crm, store, cfg, close_date):
         vat = cents(net * rate / 100)
         invoices.append({
             "idempotency_key": f"{deal_id}:{quote_id}:{i + 1}", "deal_id": deal_id, "quote_id": quote_id, "customer_id": crm.customer_id(deal_id),
-            "legal_entity": billing["legal_entity"], "billing_contact_email": billing["billing_contact_email"], "vat_id": billing["vat_id"],
+            "legal_entity": billing["legal_entity"], "billing_contact_email": billing["billing_contact_email"], "vat_id": vat_id,
             "po_number": billing["po_number"], "currency": quote["currency"], "period_no": i + 1, "period_count": n,
             "period_start": a.isoformat(), "period_end": last_day.isoformat(),
             "invoice_date": None if i == 0 else a.isoformat(), "payment_terms_days": int(quote["payment_terms_days"]),

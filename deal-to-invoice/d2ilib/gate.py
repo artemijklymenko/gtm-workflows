@@ -16,11 +16,23 @@ def needs_vat_id(country, cfg):
     return country in cfg["vat"]["eu_countries"] and country != cfg["company"]["seller_country"]
 
 
+def normalise_vat_id(vat_id):
+    """Strip all whitespace and upper-case, so ' fr 123 456 789 ' and 'FR123456789' are the same ID. Dots and hyphens are not touched."""
+    return re.sub(r"\s+", "", vat_id or "").upper()
+
+
 def vat_id_well_formed(vat_id, country, cfg):
+    vat_id = normalise_vat_id(vat_id)
     prefix = cfg["vat"]["prefix"].get(country)
     if not prefix or not vat_id.startswith(prefix):
         return False
     return re.match(cfg["vat"]["id_body_pattern"], vat_id[len(prefix):]) is not None
+
+
+def whole_number_within(text, bounds):
+    """True when text is a whole number (digits only, no sign, no decimal) within bounds['min'] and bounds['max']."""
+    t = (text or "").strip()
+    return re.fullmatch(r"[0-9]+", t) is not None and bounds["min"] <= int(t) <= bounds["max"]
 
 
 def _num(text):
@@ -73,7 +85,7 @@ def check_data(deal_id, country, billing, quote, lines, cfg):
     if not billing["billing_contact_name"].strip() or not re.match(g["email_pattern"], billing["billing_contact_email"].strip()):
         fail("no_billing_contact")
     if needs_vat_id(country, cfg):
-        vid = billing["vat_id"].strip()
+        vid = normalise_vat_id(billing["vat_id"])
         if not vid:
             fail("no_vat_id", f"customer in {country}")
         elif not vat_id_well_formed(vid, country, cfg):
@@ -87,9 +99,15 @@ def check_data(deal_id, country, billing, quote, lines, cfg):
         fail("currency_unsupported_or_mismatch", f"quote {quote['currency']}, billing {billing['billing_currency']}")
     if not quote["payment_terms_days"].strip():
         fail("no_payment_terms")
+    elif not whole_number_within(quote["payment_terms_days"], g["payment_terms_days"]):
+        fail("invalid_payment_terms", repr(quote["payment_terms_days"]))
     recurring = [ln for ln in lines if ln["kind"] == "recurring"]
     if not quote["term_months"].strip() or any(not ln["term_months"].strip() for ln in recurring):
         fail("no_term")
+    else:
+        bad = [t for t in [quote["term_months"]] + [ln["term_months"] for ln in recurring] if not whole_number_within(t, g["term_months"])]
+        if bad:
+            fail("invalid_term", ", ".join(repr(t) for t in sorted(set(bad))))
     freqs = [ln["billing_frequency"].strip() for ln in recurring]
     periods = cfg["builder"]["period_months"]
     if any(f == "" or f not in periods for f in freqs):
