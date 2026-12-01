@@ -136,6 +136,47 @@ def evaluate_group(units, pools, bands, cfg, name):
             "p_value": (1 + at_least) / (1 + P), "permutations": P, "not_in_pool": skipped, "small": n < b["small_sample_units"]}
 
 
+def alerted_vs_cleared(eligible, alerted, nb, cfg):
+    """Alerted account-days against account-days that cleared suppression and were not alerted (scored below the threshold).
+
+    No comparison pool and no matching: both groups carry a signal that cleared dedupe and suppression. This asks whether
+    the scoring step picked better account-days than 'alert on everything that clears suppression'. Units are (account, day, type).
+    A label shuffle gives the chance of a difference this large between two groups of these sizes."""
+    b = cfg["backtest"]
+    win = b["outcome_window_days"]
+    alert_days = {(a, d) for a, d, _ in alerted}
+    groups = {"alerted": sorted({(a, d) for a, d, _ in alerted}),
+              "cleared, not alerted": sorted({(a, d) for a, d, _ in eligible if (a, d) not in alert_days})}
+
+    def stats(units):
+        flags = [hit(nb.get(a, []), d, win) for a, d in units]
+        n, k = len(flags), sum(flags)
+        lo, hi = wilson(k, n, b["interval_z"])
+        return {"units": n, "hits": k, "rate": k / n if n else float("nan"), "ci": (lo, hi), "flags": flags}
+
+    out = {g: stats(u) for g, u in groups.items()}
+    x, y = out["alerted"]["flags"], out["cleared, not alerted"]["flags"]
+    obs = out["alerted"]["rate"] - out["cleared, not alerted"]["rate"]
+    rng = random.Random(f"{b['permutation_seed']}:alerted-vs-cleared")
+    pooled, P, ge, lo_ge = x + y, b["permutations"], 0, 0
+    for _ in range(P):
+        rng.shuffle(pooled)
+        diff = sum(pooled[:len(x)]) / len(x) - sum(pooled[len(x):]) / len(y)
+        ge += diff >= obs
+        lo_ge += diff <= obs
+    by_type = {}
+    for typ in cfg["signal_types"]:
+        a_t = sorted({(a, d) for a, d, ty in alerted if ty == typ})
+        c_t = sorted({(a, d) for a, d, ty in eligible if ty == typ and (a, d) not in alert_days})
+        by_type[typ] = {"alerted": stats(a_t), "cleared, not alerted": stats(c_t)}
+    for g in out.values():
+        g.pop("flags")
+    for r in by_type.values():
+        for g in r.values():
+            g.pop("flags")
+    return {"groups": out, "difference": obs, "p_at_least": (1 + ge) / (1 + P), "p_at_most": (1 + lo_ge) / (1 + P), "by_type": by_type}
+
+
 def run_backtest(result, ctx, cfg, groups_only=None):
     """Evaluate the rule as a whole and each signal type, on alerts and on signals that cleared suppression."""
     last = last_unit_date(cfg)
@@ -149,6 +190,7 @@ def run_backtest(result, ctx, cfg, groups_only=None):
     out = {"last_date": last, "alerts_total": all_alert_n, "alerts_in_window": len(alerted_in), "eligible_total": all_elig_n,
            "eligible_in_window": len(eligible), "alerts": {}, "eligible": {}, "pools": pools, "bands": bands,
            "alerted_in_window": alerted_in, "eligible_units": eligible}
+    out["alerted_vs_cleared"] = alerted_vs_cleared(eligible, alerted_in, nb, cfg)
     wanted = groups_only or ["all"] + list(cfg["signal_types"])
     for g in wanted:
         sel = (lambda u: True) if g == "all" else (lambda u, g=g: u[2] == g)

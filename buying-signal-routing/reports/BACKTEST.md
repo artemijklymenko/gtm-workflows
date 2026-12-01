@@ -40,6 +40,29 @@ The same test on all signals that survived dedupe and suppression, whatever thei
 | company_news | 337 | 109 | 32.3% | 27.6% to 37.5% | 6,312 of 20,094 | 31.4% | 33.1% | 0.98 | 111.1 | 127 | 0.6322 |
 | web_visit | 627 | 213 | 34.0% | 30.4% to 37.8% | 8,974 of 28,396 | 31.6% | 33.0% | 1.03 | 204.8 | 227 | 0.2364 |
 
+## Does the scoring threshold add anything?
+
+Two groups of account-days, both carrying a signal that cleared dedupe and suppression: those that scored at or above the threshold and were alerted, and those that scored below it and were not. If the score picked better account-days, the first group would open deals more often than the second. This is not a comparison with other accounts, so no matching is involved.
+
+| Group | Account-days | Opened a deal | Rate | 95% interval |
+|---|---|---|---|---|
+| alerted | 997 | 427 | 42.8% | 39.8% to 45.9% |
+| cleared suppression, below the threshold, not alerted | 668 | 291 | 43.6% | 39.9% to 47.3% |
+
+Difference in rate, alerted minus not alerted: -0.7 points. In 2,000 label shuffles, a difference at least this large in favour of the alerted group came up in 0.6277 of them, and one at least this large the other way in 0.4208. The data shows no gain from the scoring threshold over alerting on everything that clears suppression.
+
+By trigger type. The type points decide most of the score, so the mix of types differs between the two groups.
+
+| Type | Alerted: account-days | Alerted: opened a deal | Alerted: rate | Not alerted: account-days | Not alerted: opened a deal | Not alerted: rate |
+|---|---|---|---|---|---|---|
+| new_hire | 199 | 131 | 65.8% | 39 | 28 | 71.8% |
+| job_advert | 107 | 57 | 53.3% | 200 | 123 | 61.5% |
+| partner_post | 47 | 19 | 40.4% | 114 | 40 | 35.1% |
+| company_news | 45 | 16 | 35.6% | 287 | 91 | 31.7% |
+| web_visit | 599 | 204 | 34.1% | 28 | 9 | 32.1% |
+
+Limits. The generator ties planted signals to deals by type only. It places no tie between deals and account fit, signal freshness or stacking, so the data cannot show a gain from those parts of the score, in either direction. Only the type points can be tested here, and they put the noise type first. This is in-sample, on synthetic data, and the threshold is not changed.
+
 ## What the backtest shows, and what it does not
 
 - Shows: the measuring code recovers a planted effect. It ranks the planted types in the planted order, and it finds no effect in the types that were planted with none.
@@ -48,7 +71,7 @@ The same test on all signals that survived dedupe and suppression, whatever thei
 
 ## Reading
 
-- Whole rule: 427 of 997 alerted accounts opened a deal (42.8%), against 33.9% for matched comparable accounts (lift 1.26, shuffle result 0.0005). Read this with the first section above: the lift restates the planted share.
+- Whole rule: 427 of 997 alerted accounts opened a deal (42.8%), against 33.9% for matched comparable accounts (lift 1.26, shuffle result 0.0005). Read this with the section above: the lift restates the planted share.
 - Types with a lift above 1 and a shuffle result under 0.05, on alerts: new_hire, job_advert. On all signals that cleared suppression: new_hire, job_advert. These are the types that were planted with a tie to deals.
 - Share of alerts by trigger type: new_hire 20%, job_advert 11%, partner_post 5%, company_news 5%, web_visit 60%.
 - A shuffle result of 0.0005 means that none of the 2,000 shuffles reached the observed number of deals. It is the smallest value this test can give, not zero.

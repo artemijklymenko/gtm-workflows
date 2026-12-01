@@ -185,7 +185,9 @@ The backtest report shows one worked change as a demonstration of the steps. It 
 
 ## 8. The step to cut
 
-The stacking bonus. It is the rule with the most state (it needs memory of earlier signals per account), the least evidence, and a person can see the stack in the account note instead. It is kept because the problem names stacking, and it is the first rule to remove if the build must shrink. The reason is upkeep cost, not a result.
+The stacking bonus. It is the rule with the most state (it needs memory of earlier signals per account), the least evidence, and a person can see the stack in the account note instead. It was kept because the problem names stacking, and it is the first rule to remove if the build must shrink. The reason is upkeep cost, not a result.
+
+Revised 2026-12-01 (CHANGELOG 15), as a recommendation for the owner to decide and not as a decision. After the backtest and an independent review, the evidence points at the scoring threshold and not at stacking. Account-days that scored below the threshold and were not alerted opened a new deal as often as the alerted ones (`reports/BACKTEST.md`, "Does the scoring threshold add anything?"). Without the threshold, volume after suppression is a ceiling that stays near one item per rep-day (`reports/VOLUME.md`). The cap binds on a handful of rep-days and is not the step to cut. Stacking is part of scoring and goes with it. One limit: the generator ties planted signals to deals by type only, so the data cannot show a gain from fit, freshness or stacking in either direction. The original paragraph above is kept as written.
 
 ## 9. How this maps into the CRM later
 
@@ -229,4 +231,4 @@ Dated changes after this first version. The CHANGELOG has the numbers.
 - 2026-12-01 (CHANGELOG 11): the validation page adds a funnel for tied signals (matched, deduped, suppressed, alerted) and separates distinct events merged by dedupe on the true account from merges that follow a wrong account match. The mutation test uses three leaky variants that must fail: a customer flag read from end-of-data outcomes, a do-not-contact rule that ignores its date, and matching that can see accounts created later.
 - 2026-12-01 (CHANGELOG 11): a worked one-rule change (web_visit points 45 to 25) is in `reports/BACKTEST.md` as a demonstration of section 7. It is not applied.
 - 2026-12-01 (CHANGELOG 14, after an independent review): section 5 promised a backtest that "answers" whether alerted accounts open a deal more often than chance. On this data it cannot. The generator ties signals to deals within 40 days and the outcome window is 60 days, so tied alerts hit by construction and the whole-rule lift restates the share of planted signals. The backtest shows that the measuring code recovers a planted effect, ranks the types in the planted order and finds nothing in the noise types. `VALIDATION.md` section 6 splits alerts into tied and not tied.
-
+- 2026-12-01 (CHANGELOG 15): section 8 revised as a recommendation. The scoring threshold, not stacking, is the step to cut on the evidence. Not applied.

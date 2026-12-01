@@ -108,6 +108,18 @@ def backtest_report(R):
             "## Every signal that cleared suppression, by type", "",
             "The same test on all signals that survived dedupe and suppression, whatever their score. 'Alerted account-days' in this table means account-days with such a signal. This separates what the type carries from what the score rule chose.", "",
             table(HEAD, [_row(bt["eligible"][g], g) for g in order]), ""]
+    vc = bt["alerted_vs_cleared"]
+    ga, gc = vc["groups"]["alerted"], vc["groups"]["cleared, not alerted"]
+    out += ["## Does the scoring threshold add anything?", "",
+            "Two groups of account-days, both carrying a signal that cleared dedupe and suppression: those that scored at or above the threshold and were alerted, and those that scored below it and were not. If the score picked better account-days, the first group would open deals more often than the second. This is not a comparison with other accounts, so no matching is involved.", "",
+            table(["Group", "Account-days", "Opened a deal", "Rate", "95% interval"],
+                  [[g, num(r["units"]), num(r["hits"]), pct(r["rate"]), f"{pct(r['ci'][0])} to {pct(r['ci'][1])}"] for g, r in (("alerted", ga), ("cleared suppression, below the threshold, not alerted", gc))]), "",
+            f"Difference in rate, alerted minus not alerted: {vc['difference'] * 100:.1f} points. In {num(b['permutations'])} label shuffles, a difference at least this large in favour of the alerted group came up in {vc['p_at_least']:.4f} of them, and one at least this large the other way in {vc['p_at_most']:.4f}. The data shows no gain from the scoring threshold over alerting on everything that clears suppression.", "",
+            "By trigger type. The type points decide most of the score, so the mix of types differs between the two groups.", "",
+            table(["Type", "Alerted: account-days", "Alerted: opened a deal", "Alerted: rate", "Not alerted: account-days", "Not alerted: opened a deal", "Not alerted: rate"],
+                  [[g, num(vc["by_type"][g]["alerted"]["units"]), num(vc["by_type"][g]["alerted"]["hits"]), pct(vc["by_type"][g]["alerted"]["rate"]),
+                    num(vc["by_type"][g]["cleared, not alerted"]["units"]), num(vc["by_type"][g]["cleared, not alerted"]["hits"]), pct(vc["by_type"][g]["cleared, not alerted"]["rate"])] for g in cfg["signal_types"]]), "",
+            "Limits. The generator ties planted signals to deals by type only. It places no tie between deals and account fit, signal freshness or stacking, so the data cannot show a gain from those parts of the score, in either direction. Only the type points can be tested here, and they put the noise type first. This is in-sample, on synthetic data, and the threshold is not changed.", ""]
     sig_a = [g for g in cfg["signal_types"] if bt["alerts"][g]["p_value"] < 0.05 and bt["alerts"][g]["lift"] > 1]
     sig_e = [g for g in cfg["signal_types"] if bt["eligible"][g]["p_value"] < 0.05 and bt["eligible"][g]["lift"] > 1]
     all_ = bt["alerts"]["all"]

@@ -80,3 +80,10 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - `reports/BACKTEST.md` has a section "What the backtest shows, and what it does not", and the README says the same in its first findings bullets. What it shows: the measuring code recovers a planted effect, ranks the types in the planted order and finds no effect in the noise types. What it does not show: that the rule picks better accounts.
 - Tests: 2 more, in `tests/test_review_fixes.py` (tied alerts all hit and the split adds up; no type is above chance without its tied alerts).
 
+## 15. Review fix 2: the scoring threshold does not discriminate
+- Review finding: alerted account-days opened a deal as often as signals that cleared suppression and scored below the threshold.
+- Before: no such comparison. `DESIGN.md` section 8 named the stacking bonus as the step to cut, for upkeep cost and not for evidence.
+- After: `reports/BACKTEST.md` has "Does the scoring threshold add anything?", from `backtest.alerted_vs_cleared`. Alerted: 427 of 997 (42.8%). Cleared suppression, below the threshold, not alerted: 291 of 668 (43.6%). Difference minus 0.7 points; label shuffles give 0.6277 in favour of alerted and 0.4208 the other way. By type, below-threshold `new_hire` (28 of 39) and `job_advert` (123 of 200) do better than the alerted ones (131 of 199, 57 of 107).
+- The README says the scoring step shows no gain over alerting on everything that clears suppression. `DESIGN.md` section 8 and the README now recommend the scoring threshold as the step to cut, with stacking going with it. Not the cap (it binds on 9 rep-days) and not suppression (it does most of the work). Limit stated: the generator ties planted signals to deals by type only, so fit, freshness and stacking cannot show a gain in this data. A recommendation for the owner. No config value changed.
+- Tests: 2 more (the comparison counts by hand; the two groups cover every account-day that cleared suppression exactly once).
+

@@ -31,3 +31,24 @@ def test_without_its_tied_alerts_no_type_is_above_chance(review_R):
     assert ts["all"]["other"]["p_value"] > 0.05
     for g, r in ts.items():
         assert not (r["other"]["p_value"] < 0.05 and r["other"]["lift"] > 1), g
+
+
+# ---- fix 2: alerted against cleared but not alerted
+
+def test_alerted_against_cleared_by_hand(cfg):
+    from datetime import date
+    nb = {"A1": [date(2026, 3, 20)], "A2": [date(2026, 3, 10)]}      # A1 hit from the 2nd, A2 hit; A3 never
+    day = date(2026, 3, 2)
+    eligible = [("A1", day, "new_hire"), ("A2", day, "web_visit"), ("A3", day, "web_visit")]
+    alerted = [("A1", day, "new_hire")]
+    v = backtest.alerted_vs_cleared(eligible, alerted, nb, cfg)
+    assert (v["groups"]["alerted"]["units"], v["groups"]["alerted"]["hits"]) == (1, 1)
+    assert (v["groups"]["cleared, not alerted"]["units"], v["groups"]["cleared, not alerted"]["hits"]) == (2, 1)
+    assert round(v["difference"], 3) == 0.5
+
+
+def test_the_two_groups_partition_the_cleared_account_days(review_R):
+    v = review_R["backtest"]["alerted_vs_cleared"]
+    cleared = {(a, d) for a, d, _ in review_R["backtest"]["eligible_units"]}
+    assert v["groups"]["alerted"]["units"] + v["groups"]["cleared, not alerted"]["units"] == len(cleared)
+    assert v["groups"]["alerted"]["units"] == review_R["backtest"]["alerts"]["all"]["units"]
