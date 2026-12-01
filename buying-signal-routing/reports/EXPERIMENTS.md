@@ -17,7 +17,7 @@ A measure counts as worse when volume, digest items, repeat alerts or wrong-acco
 | Most alerts on one rep-day before the cap | 5 | 4 | 5 |
 | Digest items | 10 | 1 | 18 |
 | Repeat alerts (within 14 days of an earlier alert on the account) | 0 | 0 | 206 |
-| Planted signals that reach an alert (of 465) | 154 | 174 | 222 |
+| Tied rows that passed intake and reach an alert (of 465) | 154 | 174 | 222 |
 | Alerts on a wrong account or a non-account | 67 | 33 | 67 |
 | Alerts lost against the baseline (of them planted) | none | 445 (1) | 15 (0) |
 | Alerts gained against the baseline (of them planted) | none | 96 (21) | 201 (68) |

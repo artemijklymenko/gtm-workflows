@@ -235,6 +235,30 @@ def tied_split(R, T):
     return rows
 
 
+def tied_bases(R, T, funnel):
+    """The bases on which 'tied' is counted, each with its count and a one-line definition.
+
+    Tied rows are rows of the answer file whose planted kind is tied (the generator placed the signal before a real new-business
+    deal on the true account). Rows with a planted defect never reach the pipeline as signals, and second reports are repeats of
+    a first report. `funnel` comes from `effect_section`."""
+    last = last_unit_date(R["cfg"])
+    win = R["cfg"]["backtest"]["outcome_window_days"]
+    dec = {d["row"]: d for d in R["result"]["decisions"]}
+    tied = {n: t for n, t in T.items() if t["planted_kind"] == "tied"}
+    passed = {n: t for n, t in tied.items() if not t["malformed_reason"]}
+    first = {n: t for n, t in passed.items() if str(t["is_second_report"]) != "1"}
+    alerted = [n for n in passed if dec[n]["final_stage"] == "alert"]
+    in_window = [a for a in R["result"]["alerts"] if a["arrived_at"].date() <= last and T[a["row"]]["planted_kind"] == "tied" and a["account_id"] == T[a["row"]]["true_account_id"]]
+    return [
+        ("All tied rows written by the generator", len(tied), "Every row of the answer file with planted kind tied, malformed rows and second reports included."),
+        ("Tied rows that passed intake", len(passed), "The row above without the rows that carry a planted defect (they are rejected and never become signals). Second reports are still in."),
+        ("Tied first reports that passed intake", len(first), "The row above without second reports (a second report repeats an event that another feed already reported)."),
+        ("Tied rows that became an alert", len(alerted), "Tied rows that passed intake whose final stage is an alert, on whatever account the match chose."),
+        ("Tied first reports that became an alert on the right account", sum(f["alerted"] for f in funnel.values()), "First reports that were auto-matched to the true account and ended as an alert (the Alerted column of the funnel below)."),
+        (f"Tied alerts with a full {win}-day outcome window", len(in_window), f"Alerts on the true account of a tied signal that arrived on or before {last.isoformat()}, so that the outcome window is not cut off. This is the base of the backtest tables."),
+    ]
+
+
 def tied_by_half(R, T):
     """Tied alerts and all alerts in the evaluation window, for each half of the year."""
     from .backtest import half_of
@@ -356,7 +380,7 @@ def experiments_md(R, answer_dir, gcfg):
         m = experiment_metrics(e["result"], T, base)
         ems.append(m)
     rows = [[lab, num(b) if isinstance(b, int) else b] + [num(f(e)) if isinstance(f(e), int) else f(e) for e in R["experiments"]] for lab, b, f in rows_by]
-    rows.append([f"Planted signals that reach an alert (of {num(bm['tied_total'])})", bm["tied_reach"]] + [m["tied_reach"] for m in ems])
+    rows.append([f"Tied rows that passed intake and reach an alert (of {num(bm['tied_total'])})", bm["tied_reach"]] + [m["tied_reach"] for m in ems])
     rows.append(["Alerts on a wrong account or a non-account", bm["wrong_account"]] + [m["wrong_account"] for m in ems])
     rows.append(["Alerts lost against the baseline (of them planted)", "none"] + [f"{m['lost']} ({m['tied_lost']})" for m in ems])
     rows.append(["Alerts gained against the baseline (of them planted)", "none"] + [f"{m['gained']} ({m['tied_gained']})" for m in ems])
@@ -563,10 +587,13 @@ def build(R, answer_dir, gcfg):
     n_all = al["all"]["units"]
     planted_types = [t for t in cfg["signal_types"] if ts[t]["tied"] > 0]
     above = [t for t in planted_types if ts[t]["other"]["p_value"] < 0.05 and ts[t]["other"]["lift"] > 1]
+    out += ["### What 'tied' counts", "",
+            "The word 'tied' is used on six bases. A tied signal is one that the generator placed before a real new-business deal on the same account. Each count below is a different set of rows, and each sentence in the README and in this page names the one it uses.", "",
+            table(["Base", "Count", "What it is"], [[a, num(b), c] for a, b, c in tied_bases(R, T, funnel)]), ""]
     out += ["### Alerts split into tied and not tied", "",
             f"A tied alert is an alert on a signal that the generator placed {gcfg['lead_days']['min']} to {lead_max} days before the creation date of a real new-business deal on the same account, and the alert is on that account. The longest lead ({lead_max} days) is shorter than the outcome window ({win} days), so a tied alert is inside the window of its own deal. It hits by construction. The not-tied group is evaluated like any other group, against comparable accounts on the same date and fit band.", "",
             table(["Type", "Alerts", "Tied alerts", "Tied: opened a deal", "Not tied alerts", "Not tied: opened a deal", "Not tied rate", "Not tied matched rate", "Not tied lift", "Not tied: chance gives this or more", "Lift on all alerts"], srows), "",
-            f"- Tied alerts: {num(al['tied'])} of {num(n_all)} ({pct(al['tied'] / n_all)}). {num(al['tied_hits'])} of them opened a deal, by construction.",
+            f"- Tied alerts (base: tied alerts with a full {win}-day outcome window): {num(al['tied'])} of {num(n_all)} alerts in the window ({pct(al['tied'] / n_all)}). {num(al['tied_hits'])} of them opened a deal, by construction.",
             f"- Not tied alerts: {num(ao['units'])}. {num(ao['hits'])} opened a deal ({pct(ao['rate'])}), against {pct(ao['matched_rate'])} for matched comparable accounts. Lift {ao['lift']:.2f}, chance gives this many or more in {pfmt(ao['p_value'], P)} of the shuffles. That is the base rate.",
             f"- Check by arithmetic: tied alerts counted as hits plus every other alert at the matched comparable rate gives {expect:.0f} of {num(n_all)} ({pct(expect / n_all)}). Observed: {num(al['all']['hits'])} ({pct(al['all']['rate'])}). The whole-rule lift of {al['all']['lift']:.2f} is the share of planted signals among the alerts, written as a ratio.",
             "- Lift on the not tied alerts of the planted types: " + ", ".join(f"{t} {ts[t]['other']['lift']:.2f}" for t in planted_types) + (". " + (", ".join(above) + " has" if above else "None has") + " a shuffle result under 0.05 and a lift above 1 once the tied alerts are taken out."),
@@ -583,9 +610,9 @@ def build(R, answer_dir, gcfg):
     ts = sum(f["survived suppression"] for f in funnel.values())
     ta = sum(f["alerted"] for f in funnel.values())
     out += ["### Where the planted signals went, and how the tied signals did", "",
-            "Only first reports of tied signals. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.", "",
+            "Base: tied first reports that passed intake. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.", "",
             table(["Type", "Tied signals", "Auto-matched, right account", "Survived dedupe", "Survived suppression", "Alerted", "Tied: opened a deal", "Not tied: opened a deal"], rows), "",
-            f"Of {num(tt)} tied first reports, {num(ta)} ended as an alert ({pct(ta / tt)}). {num(tt - tm)} were not auto-matched to the right account, and {num(tm - ts)} more were removed by dedupe or suppression. Suppression removes a signal when the account already has an open deal, is a customer or is do-not-contact on the arrival date, which is the rule working as designed.", ""]
+            f"Of {num(tt)} tied first reports that passed intake, {num(ta)} ended as an alert on the right account ({pct(ta / tt)}). {num(tt - tm)} were not auto-matched to the right account, and {num(tm - ts)} more were removed by dedupe or suppression. Suppression removes a signal when the account already has an open deal, is a customer or is do-not-contact on the arrival date, which is the rule working as designed.", ""]
     fate, blockers = planted_fate(R, T)
     n_tied = sum(fate.values())
     order = ["matching: ambiguous", "matching: no_account", "dedupe: duplicate_cross_source", "dedupe: duplicate_same_feed", "suppression: do_not_contact",
@@ -602,11 +629,11 @@ def build(R, answer_dir, gcfg):
     top = max(cfg["scoring"]["type_points"], key=cfg["scoring"]["type_points"].get)
     blocked = fate["suppression: recently_alerted"]
     out += ["### What happened to the planted signals", "",
-            "Every signal that the generator tied to a real deal, second reports included, and where it ended. A signal on the wrong account is counted where it ended.", "",
+            "Base: tied rows that passed intake (second reports included). Every one of them, and where it ended. A signal on the wrong account is counted where it ended.", "",
             table(["Where it ended", "Tied signals", "Share"], rows), "",
-            f"Suppressed as recently alerted: {num(blocked)} of {num(n_tied)}. The earlier alert on the same account that blocked each of them, by type, and how many of those earlier alerts were not themselves tied to a deal:", "",
+            f"Suppressed as recently alerted: {num(blocked)} of {num(n_tied)} tied rows that passed intake. The earlier alert on the same account that blocked each of them, by type, and how many of those earlier alerts were not themselves tied to a deal:", "",
             table(["Type of the earlier alert", "Tied signals blocked", "Earlier alert not tied"], [[k, v[0], v[1]] for k, v in sorted(behind.items(), key=lambda kv: -kv[1][0])]), "",
-            f"The highest-weighted type is `{top}` ({cfg['scoring']['type_points'][top]} points) and it is the noise type. An earlier `{top}` alert blocked {num(behind.get(top, [0, 0])[0])} of the {num(blocked)} tied signals suppressed as recently alerted, and {num(behind.get(top, [0, 0])[1])} of those earlier alerts were not tied to any deal. The noise type displaces signals that matter. {num(fate['scoring: below_threshold'])} more tied signals fell below the threshold and {num(fate['matching: ambiguous'])} went to the ambiguous queue. {num(fate['alert'])} of {num(n_tied)} became alerts.", ""]
+            f"The highest-weighted type is `{top}` ({cfg['scoring']['type_points'][top]} points) and it is the noise type. An earlier `{top}` alert blocked {num(behind.get(top, [0, 0])[0])} of the {num(blocked)} tied rows suppressed as recently alerted, and {num(behind.get(top, [0, 0])[1])} of those earlier alerts were not tied to any deal. The noise type displaces signals that matter. {num(fate['scoring: below_threshold'])} more tied rows fell below the threshold and {num(fate['matching: ambiguous'])} went to the ambiguous queue. {num(fate['alert'])} of the {num(n_tied)} tied rows that passed intake became alerts.", ""]
     # 7 look-ahead
     out += ["## 7. No-look-ahead mutation test", "",
             "Everything dated after the cut-off is changed (deals, closes, customers, accounts, do-not-contact dates, leave periods, later signals). Decisions and alert text dated on or before the cut-off are compared one by one. The three leaky lines make a rule read the future on purpose. They must fail.", "",

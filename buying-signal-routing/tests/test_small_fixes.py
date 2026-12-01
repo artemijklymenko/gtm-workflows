@@ -91,3 +91,35 @@ def test_the_readme_does_not_say_the_backtest_discovered_the_noise_type():
     assert "recovered what was planted and did not discover it" in text
     assert "pure noise" in (root / "DESIGN.md").read_text(encoding="utf-8")
     assert "tied_fraction 0" in (root / "generator_config.yaml").read_text(encoding="utf-8")
+
+
+# ---- fix 4: every use of "tied" names its base
+
+def test_the_tied_bases_are_counted_from_the_answer_file_and_nest(cfg, full_run, generated):
+    from routing import backtest, validation
+    from routing.generate import load_generator_config
+    T = validation.load_truth(generated["answer"])
+    bt = backtest.run_backtest(full_run["result"], full_run["ctx"], cfg)
+    R = {"cfg": cfg, "ctx": full_run["ctx"], "result": full_run["result"], "backtest": bt}
+    funnel, _ = validation.effect_section(R, T, load_generator_config())
+    rows = validation.tied_bases(R, T, funnel)
+    counts = [c for _, c, _ in rows]
+    tied = [t for t in T.values() if t["planted_kind"] == "tied"]
+    passed = [t for t in tied if not t["malformed_reason"]]
+    first = [t for t in passed if str(t["is_second_report"]) != "1"]
+    assert counts[:3] == [len(tied), len(passed), len(first)]
+    assert counts[0] >= counts[1] >= counts[2] > 0
+    assert counts[3] <= counts[1] and counts[4] <= counts[2] and counts[5] <= counts[3]
+    assert all(len(text.split(". ")) <= 3 and "\n" not in text for _, _, text in rows)
+
+
+def test_the_validation_page_has_the_bases_table_and_the_readme_points_to_it():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    val = (root / "VALIDATION.md").read_text(encoding="utf-8")
+    assert "### What 'tied' counts" in val
+    for label in ("All tied rows written by the generator", "Tied rows that passed intake", "Tied first reports that passed intake",
+                  "Tied rows that became an alert", "Tied alerts with a full 60-day outcome window"):
+        assert f"| {label} |" in val
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert "What 'tied' counts" in readme and "every sentence below names its base" in readme

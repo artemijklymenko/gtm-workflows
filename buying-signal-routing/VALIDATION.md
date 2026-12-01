@@ -138,6 +138,19 @@ Planted: a share of each type's signals was placed 3 to 40 days before a real ne
 
 - At account level, web_visit falls under 0.05 although it was planted with no tie. Of the 316 accounts in that test, 68 also carry a tied alert of another type in the window. Five types are tested, and a result just under 0.05 can come up among five by chance. The alert-level test does not show it. The result for a noise type depends on the unit of the test.
 
+### What 'tied' counts
+
+The word 'tied' is used on six bases. A tied signal is one that the generator placed before a real new-business deal on the same account. Each count below is a different set of rows, and each sentence in the README and in this page names the one it uses.
+
+| Base | Count | What it is |
+|---|---|---|
+| All tied rows written by the generator | 476 | Every row of the answer file with planted kind tied, malformed rows and second reports included. |
+| Tied rows that passed intake | 465 | The row above without the rows that carry a planted defect (they are rejected and never become signals). Second reports are still in. |
+| Tied first reports that passed intake | 421 | The row above without second reports (a second report repeats an event that another feed already reported). |
+| Tied rows that became an alert | 154 | Tied rows that passed intake whose final stage is an alert, on whatever account the match chose. |
+| Tied first reports that became an alert on the right account | 152 | First reports that were auto-matched to the true account and ended as an alert (the Alerted column of the funnel below). |
+| Tied alerts with a full 60-day outcome window | 141 | Alerts on the true account of a tied signal that arrived on or before 2026-10-01, so that the outcome window is not cut off. This is the base of the backtest tables. |
+
 ### Alerts split into tied and not tied
 
 A tied alert is an alert on a signal that the generator placed 3 to 40 days before the creation date of a real new-business deal on the same account, and the alert is on that account. The longest lead (40 days) is shorter than the outcome window (60 days), so a tied alert is inside the window of its own deal. It hits by construction. The not-tied group is evaluated like any other group, against comparable accounts on the same date and fit band.
@@ -151,7 +164,7 @@ A tied alert is an alert on a signal that the generator placed 3 to 40 days befo
 | company_news | 45 | 0 | 0 of 0 | 45 | 16 of 45 | 35.6% | 30.0% | 1.18 | 0.2589 | 1.18 |
 | web_visit | 599 | 0 | 0 of 0 | 599 | 204 of 599 | 34.1% | 32.8% | 1.04 | 0.2469 | 1.04 |
 
-- Tied alerts: 141 of 997 (14.1%). 141 of them opened a deal, by construction.
+- Tied alerts (base: tied alerts with a full 60-day outcome window): 141 of 997 alerts in the window (14.1%). 141 of them opened a deal, by construction.
 - Not tied alerts: 856. 286 opened a deal (33.4%), against 32.5% for matched comparable accounts. Lift 1.03, chance gives this many or more in 0.2799 of the shuffles. That is the base rate.
 - Check by arithmetic: tied alerts counted as hits plus every other alert at the matched comparable rate gives 419 of 997 (42.0%). Observed: 427 (42.8%). The whole-rule lift of 1.26 is the share of planted signals among the alerts, written as a ratio.
 - Lift on the not tied alerts of the planted types: new_hire 0.87, job_advert 1.13, partner_post 0.94. None has a shuffle result under 0.05 and a lift above 1 once the tied alerts are taken out.
@@ -160,7 +173,7 @@ A tied alert is an alert on a signal that the generator placed 3 to 40 days befo
 
 ### Where the planted signals went, and how the tied signals did
 
-Only first reports of tied signals. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.
+Base: tied first reports that passed intake. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.
 
 | Type | Tied signals | Auto-matched, right account | Survived dedupe | Survived suppression | Alerted | Tied: opened a deal | Not tied: opened a deal |
 |---|---|---|---|---|---|---|---|
@@ -170,11 +183,11 @@ Only first reports of tied signals. The last two columns are signals that cleare
 | company_news | 0 | 0 | 0 | 0 | 0 | 0 of 0 | 109 of 337 |
 | web_visit | 0 | 0 | 0 | 0 | 0 | 0 of 0 | 213 of 627 |
 
-Of 421 tied first reports, 152 ended as an alert (36.1%). 21 were not auto-matched to the right account, and 122 more were removed by dedupe or suppression. Suppression removes a signal when the account already has an open deal, is a customer or is do-not-contact on the arrival date, which is the rule working as designed.
+Of 421 tied first reports that passed intake, 152 ended as an alert on the right account (36.1%). 21 were not auto-matched to the right account, and 122 more were removed by dedupe or suppression. Suppression removes a signal when the account already has an open deal, is a customer or is do-not-contact on the arrival date, which is the rule working as designed.
 
 ### What happened to the planted signals
 
-Every signal that the generator tied to a real deal, second reports included, and where it ended. A signal on the wrong account is counted where it ended.
+Base: tied rows that passed intake (second reports included). Every one of them, and where it ended. A signal on the wrong account is counted where it ended.
 
 | Where it ended | Tied signals | Share |
 |---|---|---|
@@ -189,7 +202,7 @@ Every signal that the generator tied to a real deal, second reports included, an
 | alert | 154 | 33.1% |
 | all tied signals | 465 | 100.0% |
 
-Suppressed as recently alerted: 89 of 465. The earlier alert on the same account that blocked each of them, by type, and how many of those earlier alerts were not themselves tied to a deal:
+Suppressed as recently alerted: 89 of 465 tied rows that passed intake. The earlier alert on the same account that blocked each of them, by type, and how many of those earlier alerts were not themselves tied to a deal:
 
 | Type of the earlier alert | Tied signals blocked | Earlier alert not tied |
 |---|---|---|
@@ -199,7 +212,7 @@ Suppressed as recently alerted: 89 of 465. The earlier alert on the same account
 | partner_post | 2 | 2 |
 | company_news | 1 | 1 |
 
-The highest-weighted type is `web_visit` (45 points) and it is the noise type. An earlier `web_visit` alert blocked 56 of the 89 tied signals suppressed as recently alerted, and 56 of those earlier alerts were not tied to any deal. The noise type displaces signals that matter. 126 more tied signals fell below the threshold and 23 went to the ambiguous queue. 154 of 465 became alerts.
+The highest-weighted type is `web_visit` (45 points) and it is the noise type. An earlier `web_visit` alert blocked 56 of the 89 tied rows suppressed as recently alerted, and 56 of those earlier alerts were not tied to any deal. The noise type displaces signals that matter. 126 more tied rows fell below the threshold and 23 went to the ambiguous queue. 154 of the 465 tied rows that passed intake became alerts.
 
 ## 7. No-look-ahead mutation test
 
