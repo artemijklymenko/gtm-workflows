@@ -66,7 +66,7 @@
     "quotes.nb_payment_terms_days": "unchanged",
     "quotes.nb_quote_discount_pct": "unchanged",
     "quotes.nb_rank_discount": "waiting for nb_rule_discount",
-    "quotes.nb_rank_payment_terms": "created",
+    "quotes.nb_rank_payment_terms": "updated",
     "quotes.nb_rank_term": "waiting for nb_rule_term",
     "quotes.nb_required_approver": "waiting for nb_dd_total, nb_fix_total, nb_required_rank",
     "quotes.nb_required_rank": "waiting for nb_rank_discount, nb_rank_term",
@@ -84,6 +84,23 @@
     "quotes.nb_rule_discount": "waiting for nb_annual_list, nb_effective_discount_pct",
     "quotes.nb_rule_payment_terms": "updated",
     "quotes.nb_rule_term": "waiting for nb_ru_no_autorenew_lines, nb_ru_term_max"
+  },
+  "sent_formula_sha": {
+    "line_items.nb_line_annual_list": "d054205db787502e",
+    "line_items.nb_line_annual_net": "7e4dc7cbcd99d460",
+    "line_items.nb_line_bad": "8e66ac05dce14d2f",
+    "line_items.nb_line_billings_per_year": "179ee7b693ec7b83",
+    "line_items.nb_line_is_credit": "b93cb13e94c1a098",
+    "line_items.nb_line_is_recurring": "e2faca0b56f87bb3",
+    "line_items.nb_line_missing_term": "1bc8b76a039f66a6",
+    "line_items.nb_line_no_autorenew": "24fab64239d53d87",
+    "line_items.nb_line_no_list_price": "2eb8a93225c96dc9",
+    "line_items.nb_line_one_time_credit": "dd90cabf3e6e0764",
+    "line_items.nb_line_term_hi": "487d26995acc18d4",
+    "line_items.nb_line_term_lo": "57d3e956df826474",
+    "quotes.nb_dd_currency": "77bfb78d6a450f24",
+    "quotes.nb_rank_payment_terms": "b8aea3509c11f54f",
+    "quotes.nb_rule_payment_terms": "ee4bd11b349aaa9a"
   },
   "summary": {
     "line_items calculated": {

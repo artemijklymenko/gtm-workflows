@@ -33,19 +33,27 @@
   },
   {
     "label": "update line_items.nb_line_is_recurring (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if is_present(string(nb_line_kind)) and string(nb_line_kind) = 'recurring' then 1 else 0",
+    "stored_formula": "if is_present(string(nb_line_kind)) and string(nb_line_kind) equals 'recurring' then 1 else 0"
   },
   {
     "label": "update line_items.nb_line_is_credit (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if nb_line_is_recurring = 1 and is_present(price) and price < 0 then 1 else 0",
+    "stored_formula": "if nb_line_is_recurring equals 1 and is_present(price) and price < 0 then 1 else 0"
   },
   {
     "label": "update line_items.nb_line_one_time_credit (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if is_present(string(nb_line_kind)) and string(nb_line_kind) = 'one_time' and is_present(price) and price < 0 then 1 else 0",
+    "stored_formula": "if is_present(string(nb_line_kind)) and string(nb_line_kind) equals 'one_time' and is_present(price) and price < 0 then 1 else 0"
   },
   {
     "label": "update line_items.nb_line_billings_per_year (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if not is_present(string(recurringbillingfrequency)) then 0 elseif string(recurringbillingfrequency) = 'monthly' then 12 elseif string(recurringbillingfrequency) = 'quarterly' then 4 elseif string(recurringbillingfrequency) = 'annually' then 1 else 0",
+    "stored_formula": "if not (is_present(string(recurringbillingfrequency))) then 0\nelseif string(recurringbillingfrequency) equals 'monthly' then 12\nelseif string(recurringbillingfrequency) equals 'quarterly' then 4\nelseif string(recurringbillingfrequency) equals 'annually' then 1 else 0"
   },
   {
     "label": "unchanged line_items.nb_line_discount_used",
@@ -53,43 +61,63 @@
   },
   {
     "label": "update line_items.nb_line_bad (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if not (is_present(string(nb_line_kind)) and (string(nb_line_kind) = 'recurring' or string(nb_line_kind) = 'one_time')) then 1 elseif nb_line_is_recurring = 1 and (not is_present(price) or not is_present(quantity) or quantity <= 0 or quantity > 1000000 or (price > 10000000 or 0 - price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price > 10000000) or (is_present(nb_list_unit_pri",
+    "stored_formula": "if not ((is_present(string(nb_line_kind)) and (string(nb_line_kind) equals 'recurring' or string(nb_line_kind) equals 'one_time'))) then 1\nelseif nb_line_is_recurring equals 1 and (not (is_present(price)) or not (is_present(quantity)) or quantity <= 0 or quantity > 1000000 or (price > 10000000 or 0 - price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price > 10000000) or (is_pre"
   },
   {
     "label": "update line_items.nb_line_missing_term (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if nb_line_is_recurring = 1 and not is_present(nb_term_months) then 1 else 0",
+    "stored_formula": "if nb_line_is_recurring equals 1 and not (is_present(nb_term_months)) then 1 else 0"
   },
   {
     "label": "update line_items.nb_line_no_list_price (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if nb_line_is_recurring = 1 and nb_line_is_credit = 0 and (not is_present(nb_list_unit_price) or nb_list_unit_price = 0) then 1 else 0",
+    "stored_formula": "if nb_line_is_recurring equals 1 and nb_line_is_credit equals 0 and (not (is_present(nb_list_unit_price)) or nb_list_unit_price equals 0) then 1 else 0"
   },
   {
     "label": "update line_items.nb_line_no_autorenew (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if nb_line_is_recurring = 1 and not (is_present(bool(nb_auto_renew)) and bool(nb_auto_renew)) then 1 else 0",
+    "stored_formula": "if nb_line_is_recurring equals 1 and not ((is_present(bool(nb_auto_renew)) and bool(nb_auto_renew))) then 1 else 0"
   },
   {
     "label": "update line_items.nb_line_term_hi (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if nb_line_is_recurring = 1 and is_present(nb_term_months) then nb_term_months else 0",
+    "stored_formula": "if nb_line_is_recurring equals 1 and is_present(nb_term_months) then nb_term_months else 0"
   },
   {
     "label": "update line_items.nb_line_term_lo (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if nb_line_is_recurring = 1 and is_present(nb_term_months) then nb_term_months else 1000000",
+    "stored_formula": "if nb_line_is_recurring equals 1 and is_present(nb_term_months) then nb_term_months else 1000000"
   },
   {
     "label": "update line_items.nb_line_annual_list (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if nb_line_is_recurring = 1 and nb_line_is_credit = 0 and is_present(nb_list_unit_price) and is_present(quantity) then nb_list_unit_price * quantity * nb_line_billings_per_year else 0",
+    "stored_formula": "if nb_line_is_recurring equals 1 and nb_line_is_credit equals 0 and is_present(nb_list_unit_price) and is_present(quantity) then nb_list_unit_price * quantity * nb_line_billings_per_year else 0"
   },
   {
     "label": "update line_items.nb_line_annual_net (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if nb_line_is_recurring = 1 and is_present(price) and is_present(quantity) then (if nb_line_is_credit = 1 then price * quantity * nb_line_billings_per_year else price * quantity * nb_line_billings_per_year * (1 - nb_line_discount_used / 100)) else 0",
+    "stored_formula": "if nb_line_is_recurring equals 1 and is_present(price) and is_present(quantity) then (if nb_line_is_credit equals 1 then price * quantity * nb_line_billings_per_year else price * quantity * nb_line_billings_per_year * (1 - nb_line_discount_used / 100)) else 0"
   },
   {
     "label": "update quotes.nb_rule_payment_terms (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if is_present(nb_payment_terms_days) then (if nb_payment_terms_days <= 30 then 'none' elseif nb_payment_terms_days <= 60 then 'finance' else 'too_long') else 'missing'",
+    "stored_formula": "if is_present(nb_payment_terms_days) then (if nb_payment_terms_days <= 30 then 'none'\nelseif nb_payment_terms_days <= 60 then 'finance' else 'too_long') else 'missing'"
   },
   {
-    "label": "create quotes.nb_rank_payment_terms",
-    "status": 201
+    "label": "update quotes.nb_rank_payment_terms (calculationFormula)",
+    "status": 200,
+    "sent_formula": "if string(nb_rule_payment_terms) = 'none' then 0 elseif string(nb_rule_payment_terms) = 'sales_manager' then 1 elseif string(nb_rule_payment_terms) = 'vp_sales' then 2 elseif string(nb_rule_payment_terms) = 'finance' then 3 else 3",
+    "stored_formula": "if string(nb_rule_payment_terms) equals 'none' then 0\nelseif string(nb_rule_payment_terms) equals 'sales_manager' then 1\nelseif string(nb_rule_payment_terms) equals 'vp_sales' then 2\nelseif string(nb_rule_payment_terms) equals 'finance' then 3 else 3"
   },
   {
     "label": "unchanged quotes.nb_fix_no_payment_terms",
@@ -101,7 +129,9 @@
   },
   {
     "label": "update quotes.nb_dd_currency (calculationFormula)",
-    "status": 200
+    "status": 200,
+    "sent_formula": "if is_present(string(hs_currency)) and string(hs_currency) = 'EUR' then 0 else 1",
+    "stored_formula": "if is_present(string(hs_currency)) and string(hs_currency) equals 'EUR' then 0 else 1"
   },
   {
     "label": "unchanged quotes.nb_dd_payment_too_long",
