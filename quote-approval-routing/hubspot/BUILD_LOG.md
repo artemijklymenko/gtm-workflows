@@ -85,3 +85,17 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - Line items, blank record: every calculation was null, including `is_present` ones that should give 0 or `blank`. This record was a reused one and was never recalculated, so it says nothing about line item behaviour. Not a result.
 - Line item `c_freq` (`string(recurringbillingfrequency) = 'monthly'`) read null on the set7 record and 1 on the zero record. Both had frequency `monthly`. A lag on the set7 record is the likely cause; not verified.
 - Next: round 3, fresh records, to read blank behaviour on line items and the guard forms on both objects.
+
+## Step 2: probe, round 3
+
+- Run 46664138134: SUCCESS. File `results/probe_results_run3.json`. 25 properties created, 25 archived (204). Two NB-TEST probe quotes and two probe line items created after the properties existed, so HubSpot calculated them on create.
+- What a blank number input does (blank record; set record has input 7):
+  - `if x > 5 then 'big' else 'else_branch'`: null. A blank comparison makes the whole `if` blank. The else branch does NOT run. Assumption 1 is wrong for a bare comparison.
+  - `is_present(x)` and `not is_present(x)` give true or false for a blank. A blank is not present. 0 is present (round 2).
+  - Evaluation runs left to right. `is_present(x) and x > 5` gave `other` (false and blank is false). `x > 5 and is_present(x)` gave null (blank on the left). `not is_present(x) or x <= 0` gave `bad`. `x <= 0 or not is_present(x)` gave null.
+  - Set record with the second input blank: `x > 5 or y > 5` gave `T`; `y > 5 or x > 5` gave null; `x < 5 and y > 5` gave `F`; `x < 5 or y > 5` gave null. So true-or-blank is true, false-and-blank is false, and a blank on the left or a decided-wrong left side gives null.
+  - Wrapper forms work: `(if is_present(x) then x else 0) + 1` gave 1 on blank and 8 on 7. `if (if is_present(x) then x else 0) > 5 then 'big' else 'small'` gave `small` on blank.
+  - `if is_present(x) then (if x > 5 then ... else ...) else 'blank_guard'` gave `blank_guard` on blank.
+  - Same results on quotes and line items.
+- Consequence: the generated formulas must put an `is_present` check before every comparison in an `and` or `or` chain, or wrap each input. The simulator treated a blank condition as false, which is not what HubSpot does. See step 3.
+- Not read yet: `string()`, `bool()` and `is_present()` on blank text and checkbox inputs. Round 4.
