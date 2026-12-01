@@ -13,6 +13,10 @@ from render_formulas import load_policy
 from routing import route_quote
 
 
+CREDIT_CASES = {"ex05-finance-hidden-discount-and-credit", "ex09-deal-desk-one-time-credit",
+                "dd-credit-only-zero-list", "one-time-credit"}
+
+
 @pytest.fixture(scope="module")
 def policy():
     return load_policy()
@@ -21,7 +25,8 @@ def policy():
 @pytest.fixture(scope="module")
 def cases(policy):
     built, skipped = seed_cases.build_cases(policy)
-    assert skipped == []
+    assert {case_id for case_id, _ in skipped} == CREDIT_CASES      # HubSpot refuses a negative line item price
+    assert all("negative" in reason for _, reason in skipped)
     return built
 
 
@@ -32,14 +37,17 @@ def outcome(case, policy):
 def test_the_case_list_is_the_expected_size_and_has_every_category(cases):
     counts = Counter(c["category"] for c in cases)
     assert 30 <= len(cases) <= 50
-    assert counts == {"example": 9, "discount_band_edge": 4, "discount_tier_edge": 12, "term_edge": 12, "payment_edge": 4,
-                      "precheck_fix": 2, "precheck_deal_desk": 3, "one_time_credit": 1}
+    assert counts == {"example": 7, "discount_band_edge": 4, "discount_tier_edge": 12, "term_edge": 12, "payment_edge": 4,
+                      "precheck_fix": 2, "precheck_deal_desk": 2}
+    assert len(cases) == 43
 
 
 def test_every_example_file_is_a_case(cases):
     files = {p.name for p in seed_cases.EXAMPLES.glob("*.json")}
     assert len(files) == 9
-    assert {c["file"] for c in cases if c["category"] == "example"} == files
+    seeded = {c["file"] for c in cases if c["category"] == "example"}
+    assert len(seeded) == 7 and seeded < files                  # 05 and 09 hold a negative price and cannot be seeded
+    assert {f for f in files - seeded} == {"05_finance_hidden_discount_and_credit.json", "09_deal_desk_one_time_credit.json"}
 
 
 def test_ids_are_unique_plain_and_never_collide_with_probe_records(cases):
@@ -110,12 +118,17 @@ def test_the_prechecks_hit_the_check_they_are_named_for(cases, policy):
     expected = {"fix-no-payment-terms": ("fix_and_resubmit", "missing_payment_terms"),
                 "fix-line-without-term": ("fix_and_resubmit", "missing_term"),
                 "dd-no-recurring-lines": ("deal_desk", "no_recurring_lines"),
-                "dd-no-list-price": ("deal_desk", "no_list_price"),
-                "dd-credit-only-zero-list": ("deal_desk", "zero_annual_list"),
-                "one-time-credit": ("deal_desk", "one_time_credit")}
+                "dd-no-list-price": ("deal_desk", "no_list_price")}
     for case_id, (wanted, check) in expected.items():
         result = outcome(by_id[case_id], policy)
         assert (result["outcome"], result["checks_failed"]) == (wanted, [check]), case_id
+    # The two credit pre-checks cannot be seeded (HubSpot refuses a negative price) but the engine still answers them.
+    for entry in seed_cases.load_entries():
+        if entry["id"] in ("dd-credit-only-zero-list", "one-time-credit"):
+            wanted, check = {"dd-credit-only-zero-list": ("deal_desk", "zero_annual_list"),
+                             "one-time-credit": ("deal_desk", "one_time_credit")}[entry["id"]]
+            result = route_quote(seed_cases.RECIPES[entry["recipe"]](policy, entry), policy)
+            assert (result["outcome"], result["checks_failed"]) == (wanted, [check]), entry["id"]
 
 
 def test_the_numbers_in_the_ids_match_the_policy(cases, policy):

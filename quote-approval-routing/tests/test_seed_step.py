@@ -21,7 +21,7 @@ def paths(tmp_path, monkeypatch):
 @pytest.fixture(scope="module")
 def case_list():
     cases, skipped = build_cases(load_policy())
-    assert not skipped
+    assert len(skipped) == 4                    # the credit cases: HubSpot refuses a negative price
     return cases
 
 
@@ -41,7 +41,7 @@ def test_first_run_creates_every_quote_and_line_and_sets_the_currency(paths, cas
     fake = FakeHubSpot()
     step_seed.run(fake)
     quotes = [r for r in fake.records["quotes"].values()]
-    assert len(quotes) == len(case_list) == 47
+    assert len(quotes) == len(case_list) == 43
     assert all(q["hs_title"].startswith("NB-TEST ") for q in quotes)
     wanted = {f"NB-TEST {c['id']}": c["quote"]["currency"] for c in case_list}
     assert {q["hs_title"]: q["hs_currency"] for q in quotes} == wanted      # set on every quote, never blank
@@ -52,7 +52,7 @@ def test_first_run_creates_every_quote_and_line_and_sets_the_currency(paths, cas
     state = json.loads((paths / "state" / "seed.json").read_text())
     assert set(state["cases"]) == {c["id"] for c in case_list}
     summary = json.loads((paths / "results" / "seed.json").read_text())
-    assert summary["quotes_created"] == 47 and summary["lines_created"] == lines and summary["cases"] == 47
+    assert summary["quotes_created"] == 43 and summary["lines_created"] == lines and summary["cases"] == 43
     assert summary["by_category"]["term_edge"] == 12 and summary["failures"] == []
     assert set(summary) >= {"associations_created", "skipped_cases"}      # counts only: no IDs in the summary
     assert not any(str(i) in json.dumps(summary) for i in fake.records["quotes"])
@@ -68,7 +68,7 @@ def test_a_second_run_creates_nothing(paths):
     assert (paths / "state" / "seed.json").read_text() == before_state
     summary = json.loads((paths / "results" / "seed.json").read_text())
     assert summary["quotes_created"] == summary["lines_created"] == summary["associations_created"] == 0
-    assert summary["quotes_existing"] == 47
+    assert summary["quotes_existing"] == 43
     assert not any(p.endswith("/search") for _, p in fake.calls)         # state was enough, no search
 
 
@@ -79,7 +79,7 @@ def test_lost_state_adopts_the_records_by_exact_title_and_creates_nothing(paths)
     fake.calls.clear()
     step_seed.run(fake)
     assert creates(fake) == []
-    assert json.loads((paths / "results" / "seed.json").read_text())["adopted_by_search"] == 47 + len(fake.records["line_items"])
+    assert json.loads((paths / "results" / "seed.json").read_text())["adopted_by_search"] == 43 + len(fake.records["line_items"])
 
 
 def test_a_half_finished_case_is_completed_not_repeated(paths, case_list):
@@ -146,7 +146,7 @@ def test_the_gate_can_be_lifted_only_by_the_switch(paths, monkeypatch):
     monkeypatch.setattr(step_seed, "ALLOW_SEED_WITHOUT_QUOTE_CALCULATIONS", True)
     fake = FakeHubSpot(properties=names)
     step_seed.run(fake)
-    assert len(fake.records["quotes"]) == 47
+    assert len(fake.records["quotes"]) == 43
 
 
 def test_two_failed_cases_in_a_row_stop_the_run_and_the_job_fails(paths):
@@ -156,7 +156,7 @@ def test_two_failed_cases_in_a_row_stop_the_run_and_the_job_fails(paths):
         step_seed.run(fake)
     assert len([c for c in fake.calls if c == ("POST", "/crm/v3/objects/quotes")]) == 2
     summary = json.loads((paths / "results" / "seed.json").read_text())
-    assert len(summary["failures"]) == 2 and summary["cases"] == 47          # the category counts cover the whole list
+    assert len(summary["failures"]) == 2 and summary["cases"] == 43          # the category counts cover the whole list
 
 
 def test_a_line_that_is_not_associated_after_the_call_fails_the_case(paths):

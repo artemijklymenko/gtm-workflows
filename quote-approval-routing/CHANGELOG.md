@@ -271,3 +271,16 @@ What changed:
 Tests: 206 passed before (after D4), 269 after. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
 Not covered: any live behaviour. The fake client follows the HubSpot calls that the probes proved, plus the association call and the
 association read, which no probe tried.
+
+## E2. Seed: four credit cases cannot be seeded (found by the first live seed run, 2026-12-01)
+
+Why: HubSpot refuses a negative line item `price`. Creating a line with `price` -15000 returned HTTP 400, `Price: '-15000' was not valid (must not be negative)`, subCategory `INVALID_PRICE`. The same error came for -8000, -1000 and -11875. A probe (`probe_price`, run 46683100767) created a line with price 0 and tried to update it to -5 and -0.5. Both updates returned the same 400. So a negative price cannot be written at all through the API.
+
+What changed:
+- `hubspot/seed_cases.py`: new `negative_price(quote)`. `build_cases` skips a case with a negative unit price and lists it in `skipped` with the reason. `representable` is unchanged, so the formula simulator tests still cover credits.
+- Skipped cases (4): `ex05-finance-hidden-discount-and-credit`, `ex09-deal-desk-one-time-credit`, `dd-credit-only-zero-list`, `one-time-credit`. The case list is 43, not 47.
+- `hubspot/step_probe_price.py`: new step, one probe line named `NB-TEST probe-negative-price`, never associated.
+- Tests: the in-memory fake refuses a negative price on create, as HubSpot did. Seed and compare tests count 43. The two credit pre-checks are still checked against the engine, from the recipe, without seeding.
+- Not changed: the policy, the engine, the formulas, the tolerance, the expected values. The engine still handles credits. HubSpot cannot hold them as a negative price, so the credit rules (`nb_line_is_credit`, `nb_ru_one_time_credit_lines`, `zero_annual_list` from a credit) cannot be tested live with this data model.
+
+Test run after: 269 passed. Exhaustive check: 0 mismatches. `render_formulas.py --check`: up to date.

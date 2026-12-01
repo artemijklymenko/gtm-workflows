@@ -52,6 +52,12 @@ def representable(quote):
     return True
 
 
+def negative_price(quote):
+    """True if any line has a negative unit price (a credit). HubSpot refuses it on create and on update."""
+    return any(isinstance(line.get("unit_price"), (int, float)) and line["unit_price"] < 0
+               for line in quote.get("line_items", []) if isinstance(line, dict))
+
+
 def number(value):
     """A Decimal as an int when it is whole, else a float. str() of the result has no exponent for these sizes."""
     value = Decimal(value)
@@ -203,6 +209,10 @@ def build_cases(policy, entries=None):
         quote = RECIPES[entry["recipe"]](policy, entry)
         if not representable(quote):
             skipped.append((entry["id"], "HubSpot cannot hold these values"))
+            continue
+        if negative_price(quote):
+            # Live result, 2026-12-01: POST and PATCH on a line item both refuse a negative price (INVALID_PRICE).
+            skipped.append((entry["id"], "HubSpot refuses a negative line item price (credit)"))
             continue
         if not quote.get("currency"):
             skipped.append((entry["id"], "no currency"))      # a blank currency is never seeded

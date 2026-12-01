@@ -96,6 +96,9 @@ class FakeHubSpot:
         match = re.fullmatch(r"/crm/v3/objects/(\w+)", path)
         if method == "POST" and match:
             obj = match.group(1)
+            price = body["properties"].get("price")
+            if obj == "line_items" and price not in (None, "") and float(price) < 0:     # as HubSpot did, 2026-12-01
+                raise HubSpotError(f"POST {path} -> 400: Price: '{price}' was not valid (must not be negative)")
             record_id = self.add_record(obj, body["properties"])
             self.created.append((obj, record_id, body["properties"].get("hs_title") or body["properties"].get("name")))
             return {"id": record_id, "properties": body["properties"]}
