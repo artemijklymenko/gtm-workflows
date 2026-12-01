@@ -180,6 +180,14 @@
       "quote_id": "456481481915",
       "title": "NB-TEST one-time-credit"
     },
+    "rounding-probe-exact-half": {
+      "lines": [
+        "519855470836",
+        "519837470936"
+      ],
+      "quote_id": "456555825375",
+      "title": "NB-TEST rounding-probe-exact-half"
+    },
     "term-01m-autorenew": {
       "lines": [
         "519869844677",
