@@ -127,7 +127,7 @@ faults:
   duplicate_delivery_rate: 0.03 # per create call, the request arrives twice
   reject_rate: 0.06             # per deal, finance rejects every invoice of the deal with one reason
   outage: {start: "2026-06-23T06:00:00", end: "2026-06-24T18:00:00"}
-  slow: {start: "2026-08-17T00:00:00", end: "2026-08-19T23:59:00", timeout_rate: 0.5, latency_minutes: 20}
+  slow: {start: "2026-08-17T00:00:00", end: "2026-08-31T23:59:00", timeout_rate: 0.5, latency_minutes: 20}
 
 # Chaos tests: stress rates, each fault alone and all together, several seeds.
 chaos:
@@ -137,7 +137,14 @@ chaos:
   duplicate_delivery_rate: 0.20
   reject_rate: 0.15
   outage: {start: "2026-06-23T06:00:00", end: "2026-06-25T18:00:00"}
-  slow: {start: "2026-08-17T00:00:00", end: "2026-08-19T23:59:00", timeout_rate: 0.6, latency_minutes: 20}
+  slow: {start: "2026-08-17T00:00:00", end: "2026-08-31T23:59:00", timeout_rate: 0.6, latency_minutes: 20}
+
+report:
+  small_sample_deals: 20        # a group of fewer deals than this is marked small sample
+
+# Detection scenario without a finance fault: the sender worker is stopped (nothing is attempted).
+scenarios:
+  worker_down: {start: "2026-10-16T08:00:00", end: "2026-10-19T08:00:00"}   # D00775 becomes ready in it at the default seed
 
 # The generator. Its own seed. Rates are per customer unless stated.
 generator:

@@ -15,7 +15,7 @@ def parse_dt(value):
 
 
 def _parse_windows(faults):
-    for key in ("outage", "slow"):
+    for key in ("outage", "slow", "worker_down"):
         w = faults.get(key)
         if w:
             w["start"], w["end"] = parse_dt(w["start"]), parse_dt(w["end"])
@@ -27,6 +27,7 @@ def load_config(path=None):
         cfg = yaml.safe_load(f)
     _parse_windows(cfg["faults"])
     _parse_windows(cfg["chaos"])
+    _parse_windows(cfg["scenarios"])
     return cfg
 
 

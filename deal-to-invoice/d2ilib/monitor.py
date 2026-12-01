@@ -12,6 +12,7 @@ class Monitor:
         self.alerts = []                 # (time, signal, value)
         self.first_alert = {}
         self.evaluations = 0
+        self.series = []                 # (time, queue age, error rate, recon gap), for the detection chart
 
     def evaluate(self, now, sender, last_recon):
         c = self.c
@@ -23,6 +24,7 @@ class Monitor:
                  "recon_gap": gap >= c["recon_gap_count"]}
         values = {"queue_age": age, "error_rate": rate, "recon_gap": gap}
         self.evaluations += 1
+        self.series.append((now, age, rate, gap))
         for s, on in fired.items():
             if on:
                 self.alerts.append((now, s, values[s]))

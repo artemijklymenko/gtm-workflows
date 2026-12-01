@@ -55,7 +55,7 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
     mon_every = cfg["monitor"]["interval_minutes"]
     redrive_hour, recon_hour = cfg["dlq"]["redrive_hour"], cfg["reconciliation"]["run_hour"]
     owner_delay = cfg["gate"]["fix_delay_hours"]
-    redriven = 0
+    redriven, recon_failed = 0, 0
 
     def make_ready(rec, now):
         rec.ready_at = now
@@ -118,7 +118,7 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
                 recon_runs.append((t, last_recon))
                 recon_due = False
             except FinanceError:
-                pass
+                recon_failed += 1
         # 6. monitor
         if int((t - t0).total_seconds() // 60) % mon_every == 0:
             monitor.evaluate(t, sender, last_recon)
@@ -128,7 +128,7 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
     out.cfg, out.seed, out.faults, out.recs, out.fix_rows = cfg, seed, faults, recs, fix_rows
     out.sender, out.finance, out.monitor, out.expected = sender, finance, monitor, expected
     out.recon_runs, out.t0, out.t_end, out.redriven, out.store = recon_runs, t0, t_end, redriven, store
-    out.worker_down = list(worker_down)
+    out.worker_down, out.recon_failed = list(worker_down), recon_failed
     return out
 
 
