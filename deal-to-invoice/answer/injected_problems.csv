@@ -1,0 +1,99 @@
+kind,deal_id,customer_id,quote_id,detail,detectable_by_gate,expected_reason
+no_vat_id,,C0002,,,yes,no_vat_id
+bad_vat_id_format,,C0003,,too short,yes,bad_vat_id_format
+no_vat_id,,C0005,,,yes,no_vat_id
+no_legal_entity,,C0006,,,yes,no_legal_entity
+bad_vat_id_format,,C0007,,too short,yes,bad_vat_id_format
+no_legal_entity,D00417,C0008,Q0076,,yes,no_legal_entity
+wrong_contact_valid_email,,C0013,,stale but well-formed email,no,
+wrong_vat_id_valid_format,,C0013,,"well formed, not the customer's",no,
+no_vat_id,,C0014,,,yes,no_vat_id
+no_po_number,,C0017,,,yes,no_po_number
+billing_frequency_conflict,D00653,C0019,Q0113,"record says monthly, quote says annually",yes,billing_frequency_conflict
+currency_mismatch,,C0020,,,yes,currency_unsupported_or_mismatch
+no_legal_entity,,C0021,,,yes,no_legal_entity
+wrong_contact_valid_email,,C0021,,stale but well-formed email,no,
+no_billing_contact,,C0022,,,yes,no_billing_contact
+wrong_contact_valid_email,D00734,C0023,Q0134,stale but well-formed email,no,
+wrong_vat_id_valid_format,D00734,C0023,Q0134,"well formed, not the customer's",no,
+no_vat_id,,C0026,,,yes,no_vat_id
+no_legal_entity,,C0027,,,yes,no_legal_entity
+wrong_vat_id_valid_format,,C0027,,"well formed, not the customer's",no,
+no_po_number,D00725,C0028,Q0131,,yes,no_po_number
+bad_vat_id_format,,C0033,,too short,yes,bad_vat_id_format
+bad_vat_id_format,,C0034,,too short,yes,bad_vat_id_format
+no_vat_id,,C0035,,,yes,no_vat_id
+wrong_vat_id_valid_format,,C0036,,"well formed, not the customer's",no,
+no_vat_id,,C0041,,,yes,no_vat_id
+currency_mismatch,,C0042,,,yes,currency_unsupported_or_mismatch
+wrong_contact_valid_email,,C0044,,stale but well-formed email,no,
+no_legal_entity,D00193,C0046,Q0037,,yes,no_legal_entity
+no_po_number,D00108,C0049,Q0014,,yes,no_po_number
+no_legal_entity,,C0050,,,yes,no_legal_entity
+currency_mismatch,,C0050,,,yes,currency_unsupported_or_mismatch
+currency_mismatch,D00652,C0054,Q0112,,yes,currency_unsupported_or_mismatch
+no_legal_entity,,C0055,,,yes,no_legal_entity
+no_vat_id,D00219,C0056,Q0040,,yes,no_vat_id
+no_vat_id,D00775,C0057,Q0140,,yes,no_vat_id
+no_po_number,D00775,C0057,Q0140,,yes,no_po_number
+wrong_contact_valid_email,,C0058,,stale but well-formed email,no,
+no_po_number,,C0058,,,yes,no_po_number
+bad_vat_id_format,,C0059,,too short,yes,bad_vat_id_format
+no_po_number,,C0060,,,yes,no_po_number
+currency_mismatch,,C0060,,,yes,currency_unsupported_or_mismatch
+no_vat_id,,C0062,,,yes,no_vat_id
+no_billing_contact,,C0065,,,yes,no_billing_contact
+bad_vat_id_format,,C0066,,too short,yes,bad_vat_id_format
+no_vat_id,D00197,C0067,Q0038,,yes,no_vat_id
+bad_vat_id_format,D00080,C0069,Q0009,too short,yes,bad_vat_id_format
+wrong_vat_id_valid_format,,C0071,,"well formed, not the customer's",no,
+no_vat_id,,C0072,,,yes,no_vat_id
+no_legal_entity,,C0073,,,yes,no_legal_entity
+currency_mismatch,,C0075,,,yes,currency_unsupported_or_mismatch
+no_billing_contact,D00489,C0077,Q0089,,yes,no_billing_contact
+no_legal_entity,,C0078,,,yes,no_legal_entity
+wrong_contact_valid_email,,C0080,,stale but well-formed email,no,
+no_legal_entity,,C0081,,,yes,no_legal_entity
+no_po_number,,C0081,,,yes,no_po_number
+no_billing_contact,,C0083,,,yes,no_billing_contact
+currency_mismatch,,C0083,,,yes,currency_unsupported_or_mismatch
+no_billing_contact,,C0084,,,yes,no_billing_contact
+no_po_number,,C0085,,,yes,no_po_number
+no_billing_contact,,C0086,,,yes,no_billing_contact
+no_legal_entity,D00454,C0089,Q0079,,yes,no_legal_entity
+no_po_number,D00454,C0089,Q0079,,yes,no_po_number
+wrong_vat_id_valid_format,,C0090,,"well formed, not the customer's",no,
+no_po_number,,C0091,,,yes,no_po_number
+no_vat_id,,C0092,,,yes,no_vat_id
+no_billing_contact,D00471,C0096,Q0082,,yes,no_billing_contact
+currency_mismatch,D00471,C0096,Q0082,,yes,currency_unsupported_or_mismatch
+bad_vat_id_format,,C0098,,too short,yes,bad_vat_id_format
+no_vat_id,,C0099,,,yes,no_vat_id
+no_legal_entity,D00536,C0100,Q0094,,yes,no_legal_entity
+wrong_vat_id_valid_format,,C0101,,"well formed, not the customer's",no,
+no_billing_contact,,C0102,,,yes,no_billing_contact
+no_legal_entity,,C0103,,,yes,no_legal_entity
+wrong_vat_id_valid_format,,C0104,,"well formed, not the customer's",no,
+currency_mismatch,,C0104,,,yes,currency_unsupported_or_mismatch
+no_vat_id,,C0105,,,yes,no_vat_id
+no_legal_entity,D00311,C0106,Q0059,,yes,no_legal_entity
+wrong_contact_valid_email,D00579,C0107,Q0103,stale but well-formed email,no,
+no_vat_id,D00579,C0107,Q0103,,yes,no_vat_id
+no_po_number,,C0111,,,yes,no_po_number
+wrong_contact_valid_email,D00683,C0113,Q0121,stale but well-formed email,no,
+bad_vat_id_format,,C0114,,too short,yes,bad_vat_id_format
+no_legal_entity,,C0116,,,yes,no_legal_entity
+bad_vat_id_format,,C0117,,too short,yes,bad_vat_id_format
+no_legal_entity,,C0121,,,yes,no_legal_entity
+no_vat_id,,C0122,,,yes,no_vat_id
+no_vat_id,,C0124,,,yes,no_vat_id
+wrong_contact_valid_email,,C0125,,stale but well-formed email,no,
+no_vat_id,,C0127,,,yes,no_vat_id
+no_legal_entity,,C0129,,,yes,no_legal_entity
+no_vat_id,D00820,C0130,Q0146,,yes,no_vat_id
+lines_do_not_add_up,D00164,C0082,Q0029,unit price 22.8 edited to 25.08,yes,lines_do_not_add_up
+no_term,D00402,C0087,Q0070,,yes,no_term
+no_billing_frequency,D00471,C0096,Q0082,,yes,no_billing_frequency
+lines_do_not_add_up,D00653,C0019,Q0113,unit price 14.0 edited to 15.40,yes,lines_do_not_add_up
+no_term,D00683,C0113,Q0121,,yes,no_term
+lines_do_not_add_up,D00815,C0131,Q0145,unit price 13.3 edited to 14.63,yes,lines_do_not_add_up

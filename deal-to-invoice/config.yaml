@@ -65,6 +65,18 @@ gate:
     no_term: sales_ops
     no_billing_frequency: sales_ops
     billing_frequency_conflict: finance_ops
+  fix_fields:                   # which corrected fields a fix row for each reason brings in (scope:field)
+    no_legal_entity: ["billing:legal_entity"]
+    no_billing_contact: ["billing:billing_contact_name", "billing:billing_contact_email"]
+    no_vat_id: ["billing:vat_id"]
+    bad_vat_id_format: ["billing:vat_id"]
+    no_po_number: ["billing:po_number"]
+    lines_do_not_add_up: ["crm:unit_price"]
+    currency_unsupported_or_mismatch: ["billing:billing_currency"]
+    no_payment_terms: ["crm_quote:payment_terms_days"]
+    no_term: ["crm:term_months"]
+    no_billing_frequency: ["crm:billing_frequency"]
+    billing_frequency_conflict: ["billing:billing_frequency"]
   fix_delay_hours:              # ASSUMPTION: calendar hours from entering the fix queue to the corrected record, drawn uniformly
     finance_ops: [24, 96]
     sales_ops: [8, 72]
