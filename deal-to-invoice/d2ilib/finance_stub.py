@@ -41,7 +41,7 @@ class FinanceStub:
         self.honors = cfg["finance_stub"]["honors_idempotency_key"]
         self.reject_reasons = cfg["finance_stub"]["reject_reasons"]
         self.stats = {"calls": 0, "unavailable": 0, "timeout_not_created": 0, "lost_response": 0, "duplicate_delivered": 0,
-                      "rejected": 0, "replayed": 0, "created": 0}
+                      "rejected": 0, "replayed": 0, "created": 0, "slow_calls": 0}
         if self.path.exists():
             self.state = json.loads(self.path.read_text(encoding="utf-8"))
         else:
@@ -71,6 +71,7 @@ class FinanceStub:
             self.stats["unavailable"] += 1
             raise Unavailable("service unavailable")
         slow = self.faults.get("slow")
+        self.stats["slow_calls"] += _in(slow, now)
         rate = slow["timeout_rate"] if _in(slow, now) else self.faults.get("timeout_rate", 0.0)
         if rng.random() < rate:
             self.stats["timeout_not_created"] += 1
