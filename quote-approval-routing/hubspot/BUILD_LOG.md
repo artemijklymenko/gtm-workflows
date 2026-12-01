@@ -203,3 +203,12 @@ Suspected, not proven (open points, none can be settled offline):
 
 - Run 46681886755: SUCCESS. `results/create_properties.json`: 0 creates, 0 updates, 46 unchanged, plus the 2 group checks. All 56 properties exist (13 + 4 on line items, 27 + 2 + 10 rollups on quotes).
 - Next: `seed`. First live use of the line item to quote association call and of a quote with `hs_currency` EUR in a USD account.
+
+## Live build, step 3: seed, run 1 (2026-12-01)
+
+- Run 46682107478: the step ended with an error exit, as designed (2 failed cases in a row). 43 of 47 cases seeded. 83 line items created and associated. 4 cases failed, all for the same reason.
+- Association call: WORKED as written. `PUT /crm/v4/objects/line_items/{id}/associations/default/quotes/{quote id}` returned success 83 times, and the read-back of each quote's associations found the lines (a missing line would have raised).
+- EUR: WORKED. Quotes were created with `hs_currency` EUR in the USD account with no refusal.
+- Refused, exact text, 4 times (prices -15000, -8000, -1000, -11875): `POST /crm/v3/objects/line_items -> 400: Price: '-15000' was not valid (must not be negative)`, `subCategory INVALID_PRICE`. A line item cannot be created with a negative `price`. Failing cases: `ex05-finance-hidden-discount-and-credit`, `ex09-deal-desk-one-time-credit`, `dd-credit-only-zero-list`, `one-time-credit`. All 47 cases were attempted before the stop.
+- Left half-made (no deletes allowed). In each of the 4 cases the quote exists. Lines: ex05, ex09 and one-time-credit each have their positive line (L1) created but NOT associated with the quote, because association runs after all lines are created. `dd-credit-only-zero-list` has a quote and no line. None of these 4 quotes can be compared as they stand.
+- Next: one probe, `probe_price`: create a line with price 0, update it to a negative price, read it back. If HubSpot accepts the update, seed gets a documented create-then-update path for negative prices. If not, those 4 cases cannot be represented in HubSpot and are reported as such. Nothing about the policy or engine changes.
