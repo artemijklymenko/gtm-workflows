@@ -11,3 +11,14 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - First run: 9,662 rows. Planted kinds: 8,153 random, 588 non-account, 476 tied to a real deal, 400 burst, 45 do-not-contact extras. 275 stale. 690 second reports of an event.
 - Tests: 9 passed. Two runs give identical files; the shared tables are byte-identical after a run; the signal file has no answer columns; every tied signal is on the deal's account and 3 to 40 days before its created date; only the planted types are tied; each kind of mess is present; bursts are 20 signals on one day.
 - Fixed before the first commit: site-analytics rows for an account with no domain had no identifier at all (100 rows in the first run, 21 after the fix, which are the planted malformed ones plus a few).
+
+## 3. Intake and validation
+- Added `routing/context.py` (reference data, every lookup takes a date) and `routing/intake.py`. Eight reason codes: `unknown_feed`, `missing_type`, `unknown_type`, `feed_type_mismatch`, `bad_timestamp`, `arrival_before_event`, `no_company_identifier`, `duplicate_signal_id`. The design page listed seven; `missing_type` was split from `unknown_type`.
+- Tests: 13 passed. One per reason, a domain alone is enough, row numbers are kept, a rejected first use of an id does not block the id.
+- First pipeline run on the generated rows: 9,657 in, 204 rejected, of which 21 are `no_company_identifier`.
+
+## 4. Entity matching
+- Added `routing/matching.py`: normalisation, name score from the standard library string similarity, the confidence rule in the design page, a queue for anything not sure.
+- Tests: 14 passed. Suffixes, case, spacing, typo, dropped word with and without a domain, a name that fits two accounts (queued, candidates listed), a domain that disagrees with the name, domain only, not an account, an account created after the signal, exact name against a near-identical sibling.
+- What broke on the first run: candidates were kept by a cheap upper bound, not by the real score, so names scoring 0.55 to 0.70 were queued as `low_confidence` (400 of the 625 queue items were companies that are not accounts). The score floor is now applied to the real score. Queue 625, unmatched 439.
+- What broke next: 73 signals with an exact account name (43 clean, 18 with a legal suffix, 12 reformatted) were queued as `close_second`, because another account name was within 0.08. A name that is identical after normalisation to exactly one account now matches whatever the gap. Queue 548 after the change. `DESIGN.md` amended.
