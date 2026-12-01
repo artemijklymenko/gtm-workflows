@@ -68,3 +68,20 @@ What the probe will create (all names start with `nb_probe_`, all in group `nb_a
 - At the end every `nb_probe_*` property that the run created is archived. NB-TEST probe records stay and are counted in the report.
 
 Why: 56 properties are about to be created. A grammar or shape error found now costs one probe, not a half-built schema.
+
+## Probe plan, round 2, 2026-12-01 (written before the second probe run)
+
+Round 1 (run 46662368333, `results/probe_results_run1.json`) showed three things:
+
+- Every `if` formula with an `else` failed with `Unable to parse calculation formula ... (ParserException)`. The column in each error points at the final `endif`. HubSpot's own formulas end an `if ... else ...` without `endif`. Only an `if` with no `else` ends with `endif` (for example `hs_is_parent`).
+- The `fieldType` enum refuses `calculation_rollup`. No request body can get past that check.
+- Arithmetic, `round_nearest`, `round_down`, `max`, a calculation that reads another calculation, a checkbox with options and a select with options were accepted.
+
+Round 2 creates new probes (names `nb_probe_v2_*`, because the round 1 names were archived) to test:
+
+- the `if` forms without `endif`: plain, `elseif` chain, nested with parentheses, nested without parentheses, and one `if` with no `else` and `endif`;
+- `=` and `equals` on text;
+- the blank-input cases that round 1 could not reach: `>`, `<`, `and`, `or`, `=`, `!=`, `is_present`, and the wrapper `(if is_present(x) then x else 0) + 1`;
+- the same cases with the value 0, to show 0 and blank apart.
+
+Records: three NB-TEST probe quotes and three NB-TEST probe line items (blank, 7, 0). The two records from round 1 are reused and updated. No rollup attempts are repeated.

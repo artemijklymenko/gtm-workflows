@@ -59,3 +59,17 @@ Nothing was created in HubSpot after this entry. The live build is still not don
   - Fields on a calculated definition: `fieldType: calculation_equation`, `calculated: true`, `calculationFormula`, `type`, `groupName`. Built-in rollups have `fieldType: calculation_rollup` and `calculated: false`, with no rollup settings in the reply.
   - All 7 standard properties that the mapping uses exist.
 - Next: step 2, probe. Plan is in NOTES.md ("Probe plan, 2026-12-01").
+
+## Step 2: probe, round 1
+
+- Changed: `step_probe.py`, `client.attempt()` (returns status and body without raising; still needs the account check for writes).
+- Run 46662368333: SUCCESS as a job (the step records errors, it does not fail on them). Full requests and replies in `results/probe_results_run1.json`.
+- Created: group `nb_approval` on quotes (201) and on line items (201). 12 probe properties accepted (201). 12 formulas and 3 rollup attempts refused (400).
+- Accepted: number inputs, a bool checkbox with `options` Yes/No, a select with `options` as label/value objects, `x * 2`, `x + 1`, `round_nearest(x / 3, 2)`, `round_down(x / 3, 0)`, `max(x, 3)`, and a calculation reading another calculation (`c_mul + 1`). Calculation properties are accepted on both quotes and line items (assumption 3 holds).
+- Values read back after create (set7 record, input 7): `c_mul` 14, `c_add` 8, `c_chain` 15, `c_max` 7, `c_round` 2.33, `c_rdown` 2 on line items; `c_mul` 14, `c_round` 2.33 on quotes. So `round_down` and `round_nearest` work in the API grammar (assumption 2, partly).
+- Blank record (input empty): `c_add`, `c_chain`, `c_max`, `c_mul`, `c_round`, `c_rdown` were all `null`. A blank number input blanks arithmetic, `max` and rounding.
+- Refused, exact text: `Unable to parse calculation formula in line 1 and column 45 (ParserException)` for `if is_present(nb_probe_li_in) then 1 else 0 endif`. Column 45 is the `endif`. Same pattern in 10 other formulas. For the nested formula the error was at column 139, the `else` after an inner `endif`: the inner `endif` was taken as closing the outer `if`.
+- Rollups, exact text, same for all three body shapes: `Invalid input JSON on line 1, column 91: Enum type must be one of: [calculation_equation, checkbox, phonenumber, number, textarea, booleancheckbox, file, text, date, html, select, radio]`. Rollups cannot be created through the properties API.
+- The blank-in-condition test did not run, because the condition formulas did not parse. Assumption 1 is still open.
+- All 12 probe properties were archived (204 each). The two NB-TEST probe quotes and two probe line items stay (no deletes allowed).
+- Next: round 2 of the probe with the `endif`-free forms. This is the first failure of this kind and its cause is understood, so one more round is within the rules.

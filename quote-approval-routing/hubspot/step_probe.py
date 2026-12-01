@@ -1,8 +1,8 @@
-"""Step probe: test the open assumptions with a few nb_probe_* properties, then archive them.
+"""Step probe: test the open assumptions with a few nb_probe_v2_* properties, then archive them.
 
-Creates only: the group nb_approval, properties named nb_probe_*, and NB-TEST probe records.
-Archives only nb_probe_* properties that this step created. Every request body and the exact reply
-or error text goes to hubspot/results/probe_results.json. No personal data is read or saved.
+Creates only: the group nb_approval, properties named nb_probe_v2_*, and NB-TEST probe records.
+Archives only nb_probe_v2_* properties that this step created. Every request body and the exact reply
+or error text goes to hubspot/results/probe_results_run2.json. No personal data is read or saved.
 """
 
 import json
@@ -29,46 +29,47 @@ def calc(name, type_, formula):
     return prop(name, name, type_, "calculation_equation", calculationFormula=formula)
 
 
-LI = "nb_probe_li_in"
+LI = "nb_probe_v2_li_in"
+# Round 2. Round 1 showed that `endif` after an `else` does not parse (see results/probe_results_run1.json).
+# An `if` with an `else` has no `endif`. Nested `if` is tested with and without parentheses.
 LINE_ITEM_PROPS = [
     prop(LI, "probe line input", "number", "number"),
-    prop("nb_probe_li_flag", "probe line flag", "bool", "booleancheckbox", options=BOOL_OPTIONS),
-    prop("nb_probe_li_kind", "probe line kind", "enumeration", "select", options=KIND_OPTIONS),
-    calc("nb_probe_li_c_mul", "number", f"{LI} * 2"),
-    calc("nb_probe_li_c_if", "string", f"if {LI} > 5 then 'big' elseif {LI} > 0 then 'small' else 'other' endif"),
-    calc("nb_probe_li_c_round", "number", f"round_nearest({LI} / 3, 2)"),
-    calc("nb_probe_li_c_rdown", "number", f"round_down({LI} / 3, 0)"),
-    calc("nb_probe_li_c_present", "number", f"if is_present({LI}) then 1 else 0 endif"),
-    calc("nb_probe_li_c_blankcond", "string", f"if {LI} > 5 then 'big' else 'else_branch' endif"),
-    calc("nb_probe_li_c_blanknot", "string", f"if not is_present({LI}) then 'blank' else 'set' endif"),
-    calc("nb_probe_li_c_add", "number", f"{LI} + 1"),
-    calc("nb_probe_li_c_blankand", "string", f"if {LI} > 0 and {LI} < 10 then 'in' else 'out' endif"),
-    calc("nb_probe_li_c_max", "number", f"max({LI}, 3)"),
-    calc("nb_probe_li_c_bool", "number", "if bool(nb_probe_li_flag) then 1 else 0 endif"),
-    calc("nb_probe_li_c_str", "number", "if string(nb_probe_li_kind) = 'recurring' then 1 else 0 endif"),
-    calc("nb_probe_li_c_chain", "number", "nb_probe_li_c_mul + 1"),
-    calc("nb_probe_li_c_native", "number", "if is_present(hs_discount_percentage) then hs_discount_percentage else 0 endif"),
-    calc("nb_probe_li_c_freq", "number", "if string(recurringbillingfrequency) = 'monthly' then 1 else 0 endif"),
+    prop("nb_probe_v2_li_flag", "probe line flag", "bool", "booleancheckbox", options=BOOL_OPTIONS),
+    prop("nb_probe_v2_li_kind", "probe line kind", "enumeration", "select", options=KIND_OPTIONS),
+    calc("nb_probe_v2_li_c_if", "string", f"if {LI} > 5 then 'big' else 'small'"),
+    calc("nb_probe_v2_li_c_elseif", "string", f"if {LI} > 5 then 'big' elseif {LI} > 0 then 'small' else 'other'"),
+    calc("nb_probe_v2_li_c_present", "number", f"if is_present({LI}) then 1 else 0"),
+    calc("nb_probe_v2_li_c_blankgt", "string", f"if {LI} > 5 then 'big' else 'else_branch'"),
+    calc("nb_probe_v2_li_c_blanklt", "string", f"if {LI} < 5 then 'lt' else 'else_branch'"),
+    calc("nb_probe_v2_li_c_blanknot", "string", f"if not is_present({LI}) then 'blank' else 'set'"),
+    calc("nb_probe_v2_li_c_blankand", "string", f"if {LI} > 0 and {LI} < 10 then 'in' else 'out'"),
+    calc("nb_probe_v2_li_c_blankor", "string", f"if {LI} > 5 or {LI} < 0 then 'x' else 'y'"),
+    calc("nb_probe_v2_li_c_blankeq", "string", f"if {LI} = 0 then 'zero' else 'nonzero'"),
+    calc("nb_probe_v2_li_c_blankne", "string", f"if {LI} != 0 then 'nonzero' else 'zero_or_blank'"),
+    calc("nb_probe_v2_li_c_wrap", "number", f"(if is_present({LI}) then {LI} else 0) + 1"),
+    calc("nb_probe_v2_li_c_bool", "number", "if bool(nb_probe_v2_li_flag) then 1 else 0"),
+    calc("nb_probe_v2_li_c_streq", "number", "if string(nb_probe_v2_li_kind) = 'recurring' then 1 else 0"),
+    calc("nb_probe_v2_li_c_equals", "number", "if string(nb_probe_v2_li_kind) equals 'recurring' then 1 else 0"),
+    calc("nb_probe_v2_li_c_nestparen", "string", f"if {LI} > 5 then (if {LI} > 100 then 'huge' else 'big') else 'small'"),
+    calc("nb_probe_v2_li_c_nestbare", "string", f"if {LI} > 5 then if {LI} > 100 then 'huge' else 'big' else 'small'"),
+    calc("nb_probe_v2_li_c_noelse", "string", f"if {LI} > 5 then 'big' endif"),
+    calc("nb_probe_v2_li_c_native", "number", "if is_present(hs_discount_percentage) then hs_discount_percentage else 0"),
+    calc("nb_probe_v2_li_c_freq", "number", "if string(recurringbillingfrequency) = 'monthly' then 1 else 0"),
 ]
-QI = "nb_probe_q_in"
+QI = "nb_probe_v2_q_in"
 QUOTE_PROPS = [
     prop(QI, "probe quote input", "number", "number"),
-    calc("nb_probe_q_c_mul", "number", f"{QI} * 2"),
-    calc("nb_probe_q_c_blankcond", "string", f"if {QI} > 5 then 'big' else 'else_branch' endif"),
-    calc("nb_probe_q_c_blanknot", "string", f"if not is_present({QI}) then 'blank' else 'set' endif"),
-    calc("nb_probe_q_c_round", "number", f"round_nearest({QI} / 3, 2)"),
-    calc("nb_probe_q_c_nested", "string",
-         f"if {QI} > 5 then 'a' elseif {QI} = 0 and is_present({QI}) then if {QI} = 0 then 'zero' else 'x' endif "
-         f"else 'deal_desk' endif"),
+    calc("nb_probe_v2_q_c_blankgt", "string", f"if {QI} > 5 then 'big' else 'else_branch'"),
+    calc("nb_probe_v2_q_c_blanknot", "string", f"if not is_present({QI}) then 'blank' else 'set'"),
+    calc("nb_probe_v2_q_c_nestparen", "string",
+         f"if {QI} > 5 then 'a' elseif {QI} = 0 and is_present({QI}) then (if {QI} = 0 then 'zero' else 'x') "
+         f"else 'deal_desk'"),
+    calc("nb_probe_v2_q_c_nestbare", "string",
+         f"if {QI} > 5 then 'a' elseif {QI} = 0 and is_present({QI}) then if {QI} = 0 then 'zero' else 'x' "
+         f"else 'deal_desk'"),
+    calc("nb_probe_v2_q_c_round", "number", f"round_nearest({QI} / 3, 2)"),
 ]
-# Rollup attempts. The properties API reference documents no rollup fields, so the shapes are guesses.
-ROLLUP_ATTEMPTS = [
-    prop("nb_probe_q_rollup_a", "probe rollup a", "number", "calculation_rollup"),
-    prop("nb_probe_q_rollup_b", "probe rollup b", "number", "calculation_rollup",
-         calculationRollup={"sourceObjectType": "line_items", "sourcePropertyName": "price", "aggregation": "SUM"}),
-    prop("nb_probe_q_rollup_c", "probe rollup c", "number", "calculation_rollup",
-         rollupProperties={"objectType": "line_items", "propertyName": "price", "rollupType": "SUM"}),
-]
+ROLLUP_ATTEMPTS = []   # Round 1: the fieldType enum refuses calculation_rollup, so no body shape can pass.
 
 log = {"requests": []}
 created = {"quotes": [], "line_items": []}
@@ -101,9 +102,15 @@ def make_prop(client, obj, body):
 
 
 def make_record(client, obj, props):
+    """Create the record, or update it when a record with that name already exists (earlier run)."""
+    field = "hs_title" if obj == "quotes" else "name"
+    existing = find_record(client, obj, field, props[field])
+    if existing:
+        status, data = client.attempt("PATCH", f"/crm/v3/objects/{obj}/{existing}", {"properties": props})
+        record(f"update {obj} record {props[field]}", "PATCH", f"/crm/v3/objects/{obj}/{{id}}", props, status, data)
+        return existing if status == 200 else None
     status, data = client.attempt("POST", f"/crm/v3/objects/{obj}", {"properties": props})
-    record(f"create {obj} record {props.get('hs_title') or props.get('name')}", "POST", f"/crm/v3/objects/{obj}",
-           props, status, data)
+    record(f"create {obj} record {props[field]}", "POST", f"/crm/v3/objects/{obj}", props, status, data)
     return data["id"] if status in (200, 201) else None
 
 
@@ -113,7 +120,7 @@ def find_record(client, obj, field, value):
     return data["results"][0]["id"] if status == 200 and data["results"] else None
 
 
-def read_back(client, obj, rid, names, sentinel, tries=6, wait=5):
+def read_back(client, obj, rid, names, sentinel, tries=10, wait=6):
     """Read property values. Calculation can lag, so poll until the sentinel calculation has a value."""
     values = {}
     for _ in range(tries):
@@ -140,30 +147,30 @@ def run(client):
     for body in ROLLUP_ATTEMPTS:
         make_prop(client, "quotes", body)
 
-    # Records: two quotes and two line items, to see how a blank input behaves.
+    # Records: quotes and line items, to see how a blank input behaves.
     expiry = "2027-12-31"
     quote_ids, line_ids = {}, {}
-    for tag, value in (("blank", None), ("set7", "7")):
+    for tag, value in (("blank", None), ("set7", "7"), ("zero", "0")):
         title = f"NB-TEST probe {tag}"
         qprops = {"hs_title": title, "hs_expiration_date": expiry}
-        if value:
+        if value is not None:
             qprops[QI] = value
-        quote_ids[tag] = find_record(client, "quotes", "hs_title", title) or make_record(client, "quotes", qprops)
+        quote_ids[tag] = make_record(client, "quotes", qprops)
         lprops = {"name": f"NB-TEST probe line {tag}", "price": "10", "quantity": "1"}
-        if value:
-            lprops.update({LI: value, "nb_probe_li_flag": "true", "nb_probe_li_kind": "recurring",
+        if value is not None:
+            lprops.update({LI: value, "nb_probe_v2_li_flag": "true", "nb_probe_v2_li_kind": "recurring",
                            "recurringbillingfrequency": "monthly"})
-        line_ids[tag] = find_record(client, "line_items", "name", lprops["name"]) or make_record(client, "line_items", lprops)
+        line_ids[tag] = make_record(client, "line_items", lprops)
 
     readings = {}
     line_names = [p["name"] for p in LINE_ITEM_PROPS] + ["price", "quantity", "hs_discount_percentage"]
     quote_names = [p["name"] for p in QUOTE_PROPS]
     for tag, rid in line_ids.items():
         if rid:
-            readings[f"line_{tag}"] = read_back(client, "line_items", rid, line_names, "nb_probe_li_c_present")
+            readings[f"line_{tag}"] = read_back(client, "line_items", rid, line_names, "nb_probe_v2_li_c_present")
     for tag, rid in quote_ids.items():
         if rid:
-            readings[f"quote_{tag}"] = read_back(client, "quotes", rid, quote_names, "nb_probe_q_c_blanknot")
+            readings[f"quote_{tag}"] = read_back(client, "quotes", rid, quote_names, "nb_probe_v2_q_c_blanknot")
     log["readings"] = readings
     log["record_counts"] = {"quotes": sum(1 for v in quote_ids.values() if v), "line_items": sum(1 for v in line_ids.values() if v)}
     for key, values in readings.items():
@@ -172,7 +179,7 @@ def run(client):
 
 
 def finish(client):
-    """Archive only the nb_probe_* properties this run created, then write the log."""
+    """Archive only the nb_probe_v2_* properties this run created, then write the log."""
     log["created"] = created
     archived = []
     for obj, names in created.items():
@@ -183,5 +190,5 @@ def finish(client):
             record(f"archive {obj}.{name}", "DELETE", f"/crm/v3/properties/{obj}/{name}", None, status, data)
             archived.append(f"{obj}.{name}:{status}")
     log["archived"] = archived
-    (RESULTS / "probe_results.json").write_text(json.dumps(log, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print("saved results/probe_results.json")
+    (RESULTS / "probe_results_run2.json").write_text(json.dumps(log, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print("saved results/probe_results_run2.json")
