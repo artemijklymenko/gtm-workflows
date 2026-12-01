@@ -194,3 +194,8 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - Before: experiment a said that alerts per rep per day fall to "about a third of the baseline". A third of 0.430 is 0.143, outside the checked range of 0.15 to 0.30. One of the two checks that held (the hit rate of the kept alerts is above the baseline) is circular, and the page did not say so next to the check. Nothing said that the ranges were written after the baseline numbers were known.
 - After: the line now reads "between 0.15 and 0.30, against 0.430 at baseline", and the page records that the wording was corrected after the run and that the ranges were not changed. The circular check is marked in its own row, and the count line says that 1 of the 2 checks that held is circular. Both experiments carry a line next to the hypotheses: the ranges were written with the baseline numbers in view, so they were not blind, and the hypotheses and the results were committed minutes apart (entries 26 and 27). The README says the same. The results and the verdicts did not change.
 - Tests: 1 more in `tests/test_small_fixes.py`.
+
+## 33. Small fixes from a reader's scratch runs, 6: run times as ranges
+- Before: the README said that `run.py` takes "about 40 seconds" and the tests "about two minutes".
+- After: `run.py` took 38 to 58 seconds and the test suite 100 to 150 seconds on a shared machine, and the README gives those ranges.
+- Tests: 1 more in `tests/test_small_fixes.py`. `tests/test_readme.py` lists 58, 100 and 150 with 38 as run times, which no generated file holds.

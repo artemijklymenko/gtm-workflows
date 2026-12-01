@@ -143,3 +143,12 @@ def test_experiment_a_prose_matches_its_numbers_and_marks_the_circular_check():
     assert "Of those, 1 is circular" in block
     assert page.count("were not blind") == 2 and page.count("committed minutes apart") == 2
     assert "not blind" in (root / "README.md").read_text(encoding="utf-8")
+
+
+# ---- fix 6: run times as ranges
+
+def test_the_readme_gives_run_times_as_ranges():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    assert "about 40 seconds" not in text and "about two minutes" not in text
+    assert "38 to 58 seconds" in text and "100 to 150 seconds" in text

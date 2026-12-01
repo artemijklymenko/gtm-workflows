@@ -159,7 +159,7 @@ None of these is confirmed. The current values are in `config.yaml`.
 
 ## How it is tested
 
-- The full suite: `python -m pytest buying-signal-routing -q` (about two minutes).
+- The full suite: `python -m pytest buying-signal-routing -q` (100 to 150 seconds on a shared machine).
 - Hand-made fixtures with answers worked out by hand: reject reasons, matching cases, dedupe window edges, each suppression edge, score arithmetic, stacking, routing and cap, digest dates, backtest counts, monitor rules.
 - Generator: deterministic, leaves the shared tables byte-identical, plants what it says, and the signal file has no answer columns.
 - No look-ahead: the mutation test and three leaky variants that must fail.
@@ -172,7 +172,7 @@ None of these is confirmed. The current values are in `config.yaml`.
 
 ```
 pip install -r buying-signal-routing/requirements.txt
-python buying-signal-routing/run.py                 # about 40 seconds; rewrites out/, reports/ and VALIDATION.md
+python buying-signal-routing/run.py                 # 38 to 58 seconds on a shared machine; rewrites out/, reports/ and VALIDATION.md
 python -m pytest buying-signal-routing -q
 python -m pytest data/tests -q                       # the shared data is untouched
 ```
