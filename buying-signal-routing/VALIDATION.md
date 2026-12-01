@@ -44,6 +44,22 @@ For `non_account` rows the right answer is 'No account'. For all others it is th
 - Companies that are not accounts: 385 correctly unmatched, 181 queued for a person, 6 matched to an account by mistake.
 - A wrong domain on a website row with no company name cannot be seen by the rule. Those rows are the main source of wrong matches.
 
+### Matching by feed, and what an alert on the wrong account costs
+
+| Feed | Auto-matched | Right account | Precision | Alerts | Alerts on a wrong account or a non-account | Share of the feed's alerts |
+|---|---|---|---|---|---|---|
+| hire_tracker | 872 | 870 | 99.8% | 229 | 1 | 0.4% |
+| job_board_scan | 1,319 | 1,319 | 100.0% | 143 | 0 | 0.0% |
+| news_wire | 1,618 | 1,617 | 99.9% | 52 | 0 | 0.0% |
+| partner_social | 784 | 784 | 100.0% | 61 | 0 | 0.0% |
+| press_scan | 475 | 475 | 100.0% | 7 | 0 | 0.0% |
+| site_analytics | 3,398 | 3,105 | 91.4% | 764 | 66 | 8.6% |
+
+- Alert level: 67 of 1,256 alerts (5.3%) sit on a wrong account or on a company that is not an account. 66 of them are website visits, 8.6% of the 764 alerts from the website feed.
+- Precision differs by feed: 91.4% on the website feed, and 99.8% or better on each of the others.
+- The precision mostly restates a generator setting: 10% of website rows are planted with a wrong domain and no company name (`generator_config.yaml`). The rule cannot see them. Real feeds have no such setting, and the number says little about them.
+- Queue workload: 548 rows a year for a person, about 10.5 a week. 181 of them (33.0%) are companies that are not accounts.
+
 ## 3. Duplicates
 
 | Second report of an event | Rows |

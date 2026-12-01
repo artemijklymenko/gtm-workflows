@@ -5,7 +5,7 @@ from unittest import mock
 
 from . import lookahead, suppress
 from .backtest import evaluate_group, hit, last_unit_date, new_business_dates
-from .common import REPO_ROOT, parse_ts, read_csv
+from .common import REPO_ROOT, daterange, parse_ts, read_csv
 from .context import Context
 from .reports import SYNTH, num, pct, reasons, table
 
@@ -272,6 +272,22 @@ def fmt(ts):
     return ts.isoformat(timespec="seconds")
 
 
+def match_by_feed(dec, T, result):
+    """Auto-match precision per feed, wrong-account alerts per feed, and the queue workload."""
+    feeds = defaultdict(Counter)
+    for n, d in dec.items():
+        if d["match_status"] != "matched":
+            continue
+        feeds[d["feed"]]["auto"] += 1
+        feeds[d["feed"]]["right"] += int(d["account_id"] == T[n]["true_account_id"])
+    alert_feed = defaultdict(Counter)
+    for a in result["alerts"]:
+        alert_feed[a["feed"]]["alerts"] += 1
+        alert_feed[a["feed"]]["wrong"] += int(a["account_id"] != T[a["row"]]["true_account_id"])
+    queue = Counter("a company that is not an account" if not T[q["row_number"]]["true_account_id"] else "a real account" for q in result["queue"])
+    return feeds, alert_feed, queue
+
+
 def lookahead_section(R):
     cfg, ctx, raw = R["cfg"], R["ctx"], R["raw"]
     cuts = [datetime(2026, 3, 15).date(), datetime(2026, 6, 30).date(), datetime(2026, 9, 15).date()]
@@ -325,6 +341,22 @@ def build(R, answer_dir, gcfg):
             f"- Real accounts queued for a person: {num(tot['queued'])}, of which the right account was among the candidates or the domain: {num(in_c)}. Real accounts not found (`no_account`): {num(tot['no_account_missed'])}.",
             f"- Companies that are not accounts: {num(tot['no_account_right'])} correctly unmatched, {num(tot['queued_non_account'])} queued for a person, {num(tot['matched_non_account'])} matched to an account by mistake.",
             "- A wrong domain on a website row with no company name cannot be seen by the rule. Those rows are the main source of wrong matches.", ""]
+    feeds, afeed, queue = match_by_feed(dec, T, result)
+    rows = []
+    for f in sorted(feeds):
+        a = afeed[f]
+        rows.append([f, num(feeds[f]["auto"]), num(feeds[f]["right"]), pct(feeds[f]["right"] / feeds[f]["auto"]), num(a["alerts"]), num(a["wrong"]), pct(a["wrong"] / a["alerts"]) if a["alerts"] else "n/a"])
+    n_alerts = len(result["alerts"])
+    wrong_alerts = sum(c["wrong"] for c in afeed.values())
+    weeks = len(list(daterange(cfg["window"]["start"], cfg["window"]["end"]))) / 7
+    site = "site_analytics"
+    wd = gcfg["feeds"][site]["variants"]["wrong_domain"]
+    out += ["### Matching by feed, and what an alert on the wrong account costs", "",
+            table(["Feed", "Auto-matched", "Right account", "Precision", "Alerts", "Alerts on a wrong account or a non-account", "Share of the feed's alerts"], rows), "",
+            f"- Alert level: {num(wrong_alerts)} of {num(n_alerts)} alerts ({pct(wrong_alerts / n_alerts)}) sit on a wrong account or on a company that is not an account. {num(afeed[site]['wrong'])} of them are website visits, {pct(afeed[site]['wrong'] / afeed[site]['alerts'])} of the {num(afeed[site]['alerts'])} alerts from the website feed.",
+            f"- Precision differs by feed: {pct(feeds[site]['right'] / feeds[site]['auto'])} on the website feed, and {pct(min(feeds[f]['right'] / feeds[f]['auto'] for f in feeds if f != site))} or better on each of the others.",
+            f"- The precision mostly restates a generator setting: {pct(wd, 0)} of website rows are planted with a wrong domain and no company name (`generator_config.yaml`). The rule cannot see them. Real feeds have no such setting, and the number says little about them.",
+            f"- Queue workload: {num(len(result['queue']))} rows a year for a person, about {len(result['queue']) / weeks:.1f} a week. {num(queue['a company that is not an account'])} of them ({pct(queue['a company that is not an account'] / len(result['queue']))}) are companies that are not accounts.", ""]
     # 3 dedupe
     cnt, why, fm, bursts = dedupe_section(dec, T, raw_events, cfg["dedupe"]["window_hours"])
     tested = cnt["found"] + cnt["wrong_link"] + cnt["missed"]

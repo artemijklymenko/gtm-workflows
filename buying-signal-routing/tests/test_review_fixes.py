@@ -107,3 +107,15 @@ def test_the_per_rep_table_covers_every_alert(full_run, volume_extras):
     _, x = volume_extras
     assert sum(r["alerts"] for r in x["per_rep"]) == len(full_run["result"]["alerts"])
     assert sum(r["owned_alerts"] for r in x["per_rep"]) == len(full_run["result"]["alerts"])
+
+
+# ---- fix 5: matching by feed
+
+def test_matching_by_feed_adds_up(review_R):
+    dec = {d["row"]: d for d in review_R["result"]["decisions"]}
+    feeds, afeed, queue = validation.match_by_feed(dec, review_R["T"], review_R["result"])
+    assert sum(f["auto"] for f in feeds.values()) == sum(1 for d in dec.values() if d["match_status"] == "matched")
+    assert sum(f["alerts"] for f in afeed.values()) == len(review_R["result"]["alerts"])
+    assert sum(queue.values()) == len(review_R["result"]["queue"])
+    assert all(f["right"] <= f["auto"] for f in feeds.values())
+    assert feeds["site_analytics"]["right"] / feeds["site_analytics"]["auto"] < min(f["right"] / f["auto"] for k, f in feeds.items() if k != "site_analytics")

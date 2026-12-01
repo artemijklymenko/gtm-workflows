@@ -78,7 +78,7 @@ The CRM-shaped files in `out/` are `crm_signal_log.csv` (every signal), `crm_tas
 Full counts in [VALIDATION.md](VALIDATION.md).
 
 - Intake: 204 of 204 planted defects rejected with the planted reason.
-- Matching: 8,466 auto-matched, 8,170 right and 290 wrong (96.5% precision). The wrong ones are website rows with a wrong domain and no company name, which the rule cannot see. 6 companies that are not accounts were matched to an account. 548 rows were queued for a person.
+- Matching: 8,466 auto-matched, 8,170 right and 290 wrong (96.5% precision). The wrong ones are website rows with a wrong domain and no company name, which the rule cannot see. 6 companies that are not accounts were matched to an account. By feed the precision is 91.4% on the website feed and 99.8% or better on each of the others. At alert level, 67 of 1,256 alerts (5.3%) sit on a wrong account or on a company that is not an account, and 66 of those are website visits (8.6% of the 764 website alerts). The 10% wrong-domain rate is a generator setting, so the precision mostly restates it and says little about real feeds. The ambiguous queue is 548 rows a year, about 10.5 a week, and 33.0% of it is companies that are not accounts.
 - Duplicates: 457 second reports found and 155 missed (100 with event times more than 48 hours apart, 55 whose first report never reached dedupe). All 20 bursts left one signal.
 - Suppression: no error in either direction when the match was right. All errors follow a wrong match. The check shares its definitions with the pipeline, so it finds implementation errors and not wrong definitions.
 - Ranking of the types: `new_hire` and `job_advert` found. `partner_post` not separable from chance. `company_news` and `web_visit` at chance.

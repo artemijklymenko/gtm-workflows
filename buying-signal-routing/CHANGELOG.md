@@ -102,3 +102,10 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - The 2.899 baseline is marked as an assumption in `VOLUME.md`, the README and `DESIGN.md` (section 1 item 2 is a premise, not a measurement). Weekend handling is added to the README "What was cut", to the open decisions in both documents.
 - Tests: 5 more (pre-cap maximum next to the capped one; weekdays plus weekends equal the stage totals; shares of the reduction add up; the busiest rep-day is a burst; the per-rep table covers every alert).
 
+## 18. Review fix 5: matching, by feed and at alert level
+- Review finding: the headline precision of 96.5% hides a feed that is much worse, the wrong-account share of alerts is higher than of rows, and the queue is a workload.
+- Before: README gave 8,466 auto-matched, 8,170 right, 96.5% precision, and 548 queued.
+- After, `VALIDATION.md` section 2 has "Matching by feed" (`validation.match_by_feed`): website feed 3,105 of 3,398 right (91.4%); the other five feeds 99.8% to 100.0%. At alert level 67 of 1,256 alerts (5.3%) sit on a wrong account (64) or a non-account (3), 66 of them website visits (8.6% of 764 website alerts). Queue: 548 rows a year, about 10.5 a week, 181 of them (33.0%) companies that are not accounts.
+- The README matching text carries these numbers and says that the 10% wrong-domain rate is a generator setting, so the precision mostly restates it.
+- Tests: 1 more (the feed rows add up to the matching totals and to the alerts).
+
