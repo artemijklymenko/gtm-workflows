@@ -4,7 +4,7 @@ from datetime import datetime
 from unittest import mock
 
 from . import lookahead, suppress
-from .backtest import evaluate_group, first_alert_per_account, hit, last_unit_date, new_business_dates
+from .backtest import HALF_SPLIT, evaluate_group, first_alert_per_account, hit, last_unit_date, new_business_dates
 from .common import REPO_ROOT, daterange, parse_ts, read_csv
 from .context import Context
 from .reports import SYNTH, num, pct, pfmt, reasons, table
@@ -234,6 +234,22 @@ def tied_split(R, T):
     return rows
 
 
+def tied_by_half(R, T):
+    """Tied alerts and all alerts in the evaluation window, for each half of the year."""
+    from .backtest import half_of
+    last = last_unit_date(R["cfg"])
+    out = {"first half": [0, 0], "second half": [0, 0]}
+    for a in R["result"]["alerts"]:
+        day = a["arrived_at"].date()
+        if day > last:
+            continue
+        t = T[a["row"]]
+        h = half_of(day)
+        out[h][1] += 1
+        out[h][0] += int(t["planted_kind"] == "tied" and a["account_id"] == t["true_account_id"])
+    return out
+
+
 def planted_fate(R, T):
     """Where every tied signal ended: one line per final place, and who blocked the ones suppressed as recently alerted.
 
@@ -443,6 +459,7 @@ def build(R, answer_dir, gcfg):
             table(["Group", "Planted", "Alert-level units", "Alert-level: chance gives this or more", "Account-level units", "Opened a deal", "Chance mean", "Chance maximum", "Account-level: chance gives this or more", "Verdict at account level"], rows), "",
             "- " + (f"At account level, {', '.join(noise_under)} falls under 0.05 although it was planted with no tie. Of the {num(ov[noise_under[0]][0])} accounts in that test, {num(ov[noise_under[0]][1])} also carry a tied alert of another type in the window. Five types are tested, and a result just under 0.05 can come up among five by chance. The alert-level test does not show it. The result for a noise type depends on the unit of the test." if noise_under else "No type that was planted with no tie falls under 0.05 at account level."), ""]
     ts = tied_split(R, T)
+    halves = tied_by_half(R, T)
     srows = []
     for g in ["all"] + cfg["signal_types"]:
         r = ts[g]
@@ -462,6 +479,7 @@ def build(R, answer_dir, gcfg):
             f"- Not tied alerts: {num(ao['units'])}. {num(ao['hits'])} opened a deal ({pct(ao['rate'])}), against {pct(ao['matched_rate'])} for matched comparable accounts. Lift {ao['lift']:.2f}, chance gives this many or more in {pfmt(ao['p_value'], P)} of the shuffles. That is the base rate.",
             f"- Check by arithmetic: tied alerts counted as hits plus every other alert at the matched comparable rate gives {expect:.0f} of {num(n_all)} ({pct(expect / n_all)}). Observed: {num(al['all']['hits'])} ({pct(al['all']['rate'])}). The whole-rule lift of {al['all']['lift']:.2f} is the share of planted signals among the alerts, written as a ratio.",
             "- Lift on the not tied alerts of the planted types: " + ", ".join(f"{t} {ts[t]['other']['lift']:.2f}" for t in planted_types) + (". " + (", ".join(above) + " has" if above else "None has") + " a shuffle result under 0.05 and a lift above 1 once the tied alerts are taken out."),
+            "- Tied share of the alerts by half of the year (first half: arrivals before " + HALF_SPLIT.isoformat() + "): " + "; ".join(f"{h} {num(halves[h][0])} of {num(halves[h][1])} ({pct(halves[h][0] / halves[h][1])})" for h in ("first half", "second half")) + ". The matched rate in `reports/BACKTEST.md` falls over the same period.",
             "- What the backtest does show is narrower. The measuring code recovers a planted effect (the tied signals), it ranks the planted types in the planted order, and it finds no effect in the noise types. It does not show that the rule picks accounts that are better than the rest.", ""]
     rows = []
     for typ in cfg["signal_types"]:

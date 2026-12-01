@@ -11,7 +11,7 @@ many times, and counts how often chance alone gives at least as many deals.
 import math
 import random
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from .scoring import fit_band, fit_points
 from .suppress import Suppressor
@@ -37,6 +37,13 @@ def wilson(k, n, z):
     centre = (p + z * z / (2 * n)) / d
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
     return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+HALF_SPLIT = date(2026, 6, 1)    # first half: arrivals before this date, second half: on or after it
+
+
+def half_of(day):
+    return "first half" if day < HALF_SPLIT else "second half"
 
 
 def last_unit_date(cfg):
@@ -199,6 +206,14 @@ def run_backtest(result, ctx, cfg, groups_only=None):
            "eligible_in_window": len(eligible), "alerts": {}, "eligible": {}, "pools": pools, "bands": bands,
            "alerted_in_window": alerted_in, "eligible_units": eligible}
     out["alerted_vs_cleared"] = alerted_vs_cleared(eligible, alerted_in, nb, cfg)
+    out["halves"] = {}
+    for half in ("first half", "second half"):
+        out["halves"][half] = {}
+        for g in ["all"] + list(cfg["signal_types"]):
+            sel = (lambda u: True) if g == "all" else (lambda u, g=g: u[2] == g)
+            out["halves"][half][g] = evaluate_group([u for u in alerted_in if sel(u) and half_of(u[1]) == half], pools, bands, cfg, f"alerts:{g}:{half}")
+    nb_all = [d for ds in nb.values() for d in ds]
+    out["deals_by_half"] = {h: sum(1 for d in nb_all if half_of(d) == h) for h in ("first half", "second half")}
     out["account_level"] = {}
     out["alert_accounts"] = len({a for a, _, _ in alerted_in})
     wanted = groups_only or ["all"] + list(cfg["signal_types"])

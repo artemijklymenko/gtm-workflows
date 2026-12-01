@@ -40,6 +40,21 @@ The same test on all signals that survived dedupe and suppression, whatever thei
 | company_news | 337 | 109 | 32.3% | 27.6% to 37.5% | 6,312 of 20,094 | 31.4% | 33.1% | 0.98 | 111.1 | 127 | 0.6322 |
 | web_visit | 627 | 213 | 34.0% | 30.4% to 37.8% | 8,974 of 28,396 | 31.6% | 33.0% | 1.03 | 204.8 | 227 | 0.2364 |
 
+## The base rate, first half against second half
+
+Arrivals before 2026-06-01 are the first half, the rest the second half. Every alert here has a full 60-day window. 'Rate (pooled)' is the share of comparable account-days that were followed by a new-business deal in the window, and 'Rate (matched)' weights it to the dates and bands of the alerted ones.
+
+| Group | First half: alerts | Opened a deal | Rate | Rate (pooled) | Rate (matched) | Lift | Second half: alerts | Opened a deal | Rate | Rate (pooled) | Rate (matched) | Lift |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 529 | 291 | 55.0% | 42.2% | 43.3% | 1.27 | 468 | 136 | 29.1% | 23.2% | 23.4% | 1.24 |
+| new_hire | 130 | 97 | 74.6% | 45.1% | 47.0% | 1.59 | 69 | 34 | 49.3% | 23.1% | 23.3% | 2.12 |
+| job_advert | 52 | 36 | 69.2% | 42.0% | 44.5% | 1.56 | 55 | 21 | 38.2% | 22.8% | 23.2% | 1.65 |
+| partner_post | 25 | 14 | 56.0% | 42.2% | 44.8% | 1.25 | 22 | 5 | 22.7% | 23.6% | 24.1% | 0.94 |
+| company_news | 16 | 8 | 50.0% | 43.6% | 44.4% | 1.13 | 29 | 8 | 27.6% | 22.2% | 22.1% | 1.25 |
+| web_visit | 306 | 136 | 44.4% | 41.8% | 41.6% | 1.07 | 293 | 68 | 23.2% | 23.2% | 23.7% | 0.98 |
+
+The base rate is high: about a third of comparable account-days (pooled 32.5% over the year) are followed by a new-business deal within 60 days, and the matched rate falls from 43.3% in the first half to 23.4% in the second. New-business deals in the shared data, by created date: 662 before 2026-06-01 and 211 from that date to the end of the data. The base rate is a property of this data set and does not transfer to other data.
+
 ## The same test with one unit per account
 
 The alert-level test above counts every alerted account-day. The 997 alerted account-days sit on 401 accounts, and the shuffle draws accounts on the same date and fit band without knowing that. The account-level version keeps the first alert of each account (and of each type, in the rows for a type) and runs the same shuffle on those units, so that no account counts twice. The chance maximum is the largest number of deals in any of the 2,000 shuffles.

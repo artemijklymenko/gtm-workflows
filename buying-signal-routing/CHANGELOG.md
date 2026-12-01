@@ -123,3 +123,10 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - The caveat on alerts per account is now in the README and `VALIDATION.md` as well as `reports/BACKTEST.md` and `DESIGN.md`. Earlier entries 9 and 11 are history and keep the old "0.0005".
 - Tests: 4 more (the floor is written as a floor; no document has a bare 0.0005; one unit per account; the account-level test has a chance maximum).
 
+## 21. Review fix 8: the base rate
+- Review finding: about a third of eligible account-days are followed by a new deal within 60 days, far above what a real programme sees, and the rate falls over the year.
+- Before: the base rate was only the "Rate (pooled)" column, over the whole year.
+- After: `reports/BACKTEST.md` has "The base rate, first half against second half" (split at 2026-06-01, the split the one-rule demonstration already used). Whole rule, first half: 291 of 529 alerts opened a deal (55.0%) against a matched rate of 43.3% (lift 1.27). Second half: 136 of 468 (29.1%) against 23.4% (lift 1.24). New-business deals by created date: 662 before the split and 211 from it. `VALIDATION.md` section 6 adds the tied share of the alerts by half: 109 of 529 (20.6%), then 32 of 468 (6.8%).
+- The README says that the base rate is a property of this data set and does not transfer. It does not say what real programmes see, because nothing in this build measures that.
+- Tests: 1 more (the halves partition the alerts in the window).
+

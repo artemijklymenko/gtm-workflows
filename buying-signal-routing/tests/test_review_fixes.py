@@ -151,3 +151,14 @@ def test_the_account_level_test_has_one_unit_per_account_and_a_chance_maximum(re
     for g, c in bt["account_level"].items():
         assert c["null_max_hits"] >= c["null_mean_hits"] >= 0
         assert c["hits"] <= c["units"]
+
+
+# ---- fix 8: the base rate by half of the year
+
+def test_the_two_halves_partition_the_alerts_in_the_window(review_R):
+    bt = review_R["backtest"]
+    for g in bt["alerts"]:
+        assert bt["halves"]["first half"][g]["units"] + bt["halves"]["second half"][g]["units"] == bt["alerts"][g]["units"]
+        assert bt["halves"]["first half"][g]["hits"] + bt["halves"]["second half"][g]["hits"] == bt["alerts"][g]["hits"]
+    halves = validation.tied_by_half(review_R, review_R["T"])
+    assert halves["first half"][1] + halves["second half"][1] == bt["alerts"]["all"]["units"]

@@ -155,6 +155,7 @@ A tied alert is an alert on a signal that the generator placed 3 to 40 days befo
 - Not tied alerts: 856. 286 opened a deal (33.4%), against 32.5% for matched comparable accounts. Lift 1.03, chance gives this many or more in 0.2799 of the shuffles. That is the base rate.
 - Check by arithmetic: tied alerts counted as hits plus every other alert at the matched comparable rate gives 419 of 997 (42.0%). Observed: 427 (42.8%). The whole-rule lift of 1.26 is the share of planted signals among the alerts, written as a ratio.
 - Lift on the not tied alerts of the planted types: new_hire 0.87, job_advert 1.13, partner_post 0.94. None has a shuffle result under 0.05 and a lift above 1 once the tied alerts are taken out.
+- Tied share of the alerts by half of the year (first half: arrivals before 2026-06-01): first half 109 of 529 (20.6%); second half 32 of 468 (6.8%). The matched rate in `reports/BACKTEST.md` falls over the same period.
 - What the backtest does show is narrower. The measuring code recovers a planted effect (the tied signals), it ranks the planted types in the planted order, and it finds no effect in the noise types. It does not show that the rule picks accounts that are better than the rest.
 
 ### Where the planted signals went, and how the tied signals did
