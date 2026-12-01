@@ -1,0 +1,169 @@
+"""Numbers for the reports. Everything is computed from simulation results; nothing is typed in."""
+import math
+from collections import Counter
+from datetime import date, datetime, timedelta
+
+from .config import FAULT_NAMES, fault_profile
+from .simulate import check_invariants, deal_state, issued_at, run_pipeline
+
+SIGNALS = ("queue_age", "error_rate", "recon_gap")
+
+
+def pct(values, p):
+    """Nearest-rank percentile."""
+    v = sorted(values)
+    return v[max(0, math.ceil(p / 100 * len(v)) - 1)] if v else None
+
+
+def stats(values):
+    if not values:
+        return {"n": 0}
+    v = sorted(values)
+    return {"n": len(v), "median": pct(v, 50), "mean": sum(v) / len(v), "p90": pct(v, 90), "max": v[-1], "min": v[0]}
+
+
+def lag_rows(res):
+    """One row per deal: group (ready_at_close or waited), lag in days from close to invoice 1 created in finance (None if not issued)."""
+    rows = []
+    for d, rec in sorted(res.recs.items()):
+        at = issued_at(res, d)
+        rows.append({"deal_id": d, "group": "ready" if rec.ready_at_close else "waited", "reasons": rec.reasons_at_close,
+                     "lag_days": (at - rec.closed_at).total_seconds() / 86400 if at else None, "state": deal_state(res, d)})
+    return rows
+
+
+def baseline_lags(inputs, deal_ids):
+    return {d: int(inputs.baseline[d]["lag_days"]) for d in deal_ids}
+
+
+def lag_tables(runs, inputs, small):
+    """Lag by group for the primary run, the no-fault run and the pooled seeds, plus the baseline on the same deals."""
+    primary = lag_rows(runs["primary"])
+    out = {"groups": {}}
+    base = baseline_lags(inputs, [r["deal_id"] for r in primary])
+    for g in ("ready", "waited", "all"):
+        sel = [r for r in primary if g == "all" or r["group"] == g]
+        pooled = [r2["lag_days"] for run in runs["pooled"] for r2 in lag_rows(run) if (g == "all" or r2["group"] == g) and r2["lag_days"] is not None]
+        nofault = [r["lag_days"] for r in lag_rows(runs["nofault"]) if (g == "all" or r["group"] == g) and r["lag_days"] is not None]
+        out["groups"][g] = {"deals": len(sel), "small": len(sel) < small,
+                            "primary": stats([r["lag_days"] for r in sel if r["lag_days"] is not None]),
+                            "not_issued": sum(1 for r in sel if r["lag_days"] is None),
+                            "nofault": stats(nofault), "pooled": stats(pooled),
+                            "baseline": stats([base[r["deal_id"]] for r in sel])}
+    out["ready_minutes"] = stats([r["lag_days"] * 1440 for r in primary if r["group"] == "ready" and r["lag_days"] is not None])
+    out["primary_rows"], out["baseline"] = primary, base
+    out["pooled_seeds"] = len(runs["pooled"])
+    return out
+
+
+def detection(res, start, end):
+    """Time from the window start, and from the first affected invoice, to the first monitor alert and the first reconciliation finding."""
+    affected = sorted(e["ready_at"] for e in res.expected.values() if start <= e["ready_at"] <= end)
+    first_ready = affected[0] if affected else None
+    alerts = {s: res.monitor.first_after(s, start) for s in SIGNALS}
+    recon_first = None
+    for t, findings in res.recon_runs:
+        if t >= start and any(f.kind == "missing" and f.queue_state != "dead_rejected" and res.expected[f.key]["ready_at"] >= start for f in findings):
+            recon_first = t
+            break
+    mon_first = min([t for t in alerts.values() if t], default=None)
+    def hrs(t, ref):
+        return None if t is None or ref is None else (t - ref).total_seconds() / 3600
+    affected_deals = len({e["deal_id"] for e in res.expected.values() if start <= e["ready_at"] <= end})
+    return {"window": (start, end), "affected_invoices": len(affected), "affected_deals": affected_deals, "first_ready": first_ready, "alerts": alerts, "monitor_first": mon_first, "recon_first": recon_first,
+            "monitor_from_start_h": hrs(mon_first, start), "monitor_from_ready_h": hrs(mon_first, first_ready),
+            "recon_from_start_h": hrs(recon_first, start), "recon_from_ready_h": hrs(recon_first, first_ready),
+            "alert_hours_in_window": {s: sum(1 for t, sig, _ in res.monitor.alerts if sig == s and start <= t <= end + timedelta(days=3)) for s in SIGNALS},
+            "alert_hours_outside": {s: sum(1 for t, sig, _ in res.monitor.alerts if sig == s and not (start <= t <= end + timedelta(days=3))) for s in SIGNALS},
+            "recon_read_failures": res.recon_failed}
+
+
+def all_window_alerts(res, windows):
+    """Alert-hours per signal inside any known fault window (plus 3 days to recover) and outside all of them."""
+    def inside(t):
+        return any(a <= t <= b + timedelta(days=3) for a, b in windows)
+    return {s: (sum(1 for t, sig, _ in res.monitor.alerts if sig == s and inside(t)), sum(1 for t, sig, _ in res.monitor.alerts if sig == s and not inside(t))) for s in SIGNALS}
+
+
+def readiness(res):
+    rows = res.fix_rows
+    recs = res.recs
+    by_reason = Counter(r["reason"] for r in rows)
+    by_owner = Counter(r["owner_role"] for r in rows)
+    waits = [(r["resolved_at"] - r["opened_at"]).total_seconds() / 3600 for r in rows if r["resolved_at"]]
+    deal_waits = [(rec.ready_at - rec.closed_at).total_seconds() / 3600 for rec in recs.values() if not rec.ready_at_close and rec.ready_at]
+    return {"deals": len(recs), "ready_at_close": sum(r.ready_at_close for r in recs.values()), "fix_deals": sum(not r.ready_at_close for r in recs.values()),
+            "rows": len(rows), "by_reason": dict(sorted(by_reason.items(), key=lambda x: (-x[1], x[0]))), "by_owner": dict(sorted(by_owner.items())),
+            "row_wait_h": stats(waits), "deal_wait_h": stats(deal_waits),
+            "reasons_per_deal": dict(sorted(Counter(len(r.reasons_at_close) for r in recs.values()).items()))}
+
+
+def chaos_matrix(cfg, crm, inputs, store_factory, workdir):
+    """Run every fault profile at every chaos seed. Returns one row per profile."""
+    out = []
+    for profile in [[n] for n in FAULT_NAMES] + [FAULT_NAMES]:
+        label = profile[0] if len(profile) == 1 else "all faults together"
+        agg = {"profile": label, "runs": 0, "held": 0, "violations": 0, "states": Counter(), "stats": Counter(), "found_by_key": 0, "created_min": None, "created_max": 0}
+        for seed in cfg["chaos"]["seeds"]:
+            r = run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=seed, faults=fault_profile(cfg, profile), name="chaos")
+            v = check_invariants(r)
+            agg["runs"] += 1
+            agg["held"] += not v
+            agg["violations"] += len(v)
+            for d in r.recs:
+                agg["states"][deal_state(r, d)] += 1
+            for k, n in r.finance.stats.items():
+                agg["stats"][k] += n
+            agg["found_by_key"] += sum(1 for i in r.sender.items.values() if i.how == "found_by_key")
+            c = r.finance.stats["created"]
+            agg["created_min"] = c if agg["created_min"] is None else min(agg["created_min"], c)
+            agg["created_max"] = max(agg["created_max"], c)
+        out.append(agg)
+    return out
+
+
+def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary):
+    """The numbers the README quotes."""
+    from collections import OrderedDict
+    s = OrderedDict()
+    s["closed-won deals in the shared data"] = scope["won_all"]
+    s["deals in scope (accepted quote)"] = scope["in_scope"]
+    s["ready at close"] = rd["ready_at_close"]
+    s["in the fix queue at close"] = rd["fix_deals"]
+    s["fix-queue rows"] = rd["rows"]
+    for r, n in rd["by_reason"].items():
+        s[f"fix-queue rows, {r}"] = n
+    g = lag["groups"]
+    for k in ("ready", "waited"):
+        s[f"{k}: deals"] = g[k]["deals"]
+        s[f"{k}: baseline median days"] = f2(g[k]["baseline"]["median"])
+        s[f"{k}: pipeline median days (one seed)"] = f2(g[k]["primary"]["median"])
+        s[f"{k}: pipeline p90 days (one seed)"] = f2(g[k]["primary"]["p90"])
+        s[f"{k}: baseline p90 days"] = f2(g[k]["baseline"]["p90"])
+        s[f"{k}: pipeline median days (pooled seeds)"] = f2(g[k]["pooled"]["median"])
+    s["deals not issued by the end"] = g["all"]["not_issued"]
+    s["chaos runs"] = sum(a["runs"] for a in matrix)
+    s["chaos runs with invariants held"] = sum(a["held"] for a in matrix)
+    s["outage: monitor first alert, hours after first affected invoice ready"] = f1(det_o["monitor_from_ready_h"])
+    s["outage: reconciliation first finding, hours after first affected invoice ready"] = f1(det_o["recon_from_ready_h"])
+    s["worker stopped: monitor first alert, hours after first affected invoice ready"] = f1(det_w["monitor_from_ready_h"])
+    s["worker stopped: reconciliation first finding, hours after first affected invoice ready"] = f1(det_w["recon_from_ready_h"])
+    s["gate: expected failures (injected detectable plus natural)"] = gate_v["expected"]
+    s["gate: caught"] = gate_v["caught"]
+    s["gate: missed"] = len(gate_v["missed"])
+    s["gate: false alarms"] = len(gate_v["false_alarms"])
+    s["gate: undetectable problems by design"] = gate_v["undetectable"]
+    t = recon_v["tally"]
+    s["reconciliation: injected errors"] = sum(x.get("injected", 0) for x in t.values())
+    s["reconciliation: caught"] = sum(x.get("caught", 0) for x in t.values())
+    s["reconciliation: missed"] = sum(x.get("missed", 0) for x in t.values())
+    s["reconciliation: false alarms"] = len(recon_v["false_alarms"])
+    return s
+
+
+def f1(x):
+    return "n/a" if x is None else f"{x:.1f}"
+
+
+def f2(x):
+    return "n/a" if x is None else f"{x:.2f}"

@@ -1,0 +1,153 @@
+"""Text reports. Plain markdown, deterministic. Every number comes from the analysis results passed in."""
+
+NOTE = ("All data is synthetic. The billing gaps, CRM edits, baseline lag and finance faults were generated or simulated by the same build "
+        "that handles them. Nothing here is a real-world result.")
+
+
+def table(headers, rows):
+    out = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
+    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return "\n".join(out)
+
+
+def f1(x):
+    return "n/a" if x is None else f"{x:.1f}"
+
+
+def f2(x):
+    return "n/a" if x is None else f"{x:.2f}"
+
+
+def dt(t):
+    return "none" if t is None else t.strftime("%Y-%m-%d %H:%M")
+
+
+def readiness_md(scope, rd, cfg):
+    reason_rows = [(r, n, cfg["gate"]["owner_roles"][r]) for r, n in rd["by_reason"].items()]
+    return "\n".join([
+        "# Readiness at close", "", NOTE, "",
+        "## Scope", "",
+        table(["Count", "Deals"], [("Closed-won deals in the shared data", scope["won_all"]), ("Closed in the window", scope["won_in_window"]),
+                                   ("With an accepted quote (in scope)", scope["in_scope"]), ("Left out: no quote in the shared data", scope["left_out_no_quote"])]),
+        "", "Deals without a quote cannot be invoiced from this data, so they are not part of the build.", "",
+        "## Ready at close and the fix queue", "",
+        table(["Measure", "Count"], [("Deals in scope", rd["deals"]), ("Ready at close", rd["ready_at_close"]), ("In the fix queue at close", rd["fix_deals"]),
+                                     ("Fix-queue rows (one per failed check)", rd["rows"])]),
+        "", "Deals by number of failed checks at close: " + ", ".join(f"{k} check(s): {v}" for k, v in rd["reasons_per_deal"].items()) + ".", "",
+        "## Fix-queue rows by reason", "", table(["Reason", "Rows", "Owner role"], reason_rows), "",
+        "## Rows by owner role", "", table(["Owner role", "Rows"], list(rd["by_owner"].items())), "",
+        "## Time in the fix queue (simulated)", "",
+        "Fix delays are drawn from the ranges in `config.yaml` (assumption: calendar hours, every fix works). They are not measured.", "",
+        table(["Measure", "n", "Median h", "p90 h", "Max h"],
+              [("One fix-queue row", rd["row_wait_h"]["n"], f1(rd["row_wait_h"]["median"]), f1(rd["row_wait_h"]["p90"]), f1(rd["row_wait_h"]["max"])),
+               ("A deal, close to ready", rd["deal_wait_h"]["n"], f1(rd["deal_wait_h"]["median"]), f1(rd["deal_wait_h"]["p90"]), f1(rd["deal_wait_h"]["max"]))]),
+        "", "The full list is in `fix_queue.csv`.", ""])
+
+
+def lag_md(lag, cfg):
+    b = cfg["generator"]["baseline"]
+    rows = []
+    names = {"ready": "Ready at close", "waited": "Waited in the fix queue", "all": "All deals in scope"}
+    for g in ("ready", "waited", "all"):
+        x = lag["groups"][g]
+        mark = " (small sample)" if x["small"] else ""
+        rows.append((names[g] + mark, x["deals"], f"{f2(x['baseline']['median'])} / {f2(x['baseline']['p90'])}",
+                     f"{f2(x['primary']['median'])} / {f2(x['primary']['p90'])}", f"{f2(x['nofault']['median'])} / {f2(x['nofault']['p90'])}",
+                     f"{f2(x['pooled']['median'])} / {f2(x['pooled']['p90'])}", x["not_issued"]))
+    return "\n".join([
+        "# Lag: closed-won to invoice issued", "", NOTE, "",
+        "Both sides are simulated. The manual baseline is an assumption typed into `config.yaml`: "
+        f"a log-normal lag with median {b['median_days']} days and sigma {b['sigma']}, floor {b['min_days']} day, and {int(b['tail_share'] * 100)}% of deals delayed "
+        f"a further {b['tail_extra_days'][0]} to {b['tail_extra_days'][1]} days. It was not measured. The pipeline side depends on the fix delays and fault rates in the same file. "
+        "The comparison shows the mechanism (what waits, and where). It is not a real-world result and it says nothing about time saved.", "",
+        "Lag is days from the close time to the moment finance stamped invoice 1. For the baseline it is the days from the close date to the date a person issued the invoice. "
+        "Median / 90th percentile (nearest rank), in days.", "",
+        table(["Group", "Deals", "Manual baseline", "Pipeline, default faults, one seed", "Pipeline, no faults", f"Pipeline, default faults, {lag['pooled_seeds']} seeds pooled", "Not issued by the end"], rows),
+        "", f"For deals ready at close the pipeline lag is minutes when finance is up, because a deal is picked up on the next {cfg['sim']['tick_minutes']}-minute tick: "
+        f"median {f1(lag['ready_minutes']['median'])} minutes in the one-seed default run. The longest is {f1(lag['ready_minutes']['max'])} minutes, "
+        "a deal that closed while a fault was active. The 0.00 days in the table is the minutes. The lag for the other group is the fix-queue wait, "
+        "which comes from the assumed fix delays.", "",
+        f"A group of fewer than {cfg['report']['small_sample_deals']} deals is marked small sample. The pooled column repeats the simulation over seeds 1 to {lag['pooled_seeds']}; "
+        "the baseline has one draw per deal and does not change with the seed.", "",
+        "Deals not issued by the end are the deals whose invoices finance rejected. They sit in the dead-letter queue waiting for a person.", "",
+        "![Lag by group](charts/lag_ecdf.png)", ""])
+
+
+def detection_md(cfg, det_outage, det_worker, alerts_all):
+    m = cfg["monitor"]
+    thr = [("Queue age", f"{m['queue_age_minutes']} minutes or more"),
+           ("Error rate", f"{int(m['error_rate'] * 100)}% or more of calls in {m['error_window_minutes']} minutes, with at least {m['error_min_calls']} calls"),
+           ("Reconciliation gap", f"{m['recon_gap_count']} or more missing invoice(s) at the last daily run (grace {cfg['reconciliation']['grace_hours']} hours, run at {cfg['reconciliation']['run_hour']:02d}:00)")]
+
+    def block(title, d, extra=""):
+        rows = [("Window", f"{dt(d['window'][0])} to {dt(d['window'][1])}"), ("Invoices that became ready inside the window", f"{d['affected_invoices']} (from {d['affected_deals']} deal(s))"),
+                ("First of them ready at", dt(d["first_ready"])),
+                ("Queue age first alert", dt(d["alerts"]["queue_age"])), ("Error rate first alert", dt(d["alerts"]["error_rate"])),
+                ("Reconciliation gap first alert", dt(d["alerts"]["recon_gap"])),
+                ("First monitor alert, hours after the first affected invoice was ready", f1(d["monitor_from_ready_h"])),
+                ("First reconciliation finding at", dt(d["recon_first"])),
+                ("First reconciliation finding, hours after the first affected invoice was ready", f1(d["recon_from_ready_h"])),
+                ("Reconciliation read attempts that failed (it retries every tick until a read works)", d["recon_read_failures"])]
+        return [f"## {title}", "", table(["Measure", "Value"], rows), "", extra, ""]
+    out = ["# Detection time", "", NOTE, "",
+           "Detection times depend on the thresholds below and on the simulated clock. They are from one seed. They are not claims about a real system.", "",
+           "## Thresholds used", "", table(["Signal", "Fires when"], thr), ""]
+    out += block("Finance outage", det_outage,
+                 "Reconciliation reads finance through the same API, so during the outage its read fails and it retries every tick. "
+                 "It sees the gap only after finance is back, which is why the monitor signals on queue age and error rate come first.")
+    out += block("Sender worker stopped, finance healthy", det_worker,
+                 "Nothing is attempted, so the error rate has no calls to measure and stays quiet. Queue age and the reconciliation gap fire.")
+    rows = [(s, a[0], a[1]) for s, a in alerts_all.items()]
+    out += ["## Alert-hours over the whole default run", "",
+            "Hourly evaluations at which a signal was on. Inside means inside the injected outage or slow window, or within 3 days after it. Outside means everywhere else, where only the default random fault rates act. "
+            "A count of 0 outside says the thresholds did not fire on those rates in this run. It does not show they would stay quiet on real traffic.", "",
+            table(["Signal", "Inside fault windows", "Outside"], rows), "", "![Queue age through the outage](charts/detection_outage.png)", ""]
+    return "\n".join(out)
+
+
+def chaos_md(matrix, cfg):
+    rows = []
+    for a in matrix:
+        s = a["stats"]
+        rows.append((a["profile"], a["runs"], f"{a['held']} of {a['runs']}", a["violations"], f"{a['created_min']} to {a['created_max']}",
+                     s["timeout_not_created"], s["lost_response"], a["found_by_key"], s["duplicate_delivered"], s["rejected"], s["unavailable"], s["slow_calls"]))
+    st = {k: sum(a["states"][k] for a in matrix) for k in ("invoiced", "fix_queue", "send_queue", "dead_letter")}
+    return "\n".join([
+        "# Chaos runs", "", NOTE, "",
+        f"The whole pipeline under each fault alone and under all six together, at the stress rates in `config.yaml`, with seeds {cfg['chaos']['seeds']}. "
+        "Invariants: every deal is in one named place and each ready deal has every invoice once in finance or the missing ones in a named queue; "
+        "no invoice appears twice; for invoiced deals the totals in finance equal the CRM side.", "",
+        table(["Fault", "Runs", "Invariants held", "Violations", "Invoices created (min to max)", "Timeouts, not created", "Lost responses", "Recovered by key lookup",
+               "Duplicate deliveries", "Rejected", "Calls refused (outage)", "Calls in slow period"], rows),
+        "", "Final deal states summed over all runs: " + ", ".join(f"{k} {v}" for k, v in st.items()) + ".", "",
+        "Dead-letter deals are the ones finance rejected. They wait for a person and are not redriven. Every fault in a row fired at least once in every run of that row.", ""])
+
+
+def runbook_md(cfg):
+    m = cfg["monitor"]
+    return "\n".join([
+        "# Runbook: the invoice sync has stopped", "",
+        "Three signals, in the order they usually fire. Thresholds come from `config.yaml`.", "",
+        f"## 1. Queue age at or above {m['queue_age_minutes']} minutes", "",
+        "Meaning: an invoice that passed the readiness gate is not in finance yet.", "",
+        "Check first:", "1. Is the sender worker running? If it is stopped, start it. Nothing else is wrong until it has run once.",
+        "2. Is finance reachable? Look at the last calls in the sender log. Refused calls mean an outage on the finance side.",
+        "3. Is one item old and the rest fine? Open that item. A rejection reason means a person must fix the payload in finance; it is not redriven.", "",
+        f"## 2. Error rate at or above {int(m['error_rate'] * 100)}% over {m['error_window_minutes']} minutes (at least {m['error_min_calls']} calls)", "",
+        "Meaning: finance is failing or too slow.", "",
+        "Check first:", "1. Refused calls: outage. Wait for finance. Retries back off and the daily redrive picks up what ran out of attempts.",
+        "2. Timeouts only: slow period. Do not resend by hand. A timed-out call may have created the invoice; the sender looks it up by key before it sends again.",
+        "3. Quiet error rate with a high queue age: nothing is being attempted. Go to signal 1, check 1.", "",
+        f"## 3. Reconciliation gap of {m['recon_gap_count']} or more", "",
+        "Meaning: finance and the CRM disagree at the last daily run. This is the check that finds a silent failure.", "",
+        "Check first:", "1. Read the finding kind. Missing in a queue: see signals 1 and 2. Missing in no queue: the invoice was deleted or never queued; check the deal's gate result and the send queue.",
+        "2. Duplicate: confirm whether finance honors idempotency keys. If it does not, this is the only defense.",
+        "3. Amount mismatch or wrong customer: someone edited the invoice in finance. Compare with the deal's quote. Do not overwrite; raise a credit note by hand (not built).",
+        "4. Invoice without a deal: created by hand, or for a deal that is not closed won. Ask Finance ops.", "",
+        "## Always", "",
+        f"- Rejected items and fix-queue rows have an owner role. The runbook does not clear them.",
+        "- Never create an invoice by hand for a deal that has a queue item. It will show as an orphan or a duplicate.", ""])
+
+
+def summary_md(s):
+    return "\n".join(["# Headline numbers", "", NOTE, "", "Generated by `run.py`. The README quotes these.", ""] + [f"- {k}: {v}" for k, v in s.items()] + [""])
