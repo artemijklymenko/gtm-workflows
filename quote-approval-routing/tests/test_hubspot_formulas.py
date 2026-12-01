@@ -298,3 +298,25 @@ def test_blank_rules_in_the_simulator():
     assert evaluate("if bool(f) then 1 else 0", {"f": None}) is None
     assert evaluate("if is_present(bool(f)) then 1 else 9", {"f": None}) == 9
     assert evaluate("if is_present(x) then 1 else 0", {"x": Decimal(0)}) == 1
+
+
+def test_a_blank_rollup_never_approves(policy, definitions):
+    """One rollup at a time comes back blank (HubSpot may do this for a quote with no lines). The quote must
+    not be approved or auto-approved. Found by this test: a blank nb_ru_missing_term_lines was not caught."""
+    import glob
+    from formula_eval import compute_properties, roll_up
+    rollups = [d["name"] for d in definitions if d["kind"] == "rollup"]
+    assert len(rollups) == 10
+    problems = []
+    for path in sorted(glob.glob(str(render_formulas.HERE.parent / "examples" / "quotes" / "*.json"))):
+        quote_props, line_props = quote_to_hubspot(json.load(open(path, encoding="utf-8")))
+        lines = [compute_properties(definitions, "line_items", typed_values(p)) for p in line_props]
+        for blank in [[name] for name in rollups] + [rollups]:
+            values = typed_values(quote_props)
+            values.update(roll_up(definitions, lines))
+            values.update({name: None for name in blank})
+            result = compute_properties(definitions, "quotes", values)
+            if result["nb_route_outcome"] not in ("fix_and_resubmit", "deal_desk") \
+                    or result["nb_required_approver"] not in ("fix_and_resubmit", "deal_desk"):
+                problems.append((path.rsplit("/", 1)[-1], blank, result["nb_route_outcome"]))
+    assert not problems, problems[:5]

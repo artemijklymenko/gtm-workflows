@@ -313,7 +313,8 @@ def quote_properties(policy):
     readable = " and ".join([
         "is_present(nb_ru_annual_list)", "is_present(nb_ru_annual_net)", "is_present(nb_ru_bad_lines)",
         "is_present(nb_ru_term_max)", "is_present(nb_ru_term_min)", "is_present(nb_ru_no_autorenew_lines)",
-        "is_present(nb_ru_no_list_price_lines)", "is_present(nb_ru_one_time_credit_lines)", "nb_ru_bad_lines = 0",
+        "is_present(nb_ru_no_list_price_lines)", "is_present(nb_ru_one_time_credit_lines)",
+        "is_present(nb_ru_missing_term_lines)", "nb_ru_bad_lines = 0",
         f"not (is_present({days}) and ({days} < 0 or round_down({days}, 0) != {days}))",
         f"not (is_present({quote_discount}) and {quote_discount} < 0)",
     ])

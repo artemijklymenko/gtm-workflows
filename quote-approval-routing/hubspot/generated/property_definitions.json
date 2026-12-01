@@ -677,7 +677,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if is_present(nb_ru_annual_list) and is_present(nb_ru_annual_net) and is_present(nb_ru_bad_lines) and is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and is_present(nb_ru_no_autorenew_lines) and is_present(nb_ru_no_list_price_lines) and is_present(nb_ru_one_time_credit_lines) and nb_ru_bad_lines = 0 and not (is_present(nb_payment_terms_days) and (nb_payment_terms_days < 0 or round_down(nb_payment_terms_days, 0) != nb_payment_terms_days)) and not (is_present(nb_quote_discount_pct) and nb_quote_discount_pct < 0) then 0 else 1",
+      "calculationFormula": "if is_present(nb_ru_annual_list) and is_present(nb_ru_annual_net) and is_present(nb_ru_bad_lines) and is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and is_present(nb_ru_no_autorenew_lines) and is_present(nb_ru_no_list_price_lines) and is_present(nb_ru_one_time_credit_lines) and is_present(nb_ru_missing_term_lines) and nb_ru_bad_lines = 0 and not (is_present(nb_payment_terms_days) and (nb_payment_terms_days < 0 or round_down(nb_payment_terms_days, 0) != nb_payment_terms_days)) and not (is_present(nb_quote_discount_pct) and nb_quote_discount_pct < 0) then 0 else 1",
       "description": "Safety net: any blank rollup or unreadable value counts"
     },
     {

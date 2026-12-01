@@ -232,3 +232,24 @@ What changed:
 
 Tests: 204 passed before, 205 after. `render_formulas.py --check`: up to date.
 Live result: see BUILD_LOG.md, step 4, second run.
+
+## D4. Safety net: a blank missing-term rollup counts as unreadable (found by a read-only review, 2026-12-01)
+
+Why: `nb_dd_unreadable` says that any blank rollup sends the quote to deal desk. The formula listed nine of the ten
+rollups. `nb_ru_missing_term_lines` was not listed. The review blanked one rollup at a time in the simulator on the
+nine example quotes. A blank `nb_ru_missing_term_lines` left a Sales Manager quote at `approval_required`, because
+`nb_fix_missing_term` reads a blank as 0 and nothing else looked at it. HubSpot has not been asked what a rollup gives
+when it has nothing to add up (open question in NOTES.md), so this is a gap in the guard, not an observed failure.
+`nb_ru_recurring_lines` was also not listed, but a blank there already sends the quote to deal desk through
+`nb_dd_no_recurring`, so it was left alone.
+
+What changed:
+- `render_formulas.py`: the `readable` condition of `nb_dd_unreadable` also requires `is_present(nb_ru_missing_term_lines)`.
+  The formula is 618 characters (was 539). `nb_dd_unreadable` is one of the 21 quote calculations that do not exist
+  in HubSpot yet, so no live property needs an update.
+- `generated/property_definitions.json` regenerated.
+- `tests/test_hubspot_formulas.py`: new test `test_a_blank_rollup_never_approves`. Each rollup is blanked on its own, and
+  then all ten together, on each of the nine example quotes. The result must be `fix_and_resubmit` or `deal_desk`.
+  The test fails without the change (1 failed) and passes with it.
+
+Tests: 205 passed before, 206 after. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
