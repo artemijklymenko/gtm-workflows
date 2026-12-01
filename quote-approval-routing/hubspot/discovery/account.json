@@ -1,0 +1,44 @@
+{
+  "account": {
+    "accountType": "DEVELOPER_TEST",
+    "companyCurrency": "USD",
+    "dataHostingLocation": "eu1",
+    "portalId": 000000000,
+    "timeZone": "US/Eastern"
+  },
+  "account_keys_returned": [
+    "accountType",
+    "additionalCurrencies",
+    "companyCurrency",
+    "dataHostingLocation",
+    "portalId",
+    "timeZone",
+    "uiDomain",
+    "utcOffset",
+    "utcOffsetMilliseconds"
+  ],
+  "object_access": {
+    "deals": {
+      "list_status": 200,
+      "total_records": 0
+    },
+    "line_items": {
+      "list_status": 200,
+      "total_records": 0
+    },
+    "products": {
+      "list_status": 200,
+      "total_records": 0
+    },
+    "quotes": {
+      "list_status": 200,
+      "total_records": 0
+    }
+  },
+  "tier_hints_status_codes": {
+    "business_units": "403",
+    "pipelines_quotes": "400",
+    "schemas": 200,
+    "workflows_v4": 200
+  }
+}

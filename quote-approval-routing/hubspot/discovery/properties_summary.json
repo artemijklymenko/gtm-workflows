@@ -1,0 +1,233 @@
+{
+  "line_items": {
+    "calculated_property_names": [
+      "amount",
+      "hs_acv",
+      "hs_arr",
+      "hs_billing_start_delay_type",
+      "hs_has_prorating_leading",
+      "hs_has_prorating_trailing",
+      "hs_is_parent",
+      "hs_margin",
+      "hs_margin_acv",
+      "hs_margin_arr",
+      "hs_margin_mrr",
+      "hs_margin_tcv",
+      "hs_mrr",
+      "hs_num_child_line_items",
+      "hs_parent_line_item_id",
+      "hs_post_tax_amount",
+      "hs_pre_discount_amount",
+      "hs_prorating_leading_amount",
+      "hs_prorating_leading_post_tax_amount",
+      "hs_prorating_trailing_amount",
+      "hs_prorating_trailing_post_tax_amount",
+      "hs_recurring_billing_end_date",
+      "hs_recurring_billing_number_of_payments",
+      "hs_recurring_billing_terms",
+      "hs_tax_amount",
+      "hs_tax_assessed",
+      "hs_tcv",
+      "hs_term_in_months",
+      "hs_total_discount",
+      "hs_unscaled_amount",
+      "hs_unscaled_pre_discount_amount",
+      "hs_unscaled_total_discount"
+    ],
+    "custom_property_names": [],
+    "group_names": [
+      "bundleinformation",
+      "lineiteminformation",
+      "lineitemproductinformation",
+      "lineitemquoteinformation",
+      "multi_currency_prices",
+      "price",
+      "productlineiteminformation",
+      "term"
+    ],
+    "has_group_nb_approval": false,
+    "nb_property_names": [],
+    "needed_standard_properties": {
+      "hs_discount_percentage": {
+        "calculated": false,
+        "fieldType": "number",
+        "hubspotDefined": true,
+        "readOnlyValue": null,
+        "type": "number"
+      },
+      "name": {
+        "calculated": false,
+        "fieldType": "text",
+        "hubspotDefined": true,
+        "readOnlyValue": null,
+        "type": "string"
+      },
+      "price": {
+        "calculated": false,
+        "fieldType": "number",
+        "hubspotDefined": true,
+        "readOnlyValue": null,
+        "type": "number"
+      },
+      "quantity": {
+        "calculated": false,
+        "fieldType": "number",
+        "hubspotDefined": true,
+        "readOnlyValue": null,
+        "type": "number"
+      },
+      "recurringbillingfrequency": {
+        "calculated": false,
+        "fieldType": "select",
+        "hubspotDefined": true,
+        "readOnlyValue": null,
+        "type": "enumeration"
+      }
+    },
+    "property_count": 140,
+    "property_keys_seen": [
+      "calculated",
+      "calculationFormula",
+      "createdAt",
+      "currencyPropertyName",
+      "dataSensitivity",
+      "description",
+      "displayOrder",
+      "externalOptions",
+      "fieldType",
+      "formField",
+      "groupName",
+      "hasUniqueValue",
+      "hidden",
+      "hubspotDefined",
+      "label",
+      "modificationMetadata",
+      "name",
+      "numberDisplayHint",
+      "options",
+      "referencedObjectType",
+      "showCurrencySymbol",
+      "type",
+      "updatedAt"
+    ],
+    "sample_definition": {
+      "calculated": false,
+      "createdAt": "2019-08-06T02:42:39.537Z",
+      "currencyPropertyName": "hs_line_item_currency_code",
+      "dataSensitivity": "non_sensitive",
+      "description": "Cost of product",
+      "displayOrder": -1,
+      "externalOptions": false,
+      "fieldType": "number",
+      "formField": false,
+      "groupName": "price",
+      "hasUniqueValue": false,
+      "hidden": false,
+      "hubspotDefined": true,
+      "label": "Unit price",
+      "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": true,
+        "readOnlyValue": false
+      },
+      "name": "price",
+      "options": [],
+      "showCurrencySymbol": true,
+      "type": "number",
+      "updatedAt": "2026-03-08T18:43:14.547Z"
+    }
+  },
+  "quotes": {
+    "calculated_property_names": [
+      "hs_payment_status",
+      "hs_proposal_domain",
+      "hs_proposal_slug",
+      "hs_quote_activity_count",
+      "hs_quote_activity_count_since_last_communication",
+      "hs_quote_amount_in_home_currency",
+      "hs_quote_esign_status",
+      "hs_quote_progression_status",
+      "hs_quote_status",
+      "hs_total_discount_percent",
+      "hubspot_owner_id"
+    ],
+    "custom_property_names": [],
+    "group_names": [
+      "dealinformation",
+      "quoteinformation",
+      "quoteremindersinformation",
+      "quotetrackinginformation",
+      "sendercompanyinformation",
+      "senderinformation"
+    ],
+    "has_group_nb_approval": false,
+    "nb_property_names": [],
+    "needed_standard_properties": {
+      "hs_currency": {
+        "calculated": false,
+        "fieldType": "text",
+        "hubspotDefined": true,
+        "readOnlyValue": null,
+        "type": "string"
+      },
+      "hs_title": {
+        "calculated": false,
+        "fieldType": "text",
+        "hubspotDefined": true,
+        "readOnlyValue": null,
+        "type": "string"
+      }
+    },
+    "property_count": 209,
+    "property_keys_seen": [
+      "calculated",
+      "calculationFormula",
+      "createdAt",
+      "currencyPropertyName",
+      "dataSensitivity",
+      "description",
+      "displayOrder",
+      "externalOptions",
+      "fieldType",
+      "formField",
+      "groupName",
+      "hasUniqueValue",
+      "hidden",
+      "hubspotDefined",
+      "label",
+      "modificationMetadata",
+      "name",
+      "numberDisplayHint",
+      "options",
+      "referencedObjectType",
+      "showCurrencySymbol",
+      "textDisplayHint",
+      "type",
+      "updatedAt"
+    ],
+    "sample_definition": {
+      "calculated": false,
+      "createdAt": "2019-08-06T02:43:13.312Z",
+      "dataSensitivity": "non_sensitive",
+      "description": "The title of this quote",
+      "displayOrder": 0,
+      "externalOptions": false,
+      "fieldType": "text",
+      "formField": false,
+      "groupName": "quoteinformation",
+      "hasUniqueValue": false,
+      "hidden": false,
+      "hubspotDefined": true,
+      "label": "Title",
+      "modificationMetadata": {
+        "archivable": true,
+        "readOnlyDefinition": true,
+        "readOnlyValue": false
+      },
+      "name": "hs_title",
+      "options": [],
+      "type": "string",
+      "updatedAt": "2026-04-13T22:52:31.395Z"
+    }
+  }
+}
