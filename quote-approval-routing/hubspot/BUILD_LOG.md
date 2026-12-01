@@ -34,3 +34,9 @@ The Step 2 entry gives the numbers as they were when it was written. They change
 - Representable quotes in the full exhaustive grid: 63,954, not 60,630. No script reports this number. It was counted by filtering the 65,772-quote grid with the `representable` function in `tests/test_hubspot_formulas.py`. The same figure is in CHANGELOG.md, section A3.
 
 Nothing was created in HubSpot after this entry. The live build is still not done.
+
+## Step 0 retry, 2026-12-01: ping
+
+- Changed: `run_request.yaml` set to `[ping]` after the owner reported the secret exists.
+- Run 46661271728: SUCCESS. Log lines: `Account check: portalId=000000000 accountType=DEVELOPER_TEST dataHostingLocation=eu1`, `ping ok: token present, portal check passed`. The step env showed `HUBSPOT_TOKEN: ***`.
+- Next: step 1, discover (read only).
