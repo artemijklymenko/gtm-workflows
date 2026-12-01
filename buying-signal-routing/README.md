@@ -94,6 +94,15 @@ Full counts in [VALIDATION.md](VALIDATION.md).
 - A planned leaky variant for the mutation test (an open-deal rule that ignores created dates) did not fail it, because the mutated future gave the same answer under that leak. It was replaced by a leak the mutation can reach (the do-not-contact date ignored). The lesson is that the mutation only catches leaks in what it changes. Account owner, segment, name and the fit fields (field workers, tooling) have no history in the shared data and cannot be mutated by date, so a leak there would pass. `VALIDATION.md` section 7 shows that changing them moves earlier decisions.
 - The first validation counted 163 distinct events merged by dedupe. Most follow a wrong account match. The table now separates them from merges on the true account.
 - The design set `web_visit` highest and `job_advert` fourth, and the backtest later showed the opposite order of value. Nothing was tuned afterwards (see "Open decisions").
+- An independent review of the finished build found the pipeline clean and reproducible, no look-ahead in anything that carries a date, and the answer file kept apart. It judged the build a careful plumbing and testing exercise with a vacuous effect test. Each finding below is now in the reports as a generated table, and none was answered by changing a rule. No type points, threshold, window or cap were changed.
+  - The backtest measured the generator. 141 of 997 alerts sit on a planted signal and all 141 hit by construction. The other 856 hit at a lift of 1.03. The whole-rule lift of 1.26 restates the planted share. Found by splitting alerts with the answer file.
+  - The scoring threshold did not discriminate. Alerted account-days opened a deal 427 of 997 times (42.8%), and account-days that cleared suppression but scored below the threshold 291 of 668 times (43.6%).
+  - The noise type blocked the useful signals. 89 of 465 planted signals were suppressed as recently alerted, 56 of them behind an untied `web_visit` alert.
+  - The volume headline was partly a planted burst and the cap itself. The 29 includes a burst of 20, the 3 is the cap value, and the maximum before the cap is 5. 29.7% of alerts arrive on a weekend.
+  - Matching was worse on the website feed (91.4%) than the overall 96.5% showed, and 67 of 1,256 alerts (5.3%) sit on a wrong account or a non-account.
+  - The no-look-ahead test had more blind spots than stated: owner, segment and name as well as the fit fields.
+  - The chance test was at its floor of 2,000 shuffles and counted alerts on one account as independent. At account level `web_visit` gave 0.0465 although it was planted with no tie.
+  - The base rate (about a third of comparable account-days) is a property of the data set, and the simulated rep responses had no marker in the output files.
 
 ## The one step to cut, as a recommendation
 

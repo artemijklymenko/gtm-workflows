@@ -148,3 +148,8 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - After: a README section "What a real signal programme has that this does not", seven plain items. The first says why alert-to-deal is circular in real data and why only a holdout separates the alert from the account's own intent.
 - Tests: 1 more (the section is present, with its seven items).
 
+## 25. README: "What breaks, and how it was found" tells the review
+- Before: the section listed what broke during the build and did not mention the review or its findings.
+- After: one bullet with the review's verdict (a careful plumbing and testing exercise with a vacuous effect test) and eight sub-bullets, one per finding, each with numbers from the generated reports. It says that none of the findings was answered by changing a rule.
+- Tests: 1 more (the section names each finding).
+
