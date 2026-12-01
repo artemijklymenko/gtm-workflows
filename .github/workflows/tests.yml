@@ -87,3 +87,31 @@ jobs:
       - run: python ai-account-scoring/run_demo.py
       - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
         run: git diff --exit-code -- . ':(exclude)*.png'
+
+  deal-to-invoice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r deal-to-invoice/requirements.txt
+      - run: python -m pytest deal-to-invoice -q
+      - run: python deal-to-invoice/run.py
+      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
+        run: git diff --exit-code -- . ':(exclude)*.png'
+
+  buying-signal-routing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r buying-signal-routing/requirements.txt
+      - run: python -m pytest buying-signal-routing -q
+      - run: python buying-signal-routing/run.py
+      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
+        run: git diff --exit-code -- . ':(exclude)*.png'
