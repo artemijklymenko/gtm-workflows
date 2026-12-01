@@ -38,7 +38,9 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add quote-approval-routing/hubspot/discovery quote-approval-routing/hubspot/results quote-approval-routing/hubspot/state 2>/dev/null || true
+          for dir in discovery results state; do
+            if [ -d "quote-approval-routing/hubspot/$dir" ]; then git add "quote-approval-routing/hubspot/$dir"; fi
+          done
           if git diff --cached --quiet; then echo "No result files to commit"; exit 0; fi
           git commit -m "HubSpot run results [skip ci]"
           git pull --rebase origin quote-approval-hubspot

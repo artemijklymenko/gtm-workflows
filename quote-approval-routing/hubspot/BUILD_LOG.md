@@ -40,3 +40,11 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - Changed: `run_request.yaml` set to `[ping]` after the owner reported the secret exists.
 - Run 46661271728: SUCCESS. Log lines: `Account check: portalId=000000000 accountType=DEVELOPER_TEST dataHostingLocation=eu1`, `ping ok: token present, portal check passed`. The step env showed `HUBSPOT_TOKEN: ***`.
 - Next: step 1, discover (read only).
+
+## Step 1: discover (first run, files lost)
+
+- Changed: `step_discover.py` (read only: GETs, plus POST to the search endpoint to count records). Saves to `hubspot/discovery/`. User IDs are stripped from property definitions.
+- Run 46661612070: the step SUCCEEDED. Log: `quotes properties: 209 calculated: 11 custom: 0 groups: 6` and `line_items properties: 140 calculated: 32 custom: 0 groups: 8`. All 7 standard properties that the mapping relies on exist (`hs_title`, `hs_currency` on quotes; `name`, `price`, `quantity`, `hs_discount_percentage`, `recurringbillingfrequency` on line items).
+- Failure: the commit-back step printed `No result files to commit`, so the discovery files never reached the branch. Cause: `git add` was given three paths, two of which (`results`, `state`) did not exist yet. Git then adds nothing and fails, and `2>/dev/null || true` hid the error. This is a bug in `hubspot-sandbox.yml` from the earlier build, never exercised before because no step had written files.
+- Fix: the workflow now adds each of the three directories separately and only if it exists. The workflow file is outside `hubspot/**`, so the fix alone does not trigger a run. A small change in `hubspot/` re-triggers discover.
+- Next: re-run discover, read the files.
