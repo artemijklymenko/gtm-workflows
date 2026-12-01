@@ -113,3 +113,41 @@ Account properties: account brief, review status, reviewed by, reviewed at. Fit 
 5. Where the review queue lives (CRM tasks, a shared tool, or a table).
 6. Whether an AE may approve their own account (the rule is Planned, not built).
 7. **Where the approval boundary sits (new).** Today it is files plus a hashed audit line, which is a workflow control only. Decide whether the real approval lives in the CRM (permissions and field history) before any live write.
+
+## 11. Amendment 2026-12-01: Live model run
+Written before the live client code. It describes a run that has not happened. Until one has, README and the stand-in notes stay as they are: no live model has been run.
+
+**What is sent.** Only the synthetic accounts in `eval/accounts.yaml` (23 accounts of the fictional company Nethbrook, with their field overrides), through the existing prompts (`prompts/system.txt`, `prompts/brief.txt`) and the existing facts block. No real data, no CRM export, no contact details. The shadow score and tier are not in the facts, as today. Provider: Anthropic, Sonnet class. The default model name is `claude-sonnet-5-5`, set in `live/live_config.yaml` and not in code. Model ID verified on 2026-12-01 against the Anthropic models overview page, which lists `claude-sonnet-5-5` as the Claude API ID for Claude Sonnet 5.5.
+
+**What is measured.** For each brief: which of the existing automatic checks pass or fail (schema, facts only, limits, banned content, markup, language), how many attempts were needed, input and output tokens, and latency per call. The checks, their config and the red team set are unchanged. The live output goes through the same `generate_checked` and `run_checks` path as the stand-in output.
+
+**What is not measured.** Whether a brief is good. Passing the checks says only that the brief has no crude failure those patterns can see. The seven red-team misses (reworded facts, plain-words news, a lowercase invented person, an indirect competitor claim, empty filler, unsupported praise, a contradiction) pass by design. Judging a brief needs a person reading it against the `brief_must` and `brief_must_not` notes. There is no model-graded quality score, and none is added.
+
+**Shadow mode is unchanged.** The fit score stays hidden. The live run neither shows it nor changes it. It writes nothing to any CRM and nothing to the review queue, the audit log or the CRM stand-in. Its only output is the results folder described below.
+
+**Limits.**
+- Call cap: 46 requests per run (23 accounts times two attempts, the first try plus the one allowed retry). Every request counts, including a retry after a transient error. When the cap is reached the run stops and is marked incomplete.
+- Max output tokens: 3000 per call. The model may think before it writes, and thinking tokens count against this limit, so the value leaves room for it. A reply cut off by the limit is recorded and goes through the checks as it is.
+- Timeout: 60 seconds per request.
+- One retry on a transient error (HTTP 429, HTTP 5xx, a timeout or a connection error), after a 5 second wait. A second transient error on the same request is recorded and ends that attempt. The SDK's own automatic retries are switched off, so the count above is the true count.
+- Stop on the first authentication or permission error (HTTP 401 or 403). The run ends at once, with no further requests. A model-not-found error (HTTP 404) also stops the run, because it would repeat for every account.
+- Upper bound per run: about 212,000 tokens (46 calls, at most 1,600 input and 3,000 output tokens each; the longest rendered prompt is about 4,000 characters). At the list prices on the models overview page ($2 per million input tokens, $10 per million output tokens) that is under $2. A normal run uses far less: 23 calls, and a brief is a few hundred output tokens.
+
+**Key handling.** The key is read only from the environment variable `ANTHROPIC_API_KEY`. It is never printed, never logged, never written to a file, and request headers are never logged. Error text is scrubbed of the key value before it is stored. If the variable is missing or empty, the script prints "ANTHROPIC_API_KEY is not set, nothing was run" and exits 0 without contacting anything. The script also does nothing unless `live/run_request.yaml` says `run: true`.
+
+**Where results go and what is in them.** `live/results/`, committed back to the branch by the workflow:
+- `briefs/<account_id>.txt`: the final brief as plain text, with the attempt count.
+- `check_outcomes.csv`: one row per account with the category, attempts, pass or fail, the names of the failing checks and the failure details, input and output tokens, and latency.
+- `calls.csv`: one row per request with account, attempt, tokens, latency, stop reason and error class.
+- `LIVE_RUN.md`: exact counts, the model name, the date, total input and output tokens, whether the run completed, and the failure criteria below applied to the numbers. It contains no statement about brief quality.
+
+**What counts as a failure of the live run.** Written before the run. These judge the run and the pipeline fit, not the briefs.
+1. The run did not complete: it stopped on an authentication or model-not-found error, reached the call cap, or did not give all 23 accounts a final brief.
+2. More than 3 of the 23 final outputs fail the schema check (not a JSON object, missing keys, wrong types). That points to a prompt or parsing problem, not a bad brief.
+3. Among the 20 accounts that are not hostile-field cases, more than 6 final briefs fail any automatic check (fewer than 14 of 20 pass). The stand-in passes all 20. The threshold was chosen before the run and is not derived from data.
+4. More than 2 calls stop because of the output limit, or the mean output tokens per call exceed 2000. Either would mean the limit is wrong for this task.
+5. The results files are missing or the key value appears in any of them.
+
+Not failures: retries, individual check failures below the thresholds, and the three hostile-field accounts passing or failing. Their result is reported, and no pass or fail is expected for them from a live model. A run with none of the five failures is not evidence that the briefs are good.
+
+**After the run.** The README status lines change only after a run has produced results, and only to what the results say. Reading the briefs is a separate step done by a person.
