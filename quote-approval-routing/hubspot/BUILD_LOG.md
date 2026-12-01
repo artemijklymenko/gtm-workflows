@@ -225,3 +225,10 @@ Suspected, not proven (open points, none can be settled offline):
 - Run 46683860775: SUCCESS. 43 cases, 0 quotes created, 0 lines created, 0 associations created (83 existing), 4 skipped, 0 failures. Safe to run twice.
 - Account now holds from seed: 43 seeded quotes with 83 associated lines, plus the 4 half-made credit quotes above and 4 loose lines (3 positive lines of the credit cases, 1 probe price line).
 - Next: `compare`.
+
+## Live build, step 4: compare, run 1 (2026-12-01)
+
+- Run 46684054610: SUCCESS. `results/COMPARE.md`: Mode FULL, Result PASS. 43 quotes: 43 matched, 0 mismatched, 0 not calculated, 0 other failures. 1,294 values checked, 1,294 matched. Read once (1 of at most 6): every value was already calculated on the first read, so no wait was needed.
+- What this proves: the 13 line calculations match the simulator on every line, and the five quote values (approver, outcome, annual list, annual net, effective discount) match the Python engine and the simulator on all 43 quotes, including both sides of every band, tier, term and payment limit.
+- What this does NOT prove: compare reads only five quote values, so 8 of the 10 rollups are only checked through their effect on the approver and outcome. It does not show each rollup against its source property, what a rollup gives for a quote with no lines, or whether the red-outlined rollups return values on their own. Not covered either: the four credit cases (not seedable, see above), and any quote with an exact-half rounding case.
+- Next: `rollup_check`, a new read-only step that reads all 10 rollup values per quote and checks each against the sum, max or min of its source line property over the associated lines. It also reads the 4 half-made quotes, one of which has no line.
