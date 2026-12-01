@@ -79,3 +79,15 @@ def test_the_pipeline_and_the_reports_run_with_the_threshold_at_zero(cfg, full_r
     text = reports.backtest_report(R)
     assert "is empty" in text and "nan" not in text.lower()
     assert reports.pipeline_report(R) and reports.volume_report(R)
+
+
+# ---- fix 3: the backtest recovered the planted noise, it did not discover it
+
+def test_the_readme_does_not_say_the_backtest_discovered_the_noise_type():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    text = (root / "README.md").read_text(encoding="utf-8")
+    assert "later showed" not in text and "opposite order of value" not in text
+    assert "recovered what was planted and did not discover it" in text
+    assert "pure noise" in (root / "DESIGN.md").read_text(encoding="utf-8")
+    assert "tied_fraction 0" in (root / "generator_config.yaml").read_text(encoding="utf-8")

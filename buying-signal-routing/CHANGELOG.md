@@ -179,3 +179,8 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - Before: the label shuffle divided by the size of each group.
 - After: if either group is empty, no difference and no shuffle are computed (the values are `None`), and `reports/BACKTEST.md` says that the group is empty. The one-rule demonstration had the same gap (nothing removed gives "nan points" and a shuffle result at the floor); it now prints n/a and says which group is empty. With the shared data the reports are byte-identical to before. With the threshold at 0 the run completes: every signal that clears suppression alerts, and the three reports and the validation page are written. No rule, window, cap or generator setting changed.
 - Tests: 2 more in `tests/test_small_fixes.py` (the empty group by hand; the pipeline and the three text reports at threshold 0 on the full data).
+
+## 30. Small fixes from a reader's scratch runs, 3: the noise type was set before the backtest
+- Before: the README bullet under "What breaks" said the backtest "later showed" the opposite order of value for `web_visit`. That reads as a discovery. The design page (section on the planted relationship) and `generator_config.yaml` (`tied_fraction` 0) set `web_visit` as noise before any code existed.
+- After: the bullet says that the design page and the generator config had already set `web_visit` as noise, that the build recovered what was planted and did not discover it, and keeps the point that stands: the scoring rules rank the noise type highest. The wording was searched for in every markdown file and in the report code. It was in this one place.
+- Tests: 1 more in `tests/test_small_fixes.py`.
