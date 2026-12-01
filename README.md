@@ -26,7 +26,7 @@ The shared data has its own tests: 48 passing. All eight test sets total 1,501 t
 
 `company/` describes Nethbrook, a fictional B2B SaaS business. `data/` holds 13 tables about it (reps, segments, products, accounts, deals, deal history, weekly snapshots, customers, monthly health inputs, solutions, solution requests, quotes and quote lines). One command generates them: `python data/generate.py`. The output is deterministic, so two runs give identical files.
 
-Behaviours were planted in the data on purpose. They are listed in `data/PLANTED_PATTERNS.md`. Each build that uses the data is compared against that list, or against its own answer file, in its `VALIDATION.md`. The honest limit is this: the builds were written without consulting that file, but that cannot be proven from the git history, because the file was in the repository throughout. Each build's change log says what changed after the file was read. The quote approval build does not use the data. deal-to-invoice and buying-signal-routing use the shared tables and generate their own extra inputs on top (billing details and edits for one, signals and rep leave for the other). Each writes them to its own `inputs/` folder, with its own seed, and keeps what it planted in its own `answer/` folder. The pipeline of each build never reads `answer/`. Tests check that.
+Behaviours were planted in the data on purpose. They are listed in `data/PLANTED_PATTERNS.md`. Each build that uses the data is compared against that list, or against its own answer file, in its `VALIDATION.md`. The honest limit is this: the builds were written without consulting that file, but that cannot be proven from the git history, because the file was in the repository throughout. Each build's change log says what changed after the file was read. The quote approval build does not use the data. deal-to-invoice and buying-signal-routing use the shared tables and generate their own extra inputs on top (billing details and edits for one, signals and rep leave for the other). Both write them to their own `inputs/` folder, with their own seed, and keep what they planted in their own `answer/` folder. The pipeline of each build never reads its answer file. Tests check that.
 
 ## How each build is put together
 
@@ -100,11 +100,11 @@ python segment-coverage/validate.py
 python -m pytest ai-account-scoring -q
 python ai-account-scoring/run_demo.py
 
-# deal to invoice (the tests take about 3.5 minutes)
+# deal to invoice (the tests take about 3 to 4.5 minutes, run.py about 75 s to 2 minutes)
 python -m pytest deal-to-invoice -q
 python deal-to-invoice/run.py
 
-# buying signal routing (the tests take about 3.5 minutes, run.py about 50 s)
+# buying signal routing (the tests take about 2 to 3.5 minutes, run.py about 40 to 50 s)
 python -m pytest buying-signal-routing -q
 python buying-signal-routing/run.py
 ```
