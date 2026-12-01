@@ -151,3 +151,4 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - Tests: 205 passed. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
 - Not done: step 5 (seed), step 6 (compare). No `step_seed.py` or `step_compare.py` exists. No test quotes with line items from `examples/quotes` exist in HubSpot. No `COMPARE.md`.
 - Done: steps 0 to 4 as far as the API allows.
+- Final read-only discover run 46668794808 (`discovery/account.json`, `discovery/properties_summary.json`): quotes 6, line items 8, products 0, deals 0. `nb_` properties: 17 on line items, 8 on quotes. Group `nb_approval` present on both. No `nb_probe_*` property is listed. This matches the counts above.

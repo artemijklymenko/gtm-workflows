@@ -1,2 +1,4 @@
 # Steps to run on the next push. One step at a time; see BUILD_LOG.md.
-steps: [discover]   # final read-only check of record counts and property names
+# Empty on purpose. Next: create the 10 rollups in the HubSpot UI (results/ROLLUPS_TO_CREATE_IN_UI.md),
+# then list create_properties here and push.
+steps: []
