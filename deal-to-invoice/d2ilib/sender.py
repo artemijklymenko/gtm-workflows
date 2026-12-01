@@ -3,6 +3,7 @@
 The rule for a lost response: after any ambiguous outcome (a timeout), the next step is a lookup by key in finance, never a blind
 resend. A redrive from the dead-letter queue starts the same way. Nothing here sleeps; the caller passes `now`.
 """
+from bisect import bisect_right
 from datetime import timedelta
 
 from .finance_stub import Rejected, Timeout, Unavailable
@@ -37,14 +38,16 @@ class Sender:
         self.finance, self.cfg = finance, cfg["sender"]
         self.max_redrives = cfg["dlq"]["max_redrives"]
         self.items = {}
+        self._open = {}               # items not yet sent and not waiting for a person: what step and the monitor look at
         self.call_log = []            # (time, failed) for every finance call the sender made
+        self._call_times = []
 
     def enqueue(self, payload, now):
         """One item per key. A second enqueue of the same key does nothing."""
         key = payload["idempotency_key"]
         if key in self.items:
             return False
-        self.items[key] = SendItem(payload, now)
+        self.items[key] = self._open[key] = SendItem(payload, now)
         return True
 
     def backoff(self, attempts):
@@ -52,12 +55,20 @@ class Sender:
         return timedelta(minutes=min(c["backoff_cap_minutes"], c["backoff_base_minutes"] * c["backoff_factor"] ** (attempts - 1)))
 
     def step(self, now):
-        for item in list(self.items.values()):
+        for item in list(self._open.values()):
             if item.state == "pending" and item.next_at <= now:
                 self._attempt(item, now)
+                self._refresh(item)
+
+    def _refresh(self, item):
+        if item.waiting():
+            self._open[item.key] = item
+        else:
+            self._open.pop(item.key, None)
 
     def _log(self, now, failed):
         self.call_log.append((now, failed))
+        self._call_times.append(now)
 
     def _fail(self, item, now, why):
         item.attempts += 1
@@ -109,17 +120,18 @@ class Sender:
             if item.state == "dead" and item.dead_reason == "retries_exhausted" and item.redrives < self.max_redrives:
                 item.state, item.attempts, item.next_at, item.dead_reason = "pending", 0, now, ""
                 item.redrives += 1
+                self._refresh(item)
                 n += 1
         return n
 
     # ---- what the monitor reads ----
     def queue_age_minutes(self, now):
-        ages = [(now - i.enqueued_at).total_seconds() / 60 for i in self.items.values() if i.waiting()]
+        ages = [(now - i.enqueued_at).total_seconds() / 60 for i in self._open.values()]
         return max(ages) if ages else 0.0
 
     def error_rate(self, now, window_minutes):
         lo = now - timedelta(minutes=window_minutes)
-        calls = [failed for t, failed in self.call_log if lo < t <= now]
+        calls = [failed for _, failed in self.call_log[bisect_right(self._call_times, lo):bisect_right(self._call_times, now)]]
         return (sum(calls) / len(calls) if calls else 0.0), len(calls)
 
     def counts(self):

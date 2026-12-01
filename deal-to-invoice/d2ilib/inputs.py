@@ -1,6 +1,6 @@
 """The generated inputs and the record store: the CRM and billing records as the pipeline sees them, with owner corrections applied over time.
 
-Reads inputs/ only. It never opens the answer folder.
+Reads inputs/ only.
 """
 from datetime import datetime
 from pathlib import Path

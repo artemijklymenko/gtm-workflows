@@ -1,0 +1,199 @@
+"""The whole pipeline on a simulated clock: close, gate, fix queue, build, send, redrive, reconcile, monitor.
+
+Nothing sleeps. One tick is `sim.tick_minutes`. Everything the run reads comes from the CRM tables and inputs/. 
+"""
+import random
+from collections import Counter, defaultdict
+from copy import deepcopy
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from .builder import build_invoices, totals
+from .crm import load_crm, scope_deals
+from .finance_stub import FinanceStub, FinanceError
+from .gate import check_deal
+from .inputs import RecordStore, load_inputs
+from .money import D
+from .monitor import Monitor
+from .reconcile import expected_from_invoices, reconcile
+from .sender import Sender
+
+
+class DealRec:
+    def __init__(self, deal_id, closed_at):
+        self.deal_id, self.closed_at = deal_id, closed_at
+        self.reasons_at_close = []
+        self.ready_at_close = False
+        self.ready_at = None
+        self.keys = []
+        self.fix_rows = []
+
+
+class Result:
+    pass
+
+
+def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=None, worker_down=(), name="run"):
+    """Run one simulation. `store_factory()` returns a fresh RecordStore. Returns a Result."""
+    seed = cfg["seed"] if seed is None else seed
+    faults = deepcopy(cfg["faults"]) if faults is None else faults
+    tick = timedelta(minutes=cfg["sim"]["tick_minutes"])
+    store = store_factory()
+    path = Path(workdir) / f"finance_{name}_{seed}.json"
+    if path.exists():
+        path.unlink()
+    finance = FinanceStub(path, cfg, faults, seed)
+    sender, monitor = Sender(finance, cfg), Monitor(cfg)
+    ids = sorted(scope_deals(crm, cfg), key=lambda d: (inputs.close_times[d], d))
+    recs = {d: DealRec(d, inputs.close_times[d]) for d in ids}
+    t = (min(r.closed_at for r in recs.values()) - timedelta(days=cfg["sim"]["lead_days"])).replace(hour=0, minute=0)
+    t_end = max(r.closed_at for r in recs.values()) + timedelta(days=cfg["sim"]["tail_days"])
+    t0 = t
+    waiting_close = list(ids)
+    fix_rows, expected, recon_runs = [], {}, []
+    last_recon, recon_due = [], False
+    mon_every = cfg["monitor"]["interval_minutes"]
+    redrive_hour, recon_hour = cfg["dlq"]["redrive_hour"], cfg["reconciliation"]["run_hour"]
+    owner_delay = cfg["gate"]["fix_delay_hours"]
+    redriven = 0
+
+    def make_ready(rec, now):
+        rec.ready_at = now
+        invs = build_invoices(rec.deal_id, crm, store, cfg, datetime.fromisoformat(crm.deals[rec.deal_id]["close_date"]).date())
+        rec.keys = [i["idempotency_key"] for i in invs]
+        expected.update(expected_from_invoices(invs, now))
+        for i in invs:
+            sender.enqueue(i, now)
+
+    def open_rows(rec, failures, now):
+        for f in failures:
+            r = random.Random(f"{seed}:fix:{rec.deal_id}:{f.reason}:{len(rec.fix_rows)}")
+            lo, hi = owner_delay[f.owner_role]
+            row = {"deal_id": rec.deal_id, "reason": f.reason, "owner_role": f.owner_role, "detail": f.detail, "opened_at": now,
+                   "due_at": now + timedelta(hours=r.uniform(lo, hi)), "resolved_at": None}
+            rec.fix_rows.append(row)
+            fix_rows.append(row)
+
+    while t <= t_end:
+        # 1. deals that closed since the last tick enter the gate
+        while waiting_close and recs[waiting_close[0]].closed_at <= t:
+            rec = recs[waiting_close.pop(0)]
+            failures = check_deal(rec.deal_id, crm, store, cfg)
+            rec.reasons_at_close = [f.reason for f in failures]
+            rec.ready_at_close = not failures
+            if failures:
+                open_rows(rec, failures, t)
+            else:
+                make_ready(rec, t)
+        # 2. fix rows that are due: the owner corrects the record, then the gate runs again for that deal
+        touched = set()
+        for row in fix_rows:
+            if row["resolved_at"] is None and row["due_at"] <= t:
+                store.fix(row["deal_id"], row["reason"])
+                row["resolved_at"] = t
+                touched.add(row["deal_id"])
+        for d in sorted(touched):
+            rec = recs[d]
+            if rec.ready_at is None and all(r["resolved_at"] for r in rec.fix_rows):
+                failures = check_deal(d, crm, store, cfg)
+                if failures:
+                    open_rows(rec, failures, t)
+                else:
+                    make_ready(rec, t)
+        # 3. sender, unless the worker is down
+        if not any(a <= t <= b for a, b in worker_down):
+            sender.step(t)
+        # 4. daily redrive
+        if t.hour == redrive_hour and t.minute < cfg["sim"]["tick_minutes"]:
+            redriven += sender.redrive(t)
+        # 5. daily reconciliation. If finance cannot be read, it tries again on the next tick.
+        if t.hour == recon_hour and t.minute < cfg["sim"]["tick_minutes"]:
+            recon_due = True
+        if recon_due:
+            try:
+                listing = finance.list_invoices(t)
+                qs = {k: (("dead_rejected" if i.dead_reason.startswith("rejected") else "dead_retries_exhausted") if i.state == "dead" else i.state)
+                      for k, i in sender.items.items() if i.state != "sent"}
+                last_recon = reconcile(expected, listing, t, cfg, qs)
+                recon_runs.append((t, last_recon))
+                recon_due = False
+            except FinanceError:
+                pass
+        # 6. monitor
+        if int((t - t0).total_seconds() // 60) % mon_every == 0:
+            monitor.evaluate(t, sender, last_recon)
+        t += tick
+
+    out = Result()
+    out.cfg, out.seed, out.faults, out.recs, out.fix_rows = cfg, seed, faults, recs, fix_rows
+    out.sender, out.finance, out.monitor, out.expected = sender, finance, monitor, expected
+    out.recon_runs, out.t0, out.t_end, out.redriven, out.store = recon_runs, t0, t_end, redriven, store
+    out.worker_down = list(worker_down)
+    return out
+
+
+def deal_state(res, deal_id):
+    """The one named place a deal is in at the end: fix_queue, send_queue, dead_letter or invoiced."""
+    rec = res.recs[deal_id]
+    if rec.ready_at is None:
+        return "fix_queue"
+    items = [res.sender.items[k] for k in rec.keys]
+    if all(i.state == "sent" for i in items):
+        return "invoiced"
+    if any(i.state == "dead" for i in items):
+        return "dead_letter"
+    return "send_queue"
+
+
+def issued_at(res, deal_id):
+    """When finance created invoice 1 of the deal (finance's own stamp), or None."""
+    for inv in res.finance.snapshot():
+        if inv["deal_id"] == deal_id and inv["period_no"] == 1:
+            return datetime.fromisoformat(inv["created_at"])
+    return None
+
+
+def check_invariants(res):
+    """Violations as a list of strings. Empty means the three invariants hold."""
+    bad = []
+    snap = res.finance.snapshot()
+    by_key, by_slot = Counter(i["idempotency_key"] for i in snap), Counter((i["deal_id"], i["period_no"]) for i in snap)
+    for s_, n in sorted(by_slot.items()):
+        if n > 1:
+            bad.append(f"duplicate invoices for {s_[0]} period {s_[1]}: {n}")
+    for d, rec in res.recs.items():
+        state = deal_state(res, d)
+        if state not in ("fix_queue", "send_queue", "dead_letter", "invoiced"):
+            bad.append(f"{d} in no named place")
+        if state == "fix_queue" and not any(r["resolved_at"] is None for r in rec.fix_rows) and rec.ready_at is None:
+            bad.append(f"{d} in the fix queue with no open row")
+        if rec.ready_at is None:
+            if any(i["deal_id"] == d for i in snap):
+                bad.append(f"{d} not ready but has an invoice")
+            continue
+        if state == "invoiced":
+            for k in rec.keys:
+                if by_key.get(k, 0) != 1:
+                    bad.append(f"{d} invoiced but key {k} has {by_key.get(k, 0)} invoices")
+            mine = [i for i in snap if i["deal_id"] == d]
+            exp_net = sum((D(res.expected[k]["net"]) for k in rec.keys), D(0))
+            exp_gross = sum((D(res.expected[k]["gross"]) for k in rec.keys), D(0))
+            if sum((D(i["net"]) for i in mine), D(0)) != exp_net or sum((D(i["gross"]) for i in mine), D(0)) != exp_gross:
+                bad.append(f"{d} totals in finance differ from the CRM side")
+        else:
+            for k in rec.keys:
+                it = res.sender.items[k]
+                if it.state not in ("pending", "dead", "sent"):
+                    bad.append(f"{d} key {k} in no queue")
+    return bad
+
+
+def summary(res):
+    states = Counter(deal_state(res, d) for d in res.recs)
+    return {"states": dict(states), "invoices_in_finance": len(res.finance.snapshot()), "violations": check_invariants(res)}
+
+
+def load_env(cfg, data_dir=None, inputs_dir=None):
+    """(crm, inputs, store_factory) for run_pipeline."""
+    crm, inputs = load_crm(cfg, data_dir), load_inputs(cfg, inputs_dir)
+    return crm, inputs, (lambda: RecordStore(crm, inputs, cfg))
