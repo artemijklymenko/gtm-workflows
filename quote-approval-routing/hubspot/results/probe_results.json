@@ -1,0 +1,890 @@
+{
+  "archived": [
+    "quotes.nb_probe_q_c_round:204",
+    "quotes.nb_probe_q_c_mul:204",
+    "quotes.nb_probe_q_in:204",
+    "line_items.nb_probe_li_c_chain:204",
+    "line_items.nb_probe_li_c_max:204",
+    "line_items.nb_probe_li_c_add:204",
+    "line_items.nb_probe_li_c_rdown:204",
+    "line_items.nb_probe_li_c_round:204",
+    "line_items.nb_probe_li_c_mul:204",
+    "line_items.nb_probe_li_kind:204",
+    "line_items.nb_probe_li_flag:204",
+    "line_items.nb_probe_li_in:204"
+  ],
+  "created": {
+    "line_items": [
+      "nb_probe_li_in",
+      "nb_probe_li_flag",
+      "nb_probe_li_kind",
+      "nb_probe_li_c_mul",
+      "nb_probe_li_c_round",
+      "nb_probe_li_c_rdown",
+      "nb_probe_li_c_add",
+      "nb_probe_li_c_max",
+      "nb_probe_li_c_chain"
+    ],
+    "quotes": [
+      "nb_probe_q_in",
+      "nb_probe_q_c_mul",
+      "nb_probe_q_c_round"
+    ]
+  },
+  "readings": {
+    "line_blank": {
+      "createdate": "2026-12-01T14:00:14.871Z",
+      "hs_discount_percentage": null,
+      "hs_lastmodifieddate": "2026-12-01T14:00:17.652Z",
+      "hs_object_id": "519588886743",
+      "nb_probe_li_c_add": null,
+      "nb_probe_li_c_chain": null,
+      "nb_probe_li_c_max": null,
+      "nb_probe_li_c_mul": null,
+      "nb_probe_li_c_rdown": null,
+      "nb_probe_li_c_round": null,
+      "nb_probe_li_flag": null,
+      "nb_probe_li_in": null,
+      "nb_probe_li_kind": null,
+      "price": "10",
+      "quantity": "1"
+    },
+    "line_set7": {
+      "createdate": "2026-12-01T14:00:16.495Z",
+      "hs_discount_percentage": null,
+      "hs_lastmodifieddate": "2026-12-01T14:00:19.278Z",
+      "hs_object_id": "519603747024",
+      "nb_probe_li_c_add": "8",
+      "nb_probe_li_c_chain": "15",
+      "nb_probe_li_c_max": "7",
+      "nb_probe_li_c_mul": "14",
+      "nb_probe_li_c_rdown": "2",
+      "nb_probe_li_c_round": "2.33",
+      "nb_probe_li_flag": "true",
+      "nb_probe_li_in": "7",
+      "nb_probe_li_kind": "recurring",
+      "price": "10",
+      "quantity": "1"
+    },
+    "quote_blank": {
+      "hs_createdate": "2026-12-01T14:00:14.078Z",
+      "hs_lastmodifieddate": "2026-12-01T14:00:18.049Z",
+      "hs_object_id": "456026418421",
+      "nb_probe_q_c_mul": null,
+      "nb_probe_q_c_round": null,
+      "nb_probe_q_in": null
+    },
+    "quote_set7": {
+      "hs_createdate": "2026-12-01T14:00:15.753Z",
+      "hs_lastmodifieddate": "2026-12-01T14:00:20.796Z",
+      "hs_object_id": "455746087147",
+      "nb_probe_q_c_mul": "14",
+      "nb_probe_q_c_round": "2.33",
+      "nb_probe_q_in": "7"
+    }
+  },
+  "record_counts": {
+    "line_items": 2,
+    "quotes": 2
+  },
+  "requests": [
+    {
+      "body": {
+        "displayOrder": -1,
+        "label": "Nethbrook approval",
+        "name": "nb_approval"
+      },
+      "label": "group quotes",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes/groups",
+      "reply": {
+        "id": null,
+        "name": "nb_approval",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "displayOrder": -1,
+        "label": "Nethbrook approval",
+        "name": "nb_approval"
+      },
+      "label": "group line_items",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items/groups",
+      "reply": {
+        "id": null,
+        "name": "nb_approval",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "fieldType": "number",
+        "groupName": "nb_approval",
+        "label": "probe line input",
+        "name": "nb_probe_li_in",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_in",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_in",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "fieldType": "booleancheckbox",
+        "groupName": "nb_approval",
+        "label": "probe line flag",
+        "name": "nb_probe_li_flag",
+        "options": [
+          {
+            "displayOrder": 0,
+            "label": "Yes",
+            "value": "true"
+          },
+          {
+            "displayOrder": 1,
+            "label": "No",
+            "value": "false"
+          }
+        ],
+        "type": "bool"
+      },
+      "label": "create line_items.nb_probe_li_flag",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_flag",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "fieldType": "select",
+        "groupName": "nb_approval",
+        "label": "probe line kind",
+        "name": "nb_probe_li_kind",
+        "options": [
+          {
+            "displayOrder": 0,
+            "label": "recurring",
+            "value": "recurring"
+          },
+          {
+            "displayOrder": 1,
+            "label": "one_time",
+            "value": "one_time"
+          }
+        ],
+        "type": "enumeration"
+      },
+      "label": "create line_items.nb_probe_li_kind",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_kind",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "nb_probe_li_in * 2",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_mul",
+        "name": "nb_probe_li_c_mul",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_mul",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_c_mul",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if nb_probe_li_in > 5 then 'big' elseif nb_probe_li_in > 0 then 'small' else 'other' endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_if",
+        "name": "nb_probe_li_c_if",
+        "type": "string"
+      },
+      "label": "create line_items.nb_probe_li_c_if",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-c62f-7a76-845f-62fbf4a7031a",
+        "message": "Unable to parse calculation formula in line 1 and column 86 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "round_nearest(nb_probe_li_in / 3, 2)",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_round",
+        "name": "nb_probe_li_c_round",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_round",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_c_round",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "round_down(nb_probe_li_in / 3, 0)",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_rdown",
+        "name": "nb_probe_li_c_rdown",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_rdown",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_c_rdown",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(nb_probe_li_in) then 1 else 0 endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_present",
+        "name": "nb_probe_li_c_present",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_present",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-cbac-716b-858c-681fa248e1a7",
+        "message": "Unable to parse calculation formula in line 1 and column 45 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "if nb_probe_li_in > 5 then 'big' else 'else_branch' endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_blankcond",
+        "name": "nb_probe_li_c_blankcond",
+        "type": "string"
+      },
+      "label": "create line_items.nb_probe_li_c_blankcond",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-cf04-7cf2-a5b2-9a0d559adc6d",
+        "message": "Unable to parse calculation formula in line 1 and column 53 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "if not is_present(nb_probe_li_in) then 'blank' else 'set' endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_blanknot",
+        "name": "nb_probe_li_c_blanknot",
+        "type": "string"
+      },
+      "label": "create line_items.nb_probe_li_c_blanknot",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-d0cf-7a3a-a13c-e240b02321ed",
+        "message": "Unable to parse calculation formula in line 1 and column 59 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "nb_probe_li_in + 1",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_add",
+        "name": "nb_probe_li_c_add",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_add",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_c_add",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if nb_probe_li_in > 0 and nb_probe_li_in < 10 then 'in' else 'out' endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_blankand",
+        "name": "nb_probe_li_c_blankand",
+        "type": "string"
+      },
+      "label": "create line_items.nb_probe_li_c_blankand",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-d3fd-77de-9061-c22e6cedc4e9",
+        "message": "Unable to parse calculation formula in line 1 and column 68 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "max(nb_probe_li_in, 3)",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_max",
+        "name": "nb_probe_li_c_max",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_max",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_c_max",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if bool(nb_probe_li_flag) then 1 else 0 endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_bool",
+        "name": "nb_probe_li_c_bool",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_bool",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-d8a9-7bf5-a3dd-557c93942cff",
+        "message": "Unable to parse calculation formula in line 1 and column 41 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "if string(nb_probe_li_kind) = 'recurring' then 1 else 0 endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_str",
+        "name": "nb_probe_li_c_str",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_str",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-d9bd-77bc-8546-58e64361efff",
+        "message": "Unable to parse calculation formula in line 1 and column 57 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "nb_probe_li_c_mul + 1",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_chain",
+        "name": "nb_probe_li_c_chain",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_chain",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_li_c_chain",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(hs_discount_percentage) then hs_discount_percentage else 0 endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_native",
+        "name": "nb_probe_li_c_native",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_native",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-dcad-72ce-9e1a-53450ed24105",
+        "message": "Unable to parse calculation formula in line 1 and column 74 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "if string(recurringbillingfrequency) = 'monthly' then 1 else 0 endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_li_c_freq",
+        "name": "nb_probe_li_c_freq",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_li_c_freq",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "correlationId": "01a231e7-ddef-71b3-a4b9-58bad6443538",
+        "message": "Unable to parse calculation formula in line 1 and column 64 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "fieldType": "number",
+        "groupName": "nb_approval",
+        "label": "probe quote input",
+        "name": "nb_probe_q_in",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_q_in",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_q_in",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "nb_probe_q_in * 2",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_q_c_mul",
+        "name": "nb_probe_q_c_mul",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_q_c_mul",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_q_c_mul",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if nb_probe_q_in > 5 then 'big' else 'else_branch' endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_q_c_blankcond",
+        "name": "nb_probe_q_c_blankcond",
+        "type": "string"
+      },
+      "label": "create quotes.nb_probe_q_c_blankcond",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "correlationId": "01a231e7-e576-715f-96af-340b8bc0f4cc",
+        "message": "Unable to parse calculation formula in line 1 and column 52 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "if not is_present(nb_probe_q_in) then 'blank' else 'set' endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_q_c_blanknot",
+        "name": "nb_probe_q_c_blanknot",
+        "type": "string"
+      },
+      "label": "create quotes.nb_probe_q_c_blanknot",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "correlationId": "01a231e7-e875-73b3-9391-0da072e80cf6",
+        "message": "Unable to parse calculation formula in line 1 and column 58 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationFormula": "round_nearest(nb_probe_q_in / 3, 2)",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_q_c_round",
+        "name": "nb_probe_q_c_round",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_q_c_round",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_q_c_round",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if nb_probe_q_in > 5 then 'a' elseif nb_probe_q_in = 0 and is_present(nb_probe_q_in) then if nb_probe_q_in = 0 then 'zero' else 'x' endif else 'deal_desk' endif",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_q_c_nested",
+        "name": "nb_probe_q_c_nested",
+        "type": "string"
+      },
+      "label": "create quotes.nb_probe_q_c_nested",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "correlationId": "01a231e7-ebf0-720e-a936-dc397c453818",
+        "message": "Unable to parse calculation formula in line 1 and column 139 (ParserException)",
+        "propertiesErrorCode": "PROPERTY_INVALID",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "fieldType": "calculation_rollup",
+        "groupName": "nb_approval",
+        "label": "probe rollup a",
+        "name": "nb_probe_q_rollup_a",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_q_rollup_a",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "category": "VALIDATION_ERROR",
+        "correlationId": "01a231e7-ed81-7204-a3df-5db7157a7e51",
+        "message": "Invalid input JSON on line 1, column 91: Enum type must be one of: [calculation_equation, checkbox, phonenumber, number, textarea, booleancheckbox, file, text, date, html, select, radio]",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "calculationRollup": {
+          "aggregation": "SUM",
+          "sourceObjectType": "line_items",
+          "sourcePropertyName": "price"
+        },
+        "fieldType": "calculation_rollup",
+        "groupName": "nb_approval",
+        "label": "probe rollup b",
+        "name": "nb_probe_q_rollup_b",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_q_rollup_b",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "category": "VALIDATION_ERROR",
+        "correlationId": "01a231e7-ee7f-7216-aadc-08bd2c3cab8d",
+        "message": "Invalid input JSON on line 1, column 91: Enum type must be one of: [calculation_equation, checkbox, phonenumber, number, textarea, booleancheckbox, file, text, date, html, select, radio]",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "fieldType": "calculation_rollup",
+        "groupName": "nb_approval",
+        "label": "probe rollup c",
+        "name": "nb_probe_q_rollup_c",
+        "rollupProperties": {
+          "objectType": "line_items",
+          "propertyName": "price",
+          "rollupType": "SUM"
+        },
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_q_rollup_c",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "category": "VALIDATION_ERROR",
+        "correlationId": "01a231e7-ef7c-7e68-a795-01b0ded48dba",
+        "message": "Invalid input JSON on line 1, column 91: Enum type must be one of: [calculation_equation, checkbox, phonenumber, number, textarea, booleancheckbox, file, text, date, html, select, radio]",
+        "status": "error"
+      },
+      "status": 400
+    },
+    {
+      "body": {
+        "hs_expiration_date": "2027-12-31",
+        "hs_title": "NB-TEST probe blank"
+      },
+      "label": "create quotes record NB-TEST probe blank",
+      "method": "POST",
+      "path": "/crm/v3/objects/quotes",
+      "reply": {
+        "id": "456026418421",
+        "name": null,
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "name": "NB-TEST probe line blank",
+        "price": "10",
+        "quantity": "1"
+      },
+      "label": "create line_items record NB-TEST probe line blank",
+      "method": "POST",
+      "path": "/crm/v3/objects/line_items",
+      "reply": {
+        "id": "519588886743",
+        "name": null,
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "hs_expiration_date": "2027-12-31",
+        "hs_title": "NB-TEST probe set7",
+        "nb_probe_q_in": "7"
+      },
+      "label": "create quotes record NB-TEST probe set7",
+      "method": "POST",
+      "path": "/crm/v3/objects/quotes",
+      "reply": {
+        "id": "455746087147",
+        "name": null,
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "name": "NB-TEST probe line set7",
+        "nb_probe_li_flag": "true",
+        "nb_probe_li_in": "7",
+        "nb_probe_li_kind": "recurring",
+        "price": "10",
+        "quantity": "1",
+        "recurringbillingfrequency": "monthly"
+      },
+      "label": "create line_items record NB-TEST probe line set7",
+      "method": "POST",
+      "path": "/crm/v3/objects/line_items",
+      "reply": {
+        "id": "519603747024",
+        "name": null,
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": null,
+      "label": "archive quotes.nb_probe_q_c_round",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/quotes/nb_probe_q_c_round",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive quotes.nb_probe_q_c_mul",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/quotes/nb_probe_q_c_mul",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive quotes.nb_probe_q_in",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/quotes/nb_probe_q_in",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_c_chain",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_c_chain",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_c_max",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_c_max",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_c_add",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_c_add",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_c_rdown",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_c_rdown",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_c_round",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_c_round",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_c_mul",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_c_mul",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_kind",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_kind",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_flag",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_flag",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_li_in",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_li_in",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    }
+  ]
+}
