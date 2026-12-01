@@ -263,6 +263,7 @@ def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary
     s["ready: deals"] = g["ready"]["deals"]
     s["ready: invoiced in the tick of the close (zero by construction), one seed"] = lag["ready"]["zero"]
     s["ready: delayed by a fault, one seed"] = len(lag["ready"]["delayed"])
+    s["ready: not issued by the end (finance rejection), one seed"] = lag["ready"]["not_issued"]
     s["ready: longest delay by a fault, minutes, one seed"] = max(lag["ready"]["delayed"], default=0)
     s["ready: deal runs delayed by a fault, pooled seeds"] = lag["ready"]["pairs_delayed"]
     s["ready: deal runs, pooled seeds"] = lag["ready"]["pairs"]

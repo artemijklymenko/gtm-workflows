@@ -38,6 +38,7 @@ The gate and reconciliation counts (caught, missed, false alarms) are a check of
 - ready: deals: 13
 - ready: invoiced in the tick of the close (zero by construction), one seed: 9
 - ready: delayed by a fault, one seed: 3
+- ready: not issued by the end (finance rejection), one seed: 1
 - ready: longest delay by a fault, minutes, one seed: 2565
 - ready: deal runs delayed by a fault, pooled seeds: 44
 - ready: deal runs, pooled seeds: 273

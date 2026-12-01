@@ -16,7 +16,7 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
                 "worked stub: days in the first invoice", "worked stub: net EUR of the first invoice",
                 "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
         assert str(s[key]) in readme, key
-    for key in ("ready: invoiced in the tick of the close (zero by construction), one seed", "ready: delayed by a fault, one seed", "ready: deal runs delayed by a fault, pooled seeds",
+    for key in ("ready: invoiced in the tick of the close (zero by construction), one seed", "ready: delayed by a fault, one seed", "ready: not issued by the end (finance rejection), one seed", "ready: deal runs delayed by a fault, pooled seeds",
                 "ready: deal runs, pooled seeds", "waited: pipeline median days (one seed)", "waited: pipeline p90 days (one seed)", "all with a quote: assumed baseline median days",
                 "all with a quote: assumed baseline p90 days",
                 "outage: monitor first alert, hours after the outage started", "outage: reconciliation first finding, hours after the outage started",

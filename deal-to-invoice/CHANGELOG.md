@@ -164,3 +164,8 @@ A separate reviewer that had not seen the build being made found the evidence we
 - Before: entries 15 and 16 above give 205 and 209 extra invoices from duplicate delivery with keys ignored, and a reader could take them for the current figure.
 - Change: both are marked as the state at their entry. The current figure is 213 extra invoices, all 213 reported by reconciliation (`reports/SUMMARY.md`). The count moved as the sender and the matrix changed. No generated report carries 205 or 209.
 - Tests: 474 before, 474 after (not re-run for this entry alone).
+
+## 30. The ready-deal numbers sum to 13
+- Before: the README said that 9 of the 13 ready deals were invoiced in the tick of the close and that 3 were delayed by faults. That is 12. `reports/LAG.md` says the thirteenth was not issued (a finance rejection), and the README did not.
+- Change: the README says it, and the sentence gives the sum (9 invoiced in the tick, 3 delayed, 1 rejected). A new line in `reports/SUMMARY.md` carries the count of ready deals not issued by the end (1, one seed). The README number test checks the key.
+- Tests: 474 before, 474 after (the README number test gained one key).
