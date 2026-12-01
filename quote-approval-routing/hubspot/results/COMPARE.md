@@ -62,6 +62,10 @@ Result: PASS
 | dd-no-list-price | precheck_deal_desk | deal_desk | deal_desk | deal_desk | deal_desk | 31 of 31 | match |
 | rounding-probe-exact-half | rounding_probe | approval_required | approval_required | sales_manager | sales_manager | 31 of 31 | match |
 
+## Rounding probe (what HubSpot returned, as text)
+
+- rounding-probe-exact-half: nb_annual_list 40000.00, nb_annual_net 35998.00, nb_effective_discount_pct 10.01
+
 ## Mismatches
 
 None.
