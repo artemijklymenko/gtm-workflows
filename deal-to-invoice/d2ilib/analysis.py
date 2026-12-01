@@ -46,10 +46,23 @@ def baseline_lags(inputs, deal_ids):
     return {d: int(inputs.baseline[d]["lag_days"]) for d in deal_ids}
 
 
-def lag_tables(runs, inputs, small):
-    """Lag by group for the primary run, the no-fault run and the pooled seeds, plus the baseline on the same deals."""
+def lag_tables(runs, inputs, small, tick_minutes=15):
+    """Lag by group for the primary run, the no-fault run and the pooled seeds, plus the baseline on all deals with a quote.
+
+    `ready_zero` counts ready deals whose invoice 1 was stamped in the very tick of the close (lag exactly 0). That is zero by construction, not a finding:
+    close times fall on the tick grid and processing takes no simulated time. `aligned` counts close times that sit exactly on the grid."""
     primary = lag_rows(runs["primary"])
     out = {"groups": {}}
+    secs = [(t.hour * 60 + t.minute) * 60 + t.second for t in inputs.close_times.values()]
+    out["aligned"] = {"deals": len(secs), "on_tick": sum(x % (tick_minutes * 60) == 0 for x in secs)}
+    ready_pairs = [r["lag_days"] for run in [runs["primary"]] + runs["pooled"] for r in lag_rows(run) if r["group"] == "ready"]
+    out["ready"] = {"zero": sum(1 for r in primary if r["group"] == "ready" and r["lag_days"] == 0),
+                    "delayed": sorted(round(r["lag_days"] * 1440) for r in primary if r["group"] == "ready" and r["lag_days"]),
+                    "not_issued": sum(1 for r in primary if r["group"] == "ready" and r["lag_days"] is None),
+                    "pairs": len(ready_pairs), "pairs_zero": sum(1 for x in ready_pairs if x == 0),
+                    "pairs_delayed": sum(1 for x in ready_pairs if x), "pairs_not_issued": sum(1 for x in ready_pairs if x is None),
+                    "nofault_zero": sum(1 for r in lag_rows(runs["nofault"]) if r["group"] == "ready" and r["lag_days"] == 0),
+                    "nofault_ready": sum(1 for r in lag_rows(runs["nofault"]) if r["group"] == "ready")}
     base = baseline_lags(inputs, [r["deal_id"] for r in primary])
     for g in ("ready", "waited", "all"):
         sel = [r for r in primary if g == "all" or r["group"] == g]
@@ -204,13 +217,20 @@ def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary
     for r, n in rd["by_reason"].items():
         s[f"fix-queue rows, {r}"] = n
     g = lag["groups"]
-    for k in ("ready", "waited"):
-        s[f"{k}: deals"] = g[k]["deals"]
-        s[f"{k}: baseline median days"] = f2(g[k]["baseline"]["median"])
-        s[f"{k}: pipeline median days (one seed)"] = f2(g[k]["primary"]["median"])
-        s[f"{k}: pipeline p90 days (one seed)"] = f2(g[k]["primary"]["p90"])
-        s[f"{k}: baseline p90 days"] = f2(g[k]["baseline"]["p90"])
-        s[f"{k}: pipeline median days (pooled seeds)"] = f2(g[k]["pooled"]["median"])
+    s["ready: deals"] = g["ready"]["deals"]
+    s["ready: invoiced in the tick of the close (zero by construction), one seed"] = lag["ready"]["zero"]
+    s["ready: delayed by a fault, one seed"] = len(lag["ready"]["delayed"])
+    s["ready: longest delay by a fault, minutes, one seed"] = max(lag["ready"]["delayed"], default=0)
+    s["ready: deal runs delayed by a fault, pooled seeds"] = lag["ready"]["pairs_delayed"]
+    s["ready: deal runs, pooled seeds"] = lag["ready"]["pairs"]
+    s["close times on the 15-minute tick"] = lag["aligned"]["on_tick"]
+    s["close times in all"] = lag["aligned"]["deals"]
+    s["waited: deals"] = g["waited"]["deals"]
+    s["waited: pipeline median days (one seed)"] = f2(g["waited"]["primary"]["median"])
+    s["waited: pipeline p90 days (one seed)"] = f2(g["waited"]["primary"]["p90"])
+    s["waited: pipeline median days, no faults"] = f2(g["waited"]["nofault"]["median"])
+    s["all with a quote: assumed baseline median days"] = f2(g["all"]["baseline"]["median"])
+    s["all with a quote: assumed baseline p90 days"] = f2(g["all"]["baseline"]["p90"])
     s["deals not issued by the end"] = g["all"]["not_issued"]
     for k, label in (("honors", "finance honors keys"), ("ignores", "finance ignores keys")):
         m = matrix[k]

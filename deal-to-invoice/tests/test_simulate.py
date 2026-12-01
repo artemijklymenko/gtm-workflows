@@ -122,3 +122,18 @@ def test_output_does_not_change_when_the_answer_file_is_missing(env, tmp_path):
     other = run_pipeline(cfg, crm2, inp2, sf2, tmp_path / "b")
     assert other.finance.snapshot() == base.finance.snapshot()
     assert [(r["deal_id"], r["reason"]) for r in other.fix_rows] == [(r["deal_id"], r["reason"]) for r in base.fix_rows]
+
+
+def test_lag_of_a_ready_deal_is_zero_only_because_close_times_sit_on_the_tick(env, tmp_path):
+    """The explanation in LAG.md: not 'waits for the next tick', but zero because the close is on the tick. Move one close off the grid and it waits."""
+    from copy import deepcopy
+    cfg, crm, inp, sf = env
+    base = run(env, tmp_path / "a", faults=fault_profile(cfg, []))
+    ready = [d for d, rec in base.recs.items() if rec.ready_at_close]
+    assert ready and all(issued_at(base, d) == base.recs[d].closed_at for d in ready)          # lag exactly 0, every ready deal
+    assert all(t.minute % 15 == 0 and t.second == 0 for t in inp.close_times.values())
+    moved = deepcopy(inp)
+    d = ready[0]
+    moved.close_times[d] = moved.close_times[d] + timedelta(minutes=7)
+    other = run_pipeline(cfg, crm, moved, sf, tmp_path / "b", faults=fault_profile(cfg, []))
+    assert issued_at(other, d) - other.recs[d].closed_at == timedelta(minutes=8)       # next tick: 7 minutes past, 8 minutes to wait

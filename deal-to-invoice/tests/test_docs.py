@@ -14,11 +14,12 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
                 "longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)", "chaos runs", "chaos runs with invariants held",
                 "chaos duplicate deliveries that made an extra invoice, finance ignores keys", "chaos duplicates reported by reconciliation, finance ignores keys", "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
         assert str(s[key]) in readme, key
-    for key in ("ready: baseline median days", "ready: pipeline median days (one seed)", "waited: baseline median days", "waited: pipeline median days (one seed)",
-                "waited: pipeline p90 days (one seed)", "waited: baseline p90 days", "ready: baseline p90 days",
+    for key in ("ready: invoiced in the tick of the close (zero by construction), one seed", "ready: delayed by a fault, one seed", "ready: deal runs delayed by a fault, pooled seeds",
+                "ready: deal runs, pooled seeds", "waited: pipeline median days (one seed)", "waited: pipeline p90 days (one seed)", "all with a quote: assumed baseline median days",
+                "all with a quote: assumed baseline p90 days",
                 "outage: monitor first alert, hours after first affected invoice ready", "outage: reconciliation first finding, hours after first affected invoice ready",
                 "worker stopped: monitor first alert, hours after first affected invoice ready", "worker stopped: reconciliation first finding, hours after first affected invoice ready"):
-        assert s[key] in readme, key
+        assert str(s[key]) in readme, key
 
 
 def test_readme_has_the_required_parts():

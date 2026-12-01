@@ -34,7 +34,7 @@ def test_every_chart_is_referenced_and_exists(built):
     out, _, _ = built
     text = "".join((out / n).read_text() for n in TEXT_REPORTS if n.endswith(".md"))
     charts = {p.name for p in (out / "charts").glob("*.png")}
-    assert charts == {"lag_ecdf.png", "detection_outage.png"}
+    assert charts == {"detection_outage.png"}          # the lag chart was removed: it carried no information
     for c in charts:
         assert f"charts/{c}" in text
 

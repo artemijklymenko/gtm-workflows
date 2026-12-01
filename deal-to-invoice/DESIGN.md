@@ -241,3 +241,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 ### 2026-12-01: key and payload (after the independent review)
 
 - The key is still `deal:quote:period`. The stand-in compares a hash of the whole payload when a key repeats. A second quote for a deal and period that already has an item is stopped before it is queued and goes to the fix queue (`requote_after_invoice`). The deal is gated and built again just before each create call and a change since ready stops the send (`changed_after_ready`). The design depends on two API capabilities of the real finance system: a lookup of an invoice by idempotency key, and keys that stay valid for the whole retry window (up to 5.6 days with the config values). Both are open decisions in the README (11 and 12). Credit notes are still not built.
+
+### 2026-12-01: what the lag report can show (after the independent review)
+
+- Section 8 lists "Lag: closed-won to invoice issued, simulated pipeline against the baseline, split by ready at close and waited in the fix queue". That comparison carries no information: the ready group is zero by alignment of close times with the tick, the fix-queue group repeats the configured fix delays, and the baseline does not depend on readiness. The report now says so, drops the comparison and the chart, and keeps only the effect of faults on ready deals.

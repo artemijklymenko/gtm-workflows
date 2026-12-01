@@ -73,31 +73,43 @@ def readiness_md(scope, rd, cfg, cmp):
 
 def lag_md(lag, cfg):
     b = cfg["generator"]["baseline"]
+    small = cfg["report"]["small_sample_deals"]
+    g, rd, al = lag["groups"], lag["ready"], lag["aligned"]
+    names = {"ready": "Ready at close", "waited": "Waited in the fix queue", "all": "All deals with an accepted quote"}
     rows = []
-    names = {"ready": "Ready at close", "waited": "Waited in the fix queue", "all": "All deals in scope"}
-    for g in ("ready", "waited", "all"):
-        x = lag["groups"][g]
-        mark = " (small sample)" if x["small"] else ""
-        rows.append((names[g] + mark, x["deals"], f"{f2(x['baseline']['median'])} / {f2(x['baseline']['p90'])}",
-                     f"{f2(x['primary']['median'])} / {f2(x['primary']['p90'])}", f"{f2(x['nofault']['median'])} / {f2(x['nofault']['p90'])}",
-                     f"{f2(x['pooled']['median'])} / {f2(x['pooled']['p90'])}", x["not_issued"]))
+    for k in ("ready", "waited", "all"):
+        x = g[k]
+        rows.append((names[k] + (" (small sample)" if x["small"] else ""), x["deals"], f"{f2(x['primary']['median'])} / {f2(x['primary']['p90'])}",
+                     f"{f2(x['nofault']['median'])} / {f2(x['nofault']['p90'])}", f"{f2(x['pooled']['median'])} / {f2(x['pooled']['p90'])}", x["not_issued"]))
+    fa = cfg["gate"]["fix_delay_hours"]
     return "\n".join([
         "# Lag: closed-won to invoice issued", "", NOTE, "",
-        "Both sides are simulated. The manual baseline is an assumption typed into `config.yaml`: "
-        f"a log-normal lag with median {b['median_days']} days and sigma {b['sigma']}, floor {b['min_days']} day, and {int(b['tail_share'] * 100)}% of deals delayed "
-        f"a further {b['tail_extra_days'][0]} to {b['tail_extra_days'][1]} days. It was not measured. The pipeline side depends on the fix delays and fault rates in the same file. "
-        "The comparison shows the mechanism (what waits, and where). It is not a real-world result and it says nothing about time saved.", "",
-        "Lag is days from the close time to the moment finance stamped invoice 1. For the baseline it is the days from the close date to the date a person issued the invoice. "
-        "Median / 90th percentile (nearest rank), in days.", "",
-        table(["Group", "Deals", "Manual baseline", "Pipeline, default faults, one seed", "Pipeline, no faults", f"Pipeline, default faults, {lag['pooled_seeds']} seeds pooled", "Not issued by the end"], rows),
-        "", f"For deals ready at close the pipeline lag is minutes when finance is up, because a deal is picked up on the next {cfg['sim']['tick_minutes']}-minute tick: "
-        f"median {f1(lag['ready_minutes']['median'])} minutes in the one-seed default run. The longest is {f1(lag['ready_minutes']['max'])} minutes, "
-        "a deal that closed while a fault was active. The 0.00 days in the table is the minutes. The lag for the other group is the fix-queue wait, "
-        "which comes from the assumed fix delays.", "",
-        f"A group of fewer than {cfg['report']['small_sample_deals']} deals is marked small sample. The pooled column repeats the simulation over seeds 1 to {lag['pooled_seeds']}; "
-        "the baseline has one draw per deal and does not change with the seed.", "",
+        "## What this report can and cannot show", "",
+        "It cannot show that the pipeline is faster than a manual process, and it says nothing about time saved. Both sides are simulated, and almost every figure below is set by a typed-in assumption.", "",
+        f"- Ready at close: the lag is zero by construction. {al['on_tick']} of {al['deals']} close times fall exactly on the {cfg['sim']['tick_minutes']}-minute tick, because the generator draws the minutes from 0, 15, 30 and 45. "
+        f"The simulation runs the gate and the sender on every tick from midnight and takes no processing time. So a deal ready at close is gated and sent in the tick of its close. "
+        f"{rd['zero']} of {g['ready']['deals']} such deals have a lag of exactly 0 in the one-seed default run, and {rd['nofault_zero']} of {rd['nofault_ready']} with no faults. An earlier version of this report said the lag was bounded by waiting for the next tick. That was wrong: the wait is zero.",
+        f"- Waited in the fix queue: the lag is the fix delay. Each fix row draws its delay from the ranges in `config.yaml` (hours: finance ops {fa['finance_ops'][0]} to {fa['finance_ops'][1]}, "
+        f"sales ops {fa['sales_ops'][0]} to {fa['sales_ops'][1]}, account manager {fa['account_manager'][0]} to {fa['account_manager'][1]}), and the deal waits for its last row. "
+        "The median and the 90th percentile of this group repeat those ranges. They are not findings.",
+        f"- The baseline is generated on its own: a log-normal lag with median {b['median_days']} days and sigma {b['sigma']}, floor {b['min_days']} day, and {int(b['tail_share'] * 100)}% of deals delayed a further "
+        f"{b['tail_extra_days'][0]} to {b['tail_extra_days'][1]} days, drawn per deal without looking at readiness. Any difference between the baseline of two groups is chance. "
+        "It is therefore shown for all deals with an accepted quote only, and no group is compared with it.",
+        "- What the numbers can show is the effect of the injected faults on deals that are ready at close, the one lag that config does not fix. See below.", "",
+        "## Pipeline lag in days, median / 90th percentile (nearest rank)", "",
+        f"Lag is the time from the close time to the moment finance stamped invoice 1. A group of fewer than {small} deals is marked small sample: all three groups are. "
+        f"The pooled column repeats the default-fault simulation over seeds 1 to {lag['pooled_seeds']}. Deals with no accepted quote are never invoiced and are not in this table.", "",
+        table(["Group", "Deals", "Default faults, one seed", "No faults", f"Default faults, {lag['pooled_seeds']} seeds pooled", "Not issued by the end"], rows), "",
         "Deals not issued by the end are the deals whose invoices finance rejected. They sit in the dead-letter queue waiting for a person.", "",
-        "![Lag by group](charts/lag_ecdf.png)", ""])
+        "## What faults do to deals that are ready at close", "",
+        f"In the one-seed default run, {len(rd['delayed'])} of {g['ready']['deals']} ready deals were invoiced later than their close tick because a fault was active"
+        + (f" (delays in minutes: {', '.join(str(x) for x in rd['delayed'])})" if rd["delayed"] else "") + f", and {rd['not_issued']} was not issued (a finance rejection). "
+        f"Over {lag['pooled_seeds'] + 1} runs (the default seed and seeds 1 to {lag['pooled_seeds']}), {rd['pairs_delayed']} of {rd['pairs']} ready-deal runs were delayed and {rd['pairs_not_issued']} not issued. "
+        "This depends on the fault rates and windows in `config.yaml`, which are assumptions.", "",
+        "## The assumed manual baseline, all deals with an accepted quote", "",
+        table(["Deals", "Median / 90th percentile, days", "Origin"], [(g["all"]["deals"] if not g["all"]["small"] else f"{g['all']['deals']} (small sample)",
+                                                                     f"{f2(g['all']['baseline']['median'])} / {f2(g['all']['baseline']['p90'])}", "assumption in `config.yaml`, not measured")]),
+        "", "It is shown so that the assumption is visible. It is not set beside the pipeline figures above.", ""])
 
 
 def detection_md(cfg, det_outage, det_worker, alerts_all):
