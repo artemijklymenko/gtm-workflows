@@ -1,0 +1,71 @@
+# The test quotes that the seed step creates in the developer test account, and why each one is there.
+#
+# One entry per quote. The numbers of the policy-edge cases are NOT written here: the builder in seed_cases.py
+# reads them from policy/approval_policy.yaml. The ids are fixed text. A test checks that each id's number
+# (term months, Net days) still matches what the builder makes from the policy, so a policy change shows up.
+# A seeded quote is named "NB-TEST <id>". Do not rename an id after the quote exists in HubSpot: the quote would be
+# created a second time, because HubSpot records cannot be deleted by these scripts.
+
+cases:
+  # The nine reference quotes in examples/quotes.
+  - {id: ex01-auto-approved-standard, category: example, recipe: example, file: 01_auto_approved_standard.json, why: "Reference quote: small discount, nobody needs to approve"}
+  - {id: ex02-sales-manager-discount, category: example, recipe: example, file: 02_sales_manager_discount.json, why: "Reference quote: the discount needs a Sales Manager"}
+  - {id: ex03-vp-sales-36-month-term, category: example, recipe: example, file: 03_vp_sales_36_month_term.json, why: "Reference quote: a 36-month term needs a VP Sales"}
+  - {id: ex04-finance-net-45, category: example, recipe: example, file: 04_finance_net_45.json, why: "Reference quote: Net 45 needs Finance"}
+  - {id: ex05-finance-hidden-discount-and-credit, category: example, recipe: example, file: 05_finance_hidden_discount_and_credit.json, why: "Reference quote: a lowered price plus a recurring credit hide a discount"}
+  - {id: ex06-sales-manager-month-to-month, category: example, recipe: example, file: 06_sales_manager_month_to_month.json, why: "Reference quote: month-to-month with auto-renew"}
+  - {id: ex07-fix-quote-level-discount, category: example, recipe: example, file: 07_fix_and_resubmit_quote_level_discount.json, why: "Reference quote: quote-level discount and a line without a term go back to the rep"}
+  - {id: ex08-deal-desk-usd-mixed-terms, category: example, recipe: example, file: 08_deal_desk_usd_mixed_terms.json, why: "Reference quote: USD and two different terms go to deal desk"}
+  - {id: ex09-deal-desk-one-time-credit, category: example, recipe: example, file: 09_deal_desk_one_time_credit.json, why: "Reference quote: a one-time credit hides a discount"}
+
+  # Annual list value at the band limit and one cent over it, with a discount that needs a different approver in the two bands.
+  - {id: band-A-limit-at, category: discount_band_edge, recipe: band_edge, band: A, side: at, why: "Annual list equals the upper limit of band A, so band A applies"}
+  - {id: band-A-limit-over, category: discount_band_edge, recipe: band_edge, band: A, side: over, why: "One cent over the limit of band A, so band B applies"}
+  - {id: band-B-limit-at, category: discount_band_edge, recipe: band_edge, band: B, side: at, why: "Annual list equals the upper limit of band B, so band B applies"}
+  - {id: band-B-limit-over, category: discount_band_edge, recipe: band_edge, band: B, side: over, why: "One cent over the limit of band B, so band C applies"}
+
+  # In each band: the first tier limit and the last tier limit, each at the limit and 0.01 points over it.
+  - {id: tier-A-first-at, category: discount_tier_edge, recipe: tier_edge, band: A, boundary: first, side: at, why: "Band A, discount equals the limit of the no-approval tier"}
+  - {id: tier-A-first-over, category: discount_tier_edge, recipe: tier_edge, band: A, boundary: first, side: over, why: "Band A, discount 0.01 points over the no-approval tier"}
+  - {id: tier-A-last-at, category: discount_tier_edge, recipe: tier_edge, band: A, boundary: last, side: at, why: "Band A, discount equals the limit of the last approver tier"}
+  - {id: tier-A-last-over, category: discount_tier_edge, recipe: tier_edge, band: A, boundary: last, side: over, why: "Band A, discount 0.01 points over the last tier, so Finance"}
+  - {id: tier-B-first-at, category: discount_tier_edge, recipe: tier_edge, band: B, boundary: first, side: at, why: "Band B, discount equals the limit of the no-approval tier"}
+  - {id: tier-B-first-over, category: discount_tier_edge, recipe: tier_edge, band: B, boundary: first, side: over, why: "Band B, discount 0.01 points over the no-approval tier"}
+  - {id: tier-B-last-at, category: discount_tier_edge, recipe: tier_edge, band: B, boundary: last, side: at, why: "Band B, discount equals the limit of the last approver tier"}
+  - {id: tier-B-last-over, category: discount_tier_edge, recipe: tier_edge, band: B, boundary: last, side: over, why: "Band B, discount 0.01 points over the last tier, so Finance"}
+  - {id: tier-C-first-at, category: discount_tier_edge, recipe: tier_edge, band: C, boundary: first, side: at, why: "Band C, discount equals the limit of the no-approval tier"}
+  - {id: tier-C-first-over, category: discount_tier_edge, recipe: tier_edge, band: C, boundary: first, side: over, why: "Band C, discount 0.01 points over the no-approval tier"}
+  - {id: tier-C-last-at, category: discount_tier_edge, recipe: tier_edge, band: C, boundary: last, side: at, why: "Band C, discount equals the limit of the last approver tier"}
+  - {id: tier-C-last-over, category: discount_tier_edge, recipe: tier_edge, band: C, boundary: last, side: over, why: "Band C, discount 0.01 points over the last tier, so Finance"}
+
+  # Every edge of the term table: first and last month of each row (row = place in term_rules, from 0).
+  - {id: term-01m-autorenew, category: term_edge, recipe: term_edge, row: 0, edge: from, auto_renew: true, why: "First month of the month-to-month row, with auto-renew"}
+  - {id: term-01m-fixed, category: term_edge, recipe: term_edge, row: 0, edge: from, auto_renew: false, why: "One month without auto-renew fits no row, so deal desk"}
+  - {id: term-02m, category: term_edge, recipe: term_edge, row: 1, edge: from, why: "First month of the pilot row"}
+  - {id: term-11m, category: term_edge, recipe: term_edge, row: 1, edge: to, why: "Last month of the pilot row"}
+  - {id: term-12m, category: term_edge, recipe: term_edge, row: 2, edge: from, why: "The standard 12-month term"}
+  - {id: term-13m, category: term_edge, recipe: term_edge, row: 3, edge: from, why: "First month of the non-standard row after 12"}
+  - {id: term-23m, category: term_edge, recipe: term_edge, row: 3, edge: to, why: "Last month of the non-standard row before 24"}
+  - {id: term-24m, category: term_edge, recipe: term_edge, row: 4, edge: from, why: "The standard 24-month term"}
+  - {id: term-25m, category: term_edge, recipe: term_edge, row: 5, edge: from, why: "First month of the non-standard row after 24"}
+  - {id: term-35m, category: term_edge, recipe: term_edge, row: 5, edge: to, why: "Last month of the non-standard row before 36"}
+  - {id: term-36m, category: term_edge, recipe: term_edge, row: 6, edge: from, why: "The 36-month long price lock"}
+  - {id: term-37m, category: term_edge, recipe: term_edge, row: 7, edge: from, why: "First month over 36, so Finance"}
+
+  # The two payment limits and the first day over each.
+  - {id: net-30, category: payment_edge, recipe: payment_edge, limit: standard, side: at, why: "Net 30, the longest term that needs nobody"}
+  - {id: net-31, category: payment_edge, recipe: payment_edge, limit: standard, side: over, why: "Net 31, the first extended term, so Finance"}
+  - {id: net-60, category: payment_edge, recipe: payment_edge, limit: extended, side: at, why: "Net 60, the longest term that Finance can approve"}
+  - {id: net-61, category: payment_edge, recipe: payment_edge, limit: extended, side: over, why: "Net 61 is outside the policy, so deal desk"}
+
+  # Pre-checks that send a quote back to the rep.
+  - {id: fix-no-payment-terms, category: precheck_fix, recipe: precheck, check: no_payment_terms, why: "No payment terms on the quote"}
+  - {id: fix-line-without-term, category: precheck_fix, recipe: precheck, check: line_without_term, why: "A recurring line has no term"}
+
+  # Pre-checks that send a quote to deal desk. Currency and mixed terms sit together in example 08, a quote-level discount in example 07.
+  - {id: dd-no-recurring-lines, category: precheck_deal_desk, recipe: precheck, check: no_recurring_lines, why: "Only a one-time line, so there is no annual value"}
+  - {id: dd-no-list-price, category: precheck_deal_desk, recipe: precheck, check: no_list_price, why: "A recurring line without a list price"}
+  - {id: dd-credit-only-zero-list, category: precheck_deal_desk, recipe: precheck, check: credit_only, why: "Only a recurring credit, so the annual list value is zero"}
+
+  # The one-time credit that could hide a discount.
+  - {id: one-time-credit, category: one_time_credit, recipe: precheck, check: one_time_credit, why: "A one-time line with a negative price next to a full-price recurring line"}

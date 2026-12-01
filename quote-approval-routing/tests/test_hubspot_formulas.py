@@ -18,6 +18,7 @@ import render_formulas
 from formula_eval import simulate_quote
 from quote_grid import generate_quotes
 from quote_mapping import hubspot_to_quote, quote_to_hubspot, typed_values
+from seed_cases import representable      # one copy, shared with the seed step
 from routing import load_policy, route_quote
 
 
@@ -128,26 +129,6 @@ def test_billing_frequencies_come_from_the_yaml(policy, definitions):
 
 
 # --- 3. The formulas agree with the engine --------------------------------------------------
-
-def representable(quote):
-    """Only quotes whose values a HubSpot typed field could hold (no text in number fields, etc.)."""
-    def number(value):
-        return value is None or (isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value))
-    def text(value):
-        return value is None or isinstance(value, str)
-    if not isinstance(quote.get("line_items"), list) or not text(quote.get("currency")):
-        return False
-    if not all(number(quote.get(k)) for k in ("payment_terms_days", "quote_level_discount_pct")):
-        return False
-    for line in quote["line_items"]:
-        if not isinstance(line, dict) or not text(line.get("kind")) or not text(line.get("billing_frequency")):
-            return False
-        if not all(number(line.get(k)) for k in ("list_unit_price", "unit_price", "quantity", "line_discount_pct", "term_months")):
-            return False
-        if line.get("auto_renew") is not None and type(line["auto_renew"]) is not bool:
-            return False   # 1 == True in Python, but a checkbox holds only true or false
-    return True
-
 
 def hubspot_answer(definitions, quote):
     """Run the generated formulas on a quote, the way HubSpot would."""
