@@ -10,6 +10,7 @@ from pathlib import Path
 from .finance_errors import inject
 from .generate_inputs import ANSWER_FILE, write_csv
 from .reconcile import reconcile
+from .sender import PERSON
 from .simulate import deal_state, run_pipeline
 
 
@@ -74,7 +75,7 @@ def validate_recon(cfg, crm, inputs, store_factory, workdir, seeds, primary_seed
         for (kind, key), f in got.items():
             if (kind, key) in want:
                 continue
-            if kind == "missing" and f.queue_state == "dead_rejected":
+            if kind == "missing" and f.queue_state in PERSON:
                 known_rejected += 1
             else:
                 false_alarms.append((seed, kind, key))

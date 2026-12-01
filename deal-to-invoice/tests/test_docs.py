@@ -10,7 +10,8 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
     readme = (HERE / "README.md").read_text(encoding="utf-8")
     for key in ("closed-won deals in the window (all enter the pipeline)", "deals with an accepted quote", "deals with no accepted quote", "ready at close", "ready at close, percent of the window deals", "in the fix queue at close", "fix-queue rows",
                 "deal amount against quote total: differs by more than 1 EUR", "deal amount against quote total: differs by more than 10 percent",
-                "deal amount against quote annual recurring: differs by more than 1 EUR", "chaos runs", "chaos runs with invariants held",
+                "deal amount against quote annual recurring: differs by more than 1 EUR",
+                "longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)", "chaos runs", "chaos runs with invariants held",
                 "chaos duplicate deliveries that made an extra invoice, finance ignores keys", "chaos duplicates reported by reconciliation, finance ignores keys", "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
         assert str(s[key]) in readme, key
     for key in ("ready: baseline median days", "ready: pipeline median days (one seed)", "waited: baseline median days", "waited: pipeline median days (one seed)",

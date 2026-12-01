@@ -237,3 +237,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 ### 2026-12-01: gate hardening (after the independent review)
 
 - Added reasons: `no_accepted_quote` (first, and alone when it applies), `invalid_payment_terms`, `invalid_term` (whole number within bounds in config), `gate_error` and `build_failed` (an exception in the gate or the builder for one deal). The VAT ID is normalised (whitespace removed, upper-cased) before the format check and on the invoice. Each deal is gated and built on its own, so one deal's failure is a fix-queue row and not a stopped batch. The table in section 5.1 lists the eleven original checks.
+
+### 2026-12-01: key and payload (after the independent review)
+
+- The key is still `deal:quote:period`. The stand-in compares a hash of the whole payload when a key repeats. A second quote for a deal and period that already has an item is stopped before it is queued and goes to the fix queue (`requote_after_invoice`). The deal is gated and built again just before each create call and a change since ready stops the send (`changed_after_ready`). The design depends on two API capabilities of the real finance system: a lookup of an invoice by idempotency key, and keys that stay valid for the whole retry window (up to 5.6 days with the config values). Both are open decisions in the README (11 and 12). Credit notes are still not built.

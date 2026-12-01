@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from .finance_stub import Rejected, Timeout, Unavailable
 
 KILL_POINTS = ("before_call", "after_call", "after_write")
+PERSON = ("dead_rejected", "dead_changed")       # queue labels for items that wait for a person and are never redriven
 
 
 class ProcessKilled(BaseException):
@@ -64,6 +65,9 @@ class SendItem:
             setattr(item, t, _undt(d[t]))
         return item
 
+    def dead_label(self):
+        return "dead_rejected" if self.dead_reason.startswith("rejected") else "dead_changed" if self.dead_reason.startswith("changed") else "dead_retries_exhausted"
+
     def waiting(self):
         """Not yet in finance and not waiting for a person: pending, or dead and waiting for the daily redrive."""
         return self.state == "pending" or (self.state == "dead" and self.dead_reason == "retries_exhausted")
@@ -74,12 +78,14 @@ class Sender:
     the queue as it was. An item that was being sent when the process died (`attempting`) is treated as ambiguous: the first step for it is a lookup by key.
     `hook(point, item)` is called at the points in KILL_POINTS, for tests that model a dead process. Without `store_path` nothing is written (unit tests)."""
 
-    def __init__(self, finance, cfg, store_path=None, hook=None):
+    def __init__(self, finance, cfg, store_path=None, hook=None, guard=None):
         self.finance, self.cfg = finance, cfg["sender"]
         self.max_redrives = cfg["dlq"]["max_redrives"]
         self.items = {}
         self._open = {}               # items not yet sent and not waiting for a person: what step and the monitor look at
         self.hook = hook
+        self.guard = guard            # guard(item, now): None to go ahead, or a reason to stop the send because the deal changed since it was ready
+        self.slots = {}               # (deal, period) to the key that holds it
         self.db = None
         self.recovered = 0            # items found mid-send at start and turned into a lookup
         if store_path is not None:
@@ -101,6 +107,7 @@ class Sender:
                 self.recovered += 1
                 self._save(item)
             self.items[item.key] = item
+            self.slots[(item.deal_id, item.period_no)] = item.key
             if item.waiting():
                 self._open[item.key] = item
 
@@ -117,6 +124,11 @@ class Sender:
         if self.hook is not None:
             self.hook(point, item)
 
+    def slot_conflict(self, payload):
+        """The key of another item that already holds this deal and period (a different quote for the same period), or None."""
+        k = self.slots.get((payload["deal_id"], payload["period_no"]))
+        return k if k is not None and k != payload["idempotency_key"] else None
+
     def enqueue(self, payload, now):
         """One item per key. A second enqueue of the same key does nothing. With sender.lookup_before_first_send the first step is a lookup,
         so a queue that was lost while finance kept its invoices adopts them instead of sending them again."""
@@ -126,6 +138,7 @@ class Sender:
         item = SendItem(payload, now)
         item.ambiguous = bool(self.cfg.get("lookup_before_first_send", False))
         self.items[key] = self._open[key] = item
+        self.slots[(item.deal_id, item.period_no)] = key
         self._save(item)
         return True
 
@@ -178,6 +191,12 @@ class Sender:
                 self._done(item, found[0], now, "found_by_key")
                 return
             item.ambiguous = False        # confirmed: nothing was created
+        if self.guard is not None:        # re-validate the deal at send time: a change since it was ready stops the send
+            reason = self.guard(item, now)
+            if reason:
+                item.state, item.dead_reason, item.last_error = "dead", f"changed:{reason}", reason
+                self._save(item)
+                return
         item.attempting = True            # written before the call: if the process dies now, the restart does a lookup first
         self._save(item)
         self._kill("before_call", item)
@@ -230,14 +249,13 @@ class Sender:
 
     def queue_states(self):
         """Key to the named queue an unsent item sits in: pending, dead_retries_exhausted or dead_rejected. Sent items are left out."""
-        return {k: (("dead_rejected" if i.dead_reason.startswith("rejected") else "dead_retries_exhausted") if i.state == "dead" else i.state)
-                for k, i in self.items.items() if i.state != "sent"}
+        return {k: (i.dead_label() if i.state == "dead" else i.state) for k, i in self.items.items() if i.state != "sent"}
 
     def counts(self):
-        out = {"pending": 0, "sent": 0, "dead_retries_exhausted": 0, "dead_rejected": 0}
+        out = {"pending": 0, "sent": 0, "dead_retries_exhausted": 0, "dead_rejected": 0, "dead_changed": 0}
         for i in self.items.values():
             if i.state == "dead":
-                out["dead_rejected" if i.dead_reason.startswith("rejected") else "dead_retries_exhausted"] += 1
+                out[i.dead_label()] += 1
             else:
                 out[i.state] += 1
         return out

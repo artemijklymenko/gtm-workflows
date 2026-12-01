@@ -4,6 +4,7 @@
 2. Error rate: share of failed finance calls (timeouts, unavailable) in a window, with a minimum number of calls.
 3. Reconciliation gap: missing invoices at the last daily run, not counting rejected ones (a person owns those).
 """
+from .sender import PERSON
 
 
 class Monitor:
@@ -18,7 +19,7 @@ class Monitor:
         c = self.c
         age = sender.queue_age_minutes(now)
         rate, calls = sender.error_rate(now, c["error_window_minutes"])
-        gap = len([f for f in (last_recon or []) if f.kind == "missing" and f.queue_state != "dead_rejected"])
+        gap = len([f for f in (last_recon or []) if f.kind == "missing" and f.queue_state not in PERSON])
         fired = {"queue_age": age >= c["queue_age_minutes"],
                  "error_rate": calls >= c["error_min_calls"] and rate >= c["error_rate"],
                  "recon_gap": gap >= c["recon_gap_count"]}

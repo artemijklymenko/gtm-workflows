@@ -2,6 +2,7 @@
 
 Nothing sleeps. One tick is `sim.tick_minutes`. Everything the run reads comes from the CRM tables and inputs/. 
 """
+import json
 import random
 import tempfile
 from collections import Counter, defaultdict
@@ -11,7 +12,7 @@ from pathlib import Path
 
 from .builder import build_invoices, totals
 from .crm import load_crm, scope_deals
-from .finance_stub import FinanceStub, FinanceError
+from .finance_stub import FinanceStub, FinanceError, payload_hash
 from .gate import Failure, check_deal, warnings_for
 from .inputs import RecordStore, load_inputs
 from .money import D
@@ -35,6 +36,10 @@ class Result:
     pass
 
 
+class RequoteBlocked(Exception):
+    """A built invoice would take a deal and period that another quote's invoice already holds."""
+
+
 class KillPlan:
     """Kills the sender at the nth time it reaches a point (counted over the whole run, restarts included). plan: list of (point, n)."""
 
@@ -49,12 +54,14 @@ class KillPlan:
             raise ProcessKilled(point)
 
 
-def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=None, worker_down=(), name="run", honors=None, state_dir=None, kills=()):
+def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=None, worker_down=(), name="run", honors=None, state_dir=None, kills=(), events=()):
     """Run one simulation. `store_factory()` returns a fresh RecordStore. Returns a Result.
 
     The finance file and the send queue live in `state_dir`. Without it a new empty folder is made inside `workdir`, so a run never meets old state
     and nothing is deleted. Passing a `state_dir` that already holds state resumes it: that is how replay and restart are tested.
-    `kills` is a list of (point, n): the sender process is killed the nth time it reaches the point and restarted from the queue on disk."""
+    `kills` is a list of (point, n): the sender process is killed the nth time it reaches the point and restarted from the queue on disk.
+    `events` is a list of (time, deal_id, kind, fn): at that tick `fn(crm, store)` changes the CRM side. kind "edit" changes it silently (nothing is told);
+    kind "requote" also sends the deal through the gate again, as a new accepted quote would."""
     seed = cfg["seed"] if seed is None else seed
     faults = deepcopy(cfg["faults"]) if faults is None else faults
     tick = timedelta(minutes=cfg["sim"]["tick_minutes"])
@@ -65,8 +72,10 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
     finance = FinanceStub(state / "finance.json", cfg, faults, seed, honors)
     plan = KillPlan(kills)
     queue_path = state / "queue.sqlite"
-    sender, monitor = Sender(finance, cfg, queue_path, hook=plan), Monitor(cfg)
+    sender, monitor = Sender(finance, cfg, queue_path, hook=plan, guard=lambda item, now: guard(item, now)), Monitor(cfg)
     restarts = 0
+    pending_events = sorted(events, key=lambda e: e[0])
+    guard_cache = {}
     ids = sorted(scope_deals(crm, cfg), key=lambda d: (inputs.close_times[d], d))
     recs = {d: DealRec(d, inputs.close_times[d]) for d in ids}
     t = (min(r.closed_at for r in recs.values()) - timedelta(days=cfg["sim"]["lead_days"])).replace(hour=0, minute=0)
@@ -82,6 +91,9 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
 
     def make_ready(rec, now):
         invs = build_invoices(rec.deal_id, crm, store, cfg, datetime.fromisoformat(crm.deals[rec.deal_id]["close_date"]).date())
+        held = [sender.slot_conflict(i) for i in invs if sender.slot_conflict(i)]
+        if held:
+            raise RequoteBlocked(f"{invs[0]['quote_id']} would take periods already held by {held[0]}")
         rec.ready_at = now                       # only after the build worked: a failed build leaves the deal where it was
         rec.keys = [i["idempotency_key"] for i in invs]
         expected.update(expected_from_invoices(invs, now))
@@ -101,9 +113,42 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
         try:
             rec.warnings = warnings_for(rec.deal_id, crm, store, cfg)
             make_ready(rec, now)
+        except RequoteBlocked as e:
+            return [Failure(rec.deal_id, "requote_after_invoice", roles["requote_after_invoice"], str(e))]
         except Exception as e:
             return [Failure(rec.deal_id, "build_failed", roles["build_failed"], f"{type(e).__name__}: {e}")]
         return []
+
+    def fingerprint(deal_id):
+        q = crm.quote_by_deal.get(deal_id)
+        qid = q["quote_id"] if q else ""
+        return json.dumps([store.billing(crm.customer_id(deal_id)), store.quote(qid), store.lines(qid), crm.deals[deal_id]["amount_eur"], qid], sort_keys=True, default=str)
+
+    def guard(item, now):
+        """Before a create call: is the deal still what it was when it became ready? Returns a reason to stop, or None."""
+        fp = fingerprint(item.deal_id)
+        hit = guard_cache.get(item.deal_id)
+        if hit is None or hit[0] != fp:
+            try:
+                failures = check_deal(item.deal_id, crm, store, cfg)
+                if failures:
+                    result = ("gate:" + "+".join(sorted(f.reason for f in failures)), {})
+                else:
+                    invs = build_invoices(item.deal_id, crm, store, cfg, datetime.fromisoformat(crm.deals[item.deal_id]["close_date"]).date())
+                    result = (None, {i["idempotency_key"]: payload_hash(i) for i in invs})
+            except Exception as e:
+                result = (f"error:{type(e).__name__}", {})
+            hit = guard_cache[item.deal_id] = (fp, result)
+        reason, hashes = hit[1]
+        if reason is None and item.key not in hashes:
+            reason = "quote_changed"
+        elif reason is None and hashes[item.key] != payload_hash(item.payload):
+            reason = "payload_changed"
+        if reason:
+            rec = recs[item.deal_id]
+            if not any(r["reason"] == "changed_after_ready" for r in rec.fix_rows):
+                open_rows(rec, [Failure(item.deal_id, "changed_after_ready", cfg["gate"]["owner_roles"]["changed_after_ready"], f"{reason} (first seen on {item.key})")], now)
+        return reason
 
     def open_rows(rec, failures, now):
         for f in failures:
@@ -116,6 +161,14 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
             fix_rows.append(row)
 
     while t <= t_end:
+        # 0. changes on the CRM side that the test scenario schedules
+        while pending_events and pending_events[0][0] <= t:
+            _, ev_deal, ev_kind, ev_fn = pending_events.pop(0)
+            ev_fn(crm, store)
+            if ev_kind == "requote":
+                failures = run_gate(recs[ev_deal], t)
+                if failures:
+                    open_rows(recs[ev_deal], failures, t)
         # 1. deals that closed since the last tick enter the gate
         while waiting_close and recs[waiting_close[0]].closed_at <= t:
             rec = recs[waiting_close.pop(0)]
@@ -146,7 +199,7 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
                 except ProcessKilled:
                     old, log = sender, sender.call_log
                     old.close()
-                    sender = Sender(finance, cfg, queue_path, hook=plan)      # a new process reads the queue from disk
+                    sender = Sender(finance, cfg, queue_path, hook=plan, guard=guard)      # a new process reads the queue from disk
                     sender.call_log, sender._call_times = log, [x for x, _ in log]
                     sender.stats = old.stats
                     sender.recovered += old.recovered

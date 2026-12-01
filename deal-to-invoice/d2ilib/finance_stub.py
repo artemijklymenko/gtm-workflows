@@ -4,6 +4,7 @@ A small file-backed store with an API-like interface (create invoice, get invoic
 config and a seed: timeouts, a success whose response is lost, duplicate delivery, rejected payloads with a reason, an outage window
 and a slow period. All faults are decided from the seed and the call number, so a run repeats exactly.
 """
+import hashlib
 import json
 import os
 import random
@@ -27,6 +28,11 @@ class Rejected(FinanceError):
     def __init__(self, reason):
         super().__init__(reason)
         self.reason = reason
+
+
+def payload_hash(payload):
+    """Hash of the whole payload, as sent. A key reused with a payload that differs in any field is a different request."""
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
 def _in(window, now):
@@ -116,8 +122,7 @@ class FinanceStub:
     def _create_once(self, payload, key, now, via="request"):
         known = self._find(key)
         if known and self.honors:
-            same = {k: known[0].get(k) for k in ("deal_id", "customer_id", "net", "gross", "period_no")} == {k: payload.get(k) for k in ("deal_id", "customer_id", "net", "gross", "period_no")}
-            if not same:
+            if known[0].get("payload_hash") != payload_hash(payload):
                 self.stats["rejected"] += 1
                 raise Rejected("idempotency_key_reused_with_different_payload")
             self.stats["replayed"] += 1
@@ -128,7 +133,7 @@ class FinanceStub:
         created = now + timedelta(minutes=slow["latency_minutes"]) if _in(slow, now) else now
         inv_date = payload["invoice_date"] or created.date().isoformat()
         inv = dict(payload)
-        inv.update({"invoice_id": f"FIN-{n:06d}", "invoice_number": f"INV-{n:06d}", "invoice_date": inv_date, "created_at": created.isoformat(),
+        inv.update({"payload_hash": payload_hash(payload), "invoice_id": f"FIN-{n:06d}", "invoice_number": f"INV-{n:06d}", "invoice_date": inv_date, "created_at": created.isoformat(),
                     "due_date": (date.fromisoformat(inv_date) + timedelta(days=int(payload["payment_terms_days"]))).isoformat(),
                     "status": "issued" if inv_date <= created.date().isoformat() else "scheduled"})
         self.state["invoices"].append(inv)

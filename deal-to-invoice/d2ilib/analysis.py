@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 from .config import FAULT_NAMES, fault_profile
 from .money import D
 from .reconcile import reconcile
+from .sender import PERSON
 from .simulate import check_invariants, deal_state, issued_at, run_pipeline
 
 SIGNALS = ("queue_age", "error_rate", "recon_gap")
@@ -72,7 +73,7 @@ def detection(res, start, end):
     alerts = {s: res.monitor.first_after(s, start) for s in SIGNALS}
     recon_first = None
     for t, findings in res.recon_runs:
-        if t >= start and any(f.kind == "missing" and f.queue_state != "dead_rejected" and res.expected[f.key]["ready_at"] >= start for f in findings):
+        if t >= start and any(f.kind == "missing" and f.queue_state not in PERSON and res.expected[f.key]["ready_at"] >= start for f in findings):
             recon_first = t
             break
     mon_first = min([t for t in alerts.values() if t], default=None)
@@ -171,6 +172,14 @@ def chaos_matrix(cfg, crm, inputs, store_factory, workdir, honors=True):
     return out
 
 
+def retry_window_days(cfg):
+    """Longest time from the first send attempt to the last attempt the sender can still make for one item: the first budget, the wait to the first
+    daily redrive (at most a day), the remaining redrives one day apart, and the last budget. An upper bound from config, not a measurement."""
+    c = cfg["sender"]
+    budget = sum(min(c["backoff_cap_minutes"], c["backoff_base_minutes"] * c["backoff_factor"] ** (a - 1)) for a in range(1, c["max_attempts"]))
+    return (2 * budget + 1440 * cfg["dlq"]["max_redrives"]) / 1440
+
+
 def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp):
     """The numbers the README quotes."""
     from collections import OrderedDict
@@ -210,6 +219,7 @@ def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary
         s[f"chaos sender-caused duplicates, {label}"] = sum(a["sender_dups"] for a in m)
         s[f"chaos duplicate deliveries that made an extra invoice, {label}"] = sum(a["delivery_extras"] for a in m)
         s[f"chaos duplicates reported by reconciliation, {label}"] = sum(a["recon_dups"] for a in m)
+    s["longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)"] = f"{retry_window_days(cfg):.1f}"
     s["chaos runs"] = sum(a["runs"] for m in matrix.values() for a in m)
     s["chaos runs with invariants held"] = sum(a["held"] for m in matrix.values() for a in m)
     s["outage: monitor first alert, hours after first affected invoice ready"] = f1(det_o["monitor_from_ready_h"])
