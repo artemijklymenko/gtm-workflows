@@ -46,3 +46,25 @@ Verify first: item 1 below. It decides whether the fail-closed behaviour holds a
 2. The API grammar accepts `round_nearest(x, 2)`, `round_down(x, 0)` and `is_present(x)`. If not, rounding needs another form.
 3. Quotes and line items accept calculation properties.
 4. HubSpot's `round_nearest` rounds halves up. HubSpot works in floating point, so an exact half such as 10.005 may land on either side. The Python engine uses exact decimals.
+
+## Probe plan, 2026-12-01 (written before step 2 runs)
+
+What discover showed first (read from the sandbox, files in `discovery/`):
+
+- The account is `DEVELOPER_TEST`, portal 000000000, data hosting eu1. The API does not report hubs or tiers. The only reply of that kind is `accountType`.
+- Quotes have 209 properties and line items have 140. Neither has custom properties. Neither has an `nb_` property or a `nb_approval` group.
+- HubSpot's own calculated properties exist on both objects (11 on quotes, 32 on line items). Their `calculationFormula` text shows grammar that the API itself uses: `if ... then ... elseif ... else ... endif`, `round_nearest(x, n)`, `round_up`, `is_present`, `min`, `equals`, `string(x)`, `bool(x)`. `round_down` and `max` are not used by any built-in formula.
+- Built-in rollups report `fieldType: calculation_rollup`. Their definitions show no rollup settings (no source object, no aggregation), so the create shape cannot be read from the API.
+- Standard properties used by the mapping all exist: `hs_title`, `hs_currency` on quotes; `name`, `price`, `quantity`, `hs_discount_percentage`, `recurringbillingfrequency` on line items.
+- The account has no quotes, line items, deals or products.
+
+What the probe will create (all names start with `nb_probe_`, all in group `nb_approval`):
+
+- The group `nb_approval` on quotes and on line items.
+- Line items: three inputs (number, checkbox, select) and about 15 calculated properties, each testing one construct from the real formulas: arithmetic, `if`/`elseif`/`else`/`endif`, `round_nearest`, `round_down`, `is_present`, `bool()`, `string()` with `=`, a calculation that reads another calculation, a native property reference, and four blank-input cases.
+- Quotes: one number input and about 6 calculated properties (arithmetic, blank conditions, nested `if`, rounding).
+- Rollups: up to three create attempts with different request shapes. Only the error texts are kept if all fail. No other route is tried.
+- Records: two NB-TEST quotes and two NB-TEST line items (one blank input, one set), to read back how a blank input behaves in a condition. This is assumption 1 below.
+- At the end every `nb_probe_*` property that the run created is archived. NB-TEST probe records stay and are counted in the report.
+
+Why: 56 properties are about to be created. A grammar or shape error found now costs one probe, not a half-built schema.

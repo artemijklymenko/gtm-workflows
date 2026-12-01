@@ -59,6 +59,25 @@ class HubSpot:
             raise HubSpotError(f"{method} {path} -> {reply.status_code}: {str(data)[:800]}")
         return data
 
+    def attempt(self, method, path, body=None, params=None):
+        """One call, no retry on 4xx, no raise. Returns (status code, parsed JSON or None).
+
+        Used by the probe and create steps to record exact error texts. Writes still need the account check.
+        """
+        if method != "GET" and not self.verified:
+            raise Abort("Refusing to write before the account check has passed", EXIT_WRONG_ACCOUNT)
+        for attempt in range(1, 5):
+            reply = self._session.request(method, API_BASE + path, params=params, json=body, timeout=60)
+            if reply.status_code in (429, 500, 502, 503, 504) and attempt < 4:
+                time.sleep(min(10, 2 * attempt))
+                continue
+            break
+        try:
+            data = reply.json() if reply.content else None
+        except ValueError:
+            data = {"non_json_body": reply.text[:300]}
+        return reply.status_code, data
+
     def get(self, path, **kwargs):
         return self.request("GET", path, **kwargs)
 

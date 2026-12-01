@@ -48,3 +48,14 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - Failure: the commit-back step printed `No result files to commit`, so the discovery files never reached the branch. Cause: `git add` was given three paths, two of which (`results`, `state`) did not exist yet. Git then adds nothing and fails, and `2>/dev/null || true` hid the error. This is a bug in `hubspot-sandbox.yml` from the earlier build, never exercised before because no step had written files.
 - Fix: the workflow now adds each of the three directories separately and only if it exists. The workflow file is outside `hubspot/**`, so the fix alone does not trigger a run. A small change in `hubspot/` re-triggers discover.
 - Next: re-run discover, read the files.
+
+## Step 1: discover (second run)
+
+- Run 46661825118: SUCCESS, and this time the commit-back step pushed the files. Read from `discovery/`:
+  - Account: `accountType: DEVELOPER_TEST`, portal 000000000, hosting eu1, company currency USD. The API returns no hub or tier fields. Tier hint endpoints: `/crm/v3/schemas` 200, `/automation/v4/flows` 200, `/crm/v3/pipelines/quotes` 400, `/business-units/v3/business-units/user/0` 403.
+  - The account holds 0 quotes, 0 line items, 0 deals, 0 products.
+  - Quotes: 209 properties, 11 calculated, 0 custom, 6 groups. Line items: 140 properties, 32 calculated, 0 custom, 8 groups. No `nb_` property and no `nb_approval` group on either.
+  - Existing calculated properties are HubSpot's own. Their `calculationFormula` text uses `if ... then ... elseif ... else ... endif`, `round_nearest(x, n)`, `round_up`, `is_present`, `min`, `equals`, `string()` and `bool()`. No built-in formula uses `round_down` or `max`.
+  - Fields on a calculated definition: `fieldType: calculation_equation`, `calculated: true`, `calculationFormula`, `type`, `groupName`. Built-in rollups have `fieldType: calculation_rollup` and `calculated: false`, with no rollup settings in the reply.
+  - All 7 standard properties that the mapping uses exist.
+- Next: step 2, probe. Plan is in NOTES.md ("Probe plan, 2026-12-01").
