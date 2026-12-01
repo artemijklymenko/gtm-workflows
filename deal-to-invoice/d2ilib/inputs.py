@@ -56,6 +56,8 @@ class RecordStore:
     def fix(self, deal_id, reason):
         """Apply the corrections that belong to this reason for this deal. Returns how many fields changed."""
         wanted = set(self.cfg["gate"]["fix_fields"].get(reason, []))
+        if not wanted or deal_id not in self.crm.quote_by_deal:
+            return 0
         quote_id = self.crm.quote_by_deal[deal_id]["quote_id"]
         customer_id = self.crm.customer_id(deal_id)
         n = 0

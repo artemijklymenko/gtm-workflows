@@ -48,7 +48,9 @@ def test_reports_say_it_is_synthetic(built):
 
 def test_headline_numbers_are_pinned(built):
     _, s, _ = built
-    assert s["deals in scope (accepted quote)"] == 35 and s["ready at close"] == 13 and s["in the fix queue at close"] == 22
+    assert s["closed-won deals in the window (all enter the pipeline)"] == 126 and s["deals with an accepted quote"] == 35 and s["deals with no accepted quote"] == 91
+    assert s["ready at close"] == 13 and s["in the fix queue at close"] == 113 and s["fix-queue rows, no_accepted_quote"] == 91
+    assert s["deal amount against quote total: differs by more than 1 EUR"] == 27 and s["deal amount against quote total: differs by more than 10 percent"] == 21
     assert s["chaos runs"] == 84 and s["chaos runs with invariants held"] == 84
     assert s["gate: missed"] == 0 and s["gate: false alarms"] == 0
     assert s["reconciliation: missed"] == 0 and s["reconciliation: false alarms"] == 0

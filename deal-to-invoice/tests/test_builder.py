@@ -6,7 +6,7 @@ import pytest
 import oracle
 from d2ilib.builder import add_months, build_invoices, make_periods, totals, vat_for
 from d2ilib.config import load_config
-from d2ilib.crm import load_crm, scope_deals
+from d2ilib.crm import invoiceable_deals, load_crm
 from d2ilib.gate import check_deal
 from d2ilib.inputs import RecordStore, load_inputs
 from d2ilib.money import D
@@ -178,7 +178,7 @@ def test_builder_matches_oracle_on_every_ready_deal_in_the_shared_data():
     crm, inp = load_crm(cfg), load_inputs(cfg)
     store = RecordStore(crm, inp, cfg)
     checked = 0
-    for did in scope_deals(crm, cfg):
+    for did in invoiceable_deals(crm, cfg):
         for reason in {f.reason for f in check_deal(did, crm, store, cfg)}:
             store.fix(did, reason)         # corrected records, as after the fix queue
         assert check_deal(did, crm, store, cfg) == []

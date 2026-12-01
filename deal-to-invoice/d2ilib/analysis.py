@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 
 from .config import FAULT_NAMES, fault_profile
+from .money import D
 from .reconcile import reconcile
 from .simulate import check_invariants, deal_state, issued_at, run_pipeline
 
@@ -23,10 +24,17 @@ def stats(values):
     return {"n": len(v), "median": pct(v, 50), "mean": sum(v) / len(v), "p90": pct(v, 90), "max": v[-1], "min": v[0]}
 
 
+def has_quote(rec):
+    return "no_accepted_quote" not in rec.reasons_at_close
+
+
 def lag_rows(res):
-    """One row per deal: group (ready_at_close or waited), lag in days from close to invoice 1 created in finance (None if not issued)."""
+    """One row per deal with an accepted quote: group (ready_at_close or waited), lag in days from close to invoice 1 created in finance (None if not issued).
+    Deals without an accepted quote can never be invoiced and are not part of any lag figure."""
     rows = []
     for d, rec in sorted(res.recs.items()):
+        if not has_quote(rec):
+            continue
         at = issued_at(res, d)
         rows.append({"deal_id": d, "group": "ready" if rec.ready_at_close else "waited", "reasons": rec.reasons_at_close,
                      "lag_days": (at - rec.closed_at).total_seconds() / 86400 if at else None, "state": deal_state(res, d)})
@@ -92,11 +100,42 @@ def readiness(res):
     by_reason = Counter(r["reason"] for r in rows)
     by_owner = Counter(r["owner_role"] for r in rows)
     waits = [(r["resolved_at"] - r["opened_at"]).total_seconds() / 3600 for r in rows if r["resolved_at"]]
-    deal_waits = [(rec.ready_at - rec.closed_at).total_seconds() / 3600 for rec in recs.values() if not rec.ready_at_close and rec.ready_at]
-    return {"deals": len(recs), "ready_at_close": sum(r.ready_at_close for r in recs.values()), "fix_deals": sum(not r.ready_at_close for r in recs.values()),
-            "rows": len(rows), "by_reason": dict(sorted(by_reason.items(), key=lambda x: (-x[1], x[0]))), "by_owner": dict(sorted(by_owner.items())),
+    quoted = {d: r for d, r in recs.items() if has_quote(r)}
+    deal_waits = [(rec.ready_at - rec.closed_at).total_seconds() / 3600 for rec in quoted.values() if not rec.ready_at_close and rec.ready_at]
+    ready = sum(r.ready_at_close for r in recs.values())
+    return {"deals": len(recs), "ready_at_close": ready, "ready_share_pct": 100 * ready / len(recs) if recs else 0.0,
+            "fix_deals": sum(not r.ready_at_close for r in recs.values()),
+            "no_quote_deals": len(recs) - len(quoted), "quoted_deals": len(quoted),
+            "quoted_ready": sum(r.ready_at_close for r in quoted.values()), "quoted_fix": sum(not r.ready_at_close for r in quoted.values()),
+            "rows": len(rows), "quoted_rows": sum(1 for r in rows if r["reason"] != "no_accepted_quote"),
+            "by_reason": dict(sorted(by_reason.items(), key=lambda x: (-x[1], x[0]))), "by_owner": dict(sorted(by_owner.items())),
             "row_wait_h": stats(waits), "deal_wait_h": stats(deal_waits),
-            "reasons_per_deal": dict(sorted(Counter(len(r.reasons_at_close) for r in recs.values()).items()))}
+            "reasons_per_deal": dict(sorted(Counter(len(r.reasons_at_close) for r in recs.values()).items())),
+            "warned_deals": sum(1 for r in recs.values() if r.warnings), "warnings": sorted((d, w[0], w[1]) for d, r in recs.items() for w in r.warnings)}
+
+
+def amount_comparison(crm, cfg, deal_ids):
+    """The deal amount against the quote values, on the raw shared data, for deals with an accepted quote.
+
+    `amount_eur` is an annual recurring value (data/README.md). The quote total adds the term and the one-time lines, so it is expected to differ.
+    Counts are given for the quote total (the comparison the review made) and for the quote's annual recurring value (the one the data ties to the deal)."""
+    c = cfg["report"]
+    ab, pc, tol = D(str(c["compare_abs_eur"])), D(str(c["compare_pct"])), D(str(cfg["gate"]["deal_amount_check"]["tolerance_pct"]))
+    out = {"deals": len(deal_ids), "total_gt_abs": 0, "total_gt_pct": 0, "annual_gt_abs": 0, "annual_gt_pct": 0, "annual_gt_tol": 0,
+           "term_not_12": 0, "with_one_time": 0, "worst_total": None}
+    for d in deal_ids:
+        q, amount = crm.quote_by_deal[d], D(crm.deals[d]["amount_eur"])
+        total, annual = D(q["total_contract_value_eur"]), D(q["net_annual_recurring_eur"])
+        out["total_gt_abs"] += abs(total - amount) > ab
+        out["total_gt_pct"] += abs(total - amount) > amount * pc / 100
+        out["annual_gt_abs"] += abs(annual - amount) > ab
+        out["annual_gt_pct"] += abs(annual - amount) > amount * pc / 100
+        out["annual_gt_tol"] += abs(annual - amount) > amount * tol / 100
+        out["term_not_12"] += q["term_months"] != "12"
+        out["with_one_time"] += D(q["one_time_total_eur"]) > 0
+        if out["worst_total"] is None or abs(total - amount) > out["worst_total"][0]:
+            out["worst_total"] = (abs(total - amount), d, amount, total, q["term_months"])
+    return out
 
 
 def chaos_matrix(cfg, crm, inputs, store_factory, workdir, honors=True):
@@ -132,15 +171,27 @@ def chaos_matrix(cfg, crm, inputs, store_factory, workdir, honors=True):
     return out
 
 
-def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary):
+def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp):
     """The numbers the README quotes."""
     from collections import OrderedDict
     s = OrderedDict()
     s["closed-won deals in the shared data"] = scope["won_all"]
-    s["deals in scope (accepted quote)"] = scope["in_scope"]
+    s["closed-won deals in the window (all enter the pipeline)"] = scope["won_in_window"]
+    s["deals with an accepted quote"] = scope["with_accepted_quote"]
+    s["deals with no accepted quote"] = rd["no_quote_deals"]
     s["ready at close"] = rd["ready_at_close"]
+    s["ready at close, percent of the window deals"] = f1(rd["ready_share_pct"])
     s["in the fix queue at close"] = rd["fix_deals"]
+    s["in the fix queue at close, with an accepted quote"] = rd["quoted_fix"]
     s["fix-queue rows"] = rd["rows"]
+    s["fix-queue rows, deals with an accepted quote"] = rd["quoted_rows"]
+    s["deal amount against quote: deals compared"] = cmp["deals"]
+    s["deal amount against quote total: differs by more than 1 EUR"] = cmp["total_gt_abs"]
+    s["deal amount against quote total: differs by more than 10 percent"] = cmp["total_gt_pct"]
+    s["deal amount against quote annual recurring: differs by more than 1 EUR"] = cmp["annual_gt_abs"]
+    s["deal amount against quote annual recurring: differs by more than 10 percent"] = cmp["annual_gt_pct"]
+    s["deal amount against quote annual recurring: above the check tolerance"] = cmp["annual_gt_tol"]
+    s["deal amount check warnings at ready"] = rd["warned_deals"]
     for r, n in rd["by_reason"].items():
         s[f"fix-queue rows, {r}"] = n
     g = lag["groups"]

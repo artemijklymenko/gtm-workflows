@@ -10,15 +10,15 @@ Invariants: every deal is in one named place; every invoiced deal has each key o
 
 | Fault | Runs | Invariants held | Violations | Invoices created (min to max) | Timeouts, not created | Lost responses | Recovered by key lookup | Duplicate deliveries | Extra invoices the sender caused | Extra invoices from duplicate delivery | Extra invoices reconciliation reported | Rejected | Calls refused (outage) | Calls in slow period | Times an item was dead-lettered |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| timeout | 6 | 6 of 6 | 0 | 91 to 91 | 1519 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
-| lost_response | 6 | 6 of 6 | 0 | 91 to 91 | 0 | 120 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| duplicate_delivery | 6 | 6 of 6 | 0 | 91 to 91 | 0 | 0 | 0 | 113 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| timeout | 6 | 6 of 6 | 0 | 91 to 91 | 1612 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
+| lost_response | 6 | 6 of 6 | 0 | 91 to 91 | 0 | 107 | 107 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| duplicate_delivery | 6 | 6 of 6 | 0 | 91 to 91 | 0 | 0 | 0 | 114 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | reject | 6 | 6 of 6 | 0 | 65 to 87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 81 | 0 | 0 | 0 |
 | outage | 6 | 6 of 6 | 0 | 91 to 91 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2850 | 0 | 234 |
-| slow | 6 | 6 of 6 | 0 | 91 to 91 | 155 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 289 | 2 |
-| all faults together | 6 | 6 of 6 | 0 | 65 to 87 | 1670 | 96 | 96 | 96 | 0 | 0 | 0 | 81 | 2850 | 291 | 250 |
+| slow | 6 | 6 of 6 | 0 | 91 to 91 | 175 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 305 | 5 |
+| all faults together | 6 | 6 of 6 | 0 | 65 to 87 | 1807 | 98 | 98 | 99 | 0 | 0 | 0 | 81 | 2850 | 379 | 255 |
 
-Final deal states summed over all runs: invoiced 1412, fix_queue 0, send_queue 0, dead_letter 58.
+Final deal states summed over all runs: invoiced 1412, fix_queue 3822, send_queue 0, dead_letter 58.
 
 ## Finance ignores idempotency keys
 
@@ -26,15 +26,15 @@ Invariants: the sender created no key twice (so a lost response never makes a du
 
 | Fault | Runs | Invariants held | Violations | Invoices created (min to max) | Timeouts, not created | Lost responses | Recovered by key lookup | Duplicate deliveries | Extra invoices the sender caused | Extra invoices from duplicate delivery | Extra invoices reconciliation reported | Rejected | Calls refused (outage) | Calls in slow period | Times an item was dead-lettered |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| timeout | 6 | 6 of 6 | 0 | 91 to 91 | 1519 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
-| lost_response | 6 | 6 of 6 | 0 | 91 to 91 | 0 | 120 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| duplicate_delivery | 6 | 6 of 6 | 0 | 104 to 117 | 0 | 0 | 0 | 113 | 0 | 113 | 113 | 0 | 0 | 0 | 0 |
+| timeout | 6 | 6 of 6 | 0 | 91 to 91 | 1612 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
+| lost_response | 6 | 6 of 6 | 0 | 91 to 91 | 0 | 107 | 107 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| duplicate_delivery | 6 | 6 of 6 | 0 | 104 to 119 | 0 | 0 | 0 | 114 | 0 | 114 | 114 | 0 | 0 | 0 | 0 |
 | reject | 6 | 6 of 6 | 0 | 65 to 87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 81 | 0 | 0 | 0 |
 | outage | 6 | 6 of 6 | 0 | 91 to 91 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2850 | 0 | 234 |
-| slow | 6 | 6 of 6 | 0 | 91 to 91 | 155 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 289 | 2 |
-| all faults together | 6 | 6 of 6 | 0 | 81 to 107 | 1670 | 96 | 96 | 96 | 0 | 96 | 96 | 81 | 2850 | 291 | 250 |
+| slow | 6 | 6 of 6 | 0 | 91 to 91 | 175 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 305 | 5 |
+| all faults together | 6 | 6 of 6 | 0 | 81 to 100 | 1807 | 98 | 98 | 99 | 0 | 99 | 99 | 81 | 2850 | 379 | 255 |
 
-Final deal states summed over all runs: invoiced 1412, fix_queue 0, send_queue 0, dead_letter 58.
+Final deal states summed over all runs: invoiced 1412, fix_queue 3822, send_queue 0, dead_letter 58.
 
 Dead-letter deals are the ones finance rejected. They wait for a person and are not redriven. Every fault in a row fired at least once in every run of that row.
 

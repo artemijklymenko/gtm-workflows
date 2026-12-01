@@ -6,6 +6,7 @@ import re
 from collections import namedtuple
 from decimal import Decimal, InvalidOperation
 
+from .crm import accepted_quote
 from .money import D
 
 Failure = namedtuple("Failure", "deal_id reason owner_role detail")
@@ -100,7 +101,47 @@ def check_data(deal_id, country, billing, quote, lines, cfg):
     return out
 
 
+def quote_annual_recurring(quote, lines):
+    """Annual recurring value of the quote after the quote-level discount, from the lines."""
+    keep = 1 - D(quote["quote_level_discount_pct"] or "0") / 100
+    return sum((D(ln["line_value_eur"]) * keep for ln in lines if ln["kind"] == "recurring"), Decimal(0))
+
+
+def deal_amount_difference(deal, quote, lines, cfg):
+    """Detail text when the deal amount differs from the quote's annual recurring value by more than the tolerance, else None.
+
+    The deal amount is an annual recurring value (data/README.md). The quote total also holds the term and the one-time lines, so it is not compared."""
+    tol = D(str(cfg["gate"]["deal_amount_check"]["tolerance_pct"]))
+    amount, annual = _num(deal["amount_eur"]), quote_annual_recurring(quote, lines)
+    if amount is None or amount <= 0:
+        return f"deal amount unreadable ({deal['amount_eur']!r})"
+    pct = abs(annual - amount) / amount * 100
+    if pct > tol:
+        return f"deal amount {amount}, quote annual recurring {annual.quantize(D('0.01'))}, difference {pct.quantize(D('0.01'))} percent"
+    return None
+
+
 def check_deal(deal_id, crm, store, cfg):
-    quote_id = crm.quote_by_deal[deal_id]["quote_id"]
-    return check_data(deal_id, crm.country(deal_id), store.billing(crm.customer_id(deal_id)), store.quote(quote_id),
-                      store.lines(quote_id), cfg)
+    q = accepted_quote(crm, deal_id, cfg)
+    roles = cfg["gate"]["owner_roles"]
+    if q is None:
+        found = crm.quote_by_deal.get(deal_id)
+        detail = "no quote for the deal" if found is None else f"quote {found['quote_id']} is {found['status']}"
+        return [Failure(deal_id, "no_accepted_quote", roles["no_accepted_quote"], detail)]
+    quote_id = q["quote_id"]
+    lines = store.lines(quote_id)
+    out = check_data(deal_id, crm.country(deal_id), store.billing(crm.customer_id(deal_id)), store.quote(quote_id), lines, cfg)
+    if cfg["gate"]["deal_amount_check"]["mode"] == "block":
+        d = deal_amount_difference(crm.deals[deal_id], store.quote(quote_id), lines, cfg)
+        if d:
+            out.append(Failure(deal_id, "deal_amount_differs_from_quote", roles["deal_amount_differs_from_quote"], d))
+    return out
+
+
+def warnings_for(deal_id, crm, store, cfg):
+    """Findings that are reported but do not stop the deal (deal_amount_check.mode is warn). A list of (reason, detail)."""
+    q = accepted_quote(crm, deal_id, cfg)
+    if q is None or cfg["gate"]["deal_amount_check"]["mode"] != "warn":
+        return []
+    d = deal_amount_difference(crm.deals[deal_id], store.quote(q["quote_id"]), store.lines(q["quote_id"]), cfg)
+    return [("deal_amount_differs_from_quote", d)] if d else []

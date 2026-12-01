@@ -15,7 +15,8 @@ def validation_md(cfg, g, r):
         "The answer files are `answer/injected_problems.csv` and `answer/finance_errors.csv`. Only this validation reads them. "
         "Tests prove that the pipeline does not (`tests/test_simulate.py`). This file is rewritten by `python deal-to-invoice/run.py`.", "",
         "## 1. Readiness gate against the injected gaps", "",
-        f"Counted per deal and reason. {g['deals']} deals. A failure is expected when a gap was injected that the gate is built to see ({g['injected']}), "
+        f"Counted per deal and reason, on the {g['deals']} deals that have an accepted quote (the {g['no_quote_deals']} deals without one are not part of this table: "
+        f"{g['no_quote_flagged']} of {g['no_quote_deals']} fail with `no_accepted_quote`, which follows directly from the quote status, so that count is a tautology). A failure is expected when a gap was injected that the gate is built to see ({g['injected']}), "
         f"or when the shared data itself has the gap ({g['natural']}: a blank payment term on a quote, not injected).", "",
         table(["Measure", "Count"], [("Expected failures", g["expected"]), ("Caught", g["caught"]), ("Missed", len(g["missed"])), ("False alarms (failure with no gap behind it)", len(g["false_alarms"])),
                                      ("Deals with at least one expected failure", g["deals_with_problem"]), ("Of those, flagged at close", g["problem_deals_flagged"]),

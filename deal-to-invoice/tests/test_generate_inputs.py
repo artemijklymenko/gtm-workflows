@@ -2,7 +2,7 @@ import csv
 from pathlib import Path
 
 from d2ilib.config import REPO_ROOT, load_config
-from d2ilib.crm import load_crm, scope_counts, scope_deals
+from d2ilib.crm import invoiceable_deals, load_crm, scope_counts, scope_deals
 from d2ilib.generate_inputs import ANSWER_FILE, FILES, generate
 from d2ilib.inputs import RecordStore, load_inputs
 
@@ -20,13 +20,23 @@ def make(tmp_path, cfg=None, name="a"):
     return tmp_path / name
 
 
-def test_scope_is_the_35_closed_won_deals_with_an_accepted_quote():
+def test_scope_is_every_closed_won_deal_in_the_window_and_35_of_them_have_an_accepted_quote():
     cfg = load_config()
     crm = load_crm(cfg)
-    assert len(scope_deals(crm, cfg)) == 35
+    assert len(scope_deals(crm, cfg)) == 126 and len(invoiceable_deals(crm, cfg)) == 35
     c = scope_counts(crm, cfg)
-    assert c["won_all"] == 161 and c["in_scope"] == 35
-    assert c["left_out_no_quote"] + c["in_scope"] == c["won_in_window"]
+    assert c["won_all"] == 161 and c["won_in_window"] == c["in_scope"] == 126 and c["with_accepted_quote"] == 35
+    assert c["no_quote_at_all"] + c["quote_not_accepted"] + c["with_accepted_quote"] == c["won_in_window"]
+    assert c["before_window"] == 35
+
+
+def test_close_times_cover_every_scope_deal_and_match_the_committed_file(tmp_path):
+    cfg = load_config()
+    a = make(tmp_path)
+    times = {r["deal_id"]: r["closed_at"] for r in rows(a / "inputs" / FILES["close_times"])}
+    assert len(times) == 126
+    old = {r["deal_id"]: r["closed_at"] for r in rows(HERE / "inputs" / FILES["close_times"])}
+    assert times == old
 
 
 def test_same_seed_same_bytes(tmp_path):
@@ -82,7 +92,7 @@ def test_at_most_one_edit_per_quote_and_only_in_scope(tmp_path):
     crm = load_crm(cfg)
     quotes = [e["quote_id"] for e in edits]
     assert len(quotes) == len(set(quotes))
-    scope_quotes = {crm.quote_by_deal[d]["quote_id"] for d in scope_deals(crm, cfg)}
+    scope_quotes = {crm.quote_by_deal[d]["quote_id"] for d in invoiceable_deals(crm, cfg)}
     assert set(quotes) <= scope_quotes
 
 

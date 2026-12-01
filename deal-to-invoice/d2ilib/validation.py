@@ -22,9 +22,12 @@ def read_answer(answer_dir):
 
 def validate_gate(res, crm, answer_rows):
     """Gate failures at close against the injected gaps and the natural gaps in the shared data."""
+    quoted = {d for d, rec in res.recs.items() if "no_accepted_quote" not in rec.reasons_at_close}
     detectable = {(r["deal_id"], r["expected_reason"]) for r in answer_rows if r["deal_id"] and r["expected_reason"]}
-    natural = {(d, "no_payment_terms") for d in res.recs if not crm.quote_by_deal[d]["payment_terms_days"].strip()}
-    flagged = {(d, reason) for d, rec in res.recs.items() for reason in rec.reasons_at_close}
+    natural = {(d, "no_payment_terms") for d in quoted if not crm.quote_by_deal[d]["payment_terms_days"].strip()}
+    flagged = {(d, reason) for d in quoted for reason in res.recs[d].reasons_at_close}
+    no_quote = [d for d in res.recs if d not in quoted]
+    no_quote_ok = [d for d in no_quote if res.recs[d].reasons_at_close == ["no_accepted_quote"] and crm.quote_by_deal.get(d, {}).get("status") != "accepted"]
     undetect = [r for r in answer_rows if r["deal_id"] and r["detectable_by_gate"] == "no"]
     reasons = sorted({r for _, r in detectable | natural | flagged})
     per_reason = {}
@@ -42,7 +45,7 @@ def validate_gate(res, crm, answer_rows):
             "undetectable": len(undetect), "undetectable_by_kind": dict(Counter(r["kind"] for r in undetect)),
             "undetectable_deals": sorted({r["deal_id"] for r in undetect}),
             "undetectable_deals_issued_with_problem": sorted(d for d in {r["deal_id"] for r in undetect} if deal_state(res, d) == "invoiced"),
-            "deals": len(res.recs)}
+            "deals": len(quoted), "no_quote_deals": len(no_quote), "no_quote_flagged": len(no_quote_ok)}
 
 
 def validate_recon(cfg, crm, inputs, store_factory, workdir, seeds, primary_seed, answer_dir):

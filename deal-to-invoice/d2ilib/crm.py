@@ -43,24 +43,31 @@ def load_crm(cfg, data_dir=None):
 
 
 def scope_deals(crm, cfg):
-    """Closed-won deals that closed in the window and have an accepted quote, sorted by id."""
+    """Every closed-won deal that closed in the window, sorted by id. All of them enter the pipeline, with or without a quote."""
     s = cfg["scope"]
     lo, hi = str(s["window_start"]), str(s["window_end"])
-    out = []
-    for did, d in crm.deals.items():
-        q = crm.quote_by_deal.get(did)
-        if d["outcome"] == "won" and lo <= d["close_date"] <= hi and q and q["status"] == s["quote_status"]:
-            out.append(did)
-    return sorted(out)
+    return sorted(did for did, d in crm.deals.items() if d["outcome"] == "won" and lo <= d["close_date"] <= hi)
+
+
+def accepted_quote(crm, deal_id, cfg):
+    """The accepted quote of a deal, or None."""
+    q = crm.quote_by_deal.get(deal_id)
+    return q if q and q["status"] == cfg["scope"]["quote_status"] else None
+
+
+def invoiceable_deals(crm, cfg):
+    """Scope deals that have an accepted quote: the ones an invoice can be built for from this data."""
+    return [d for d in scope_deals(crm, cfg) if accepted_quote(crm, d, cfg)]
 
 
 def scope_counts(crm, cfg):
-    """How many closed-won deals there are, and why some are left out."""
+    """How many closed-won deals there are, and how many of those in the window have an accepted quote."""
     s = cfg["scope"]
     lo, hi = str(s["window_start"]), str(s["window_end"])
     won = [d for d in crm.deals.values() if d["outcome"] == "won"]
-    in_window = [d for d in won if lo <= d["close_date"] <= hi]
-    scoped = scope_deals(crm, cfg)
-    return {"won_all": len(won), "won_in_window": len(in_window), "in_scope": len(scoped),
-            "left_out_no_quote": len([d for d in in_window if d["deal_id"] not in crm.quote_by_deal]),
-            "left_out_before_window": len(won) - len(in_window)}
+    in_window = scope_deals(crm, cfg)
+    ok = invoiceable_deals(crm, cfg)
+    return {"won_all": len(won), "won_in_window": len(in_window), "with_accepted_quote": len(ok), "in_scope": len(in_window),
+            "no_quote_at_all": len([d for d in in_window if d not in crm.quote_by_deal]),
+            "quote_not_accepted": len([d for d in in_window if d in crm.quote_by_deal and d not in ok]),
+            "before_window": len(won) - len(in_window)}

@@ -46,10 +46,10 @@ Every deal is in exactly one named place at any time: not yet closed, fix queue,
 
 ## 4. Scope
 
-- In scope: closed-won deals in `deals.csv` that have an accepted quote in `quotes.csv`. At the time of writing that is 35 deals, each with its own account and customer row. The other closed-won deals have no quote in the shared data, so nothing can be built from them. The README reports how many are left out.
+- In scope (as first written): closed-won deals in `deals.csv` that have an accepted quote in `quotes.csv`. At the time of writing that is 35 deals, each with its own account and customer row. See the amendment of 2026-12-01 on scope: every closed-won deal in the window now enters the pipeline.
 - 35 deals is small. Per-group numbers rest on a few deals each. Charts and tables mark small samples (under 20 deals), and the simulation is repeated over many seeds so that the pipeline side has more than one draw.
 - The quote is the source for lines, quantities, prices, discounts, term, billing frequency and payment terms. The customer table and the generated billing details are the source for entity, contact, VAT ID, PO and currency.
-- A deal amount in `deals.csv` can differ from its quote (credit lines, quote-level discount). The invoice follows the quote. The difference is not a gate check.
+- A deal amount in `deals.csv` can differ from its quote (credit lines, quote-level discount). The invoice follows the quote. As first written, the difference was not a gate check (see the amendment on scope).
 
 ## 5. The stages
 
@@ -162,7 +162,7 @@ The runbook (`reports/RUNBOOK.md`, generated with the config values) says what t
 - Chaos tests: the whole pipeline under each fault alone and under all together, with several seeds, at stress rates from config. Invariants:
   1. Every deal is in exactly one named place. Every deal that passed the gate ends with all its invoices once each, or has the missing invoices in the send queue or the dead-letter queue.
   2. No finance invoice key appears twice.
-  3. For deals with all invoices in finance, the sum of finance net and gross equals the expected value (checked against the oracle).
+  3. For deals with all invoices in finance, the sum of finance net and gross equals the schedule built from the quote (checked against the oracle). This compares finance with the builder's own output and the oracle, not with the CRM deal amount.
 - If an invariant fails, that is a finding. The cause is fixed and the CHANGELOG records it.
 - Lag: closed-won to invoice issued, simulated pipeline against the baseline, split by ready at close and waited in the fix queue.
 - Detection time for the injected outage: time to the first monitor alert and time to the first reconciliation finding, with the thresholds used.
@@ -224,3 +224,8 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 ### 2026-12-01: crash safety of the sender (after the independent review)
 
 - The send queue is persisted in SQLite. An item is marked attempting before each create call; on start, an item found attempting is ambiguous and its first step is a lookup by key. New items also start with a lookup. The finance stand-in file is written atomically. A simulation run no longer deletes finance state: a fresh folder per run, or an explicit state folder to resume. The tests kill the sender before the call, after the call and before the local write, and after the write. Section 5.3 above describes the sender as first written; this amendment replaces its "in memory" assumption.
+
+### 2026-12-01: scope and the deal amount (after the independent review)
+
+- Every closed-won deal that closed in the window enters the pipeline (126 of the 161 in the shared data). A deal with no accepted quote fails the gate with `no_accepted_quote`, owner role sales ops. The simulation has no correction for it, so its fix row stays open. The earlier text of this section ("35 deals", "the other deals are left out") described a scope that hid 91 deals.
+- The deal amount is an annual recurring value, and the shared data ties the quote's annual recurring value to it, not the quote total (`data/README.md`). The gate gains a check of the quote's annual recurring value, rebuilt from the lines, against the deal amount, with a tolerance in `config.yaml`. It warns by default. Block or warn is an open decision. Invariant 3 is reworded: it checks that finance equals the schedule built from the quote. It does not compare finance with the CRM deal amount.

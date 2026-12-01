@@ -30,9 +30,13 @@ def test_without_faults_every_deal_ends_invoiced_and_ready_deals_issue_within_a_
     cfg = env[0]
     r = run(env, tmp_path, faults=fault_profile(cfg, []))
     assert check_invariants(r) == []
-    assert {deal_state(r, d) for d in r.recs} == {"invoiced"}
+    quoted = {d: rec for d, rec in r.recs.items() if "no_accepted_quote" not in rec.reasons_at_close}
+    assert len(r.recs) == 126 and len(quoted) == 35
+    assert {deal_state(r, d) for d in quoted} == {"invoiced"}
+    assert {deal_state(r, d) for d in r.recs if d not in quoted} == {"fix_queue"}       # no accepted quote: stays in the fix queue, with an open row
+    assert all(any(x["resolved_at"] is None for x in r.recs[d].fix_rows) for d in r.recs if d not in quoted)
     tick = timedelta(minutes=cfg["sim"]["tick_minutes"])
-    for d, rec in r.recs.items():
+    for d, rec in quoted.items():
         if rec.ready_at_close:
             assert issued_at(r, d) - rec.closed_at <= tick
         else:
@@ -44,10 +48,13 @@ def test_fix_queue_rows_carry_one_reason_each_and_an_owner_role(env, tmp_path):
     cfg = env[0]
     r = run(env, tmp_path, faults=fault_profile(cfg, []))
     reasons = Counter(row["reason"] for row in r.fix_rows)
-    assert sum(reasons.values()) == len(r.fix_rows) == 28
+    assert sum(reasons.values()) == len(r.fix_rows) == 28 + 91 and reasons["no_accepted_quote"] == 91
     for row in r.fix_rows:
         assert row["owner_role"] == cfg["gate"]["owner_roles"][row["reason"]]
-        assert row["resolved_at"] > row["opened_at"]
+        if row["reason"] == "no_accepted_quote":
+            assert row["resolved_at"] is None and row["due_at"] is None and row["owner_role"] == "sales_ops"
+        else:
+            assert row["resolved_at"] > row["opened_at"]
 
 
 def test_same_seed_same_run_different_seed_different_fix_times(env, tmp_path):
@@ -60,7 +67,7 @@ def test_same_seed_same_run_different_seed_different_fix_times(env, tmp_path):
 def test_the_default_run_holds_the_invariants(env, tmp_path):
     r = run(env, tmp_path)
     assert check_invariants(r) == []
-    assert Counter(deal_state(r, d) for d in r.recs) == {"invoiced": 33, "dead_letter": 2}   # the two are finance rejections, waiting for a person
+    assert Counter(deal_state(r, d) for d in r.recs) == {"invoiced": 33, "dead_letter": 2, "fix_queue": 91}   # the 2 are finance rejections, waiting for a person; the 91 have no accepted quote
 
 
 def test_worker_down_shows_in_queue_age_not_in_error_rate(env, tmp_path):

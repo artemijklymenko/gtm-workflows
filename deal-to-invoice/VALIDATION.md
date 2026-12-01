@@ -6,7 +6,7 @@ The answer files are `answer/injected_problems.csv` and `answer/finance_errors.c
 
 ## 1. Readiness gate against the injected gaps
 
-Counted per deal and reason. 35 deals. A failure is expected when a gap was injected that the gate is built to see (26), or when the shared data itself has the gap (2: a blank payment term on a quote, not injected).
+Counted per deal and reason, on the 35 deals that have an accepted quote (the 91 deals without one are not part of this table: 91 of 91 fail with `no_accepted_quote`, which follows directly from the quote status, so that count is a tautology). A failure is expected when a gap was injected that the gate is built to see (26), or when the shared data itself has the gap (2: a blank payment term on a quote, not injected).
 
 | Measure | Count |
 | --- | --- |

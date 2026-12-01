@@ -22,26 +22,53 @@ def dt(t):
     return "none" if t is None else t.strftime("%Y-%m-%d %H:%M")
 
 
-def readiness_md(scope, rd, cfg):
+def readiness_md(scope, rd, cfg, cmp):
     reason_rows = [(r, n, cfg["gate"]["owner_roles"][r]) for r, n in rd["by_reason"].items()]
+    mode = cfg["gate"]["deal_amount_check"]["mode"]
+    tol = cfg["gate"]["deal_amount_check"]["tolerance_pct"]
+    small = f"{cmp['deals']} deals is a small sample"
     return "\n".join([
         "# Readiness at close", "", NOTE, "",
         "## Scope", "",
-        table(["Count", "Deals"], [("Closed-won deals in the shared data", scope["won_all"]), ("Closed in the window", scope["won_in_window"]),
-                                   ("With an accepted quote (in scope)", scope["in_scope"]), ("Left out: no quote in the shared data", scope["left_out_no_quote"])]),
-        "", "Deals without a quote cannot be invoiced from this data, so they are not part of the build.", "",
+        table(["Count", "Deals"], [("Closed-won deals in the shared data", scope["won_all"]), ("Closed before the window", scope["before_window"]),
+                                   ("Closed in the window (all of them enter the pipeline)", scope["won_in_window"]),
+                                   ("Of those, with an accepted quote", scope["with_accepted_quote"]),
+                                   ("Of those, with no quote at all", scope["no_quote_at_all"]),
+                                   ("Of those, with a quote that is not accepted", scope["quote_not_accepted"])]),
+        "", "A deal with no accepted quote fails the gate with the reason `no_accepted_quote` (owner role: sales_ops). It cannot be invoiced from this data and the simulation has no "
+            "correction for it, so its fix row stays open. It is counted in every figure below.", "",
         "## Ready at close and the fix queue", "",
-        table(["Measure", "Count"], [("Deals in scope", rd["deals"]), ("Ready at close", rd["ready_at_close"]), ("In the fix queue at close", rd["fix_deals"]),
-                                     ("Fix-queue rows (one per failed check)", rd["rows"])]),
-        "", "Deals by number of failed checks at close: " + ", ".join(f"{k} check(s): {v}" for k, v in rd["reasons_per_deal"].items()) + ".", "",
+        table(["Measure", "Count"], [("Deals in the window", rd["deals"]), ("Ready at close", f"{rd['ready_at_close']} ({rd['ready_share_pct']:.1f} percent of the window deals)"),
+                                     ("In the fix queue at close", rd["fix_deals"]), ("Of those, no accepted quote", rd["no_quote_deals"]),
+                                     ("Of those, with an accepted quote and a fixable gap", rd["quoted_fix"]),
+                                     ("Fix-queue rows (one per failed check)", rd["rows"]), ("Of those, on deals with an accepted quote", rd["quoted_rows"])]),
+        "", f"Of the {rd['quoted_deals']} deals with an accepted quote, {rd['quoted_ready']} are ready at close and {rd['quoted_fix']} wait for a fix ({rd['quoted_deals']} deals is a small sample).", "",
+        "Deals by number of failed checks at close: " + ", ".join(f"{k} check(s): {v}" for k, v in rd["reasons_per_deal"].items()) + ".", "",
         "## Fix-queue rows by reason", "", table(["Reason", "Rows", "Owner role"], reason_rows), "",
         "## Rows by owner role", "", table(["Owner role", "Rows"], list(rd["by_owner"].items())), "",
         "## Time in the fix queue (simulated)", "",
-        "Fix delays are drawn from the ranges in `config.yaml` (assumption: calendar hours, every fix works). They are not measured.", "",
+        "Fix delays are drawn from the ranges in `config.yaml` (assumption: calendar hours, every fix works). They are not measured. "
+        "Rows with no correction (no accepted quote) are not in this table.", "",
         table(["Measure", "n", "Median h", "p90 h", "Max h"],
               [("One fix-queue row", rd["row_wait_h"]["n"], f1(rd["row_wait_h"]["median"]), f1(rd["row_wait_h"]["p90"]), f1(rd["row_wait_h"]["max"])),
                ("A deal, close to ready", rd["deal_wait_h"]["n"], f1(rd["deal_wait_h"]["median"]), f1(rd["deal_wait_h"]["p90"]), f1(rd["deal_wait_h"]["max"]))]),
-        "", "The full list is in `fix_queue.csv`.", ""])
+        "", "The full list is in `fix_queue.csv`.", "",
+        "## Deal amount against the quote", "",
+        "The deal amount in the shared data is an annual recurring value after discount. The quote total adds the term and the one-time lines. "
+        "The data design ties the quote's annual recurring value to the deal amount, not the quote total (`data/README.md`: the amount of a deal is annual recurring, "
+        "one-time fees are on quotes only). A quote total is therefore expected to differ from the deal amount whenever the term is not 12 months or the quote has a one-time line. "
+        "Counts below are on the raw shared data, " + small + ".", "",
+        table(["Comparison", "More than 1 EUR apart", "More than 10 percent apart"],
+              [("Deal amount against quote total", cmp["total_gt_abs"], cmp["total_gt_pct"]),
+               ("Deal amount against quote annual recurring value", cmp["annual_gt_abs"], cmp["annual_gt_pct"])]),
+        "", f"Of the {cmp['deals']} deals, {cmp['term_not_12']} have a term other than 12 months and {cmp['with_one_time']} have a one-time line. "
+            f"The largest gap against the quote total is {cmp['worst_total'][0]:.2f} EUR on {cmp['worst_total'][1]} (deal amount {cmp['worst_total'][2]}, quote total {cmp['worst_total'][3]}, term {cmp['worst_total'][4]} months). "
+            f"The annual recurring comparison above the check tolerance of {tol} percent: {cmp['annual_gt_tol']}.", "",
+        f"The check in the gate compares the deal amount with the quote's annual recurring value rebuilt from the lines, with a tolerance of {tol} percent. "
+        f"Its mode is `{mode}`: " + ("a difference is reported and nothing is blocked" if mode == "warn" else "a difference sends the deal to the fix queue") +
+        ". Whether it should block is an open decision. The shared data does not make the quote and the deal amount equal by construction, only close, "
+        "so a warning here is not a finding about the business.", "",
+        f"Deals with a deal-amount warning at ready: {rd['warned_deals']}" + (": " + "; ".join(f"{d}: {detail}" for d, _, detail in rd["warnings"]) if rd["warnings"] else "") + ".", ""])
 
 
 def lag_md(lag, cfg):

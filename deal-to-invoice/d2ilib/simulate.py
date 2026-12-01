@@ -12,7 +12,7 @@ from pathlib import Path
 from .builder import build_invoices, totals
 from .crm import load_crm, scope_deals
 from .finance_stub import FinanceStub, FinanceError
-from .gate import check_deal
+from .gate import check_deal, warnings_for
 from .inputs import RecordStore, load_inputs
 from .money import D
 from .monitor import Monitor
@@ -28,6 +28,7 @@ class DealRec:
         self.ready_at = None
         self.keys = []
         self.fix_rows = []
+        self.warnings = []             # (reason, detail) findings that did not stop the deal
 
 
 class Result:
@@ -91,8 +92,9 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
         for f in failures:
             r = random.Random(f"{seed}:fix:{rec.deal_id}:{f.reason}:{len(rec.fix_rows)}")
             lo, hi = owner_delay[f.owner_role]
+            manual = f.reason in cfg["gate"]["manual_only"]          # no owner correction in this simulation can close it: the row stays open
             row = {"deal_id": rec.deal_id, "reason": f.reason, "owner_role": f.owner_role, "detail": f.detail, "opened_at": now,
-                   "due_at": now + timedelta(hours=r.uniform(lo, hi)), "resolved_at": None}
+                   "due_at": None if manual else now + timedelta(hours=r.uniform(lo, hi)), "resolved_at": None}
             rec.fix_rows.append(row)
             fix_rows.append(row)
 
@@ -106,11 +108,12 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
             if failures:
                 open_rows(rec, failures, t)
             else:
+                rec.warnings = warnings_for(rec.deal_id, crm, store, cfg)
                 make_ready(rec, t)
         # 2. fix rows that are due: the owner corrects the record, then the gate runs again for that deal
         touched = set()
         for row in fix_rows:
-            if row["resolved_at"] is None and row["due_at"] <= t:
+            if row["resolved_at"] is None and row["due_at"] is not None and row["due_at"] <= t:
                 store.fix(row["deal_id"], row["reason"])
                 row["resolved_at"] = t
                 touched.add(row["deal_id"])
@@ -121,6 +124,7 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
                 if failures:
                     open_rows(rec, failures, t)
                 else:
+                    rec.warnings = warnings_for(d, crm, store, cfg)
                     make_ready(rec, t)
         # 3. sender, unless the worker is down
         if not any(a <= t <= b for a, b in worker_down):

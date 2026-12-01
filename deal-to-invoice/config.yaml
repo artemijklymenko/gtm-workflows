@@ -9,7 +9,7 @@ seed: 20261201                  # default seed of the pipeline simulation (fix d
 report_seeds: 20                # seeds 1..N used for pooled numbers in the reports
 
 scope:
-  window_start: 2025-12-01      # closed-won deals with an accepted quote that closed in this window
+  window_start: 2025-12-01      # every closed-won deal that closed in this window enters the pipeline; one without an accepted quote fails the gate
   window_end: 2026-11-30
   quote_status: accepted
 
@@ -53,7 +53,13 @@ gate:
   line_sum_tolerance_eur: 0.01  # quote total vs total rebuilt from the lines. The largest gap in the shared data is 0.004.
   unit_factor: {seat_month: 12, year: 1, once: 1}    # line value = unit price x quantity x factor (annual value for recurring lines)
   email_pattern: "^[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}$"
+  deal_amount_check:            # the deal amount (annual recurring) against the quote's annual recurring value rebuilt from its lines
+    mode: warn                  # warn: reported, nothing blocked. block: a difference above the tolerance goes to the fix queue. OPEN DECISION.
+    tolerance_pct: 1.0          # ASSUMPTION: a difference above this share of the deal amount is reported. The shared data ties them to within 1.4 percent.
+  manual_only: [no_accepted_quote, deal_amount_differs_from_quote]   # fix rows no owner correction in this simulation can close: they stay open
   owner_roles:
+    no_accepted_quote: sales_ops
+    deal_amount_differs_from_quote: sales_ops
     no_legal_entity: finance_ops
     no_billing_contact: account_manager
     no_vat_id: finance_ops
@@ -66,6 +72,8 @@ gate:
     no_billing_frequency: sales_ops
     billing_frequency_conflict: finance_ops
   fix_fields:                   # which corrected fields a fix row for each reason brings in (scope:field)
+    no_accepted_quote: []
+    deal_amount_differs_from_quote: []
     no_legal_entity: ["billing:legal_entity"]
     no_billing_contact: ["billing:billing_contact_name", "billing:billing_contact_email"]
     no_vat_id: ["billing:vat_id"]
@@ -141,7 +149,9 @@ chaos:
   slow: {start: "2026-08-17T00:00:00", end: "2026-08-31T23:59:00", timeout_rate: 0.6, latency_minutes: 20}
 
 report:
-  small_sample_deals: 20        # a group of fewer deals than this is marked small sample
+  small_sample_deals: 50        # a group of fewer deals than this is marked small sample
+  compare_abs_eur: 1            # raw comparison of quote values with the deal amount: a difference above this many EUR
+  compare_pct: 10               # or above this share of the deal amount
 
 # Detection scenario without a finance fault: the sender worker is stopped (nothing is attempted).
 scenarios:

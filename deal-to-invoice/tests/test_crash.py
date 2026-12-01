@@ -154,7 +154,7 @@ def test_whole_run_with_kills_gives_one_invoice_per_key_with_no_faults(envs, tmp
     assert check_invariants(killed) == []
     key = lambda r: sorted(i["idempotency_key"] for i in r.finance.snapshot())
     assert key(killed) == key(clean) and len(key(killed)) == len(set(key(killed)))
-    assert {deal_state(killed, d) for d in killed.recs} == {"invoiced"}
+    assert {deal_state(killed, d) for d, rec in killed.recs.items() if "no_accepted_quote" not in rec.reasons_at_close} == {"invoiced"}
     if any(p == "after_call" for p, _ in plan):
         assert sum(1 for i in killed.sender.items.values() if i.how == "found_by_key") >= 1
 

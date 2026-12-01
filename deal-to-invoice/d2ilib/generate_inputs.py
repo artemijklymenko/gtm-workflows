@@ -9,7 +9,7 @@ import random
 import re
 from pathlib import Path
 
-from .crm import load_crm, scope_deals
+from .crm import invoiceable_deals, load_crm, scope_deals
 
 FILES = {
     "billing": "billing_details.csv",
@@ -47,7 +47,8 @@ def vat_body(rng):
 def generate(cfg, inputs_dir, answer_dir, data_dir=None):
     g = cfg["generator"]
     crm = load_crm(cfg, data_dir)
-    in_scope = scope_deals(crm, cfg)
+    in_scope = invoiceable_deals(crm, cfg)
+    all_scope = scope_deals(crm, cfg)
     deals_by_customer = {}
     for did in in_scope:
         deals_by_customer.setdefault(crm.customer_id(did), []).append(did)
@@ -147,10 +148,12 @@ def generate(cfg, inputs_dir, answer_dir, data_dir=None):
     # Close times and the manual baseline.
     close_times, baseline, b = [], [], g["baseline"]
     lo, hi = g["close_hour_range"]
-    for did in in_scope:
+    for did in all_scope:
         rng = random.Random(f"{g['seed']}:close:{did}")
         d = crm.deals[did]
         close_times.append({"deal_id": did, "closed_at": f"{d['close_date']}T{rng.randint(lo, hi):02d}:{rng.choice([0, 15, 30, 45]):02d}:00"})
+        if did not in in_scope:
+            continue                      # no accepted quote: no invoice, so no baseline either
         rb = random.Random(f"{g['seed']}:baseline:{did}")
         lag = max(b["min_days"], round(math.exp(rb.gauss(math.log(b["median_days"]), b["sigma"]))))
         if rb.random() < b["tail_share"]:

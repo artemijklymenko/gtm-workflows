@@ -7,27 +7,35 @@ All data is synthetic. The billing gaps, CRM edits, baseline lag and finance fau
 | Count | Deals |
 | --- | --- |
 | Closed-won deals in the shared data | 161 |
-| Closed in the window | 126 |
-| With an accepted quote (in scope) | 35 |
-| Left out: no quote in the shared data | 91 |
+| Closed before the window | 35 |
+| Closed in the window (all of them enter the pipeline) | 126 |
+| Of those, with an accepted quote | 35 |
+| Of those, with no quote at all | 91 |
+| Of those, with a quote that is not accepted | 0 |
 
-Deals without a quote cannot be invoiced from this data, so they are not part of the build.
+A deal with no accepted quote fails the gate with the reason `no_accepted_quote` (owner role: sales_ops). It cannot be invoiced from this data and the simulation has no correction for it, so its fix row stays open. It is counted in every figure below.
 
 ## Ready at close and the fix queue
 
 | Measure | Count |
 | --- | --- |
-| Deals in scope | 35 |
-| Ready at close | 13 |
-| In the fix queue at close | 22 |
-| Fix-queue rows (one per failed check) | 28 |
+| Deals in the window | 126 |
+| Ready at close | 13 (10.3 percent of the window deals) |
+| In the fix queue at close | 113 |
+| Of those, no accepted quote | 91 |
+| Of those, with an accepted quote and a fixable gap | 22 |
+| Fix-queue rows (one per failed check) | 119 |
+| Of those, on deals with an accepted quote | 28 |
 
-Deals by number of failed checks at close: 0 check(s): 13, 1 check(s): 17, 2 check(s): 4, 3 check(s): 1.
+Of the 35 deals with an accepted quote, 13 are ready at close and 22 wait for a fix (35 deals is a small sample).
+
+Deals by number of failed checks at close: 0 check(s): 13, 1 check(s): 108, 2 check(s): 4, 3 check(s): 1.
 
 ## Fix-queue rows by reason
 
 | Reason | Rows | Owner role |
 | --- | --- | --- |
+| no_accepted_quote | 91 | sales_ops |
 | no_legal_entity | 5 | finance_ops |
 | no_vat_id | 5 | finance_ops |
 | no_po_number | 4 | account_manager |
@@ -46,11 +54,11 @@ Deals by number of failed checks at close: 0 check(s): 13, 1 check(s): 17, 2 che
 | --- | --- |
 | account_manager | 6 |
 | finance_ops | 14 |
-| sales_ops | 8 |
+| sales_ops | 99 |
 
 ## Time in the fix queue (simulated)
 
-Fix delays are drawn from the ranges in `config.yaml` (assumption: calendar hours, every fix works). They are not measured.
+Fix delays are drawn from the ranges in `config.yaml` (assumption: calendar hours, every fix works). They are not measured. Rows with no correction (no accepted quote) are not in this table.
 
 | Measure | n | Median h | p90 h | Max h |
 | --- | --- | --- | --- | --- |
@@ -58,3 +66,18 @@ Fix delays are drawn from the ranges in `config.yaml` (assumption: calendar hour
 | A deal, close to ready | 22 | 54.2 | 105.0 | 115.8 |
 
 The full list is in `fix_queue.csv`.
+
+## Deal amount against the quote
+
+The deal amount in the shared data is an annual recurring value after discount. The quote total adds the term and the one-time lines. The data design ties the quote's annual recurring value to the deal amount, not the quote total (`data/README.md`: the amount of a deal is annual recurring, one-time fees are on quotes only). A quote total is therefore expected to differ from the deal amount whenever the term is not 12 months or the quote has a one-time line. Counts below are on the raw shared data, 35 deals is a small sample.
+
+| Comparison | More than 1 EUR apart | More than 10 percent apart |
+| --- | --- | --- |
+| Deal amount against quote total | 27 | 21 |
+| Deal amount against quote annual recurring value | 2 | 0 |
+
+Of the 35 deals, 3 have a term other than 12 months and 23 have a one-time line. The largest gap against the quote total is 80736.60 EUR on D00311 (deal amount 92249, quote total 11512.4, term 1 months). The annual recurring comparison above the check tolerance of 1.0 percent: 1.
+
+The check in the gate compares the deal amount with the quote's annual recurring value rebuilt from the lines, with a tolerance of 1.0 percent. Its mode is `warn`: a difference is reported and nothing is blocked. Whether it should block is an open decision. The shared data does not make the quote and the deal amount equal by construction, only close, so a warning here is not a finding about the business.
+
+Deals with a deal-amount warning at ready: 1: D00219: deal amount 30940, quote annual recurring 30529.71, difference 1.33 percent.
