@@ -1,0 +1,56 @@
+# Parameters of the synthetic signals. The pipeline never reads this file (a test proves it).
+# validate.py reads it to compare the build with what was planted.
+
+seed: 20261201
+window: {start: 2025-12-01, end: 2026-11-30}
+
+# Events per signal type, and the share of them placed shortly before a real new-business deal on the same account.
+# The rest are placed on random accounts at random times. web_visit looks attractive (most events, the strongest
+# raw intent) and is pure noise: tied_fraction 0.
+types:
+  new_hire:      {events: 800,  tied_fraction: 0.25, primary_feed: hire_tracker,  second_feed: press_scan,     p_second_report: 0.12}
+  job_advert:    {events: 1500, tied_fraction: 0.12, primary_feed: job_board_scan, second_feed: hire_tracker,   p_second_report: 0.10}
+  partner_post:  {events: 1000, tied_fraction: 0.05, primary_feed: partner_social, second_feed: null,          p_second_report: 0.0}
+  company_news:  {events: 1900, tied_fraction: 0.0,  primary_feed: news_wire,      second_feed: press_scan,     p_second_report: 0.25}
+  web_visit:     {events: 3300, tied_fraction: 0.0,  primary_feed: site_analytics, second_feed: null,          p_second_report: 0.0}
+
+lead_days: {min: 3, max: 40}          # a tied signal arrives this many days before the deal's created date
+p_non_account: 0.07                   # share of random events about companies that are not accounts
+p_non_account_near_miss: 0.35         # of those, share built from a real account name with one word changed
+second_report_skew: {p_same_event_time: 0.8, late_hours: [49, 72]}   # late second reports fall outside the 48 h dedupe window
+second_report_lag_hours: [0.5, 30]
+
+bursts: {count: 20, size: 20}         # web_visit bursts on one account in one day
+dnc: {accounts: 14, extra_signals: 40, from_window_start_share: 0.5}
+malformed_rate: 0.02
+malformed_weights: {missing_type: 1, unknown_type: 1, bad_timestamp: 1, arrival_before_event: 1, no_company_identifier: 1, duplicate_signal_id: 1, unknown_feed: 1}
+
+normal_lag_hours: [1, 30]             # arrival minus event time, normal
+stale: {lag_days: [15, 60]}           # arrival minus event time, stale
+feeds:
+  hire_tracker:   {p_stale: 0.03, p_domain: 0.60, variants: {clean: 0.70, suffix: 0.15, format: 0.08, typo: 0.02, drop_word: 0.02, truncated: 0.01, wrong_domain: 0.02}}
+  news_wire:      {p_stale: 0.04, p_domain: 0.50, variants: {clean: 0.50, suffix: 0.20, format: 0.12, typo: 0.05, drop_word: 0.05, truncated: 0.03, wrong_domain: 0.05}}
+  press_scan:     {p_stale: 0.12, p_domain: 0.20, variants: {clean: 0.30, suffix: 0.25, format: 0.15, typo: 0.10, drop_word: 0.08, truncated: 0.06, wrong_domain: 0.06}}
+  partner_social: {p_stale: 0.10, p_domain: 0.10, variants: {clean: 0.30, suffix: 0.10, format: 0.20, typo: 0.12, drop_word: 0.12, truncated: 0.10, wrong_domain: 0.06}}
+  job_board_scan: {p_stale: 0.06, p_domain: 0.50, variants: {clean: 0.45, suffix: 0.30, format: 0.10, typo: 0.05, drop_word: 0.05, truncated: 0.02, wrong_domain: 0.03}}
+  site_analytics: {p_stale: 0.0,  p_domain: 1.0,  variants: {domain_only: 0.85, wrong_domain: 0.10, ip_name: 0.05}}
+
+p_account_without_domain: 0.04
+
+# Reference lists the pipeline reads as inputs (invented, because the shared data has no such fields).
+rep_status:
+  - {rep_id: R05, status: leave, from: 2026-03-02, to: 2026-03-27}
+  - {rep_id: R09, status: leave, from: 2026-07-13, to: 2026-08-07}
+  - {rep_id: R06, status: left,  from: 2026-08-31, to: null}   # the shared data still lists R06 as owner
+
+legal_suffixes: [Ltd, Limited, GmbH, B.V., S.A., S.r.l., Inc., AG]
+details:
+  new_hire: [Head of Operations appointed, Regional Dispatch Manager joined, Director of Field Services hired, Workforce Planning Lead joined, VP Customer Operations appointed]
+  job_advert: ["Advert: Dispatch Coordinator", "Advert: Scheduling Analyst", "Advert: Field Operations Manager", "Advert: Workforce Planner", "Advert: Operations Systems Lead"]
+  partner_post: [Partner post tags the company in a customer story, Partner post lists the company as an attendee, Partner post thanks the company for a pilot]
+  company_news: [Company opens a new depot, Company announces a new contract, Company reports headcount growth, Company names a new regional manager, Company announces an acquisition]
+  web_visit: ["Visited pricing page, 3 pages", "Visited product page, 2 pages", "Visited a case study, 1 page", "Visited the demo request page, 4 pages"]
+fake_words:
+  first: [Harbourgate, Fenwick, Oakhurst, Stonebridge, Lindmoor, Corvale, Dunmere, Ashgrove, Pellham, Rookwood, Tarnby, Velmont]
+  mid: [Prime, Delta, Vector, Summit, Anchor, Beacon, Crest, Ridge]
+  last: [Haulage, Logistics, Care Group, Stores, Maintenance, Freight, Field Services, Installations]
