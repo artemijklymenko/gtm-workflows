@@ -115,7 +115,7 @@ dlq:
 reconciliation:
   run_hour: 6                   # daily, simulated clock
   grace_hours: 12               # an expected invoice is missing only after the deal has been ready this long
-  amount_tolerance_eur: 0.01
+  inactive_statuses: [void, cancelled]   # an invoice in one of these states counts as missing
 
 monitor:
   interval_minutes: 60
@@ -184,4 +184,5 @@ generator:
     min_days: 1
   finance_errors:                 # injected after a run, for the reconciliation validation
     per_kind: 3
-    kinds: [deleted, duplicate, amount, customer, orphan]
+    kinds: [deleted, duplicate, amount, customer, orphan, one_cent, currency, vat_rate, vat_amount, entity, vat_id, period_dates, due_date, void]
+    overlapping: [two_on_one_deal, plus_minus]    # per_kind cases each: two different errors on one deal, and +x on one invoice with -x on another invoice of the same deal

@@ -4,7 +4,7 @@ from .reports import table
 
 def validation_md(cfg, g, r):
     reasons = [(k, v["injected"], v["natural"], v["caught"], v["missed"], v["false"]) for k, v in g["per_reason"].items()]
-    kinds = ["deleted", "duplicate", "amount", "customer", "orphan"]
+    kinds = cfg["generator"]["finance_errors"]["kinds"] + cfg["generator"]["finance_errors"]["overlapping"]
     rr = [(k, r["tally"].get(k, {}).get("injected", 0), r["tally"].get(k, {}).get("caught", 0), r["tally"].get(k, {}).get("missed", 0)) for k in kinds]
     tot = [sum(x[i] for x in rr) for i in (1, 2, 3)]
     return "\n".join([
@@ -30,15 +30,22 @@ def validation_md(cfg, g, r):
         "Finding them needs a registry lookup or a bounce signal, which are not built.", "",
         "## 2. Reconciliation against injected finance-side errors", "",
         f"{r['seeds']} runs (the default seed and seeds 1 to {r['seeds'] - 1}) at the default fault rates. After each run, "
-        f"{cfg['generator']['finance_errors']['per_kind']} errors of each kind were injected into the finance store, then reconciliation ran at the end of the simulation.", "",
+        f"{cfg['generator']['finance_errors']['per_kind']} errors of each kind were injected into the finance store, each on its own invoice, then reconciliation ran at the end of the simulation. "
+        "`two_on_one_deal` is an amount error on one invoice and a customer error on another invoice of the same deal. `plus_minus` is +10.00 on one invoice and -10.00 on another of the same deal, "
+        "so the total of the deal does not move. Each overlapping case counts as two injected errors. Amounts are compared exactly, with no tolerance: `one_cent` is a 0.01 change.", "",
         table(["Injected error", "Injected", "Caught", "Missed"], rr + [("All kinds", tot[0], tot[1], tot[2])]), "",
         f"False alarms (a finding with no injected error and not a known rejection): {len(r['false_alarms'])}. "
         f"Known findings that were not injected: {r['known_rejected_findings']}, all of them invoices finance rejected, sitting in the dead-letter queue and tagged with it. "
-        f"{r['silent_deleted_flagged_as_no_queue']} of {r['tally'].get('deleted', {}).get('injected', 0)} deleted invoices were reported as missing from no queue, which is what a silent failure looks like.", "",
+        f"{r['silent_deleted_flagged_as_no_queue']} of {r['tally'].get('deleted', {}).get('injected', 0) + r['tally'].get('void', {}).get('injected', 0)} deleted or voided invoices were reported as missing from no queue, which is what a silent failure looks like.", "",
         "Zero misses and zero false alarms are what two pieces of code written together would give. Read them as: the code does what it was written to do on these cases. "
         "They are not an accuracy figure.", "",
         "## Limits", "",
-        "- The gate checks format, not truth. The reconciliation compares finance with this build's own expected invoices, so a mistake in the builder would appear on both sides. "
-        "The builder is checked separately against a second calculation, written apart from it, in the tests.",
-        "- The finance errors are five simple kinds injected one at a time on different deals. Real errors overlap and are less tidy.",
+        "- The gate checks format, not truth. Reconciliation compares finance with this build's own expected invoices, which come from the builder. "
+        "A wrong builder (a wrong formula, a wrong VAT rate table, a wrong proration) passes reconciliation, because finance and the expectation agree and both are wrong. "
+        "Only the oracle tests, a second calculation written apart from the builder, catch that (`tests/test_reconcile_monitor.py` pins the case). "
+        "Reconciliation was not switched to take its totals from the oracle: the oracle gives exact fractions, not the cent amounts per invoice that finance holds, "
+        "so comparing with it would need a tolerance that this check refuses.",
+        "- Reconciliation compares net, VAT, gross, VAT rate, currency, customer, legal entity, VAT ID, period dates, payment terms, the invoice date of later periods and the due date, "
+        "and treats a void or cancelled invoice as missing. It does not compare invoice lines, the PO number or the billing contact. A change in those passes.",
+        "- The finance errors are injected by the same build, one per invoice, with two overlapping patterns. Real errors are less tidy and more varied.",
         "- A fix in the simulation always works. A fix that introduces a new gap is not simulated.", ""])

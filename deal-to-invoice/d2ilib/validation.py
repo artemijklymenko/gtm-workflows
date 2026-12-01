@@ -12,7 +12,6 @@ from .generate_inputs import ANSWER_FILE, write_csv
 from .reconcile import reconcile
 from .simulate import deal_state, run_pipeline
 
-EXPECTED_KIND = {"deleted": "missing", "duplicate": "duplicate", "amount": "amount_mismatch", "customer": "wrong_customer", "orphan": "invoice_without_deal"}
 
 
 def read_answer(answer_dir):
@@ -61,15 +60,17 @@ def validate_recon(cfg, crm, inputs, store_factory, workdir, seeds, primary_seed
         qs = res.sender.queue_states()
         findings = reconcile(res.expected, res.finance.snapshot(), res.t_end, cfg, qs)
         got = {(f.kind, f.key): f for f in findings}
-        want = {(EXPECTED_KIND[e["kind"]], e["key"]): e for e in errors}
+        want = {(e["finding"], e["key"]): e for e in errors}
+        assert len(want) == len(errors)
         for (kind, key), e in want.items():
-            tally[e["kind"]]["injected"] += 1
+            group = e["kind"].split(":")[0]
+            tally[group]["injected"] += 1
             if (kind, key) in got:
-                tally[e["kind"]]["caught"] += 1
-                if e["kind"] == "deleted" and got[(kind, key)].queue_state == "no_queue":
+                tally[group]["caught"] += 1
+                if e["kind"] in ("deleted", "void") and got[(kind, key)].queue_state == "no_queue":
                     silent_deleted += 1
             else:
-                tally[e["kind"]]["missed"] += 1
+                tally[group]["missed"] += 1
         for (kind, key), f in got.items():
             if (kind, key) in want:
                 continue
@@ -79,6 +80,6 @@ def validate_recon(cfg, crm, inputs, store_factory, workdir, seeds, primary_seed
                 false_alarms.append((seed, kind, key))
         if seed == primary_seed:
             primary_rows = [dict(seed=seed, **e) for e in errors]
-    write_csv(Path(answer_dir) / "finance_errors.csv", primary_rows, ["seed", "kind", "key", "deal_id"])
+    write_csv(Path(answer_dir) / "finance_errors.csv", primary_rows, ["seed", "kind", "key", "deal_id", "finding"])
     return {"seeds": len(list(seeds)), "tally": {k: dict(v) for k, v in tally.items()}, "known_rejected_findings": known_rejected,
             "false_alarms": false_alarms, "silent_deleted_flagged_as_no_queue": silent_deleted}

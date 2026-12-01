@@ -9,8 +9,12 @@ T0 = datetime(2026, 6, 1, 6, 0)
 CFG = load_config()
 
 
-def inv(deal="D1", n=1, net="100.00", gross="119.00", cust="C1", key=None, number="INV-000001"):
-    return {"idempotency_key": key or f"{deal}:Q1:{n}", "deal_id": deal, "period_no": n, "customer_id": cust, "net": net, "gross": gross, "invoice_number": number}
+def inv(deal="D1", n=1, net="100.00", gross="119.00", cust="C1", key=None, number="INV-000001", **more):
+    base = {"idempotency_key": key or f"{deal}:Q1:{n}", "deal_id": deal, "period_no": n, "customer_id": cust, "net": net, "gross": gross, "invoice_number": number,
+            "vat": "19.00", "vat_rate": "19", "currency": "EUR", "legal_entity": "Acme GmbH", "vat_id": "DE123456789", "payment_terms_days": 30,
+            "period_start": "2026-06-01", "period_end": "2026-06-30", "invoice_date": "2026-06-01", "due_date": "2026-07-01", "status": "issued"}
+    base.update(more)
+    return base
 
 
 def exp(*invs, ready=T0 - timedelta(hours=20)):
@@ -47,11 +51,44 @@ def test_duplicate_even_when_the_second_has_a_different_key():
     assert kinds(f) == ["duplicate"]
 
 
-def test_amount_mismatch_boundary_is_one_cent():
+def test_amount_mismatch_has_no_tolerance_one_cent_is_a_finding():
     e = exp(inv())
-    assert reconcile(e, [inv(net="100.01")], T0, CFG) == []
-    assert kinds(reconcile(e, [inv(net="100.02")], T0, CFG)) == ["amount_mismatch"]
-    assert kinds(reconcile(e, [inv(gross="118.98")], T0, CFG)) == ["amount_mismatch"]
+    assert reconcile(e, [inv()], T0, CFG) == []
+    assert kinds(reconcile(e, [inv(net="100.01")], T0, CFG)) == ["amount_mismatch"]
+    assert kinds(reconcile(e, [inv(net="99.99")], T0, CFG)) == ["amount_mismatch"]
+    assert kinds(reconcile(e, [inv(gross="118.99")], T0, CFG)) == ["amount_mismatch"]
+
+
+def test_each_field_reconciliation_compares_is_caught_on_its_own():
+    e = exp(inv(invoice_date=None), inv("D1", 2, invoice_date="2026-07-01", period_start="2026-07-01", period_end="2026-07-31", due_date="2026-07-31", number="INV-2"))
+    ok2 = inv("D1", 2, invoice_date="2026-07-01", period_start="2026-07-01", period_end="2026-07-31", due_date="2026-07-31", number="INV-2")
+    assert reconcile(e, [inv(), ok2], T0, CFG) == []
+    cases = [({"currency": "USD"}, "currency_mismatch"), ({"vat_rate": "20"}, "amount_mismatch"), ({"vat": "20.00"}, "amount_mismatch"),
+             ({"legal_entity": "Other GmbH"}, "field_mismatch"), ({"vat_id": "DE999999999"}, "field_mismatch"), ({"period_start": "2026-06-02"}, "field_mismatch"),
+             ({"period_end": "2026-07-01"}, "field_mismatch"), ({"due_date": "2026-07-02"}, "field_mismatch"), ({"payment_terms_days": 45}, "field_mismatch")]
+    for change, kind in cases:
+        assert kinds(reconcile(e, [inv(**change), ok2], T0, CFG)) == [kind], change
+    # the invoice date counts for a later period (it is known in advance), not for invoice 1 (it is the day of creation)
+    assert kinds(reconcile(e, [inv(), inv("D1", 2, invoice_date="2026-07-02", period_start="2026-07-01", period_end="2026-07-31", due_date="2026-08-01", number="INV-2")], T0, CFG)) == ["field_mismatch"]
+    assert reconcile(e, [inv(invoice_date="2026-06-09", due_date="2026-07-09"), ok2], T0, CFG) == []
+
+
+def test_a_void_or_cancelled_invoice_counts_as_missing():
+    e = exp(inv())
+    for status in ("void", "cancelled"):
+        f = reconcile(e, [inv(status=status)], T0, CFG)
+        assert [(x.kind, x.queue_state) for x in f] == [("missing", "no_queue")] and "void" in f[0].detail
+    assert reconcile(e, [inv(status="void"), inv(number="INV-9", key="manual-1")], T0, CFG) == []        # replaced by an active invoice
+    assert kinds(reconcile(e, [inv(status="void"), inv(), inv(number="INV-9", key="m")], T0, CFG)) == ["duplicate"]     # the void one is not counted
+
+
+def test_overlapping_errors_are_each_reported():
+    e = exp(inv(), inv("D1", 2, number="INV-2"))
+    two = reconcile(e, [inv(net="110.00"), inv("D1", 2, number="INV-2", cust="C9")], T0, CFG)
+    assert [(x.kind, x.key) for x in two] == [("amount_mismatch", "D1:Q1:1"), ("wrong_customer", "D1:Q1:2")]
+    # plus on one invoice and minus on another: the deal total is unchanged and both are still found
+    pm = reconcile(e, [inv(net="110.00"), inv("D1", 2, number="INV-2", net="90.00")], T0, CFG)
+    assert [(x.kind, x.key) for x in pm] == [("amount_mismatch", "D1:Q1:1"), ("amount_mismatch", "D1:Q1:2")]
 
 
 def test_wrong_customer():
@@ -64,8 +101,45 @@ def test_invoice_without_deal_covers_unknown_and_not_ready_deals():
 
 
 def test_several_problems_on_one_invoice_are_all_reported():
-    f = reconcile(exp(inv()), [inv(net="5.00", cust="C9")], T0, CFG)
-    assert kinds(f) == ["amount_mismatch", "wrong_customer"]
+    f = reconcile(exp(inv()), [inv(net="5.00", cust="C9", currency="EUR", legal_entity="X")], T0, CFG)
+    assert kinds(f) == ["amount_mismatch", "field_mismatch", "wrong_customer"]
+
+
+def test_a_wrong_builder_passes_reconciliation_and_only_the_oracle_catches_it(tmp_path, monkeypatch):
+    """Reconciliation takes its expectation from the builder. If the builder is wrong, finance and the expectation agree. The oracle does not."""
+    import oracle
+    from decimal import Decimal
+    from d2ilib import simulate as sim
+    from d2ilib.config import fault_profile
+    from d2ilib.money import D
+    from d2ilib.simulate import deal_state, load_env, run_pipeline
+    real = sim.build_invoices
+
+    def wrong(deal_id, crm, store, cfg, close_date):
+        invs = real(deal_id, crm, store, cfg, close_date)
+        for i in invs:                                     # a wrong formula: every invoice is 3 percent too high
+            net = D(i["net"]) * Decimal("1.03")
+            net = net.quantize(Decimal("0.01"))
+            vat = (net * D(i["vat_rate"]) / 100).quantize(Decimal("0.01"))
+            i.update(net=str(net), vat=str(vat), gross=str(net + vat))
+        return invs
+
+    monkeypatch.setattr(sim, "build_invoices", wrong)
+    cfg = load_config()
+    crm, inp, sf = load_env(cfg)
+    r = run_pipeline(cfg, crm, inp, sf, tmp_path, faults=fault_profile(cfg, []))
+    found = reconcile(r.expected, r.finance.snapshot(), r.t_end, cfg, r.sender.queue_states())
+    assert found == []                                     # reconciliation sees nothing wrong
+    caught = invoiced = 0
+    for d in r.recs:
+        if deal_state(r, d) != "invoiced":
+            continue
+        invoiced += 1
+        q = r.store.quote(r.recs[d].keys[0].split(":")[1])
+        exact = oracle.exact_deal_net(r.store.lines(q["quote_id"]), int(q["term_months"]), q["quote_level_discount_pct"])
+        got = sum((D(i["net"]) for i in r.finance.snapshot() if i["deal_id"] == d), Decimal(0))
+        caught += abs(Decimal(exact.numerator) / Decimal(exact.denominator) - got) > Decimal("0.5")
+    assert caught == invoiced == 35, (caught, invoiced)    # the oracle catches it on every invoiced deal
 
 
 # ---- monitor ----

@@ -229,3 +229,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 
 - Every closed-won deal that closed in the window enters the pipeline (126 of the 161 in the shared data). A deal with no accepted quote fails the gate with `no_accepted_quote`, owner role sales ops. The simulation has no correction for it, so its fix row stays open. The earlier text of this section ("35 deals", "the other deals are left out") described a scope that hid 91 deals.
 - The deal amount is an annual recurring value, and the shared data ties the quote's annual recurring value to it, not the quote total (`data/README.md`). The gate gains a check of the quote's annual recurring value, rebuilt from the lines, against the deal amount, with a tolerance in `config.yaml`. It warns by default. Block or warn is an open decision. Invariant 3 is reworded: it checks that finance equals the schedule built from the quote. It does not compare finance with the CRM deal amount.
+
+### 2026-12-01: reconciliation compares more fields (after the independent review)
+
+- Reconciliation joins on deal and period (not on the key; the duplicate finding is per deal and period, so a hand-made copy with another key is found) and compares net, VAT, gross, VAT rate, currency, customer, legal entity, VAT ID, period dates, payment terms, the invoice date of later periods and the due date. Amounts have no tolerance. A void or cancelled invoice counts as missing. The expectation still comes from the builder, so a wrong builder passes it. Section 5.4 above lists the findings as first written.
