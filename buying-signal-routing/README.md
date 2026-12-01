@@ -58,7 +58,7 @@ Every rule and threshold is in `config.yaml`. Every signal ends in one place wit
 | Matching | matched, `ambiguous` (queue, with candidates), `no_account` |
 | Dedupe | `duplicate_cross_source`, `duplicate_same_feed` |
 | Suppression | `do_not_contact`, `existing_customer`, `open_deal`, `too_old`, `recently_alerted` |
-| Scoring | `below_threshold` |
+| Scoring | `below_threshold`, and `solo_not_allowed` (only when an experiment switch is on) |
 | Routing | `owner_on_leave`, `owner_left`, `no_owner`, `cap_overflow`, `unrouted` |
 | Outcome | `sent`, `digested`, `acknowledged`, `acted`, `dismissed` (with a reason), `expired` |
 

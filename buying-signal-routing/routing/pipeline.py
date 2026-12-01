@@ -60,7 +60,7 @@ def run_pipeline(ctx, raw_rows, cfg, simulate=True):
         sc = scorer.score(sig, acct)
         dec["score"] = sc["score"]
         if not sc["alert"]:
-            dec.update(final_stage="scoring", reason="below_threshold")
+            dec.update(final_stage="scoring", reason="solo_not_allowed" if sc["solo_blocked"] else "below_threshold")
             continue
         rt = router.route(acct, day)
         if rt["delivery"] == "unrouted":

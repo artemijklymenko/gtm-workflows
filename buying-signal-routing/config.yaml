@@ -33,6 +33,7 @@ suppression:
   order: [do_not_contact, existing_customer, open_deal, too_old, recently_alerted]   # first rule that fires wins
   too_old_days: 14
   recently_alerted_days: 14
+  breakthrough_types: []        # EXPERIMENT SWITCH, off. Signal types that may pass the recently-alerted rule. See reports/EXPERIMENTS.md. Not applied.
 
 scoring:
   alert_threshold: 50           # ASSUMPTION
@@ -51,6 +52,7 @@ scoring:
     field_workers: [{min: 200, points: 12}, {min: 20, points: 8}]   # company brief: Qualified needs at least 20 field workers
     tooling: {spreadsheets: 6, legacy_scheduling_software: 6, competitor_tool: 6, in_house_tool: 2, none: 0}
     bands: [{name: low, max: 5}, {name: mid, max: 13}, {name: high, max: 99}]
+  solo_blocked_types: []        # EXPERIMENT SWITCH, off. Signal types that may not alert without another type on the account in the stacking window. Not applied.
   stacking:
     window_days: 30
     points_per_other_type: 12

@@ -57,5 +57,7 @@ class Scorer:
         stacked = self.stacked_types(sig, acct)
         stack_pts = min(len(stacked) * s["stacking"]["points_per_other_type"], s["stacking"]["max_points"])
         total = round(type_pts * mult + fit + stack_pts, 2)
+        solo_blocked = sig["type"] in s.get("solo_blocked_types", []) and not stacked    # experiment switch, empty by default
         return {"score": total, "type_points": type_pts, "freshness": mult, "fit": fit, "stacking": stack_pts,
-                "stacked": stacked, "age_days": round(age, 2), "alert": total >= s["alert_threshold"]}
+                "stacked": stacked, "age_days": round(age, 2), "solo_blocked": solo_blocked,
+                "alert": total >= s["alert_threshold"] and not solo_blocked}

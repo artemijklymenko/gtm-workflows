@@ -47,7 +47,7 @@ Each stage reports a count in and a count out. The order is fixed because each s
 | 2 | Entity matching | Finds the account. Uses only accounts that existed at the arrival time. | matched, `ambiguous` (queue), `no_account` |
 | 3 | Dedupe | Same account, same signal type, event times within the window: later arrival is a duplicate of the earlier one. | `duplicate_cross_source`, `duplicate_same_feed` |
 | 4 | Suppression | First rule that fires wins, in this order. | `do_not_contact`, `existing_customer`, `open_deal`, `too_old`, `recently_alerted` |
-| 5 | Scoring | Points from config. Below the threshold: signal log only. | `below_threshold` |
+| 5 | Scoring | Points from config. Below the threshold: signal log only. | `below_threshold` (and `solo_not_allowed`, only when an experiment switch is on) |
 | 6 | Routing and cap | Owner, or cover. Daily cap per receiving rep. Overflow goes to a digest. | `owner_on_leave`, `owner_left`, `no_owner`, `unrouted`, `cap_overflow` |
 | 7 | Alert text | A plain template. No model writes it. | none |
 | 8 | Outcome handling | State machine, CRM-shaped output files. | none |
@@ -236,4 +236,5 @@ Dated changes after this first version. The CHANGELOG has the numbers.
 - 2026-12-01 (CHANGELOG 17): the volume baseline is marked as an assumption, section 1 item 2 is marked as a premise, and weekend handling is added to the open decisions. `reports/VOLUME.md` now shows the maximum before the cap, where the busiest rep-day comes from, a per-rep table, weekdays against weekends, and the share of the reduction by stage. Suppression does the work and the cap almost never binds.
 - 2026-12-01 (CHANGELOG 19): the list of fields that the no-look-ahead test cannot protect is widened from the fit fields to the account owner, segment and name as well. A test documents that changing each of them moves earlier decisions.
 - 2026-12-01 (CHANGELOG 20): the shuffle test is repeated with one unit per account (the first alert of each account), and a result at the smallest value the test can give is written as "below 0.0005 (the floor of 2,000 shuffles)" and not as a number. The caveat that alerts on one account are not independent is in the README and `VALIDATION.md` as well as here.
+- 2026-12-01 (CHANGELOG 26): section 7 gets two worked experiments, each run alone against the unchanged baseline, with the hypothesis committed before the run. They need two config switches that are empty in `config.yaml`: `scoring.solo_blocked_types` and `suppression.breakthrough_types`. Nothing is applied.
 

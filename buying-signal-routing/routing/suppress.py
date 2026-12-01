@@ -42,7 +42,7 @@ class Suppressor:
                 return rule
             if rule == "too_old" and (sig["arrived_at"] - sig["event_at"]).total_seconds() > self.cfg["too_old_days"] * 86400:
                 return rule
-            if rule == "recently_alerted":
+            if rule == "recently_alerted" and sig["type"] not in self.cfg.get("breakthrough_types", []):     # experiment switch, empty by default
                 last = self.last_alert.get(acct)
                 if last is not None and (day - last).days <= self.cfg["recently_alerted_days"]:
                     return rule
