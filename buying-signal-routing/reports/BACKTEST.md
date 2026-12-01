@@ -114,13 +114,15 @@ Limits. The generator ties planted signals to deals by type only. It places no t
 
 Change: web_visit type points 45 to 25 (`scoring.type_points.web_visit`). Method from `DESIGN.md` section 7: change one value, re-run on the same replay, count what the change removes and adds, and compare the removed alerts with the kept ones. This is in-sample and is not a recommendation.
 
-| Group of alerts (in the evaluation window) | Alerts | Opened a deal | Rate | First half of the year (alerts, deals) | Second half (alerts, deals) |
+| Group of alerts (in the evaluation window) | Alerts | Opened a deal | Rate | First half of the year (alerts, deals, rate) | Second half (alerts, deals, rate) |
 |---|---|---|---|---|---|
-| kept | 558 | 284 | 50.9% | 301, 191 | 257, 93 |
-| removed | 439 | 143 | 32.6% | 228, 100 | 211, 43 |
-| added | 90 | 43 | 47.8% | 53, 30 | 37, 13 |
+| kept | 558 | 284 | 50.9% | 301, 191, 63.5% | 257, 93, 36.2% |
+| removed | 439 | 143 | 32.6% | 228, 100, 43.9% | 211, 43, 20.4% |
+| added | 90 | 43 | 47.8% | 53, 30, 56.6% | 37, 13, 35.1% |
 
-All alerts before the change: 1,256. After: 824. Difference in rate, kept minus removed: 18.3 points. Chance gave a difference at least that large in below 0.0005 (the floor of 2,000 shuffles) of 2,000 label shuffles.
+This demonstration is circular. It lowers the points of `web_visit`, which has the lowest lift of the five types on alerts (1.04), so removing its alerts raises the hit rate of what is left, whichever way the data fall. It shows nothing about whether the new points are better. It is in-sample, not applied to `config.yaml`, and for the owner to decide. In the half-year split the kept alerts hit 63.5% of the time in the first half and 36.2% in the second, in line with the fall of the base rate over the year (see the section on the base rate).
+
+All alerts before the change: 1,256. After: 824. Difference in rate, kept minus removed: 18.3 points. Share of 2,000 label shuffles with a difference at least that large: below 0.0005 (the floor of 2,000 shuffles).
 Alerts per rep per day, mean over 2,920 rep-days: 0.430 before, 0.282 after.
 
 ![Alerted accounts against comparable accounts](charts/backtest_by_type.png)

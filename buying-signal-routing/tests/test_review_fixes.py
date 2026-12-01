@@ -194,3 +194,21 @@ def test_the_committed_output_files_carry_the_marker():
     for name in ("alerts.csv", "crm_tasks.csv", "crm_signal_log.csv"):
         with open(out / name, encoding="utf-8") as f:
             assert "simulated" in csv.DictReader(f).fieldnames
+
+
+# ---- fix 10: smaller wording
+
+def test_the_misses_are_said_to_be_by_construction_and_the_demonstration_is_called_circular():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    assert "by construction" in (root / "VALIDATION.md").read_text(encoding="utf-8").split("## 3. Duplicates")[1].split("## 4.")[0]
+    assert "circular" in (root / "reports" / "BACKTEST.md").read_text(encoding="utf-8")
+    assert "circular" in (root / "README.md").read_text(encoding="utf-8")
+
+
+def test_changelog_entry_11_has_a_dated_correction_and_keeps_its_original_line():
+    from pathlib import Path
+    log = (Path(__file__).resolve().parent.parent / "CHANGELOG.md").read_text(encoding="utf-8")
+    entry = log.split("## 11.")[1].split("## 12.")[0]
+    assert "no changes made afterwards to any rule" in entry
+    assert "Correction, 2026-12-01" in entry and "found by reading counts" in entry

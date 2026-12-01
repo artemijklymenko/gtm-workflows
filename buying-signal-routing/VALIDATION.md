@@ -69,7 +69,7 @@ For `non_account` rows the right answer is 'No account'. For all others it is th
 | missed (passed dedupe) | 155 |
 | left earlier (intake, queue or unmatched), not testable | 54 |
 
-Of 618 second reports that reached dedupe, 457 were found and 155 missed. Why the misses: event times more than 48 hours apart 100, original never reached dedupe 55.
+Of 618 second reports that reached dedupe, 457 were found and 155 missed. Why the misses: event times more than 48 hours apart 100, original never reached dedupe 55. The misses with event times more than 48 hours apart are by construction: the generator gives 20% of second reports an event time 49 to 72 hours from the first, against a 48-hour window, so the rule cannot link them.
 
 Distinct events merged by mistake: 152 on the true account, and 11 after a wrong account match (a website row with a wrong domain lands on another account and is merged with that account's own visit). Removed inside a planted burst, as intended: 377.
 

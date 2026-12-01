@@ -396,7 +396,7 @@ def build(R, answer_dir, gcfg):
     out += ["## 3. Duplicates", "",
             table(["Second report of an event", "Rows"], [["found, linked to its own first report", cnt["found"]], ["removed, linked to a different event", cnt["wrong_link"]],
                                                           ["missed (passed dedupe)", cnt["missed"]], ["left earlier (intake, queue or unmatched), not testable", cnt["left_before_dedupe"]]]), "",
-            f"Of {num(tested)} second reports that reached dedupe, {num(cnt['found'])} were found and {num(cnt['missed'])} missed. Why the misses: {reasons(why)}.", "",
+            f"Of {num(tested)} second reports that reached dedupe, {num(cnt['found'])} were found and {num(cnt['missed'])} missed. Why the misses: {reasons(why)}. The misses with event times more than {cfg['dedupe']['window_hours']} hours apart are by construction: the generator gives {pct(1 - gcfg['second_report_skew']['p_same_event_time'], 0)} of second reports an event time {gcfg['second_report_skew']['late_hours'][0]} to {gcfg['second_report_skew']['late_hours'][1]} hours from the first, against a {cfg['dedupe']['window_hours']}-hour window, so the rule cannot link them.", "",
             f"Distinct events merged by mistake: {num(fm['two distinct events on the true account'])} on the true account, and {num(fm['after a wrong account match'])} after a wrong account match (a website row with a wrong domain lands on another account and is merged with that account's own visit). Removed inside a planted burst, as intended: {num(fm['inside a planted burst (intended)'])}.", ""]
     full = [b for b, c in bursts.items() if c["reached"] == c["rows"]]
     one = [b for b in full if bursts[b]["kept"] == 1]

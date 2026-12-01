@@ -85,6 +85,10 @@ def pipeline_report(R):
 
 # ---------------------------------------------------------------- backtest
 
+def _half_rate(h):
+    return pct(h["hits"] / h["n"]) if h["n"] else "n/a"
+
+
 def _row(g, label, P):
     return [label, num(g["units"]), num(g["hits"]), pct(g["rate"]), f"{pct(g['ci'][0])} to {pct(g['ci'][1])}",
             f"{num(g['ctrl_hits'])} of {num(g['ctrl_units'])}", pct(g["ctrl_rate"]), pct(g["matched_rate"]),
@@ -158,10 +162,11 @@ def backtest_report(R):
     w = R["whatif"]
     out += ["## One rule changed, as a demonstration", "",
             f"Change: {w['description']}. Method from `DESIGN.md` section 7: change one value, re-run on the same replay, count what the change removes and adds, and compare the removed alerts with the kept ones. This is in-sample and is not a recommendation.", "",
-            table(["Group of alerts (in the evaluation window)", "Alerts", "Opened a deal", "Rate", "First half of the year (alerts, deals)", "Second half (alerts, deals)"],
+            table(["Group of alerts (in the evaluation window)", "Alerts", "Opened a deal", "Rate", "First half of the year (alerts, deals, rate)", "Second half (alerts, deals, rate)"],
                   [[k, num(w["cmp"][k]["n"]), num(w["cmp"][k]["hits"]), pct(w["cmp"][k]["hits"] / w["cmp"][k]["n"]) if w["cmp"][k]["n"] else "n/a",
-                    f"{w['cmp'][k]['h1']['n']}, {w['cmp'][k]['h1']['hits']}", f"{w['cmp'][k]['h2']['n']}, {w['cmp'][k]['h2']['hits']}"] for k in ("kept", "removed", "added")]), "",
-            f"All alerts before the change: {num(w['cmp']['alerts_before'])}. After: {num(w['cmp']['alerts_after'])}. Difference in rate, kept minus removed: {w['cmp']['difference'] * 100:.1f} points. Chance gave a difference at least that large in {pfmt(w['cmp']['p_value'], b['permutations'])} of {num(b['permutations'])} label shuffles.",
+                    f"{w['cmp'][k]['h1']['n']}, {w['cmp'][k]['h1']['hits']}, {_half_rate(w['cmp'][k]['h1'])}", f"{w['cmp'][k]['h2']['n']}, {w['cmp'][k]['h2']['hits']}, {_half_rate(w['cmp'][k]['h2'])}"] for k in ("kept", "removed", "added")]), "",
+            f"This demonstration is circular. It lowers the points of `{w['type']}`, {'which has the lowest lift of the five types on alerts' if w['type'] == min(cfg['signal_types'], key=lambda g: bt['alerts'][g]['lift']) else 'whose lift on alerts is'} ({bt['alerts'][w['type']]['lift']:.2f}), so removing its alerts raises the hit rate of what is left, whichever way the data fall. It shows nothing about whether the new points are better. It is in-sample, not applied to `config.yaml`, and for the owner to decide. In the half-year split the kept alerts hit {_half_rate(w['cmp']['kept']['h1'])} of the time in the first half and {_half_rate(w['cmp']['kept']['h2'])} in the second, in line with the fall of the base rate over the year (see the section on the base rate).", "",
+            f"All alerts before the change: {num(w['cmp']['alerts_before'])}. After: {num(w['cmp']['alerts_after'])}. Difference in rate, kept minus removed: {w['cmp']['difference'] * 100:.1f} points. Share of {num(b['permutations'])} label shuffles with a difference at least that large: {pfmt(w['cmp']['p_value'], b['permutations'])}.",
             "Alerts per rep per day, mean over 2,920 rep-days: "
             f"{w['mean_before']:.3f} before, {w['mean_after']:.3f} after.", ""]
     out += ["![Alerted accounts against comparable accounts](charts/backtest_by_type.png)", ""]

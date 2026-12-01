@@ -41,7 +41,7 @@ def main(quiet=False):
     vol["extras"] = volume.extras(result, ctx, cfg)
     caps = volume.cap_sensitivity(ctx, raw, cfg)
     new, cmp = whatif.run_change(ctx, raw, cfg, result, WHATIF_PATH, WHATIF_VALUE)
-    w = {"description": f"web_visit type points {cfg['scoring']['type_points']['web_visit']} to {WHATIF_VALUE} (`scoring.type_points.web_visit`)", "cmp": cmp,
+    w = {"type": WHATIF_PATH[-1], "description": f"web_visit type points {cfg['scoring']['type_points']['web_visit']} to {WHATIF_VALUE} (`scoring.type_points.web_visit`)", "cmp": cmp,
          "mean_before": len(result["alerts"]) / vol["rep_days"], "mean_after": len(new["alerts"]) / vol["rep_days"]}
     R = {"cfg": cfg, "ctx": ctx, "raw": raw, "result": result, "backtest": bt, "volume": vol, "cap_rows": caps, "whatif": w,
          "monitor": monitor.run_monitor(result, cfg), "examples": pick_examples(result["alerts"])}
