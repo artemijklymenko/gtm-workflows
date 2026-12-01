@@ -95,6 +95,7 @@ class FinanceStub:
         if reason and not self._find(idempotency_key):
             self.stats["rejected"] += 1
             raise Rejected(reason)
+        replayed = bool(self.honors and self._find(idempotency_key))
         inv = self._create_once(payload, idempotency_key, now, "request")
         if rng.random() < self.faults.get("duplicate_delivery_rate", 0.0):
             self.stats["duplicate_delivered"] += 1
@@ -102,7 +103,7 @@ class FinanceStub:
         if rng.random() < self.faults.get("lost_response_rate", 0.0):
             self.stats["lost_response"] += 1
             raise Timeout("response lost")
-        return dict(inv)
+        return dict(inv, replayed=replayed)          # `replayed` is in the response only, never stored
 
     def _find(self, key):
         return [i for i in self.state["invoices"] if i["idempotency_key"] == key]

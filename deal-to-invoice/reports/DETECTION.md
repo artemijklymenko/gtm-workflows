@@ -25,7 +25,7 @@ Detection times depend on the thresholds below and on the simulated clock. They 
 | First monitor alert, hours after the first affected invoice was ready | 0.5 |
 | First reconciliation finding at | 2026-06-24 18:15 |
 | First reconciliation finding, hours after the first affected invoice was ready | 27.8 |
-| Reconciliation read attempts that failed (it retries every tick until a read works) | 183 |
+| Reconciliation read attempts that failed (it retries every tick until a read works) | 195 |
 
 Reconciliation reads finance through the same API, so during the outage its read fails and it retries every tick. It sees the gap only after finance is back, which is why the monitor signals on queue age and error rate come first.
 
@@ -52,8 +52,8 @@ Hourly evaluations at which a signal was on. Inside means inside the injected ou
 
 | Signal | Inside fault windows | Outside |
 | --- | --- | --- |
-| queue_age | 56 | 0 |
-| error_rate | 9 | 0 |
-| recon_gap | 36 | 0 |
+| queue_age | 46 | 0 |
+| error_rate | 10 | 0 |
+| recon_gap | 35 | 0 |
 
 ![Queue age through the outage](charts/detection_outage.png)

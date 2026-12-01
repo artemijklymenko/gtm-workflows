@@ -98,7 +98,9 @@ def test_lost_response_never_duplicates_even_if_finance_ignores_keys(tmp_path):
         s.enqueue(payload(1, f"D{i}"), T0)
     run_until_quiet(s, fin, T0, minutes=60 * 24 * 10)
     keys = [i["idempotency_key"] for i in fin.snapshot()]
-    assert len(keys) == len(set(keys)) == sum(1 for i in s.items.values() if i.state == "sent")
+    assert len(keys) == len(set(keys))                                  # no key twice, although finance ignores keys
+    sent = {k for k, i in s.items.items() if i.state == "sent"}
+    assert sent <= set(keys) and all(s.items[k].state == "dead" and s.items[k].ambiguous for k in set(keys) - sent)   # the rest ran out of attempts after a lost response
     assert fin.stats["lost_response"] > 5
 
 
@@ -145,7 +147,7 @@ def test_error_rate_counts_timeouts_and_unavailable_not_rejections(tmp_path):
     for i in range(5):
         s.enqueue(payload(1, f"D{i}"), T0)
     s.step(T0)
-    assert s.error_rate(T0, 60) == (0.0, 5)
+    assert s.error_rate(T0, 60) == (0.0, 10)       # a lookup and a create for each of the 5 items; the rejections are answers, not failures
     s2, fin2, _ = make(tmp_path / "x", timeout_rate=1.0)
     for i in range(5):
         s2.enqueue(payload(1, f"D{i}"), T0)

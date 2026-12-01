@@ -220,3 +220,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 ### 2026-12-01: chaos suite against both kinds of finance (after the independent review)
 
 - The chaos matrix runs against a finance stand-in that honors idempotency keys and against one that ignores them. Only the second run exercises the sender's own duplicate defense, because with keys honored the stand-in hides a missing lookup. The invariants differ by mode (section 8 lists them as they were first written; `d2ilib/simulate.py` `check_invariants` is the current list). Two permanent mutation tests (no lookup, no dead-lettering) must make the suite fail.
+
+### 2026-12-01: crash safety of the sender (after the independent review)
+
+- The send queue is persisted in SQLite. An item is marked attempting before each create call; on start, an item found attempting is ambiguous and its first step is a lookup by key. New items also start with a lookup. The finance stand-in file is written atomically. A simulation run no longer deletes finance state: a fresh folder per run, or an explicit state folder to resume. The tests kill the sender before the call, after the call and before the local write, and after the write. Section 5.3 above describes the sender as first written; this amendment replaces its "in memory" assumption.

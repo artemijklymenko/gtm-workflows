@@ -99,6 +99,7 @@ sender:
   backoff_base_minutes: 15
   backoff_factor: 2
   backoff_cap_minutes: 480
+  lookup_before_first_send: true   # the first step for a new item is a lookup by key, so a lost queue adopts what finance already holds
 dlq:
   redrive_hour: 9               # daily, for items that ran out of attempts. Rejected items are never redriven.
   max_redrives: 5

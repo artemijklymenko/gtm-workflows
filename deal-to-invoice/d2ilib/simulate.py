@@ -3,6 +3,7 @@
 Nothing sleeps. One tick is `sim.tick_minutes`. Everything the run reads comes from the CRM tables and inputs/. 
 """
 import random
+import tempfile
 from collections import Counter, defaultdict
 from copy import deepcopy
 from datetime import datetime, timedelta
@@ -16,7 +17,7 @@ from .inputs import RecordStore, load_inputs
 from .money import D
 from .monitor import Monitor
 from .reconcile import expected_from_invoices, reconcile
-from .sender import Sender
+from .sender import ProcessKilled, Sender
 
 
 class DealRec:
@@ -33,17 +34,38 @@ class Result:
     pass
 
 
-def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=None, worker_down=(), name="run", honors=None):
-    """Run one simulation. `store_factory()` returns a fresh RecordStore. Returns a Result."""
+class KillPlan:
+    """Kills the sender at the nth time it reaches a point (counted over the whole run, restarts included). plan: list of (point, n)."""
+
+    def __init__(self, plan):
+        self.plan, self.counts, self.fired = list(plan), Counter(), []
+
+    def __call__(self, point, item):
+        self.counts[point] += 1
+        if (point, self.counts[point]) in self.plan:
+            self.plan.remove((point, self.counts[point]))
+            self.fired.append((point, item.key))
+            raise ProcessKilled(point)
+
+
+def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=None, worker_down=(), name="run", honors=None, state_dir=None, kills=()):
+    """Run one simulation. `store_factory()` returns a fresh RecordStore. Returns a Result.
+
+    The finance file and the send queue live in `state_dir`. Without it a new empty folder is made inside `workdir`, so a run never meets old state
+    and nothing is deleted. Passing a `state_dir` that already holds state resumes it: that is how replay and restart are tested.
+    `kills` is a list of (point, n): the sender process is killed the nth time it reaches the point and restarted from the queue on disk."""
     seed = cfg["seed"] if seed is None else seed
     faults = deepcopy(cfg["faults"]) if faults is None else faults
     tick = timedelta(minutes=cfg["sim"]["tick_minutes"])
     store = store_factory()
-    path = Path(workdir) / f"finance_{name}_{seed}.json"
-    if path.exists():
-        path.unlink()
-    finance = FinanceStub(path, cfg, faults, seed, honors)
-    sender, monitor = Sender(finance, cfg), Monitor(cfg)
+    Path(workdir).mkdir(parents=True, exist_ok=True)
+    state = Path(state_dir) if state_dir else Path(tempfile.mkdtemp(prefix=f"{name}_{seed}_", dir=workdir))
+    state.mkdir(parents=True, exist_ok=True)
+    finance = FinanceStub(state / "finance.json", cfg, faults, seed, honors)
+    plan = KillPlan(kills)
+    queue_path = state / "queue.sqlite"
+    sender, monitor = Sender(finance, cfg, queue_path, hook=plan), Monitor(cfg)
+    restarts = 0
     ids = sorted(scope_deals(crm, cfg), key=lambda d: (inputs.close_times[d], d))
     recs = {d: DealRec(d, inputs.close_times[d]) for d in ids}
     t = (min(r.closed_at for r in recs.values()) - timedelta(days=cfg["sim"]["lead_days"])).replace(hour=0, minute=0)
@@ -102,7 +124,18 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
                     make_ready(rec, t)
         # 3. sender, unless the worker is down
         if not any(a <= t <= b for a, b in worker_down):
-            sender.step(t)
+            while True:
+                try:
+                    sender.step(t)
+                    break
+                except ProcessKilled:
+                    old, log = sender, sender.call_log
+                    old.close()
+                    sender = Sender(finance, cfg, queue_path, hook=plan)      # a new process reads the queue from disk
+                    sender.call_log, sender._call_times = log, [x for x, _ in log]
+                    sender.stats = old.stats
+                    sender.recovered += old.recovered
+                    restarts += 1
         # 4. daily redrive
         if t.hour == redrive_hour and t.minute < cfg["sim"]["tick_minutes"]:
             redriven += sender.redrive(t)
@@ -127,6 +160,7 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
     out.sender, out.finance, out.monitor, out.expected = sender, finance, monitor, expected
     out.recon_runs, out.t0, out.t_end, out.redriven, out.store = recon_runs, t0, t_end, redriven, store
     out.worker_down, out.recon_failed = list(worker_down), recon_failed
+    out.state_dir, out.restarts, out.kills_fired = state, restarts, plan.fired
     return out
 
 

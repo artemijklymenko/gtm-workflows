@@ -9,10 +9,10 @@ Lag is days from the close time to the moment finance stamped invoice 1. For the
 | Group | Deals | Manual baseline | Pipeline, default faults, one seed | Pipeline, no faults | Pipeline, default faults, 20 seeds pooled | Not issued by the end |
 | --- | --- | --- | --- | --- | --- | --- |
 | Ready at close (small sample) | 13 | 6.00 / 15.00 | 0.00 / 0.01 | 0.00 / 0.00 | 0.00 / 0.01 | 1 |
-| Waited in the fix queue | 22 | 8.00 / 16.00 | 2.29 / 4.38 | 2.26 / 4.38 | 2.46 / 3.92 | 1 |
-| All deals in scope | 35 | 8.00 / 16.00 | 1.64 / 3.34 | 1.61 / 3.33 | 1.73 / 3.67 | 2 |
+| Waited in the fix queue | 22 | 8.00 / 16.00 | 2.29 / 4.38 | 2.26 / 4.38 | 2.54 / 3.93 | 1 |
+| All deals in scope | 35 | 8.00 / 16.00 | 1.64 / 3.33 | 1.61 / 3.33 | 1.74 / 3.69 | 2 |
 
-For deals ready at close the pipeline lag is minutes when finance is up, because a deal is picked up on the next 15-minute tick: median 0.0 minutes in the one-seed default run. The longest is 2565.0 minutes, a deal that closed while a fault was active. The 0.00 days in the table is the minutes. The lag for the other group is the fix-queue wait, which comes from the assumed fix delays.
+For deals ready at close the pipeline lag is minutes when finance is up, because a deal is picked up on the next 15-minute tick: median 0.0 minutes in the one-seed default run. The longest is 2610.0 minutes, a deal that closed while a fault was active. The 0.00 days in the table is the minutes. The lag for the other group is the fix-queue wait, which comes from the assumed fix delays.
 
 A group of fewer than 20 deals is marked small sample. The pooled column repeats the simulation over seeds 1 to 20; the baseline has one draw per deal and does not change with the seed.
 
