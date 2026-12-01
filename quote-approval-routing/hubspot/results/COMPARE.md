@@ -3,13 +3,13 @@ Result: PASS
 
 ## Counts
 
-- Quotes in the case list: 43
-- Matched: 43
+- Quotes in the case list: 44
+- Matched: 44
 - Mismatched: 0
 - Not calculated (still blank at the last read): 0
 - Failed another check (association, input changed by HubSpot, unreadable): 0
 - Not seeded or not read: 0
-- Values checked: 1294; matched 1294; mismatched 0; not calculated 0
+- Values checked: 1325; matched 1325; mismatched 0; not calculated 0
 - Reads used: 1 of at most 6, 15 seconds apart
 - Tolerance: a difference under 0.005 (half the rounding step) on annual list, annual net, effective discount and the two line annual values. Every other number is exact. Text is exact.
 
@@ -60,6 +60,7 @@ Result: PASS
 | fix-line-without-term | precheck_fix | fix_and_resubmit | fix_and_resubmit | fix_and_resubmit | fix_and_resubmit | 31 of 31 | match |
 | dd-no-recurring-lines | precheck_deal_desk | deal_desk | deal_desk | deal_desk | deal_desk | 18 of 18 | match |
 | dd-no-list-price | precheck_deal_desk | deal_desk | deal_desk | deal_desk | deal_desk | 31 of 31 | match |
+| rounding-probe-exact-half | rounding_probe | approval_required | approval_required | sales_manager | sales_manager | 31 of 31 | match |
 
 ## Mismatches
 
