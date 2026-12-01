@@ -198,3 +198,8 @@ Suspected, not proven (open points, none can be settled offline):
 - Result lines: `line_items calculated: 13 of 13`, `quotes calculated: 27 of 27`, `quotes input: 2 of 2`, `quotes rollup: 10 of 10`, `blocked quote calculations: 0`. All 56 of 56 properties exist.
 - No formula was refused, so `render_formulas.py` is unchanged.
 - Next: run the same step again to show 0 creates and 0 updates.
+
+## Live build, step 2: create_properties, run 2 (idempotency check)
+
+- Run 46681886755: SUCCESS. `results/create_properties.json`: 0 creates, 0 updates, 46 unchanged, plus the 2 group checks. All 56 properties exist (13 + 4 on line items, 27 + 2 + 10 rollups on quotes).
+- Next: `seed`. First live use of the line item to quote association call and of a quote with `hs_currency` EUR in a USD account.

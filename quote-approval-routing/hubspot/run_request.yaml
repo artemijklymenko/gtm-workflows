@@ -1,2 +1,2 @@
 # Steps to run on the next push. One step at a time; see BUILD_LOG.md.
-steps: [create_properties]
+steps: [seed]
