@@ -67,9 +67,9 @@ Wrote `DESIGN.md` first and committed it alone, before any code: workflow diagra
 - Added `README.md`, this change log, dated amendments to `DESIGN.md` (monitor definitions, reconciliation reads through the API, corrections and scenarios), and `tests/test_docs.py`.
 - Reworded one phrase in `DESIGN.md` section 10 (a typo-level change).
 
-## After the independent review
+## After the review by a separate reviewer
 
-The review found the evidence weaker than the headline. The entries below are the fixes, one per commit, in order. Each gives the number before and after. Numbers marked "run" come from a run of the code in this folder.
+A separate reviewer that had not seen the build being made found the evidence weaker than the headline. The entries below are the fixes, one per commit, in order. Each gives the number before and after. Numbers marked "run" come from a run of the code in this folder.
 
 ## 15. D1: the chaos suite now tests the sender
 - Before: 42 of 42 chaos runs held, against a finance stand-in that always honored idempotency keys. With the sender's lookup removed, 42 of 42 still held. With retries made unlimited so nothing was dead-lettered, 42 of 42 still held.
@@ -134,3 +134,8 @@ The review found the evidence weaker than the headline. The entries below are th
 - After (run): shortest billed period 3 days (EUR 4469.04, D00367); worked one-day stub D00193 quarterly, EUR 3839.28 over 5 invoices; 89 invoices in finance at the end of the default run, 56 dated in the future, up to 13 for one deal. The 28 of 28 gate count stays labelled as a check against the generator.
 - Also recorded: the two invariant checks that could not fail (dead in every mode) were removed in D1, not here.
 - Tests: 473 before, 474 after (run), plus 6 new keys in the README number check.
+
+## 24. Wording: who the reviewer was
+- Before: the README, DESIGN.md and this log said "the independent review" or "an independent review".
+- Change: the same words as the root README: a separate reviewer that had not seen the build being made. Nothing more is claimed about the reviewer. No test required the old words (the test that requires "not blind and not independent" in VALIDATION.md is about the data, and is unchanged).
+- Tests: 474 before, 474 after (not re-run for this entry alone; the full run is in entry 31).

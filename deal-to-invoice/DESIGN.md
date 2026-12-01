@@ -222,39 +222,39 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 - Finance-side error kinds for the reconciliation validation: deleted, duplicate (a hand-made copy with another key), amount, customer, orphan.
 - The chaos tests count calls made inside each fault window, so a fault that never fired fails the test.
 
-### 2026-12-01: chaos suite against both kinds of finance (after the independent review)
+### 2026-12-01: chaos suite against both kinds of finance (after the review by a separate reviewer)
 
 - The chaos matrix runs against a finance stand-in that honors idempotency keys and against one that ignores them. Only the second run exercises the sender's own duplicate defense, because with keys honored the stand-in hides a missing lookup. The invariants differ by mode (section 8 lists them as they were first written; `d2ilib/simulate.py` `check_invariants` is the current list). Two permanent mutation tests (no lookup, no dead-lettering) must make the suite fail.
 
-### 2026-12-01: crash safety of the sender (after the independent review)
+### 2026-12-01: crash safety of the sender (after the review by a separate reviewer)
 
 - The send queue is persisted in SQLite. An item is marked attempting before each create call; on start, an item found attempting is ambiguous and its first step is a lookup by key. New items also start with a lookup. The finance stand-in file is written atomically. A simulation run no longer deletes finance state: a fresh folder per run, or an explicit state folder to resume. The tests kill the sender before the call, after the call and before the local write, and after the write. Section 5.3 above describes the sender as first written; this amendment replaces its "in memory" assumption.
 
-### 2026-12-01: scope and the deal amount (after the independent review)
+### 2026-12-01: scope and the deal amount (after the review by a separate reviewer)
 
 - Every closed-won deal that closed in the window enters the pipeline (126 of the 161 in the shared data). A deal with no accepted quote fails the gate with `no_accepted_quote`, owner role sales ops. The simulation has no correction for it, so its fix row stays open. The earlier text of this section ("35 deals", "the other deals are left out") described a scope that hid 91 deals.
 - The deal amount is an annual recurring value, and the shared data ties the quote's annual recurring value to it, not the quote total (`data/README.md`). The gate gains a check of the quote's annual recurring value, rebuilt from the lines, against the deal amount, with a tolerance in `config.yaml`. It warns by default. Block or warn is an open decision. Invariant 3 is reworded: it checks that finance equals the schedule built from the quote. It does not compare finance with the CRM deal amount.
 
-### 2026-12-01: reconciliation compares more fields (after the independent review)
+### 2026-12-01: reconciliation compares more fields (after the review by a separate reviewer)
 
 - Reconciliation joins on deal and period (not on the key; the duplicate finding is per deal and period, so a hand-made copy with another key is found) and compares net, VAT, gross, VAT rate, currency, customer, legal entity, VAT ID, period dates, payment terms, the invoice date of later periods and the due date. Amounts have no tolerance. A void or cancelled invoice counts as missing. The expectation still comes from the builder, so a wrong builder passes it. Section 5.4 above lists the findings as first written.
 
-### 2026-12-01: gate hardening (after the independent review)
+### 2026-12-01: gate hardening (after the review by a separate reviewer)
 
 - Added reasons: `no_accepted_quote` (first, and alone when it applies), `invalid_payment_terms`, `invalid_term` (whole number within bounds in config), `gate_error` and `build_failed` (an exception in the gate or the builder for one deal). The VAT ID is normalised (whitespace removed, upper-cased) before the format check and on the invoice. Each deal is gated and built on its own, so one deal's failure is a fix-queue row and not a stopped batch. The table in section 5.1 lists the eleven original checks.
 
-### 2026-12-01: key and payload (after the independent review)
+### 2026-12-01: key and payload (after the review by a separate reviewer)
 
 - The key is still `deal:quote:period`. The stand-in compares a hash of the whole payload when a key repeats. A second quote for a deal and period that already has an item is stopped before it is queued and goes to the fix queue (`requote_after_invoice`). The deal is gated and built again just before each create call and a change since ready stops the send (`changed_after_ready`). The design depends on two API capabilities of the real finance system: a lookup of an invoice by idempotency key, and keys that stay valid for the whole retry window (up to 5.6 days with the config values). Both are open decisions in the README (11 and 12). Credit notes are still not built.
 
-### 2026-12-01: what the lag report can show (after the independent review)
+### 2026-12-01: what the lag report can show (after the review by a separate reviewer)
 
 - Section 8 lists "Lag: closed-won to invoice issued, simulated pipeline against the baseline, split by ready at close and waited in the fix queue". That comparison carries no information: the ready group is zero by alignment of close times with the tick, the fix-queue group repeats the configured fix delays, and the baseline does not depend on readiness. The report now says so, drops the comparison and the chart, and keeps only the effect of faults on ready deals.
 
-### 2026-12-01: detection reported on two clocks (after the independent review)
+### 2026-12-01: detection reported on two clocks (after the review by a separate reviewer)
 
 - Section 8 says "time to the first monitor alert and time to the first reconciliation finding". Both are now given from the start of the window and from the first affected invoice, because the first invoice can be hours after the start and a traffic-fed monitor cannot fire before it. The failure modes table gains the no-traffic row. The detection report also repeats the event over seeds and moves the outage window in 14-day steps. Each scenario is still one kind of event.
 
-### 2026-12-01: the body made to describe what exists (after the independent review)
+### 2026-12-01: the body made to describe what exists (after the review by a separate reviewer)
 
 - Section 5.4 now lists the findings as built (deal and period, not key, for duplicates; the compared fields), section 5.2 says reconciliation does not join on the key, section 7 names the files and the validation module as they are (`corrections.csv`, `d2ilib/validation.py`) and says undetectable gaps are listed apart and not counted as misses, and section 8 lists the invariants that the code checks. Two checks that could never fire were removed from the invariant function. Earlier amendments above record each change on the day it was made.
