@@ -24,7 +24,7 @@
     },
     "line_items": {
       "list_status": 200,
-      "total_records": 8
+      "total_records": 97
     },
     "products": {
       "list_status": 200,
@@ -32,7 +32,7 @@
     },
     "quotes": {
       "list_status": 200,
-      "total_records": 6
+      "total_records": 54
     }
   },
   "tier_hints_status_codes": {
