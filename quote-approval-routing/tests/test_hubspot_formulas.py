@@ -101,15 +101,18 @@ def test_changing_the_yaml_changes_the_formulas(policy):
     assert "<= 12 " in new["nb_rule_discount"]["calculationFormula"]
     assert "<= 12 " not in old["nb_rule_discount"]["calculationFormula"]
     assert "<= 75 " in new["nb_rule_payment_terms"]["calculationFormula"]
-    assert "round_nearest(nb_ru_annual_list, 1)" == new["nb_annual_list"]["calculationFormula"]
+    assert "round_nearest((if is_present(nb_ru_annual_list) then nb_ru_annual_list else 0), 1)" == \
+        new["nb_annual_list"]["calculationFormula"]
 
 
 def test_discount_is_rounded_before_it_is_compared(policy, definitions):
     decimals = policy["rounding_decimals"]
     formula = formula_of(definitions, "nb_effective_discount_pct")
     assert f"round_nearest((nb_annual_list - nb_annual_net) / nb_annual_list * 100, {decimals})" in formula
-    assert formula_of(definitions, "nb_annual_list") == f"round_nearest(nb_ru_annual_list, {decimals})"
-    assert formula_of(definitions, "nb_annual_net") == f"round_nearest(nb_ru_annual_net, {decimals})"
+    assert formula_of(definitions, "nb_annual_list") == \
+        f"round_nearest((if is_present(nb_ru_annual_list) then nb_ru_annual_list else 0), {decimals})"
+    assert formula_of(definitions, "nb_annual_net") == \
+        f"round_nearest((if is_present(nb_ru_annual_net) then nb_ru_annual_net else 0), {decimals})"
 
 
 def test_sanity_limits_come_from_the_yaml(policy, definitions):
@@ -211,3 +214,75 @@ def test_a_blank_input_never_auto_approves(policy, definitions):
     result = simulate_quote(definitions, {}, [])
     assert result["nb_required_approver"] != "none"
     assert result["nb_route_outcome"] in ("deal_desk", "fix_and_resubmit")
+
+
+# --- 4. Blank inputs (HubSpot's blank rules, read from the live account) ---------------------
+
+def blanked_examples():
+    """Every example quote with one field removed at a time, plus a quote with no lines."""
+    import glob
+    for path in sorted(glob.glob(str(render_formulas.HERE.parent / "examples" / "quotes" / "*.json"))):
+        base = json.load(open(path, encoding="utf-8"))
+        name = path.rsplit("/", 1)[-1]
+        for key in ("currency", "payment_terms_days", "quote_level_discount_pct"):
+            quote = copy.deepcopy(base)
+            quote.pop(key, None)
+            yield f"{name} without {key}", quote
+        for index in range(len(base["line_items"])):
+            for key in ("kind", "list_unit_price", "unit_price", "quantity", "line_discount_pct",
+                        "billing_frequency", "term_months", "auto_renew"):
+                quote = copy.deepcopy(base)
+                quote["line_items"][index].pop(key, None)
+                yield f"{name} line {index} without {key}", quote
+        quote = copy.deepcopy(base)
+        quote["line_items"] = []
+        yield f"{name} with no lines", quote
+
+
+def test_one_blank_field_never_blanks_the_answer_and_matches_the_engine(policy, definitions):
+    """A blank input must not make HubSpot's answer blank, and must not auto-approve what the engine refuses."""
+    problems = []
+    count = 0
+    for label, quote in blanked_examples():
+        count += 1
+        result = hubspot_answer(definitions, quote)
+        if result["nb_required_approver"] is None or result["nb_route_outcome"] is None:
+            problems.append((label, "blank answer"))
+            continue
+        difference = check_one(definitions, policy, quote)
+        if difference:
+            problems.append((label, difference))
+    assert count > 100
+    assert not problems, problems[:5]
+
+
+def test_is_present_is_only_used_on_numbers_or_wrapped_text_and_checkboxes(definitions):
+    """HubSpot returned false for is_present(x) on a text, select or checkbox property that was set (probe round 4)."""
+    import re
+    not_numbers = {"nb_line_kind", "nb_auto_renew", "recurringbillingfrequency", "hs_currency"}
+    not_numbers |= {d["name"] for d in definitions if d["type"] != "number"}
+    for definition in definitions:
+        formula = definition.get("calculationFormula") or ""
+        for name in re.findall(r"is_present\(([A-Za-z_0-9]+)\)", formula):
+            assert name not in not_numbers, (definition["name"], name)
+
+
+def test_blank_rules_in_the_simulator():
+    """Each case below was read from HubSpot (probe rounds 3 and 4)."""
+    from formula_eval import evaluate
+    blank, seven = {"x": None, "y": None}, {"x": Decimal(7), "y": None}
+    assert evaluate("if x > 5 then 'big' else 'else_branch'", blank) is None
+    assert evaluate("if is_present(x) and x > 5 then 'big' else 'other'", blank) == "other"
+    assert evaluate("if x > 5 and is_present(x) then 'big' else 'other'", blank) is None
+    assert evaluate("if not is_present(x) or x <= 0 then 'bad' else 'ok'", blank) == "bad"
+    assert evaluate("if x <= 0 or not is_present(x) then 'bad' else 'ok'", blank) is None
+    assert evaluate("if x > 5 or y > 5 then 'T' else 'F'", seven) == "T"
+    assert evaluate("if y > 5 or x > 5 then 'T' else 'F'", seven) is None
+    assert evaluate("if x < 5 and y > 5 then 'T' else 'F'", seven) == "F"
+    assert evaluate("if x < 5 or y > 5 then 'T' else 'F'", seven) is None
+    assert evaluate("if x > 0 and y > 5 then 'T' else 'F'", seven) is None
+    assert evaluate("if not (x > 5) then 1 else 0", blank) is None
+    assert evaluate("(if is_present(x) then x else 0) + 1", blank) == 1
+    assert evaluate("if bool(f) then 1 else 0", {"f": None}) is None
+    assert evaluate("if is_present(bool(f)) then 1 else 9", {"f": None}) == 9
+    assert evaluate("if is_present(x) then 1 else 0", {"x": Decimal(0)}) == 1

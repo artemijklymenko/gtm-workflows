@@ -131,7 +131,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if string(nb_line_kind) = 'recurring' then 1 else 0",
+      "calculationFormula": "if is_present(string(nb_line_kind)) and string(nb_line_kind) = 'recurring' then 1 else 0",
       "description": ""
     },
     {
@@ -153,7 +153,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if string(nb_line_kind) = 'one_time' and is_present(price) and price < 0 then 1 else 0",
+      "calculationFormula": "if is_present(string(nb_line_kind)) and string(nb_line_kind) = 'one_time' and is_present(price) and price < 0 then 1 else 0",
       "description": "A one-time line with a negative unit price. The quote goes to deal desk"
     },
     {
@@ -164,7 +164,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if string(recurringbillingfrequency) = 'monthly' then 12 elseif string(recurringbillingfrequency) = 'quarterly' then 4 elseif string(recurringbillingfrequency) = 'annually' then 1 else 0",
+      "calculationFormula": "if not is_present(string(recurringbillingfrequency)) then 0 elseif string(recurringbillingfrequency) = 'monthly' then 12 elseif string(recurringbillingfrequency) = 'quarterly' then 4 elseif string(recurringbillingfrequency) = 'annually' then 1 else 0",
       "description": "0 means the billing frequency is not one the policy knows"
     },
     {
@@ -186,7 +186,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if not (string(nb_line_kind) = 'recurring' or string(nb_line_kind) = 'one_time') then 1 elseif nb_line_is_recurring = 1 and (not is_present(price) or not is_present(quantity) or quantity <= 0 or quantity > 1000000 or (price > 10000000 or 0 - price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price < 0) or (is_present(hs_discount_percentage) and (hs_discount_percentage < 0 or hs_discount_percentage > 100)) or nb_line_billings_per_year = 0 or (is_present(nb_term_months) and (nb_term_months < 1 or round_down(nb_term_months, 0) != nb_term_months))) then 1 else 0",
+      "calculationFormula": "if not (is_present(string(nb_line_kind)) and (string(nb_line_kind) = 'recurring' or string(nb_line_kind) = 'one_time')) then 1 elseif nb_line_is_recurring = 1 and (not is_present(price) or not is_present(quantity) or quantity <= 0 or quantity > 1000000 or (price > 10000000 or 0 - price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price < 0) or (is_present(hs_discount_percentage) and (hs_discount_percentage < 0 or hs_discount_percentage > 100)) or nb_line_billings_per_year = 0 or (is_present(nb_term_months) and (nb_term_months < 1 or round_down(nb_term_months, 0) != nb_term_months))) then 1 else 0",
       "description": "1 when a value cannot be worked with. The quote goes to deal desk"
     },
     {
@@ -219,7 +219,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and not bool(nb_auto_renew) then 1 else 0",
+      "calculationFormula": "if nb_line_is_recurring = 1 and not (is_present(bool(nb_auto_renew)) and bool(nb_auto_renew)) then 1 else 0",
       "description": ""
     },
     {
@@ -424,8 +424,8 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "round_nearest(nb_ru_annual_list, 2)",
-      "description": "Rounded before any comparison"
+      "calculationFormula": "round_nearest((if is_present(nb_ru_annual_list) then nb_ru_annual_list else 0), 2)",
+      "description": "Rounded before any comparison. A blank rollup counts as 0 here; nb_dd_unreadable still catches it"
     },
     {
       "name": "nb_annual_net",
@@ -435,7 +435,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "round_nearest(nb_ru_annual_net, 2)",
+      "calculationFormula": "round_nearest((if is_present(nb_ru_annual_net) then nb_ru_annual_net else 0), 2)",
       "description": ""
     },
     {
@@ -468,7 +468,7 @@
       "objectType": "quotes",
       "type": "string",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_term_max >= 1 and nb_ru_term_max <= 1 and nb_ru_no_autorenew_lines = 0 then 'sales_manager' elseif nb_ru_term_max >= 2 and nb_ru_term_max <= 11 then 'vp_sales' elseif nb_ru_term_max >= 12 and nb_ru_term_max <= 12 then 'none' elseif nb_ru_term_max >= 13 and nb_ru_term_max <= 23 then 'vp_sales' elseif nb_ru_term_max >= 24 and nb_ru_term_max <= 24 then 'none' elseif nb_ru_term_max >= 25 and nb_ru_term_max <= 35 then 'vp_sales' elseif nb_ru_term_max >= 36 and nb_ru_term_max <= 36 then 'vp_sales' elseif nb_ru_term_max >= 37 then 'finance' else 'uncovered'",
+      "calculationFormula": "if (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 1 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 1 and (if is_present(nb_ru_no_autorenew_lines) then nb_ru_no_autorenew_lines else 0) = 0 then 'sales_manager' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 2 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 11 then 'vp_sales' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 12 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 12 then 'none' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 13 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 23 then 'vp_sales' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 24 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 24 then 'none' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 25 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 35 then 'vp_sales' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 36 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 36 then 'vp_sales' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 37 then 'finance' else 'uncovered'",
       "description": ""
     },
     {
@@ -545,7 +545,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_missing_term_lines > 0 then 1 else 0",
+      "calculationFormula": "if is_present(nb_ru_missing_term_lines) and nb_ru_missing_term_lines > 0 then 1 else 0",
       "description": ""
     },
     {
@@ -589,7 +589,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if string(hs_currency) = 'EUR' then 0 else 1",
+      "calculationFormula": "if is_present(string(hs_currency)) and string(hs_currency) = 'EUR' then 0 else 1",
       "description": ""
     },
     {
@@ -600,7 +600,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_recurring_lines > 0 then 0 else 1",
+      "calculationFormula": "if is_present(nb_ru_recurring_lines) and nb_ru_recurring_lines > 0 then 0 else 1",
       "description": ""
     },
     {
@@ -611,7 +611,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_term_max = nb_ru_term_min then 0 else 1",
+      "calculationFormula": "if is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and nb_ru_term_max = nb_ru_term_min then 0 else 1",
       "description": ""
     },
     {
@@ -622,7 +622,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_no_list_price_lines > 0 then 1 else 0",
+      "calculationFormula": "if is_present(nb_ru_no_list_price_lines) and nb_ru_no_list_price_lines > 0 then 1 else 0",
       "description": ""
     },
     {
@@ -633,7 +633,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_one_time_credit_lines > 0 then 1 else 0",
+      "calculationFormula": "if is_present(nb_ru_one_time_credit_lines) and nb_ru_one_time_credit_lines > 0 then 1 else 0",
       "description": ""
     },
     {

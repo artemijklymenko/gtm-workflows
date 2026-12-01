@@ -179,3 +179,39 @@ Tests: 199 passed before, 201 after. `render_formulas.py --check`: up to date. E
 One-off run of the generated formulas in the simulator over the full grid: 63,954 representable quotes of 65,772,
 0 mismatches against the engine (before this change the same figure was 0 as well).
 Not covered: that HubSpot accepts the full generated formulas. The create step is the first test of that.
+
+## D2. Formula grammar: blank inputs, `is_present` on text and checkboxes (found by the live probe, 2026-12-01)
+
+Why: probe rounds 2 to 4 (`hubspot/results/probe_results_run2.json` to `run4.json`) read how HubSpot treats a blank input.
+Assumption 1 in `hubspot/NOTES.md` (a blank in a condition counts as false) was wrong. What HubSpot did:
+- `if x > 5 then 'big' else 'else_branch'` with x blank gave blank, not the else branch.
+- `and` and `or` read left to right. `is_present(x) and x > 5` gave false. `x > 5 and is_present(x)` gave blank.
+  `not is_present(x) or x <= 0` gave true. `x <= 0 or not is_present(x)` gave blank. `true and blank` and `false or blank` gave blank.
+- `not (x > 5)`, `bool(blank)` and `string(blank) = 'recurring'` gave blank.
+- `is_present(x)` on a select, text or checkbox property gave false even when a value was set. It worked as
+  `is_present(string(x))` and `is_present(bool(x))`.
+- `(if is_present(x) then x else 0) + 1` gave 1 on a blank and 8 on 7.
+The simulator had treated a blank condition as false. Under HubSpot's rules the old formulas gave a wrong answer
+for 31 of the 63,954 representable grid quotes. Examples: a line with a blank kind or a blank billing frequency gave
+`approval_required / sales_manager` where the engine says `deal_desk`, and a blank currency or a quote with no
+lines gave a blank answer. In the 164 one-field-blank variants of the example quotes (new test), 29 failed.
+
+What changed:
+- `formula_eval.py`: the simulator now follows the blank rules above (`and`, `or`, `not`, `if`, `bool`, `string`).
+- `render_formulas.py`: every comparison on a value that can be blank is written behind its own `is_present`
+  check (`text_is`, `positive`), or the value is wrapped as `(if is_present(x) then x else 0)` (`blank_to`).
+  Line formulas: `nb_line_is_recurring`, `nb_line_one_time_credit`, `nb_line_bad`, `nb_line_billings_per_year`,
+  `nb_line_no_autorenew`. Quote formulas: `nb_annual_list`, `nb_annual_net` (a blank rollup counts as 0 there, and
+  `nb_dd_unreadable` still reads the raw rollups), `nb_rule_term`, `nb_fix_missing_term`, `nb_dd_currency`,
+  `nb_dd_no_recurring`, `nb_dd_mixed_terms`, `nb_dd_no_list_price`, `nb_dd_one_time_credit`. No policy number changed.
+  The property count is still 56.
+- `tests/test_hubspot_formulas.py`: three new tests. One blank field at a time on every example quote (164 variants,
+  including a quote with no lines): the answer is never blank and equals the engine. `is_present` is only used on
+  numbers or on `string()` and `bool()`. Nine blank-rule cases read from HubSpot are pinned in the simulator.
+  Two assertions on the exact `nb_annual_list` and `nb_annual_net` text were updated.
+
+Tests: 201 passed before, 204 after. `render_formulas.py --check`: up to date. One-off run of the formulas in the
+simulator over the full grid (63,954 representable quotes): 31 mismatches with the old formulas under the new
+blank rules, 0 after.
+Not verified: how a HubSpot rollup treats a quote with no lines (blank or 0), and `not`, `elseif` conditions
+and `max` with a blank (the sim assumes blank for each). The guards do not depend on the answer.

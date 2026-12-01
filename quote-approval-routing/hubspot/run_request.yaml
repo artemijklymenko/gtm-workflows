@@ -1,2 +1,3 @@
 # Steps to run on the next push. One step at a time; see BUILD_LOG.md.
-steps: [probe]
+# Empty while the formula changes are reviewed offline. Nothing is requested.
+steps: []

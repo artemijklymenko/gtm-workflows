@@ -4,8 +4,15 @@ Why it exists: it lets the tests run the GENERATED formulas on test quotes and c
 the answer with the Python engine, with no HubSpot account. It checks the logic of the
 formulas. It does NOT prove that HubSpot accepts the syntax or rounds the same way.
 
-Assumptions (also listed in NOTES.md): numbers are exact decimals; a blank (None) in
-arithmetic or a comparison gives blank; a blank in a condition counts as false.
+Blank rules, read from the live account (probe rounds 2 to 4, see NOTES.md):
+- a blank in arithmetic, `max`, rounding or a comparison gives blank;
+- a blank condition makes the whole `if` blank. The else branch does not run;
+- `and` and `or` read left to right. `false and x` is false and `true or x` is true whatever x is.
+  A blank on the left gives blank. `true and blank` and `false or blank` give blank;
+- `not blank`, `bool(blank)` and `string(blank)` give blank;
+- `is_present` is false for blank and true for 0.
+Numbers are exact decimals. Not modelled: that `is_present(x)` on a text or checkbox property without
+`string()` or `bool()` is false in HubSpot even when a value is set. A test scans the formulas for that.
 """
 
 import re
@@ -36,8 +43,8 @@ def tokenize(text):
 
 
 def truthy(value):
-    """Conditions: blank counts as false."""
-    return bool(value) if value is not None else False
+    """A value as a plain true or false. Blank stays blank (None)."""
+    return None if value is None else bool(value)
 
 
 def compare(op, left, right):
@@ -60,7 +67,7 @@ def call(name, args):
     if name == "string":
         return None if args[0] is None else str(args[0])
     if name == "bool":
-        return truthy(args[0])
+        return truthy(args[0])               # blank gives blank
     if name in ("max", "min"):
         return None if any(a is None for a in args) else (max(args) if name == "max" else min(args))
     if name in ("round_nearest", "round_down"):
@@ -108,7 +115,9 @@ class Parser:
             condition = truthy(self.or_expression())
             self.take("kw", "then")
             value = self.expression()
-            if condition and not done:
+            if not done and condition is None:
+                chosen, done = None, True            # a blank condition blanks the whole `if`
+            elif condition and not done:
                 chosen, done = value, True
             if self.at("kw", "elseif"):
                 self.take("kw", "elseif")
@@ -128,7 +137,7 @@ class Parser:
         while self.at("kw", "or"):
             self.take()
             right = self.and_expression()
-            left = truthy(left) or truthy(right)
+            left = True if truthy(left) is True else (None if left is None else truthy(right))
         return left
 
     def and_expression(self):
@@ -136,13 +145,14 @@ class Parser:
         while self.at("kw", "and"):
             self.take()
             right = self.not_expression()
-            left = truthy(left) and truthy(right)
+            left = False if truthy(left) is False else (None if left is None else truthy(right))
         return left
 
     def not_expression(self):
         if self.at("kw", "not"):
             self.take()
-            return not truthy(self.not_expression())
+            inner = truthy(self.not_expression())
+            return None if inner is None else not inner
         return self.comparison()
 
     def comparison(self):

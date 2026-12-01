@@ -89,6 +89,26 @@ def any_of(conditions):
     return " or ".join(conditions)
 
 
+# Blank rules, read from the live account (NOTES.md, probe rounds 2 to 4): a blank in a comparison blanks the
+# whole `if`, `and` and `or` read left to right, and `is_present` on text or a checkbox needs string() or bool().
+# So every comparison on a possibly blank value is written behind its own is_present check, or the value is
+# wrapped so a blank becomes an explicit default.
+
+def blank_to(name, default):
+    """A number property, or `default` when it is blank. Written in parentheses."""
+    return f"(if is_present({name}) then {name} else {default})"
+
+
+def text_is(source, value):
+    """True only when a text property is present and equals value. Never blank. `source` is string(name)."""
+    return f"is_present({source}) and {source} = {quoted(value)}"
+
+
+def positive(name):
+    """True only when a number property is present and above 0. Never blank."""
+    return f"is_present({name}) and {name} > 0"
+
+
 def prop(name, label, kind, **extra):
     """One property definition. kind is input, calculated or rollup."""
     definition = {"name": name, "label": label, "kind": kind, "groupName": GROUP, "objectType": extra.pop("object"),
@@ -157,19 +177,21 @@ def line_properties(policy):
         "nb_line_billings_per_year = 0",
         f"(is_present({term}) and ({term} < 1 or round_down({term}, 0) != {term}))",
     ])
-    kind_known = any_of([f"{kind} = 'recurring'", f"{kind} = 'one_time'"])
+    kind_known = f"is_present({kind}) and ({kind} = 'recurring' or {kind} = 'one_time')"
+    auto_on = f"is_present({auto}) and {auto}"            # auto is bool(name); blank gives blank, so guard it
 
     return [
         calc("line_items", "nb_line_is_recurring", "NB line is recurring",
-             f"if {kind} = 'recurring' then 1 else 0"),
+             f"if {text_is(kind, 'recurring')} then 1 else 0"),
         calc("line_items", "nb_line_is_credit", "NB line is credit",
              f"if {recurring} and is_present({unit}) and {unit} < 0 then 1 else 0",
              description="A recurring line with a negative unit price"),
         calc("line_items", "nb_line_one_time_credit", "NB one-time line is a credit",
-             f"if {kind} = 'one_time' and is_present({unit}) and {unit} < 0 then 1 else 0",
+             f"if {text_is(kind, 'one_time')} and is_present({unit}) and {unit} < 0 then 1 else 0",
              description="A one-time line with a negative unit price. The quote goes to deal desk"),
         calc("line_items", "nb_line_billings_per_year", "NB billings per year",
-             if_chain([(f"{freq} = {quoted(name)}", num(policy["billings_per_year"][name])) for name in frequencies], "0"),
+             if_chain([(f"not is_present({freq})", "0")]
+                      + [(f"{freq} = {quoted(name)}", num(policy["billings_per_year"][name])) for name in frequencies], "0"),
              description="0 means the billing frequency is not one the policy knows"),
         calc("line_items", "nb_line_discount_used", "NB line discount used (%)",
              f"if is_present({disc}) then {disc} else 0"),
@@ -182,7 +204,7 @@ def line_properties(policy):
              f"if {recurring} and nb_line_is_credit = 0 and (not is_present({list_price}) or {list_price} = 0) "
              "then 1 else 0"),
         calc("line_items", "nb_line_no_autorenew", "NB line not auto-renewing",
-             f"if {recurring} and not {auto} then 1 else 0"),
+             f"if {recurring} and not ({auto_on}) then 1 else 0"),
         calc("line_items", "nb_line_term_hi", "NB line term (for max)",
              f"if {recurring} and is_present({term}) then {term} else 0"),
         calc("line_items", "nb_line_term_lo", "NB line term (for min)",
@@ -235,11 +257,12 @@ def term_formula(policy):
     """Rule 2: the first term row that covers the longest term. 'uncovered' goes to deal desk."""
     pairs = []
     for row in policy["term_rules"]:
-        tests = [f"nb_ru_term_max >= {num(row['from_months'])}"]
+        longest = blank_to("nb_ru_term_max", 0)
+        tests = [f"{longest} >= {num(row['from_months'])}"]
         if row["to_months"] is not None:
-            tests.append(f"nb_ru_term_max <= {num(row['to_months'])}")
+            tests.append(f"{longest} <= {num(row['to_months'])}")
         if row.get("needs_auto_renew"):
-            tests.append("nb_ru_no_autorenew_lines = 0")
+            tests.append(f"{blank_to('nb_ru_no_autorenew_lines', 0)} = 0")
         pairs.append((" and ".join(tests), quoted(row["approver"])))
     return if_chain(pairs, "'uncovered'")
 
@@ -299,8 +322,9 @@ def quote_properties(policy):
 
     return [
         calc("quotes", "nb_annual_list", "NB annual list value",
-             f"round_nearest(nb_ru_annual_list, {decimals})", description="Rounded before any comparison"),
-        calc("quotes", "nb_annual_net", "NB annual net value", f"round_nearest(nb_ru_annual_net, {decimals})"),
+             f"round_nearest({blank_to('nb_ru_annual_list', 0)}, {decimals})",
+             description="Rounded before any comparison. A blank rollup counts as 0 here; nb_dd_unreadable still catches it"),
+        calc("quotes", "nb_annual_net", "NB annual net value", f"round_nearest({blank_to('nb_ru_annual_net', 0)}, {decimals})"),
         calc("quotes", "nb_effective_discount_pct", "NB effective discount (%)",
              f"if nb_annual_list > 0 then round_nearest((nb_annual_list - nb_annual_net) / nb_annual_list * 100, "
              f"{decimals}) else 0", description="Calculated from the rounded totals, then rounded"),
@@ -316,22 +340,23 @@ def quote_properties(policy):
         calc("quotes", "nb_fix_no_payment_terms", "NB fix: no payment terms",
              f"if is_present({days}) then 0 else 1"),
         calc("quotes", "nb_fix_missing_term", "NB fix: line without term",
-             "if nb_ru_missing_term_lines > 0 then 1 else 0"),
+             f"if {positive('nb_ru_missing_term_lines')} then 1 else 0"),
         calc("quotes", "nb_fix_quote_discount", "NB fix: quote-level discount",
              f"if is_present({quote_discount}) and {quote_discount} > 0 then 1 else 0"),
         calc("quotes", "nb_fix_total", "NB fix: total",
              "nb_fix_no_payment_terms + nb_fix_missing_term + nb_fix_quote_discount"),
         calc("quotes", "nb_fix_messages", "NB fix: message to rep", fix_message_formula(policy), "string"),
         calc("quotes", "nb_dd_currency", "NB deal desk: currency",
-             f"if string({currency}) = {quoted(policy['currency'])} then 0 else 1"),
+             f"if {text_is(f'string({currency})', policy['currency'])} then 0 else 1"),
         calc("quotes", "nb_dd_no_recurring", "NB deal desk: no recurring lines",
-             "if nb_ru_recurring_lines > 0 then 0 else 1"),
+             f"if {positive('nb_ru_recurring_lines')} then 0 else 1"),
         calc("quotes", "nb_dd_mixed_terms", "NB deal desk: mixed terms",
-             "if nb_ru_term_max = nb_ru_term_min then 0 else 1"),
+             "if is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and nb_ru_term_max = nb_ru_term_min "
+             "then 0 else 1"),
         calc("quotes", "nb_dd_no_list_price", "NB deal desk: line without list price",
-             "if nb_ru_no_list_price_lines > 0 then 1 else 0"),
+             f"if {positive('nb_ru_no_list_price_lines')} then 1 else 0"),
         calc("quotes", "nb_dd_one_time_credit", "NB deal desk: one-time credit",
-             "if nb_ru_one_time_credit_lines > 0 then 1 else 0"),
+             f"if {positive('nb_ru_one_time_credit_lines')} then 1 else 0"),
         calc("quotes", "nb_dd_payment_too_long", "NB deal desk: payment terms too long",
              f"if is_present({days}) and {days} > {longest} then 1 else 0"),
         calc("quotes", "nb_dd_zero_list", "NB deal desk: no annual list value",
