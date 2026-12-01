@@ -8,109 +8,103 @@
     "status": 200
   },
   {
-    "label": "create line_items.nb_line_kind",
-    "status": 201
+    "label": "unchanged line_items.nb_line_kind",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_list_unit_price",
-    "status": 201
+    "label": "unchanged line_items.nb_list_unit_price",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_term_months",
-    "status": 201
+    "label": "unchanged line_items.nb_term_months",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_auto_renew",
-    "status": 201
+    "label": "unchanged line_items.nb_auto_renew",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_payment_terms_days",
-    "status": 201
+    "label": "unchanged quotes.nb_payment_terms_days",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_quote_discount_pct",
-    "status": 201
+    "label": "unchanged quotes.nb_quote_discount_pct",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_is_recurring",
-    "status": 201
+    "label": "update line_items.nb_line_is_recurring (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_is_credit",
-    "status": 201
+    "label": "update line_items.nb_line_is_credit (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_one_time_credit",
-    "status": 201
+    "label": "update line_items.nb_line_one_time_credit (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_billings_per_year",
-    "status": 201
+    "label": "update line_items.nb_line_billings_per_year (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_discount_used",
-    "status": 201
+    "label": "unchanged line_items.nb_line_discount_used",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_bad",
-    "status": 201
+    "label": "update line_items.nb_line_bad (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_missing_term",
-    "status": 201
+    "label": "update line_items.nb_line_missing_term (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_no_list_price",
-    "status": 201
+    "label": "update line_items.nb_line_no_list_price (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_no_autorenew",
-    "status": 201
+    "label": "update line_items.nb_line_no_autorenew (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_term_hi",
-    "status": 201
+    "label": "update line_items.nb_line_term_hi (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_term_lo",
-    "status": 201
+    "label": "update line_items.nb_line_term_lo (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_annual_list",
-    "status": 201
+    "label": "update line_items.nb_line_annual_list (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create line_items.nb_line_annual_net",
-    "status": 201
+    "label": "update line_items.nb_line_annual_net (calculationFormula)",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_rule_payment_terms",
-    "status": 201
+    "label": "update quotes.nb_rule_payment_terms (calculationFormula)",
+    "status": 200
   },
   {
     "label": "create quotes.nb_rank_payment_terms",
-    "status": 400,
-    "reply": {
-      "status": "error",
-      "message": "Sub-expression output type: String is not compatible with input type: BigDecimal",
-      "correlationId": "01a23201-5c72-74bf-a0a8-53685f629321",
-      "propertiesErrorCode": "PROPERTY_INVALID"
-    }
-  },
-  {
-    "label": "create quotes.nb_fix_no_payment_terms",
     "status": 201
   },
   {
-    "label": "create quotes.nb_fix_quote_discount",
-    "status": 201
+    "label": "unchanged quotes.nb_fix_no_payment_terms",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_dd_currency",
-    "status": 201
+    "label": "unchanged quotes.nb_fix_quote_discount",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_dd_payment_too_long",
-    "status": 201
+    "label": "update quotes.nb_dd_currency (calculationFormula)",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_payment_too_long",
+    "status": 200
   }
 ]

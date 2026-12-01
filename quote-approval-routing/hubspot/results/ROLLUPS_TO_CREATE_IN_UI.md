@@ -32,7 +32,7 @@ Quote calculations waiting for them (21):
 - `nb_rule_term` needs `nb_ru_no_autorenew_lines`, `nb_ru_term_max`
 - `nb_rank_discount` needs `nb_rule_discount`
 - `nb_rank_term` needs `nb_rule_term`
-- `nb_required_rank` needs `nb_rank_discount`, `nb_rank_payment_terms`, `nb_rank_term`
+- `nb_required_rank` needs `nb_rank_discount`, `nb_rank_term`
 - `nb_fix_missing_term` needs `nb_ru_missing_term_lines`
 - `nb_fix_total` needs `nb_fix_missing_term`
 - `nb_fix_messages` needs `nb_fix_missing_term`
