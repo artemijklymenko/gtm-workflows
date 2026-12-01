@@ -43,6 +43,6 @@ def test_no_first_person_in_the_documents():
 def test_readme_has_the_hand_off_section_and_the_ci_note():
     readme = (HERE / "README.md").read_text(encoding="utf-8")
     assert "## What a real hand-off has that this does not" in readme
-    assert "not in the repo's CI file yet" in readme
+    assert "has a job for this folder" in readme and "not in the repo's CI file yet" not in readme
     summary = (HERE / "reports" / "SUMMARY.md").read_text(encoding="utf-8")
     assert "not accuracy figures" in summary

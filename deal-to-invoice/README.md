@@ -145,6 +145,6 @@ python deal-to-invoice/run.py            # inputs, answer files, reports, charts
 python -m pytest deal-to-invoice -q
 ```
 
-Python 3.12 or later; standard library (SQLite included), PyYAML, matplotlib and pytest only. No pandas. No network calls. The shared data is read, never changed. This folder is not in the repo's CI file yet. It will be added at integration, so until then the tests run only where this command is run by hand.
+Python 3.12 or later; standard library (SQLite included), PyYAML, matplotlib and pytest only. No pandas. No network calls. The shared data is read, never changed. The repo's CI file has a job for this folder: it installs the requirements, runs the tests and `run.py` on Python 3.12, and fails if a generated text report changes (PNG files are not compared).
 
 Built with an AI coding assistant. The change log lists every change in order.
