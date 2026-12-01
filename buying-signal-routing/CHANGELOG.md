@@ -199,3 +199,8 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - Before: the README said that `run.py` takes "about 40 seconds" and the tests "about two minutes".
 - After: `run.py` took 38 to 58 seconds and the test suite 100 to 150 seconds on a shared machine, and the README gives those ranges.
 - Tests: 1 more in `tests/test_small_fixes.py`. `tests/test_readme.py` lists 58, 100 and 150 with 38 as run times, which no generated file holds.
+
+## 34. Small fixes from a reader's scratch runs, 7: who the reviewer was
+- Before: the README called the review "independent" and never said who the reviewer was.
+- After: the README describes the reviewer in the words of the root README: a separate reviewer that had not seen the build being made. Nothing more is claimed about the reviewer.
+- Tests: 1 more in `tests/test_small_fixes.py`.

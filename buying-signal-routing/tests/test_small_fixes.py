@@ -152,3 +152,14 @@ def test_the_readme_gives_run_times_as_ranges():
     text = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
     assert "about 40 seconds" not in text and "about two minutes" not in text
     assert "38 to 58 seconds" in text and "100 to 150 seconds" in text
+
+
+# ---- fix 7: who the reviewer was
+
+def test_the_readme_describes_the_reviewer_as_the_root_readme_does():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    text = (root / "README.md").read_text(encoding="utf-8")
+    assert "A separate reviewer that had not seen the build being made" in text
+    assert "A separate reviewer that had not seen the build being made" in (root.parent / "README.md").read_text(encoding="utf-8")
+    assert "independent review of the finished build" not in text

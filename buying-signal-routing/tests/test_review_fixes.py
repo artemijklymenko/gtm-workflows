@@ -231,7 +231,7 @@ def test_what_breaks_tells_the_review_and_does_not_soften_it():
     from pathlib import Path
     text = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
     sec = text.split("## What breaks, and how it was found")[1].split("\n## ")[0]
-    assert "vacuous effect test" in sec and "independent review" in sec
+    assert "vacuous effect test" in sec and "separate reviewer that had not seen the build being made" in sec
     for word in ("measured the generator", "did not discriminate", "blocked the useful signals", "volume headline", "website feed",
                  "blind spots", "floor of 2,000 shuffles", "base rate", "no marker"):
         assert word in sec, word
