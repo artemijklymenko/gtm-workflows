@@ -167,3 +167,9 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - README: a section with these results, and pointers from "What was cut" and "Open decisions".
 - Tests: 2 more in `tests/test_experiments.py` (the experiment numbers are consistent and each verdict follows its range; the committed page exists and says not applied).
 
+
+## 28. Small fixes from a reader's scratch runs, 1: the threshold sentence follows the numbers
+- Found by running the build on a scratch copy with the website-visit points at 25. `reports/BACKTEST.md` still said that the data shows no gain from the scoring threshold, under a table with a difference of plus 11.8 points and a shuffle result at the floor.
+- Before: the sentence was fixed text.
+- After: `reports.threshold_verdict` picks the sentence from the numbers. A gain if the alerted rate is higher and the shuffle result in that direction is under 0.05, a loss if it is lower and the shuffle result in that direction is under 0.05, otherwise no measurable gain. The rule is printed after the sentence. On the shared data the sentence now reads "no measurable gain" (difference minus 0.7 points, shuffle results 0.6277 and 0.4208), the same verdict as before. No rule, window, cap or generator setting changed.
+- Tests: 5 more in `tests/test_small_fixes.py` (each of the three cases, the rule and its edge at exactly 0.05, and the shared data).

@@ -85,6 +85,23 @@ def pipeline_report(R):
 
 # ---------------------------------------------------------------- backtest
 
+
+THRESHOLD_ALPHA = 0.05
+
+
+def threshold_verdict(vc, perms):
+    """One sentence on the scoring threshold, chosen from the numbers of `backtest.alerted_vs_cleared`.
+
+    Rule: a gain if the alerted rate is above the not-alerted rate and the shuffle result in that direction is under 0.05;
+    a loss if it is below and the shuffle result the other way is under 0.05; otherwise no measurable gain."""
+    rule = (f"Rule used: a gain if the alerted rate is higher and the shuffle result in that direction is under {THRESHOLD_ALPHA}; "
+            f"a loss if it is lower and the shuffle result in that direction is under {THRESHOLD_ALPHA}; otherwise no measurable gain.")
+    if vc["difference"] > 0 and vc["p_at_least"] < THRESHOLD_ALPHA:
+        return ("gain", f"The data shows a gain from the scoring threshold over alerting on everything that clears suppression: the alerted group opened deals more often, and the shuffle result in that direction is {pfmt(vc['p_at_least'], perms)}. {rule}")
+    if vc["difference"] < 0 and vc["p_at_most"] < THRESHOLD_ALPHA:
+        return ("loss", f"The data shows a loss from the scoring threshold against alerting on everything that clears suppression: the alerted group opened deals less often, and the shuffle result in that direction is {pfmt(vc['p_at_most'], perms)}. {rule}")
+    return ("none", f"The data shows no measurable gain from the scoring threshold over alerting on everything that clears suppression. {rule}")
+
 def _half_rate(h):
     return pct(h["hits"] / h["n"]) if h["n"] else "n/a"
 
@@ -136,7 +153,7 @@ def backtest_report(R):
             "Two groups of account-days, both carrying a signal that cleared dedupe and suppression: those that scored at or above the threshold and were alerted, and those that scored below it and were not. If the score picked better account-days, the first group would open deals more often than the second. This is not a comparison with other accounts, so no matching is involved.", "",
             table(["Group", "Account-days", "Opened a deal", "Rate", "95% interval"],
                   [[g, num(r["units"]), num(r["hits"]), pct(r["rate"]), f"{pct(r['ci'][0])} to {pct(r['ci'][1])}"] for g, r in (("alerted", ga), ("cleared suppression, below the threshold, not alerted", gc))]), "",
-            f"Difference in rate, alerted minus not alerted: {vc['difference'] * 100:.1f} points. In {num(b['permutations'])} label shuffles, a difference at least this large in favour of the alerted group came up in {pfmt(vc['p_at_least'], b['permutations'])} of them, and one at least this large the other way in {pfmt(vc['p_at_most'], b['permutations'])}. The data shows no gain from the scoring threshold over alerting on everything that clears suppression.", "",
+            f"Difference in rate, alerted minus not alerted: {vc['difference'] * 100:.1f} points. In {num(b['permutations'])} label shuffles, a difference at least this large in favour of the alerted group came up in {pfmt(vc['p_at_least'], b['permutations'])} of them, and one at least this large the other way in {pfmt(vc['p_at_most'], b['permutations'])}. " + threshold_verdict(vc, b["permutations"])[1], "",
             "By trigger type. The type points decide most of the score, so the mix of types differs between the two groups.", "",
             table(["Type", "Alerted: account-days", "Alerted: opened a deal", "Alerted: rate", "Not alerted: account-days", "Not alerted: opened a deal", "Not alerted: rate"],
                   [[g, num(vc["by_type"][g]["alerted"]["units"]), num(vc["by_type"][g]["alerted"]["hits"]), pct(vc["by_type"][g]["alerted"]["rate"]),

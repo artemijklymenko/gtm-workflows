@@ -79,7 +79,7 @@ Two groups of account-days, both carrying a signal that cleared dedupe and suppr
 | alerted | 997 | 427 | 42.8% | 39.8% to 45.9% |
 | cleared suppression, below the threshold, not alerted | 668 | 291 | 43.6% | 39.9% to 47.3% |
 
-Difference in rate, alerted minus not alerted: -0.7 points. In 2,000 label shuffles, a difference at least this large in favour of the alerted group came up in 0.6277 of them, and one at least this large the other way in 0.4208. The data shows no gain from the scoring threshold over alerting on everything that clears suppression.
+Difference in rate, alerted minus not alerted: -0.7 points. In 2,000 label shuffles, a difference at least this large in favour of the alerted group came up in 0.6277 of them, and one at least this large the other way in 0.4208. The data shows no measurable gain from the scoring threshold over alerting on everything that clears suppression. Rule used: a gain if the alerted rate is higher and the shuffle result in that direction is under 0.05; a loss if it is lower and the shuffle result in that direction is under 0.05; otherwise no measurable gain.
 
 By trigger type. The type points decide most of the score, so the mix of types differs between the two groups.
 
