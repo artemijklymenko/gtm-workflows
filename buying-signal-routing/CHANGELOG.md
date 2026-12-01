@@ -67,3 +67,9 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 ## 12. README, final checks
 - Wrote `README.md` with the facts first (synthetic, planted by the same build, no real rep, nothing connected), what the build found, the workflow, how the evidence is built, validation, "What breaks, and how it was found", "What was cut", "Open decisions (owner to confirm)" and the closing line. Added `tests/test_readme.py`: the three required sections and the closing line as its own last paragraph, the word synthetic near the top, and every number of three digits or more in the README must appear in a generated report, the validation page, this change log or the config.
 - Final run: 145 tests passed in about 70 seconds. `python buying-signal-routing/run.py` takes about 25 seconds and leaves the working tree unchanged. `python -m pytest data/tests -q`: 48 passed, shared data untouched.
+
+## 13. Review fix 0: the README number check
+- An independent review of the build found the plumbing sound and the effect test weak (entries 14 to 25 answer it, in the order of the review). Before any prose changed, the README number check was made stricter, so that every later edit is held to it.
+- Before: a three-digit number in the README passed if the same digits appeared anywhere in a generated file, in this change log or in the config, as part of any longer number. After: every number of two digits or more, and every decimal, must appear as the same whole number in `reports/*.md`, `VALIDATION.md` or `config.yaml`. The change log no longer counts. A short list of history numbers (163, 400, 625, 73, 38, 70, 3.12) is allowed by name in the test. The design page gets the same check, with 600 and 73 allowed.
+- What the stricter check found at once: three README numbers that had been rounded by hand (0.22 for 0.2214, 0.43 for 0.430, 2.90 for 2.899). They now read as the reports print them.
+
