@@ -90,7 +90,7 @@ All are decided as of the arrival date, from data that existed then.
 `score = type points x freshness multiplier + fit points + stacking points`. Alert when the score is at or above 50.
 
 - Type points, freshness bands, fit points and stacking are all in `config.yaml`.
-- Fit uses only account fields that exist in the shared data and are not time-varying guesses: field workers and current tooling. The "hiring field staff" field has no timestamp and is not used.
+- Fit uses only account fields that exist in the shared data and are not time-varying guesses: field workers and current tooling. Both are current-state values with no history, as are the owner, segment and name that routing and matching use. The "hiring field staff" field has no timestamp and is not used.
 - Stacking: each other distinct signal type seen on the account in the last 30 days (after dedupe, not too old) adds points, up to a cap.
 - The type points are design-time assumptions. They are set before any backtest and are not tuned afterwards. One type is given high points on purpose, because website visits look like the strongest intent. The backtest shows whether that held.
 
@@ -153,7 +153,7 @@ A mutation test proves the no-look-ahead rule. Everything dated after a cut-off 
 Limits known before building:
 
 - About 600 accounts and about 600 new-business deals in the year. Weak effects may not be separable from chance.
-- Account fields have no history. They are treated as known from the account's created date. This is a gap in the shared data, and the mutation test cannot test it.
+- Account fields have no history. The owner, segment and name, and the fit fields (field workers and tooling), are current-state values treated as known from the account's created date. This is a gap in the shared data, and the mutation test cannot test it. (Widened 2026-12-01, CHANGELOG 19: this first named only the fit fields.)
 - Several accounts get several deals. Alerts on one account are not independent. The shuffle test works at the date and band level and does not remove this.
 - Matching and the planted noise come from the same author, so the match rate says little about real feeds.
 
@@ -234,4 +234,5 @@ Dated changes after this first version. The CHANGELOG has the numbers.
 - 2026-12-01 (CHANGELOG 14, after an independent review): section 5 promised a backtest that "answers" whether alerted accounts open a deal more often than chance. On this data it cannot. The generator ties signals to deals within 40 days and the outcome window is 60 days, so tied alerts hit by construction and the whole-rule lift restates the share of planted signals. The backtest shows that the measuring code recovers a planted effect, ranks the types in the planted order and finds nothing in the noise types. `VALIDATION.md` section 6 splits alerts into tied and not tied.
 - 2026-12-01 (CHANGELOG 15): section 8 revised as a recommendation. The scoring threshold, not stacking, is the step to cut on the evidence. Not applied.
 - 2026-12-01 (CHANGELOG 17): the volume baseline is marked as an assumption, section 1 item 2 is marked as a premise, and weekend handling is added to the open decisions. `reports/VOLUME.md` now shows the maximum before the cap, where the busiest rep-day comes from, a per-rep table, weekdays against weekends, and the share of the reduction by stage. Suppression does the work and the cap almost never binds.
+- 2026-12-01 (CHANGELOG 19): the list of fields that the no-look-ahead test cannot protect is widened from the fit fields to the account owner, segment and name as well. A test documents that changing each of them moves earlier decisions.
 

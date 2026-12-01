@@ -1,4 +1,10 @@
-"""Changing anything dated after a cut-off must not move a decision made before it."""
+"""Changing anything dated after a cut-off must not move a decision made before it.
+
+What this test cannot protect: the account owner, segment and name, and the fit fields (field workers and tooling). They are
+current-state fields with no history in the shared data, so they cannot be changed by date, and the pipeline reads the
+current value for every signal. The last tests in this file document the limit: changing them for every account moves
+decisions that are dated before the cut-off. A leak through these fields would pass the tests above.
+"""
 from datetime import date
 
 import pytest
@@ -40,3 +46,11 @@ def test_the_check_has_teeth_when_the_do_not_contact_date_is_ignored(cfg, full_r
     monkeypatch.setattr(suppress, "is_dnc", lambda ctx, acct, day: acct in ctx.dnc)
     bad, _ = lookahead.check(full_run["ctx"], full_run["raw"], cfg, CUTS[0])
     assert len(bad) > 0
+
+
+@pytest.mark.parametrize("field", lookahead.CURRENT_STATE_FIELDS)
+def test_current_state_fields_are_not_protected_and_do_move_earlier_decisions(cfg, full_run, field):
+    """Documents the limit. If this ever fails because nothing moves, the field has become protected and the README should say so."""
+    moved, compared = lookahead.blind_spot(full_run["ctx"], full_run["raw"], cfg, CUTS[1], field)
+    assert compared > 500
+    assert moved > 0

@@ -196,6 +196,17 @@ Everything dated after the cut-off is changed (deals, closes, customers, account
 | leaky: do-not-contact date ignored | 2026-03-15 | 7,344 | 2,287 | 422 |
 | leaky: accounts created later can be matched | 2026-03-15 | 7,344 | 2,287 | 238 |
 
+### What the mutation test does not protect
+
+Account owner, segment and name are current-state fields with no history in the shared data, like the fit fields (field workers and tooling). The pipeline reads them as they are today for every signal, and routing uses the current owner. The mutation test changes things by date, so it cannot reach them. The table shows the limit: each field below is changed for every account, and decisions dated on or before the cut-off move. A leak through these fields would pass the test above. The same would hold in a live run on a CRM that overwrites these fields without keeping history.
+
+| Field changed for every account | Cut-off | Decisions compared | Decisions that moved | Share |
+|---|---|---|---|---|
+| owner | 2026-06-30 | 5,180 | 640 | 12.4% |
+| segment | 2026-06-30 | 5,180 | 6 | 0.1% |
+| name | 2026-06-30 | 5,180 | 3,348 | 64.6% |
+| fit fields | 2026-06-30 | 5,180 | 989 | 19.1% |
+
 ## What was set after the answer file existed
 
 The answer file was written by the same build as the pipeline, so none of this is blind or independent. What changed after looking at counts that involve it:

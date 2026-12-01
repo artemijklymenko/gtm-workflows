@@ -1,4 +1,11 @@
-"""The no-look-ahead check: change everything dated after a cut-off, and see whether any earlier decision moves."""
+"""The no-look-ahead check: change everything dated after a cut-off, and see whether any earlier decision moves.
+
+What the check can protect: anything with a date (deals, closes, customers, churn, accounts, do-not-contact flags, leave, signals).
+What it cannot protect: account fields that are current-state values with no history in the shared data. These are the account
+owner, segment and name, and the fit fields (field workers and tooling). The pipeline reads them as they are today, for every
+signal, so a decision before the cut-off can depend on a value that was set after it. `scramble_current_state` and
+`blind_spot` show this: changing one of these fields moves decisions that are dated before the cut-off.
+"""
 import copy
 from datetime import date, timedelta
 
@@ -80,3 +87,40 @@ def mutated_future_differs(ctx, raw_rows, cut):
     """Sanity: the mutation really changed something after the cut-off."""
     c2, rows2 = mutate_future(ctx, raw_rows, cut)
     return sum(1 for a, b in zip(raw_rows, rows2) if a != b)
+
+
+CURRENT_STATE_FIELDS = ["owner", "segment", "name", "fit fields"]
+BLIND_SPOT_CUT = date(2026, 6, 30)
+
+
+def scramble_current_state(ctx, field):
+    """A copy of the context with one current-state field of every account changed (not only the future ones).
+
+    owner and segment move to the next value in sorted order, name and the fit fields move to the next account in sorted order."""
+    c = copy.deepcopy(ctx)
+    ids = sorted(c.accounts)
+    if field in ("owner", "segment"):
+        vals = sorted({c.accounts[a][field] for a in ids if c.accounts[a][field]})
+        nxt = {v: vals[(i + 1) % len(vals)] for i, v in enumerate(vals)}
+        for a in ids:
+            c.accounts[a][field] = nxt.get(c.accounts[a][field], c.accounts[a][field])
+    elif field == "name":
+        names = [c.accounts[a]["name"] for a in ids]
+        for a, nm in zip(ids, names[1:] + names[:1]):
+            c.accounts[a]["name"] = nm
+    elif field == "fit fields":
+        fw = [c.accounts[a]["field_workers"] for a in ids]
+        tl = [c.accounts[a]["tooling"] for a in ids]
+        for a, f, tool in zip(ids, fw[1:] + fw[:1], tl[1:] + tl[:1]):
+            c.accounts[a].update(field_workers=f, tooling=tool)
+    else:
+        raise ValueError(field)
+    return c
+
+
+def blind_spot(ctx, raw_rows, cfg, cut, field):
+    """Decisions dated on or before `cut` that move when one current-state field is changed. Returns (moved, compared)."""
+    base = run_pipeline(ctx, raw_rows, cfg, simulate=False)
+    mut = run_pipeline(scramble_current_state(ctx, field), raw_rows, cfg, simulate=False)
+    bad, n = compare(base, mut, raw_rows, cut)
+    return len(bad), n

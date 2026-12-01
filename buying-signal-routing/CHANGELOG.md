@@ -109,3 +109,9 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - The README matching text carries these numbers and says that the 10% wrong-domain rate is a generator setting, so the precision mostly restates it.
 - Tests: 1 more (the feed rows add up to the matching totals and to the alerts).
 
+## 19. Review fix 6: the no-look-ahead test has more blind spots than stated
+- Review finding: account owner, segment and name are current-state fields with no history, like the fit fields, and routing uses the current owner. Only the fit fields were named as unprotected.
+- Before: README, `DESIGN.md` and the test named field workers and tooling only.
+- After: owner, segment and name are listed next to the fit fields in the README, `DESIGN.md`, `routing/lookahead.py` and the docstring of `tests/test_no_lookahead.py`. `VALIDATION.md` section 7 has a generated table: changing each field for every account moves decisions dated on or before 2026-06-30 (5,180 compared): owner 640 (12.4%), segment 6 (0.1%), name 3,348 (64.6%), fit fields 989 (19.1%).
+- Tests: 4 more, one per field, that assert earlier decisions do move, so the limit is recorded in code.
+

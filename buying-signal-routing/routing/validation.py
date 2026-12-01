@@ -466,6 +466,14 @@ def build(R, answer_dir, gcfg):
     out += ["## 7. No-look-ahead mutation test", "",
             "Everything dated after the cut-off is changed (deals, closes, customers, accounts, do-not-contact dates, leave periods, later signals). Decisions and alert text dated on or before the cut-off are compared one by one. The three leaky lines make a rule read the future on purpose. They must fail.", "",
             table(["Pipeline", "Cut-off", "Rows changed after the cut-off", "Decisions compared", "Decisions that moved"], lookahead_section(R)), ""]
+    cut = lookahead.BLIND_SPOT_CUT
+    rows = []
+    for f in lookahead.CURRENT_STATE_FIELDS:
+        moved, n = lookahead.blind_spot(R["ctx"], R["raw"], cfg, cut, f)
+        rows.append([f, cut.isoformat(), num(n), num(moved), pct(moved / n)])
+    out += ["### What the mutation test does not protect", "",
+            "Account owner, segment and name are current-state fields with no history in the shared data, like the fit fields (field workers and tooling). The pipeline reads them as they are today for every signal, and routing uses the current owner. The mutation test changes things by date, so it cannot reach them. The table shows the limit: each field below is changed for every account, and decisions dated on or before the cut-off move. A leak through these fields would pass the test above. The same would hold in a live run on a CRM that overwrites these fields without keeping history.", "",
+            table(["Field changed for every account", "Cut-off", "Decisions compared", "Decisions that moved", "Share"], rows), ""]
     out += ["## What was set after the answer file existed", "",
             "The answer file was written by the same build as the pipeline, so none of this is blind or independent. What changed after looking at counts that involve it:", "",
             "- Matching: the score floor was applied to the real score, and an exact name now wins over a near-identical sibling. Both are in CHANGELOG 4.",
