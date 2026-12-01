@@ -44,6 +44,68 @@ def try_get(client, path, params=None):
         return status, text[:400]
 
 
+ROLLUP_FIELDS = ("name", "label", "type", "fieldType", "groupName", "calculated", "hubspotDefined", "hasUniqueValue",
+                 "formField", "readOnlyValue", "calculationFormula", "externalOptions", "description")
+
+
+def inspect_rollups(client):
+    """Read each expected nb_ru_* property. Read only. Saves discovery/rollups.json and returns the missing names.
+
+    Shows exactly what the API returns about a rollup: the standard definition fields, every key that is not
+    one of the standard ones, and the answers of two extra read endpoints. Nothing is guessed: what the API
+    does not return is listed under api_exposes_nothing_about.
+    """
+    spec = json.loads((HERE / "generated" / "property_definitions.json").read_text(encoding="utf-8"))
+    expected = [d for d in spec["properties"] if d["kind"] == "rollup"]
+    report, missing = {}, []
+    for d in expected:
+        name = d["name"]
+        status, body = try_get(client, f"/crm/v3/properties/quotes/{name}")
+        entry = {"expected": {"type": d["type"], "fieldType": d["fieldType"], "groupName": d["groupName"],
+                              "source_object": d["rollup"]["source_object"],
+                              "source_property": d["rollup"]["source_property"], "function": d["rollup"]["function"]},
+                 "v3_status": status}
+        if status != 200:
+            entry["exists"] = False
+            missing.append(name)
+        else:
+            entry["exists"] = True
+            entry["definition"] = {k: body.get(k) for k in ROLLUP_FIELDS if k in body}
+            entry["all_keys_returned"] = sorted(body)
+            entry["extra_keys"] = {k: body[k] for k in body if k not in ROLLUP_FIELDS
+                                   and k not in ("createdAt", "updatedAt", "displayOrder", "options", "archived",
+                                                 "showCurrencySymbol", "modificationMetadata", "dataSensitivity",
+                                                 "sensitiveDataCategories", "archivedAt", "createdUserId",
+                                                 "updatedUserId")}
+            # Legacy read endpoint; it sometimes carries more fields. Status is kept either way.
+            v2_status, v2_body = try_get(client, f"/properties/v2/quotes/properties/named/{name}")
+            entry["v2_status"] = v2_status
+            if v2_status == 200 and isinstance(v2_body, dict):
+                entry["v2_keys_returned"] = sorted(v2_body)
+                entry["v2_extra_keys"] = {k: v2_body[k] for k in v2_body
+                                          if k not in body and k not in ("createdUserId", "updatedUserId")}
+            else:
+                entry["v2_reply"] = str(v2_body)[:200]
+            wrong = [k for k in ("type", "fieldType", "groupName") if body.get(k) != d[k]]
+            entry["mismatch_against_expected"] = wrong
+            print(f"rollup {name}: type={body.get('type')} fieldType={body.get('fieldType')} "
+                  f"group={body.get('groupName')} calculated={body.get('calculated')} "
+                  f"formula_field={'calculationFormula' in body} v2={v2_status} differs_from_expected={wrong}")
+        report[name] = entry
+    save("rollups.json", {"rollups": report, "missing": missing,
+                          "api_exposes_nothing_about": "see extra_keys and v2_extra_keys per rollup; any of "
+                                                       "aggregation, source object, source property not listed there is not exposed"})
+    # Does a stray nb_ru_ name exist that is not expected (a wrong name typed in the UI)?
+    props = client.get("/crm/v3/properties/quotes")["results"]
+    expected_names = {d["name"] for d in expected}
+    stray = sorted(p["name"] for p in props if p["name"].startswith("nb_ru") and p["name"] not in expected_names)
+    stray += sorted(p["name"] for p in props if p.get("fieldType") == "calculation_rollup" and not p.get("hubspotDefined")
+                    and p["name"] not in expected_names)
+    print("rollups expected:", len(expected), "found:", len(expected) - len(missing), "missing:", missing,
+          "unexpected nb_ru or custom rollup names:", stray)
+    return missing
+
+
 def run(client):
     account = {k: client.account.get(k) for k in ACCOUNT_KEYS}
     print("Account fields:", account)
@@ -106,3 +168,6 @@ def run(client):
         print(obj, "properties:", s["property_count"], "calculated:", len(s["calculated_property_names"]),
               "custom:", len(s["custom_property_names"]), "groups:", len(s["group_names"]))
         print(obj, "needed standard properties:", {k: bool(v) for k, v in s["needed_standard_properties"].items()})
+    missing = inspect_rollups(client)
+    if missing:
+        raise SystemExit(f"STOP: rollups missing or misnamed: {missing}")
