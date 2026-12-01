@@ -94,7 +94,10 @@ monitor:
   feed_stop_days: 2             # zero volume for this many days
   feed_low_share: 0.20          # or under this share of the trailing median ...
   feed_low_days: 3              # ... for this many days
-  feed_double_factor: 2.0       # daily volume above this multiple of the trailing median
+  feed_double_factor: 2.0       # daily volume above this multiple of the trailing median ...
+  doubled_sigma: 3.0            # ... and at least this many square-root-of-median above it (a quiet feed is noisy)
+  expected_events_to_flag_stop: 8   # zero days needed: enough that this many events were expected, never fewer than feed_stop_days
+  low_min_base: 5               # "running low" is only judged for feeds with a trailing median of at least this
   trailing_days: 28
   match_drop_points: 10         # weekly auto-match share falls this many points below the trailing mean
   trailing_weeks: 8

@@ -225,3 +225,4 @@ Dated changes after this first version. The CHANGELOG has the numbers.
 - 2026-12-01 (CHANGELOG 3): intake has a reason `missing_type` apart from `unknown_type`.
 - 2026-12-01 (CHANGELOG 4): a name that is identical after normalisation to exactly one account matches whatever the gap to the second best. The gap rule applies to every other case. Found on the first run: 73 exact names were queued because a sibling account scored within 0.08.
 - 2026-12-01: a "day" in the cap and in the volume tables is a calendar day. The generator sends signals on every day of the week. A digest is delivered on the next weekday.
+- 2026-12-01 (CHANGELOG 10): monitor rules made noise-aware. A feed counts as doubled only when the day is above twice its trailing median and 3 square roots of the median above it. A feed counts as stopped after enough silent days that 8 events were expected, and never fewer than 2. "Running low" is only judged for feeds with a trailing median of 5 or more.
