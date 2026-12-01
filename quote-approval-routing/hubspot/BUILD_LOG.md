@@ -253,3 +253,12 @@ Suspected, not proven (open points, none can be settled offline):
 
 - Run 46685964311: SUCCESS. PASS, 44 of 44 matched, 1,325 values. `## Rounding probe` in `results/COMPARE.md`: `nb_annual_list 40000.00, nb_annual_net 35998.00, nb_effective_discount_pct 10.01`. HubSpot rounded the half up, as the engine does. The approver `sales_manager` follows from the 10.01. Recorded as a finding for this one case, not as a general rule for HubSpot.
 - Next: a last read-only `discover` for the account counts, then `steps: []`.
+
+## Final state, live build, 2026-12-01
+
+- Run 46686639884 (read-only discover): quotes 54, line items 97, products 0, deals 0. `nb_` properties: 17 on line items, 39 on quotes (56 in all).
+- Quotes 54 = 44 seeded + 4 half-made credit quotes + 6 probe quotes. Line items 97 = 85 on the 44 seeded quotes + 3 positive lines of the credit cases that were created but never associated (ex05, ex09, one-time-credit) + 8 probe lines + 1 `probe-negative-price` line. None of the leftover records can be completed or deleted by this build.
+- Result: 44 of 44 seeded quotes matched the engine and the simulator. All 10 rollups matched their expected values. 4 credit cases are not tested live (HubSpot refuses a negative price). Two rollups have no discriminating data.
+- Not built: the approval workflow. Nothing in HubSpot reads `nb_route_outcome`.
+- Tests: 273 passed. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
+- `run_request.yaml` is `steps: []`.
