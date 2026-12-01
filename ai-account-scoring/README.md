@@ -2,7 +2,7 @@
 
 Two facts come first.
 1. **The fit score is not validated.** It runs in shadow mode. It is computed and logged, and no reviewer, brief, prompt or CRM field shows it. On later deals the test was inconclusive, with the point estimate unfavourable.
-2. **No live model has been run.** There was no API key. Briefs come from an offline template stand-in, so brief quality is unknown.
+2. **No live model has been run.** There was no API key. Briefs come from an offline template stand-in, so brief quality is unknown. A live client is built and switched off (see "How to run it live").
 
 The build scores new accounts with transparent rules, writes a short pre-meeting brief from account facts, checks the brief automatically, and puts a person between the output and the CRM. Data is synthetic (a fictional company, Nethbrook). It claims no real-world result. The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](CHANGELOG.md).
 
@@ -21,11 +21,11 @@ Built:
 Built but unproven:
 - The rubric (inconclusive, see below).
 - The prompts. They have never run on a model.
+- The live client, the run script and the `ai-live-run` workflow. They are tested only against a stub. They have never run, because no key exists.
 - The output checks on real model output. They were tested on the stand-in and on hand-written bad briefs only.
 - The approval gate against a real user. It is tested against the attacks found in review. It is a workflow control, not a security boundary.
 
 Not built (Planned):
-- A live model writer.
 - A connection to a real CRM. A local JSON file stands in.
 - Edits and rejections feeding back into the rubric and the prompt (the audit log records them; nothing reads them).
 - A CLI command for the CRM write. The writer is a function that the demo calls.
@@ -113,12 +113,22 @@ Smaller findings are in [CHANGELOG.md](CHANGELOG.md): a bootstrap crash on a tin
 
 ## What remains to do with a live model
 
-1. Pick a provider and store the key outside the repo.
-2. Write one writer with the contract `writer(facts, cfg, retry_note) -> dict` (`acctscore/model_interface.py`). Treat unparseable output as a failed schema check.
-3. Run `eval/run_eval.py` and read all briefs against the `brief_must` and `brief_must_not` notes. Count check failures and retries.
-4. Fix the prompts from what fails, and change the version in `config.yaml`.
-5. Run in shadow mode for several weeks with no CRM writes. Track approve, edit and reject rates and time to approve.
-6. Decide where approval really lives (the CRM), then map the CRM properties and replace the JSON stand-in.
+1. Do the live run below, then read all briefs in `live/results/briefs/` against the `brief_must` and `brief_must_not` notes in `eval/accounts.yaml`. The run counts check failures and retries. It cannot judge quality.
+2. Fix the prompts from what fails, and change the version in `config.yaml`.
+3. Run in shadow mode for several weeks with no CRM writes. Track approve, edit and reject rates and time to approve.
+4. Decide where approval really lives (the CRM), then map the CRM properties and replace the JSON stand-in.
+
+## How to run it live
+
+The run sends only the 23 synthetic accounts in `eval/accounts.yaml` to Anthropic (`claude-sonnet-5-5`, set in `live/live_config.yaml`). It is off by default and writes nothing to any CRM. The limits and the failure criteria are in DESIGN.md section 11.
+
+1. In the repository settings, add an Actions secret named `ANTHROPIC_API_KEY`.
+2. Set `run: true` in `live/run_request.yaml`.
+3. Push to the `integration` branch. The `ai-live-run` workflow runs the script and commits `live/results/` back to the branch. Results: one text file per brief, `check_outcomes.csv`, `calls.csv` and `LIVE_RUN.md`.
+
+Without the secret the script prints "ANTHROPIC_API_KEY is not set, nothing was run" and exits 0. To run locally instead: `pip install -r ai-account-scoring/requirements-live.txt`, export `ANTHROPIC_API_KEY`, set `run: true`, then `python ai-account-scoring/live/run_live.py`. Per run: at most 46 requests, 3000 output tokens each, and about 212,000 tokens in total.
+
+Until a run has produced results, this README says no live model has been run. After one, only the numbers in `LIVE_RUN.md` may be quoted here. Check outcomes are not a quality score.
 
 ## Run it yourself
 
@@ -129,9 +139,10 @@ python ai-account-scoring/run_demo.py            # whole pipeline with the stand
 python ai-account-scoring/check_promotion.py     # the promotion bar on the current later deals
 python ai-account-scoring/eval/run_eval.py       # the 23-account evaluation set
 python ai-account-scoring/eval/run_red_team.py   # the 29 bad briefs
+python ai-account-scoring/live/run_live.py       # does nothing: run is false and no key is set
 cd ai-account-scoring && python derive_rubric.py && python build_report.py
 ```
 
-Every weight, threshold and limit is in `config.yaml`. Main paths: `rubric/rubric.yaml` (the derived rubric, to be reviewed by a person), `acctscore/` (code), `prompts/` (with `README.md` explaining each choice), `eval/`, `reports/`, `examples/`, `tests/`.
+Every weight, threshold and limit is in `config.yaml`. Main paths: `rubric/rubric.yaml` (the derived rubric, to be reviewed by a person), `acctscore/` (code), `prompts/` (with `README.md` explaining each choice), `eval/`, `live/` (the switched-off live run), `reports/`, `examples/`, `tests/`.
 
 Built with an AI coding assistant. The change log lists every change in order.

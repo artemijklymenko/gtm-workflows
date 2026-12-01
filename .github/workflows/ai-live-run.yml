@@ -1,0 +1,58 @@
+name: ai-live-run
+
+# Runs the live model run for ai-account-scoring (see ai-account-scoring/DESIGN.md section 11).
+# Does nothing unless ai-account-scoring/live/run_request.yaml says "run: true" and the repository
+# secret ANTHROPIC_API_KEY exists. Only on the integration branch. Sends synthetic accounts only.
+# Without "run: true" the job ends after the first step: nothing is installed and nothing is called.
+
+on:
+  push:
+    branches: [integration]
+    paths:
+      - "ai-account-scoring/live/run_request.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-live-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: github.ref == 'refs/heads/integration'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read the run request
+        id: gate
+        run: |
+          if grep -Eq '^run:[[:space:]]*true[[:space:]]*(#.*)?$' ai-account-scoring/live/run_request.yaml; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "run_request.yaml does not say run: true, nothing was run"
+          fi
+      - uses: actions/setup-python@v6
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -r ai-account-scoring/requirements-live.txt
+      - name: Run the live model run
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python ai-account-scoring/live/run_live.py
+      - name: Commit result files back to the branch
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add ai-account-scoring/live/results 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No result files to commit"; exit 0; fi
+          git commit -m "AI live run results [skip ci]"
+          git pull --rebase origin integration
+          git push origin HEAD:integration

@@ -16,9 +16,9 @@ Draft for review. The open decisions in each build are not yet confirmed by the 
 | [forecast-and-pipeline](forecast-and-pipeline/) | What should the quarter forecast say, and which Commit deals need a look? | The call is the reps' own Commit plus a challenge figure, because no weighted method clearly beats raw Commit on three finished quarters. The flags rank loss risk. They do not separate deals that will slip from deals that will not. | 104 tests passing. Live CRM: none. Live AI model: none. |
 | [customer-health-and-solution-priority](customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions should be built, sold or declined? | Red flagged 15 of 15 churn or downgrade events one month ahead, on a backtest that is easier than real life. The combined score is only marginally ahead of a simpler usage-based score. | 101 tests passing. Live CRM: none. Live AI model: none. |
 | [segment-coverage](segment-coverage/) | Which segments earn their rep coverage, and who should cover what? | The model recommends no rep move and no segment cut. One segment is a lead just under the evidence bar, and one judgment call is left for a person. | 154 tests passing. Live CRM: none. Live AI model: none. |
-| [ai-account-scoring](ai-account-scoring/) | Can rules and a model produce a checked pre-meeting brief with a person approving it? | The fit score is not validated and runs in shadow mode. The later-deal test was inconclusive, with the point estimate unfavourable. | 127 tests passing. Live CRM: none. Live AI model: none, briefs come from an offline stand-in. |
+| [ai-account-scoring](ai-account-scoring/) | Can rules and a model produce a checked pre-meeting brief with a person approving it? | The fit score is not validated and runs in shadow mode. The later-deal test was inconclusive, with the point estimate unfavourable. | 150 tests passing. Live CRM: none. Live AI model: none, briefs come from an offline stand-in. |
 
-The shared data has its own tests: 48 passing. All six test sets total 733 tests.
+The shared data has its own tests: 48 passing. All six test sets total 756 tests.
 
 ## One company, one data set
 

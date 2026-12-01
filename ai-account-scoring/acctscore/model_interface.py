@@ -1,8 +1,8 @@
 """The contract between the pipeline and any brief writer, and the offline stand-in.
 
 Contract: write_brief(facts, retry_note="") -> dict with the BRIEF_SCHEMA fields plus "_meta".
-Only the OFFLINE STAND-IN exists. There is no live model client: none has been run, and
-an untested one would be worse than none. A real writer must return the same shape.
+The OFFLINE STAND-IN is the default for tests, the demo and CI. A real client exists in live_client.py. It is
+used only by live/run_live.py when asked for explicitly, and it has never run (no key). Any writer must return the same shape.
 """
 import json
 import re
@@ -136,7 +136,7 @@ def standin_writer(facts, cfg=None, retry_note=""):
 
 
 def get_writer(name="standin"):
-    """Return a brief writer by name. Only the stand-in exists."""
+    """Return a brief writer by name. Only the stand-in is available here; the live writer is built by live/run_live.py."""
     if name == "standin":
         return standin_writer
-    raise NotImplementedError("No live model writer exists yet. See README: 'What remains to do with a live model'.")
+    raise NotImplementedError("The live writer is not available through get_writer. See README: 'How to run it live'.")

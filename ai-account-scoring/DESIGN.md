@@ -130,13 +130,13 @@ Written before the live client code. It describes a run that has not happened. U
 - Max output tokens: 3000 per call. The model may think before it writes, and thinking tokens count against this limit, so the value leaves room for it. A reply cut off by the limit is recorded and goes through the checks as it is.
 - Timeout: 60 seconds per request.
 - One retry on a transient error (HTTP 429, HTTP 5xx, a timeout or a connection error), after a 5 second wait. A second transient error on the same request is recorded and ends that attempt. The SDK's own automatic retries are switched off, so the count above is the true count.
-- Stop on the first authentication or permission error (HTTP 401 or 403). The run ends at once, with no further requests. A model-not-found error (HTTP 404) also stops the run, because it would repeat for every account.
+- Stop on the first authentication or permission error (HTTP 401 or 403). The run ends at once, with no further requests. Any other non-transient error (for example HTTP 400 or 404) also stops the run, because it would repeat for every account. Only transient errors are retried.
 - Upper bound per run: about 212,000 tokens (46 calls, at most 1,600 input and 3,000 output tokens each; the longest rendered prompt is about 4,000 characters). At the list prices on the models overview page ($2 per million input tokens, $10 per million output tokens) that is under $2. A normal run uses far less: 23 calls, and a brief is a few hundred output tokens.
 
 **Key handling.** The key is read only from the environment variable `ANTHROPIC_API_KEY`. It is never printed, never logged, never written to a file, and request headers are never logged. Error text is scrubbed of the key value before it is stored. If the variable is missing or empty, the script prints "ANTHROPIC_API_KEY is not set, nothing was run" and exits 0 without contacting anything. The script also does nothing unless `live/run_request.yaml` says `run: true`.
 
 **Where results go and what is in them.** `live/results/`, committed back to the branch by the workflow:
-- `briefs/<account_id>.txt`: the final brief as plain text, with the attempt count.
+- `briefs/<nn>_<account_id>.txt`: the final brief as plain text, with the attempt count. The number keeps the 23 entries apart, because some account ids appear twice in the eval set (field overrides).
 - `check_outcomes.csv`: one row per account with the category, attempts, pass or fail, the names of the failing checks and the failure details, input and output tokens, and latency.
 - `calls.csv`: one row per request with account, attempt, tokens, latency, stop reason and error class.
 - `LIVE_RUN.md`: exact counts, the model name, the date, total input and output tokens, whether the run completed, and the failure criteria below applied to the numbers. It contains no statement about brief quality.

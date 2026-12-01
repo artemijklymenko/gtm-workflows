@@ -1,6 +1,6 @@
 # Prompts: why they are written this way
 
-These prompts are written for a live model. They have not been run against one yet. The offline stand-in does not read them (it is a template), so the prompts are untested until a key exists.
+These prompts are written for a live model. They have not been run against one yet. The offline stand-in does not read them (it is a template), so the prompts are untested until a key exists. The live run (README, "How to run it live") is built and switched off.
 
 ## system.txt
 - "research assistant ... one account at a time": a narrow role, so the model does not drift into sales advice.
