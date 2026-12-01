@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from unittest import mock
 
+from . import experiments as exp_mod
 from . import lookahead, suppress
 from .backtest import HALF_SPLIT, evaluate_group, first_alert_per_account, hit, last_unit_date, new_business_dates
 from .common import REPO_ROOT, daterange, parse_ts, read_csv
@@ -318,6 +319,96 @@ def account_level_overlap(R, T):
         first = first_alert_per_account([(a["account_id"], a["arrived_at"].date(), a["type"]) for a in R["result"]["alerts"] if a["type"] == typ and a["arrived_at"].date() <= last])
         out[typ] = (len(first), sum(1 for u in first if tied_accts.get(u[0], set()) - {typ}))
     return out
+
+
+def experiment_metrics(result, T, base_result=None):
+    """Answer-file side of an experiment: planted signals that reach an alert, and alerts on a wrong account."""
+    tied_rows = {n for n, t in T.items() if t["planted_kind"] == "tied" and not t["malformed_reason"]}
+    alert_rows = {a["row"] for a in result["alerts"]}
+    wrong = sum(1 for a in result["alerts"] if a["account_id"] != T[a["row"]]["true_account_id"])
+    out = {"tied_reach": len(tied_rows & alert_rows), "tied_total": len(tied_rows), "wrong_account": wrong}
+    if base_result is not None:
+        base_rows = {a["row"] for a in base_result["alerts"]}
+        out.update(lost=len(base_rows - alert_rows), gained=len(alert_rows - base_rows), tied_lost=len((base_rows - alert_rows) & tied_rows),
+                   tied_gained=len((alert_rows - base_rows) & tied_rows))
+    return out
+
+
+def experiments_md(R, answer_dir, gcfg):
+    """reports/EXPERIMENTS.md: each experiment alone against the baseline. Needs the answer file, so it is written here."""
+    cfg, base = R["cfg"], R["result"]
+    T = load_truth(answer_dir)
+    P = cfg["backtest"]["permutations"]
+    bv = exp_mod.volume_metrics(base, R["ctx"], cfg)
+    bm = experiment_metrics(base, T)
+    bw = R["backtest"]["alerts"]["all"]
+    out = ["# Experiments: one rule changed at a time", "", SYNTH, "",
+           "Rebuilt by `python buying-signal-routing/run.py`.", "",
+           "Each experiment changes one switch in a copy of the config, runs the pipeline again on the same signals, and compares with the unchanged baseline. Each hypothesis, with the ranges that would make it hold, was written and committed before the experiment was run (`CHANGELOG.md` entry 26, `routing/experiments.py`). Every result is in-sample, on synthetic data. Neither change is applied to `config.yaml`. Both are for the owner to decide. The planted-signal counts need the answer file, so this page is written by the validation step.", "",
+           "A measure counts as worse when volume, digest items, repeat alerts or wrong-account alerts rise, or when fewer planted signals reach an alert or fewer alerts open a deal. The volume measures assume that fewer alerts are better, which this data cannot say. A hit rate that rises because the removed alerts were the noise type is circular.", ""]
+    rows_by = [("Alerts", bv["alerts"], lambda e: e["volume"]["alerts"]),
+               ("Alerts per rep per day (mean over 2,920 rep-days)", f"{bv['mean_per_rep_day']:.3f}", lambda e: f"{e['volume']['mean_per_rep_day']:.3f}"),
+               ("Most alerts on one rep-day before the cap", bv["max_pre_cap"], lambda e: e["volume"]["max_pre_cap"]),
+               ("Digest items", bv["digest_items"], lambda e: e["volume"]["digest_items"]),
+               ("Repeat alerts (within 14 days of an earlier alert on the account)", bv["repeat_alerts"], lambda e: e["volume"]["repeat_alerts"])]
+    ems = []
+    for e in R["experiments"]:
+        m = experiment_metrics(e["result"], T, base)
+        ems.append(m)
+    rows = [[lab, num(b) if isinstance(b, int) else b] + [num(f(e)) if isinstance(f(e), int) else f(e) for e in R["experiments"]] for lab, b, f in rows_by]
+    rows.append([f"Planted signals that reach an alert (of {num(bm['tied_total'])})", bm["tied_reach"]] + [m["tied_reach"] for m in ems])
+    rows.append(["Alerts on a wrong account or a non-account", bm["wrong_account"]] + [m["wrong_account"] for m in ems])
+    rows.append(["Alerts lost against the baseline (of them planted)", "none"] + [f"{m['lost']} ({m['tied_lost']})" for m in ems])
+    rows.append(["Alerts gained against the baseline (of them planted)", "none"] + [f"{m['gained']} ({m['tied_gained']})" for m in ems])
+    def rate(g):
+        return pct(g["hits"] / g["n"]) if g["n"] else "n/a"
+    rows.append(["Hit rate of all alerts in the evaluation window, in-sample", f"{num(bw['hits'])} of {num(bw['units'])} ({pct(bw['rate'])})"] +
+                [f"{num(e['cmp']['kept']['hits'] + e['cmp']['added']['hits'])} of {num(e['cmp']['kept']['n'] + e['cmp']['added']['n'])} ({pct((e['cmp']['kept']['hits'] + e['cmp']['added']['hits']) / (e['cmp']['kept']['n'] + e['cmp']['added']['n']))})" for e in R["experiments"]])
+    rows.append(["Hit rate of the alerts removed, in-sample", "none"] + [f"{e['cmp']['removed']['hits']} of {e['cmp']['removed']['n']} ({rate(e['cmp']['removed'])})" for e in R["experiments"]])
+    rows.append(["Hit rate of the alerts added, in-sample", "none"] + [f"{e['cmp']['added']['hits']} of {e['cmp']['added']['n']} ({rate(e['cmp']['added'])})" for e in R["experiments"]])
+    out += ["## Side by side", "", table(["Measure", "Baseline"] + [f"{e['spec']['id']}: {e['spec']['title']}" for e in R["experiments"]], rows), "",
+            "Hit rates cover alerts in the evaluation window only (arrivals up to the last date with a full outcome window). A removed or added alert is matched by account and day.", ""]
+    for e, m in zip(R["experiments"], ems):
+        spec, c, vol = e["spec"], e["cmp"], e["volume"]
+        added_rate = 100 * c["added"]["hits"] / c["added"]["n"] if c["added"]["n"] else float("nan")
+        kept_rate = c["kept"]["hits"] / c["kept"]["n"] if c["kept"]["n"] else float("nan")
+        metrics = {"alerts_change": vol["alerts"] - bv["alerts"], "alerts_change_pct": 100 * (vol["alerts"] - bv["alerts"]) / bv["alerts"],
+                   "wrong_account_change": m["wrong_account"] - bm["wrong_account"], "tied_reach_change": m["tied_reach"] - bm["tied_reach"],
+                   "mean_per_rep_day": vol["mean_per_rep_day"], "digest_items": vol["digest_items"], "repeat_alerts": vol["repeat_alerts"],
+                   "added_rate": added_rate, "kept_rate_minus_base": 100 * (kept_rate - bw["rate"])}
+        rows = []
+        for metric, lo, hi, words in spec["checks"]:
+            val = metrics[metric]
+            ok = lo <= val <= hi
+            shown = f"{val:.3f}" if metric == "mean_per_rep_day" else (f"{val:.1f}" if isinstance(val, float) else val)
+            rows.append([words, f"{lo:g} to {hi:g}", shown, "held" if ok else "did not hold"])
+        held = sum(1 for r in rows if r[3] == "held")
+        worse, better = [], []
+        def cmp_line(label, new, old, lower_is_better, fmt="{:g}"):
+            if new == old:
+                return
+            (better if (new < old) == lower_is_better else worse).append(f"{label} {fmt.format(old)} to {fmt.format(new)}")
+        cmp_line("alerts per rep per day", round(vol["mean_per_rep_day"], 3), round(bv["mean_per_rep_day"], 3), True, "{:.3f}")
+        cmp_line("most alerts on one rep-day before the cap", vol["max_pre_cap"], bv["max_pre_cap"], True)
+        cmp_line("digest items", vol["digest_items"], bv["digest_items"], True)
+        cmp_line("repeat alerts", vol["repeat_alerts"], bv["repeat_alerts"], True)
+        cmp_line("wrong-account alerts", m["wrong_account"], bm["wrong_account"], True)
+        cmp_line("planted signals that reach an alert", m["tied_reach"], bm["tied_reach"], False)
+        if m["tied_lost"]:
+            worse.append(f"{m['tied_lost']} alert(s) that the baseline sent on a planted signal are gone")
+        new_hits, new_n = c["kept"]["hits"] + c["added"]["hits"], c["kept"]["n"] + c["added"]["n"]
+        cmp_line("alerts in the window that opened a deal", new_hits, bw["hits"], False)
+        cmp_line("in-sample hit rate of all alerts", round(100 * new_hits / new_n, 1), round(100 * bw["rate"], 1), False, "{:.1f}%")
+        out += [f"## Experiment {spec['id']}: {spec['title']}", "", f"Change: {spec['plain']}", "", "Hypothesis, written before the run:", ""]
+        out += [f"- {h}" for h in spec["hypothesis"]] + ["",
+                table(["Check", "Range", "Result", "Verdict"], rows), "",
+                f"{held} of {len(rows)} checks held.", "",
+                f"Worse than the baseline: {'; '.join(worse) or 'nothing'}.", "",
+                f"Better than the baseline: {'; '.join(better) or 'nothing'}.", "",
+                f"Alerts on planted signals: {m['tied_lost']} lost against the baseline, {m['tied_gained']} gained. Alerts overall: {m['lost']} lost, {m['gained']} gained.", "",
+                f"To watch: {spec['worse_to_watch']}", "",
+                "In-sample, on synthetic data, not applied to `config.yaml`, and for the owner to decide.", ""]
+    return "\n".join(out)
 
 
 def lookahead_section(R):

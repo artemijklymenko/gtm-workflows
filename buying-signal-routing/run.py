@@ -1,6 +1,6 @@
 """One command: python buying-signal-routing/run.py
 
-Generates the signals (fixed seed), runs the pipeline, writes the CRM-shaped files in out/, the reports and charts in
+Generates the signals (fixed seed), runs the pipeline, writes the CRM-shaped files in out/, the reports (and the experiments page) and charts in
 reports/, and VALIDATION.md. Text outputs are identical on every run. PNG bytes can differ between matplotlib versions.
 """
 import sys
@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from routing import backtest, charts, crm, monitor, reports, validation, volume, whatif  # noqa: E402
+from routing import backtest, charts, crm, experiments, monitor, reports, validation, volume, whatif  # noqa: E402
 from routing.config import load_config  # noqa: E402
 from routing.context import load_context, read_signal_rows  # noqa: E402
 from routing.generate import generate, load_generator_config  # noqa: E402
@@ -44,7 +44,8 @@ def main(quiet=False):
     w = {"type": WHATIF_PATH[-1], "description": f"web_visit type points {cfg['scoring']['type_points']['web_visit']} to {WHATIF_VALUE} (`scoring.type_points.web_visit`)", "cmp": cmp,
          "mean_before": len(result["alerts"]) / vol["rep_days"], "mean_after": len(new["alerts"]) / vol["rep_days"]}
     R = {"cfg": cfg, "ctx": ctx, "raw": raw, "result": result, "backtest": bt, "volume": vol, "cap_rows": caps, "whatif": w,
-         "monitor": monitor.run_monitor(result, cfg), "examples": pick_examples(result["alerts"])}
+         "monitor": monitor.run_monitor(result, cfg), "examples": pick_examples(result["alerts"]),
+         "experiments": experiments.run_experiments(ctx, raw, cfg, result)}
     reports_dir = HERE / "reports"
     (reports_dir / "charts").mkdir(parents=True, exist_ok=True)
     (reports_dir / "PIPELINE_REPORT.md").write_text(reports.pipeline_report(R), encoding="utf-8")
@@ -54,6 +55,7 @@ def main(quiet=False):
     charts.distribution_chart(vol, reports_dir / "charts" / "rep_day_distribution.png")
     charts.backtest_chart(bt["alerts"], reports_dir / "charts" / "backtest_by_type.png", ["all"] + cfg["signal_types"])
     charts.cap_chart(caps, reports_dir / "charts" / "cap_sensitivity.png")
+    (reports_dir / "EXPERIMENTS.md").write_text(validation.experiments_md(R, HERE / "answer", gcfg), encoding="utf-8")
     (HERE / "VALIDATION.md").write_text(validation.build(R, HERE / "answer", gcfg), encoding="utf-8")
     st = result["stages"]
     log("RUN SUMMARY")

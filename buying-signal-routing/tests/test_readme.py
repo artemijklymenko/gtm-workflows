@@ -15,7 +15,7 @@ def test_the_readme_has_its_sections_and_closing_line():
 NUMBER = re.compile(r"(?<![\w.,])\d+(?:,\d{3})*(?:\.\d+)?")
 
 # Numbers that describe the history of the build or the environment. They are in CHANGELOG.md, which is not a generated file.
-HISTORY = {"163", "400", "625", "73", "38", "70", "3.12"}
+HISTORY = {"163", "400", "625", "73", "38", "3.12"}
 DESIGN_HISTORY = {"600", "73"}   # a design-time size estimate, and a count from an amendment
 
 

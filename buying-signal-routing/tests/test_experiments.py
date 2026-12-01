@@ -78,3 +78,38 @@ def test_each_hypothesis_has_checks_with_ordered_ranges():
         assert e["hypothesis"] and e["checks"] and e["worse_to_watch"]
         for metric, lo, hi, words in e["checks"]:
             assert lo <= hi and words
+
+
+# ---- the generated page
+
+def test_the_experiment_numbers_are_consistent_and_the_verdicts_follow_the_ranges(cfg, full_run, generated):
+    import re
+    from routing import backtest, validation
+    base = full_run["result"]
+    bt = backtest.run_backtest(base, full_run["ctx"], cfg)
+    R = {"cfg": cfg, "ctx": full_run["ctx"], "raw": full_run["raw"], "result": base, "backtest": bt,
+         "experiments": experiments.run_experiments(full_run["ctx"], full_run["raw"], cfg, base)}
+    T = validation.load_truth(generated["answer"])
+    for e in R["experiments"]:
+        m = validation.experiment_metrics(e["result"], T, base)
+        assert len(e["result"]["alerts"]) == len(base["alerts"]) - m["lost"] + m["gained"]
+        assert m["tied_reach"] == validation.experiment_metrics(base, T)["tied_reach"] - m["tied_lost"] + m["tied_gained"]
+    page = validation.experiments_md(R, generated["answer"], load_gen())
+    assert "## Experiment a" in page and "## Experiment b" in page and "not applied" in page and "in-sample" in page
+    for block in page.split("## Experiment ")[1:]:
+        verdicts = re.findall(r"\| (held|did not hold) \|$", block, flags=re.M)
+        said = re.search(r"(\d+) of (\d+) checks held", block)
+        assert verdicts.count("held") == int(said.group(1)) and len(verdicts) == int(said.group(2))
+    assert cfg["scoring"]["solo_blocked_types"] == [] and cfg["suppression"]["breakthrough_types"] == []     # nothing was applied
+
+
+def load_gen():
+    from routing.generate import load_generator_config
+    return load_generator_config()
+
+
+def test_the_committed_page_exists_and_says_not_applied():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / "reports" / "EXPERIMENTS.md").read_text(encoding="utf-8")
+    assert "not applied" in text.lower() or "Neither change is applied" in text
+    assert "for the owner to decide" in text

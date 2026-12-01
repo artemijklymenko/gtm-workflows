@@ -112,12 +112,19 @@ The design page first named the stacking bonus, for upkeep cost and not for evid
 
 The cap is not the step to cut. It binds on 9 rep-days and costs almost nothing. Suppression is not it either: it does most of the work and the reason codes are plain. One limit applies to this advice. The generator ties planted signals to deals by type only, so the data cannot show a gain from fit, freshness or stacking in either direction. What it does show is that the type points put the noise type first.
 
+## Two single-rule experiments (in-sample, not applied)
+
+`reports/EXPERIMENTS.md` changes one rule at a time against the unchanged baseline. The hypotheses and their ranges were committed before either run. Both changes are in-sample on synthetic data, are not applied to `config.yaml`, and are for the owner to decide.
+
+- **A website visit cannot alert on its own.** Alerts fall from 1,256 to 907 (27.8%, less than the 35% to 65% hypothesised), and alerts per rep per day from 0.430 to 0.311. Wrong-account alerts fall from 67 to 33. Planted signals that reach an alert rise from 154 to 174. What got worse: 1 alert on a planted signal is gone, and the number of alerts in the window that opened a deal falls from 427 to 341. 2 of 5 checks held.
+- **A new hire or a job advert may break through the 14-day window.** Alerts rise to 1,442, alerts per rep per day to 0.494, digest items from 10 to 18, and repeat alerts (within 14 days of an earlier alert on the account) from 0 to 206. Planted signals that reach an alert rise from 154 to 222, more than the 10 to 40 hypothesised. The added alerts hit at 62.7%, and 68 of the 201 added alerts are planted signals. Wrong-account alerts stay at 67. 5 of 7 checks held.
+
 ## What was cut
 
 - A real CRM, chat tool or email, and any AI model. The CRM is CSV files and the alert text is a template.
 - Working hours, time zones and weekend handling. A day is a calendar day, and signals arrive on every day of the week. 29.7% of alerts arrive on a weekend and go out at once. Weekend handling is not designed.
 - Ranking alerts inside a day. The cap takes alerts in arrival order, so an early weak alert can use a slot that a later strong one would need.
-- Letting a stronger new signal through the 14-day "recently alerted" window.
+- Letting a stronger new signal through the 14-day "recently alerted" window. Tried as experiment b in `reports/EXPERIMENTS.md` and not applied.
 - A person's workflow for the ambiguous queue, and creating accounts from companies that are not accounts.
 - Learning weights from outcomes. The type points are design-time assumptions.
 - Account field history. The shared data has none for the owner, segment, name, field workers or tooling, so the pipeline uses today's value as if it were known from the created date. Fit uses field workers and tooling that way, and routing uses the current owner.
@@ -141,7 +148,7 @@ None of these is confirmed. The current values are in `config.yaml`.
 
 1. Alerts per rep per day: 3 (an assumption; the data cannot say).
 2. Overflow rule: next-weekday digest, in arrival order. The alternative is a daily batch ranked by score.
-3. Alert threshold 50 and type points 40, 30, 25, 20 and 45 for `new_hire`, `job_advert`, `partner_post`, `company_news` and `web_visit`. Whether website visits should alert on their own, given their score and lift above.
+3. Alert threshold 50 and type points 40, 30, 25, 20 and 45 for `new_hire`, `job_advert`, `partner_post`, `company_news` and `web_visit`. Whether website visits should alert on their own, given their score and lift above (experiment a in `reports/EXPERIMENTS.md`), and whether a new hire or a job advert may break through the recently-alerted window (experiment b).
 4. Outcome window 60 days, and new-business deals only (expansion deals excluded).
 5. Too-old limit 14 days, dedupe window 48 hours, recently-alerted window 14 days.
 6. Matching thresholds 0.90, 0.75 and 0.08, and who works the ambiguous queue (RevOps assumed).
@@ -152,18 +159,20 @@ None of these is confirmed. The current values are in `config.yaml`.
 
 ## How it is tested
 
-- 145 tests: `python -m pytest buying-signal-routing -q` (about 70 seconds).
+- The full suite: `python -m pytest buying-signal-routing -q` (about two minutes).
 - Hand-made fixtures with answers worked out by hand: reject reasons, matching cases, dedupe window edges, each suppression edge, score arithmetic, stacking, routing and cap, digest dates, backtest counts, monitor rules.
 - Generator: deterministic, leaves the shared tables byte-identical, plants what it says, and the signal file has no answer columns.
 - No look-ahead: the mutation test and three leaky variants that must fail.
 - Answer file never read: three tests (see above).
+- Review fixes (`tests/test_review_fixes.py`, `tests/test_experiments.py`): tied alerts hit by construction and the split adds up, the two groups of the threshold comparison cover every cleared account-day, the volume extras add up, matching by feed adds up, the floor is never written as a bare number, the account-level test has one unit per account, simulated rows are marked, the earlier decisions move when owner, segment, name or fit fields change, and the two experiment switches do one thing each and are off in the config.
+- README and design numbers: every number of two digits or more must appear as the same whole number in a generated file (the change log does not count).
 - Reports: headline numbers pinned, no em dash or first person in any markdown file, every chart referenced, and `run.py` regenerates every text file with identical bytes.
 
 ## Run it
 
 ```
 pip install -r buying-signal-routing/requirements.txt
-python buying-signal-routing/run.py                 # about 25 seconds; rewrites out/, reports/, VALIDATION.md
+python buying-signal-routing/run.py                 # about 40 seconds; rewrites out/, reports/ and VALIDATION.md
 python -m pytest buying-signal-routing -q
 python -m pytest data/tests -q                       # the shared data is untouched
 ```

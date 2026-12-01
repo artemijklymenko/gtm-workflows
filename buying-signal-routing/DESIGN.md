@@ -237,4 +237,5 @@ Dated changes after this first version. The CHANGELOG has the numbers.
 - 2026-12-01 (CHANGELOG 19): the list of fields that the no-look-ahead test cannot protect is widened from the fit fields to the account owner, segment and name as well. A test documents that changing each of them moves earlier decisions.
 - 2026-12-01 (CHANGELOG 20): the shuffle test is repeated with one unit per account (the first alert of each account), and a result at the smallest value the test can give is written as "below 0.0005 (the floor of 2,000 shuffles)" and not as a number. The caveat that alerts on one account are not independent is in the README and `VALIDATION.md` as well as here.
 - 2026-12-01 (CHANGELOG 26): section 7 gets two worked experiments, each run alone against the unchanged baseline, with the hypothesis committed before the run. They need two config switches that are empty in `config.yaml`: `scoring.solo_blocked_types` and `suppression.breakthrough_types`. Nothing is applied.
+- 2026-12-01 (CHANGELOG 27): `reports/EXPERIMENTS.md` carries the two experiments of section 7. The recommendation in section 8 is not changed by them.
 
