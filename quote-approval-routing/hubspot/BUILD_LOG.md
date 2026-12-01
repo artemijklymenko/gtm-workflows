@@ -73,3 +73,15 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - The blank-in-condition test did not run, because the condition formulas did not parse. Assumption 1 is still open.
 - All 12 probe properties were archived (204 each). The two NB-TEST probe quotes and two probe line items stay (no deletes allowed).
 - Next: round 2 of the probe with the `endif`-free forms. This is the first failure of this kind and its cause is understood, so one more round is within the rules.
+
+## Step 2: probe, round 2
+
+- Changed: the formulas now end without `endif` after an `else`. New names (`nb_probe_v2_*`), three NB-TEST probe records each (blank, 7, 0), the two round 1 records reused through PATCH.
+- Run 46663411433: SUCCESS. Files: `results/probe_results_run2.json` (round 1 file renamed to `probe_results_run1.json`). All 28 properties created (201). All 28 archived (204). Groups returned 409 `GROUP_EXISTS`, as expected.
+- Grammar accepted by the API, each with a value read back: `if c then a else b`; `elseif` chain; `=` and `equals` on text via `string(x)`; `bool(x)`; `!=`; `and`; `or`; `not`; `is_present`; nested `if` with parentheses and without; `(if is_present(x) then x else 0) + 1`; `if c then a endif` (no else; false gives null).
+- Readings, input 7: `if x > 5` gives `big`; `=` and `equals` both give 1; `bool(flag)` gives 1; wrapper gives 8. Input 0: `x = 0` gives `zero`; `x != 0` gives `zero_or_blank`; `is_present(0)` is true (`set`); wrapper gives 1. So 0 and blank are different to `is_present`.
+- Quote, blank input: `not is_present(x)` gave `blank`. `if x > 5 then 'big' else 'else_branch'` gave null, not the else branch. The nested formula gave null. `round_nearest(x / 3, 2)` gave null.
+- Quote, input 0: `round_nearest(0 / 3, 2)` gave `0.00`, a string with two decimals.
+- Line items, blank record: every calculation was null, including `is_present` ones that should give 0 or `blank`. This record was a reused one and was never recalculated, so it says nothing about line item behaviour. Not a result.
+- Line item `c_freq` (`string(recurringbillingfrequency) = 'monthly'`) read null on the set7 record and 1 on the zero record. Both had frequency `monthly`. A lag on the set7 record is the likely cause; not verified.
+- Next: round 3, fresh records, to read blank behaviour on line items and the guard forms on both objects.

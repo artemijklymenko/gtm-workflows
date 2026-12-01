@@ -85,3 +85,9 @@ Round 2 creates new probes (names `nb_probe_v2_*`, because the round 1 names wer
 - the same cases with the value 0, to show 0 and blank apart.
 
 Records: three NB-TEST probe quotes and three NB-TEST probe line items (blank, 7, 0). The two records from round 1 are reused and updated. No rollup attempts are repeated.
+
+## Probe plan, round 3, 2026-12-01 (written before the third probe run)
+
+Round 2 (run 46663411433, `results/probe_results_run2.json`) showed that every `if` form without `endif` parses, with `=` and `equals`, nested `if` with and without parentheses, `!=`, `and`, `or`, `not`, and the wrapper `(if is_present(x) then x else 0) + 1`. It also gave a first blank reading: on the blank quote, `if x > 5 then 'big' else 'else_branch'` returned null, and `if not is_present(x) then 'blank' else 'set'` returned `blank`. The blank line item was never recalculated, so line items have no blank reading yet.
+
+Round 3 creates new probes (`nb_probe_v3_*`) and two new NB-TEST probe quotes and line items (blank and 7), created after the properties exist so that HubSpot calculates them on create. It tests, with a blank input: a bare comparison, a comparison behind an `is_present` guard (both operand orders), `or` and `and` with a blank side, and the wrapper forms. Why: the fail-closed design in the generated formulas relies on `not is_present(x) or x <= 0` giving a true result for a blank x. If a blank in any comparison blanks the whole result, the guards would need a different form.
