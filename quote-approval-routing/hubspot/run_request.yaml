@@ -1,3 +1,2 @@
 # Steps to run on the next push. One step at a time; see BUILD_LOG.md.
-# Empty while the formula changes are reviewed offline. Nothing is requested.
-steps: []
+steps: [create_properties]

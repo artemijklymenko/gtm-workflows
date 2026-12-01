@@ -85,3 +85,17 @@ Status: Built means it exists in the repo and is tested offline. Planned means i
 - List price source: the policy trusts the list price on the line. Should it be filled from the product catalogue and locked?
 - One-time credits: a one-time line with a negative price now sends the quote to deal desk (`one_time_credit`). Before, one-time lines were ignored completely, so a one-time credit hid a discount and the quote could auto-approve. Is deal desk the right place, or should the credit count as a discount for the bands? Positive one-time lines stay ignored.
 - Sanity limits on line values: a quantity above 1,000,000, or a unit price or list unit price above 10,000,000 (by size, for credits too), goes to deal desk as malformed input. The numbers are first-draft guesses and sit in the YAML. Please confirm or change them.
+
+## 8. Amendments
+
+### 2026-12-01: create the properties (step 4), before it runs
+
+What will be created in the developer test account, and why:
+- The property group `nb_approval` already exists on quotes and line items (made by the probe). The step checks and keeps it.
+- Custom inputs: 4 on line items (`nb_line_kind`, `nb_list_unit_price`, `nb_term_months`, `nb_auto_renew`) and 2 on quotes (`nb_payment_terms_days`, `nb_quote_discount_pct`). Select and checkbox options are sent as label and value objects, as the probe showed the API wants them.
+- Calculated properties from `generated/property_definitions.json`, in dependency order. A property is created only when every `nb_` property its formula reads already exists.
+- Rollups cannot be created through the API: the `fieldType` enum refuses `calculation_rollup` (probe round 1). The 10 rollups are listed in `results/ROLLUPS_TO_CREATE_IN_UI.md` for someone to create in the HubSpot UI. The quote calculations that read them are not created until the rollups exist. Running the step again after that creates them. No other route is tried.
+- The step is safe to run twice. An existing property with the same definition is left alone. One that differs is updated through the API. A property whose type differs is reported and not touched.
+- A state file `state/properties.json` lists what exists after the run.
+
+Why this order: one step at a time, so that a failure points at one change. Quote calculations come last because they depend on everything else.
