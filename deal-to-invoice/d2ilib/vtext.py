@@ -33,9 +33,11 @@ def validation_md(cfg, g, r):
         table(["Injected error", "Injected", "Caught", "Missed"], rr + [("All kinds", tot[0], tot[1], tot[2])]), "",
         f"False alarms (a finding with no injected error and not a known rejection): {len(r['false_alarms'])}. "
         f"Known findings that were not injected: {r['known_rejected_findings']}, all of them invoices finance rejected, sitting in the dead-letter queue and tagged with it. "
-        "Every deleted invoice was reported as missing from no queue, which is what a silent failure looks like.", "",
+        f"{r['silent_deleted_flagged_as_no_queue']} of {r['tally'].get('deleted', {}).get('injected', 0)} deleted invoices were reported as missing from no queue, which is what a silent failure looks like.", "",
+        "Zero misses and zero false alarms are what two pieces of code written together would give. Read them as: the code does what it was written to do on these cases. "
+        "They are not an accuracy figure.", "",
         "## Limits", "",
         "- The gate checks format, not truth. The reconciliation compares finance with this build's own expected invoices, so a mistake in the builder would appear on both sides. "
-        "The builder is checked separately against an independent calculation in the tests.",
+        "The builder is checked separately against a second calculation, written apart from it, in the tests.",
         "- The finance errors are five simple kinds injected one at a time on different deals. Real errors overlap and are less tidy.",
         "- A fix in the simulation always works. A fix that introduces a new gap is not simulated.", ""])

@@ -5,22 +5,10 @@ from pathlib import Path
 
 import pytest
 
-import run as run_module
+from conftest import GENERATED
 
 HERE = Path(__file__).resolve().parent.parent
 TEXT_REPORTS = ["READINESS.md", "LAG.md", "DETECTION.md", "CHAOS.md", "RUNBOOK.md", "SUMMARY.md", "fix_queue.csv"]
-
-
-GENERATED = ["VALIDATION.md"] + [f"inputs/{n}" for n in ("billing_details.csv", "corrections.csv", "crm_edits.csv", "crm_close_times.csv", "manual_baseline.csv")] \
-    + ["answer/injected_problems.csv", "answer/finance_errors.csv"]
-
-
-@pytest.fixture(scope="module")
-def built(tmp_path_factory):
-    before = {n: (HERE / n).read_bytes() for n in GENERATED}
-    out = tmp_path_factory.mktemp("reports")
-    summary = run_module.main(out_dir=out, quiet=True)
-    return out, summary, before
 
 
 def test_text_reports_regenerate_identically_to_the_committed_ones(built):
@@ -72,7 +60,7 @@ def test_requirements_has_only_the_allowed_packages():
 
 
 def test_pipeline_imports_only_standard_library_and_the_allowed_packages():
-    allowed = set(sys.stdlib_module_names) | {"yaml", "matplotlib", "pytest", "d2ilib", "oracle", "helpers", "run"}
+    allowed = set(sys.stdlib_module_names) | {"yaml", "matplotlib", "pytest", "d2ilib", "oracle", "helpers", "run", "conftest"}
     for p in list((HERE / "d2ilib").glob("*.py")) + list((HERE / "tests").glob("*.py")) + [HERE / "run.py"]:
         for m in re.findall(r"^(?:import|from)\s+([A-Za-z_][A-Za-z0-9_]*)", p.read_text(encoding="utf-8"), re.M):
             assert m in allowed, (p.name, m)

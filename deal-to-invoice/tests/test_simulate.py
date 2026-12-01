@@ -12,7 +12,7 @@ from d2ilib.config import fault_profile, load_config
 from d2ilib.simulate import check_invariants, deal_state, issued_at, load_env, run_pipeline
 
 HERE = Path(__file__).resolve().parent.parent
-PIPELINE_MODULES = [p for p in (HERE / "d2ilib").glob("*.py") if p.name not in ("generate_inputs.py", "validation.py", "finance_errors.py")]
+PIPELINE_MODULES = [p for p in (HERE / "d2ilib").glob("*.py") if p.name not in ("generate_inputs.py", "validation.py", "vtext.py", "finance_errors.py")]
 
 
 @pytest.fixture(scope="module")

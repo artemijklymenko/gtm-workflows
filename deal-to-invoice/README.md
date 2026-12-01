@@ -1,0 +1,129 @@
+# From closed-won to issued invoice, built to survive the integration breaking
+
+At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Finance types an invoice by hand. This build replaces the typing with a pipeline: a readiness gate at close, an invoice builder, a sender that is safe to retry, a daily reconciliation and a monitor. It is tested by breaking the link on purpose.
+
+All data is synthetic. The CRM side is the shared Nethbrook data. Billing details, the manual baseline, the finance system and every fault are generated or simulated by this build, and the same build handles them. Nothing here is a real-world result, and nothing claims time saved.
+
+The finance system is a stand-in: a small file-backed stub with a fault injector. It is not a model of any real product. No CRM is connected and nothing touches the network.
+
+Tax is simplified: one placeholder VAT rate per country, reverse charge for another EU country with a VAT ID, rate 0 otherwise. This is not tax advice and not a compliant invoicing system.
+
+Draft for review. The open decisions below are not confirmed by the owner.
+
+## What it shows
+
+- **Scope.** 161 closed-won deals are in the shared data. 35 have an accepted quote, so only those can be invoiced from this data. That is a small sample and every group number below rests on few deals.
+- **Ready at close.** 13 of the 35 deals pass the gate at close. 22 go to the fix queue with 28 rows, one per failed check, each with an owner role. The reasons are in `reports/READINESS.md`.
+- **Lag.** Both sides are simulated. Deals ready at close are invoiced within minutes in the simulation (median 0.00 days, 90th percentile 0.01 days; one of the 13 waited out the outage and one is in the dead-letter queue), against an assumed manual lag of median 6.00 and 90th percentile 15.00 days. Deals that waited in the fix queue are invoiced after the assumed fix delays (median 2.29 days, 90th percentile 4.38 days, against 8.00 and 16.00 for the assumed manual lag on the same deals). The baseline lag is an assumption typed into `config.yaml` (log-normal, median 6 days, sigma 0.6, 15 percent of deals delayed a further 14 to 35 days). The fix delays are assumptions too. The comparison shows where time goes, not a result.
+- **Chaos.** The pipeline ran under each of six faults alone and all six together, with 6 seeds each: 42 runs. The three invariants held in all 42 runs (every deal in one named place; no invoice twice; finance totals equal the CRM side for invoiced deals). 2 deals end in the dead-letter queue in the default run, because the stand-in rejected their invoices. They wait for a person.
+- **Detection.** For the simulated outage, the monitor flagged it 0.5 hours after the first affected invoice was ready, and the daily reconciliation 27.8 hours after, because it reads finance through the same API and could not read until the outage ended. With the sender worker stopped and finance healthy, the monitor flagged at 2.8 hours and reconciliation at 34.8 hours, and the error rate stayed quiet because nothing was attempted.
+- **Gate and reconciliation.** Against gaps injected by the same build: the gate caught 28 of 28 expected failures with 0 missed and 0 false alarms. Reconciliation caught 315 of 315 injected finance errors with 0 false alarms. These show the code does what it was written to do on these cases. They are not accuracy figures. Four injected problems (a stale email, a well-formed wrong VAT ID) are invisible to the gate by design. See `VALIDATION.md`.
+
+## The workflow
+
+```mermaid
+flowchart TD
+    A["Deal closed won in CRM"] --> B["Readiness gate at close"]
+    B -->|"every check passes"| C["Invoice builder: schedule from quote lines"]
+    B -->|"one or more checks fail"| F["Fix queue: one row per failure, with an owner role"]
+    F -->|"owner corrects the record"| B
+    C --> D["Send queue: one item per invoice, one idempotency key each"]
+    D --> E["Sender: bounded retries with backoff"]
+    E -->|"created, or found by key after a lost response"| G["Finance system: invoice issued"]
+    E -->|"rejected, or retries used up"| H["Dead-letter queue: named, with a reason"]
+    H -->|"daily redrive, lookup by key first"| E
+    G --> R["Daily reconciliation: CRM against finance"]
+    R --> X["Findings: missing, duplicate, amount, customer, no deal"]
+    E --> M["Monitor: queue age and error rate"]
+    R --> M2["Monitor: reconciliation gap"]
+    M --> AL["Same-day alert and runbook"]
+    M2 --> AL
+```
+
+## How the parts work
+
+| Part | What it does | Where |
+| --- | --- | --- |
+| Readiness gate | Eleven checks at close. A blank is never filled. Each failure is a fix-queue row with a reason and an owner role. | `d2ilib/gate.py` |
+| Invoice builder | Quote lines to an invoice schedule: annual, quarterly or monthly, calendar stub first period where config says so, one-time lines on invoice 1, quote-level discount and credit lines carried through. Decimal money. | `d2ilib/builder.py` |
+| Sender | Idempotency key per invoice, bounded retries with backoff on a simulated clock, dead-letter queue, daily redrive. After a timeout the next step is a lookup by key, never a blind resend. | `d2ilib/sender.py` |
+| Finance stand-in | Create, get and list invoices in a JSON file. Faults: timeout, lost response, duplicate delivery, rejection with a reason, outage window, slow period. | `d2ilib/finance_stub.py` |
+| Reconciliation | Daily. Missing (tagged with the queue it sits in), duplicate, amount mismatch, wrong customer, invoice without a deal. | `d2ilib/reconcile.py` |
+| Monitor | Queue age, error rate, reconciliation gap. Thresholds in config. | `d2ilib/monitor.py` |
+| Runbook | What to check first for each signal, with the thresholds filled in. | `reports/RUNBOOK.md` |
+
+Every rule and threshold is in `config.yaml`. The inputs the shared data lacks come from `d2ilib/generate_inputs.py` (own seed). It writes `inputs/` for the pipeline and `answer/` for validation only. A test proves the pipeline never opens `answer/`: a source scan, a record of every file opened during a run, and an identical output when the folder is absent.
+
+## Reports
+
+All are rebuilt by one command and are identical on every run (PNG bytes may differ between matplotlib versions).
+
+- `reports/READINESS.md` and `reports/fix_queue.csv`: ready at close and the fix queue.
+- `reports/LAG.md`: lag by group against the assumed baseline, with a chart.
+- `reports/DETECTION.md`: thresholds, detection times for two scenarios, alert-hours, with a chart.
+- `reports/CHAOS.md`: every fault profile, 6 seeds each.
+- `reports/RUNBOOK.md`, `reports/SUMMARY.md`.
+- `VALIDATION.md`: the gate and the reconciliation against the injected problems.
+
+![Lag by group](reports/charts/lag_ecdf.png)
+
+## What breaks, and how it was found
+
+- No invariant failed in the chaos runs, so no pipeline cause needed fixing. The runs held on the first full pass. They also held in an ad hoc sweep of 60 seeds with all faults on, run once during the build and not kept in the repo. That says the three invariants hold for these faults and rates. It does not say no other fault breaks them. A stand-in finance system that ignores idempotency keys does break them, and the tests show how: with keys ignored, a duplicated delivery creates a second invoice that nothing on the sender side can prevent, and reconciliation finds every one. The duplicate defense depends on finance honoring the key (open decision 6).
+- Removing the lookup after a timeout makes a lost response create duplicates against a finance system that ignores keys. The tests fail without the lookup.
+- The check that each fault really fired failed for the slow period on one seed: no timeout landed in the slow window. The check now counts calls made inside the window, and a profile whose fault never fired fails. The slow window was also widened: at the default seed, the two deals that closed in the first window were still in the fix queue, so no invoice was sent while it was active.
+- Reconciliation reads finance through the same API. During an outage its read fails, so it found the gap only after finance came back, 27.8 hours after the first affected invoice was ready, against 0.5 hours for the monitor. The monitor signals exist for that reason. A reconciliation that reads a separate export would not have this limit (not built).
+- The first draft of queue age ignored invoices waiting in the dead-letter queue for the daily redrive, which would have made the signal go quiet after the retries ran out. It now counts them. Items rejected by finance are not counted, because a person owns them. Found while writing the monitor, before any run.
+- With the sender worker stopped, the error rate has no calls to measure. It stayed quiet in the simulation. Queue age and the reconciliation gap fired.
+- A first draft of the lag report said the lag of deals ready at close was bounded by the 15-minute tick. The longest was 2565 minutes: a deal that closed during the outage. The text was corrected.
+- Mutation checks on the tests: changing the proration divisor in the builder fails 53 of 158 builder tests, and removing the sender lookup fails 3 sender tests.
+- The reconciliation and gate counts have zero misses and zero false alarms. Two pieces of code written together would give that. The gate cannot see a well-formed but wrong VAT ID or email, and the injected cases of that kind pass it.
+
+## What was cut
+
+- Credit notes and mid-term changes. Designed in `DESIGN.md` section 10, not built: the shared data has no amendment records.
+- Real tax. VAT rates are placeholders. No registry lookup of VAT IDs, no place-of-supply rules, no e-invoicing format, no legal numbering.
+- The 91 closed-won deals in the window that have no quote in the shared data.
+- A comparison of the deal amount with the quote total. The invoice follows the quote.
+- The error rate of the manual process (wrong invoices). Only its lag is assumed.
+- Payment, collection and dunning.
+- A business calendar. Fix delays are calendar hours and the pipeline runs around the clock.
+- Circuit breaker, jittered backoff, rate limits, a reconciliation that reads finance by a path other than the API.
+- Writing the invoice number back to the CRM and routing alerts to people.
+- A fix that introduces a new gap. In the simulation every fix works.
+
+The one step to cut first, if scope has to shrink: calendar proration of the first period (`DESIGN.md` section 11). Setting its three flags to false is a tested path.
+
+## How it is tested
+
+- `python -m pytest deal-to-invoice -q`.
+- Gate: hand-made records for each reason, boundaries at the tolerance, blanks never guessed.
+- Builder: hand-computed schedules (quarterly with a 17 of 90 day stub, monthly remainder, two-year terms, quote-level discount, credit line) and 144 generated cases against a second calculation in `tests/oracle.py` (exact fractions, day-by-day counting, no shared code), plus all 35 shared deals.
+- Sender: backoff schedule, the lost-response rule, redrive limits, rejections, and the no-duplicate property against a stand-in that ignores keys.
+- Finance stand-in, reconciliation and monitor: each fault, each finding kind, each threshold on and below the line.
+- Chaos: 42 runs, plus tests that the invariants fail when the defenses are removed.
+- The generator: same seed, same bytes; the committed inputs equal a fresh generation; the pipeline never opens `answer/`.
+- Reports: regenerate byte for byte; no em dashes; every chart referenced; the numbers quoted in this README match the code.
+
+## Open decisions (owner to confirm)
+
+1. Seller country and the VAT table. `company/` does not say where Nethbrook is based. Config assumes Germany.
+2. Whether first-period proration stays in.
+3. Which gate checks block invoicing and which only warn. All block here. Also whether a customer billing record may fill a blank payment term on the quote (it does not here).
+4. Retry limit, backoff, and the daily dead-letter redrive (6 attempts, 15 minutes doubling to 8 hours, 5 redrives).
+5. Monitor thresholds (queue age 120 minutes, error rate 50 percent over 60 minutes with at least 4 calls, any missing invoice after 12 hours) and who receives the alerts.
+6. Whether finance can honor idempotency keys. The duplicate defense depends on it.
+7. Who owns each fix-queue role, and target fix times. The simulated fix delays are assumptions.
+8. The manual baseline (median 6 days, sigma 0.6, 15 percent long tail). It is a placeholder to be replaced by a measured lag.
+
+## Run it
+
+```
+pip install -r deal-to-invoice/requirements.txt
+python deal-to-invoice/run.py            # inputs, answer files, reports, charts, VALIDATION.md
+python -m pytest deal-to-invoice -q
+```
+
+Python 3.12 or later; standard library, PyYAML, matplotlib and pytest only. No pandas. No network calls. The shared data is read, never changed.
+
+Built with an AI coding assistant. The change log lists every change in order.

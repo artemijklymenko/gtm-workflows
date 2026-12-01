@@ -1,0 +1,40 @@
+import re
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent.parent
+
+
+def test_readme_quotes_only_numbers_the_code_produced(built):
+    _, s, _ = built
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    for key in ("deals in scope (accepted quote)", "ready at close", "in the fix queue at close", "fix-queue rows", "chaos runs", "chaos runs with invariants held",
+                "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
+        assert str(s[key]) in readme, key
+    for key in ("ready: baseline median days", "ready: pipeline median days (one seed)", "waited: baseline median days", "waited: pipeline median days (one seed)",
+                "waited: pipeline p90 days (one seed)", "waited: baseline p90 days", "ready: baseline p90 days",
+                "outage: monitor first alert, hours after first affected invoice ready", "outage: reconciliation first finding, hours after first affected invoice ready",
+                "worker stopped: monitor first alert, hours after first affected invoice ready", "worker stopped: reconciliation first finding, hours after first affected invoice ready"):
+        assert s[key] in readme, key
+
+
+def test_readme_has_the_required_parts():
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    for h in ("## What breaks, and how it was found", "## What was cut", "## Open decisions (owner to confirm)"):
+        assert h in readme
+    assert readme.rstrip().split("\n\n")[-1] == "Built with an AI coding assistant. The change log lists every change in order."
+    assert "stand-in" in readme and "not tax advice" in readme.lower() and "synthetic" in readme.split("##")[0].lower() + readme[:1500].lower()
+
+
+def test_no_first_person_in_the_documents():
+    for name in ("README.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md"):
+        text = (HERE / name).read_text(encoding="utf-8")
+        assert not re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", re.sub(r"`[^`]*`", "", text)), name
+
+
+
+
+def test_no_first_person_in_the_documents():
+    for name in ("README.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md"):
+        text = (HERE / name).read_text(encoding="utf-8")
+        assert not re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", re.sub(r"`[^`]*`", "", text)), name

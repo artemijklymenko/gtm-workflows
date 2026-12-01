@@ -179,7 +179,7 @@ The runbook (`reports/RUNBOOK.md`, generated with the config values) says what t
 
 ## 10. Credit notes and mid-term changes (design only, not built)
 
-- Credit note: a new document type that refers to the original invoice number, carries negative lines and its own idempotency key (`cn:<invoice key>:<seq>`). It needs a reason code and an approver. Reconciliation would expected-net it against the original: original plus credit notes equals the amended expectation.
+- Credit note: a new document type that refers to the original invoice number, carries negative lines and its own idempotency key (`cn:<invoice key>:<seq>`). It needs a reason code and an approver. Reconciliation would expect the original invoice plus its credit notes to equal the amended total.
 - Mid-term change (seat increase, add-on, downgrade): the CRM must emit an amendment record with an effective date. The builder would compute a delta schedule: a pro-rata line on the next open invoice, or a new invoice, by a config rule. Future scheduled invoices that are still unissued would be replaced by new versions with a version suffix in the key. Issued ones are never edited, only credited.
 - Reconciliation would then compare finance with the sum of the original schedule and all amendments.
 - Not built: no amendment data exists in the shared CRM tables.
@@ -200,4 +200,19 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 
 ## Amendments
 
-None yet.
+### 2026-12-01: monitor definitions (while writing the monitor, before any run)
+
+- Queue age counts invoices that passed the gate and are not in finance, including items in the dead-letter queue that wait for the daily redrive. Without them the signal would go quiet after the retries ran out. Items rejected by finance are not counted, because a person owns them.
+- The reconciliation gap signal leaves out missing invoices that sit in the rejected dead-letter queue, for the same reason. Reconciliation still lists them, tagged with the queue.
+
+### 2026-12-01: reconciliation reads finance through the API (found in the first full run)
+
+- Reconciliation lists finance invoices through the same stand-in API. If the read fails (timeout, outage), it retries at every tick until a read works. During an outage it therefore reports only after finance is back. The monitor signals are the same-day detection. A separate export path for reconciliation is not built.
+
+### 2026-12-01: inputs and scenarios added while building
+
+- Corrections: a `corrections.csv` holds what an owner would enter when a fix row is worked. For the two natural blank payment terms in the shared data the correction is 30 days, the company standard (an assumption).
+- The slow period in config is now 2026-08-17 to 2026-08-31. The first window (3 days) held no sent invoice at the default seed, because both deals that closed in it were in the fix queue.
+- A worker-stopped scenario was added to the detection report, because the error rate cannot see it.
+- Finance-side error kinds for the reconciliation validation: deleted, duplicate (a hand-made copy with another key), amount, customer, orphan.
+- The chaos tests count calls made inside each fault window, so a fault that never fired fails the test.

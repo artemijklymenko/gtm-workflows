@@ -52,10 +52,12 @@ False alarms: none.
 | orphan | 63 | 63 | 0 |
 | All kinds | 315 | 315 | 0 |
 
-False alarms (a finding with no injected error and not a known rejection): 0. Known findings that were not injected: 113, all of them invoices finance rejected, sitting in the dead-letter queue and tagged with it. Every deleted invoice was reported as missing from no queue, which is what a silent failure looks like.
+False alarms (a finding with no injected error and not a known rejection): 0. Known findings that were not injected: 113, all of them invoices finance rejected, sitting in the dead-letter queue and tagged with it. 63 of 63 deleted invoices were reported as missing from no queue, which is what a silent failure looks like.
+
+Zero misses and zero false alarms are what two pieces of code written together would give. Read them as: the code does what it was written to do on these cases. They are not an accuracy figure.
 
 ## Limits
 
-- The gate checks format, not truth. The reconciliation compares finance with this build's own expected invoices, so a mistake in the builder would appear on both sides. The builder is checked separately against an independent calculation in the tests.
+- The gate checks format, not truth. The reconciliation compares finance with this build's own expected invoices, so a mistake in the builder would appear on both sides. The builder is checked separately against a second calculation, written apart from it, in the tests.
 - The finance errors are five simple kinds injected one at a time on different deals. Real errors overlap and are less tidy.
 - A fix in the simulation always works. A fix that introduces a new gap is not simulated.

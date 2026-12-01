@@ -1,0 +1,68 @@
+# Change log
+
+One entry per change, in the order the work was done. Counts are from code. Every number was produced by a run on the synthetic data, and the faults and gaps were injected by the same build.
+
+## 1. Design page
+Wrote `DESIGN.md` first and committed it alone, before any code: workflow diagram, eleven gate checks, builder and sender rules, failure modes, monitor signals, credit notes and mid-term changes (not built), the step to cut, open decisions.
+
+## 2. Config, requirements, money
+- Added `config.yaml` (every rule and threshold), `requirements.txt` (PyYAML, pytest, matplotlib), `d2ilib/config.py`, `d2ilib/money.py` (Decimal, half-up cents, floats refused).
+- Tests: 4 passed.
+
+## 3. CRM loader, input generator, record store
+- Added `d2ilib/crm.py`, `d2ilib/generate_inputs.py`, `d2ilib/inputs.py`.
+- Scope: 161 closed-won deals in the shared data, 35 with an accepted quote. The other closed-won deals have no quote.
+- Checked the shared data before building on it: quote lines equal unit price times quantity times the unit factor on every line, and the quote totals rebuilt from the lines differ from the stated totals by at most 0.004 EUR, so the gate tolerance is 0.01 EUR. Two in-scope quotes have a blank payment term (natural gaps, not injected).
+- Generator output at seed 7: 131 billing rows, 6 CRM edits, 98 answer rows.
+- Tests: 14 passed in total. Same seed gives the same bytes; the committed files equal a fresh generation.
+
+## 4. Readiness gate
+- Added `d2ilib/gate.py`. First run on the data: 13 of 35 deals ready, 22 with failures, 28 failure rows.
+- Tests: 25 passed in total.
+
+## 5. Invoice builder and the oracle
+- Added `d2ilib/builder.py` and `tests/oracle.py` (exact fractions, day-by-day period counting, shares no code with the builder).
+- Tests: 183 passed in total (144 generated builder cases, all 35 shared deals).
+- Mutation check: changing the proration divisor made 53 of 158 builder tests fail. Restored.
+
+## 6. Finance stand-in
+- Added `d2ilib/finance_stub.py`. Tests: 10 new.
+
+## 7. Sender
+- Added `d2ilib/sender.py`. Tests: 12 new.
+- Mutation check: skipping the lookup after a timeout fails 3 of 12 sender tests. Restored.
+- Performance change before the simulation: the sender keeps a set of open items and a sorted call-time list, so a run takes 0.2 seconds instead of seconds.
+
+## 8. Reconciliation and monitor
+- Added `d2ilib/reconcile.py`, `d2ilib/monitor.py`. Tests: 12 new.
+
+## 9. Simulation
+- Added `d2ilib/simulate.py` and `tests/test_simulate.py`.
+- First run at default faults: 33 deals invoiced, 2 in the dead-letter queue (finance rejections), no invariant violation.
+- Test fix: the test expected 38 fix-queue rows. The gate produces 28. The expectation was wrong, not the code.
+- Proof that the pipeline does not read `answer/`: a source scan, a record of files opened during a run, and an identical run with the folder absent.
+
+## 10. Chaos tests
+- Added `tests/test_chaos.py`: seven profiles (six faults alone, all together) times six seeds, at the stress rates in config.
+- First full run: 42 of 42 held, with no invariant failure. An ad hoc sweep of 60 seeds with all faults on also held (not kept in the repo).
+- A check that each fault fired failed for the slow period on one seed (no timeout fell in the window). Fix: the stub counts calls made in the slow window and the test asserts on that.
+- Two teeth tests first failed because they counted the "totals differ" message as a duplicate. The tests were fixed to count duplicates only.
+
+## 11. Monitor series, scenarios, settings
+- The monitor keeps its hourly values for the chart. Config gained a worker-stopped scenario and the small-sample limit.
+- The slow window was widened to 2026-08-17 to 2026-08-31: at the default seed neither deal that closed in the first window was in the send path.
+
+## 12. Finance-side error injector and validation
+- Added `d2ilib/finance_errors.py`, `d2ilib/validation.py`, `d2ilib/vtext.py`; `VALIDATION.md` is generated.
+- First run crashed on a deleted invoice (a None left in a list). Fixed.
+- Result: gate caught 28 of 28 expected failures, 0 missed, 0 false alarms; reconciliation caught 315 of 315 injected errors, 0 false alarms. Four injected problems are invisible to the gate by design.
+
+## 13. Reports, charts, one command
+- Added `d2ilib/analysis.py`, `d2ilib/reports.py`, `d2ilib/charts.py`, `run.py`, `reports/`.
+- Wording fix: the lag report first said the lag of deals ready at close is bounded by the 15-minute tick. The longest was 2565 minutes, a deal that closed during the outage. The text now says so.
+- Wording fix: the detection report labelled 183 failed reconciliation read attempts as runs. They are retries at each tick.
+- Run time of `python deal-to-invoice/run.py`: about 40 seconds.
+
+## 14. Documents
+- Added `README.md`, this change log, dated amendments to `DESIGN.md` (monitor definitions, reconciliation reads through the API, corrections and scenarios), and `tests/test_docs.py`.
+- Reworded one phrase in `DESIGN.md` section 10 (a typo-level change).
