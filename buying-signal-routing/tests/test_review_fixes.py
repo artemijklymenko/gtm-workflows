@@ -162,3 +162,35 @@ def test_the_two_halves_partition_the_alerts_in_the_window(review_R):
         assert bt["halves"]["first half"][g]["hits"] + bt["halves"]["second half"][g]["hits"] == bt["alerts"][g]["hits"]
     halves = validation.tied_by_half(review_R, review_R["T"])
     assert halves["first half"][1] + halves["second half"][1] == bt["alerts"]["all"]["units"]
+
+
+# ---- fix 9: simulated outcomes are marked
+
+RESPONSE_COLUMNS = {"final_state", "state", "status", "dismiss_reason"}
+
+
+def test_every_file_with_a_simulated_response_says_so(cfg, full_run, tmp_path):
+    import csv
+    from routing import crm
+    crm.write_outputs(full_run["result"], full_run["ctx"], cfg, tmp_path)
+    seen = []
+    for path in sorted(tmp_path.glob("*.csv")):
+        rows = list(csv.DictReader(open(path, encoding="utf-8")))
+        cols = set(rows[0]) if rows else set()
+        if not cols & RESPONSE_COLUMNS:
+            continue
+        seen.append(path.name)
+        assert "simulated" in cols, path.name
+        for r in rows:
+            has_response = any(r.get(c) for c in cols & {"final_state", "state"})
+            assert (r["simulated"] == "true") == has_response, (path.name, r)
+    assert set(seen) == {"alerts.csv", "crm_tasks.csv", "crm_signal_log.csv"}
+
+
+def test_the_committed_output_files_carry_the_marker():
+    import csv
+    from pathlib import Path
+    out = Path(__file__).resolve().parent.parent / "out"
+    for name in ("alerts.csv", "crm_tasks.csv", "crm_signal_log.csv"):
+        with open(out / name, encoding="utf-8") as f:
+            assert "simulated" in csv.DictReader(f).fieldnames

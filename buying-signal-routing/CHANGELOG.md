@@ -130,3 +130,9 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - The README says that the base rate is a property of this data set and does not transfer. It does not say what real programmes see, because nothing in this build measures that.
 - Tests: 1 more (the halves partition the alerts in the window).
 
+## 22. Review fix 9: simulated outcomes are marked
+- Review finding: `crm_tasks.csv` holds "completed" and "acted" states for 384 tasks and `alerts.csv` has `final_state`, and nothing in the files says that the responses are simulated.
+- Before: three files carried a rep response with no marker (`alerts.csv`, `crm_tasks.csv`, `crm_signal_log.csv`). 1,256 alerts, 384 of them with the state `acted`.
+- After: each of the three files has a `simulated` column. It is true on all 1,256 alert and task rows and on the 1,256 signal log rows that have an alert, and false on the 8,401 signal log rows that have none. `reports/PIPELINE_REPORT.md` and the README say so.
+- Tests: 2 more (every file with a response column has `simulated`, and it is true exactly where a response exists; the column list of each file ends with it).
+

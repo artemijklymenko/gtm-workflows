@@ -58,7 +58,7 @@ Routing: owner 1,197, owner_left 31, owner_on_leave 18, cap_overflow 10. 'owner'
 
 ## Outcome states (simulated)
 
-A simulated rep response model exercises the states. No real rep ever saw an alert. The probabilities are fixed in `config.yaml` and nothing else feeds them. No conclusion about rep behaviour can be drawn from these counts.
+A simulated rep response model exercises the states. No real rep ever saw an alert. The probabilities are fixed in `config.yaml` and nothing else feeds them. No conclusion about rep behaviour can be drawn from these counts. Every file in `out/` that carries a response (`alerts.csv`, `crm_tasks.csv`, `crm_signal_log.csv`) has a `simulated` column that reads true on every row that has one.
 
 | State at the end of the data | Alerts |
 |---|---|
