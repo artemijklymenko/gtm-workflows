@@ -116,6 +116,16 @@ The cap is not the step to cut. It binds on 9 rep-days and costs almost nothing.
 - A monitor job. The checks exist as functions with tests on made-up series.
 - Any conclusion from the simulated rep responses.
 
+## What a real signal programme has that this does not
+
+- **A holdout or a randomised control.** In real data a deal is created by a rep after outreach. An alert prompts the outreach, and the outreach creates the deal, so alert-to-deal is circular. Only a holdout can separate the two: a random share of signals that would have alerted is withheld, and the deal rates of the two groups are compared. Nothing here is withheld, and the link was planted.
+- **Contact-level resolution.** An alert goes to an account owner. It does not name a person in the buying group, so it cannot say who to write to.
+- **Noisy website visitor identification.** Here a visit carries a domain that is mostly exact. In practice the identification is noisy, full of bots and limited by consent rules. The 10% wrong-domain rate is a generator setting and says little about real feeds.
+- **A closed loop from rep dispositions into the weights.** Dismissals and acted alerts do not change any type points or threshold. The responses here are simulated, and the points are design-time assumptions.
+- **A time-to-first-touch target.** Nobody measures how long an alert waits for a first touch, and nothing sets a target for it.
+- **Vendor cost and coverage.** The feeds are invented. Nothing says what a real feed costs, which share of accounts it covers, or how late it is.
+- **Ownership history.** The account owner is today's value. A real programme needs to know who owned the account when the signal arrived.
+
 ## Open decisions (owner to confirm)
 
 None of these is confirmed. The current values are in `config.yaml`.

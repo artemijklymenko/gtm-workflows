@@ -143,3 +143,8 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - The 100 missed duplicates with event times more than 48 hours apart are by construction. `VALIDATION.md` section 3 and the README now say that the generator gives 20% of second reports an event time 49 to 72 hours from the first, against a 48-hour window.
 - Tests: 2 more (the duplicate misses text; the entry 11 note exists).
 
+## 24. Review fix 11: what a real signal programme has that this does not
+- Before: the README listed what was cut, but not the parts of a real programme that change what a backtest can mean (a holdout, contact-level resolution, noisy visitor identification, a feedback loop, a first-touch target, vendor cost and coverage, ownership history).
+- After: a README section "What a real signal programme has that this does not", seven plain items. The first says why alert-to-deal is circular in real data and why only a holdout separates the alert from the account's own intent.
+- Tests: 1 more (the section is present, with its seven items).
+

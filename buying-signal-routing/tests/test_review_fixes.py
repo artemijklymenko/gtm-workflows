@@ -212,3 +212,14 @@ def test_changelog_entry_11_has_a_dated_correction_and_keeps_its_original_line()
     entry = log.split("## 11.")[1].split("## 12.")[0]
     assert "no changes made afterwards to any rule" in entry
     assert "Correction, 2026-12-01" in entry and "found by reading counts" in entry
+
+
+# ---- fix 11: what a real programme has that this does not
+
+def test_the_readme_lists_what_a_real_programme_has():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    sec = text.split("## What a real signal programme has that this does not")[1].split("\n## ")[0]
+    for word in ("holdout", "circular", "buying group", "bots", "consent", "dispositions", "first touch", "vendor cost", "ownership history"):
+        assert word.lower() in sec.lower().replace("time-to-first-touch", "first touch"), word
+    assert sec.count("\n- **") == 7
