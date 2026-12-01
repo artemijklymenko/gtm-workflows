@@ -6,6 +6,7 @@ reads already exists (rollups cannot be created through the API, so the quote ca
 Writes state/properties.json and results/create_properties.json, and results/ROLLUPS_TO_CREATE_IN_UI.md.
 """
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -18,6 +19,7 @@ COMPARE_KEYS = ("label", "type", "fieldType", "groupName", "calculationFormula",
 BOOL_OPTIONS = [{"label": "Yes", "value": "true", "displayOrder": 0}, {"label": "No", "value": "false", "displayOrder": 1}]
 AGGREGATION = {"sum": "Sum", "min": "Minimum", "max": "Maximum"}
 log = []
+SENT = {}            # "object.name" -> sha256 of the formula last sent, kept in state/properties.json
 
 
 def api_body(definition):
@@ -40,8 +42,12 @@ def needs(definition):
     return sorted(set(re.findall(r"\bnb_[a-z0-9_]+\b", definition.get("calculationFormula", ""))) - {definition["name"]})
 
 
-def record(label, status, data=None):
-    entry = {"label": label, "status": status}
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def record(label, status, data=None, **extra):
+    entry = {"label": label, "status": status, **extra}
     if status >= 400:
         entry["reply"] = data
     log.append(entry)
@@ -69,6 +75,8 @@ def ensure_property(client, definition):
     if status == 404:
         status, data = client.attempt("POST", f"/crm/v3/properties/{object_type}", body)
         record(f"create {object_type}.{name}", status, data)
+        if status in (200, 201) and body.get("calculationFormula"):
+            SENT[f"{object_type}.{name}"] = sha(body["calculationFormula"])
         return "created" if status in (200, 201) else f"failed:{status}"
     if status != 200:
         record(f"read {object_type}.{name}", status, current)
@@ -79,12 +87,21 @@ def ensure_property(client, definition):
         return "failed:type differs"
     differences = {k: body[k] for k in COMPARE_KEYS if k in body and current.get(k, "") != body[k]
                    and not (k == "description" and not current.get(k) and not body[k])}
+    # HubSpot stores a formula in its own text form, so an exact match is rare. A formula counts as unchanged
+    # when the hash of what was sent last time (state file) equals the hash of what would be sent now.
+    if set(differences) == {"calculationFormula"} and SENT.get(f"{object_type}.{name}") == sha(body["calculationFormula"]):
+        differences = {}
     if not differences:
         record(f"unchanged {object_type}.{name}", 200)
         return "unchanged"
     patch = {k: v for k, v in differences.items() if k not in ("type", "fieldType")}
     status, data = client.attempt("PATCH", f"/crm/v3/properties/{object_type}/{name}", patch)
-    record(f"update {object_type}.{name} ({', '.join(patch)})", status, data)
+    extra = {}
+    if "calculationFormula" in patch:
+        extra = {"sent_formula": patch["calculationFormula"][:400], "stored_formula": str(current.get("calculationFormula"))[:400]}
+    record(f"update {object_type}.{name} ({', '.join(patch)})", status, data, **extra)
+    if status == 200 and "calculationFormula" in patch:
+        SENT[f"{object_type}.{name}"] = sha(patch["calculationFormula"])
     return "updated" if status == 200 else f"failed:{status}"
 
 
@@ -122,6 +139,9 @@ def run(client):
         if not ensure_group(client, group, object_type):
             raise SystemExit(f"STOP: group missing on {object_type}")
 
+    previous = STATE / "properties.json"
+    if previous.exists():
+        SENT.update(json.loads(previous.read_text(encoding="utf-8")).get("sent_formula_sha", {}))
     existing = set()                                   # names of nb_ properties that exist, as "object.name"
     for object_type in ("quotes", "line_items"):
         reply = client.get(f"/crm/v3/properties/{object_type}")
@@ -168,7 +188,7 @@ def run(client):
     STATE.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
     (STATE / "properties.json").write_text(json.dumps({"group": group["name"], "summary": summary, "outcome": outcome,
-                                                       "exist": sorted(existing)}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+                                                       "sent_formula_sha": SENT, "exist": sorted(existing)}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (RESULTS / "create_properties.json").write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8")
     write_rollup_instructions(rollups, blocked)
     for key, value in summary.items():
