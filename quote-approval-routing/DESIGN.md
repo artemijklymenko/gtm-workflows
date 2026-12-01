@@ -1,6 +1,6 @@
 # HubSpot design: Nethbrook quote approvals
 
-Status: design written before the build, amended on 2026-12-01 after live probes (section 8). The formula generator is built and tested offline. In the developer test account, 25 of 56 properties exist. The 10 rollups cannot be created through the API and need the UI, so the 21 quote calculations that read them do not exist yet. No workflow exists. Facts marked "open" are not verified.
+Status: design written before the build, amended on 2026-12-01 after live probes (section 8). The formula generator is built and tested offline. The seed and compare steps are written and tested offline against a fake client; they have not run (amendment of 2026-12-01, "seed and compare"). In the developer test account, 25 of 56 properties exist. The 10 rollups cannot be created through the API and need the UI, so the 21 quote calculations that read them do not exist yet. No workflow exists. Facts marked "open" are not verified.
 
 ## 1. The problem
 
@@ -38,7 +38,7 @@ Each item says what exists in the repo today and what is planned.
 - **Native HubSpot fields.** Calculated properties on line items, rollups onto the quote, calculated quote properties. A CRM admin can read and fix fields. Code hidden in a workflow is harder to maintain. Built: the property definitions (56) in `hubspot/generated/property_definitions.json`. Created in HubSpot: 25 (inputs, line item calculations, 6 quote calculations). Blocked: the 10 rollups (the API refuses them; UI needed) and the 21 quote calculations that read them.
 - **One field drives the workflow.** `nb_required_approver` holds one of: none, sales_manager, vp_sales, finance, fix_and_resubmit, deal_desk. `nb_route_outcome` holds the engine's outcome name. A policy change changes field formulas, never the workflow. Built: both fields are defined and tested in the offline simulator. Planned: the workflow that reads them.
 - **Formulas are generated from the YAML.** A script writes every formula. Thresholds are not typed by hand. Changing a number means editing the YAML and re-running the script. Changing the structure (a new band or check) also means changing code. A test fails if the generated formulas are out of date. Built and tested.
-- **The Python engine is the reference.** Built: the simulator runs the generated formulas and a test compares them with the engine on the examples, a slice of the grid and every rule edge. Planned: running each test quote in HubSpot from the same raw values and comparing the two answers field by field. No compare script and no test quotes exist in HubSpot yet.
+- **The Python engine is the reference.** Built: the simulator runs the generated formulas and a test compares them with the engine on the examples, a slice of the grid and every rule edge. Written, not run: seeding 47 test quotes in HubSpot from the same raw values and comparing the answers field by field (`step_seed.py`, `step_compare.py`, offline tests with a fake client). No test quote exists in HubSpot yet.
 - **Fail closed.** Any unknown, blank or unreadable input routes to deal desk. A blank `nb_required_approver` never auto-approves. Built: the formulas and tests for blank inputs, in the simulator only. The live account showed that a blank in a comparison blanks the whole `if` (it does not count as false), so each comparison is written behind an `is_present` check (section 6, CHANGELOG D2). The formulas that read rollups have not run in HubSpot. Planned: the workflow's default branch is deal desk, and a blank `nb_required_approver` is treated as deal desk.
 - **Highest approver wins.** Each rule names an approver. The quote goes to the highest one. Per-rule result fields show a human why. Built in the engine and the formulas.
 - **Quote totals are not trusted.** HubSpot totals can include fees and taxes. The maths uses stored list price, unit price, quantity, discount and billing frequency from each line. Built in the engine and the formulas.
@@ -49,15 +49,15 @@ Status: Built means it exists in the repo and is tested offline. Planned means i
 
 | Risk | Guard or check | Status |
 | --- | --- | --- |
-| Calculated fields lag when the rep submits | A compare script polls and reports fill time. The workflow waits, then re-checks that `nb_route_outcome` is not blank. | Planned. No compare script or workflow exists. Probe: a calculation on a new record filled within seconds; a record that existed before the property was not recalculated in 60 seconds. |
+| Calculated fields lag when the rep submits | A compare script polls and reports fill time. The workflow waits, then re-checks that `nb_route_outcome` is not blank. | Compare step written, not run; no workflow exists. Probe: a calculation on a new record filled within seconds; a record that existed before the property was not recalculated in 60 seconds. |
 | Rep edits a line's unit price | List price is stored apart on the line (`nb_list_unit_price`). Lower price counts as discount. | Built (engine and formulas). |
 | Quote-level discount or fees hide in totals | Totals are never used. A quote-level discount sends the quote back to the rep. | Built (engine and formulas). |
-| Rounding differs at exact thresholds | Test quotes sit on each edge in the offline tests. In HubSpot, the compare would check the rounded list, net and discount. Exact-half case is open. | Edge tests built. HubSpot compare planned. |
+| Rounding differs at exact thresholds | Test quotes sit on each edge in the offline tests. In HubSpot, the compare would check the rounded list, net and discount. Exact-half case is open. | Edge tests built. HubSpot compare written, not run. |
 | Policy drifts between YAML and HubSpot | Generated formulas plus a test that fails when stale. | Built for the generated file. Drift inside HubSpot is not checked yet. |
 | Lines with mixed terms | Mixed terms route to deal desk. | Built. Covered by the engine tests. A test quote in HubSpot is planned. |
 | Payment terms missing | Routes to fix and resubmit. | Built. Covered by the engine tests. A test quote in HubSpot is planned. |
 | Quote made outside the quote tool, totals blank | Blank inputs route to deal desk. The workflow also checks that the outcome field is not blank. | Formulas built and tested in the simulator for one blank field at a time. Not run in HubSpot yet. Workflow check planned. |
-| Field is renamed or deleted in the portal | The compare run reads each field and fails on a missing one. | Planned. No compare script exists. |
+| Field is renamed or deleted in the portal | The compare run reads each field and fails on a missing one. | Written, not run (a missing property is a failure in compare). |
 
 ## 5. What was cut and why
 
@@ -129,11 +129,11 @@ its values (the `representable` rule the formula tests use, now kept in `hubspot
 | discount_tier_edge | In each band, the first tier limit and the last tier limit, each at the limit and 0.01 points over | The approver changes at each limit. Tests `<=` against `<` and the rounded discount. |
 | term_edge | Each edge of the term table: the first and last month of every row, and one month without auto-renew | The term rule picks a row by range. Covers the row that does not exist (1 month without auto-renew). |
 | payment_edge | Net 30, 31, 60 and 61 | The two payment limits and the first day over each. |
-| precheck_fix | No payment terms, a recurring line without a term, a quote-level discount | The three reasons that send a quote back to the rep. |
-| precheck_deal_desk | Currency other than the policy currency, no recurring lines, mixed terms, a recurring line without a list price, an annual list of zero | The deal desk reasons that a rep cannot fix alone. |
+| precheck_fix | No payment terms, a recurring line without a term | Two of the three reasons that send a quote back to the rep. The third, a quote-level discount, sits in example 07 together with a line without a term. |
+| precheck_deal_desk | No recurring lines, a recurring line without a list price, only a recurring credit (annual list of zero) | The deal desk reasons that a rep cannot fix alone. A currency other than the policy currency and mixed terms sit together in example 08. |
 | one_time_credit | A one-time line with a negative price | The credit that could hide a discount (DESIGN section 7). |
 
-The exact count per category is printed by the seed step and written to `results/seed.json`. Cases that overlap an example are not repeated.
+The list holds 47 cases: 9 example, 4 discount_band_edge, 12 discount_tier_edge, 12 term_edge, 4 payment_edge, 2 precheck_fix, 3 precheck_deal_desk, 1 one_time_credit. The seed step writes the count per category to `results/seed.json`.
 No case sits on an exact half of the rounding step, because how HubSpot rounds a half is still an open question (section 6). A separate case
 for that is a proposal, not part of this build.
 

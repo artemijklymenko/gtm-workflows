@@ -6,11 +6,12 @@ It is a reference build for review. It is not a finished CRM integration, and it
 
 ## Status
 
-- Done: the written policy, a Python reference engine, and the test suite (205 tests).
-- Done: HubSpot field definitions (56 properties) generated from the policy and checked in a small simulator. The formula grammar was corrected after probing the live developer test account (see CHANGELOG D1 to D3).
+- Done: the written policy, a Python reference engine, and the test suite (269 tests).
+- Done: HubSpot field definitions (56 properties) generated from the policy and checked in a small simulator. The formula grammar was corrected after probing the live developer test account (see CHANGELOG D1 to D4).
 - Done in HubSpot (developer test account): the property group, 6 inputs (4 on line items, 2 on quotes), 13 line item calculations and 6 quote calculations. 25 of the 56 properties exist. Re-running the step changes nothing.
 - Blocked: the 10 rollups cannot be created through the HubSpot API. They must be created in the HubSpot UI (list in `hubspot/results/ROLLUPS_TO_CREATE_IN_UI.md`). The other 21 quote calculations read them, so they do not exist yet.
-- Not done: test quotes with line items from the examples, the comparison of HubSpot's answers with the engine, and the approval workflow. Both need the rollups. Six NB-TEST probe quotes and eight probe line items exist from the probes, but they carry no approval data.
+- Written and tested offline, NOT run: the seed step (47 test quotes with line items, from `hubspot/seed_cases.yaml`) and the compare step (reads the calculated values back and compares them with the engine and the simulator, writes `hubspot/results/COMPARE.md`). Both need the rollups. Neither has contacted HubSpot. See DESIGN.md section 8.
+- Not done: running seed and compare, and the approval workflow. Six NB-TEST probe quotes and eight probe line items exist from the probes, but they carry no approval data.
 
 Every company, price and policy here is fictional.
 

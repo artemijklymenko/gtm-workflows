@@ -42,7 +42,7 @@ Quote calculations waiting for them (21):
 - `nb_dd_one_time_credit` needs `nb_ru_one_time_credit_lines`
 - `nb_dd_zero_list` needs `nb_annual_list`
 - `nb_dd_term_not_covered` needs `nb_rule_term`
-- `nb_dd_unreadable` needs `nb_ru_annual_list`, `nb_ru_annual_net`, `nb_ru_bad_lines`, `nb_ru_no_autorenew_lines`, `nb_ru_no_list_price_lines`, `nb_ru_one_time_credit_lines`, `nb_ru_term_max`, `nb_ru_term_min`
+- `nb_dd_unreadable` needs `nb_ru_annual_list`, `nb_ru_annual_net`, `nb_ru_bad_lines`, `nb_ru_missing_term_lines`, `nb_ru_no_autorenew_lines`, `nb_ru_no_list_price_lines`, `nb_ru_one_time_credit_lines`, `nb_ru_term_max`, `nb_ru_term_min`
 - `nb_dd_total` needs `nb_dd_mixed_terms`, `nb_dd_no_list_price`, `nb_dd_no_recurring`, `nb_dd_one_time_credit`, `nb_dd_term_not_covered`, `nb_dd_unreadable`, `nb_dd_zero_list`
 - `nb_required_approver` needs `nb_dd_total`, `nb_fix_total`, `nb_required_rank`
 - `nb_route_outcome` needs `nb_dd_total`, `nb_fix_total`, `nb_required_rank`

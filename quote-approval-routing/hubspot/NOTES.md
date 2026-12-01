@@ -64,6 +64,9 @@ Assumption 1 was that a blank in a condition counts as false. It does not. (roun
 - Learned: a quote can be created through the API with `hs_title` and `hs_expiration_date` (value `2027-12-31`). A line item can be created with `name`, `price`, `quantity` and custom inputs, with no association. (rounds 3 and 4)
 - Learned: a calculated property is filled in on a record created after the property exists, within seconds. A record that existed before the property was created was not recalculated within 60 seconds (run 46663411433, blank line item). Create the records after the properties.
 - Not verified: how long a rollup takes to fill, because none exists.
+- Not verified: associating a line item with a quote. No probe did it: every probe line item was created with no association (`results/probe_results_run1.json` to `run4.json`). The seed step uses the default association call and reads it back.
+- Not verified: creating a quote with `hs_currency` set to `EUR`. The account's company currency is USD (`discovery/account.json`), and no probe set a currency. The seed step stops on the first error and records the reply.
+- Not verified: whether a rollup can sum, min or max a calculated line item property. The UI source list will show it when the rollups are made.
 
 ## Rounding
 

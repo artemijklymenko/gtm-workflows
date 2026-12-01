@@ -253,3 +253,21 @@ What changed:
   The test fails without the change (1 failed) and passes with it.
 
 Tests: 205 passed before, 206 after. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
+
+## E1. Seed and compare steps, written and tested offline, not run (2026-12-01)
+
+Why: the live build stops at the 10 rollups, which need the UI. So that the only thing left is to list the steps in
+`run_request.yaml`, the seed and compare steps are written now. DESIGN.md section 8 has the amendment, written first.
+
+What changed:
+- New `hubspot/step_seed.py`, `hubspot/step_compare.py`, `hubspot/seed_cases.py`, `hubspot/seed_cases.yaml` (47 cases).
+- `hubspot/run.py`: the project folder is also on the import path, so the compare step can import the routing engine.
+- `tests/test_hubspot_formulas.py`: `representable` now comes from `hubspot/seed_cases.py` (one copy, same code).
+- New tests: `tests/test_seed_cases.py` (10), `tests/test_seed_step.py` (11), `tests/test_compare_step.py` (42, 23 of them cases of the match rule), with `tests/fake_hubspot.py`.
+- Docs: README status, DESIGN status lines and section 8, `hubspot/NOTES.md` (three items not verified), `hubspot/BUILD_LOG.md`
+  (includes the review of the 21 waiting formulas).
+- `run_request.yaml` is unchanged: `steps: []`.
+
+Tests: 206 passed before (after D4), 269 after. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
+Not covered: any live behaviour. The fake client follows the HubSpot calls that the probes proved, plus the association call and the
+association read, which no probe tried.

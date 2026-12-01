@@ -152,3 +152,32 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - Not done: step 5 (seed), step 6 (compare). No `step_seed.py` or `step_compare.py` exists. No test quotes with line items from `examples/quotes` exist in HubSpot. No `COMPARE.md`.
 - Done: steps 0 to 4 as far as the API allows.
 - Final read-only discover run 46668794808 (`discovery/account.json`, `discovery/properties_summary.json`): quotes 6, line items 8, products 0, deals 0. `nb_` properties: 17 on line items, 8 on quotes. Group `nb_approval` present on both. No `nb_probe_*` property is listed. This matches the counts above.
+
+## Steps 5 and 6: seed and compare, written NOT run (2026-12-01)
+
+- Changed: `step_seed.py`, `step_compare.py`, `seed_cases.py`, `seed_cases.yaml`; `run.py` also puts the project folder on the import path so compare can import the routing engine. DESIGN.md section 8 has a dated amendment, committed before the code. Tests: `tests/test_seed_cases.py`, `tests/test_seed_step.py`, `tests/test_compare_step.py`, with an in-memory fake client in `tests/fake_hubspot.py` (it runs the simulator to fill calculated values and raises on PATCH and DELETE). The `representable` rule moved from the formula tests to `seed_cases.py`; the formula tests import it from there.
+- Not run. `run_request.yaml` is `steps: []`. Nothing here has contacted HubSpot.
+- Seed: 47 cases (9 example, 4 discount_band_edge, 12 discount_tier_edge, 12 term_edge, 4 payment_edge, 2 precheck_fix, 3 precheck_deal_desk, 1 one_time_credit), 90 line items. It stops before creating anything unless all 56 properties exist, because a record made before its calculations exist is not calculated later. It sets `hs_currency`, never updates or deletes, and a second run creates nothing.
+- Compare: GET only. FULL mode needs the five quote values; otherwise LINE-ONLY, stated in the first line of `results/COMPARE.md`. Up to 6 reads, 15 seconds apart. Still blank is "not calculated", separate from "mismatch". Tolerance is half the rounding step (0.005) on annual list, annual net, effective discount and the two line annual values, exact on everything else.
+- Tests: 206 passed before, 269 after. `render_formulas.py --check` up to date. Exhaustive engine check: 0 mismatches.
+- Premise to correct: the probe files show request shapes for quotes and line items, not for associations. No probe associated anything. The association call (`PUT /crm/v4/objects/line_items/{id}/associations/default/quotes/{quote id}`) and a quote with `hs_currency` `EUR` are unproven. The first run of seed is their test. The step stops on the first association failure and after two failed cases in a row.
+
+### Review of the 21 waiting quote formulas (read only, against the grammar the probes proved)
+
+Read: `results/create_properties.json`, `generated/property_definitions.json`, `state/properties.json`, probe runs 1 to 4.
+
+Found and fixed (CHANGELOG D4): `nb_dd_unreadable` did not list `nb_ru_missing_term_lines`, so a blank rollup there could leave a Sales Manager quote at `approval_required`.
+
+Checked and fine against the proven grammar:
+- No `endif` anywhere, nested `if` always in parentheses, every text calculation read through `string()`, `is_present` only on numbers or wrapped text, every comparison on a possibly blank value behind its own `is_present` or a wrapper. Each is also pinned by a test.
+- With each rollup blank on its own, and with all ten blank, every example quote ends at `fix_and_resubmit` or `deal_desk` (new test).
+- Every `if` chain ends in an `else`, so none can return blank from a false condition. Every addend of `nb_dd_total` and `nb_fix_total` is non-blank when its inputs are.
+
+Suspected, not proven (open points, none can be settled offline):
+1. Length. `nb_fix_messages` is 1,343 characters and `nb_rule_term` is 1,279. The longest formula HubSpot accepted is 692 (`nb_line_bad`). No limit is documented in the files read. If one is refused, the error text will be in `results/create_properties.json`. `nb_fix_messages` is informational: nothing reads it, so a refusal blocks nothing else. `nb_rule_term` is read by `nb_rank_term`, `nb_dd_term_not_covered` and, through them, the approver, so a refusal there would block the end of the chain. `nb_rule_term` has 17 `if` words (7 `elseif` branches, each with a parenthesised wrapper).
+2. `max` with three arguments (`nb_required_rank`). Only `max(x, 3)` with two arguments was accepted. Nested two-argument `max` would use only proven grammar.
+3. A parenthesised `if` as a function argument, `round_nearest((if is_present(...) then ... else 0), 2)` in `nb_annual_list` and `nb_annual_net`. The probes accepted a parenthesised `if` as an operand (`(if ...) + 1`, `if (if ...) > 5 ...`) and the accepted line formulas use one inside arithmetic, but not as a function argument.
+4. Parenthesised `if` as the first operand of a comparison with `and` after it, in `nb_rule_term` (`(if is_present(x) then x else 0) >= 12 and ...`). Same family as 3: operand form is proven, this exact chain is not.
+5. `elseif` with a blank condition and `max` with a blank argument were never probed (already listed in NOTES.md). The formulas do not rely on either: every `elseif` condition and every `max` argument is non-blank by construction.
+6. Rollups. The rollup of a quote with no lines (blank or 0), and whether the UI offers a calculated line item property as a rollup source, are not known. The formulas cope with blank and 0.
+7. Exact-half rounding: `round_nearest` works in floating point in HubSpot. Compare reports a one-cent difference as a mismatch, on purpose. No seeded case sits on an exact half.
