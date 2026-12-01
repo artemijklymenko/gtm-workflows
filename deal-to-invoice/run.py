@@ -2,6 +2,8 @@
 Regenerates the inputs and answer files, runs the simulations, and rewrites reports/, charts and VALIDATION.md."""
 import sys
 import tempfile
+from copy import deepcopy
+from datetime import timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,6 +30,15 @@ def main(out_dir=None, quiet=False):
                 "pooled": [run_pipeline(cfg, crm, inputs, sf, work, seed=s, name="pooled") for s in range(1, n_seeds + 1)]}
         w = cfg["scenarios"]["worker_down"]
         worker = run_pipeline(cfg, crm, inputs, sf, work, faults=fault_profile(cfg, []), worker_down=[(w["start"], w["end"])], name="worker")
+        worker_pool = [run_pipeline(cfg, crm, inputs, sf, work, faults=fault_profile(cfg, []), worker_down=[(w["start"], w["end"])], seed=s_, name="worker") for s_ in range(1, n_seeds + 1)]
+        o = cfg["faults"]["outage"]
+        moved = []
+        for k in [x for x in range(-10, 11) if x]:
+            sh = timedelta(days=14 * k)
+            fl = deepcopy(cfg["faults"])
+            fl["outage"] = {"start": o["start"] + sh, "end": o["end"] + sh}
+            moved.append(an.detection(run_pipeline(cfg, crm, inputs, sf, work, faults=fl, name="moved"), o["start"] + sh, o["end"] + sh))
+        spread_m = an.detection_spread(moved)
         primary = runs["primary"]
         scope = scope_counts(crm, cfg)
         rd = an.readiness(primary)
@@ -36,6 +47,8 @@ def main(out_dir=None, quiet=False):
         o = cfg["faults"]["outage"]
         det_o = an.detection(primary, o["start"], o["end"])
         det_w = an.detection(worker, w["start"], w["end"])
+        spread_o = an.detection_spread([det_o] + [an.detection(r, o["start"], o["end"]) for r in runs["pooled"]])
+        spread_w = an.detection_spread([det_w] + [an.detection(r, w["start"], w["end"]) for r in worker_pool])
         windows = [(o["start"], o["end"]), (cfg["faults"]["slow"]["start"], cfg["faults"]["slow"]["end"])]
         alerts_all = an.all_window_alerts(primary, windows)
         matrix = {"honors": an.chaos_matrix(cfg, crm, inputs, sf, work, honors=True), "ignores": an.chaos_matrix(cfg, crm, inputs, sf, work, honors=False)}
@@ -43,9 +56,9 @@ def main(out_dir=None, quiet=False):
         gate_v = validation.validate_gate(primary, crm, answer)
         seeds = [cfg["seed"]] + list(range(1, n_seeds + 1))
         recon_v = validation.validate_recon(cfg, crm, inputs, sf, work, seeds, cfg["seed"], REPO_ROOT / cfg["answer_dir"])
-        summary = an.headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp)
+        summary = an.headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp, spread_o, spread_w, spread_m)
         charts.detection_chart(primary, det_o, cfg, out / "charts" / "detection_outage.png")
-        files = {"READINESS.md": reports.readiness_md(scope, rd, cfg, cmp), "LAG.md": reports.lag_md(lag, cfg), "DETECTION.md": reports.detection_md(cfg, det_o, det_w, alerts_all),
+        files = {"READINESS.md": reports.readiness_md(scope, rd, cfg, cmp), "LAG.md": reports.lag_md(lag, cfg), "DETECTION.md": reports.detection_md(cfg, det_o, det_w, alerts_all, spread_o, spread_w, spread_m),
                  "CHAOS.md": reports.chaos_md(matrix, cfg), "RUNBOOK.md": reports.runbook_md(cfg), "SUMMARY.md": reports.summary_md(summary)}
         for name, text in files.items():
             (out / name).write_text(text, encoding="utf-8")

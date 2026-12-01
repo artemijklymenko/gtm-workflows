@@ -17,6 +17,8 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
     for key in ("ready: invoiced in the tick of the close (zero by construction), one seed", "ready: delayed by a fault, one seed", "ready: deal runs delayed by a fault, pooled seeds",
                 "ready: deal runs, pooled seeds", "waited: pipeline median days (one seed)", "waited: pipeline p90 days (one seed)", "all with a quote: assumed baseline median days",
                 "all with a quote: assumed baseline p90 days",
+                "outage: monitor first alert, hours after the outage started", "outage: reconciliation first finding, hours after the outage started",
+                "outage: first affected invoice ready, hours after the outage started",
                 "outage: monitor first alert, hours after first affected invoice ready", "outage: reconciliation first finding, hours after first affected invoice ready",
                 "worker stopped: monitor first alert, hours after first affected invoice ready", "worker stopped: reconciliation first finding, hours after first affected invoice ready"):
         assert str(s[key]) in readme, key

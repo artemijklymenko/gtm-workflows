@@ -137,3 +137,25 @@ def test_lag_of_a_ready_deal_is_zero_only_because_close_times_sit_on_the_tick(en
     moved.close_times[d] = moved.close_times[d] + timedelta(minutes=7)
     other = run_pipeline(cfg, crm, moved, sf, tmp_path / "b", faults=fault_profile(cfg, []))
     assert issued_at(other, d) - other.recs[d].closed_at == timedelta(minutes=8)       # next tick: 7 minutes past, 8 minutes to wait
+
+
+def test_a_window_with_no_traffic_cannot_fire_and_detection_counts_two_clocks(env, tmp_path):
+    from d2ilib import analysis as an
+    cfg = env[0]
+    base = run(env, tmp_path / "a")
+    ready = sorted(rec.ready_at for rec in base.recs.values() if rec.ready_at)
+    gap = next((a, b) for a, b in zip(ready, ready[1:]) if (b - a) > timedelta(days=6))
+    start = gap[0] + timedelta(days=2)
+    f = fault_profile(cfg, [])
+    f["outage"] = {"start": start, "end": start + timedelta(hours=36)}
+    quiet = run(env, tmp_path / "b", faults=f)
+    d = an.detection(quiet, start, start + timedelta(hours=36))
+    assert d["affected_invoices"] == 0 and d["first_ready"] is None and d["monitor_first"] is None and d["recon_first"] is None
+    assert d["monitor_from_start_h"] is None and d["first_ready_after_start_h"] is None
+    # the real event: the first invoice only becomes ready hours after the outage began, so the two clocks differ by exactly that
+    o = cfg["faults"]["outage"]
+    real = an.detection(base, o["start"], o["end"])
+    assert real["monitor_from_start_h"] - real["monitor_from_ready_h"] == real["first_ready_after_start_h"] > 8
+    assert real["recon_from_start_h"] - real["recon_from_ready_h"] == real["first_ready_after_start_h"]
+    # an alert long after the window is not counted as detection of it
+    assert base.monitor.first_after("recon_gap", o["start"], o["start"] + timedelta(hours=1)) is None

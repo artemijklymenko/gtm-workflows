@@ -32,9 +32,9 @@ class Monitor:
                 self.first_alert.setdefault(s, now)
         return {s: on for s, on in fired.items() if on}
 
-    def first_after(self, signal, t):
-        """First alert of `signal` at or after t, or None."""
+    def first_after(self, signal, t, until=None):
+        """First alert of `signal` at or after t (and at or before `until`, if given), or None."""
         for when, s, _ in self.alerts:
-            if s == signal and when >= t:
+            if s == signal and when >= t and (until is None or when <= until):
                 return when
         return None

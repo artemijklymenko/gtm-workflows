@@ -83,10 +83,11 @@ def detection(res, start, end):
     """Time from the window start, and from the first affected invoice, to the first monitor alert and the first reconciliation finding."""
     affected = sorted(e["ready_at"] for e in res.expected.values() if start <= e["ready_at"] <= end)
     first_ready = affected[0] if affected else None
-    alerts = {s: res.monitor.first_after(s, start) for s in SIGNALS}
+    horizon = end + timedelta(days=3)          # an alert later than this is not about this window
+    alerts = {s: res.monitor.first_after(s, start, horizon) for s in SIGNALS}
     recon_first = None
     for t, findings in res.recon_runs:
-        if t >= start and any(f.kind == "missing" and f.queue_state not in PERSON and res.expected[f.key]["ready_at"] >= start for f in findings):
+        if start <= t <= horizon and any(f.kind == "missing" and f.queue_state not in PERSON and res.expected[f.key]["ready_at"] >= start for f in findings):
             recon_first = t
             break
     mon_first = min([t for t in alerts.values() if t], default=None)
@@ -98,7 +99,19 @@ def detection(res, start, end):
             "recon_from_start_h": hrs(recon_first, start), "recon_from_ready_h": hrs(recon_first, first_ready),
             "alert_hours_in_window": {s: sum(1 for t, sig, _ in res.monitor.alerts if sig == s and start <= t <= end + timedelta(days=3)) for s in SIGNALS},
             "alert_hours_outside": {s: sum(1 for t, sig, _ in res.monitor.alerts if sig == s and not (start <= t <= end + timedelta(days=3))) for s in SIGNALS},
+            "first_ready_after_start_h": hrs(first_ready, start),
             "recon_read_failures": res.recon_failed}
+
+
+def detection_spread(dets):
+    """Spread of the detection times over several runs of the same scenario. A run with no invoice that became ready inside the window has no traffic and nothing to detect."""
+    def col(key):
+        v = sorted(d[key] for d in dets if d[key] is not None)
+        return {"n": len(v), "min": v[0] if v else None, "median": pct(v, 50) if v else None, "max": v[-1] if v else None}
+    return {"runs": len(dets), "with_traffic": sum(1 for d in dets if d["affected_invoices"]), "affected": col("affected_invoices"),
+            "monitor_from_start_h": col("monitor_from_start_h"), "monitor_from_ready_h": col("monitor_from_ready_h"),
+            "recon_from_start_h": col("recon_from_start_h"), "recon_from_ready_h": col("recon_from_ready_h"),
+            "first_ready_after_start_h": col("first_ready_after_start_h")}
 
 
 def all_window_alerts(res, windows):
@@ -193,7 +206,7 @@ def retry_window_days(cfg):
     return (2 * budget + 1440 * cfg["dlq"]["max_redrives"]) / 1440
 
 
-def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp):
+def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary, cmp, spread_o=None, spread_w=None, spread_m=None):
     """The numbers the README quotes."""
     from collections import OrderedDict
     s = OrderedDict()
@@ -244,6 +257,15 @@ def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary
     s["chaos runs with invariants held"] = sum(a["held"] for m in matrix.values() for a in m)
     s["outage: monitor first alert, hours after first affected invoice ready"] = f1(det_o["monitor_from_ready_h"])
     s["outage: reconciliation first finding, hours after first affected invoice ready"] = f1(det_o["recon_from_ready_h"])
+    s["outage: monitor first alert, hours after the outage started"] = f1(det_o["monitor_from_start_h"])
+    s["outage: reconciliation first finding, hours after the outage started"] = f1(det_o["recon_from_start_h"])
+    s["outage: first affected invoice ready, hours after the outage started"] = f1(det_o["first_ready_after_start_h"])
+    for tag, sp in (("outage", spread_o), ("worker stopped", spread_w), ("outage moved in 14-day steps", spread_m)):
+        if sp:
+            s[f"{tag}: runs with traffic in the window, of runs"] = f"{sp['with_traffic']} of {sp['runs']}"
+            s[f"{tag}: monitor first alert, hours after the first affected invoice, spread over runs"] = f"{f1(sp['monitor_from_ready_h']['min'])} to {f1(sp['monitor_from_ready_h']['max'])} (median {f1(sp['monitor_from_ready_h']['median'])})"
+            s[f"{tag}: monitor first alert, hours after the window start, spread over runs"] = f"{f1(sp['monitor_from_start_h']['min'])} to {f1(sp['monitor_from_start_h']['max'])} (median {f1(sp['monitor_from_start_h']['median'])})"
+            s[f"{tag}: reconciliation first finding, hours after the first affected invoice, spread over runs"] = f"{f1(sp['recon_from_ready_h']['min'])} to {f1(sp['recon_from_ready_h']['max'])} (median {f1(sp['recon_from_ready_h']['median'])})"
     s["worker stopped: monitor first alert, hours after first affected invoice ready"] = f1(det_w["monitor_from_ready_h"])
     s["worker stopped: reconciliation first finding, hours after first affected invoice ready"] = f1(det_w["recon_from_ready_h"])
     s["gate: expected failures (injected detectable plus natural)"] = gate_v["expected"]

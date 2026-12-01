@@ -137,6 +137,7 @@ The runbook (`reports/RUNBOOK.md`, generated with the config values) says what t
 | Payload rejected | Reject with a reason | Immediately | Dead-letter queue, owner Finance ops, not redriven |
 | Outage | Every call fails | Error rate and queue age within hours, reconciliation at the next daily run | Retry, then dead-letter after the limit, then daily redrive |
 | Slow period | Timeouts rise, creation slower | Queue age, error rate | Same as timeout |
+| Outage or stop while there is no traffic | No invoice is ready, so no call is made and nothing waits | Nothing fires until the first invoice is affected. Queue age and error rate are blind. The daily reconciliation also cannot read during an outage | Not detectable by these signals. Detection time counts from the first affected invoice, not from the start of the outage. A heartbeat call is not built |
 | Sender worker stopped | No attempts at all | Queue age and reconciliation gap. Error rate stays quiet | Items wait in the queue. Alert on age |
 | Invoice amount or customer changed in finance by hand | Finance differs from the CRM | Reconciliation | Finding, no automatic correction |
 | Invoice deleted in finance | Missing with no queue | Reconciliation, marked as a silent failure | Finding |
@@ -245,3 +246,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 ### 2026-12-01: what the lag report can show (after the independent review)
 
 - Section 8 lists "Lag: closed-won to invoice issued, simulated pipeline against the baseline, split by ready at close and waited in the fix queue". That comparison carries no information: the ready group is zero by alignment of close times with the tick, the fix-queue group repeats the configured fix delays, and the baseline does not depend on readiness. The report now says so, drops the comparison and the chart, and keeps only the effect of faults on ready deals.
+
+### 2026-12-01: detection reported on two clocks (after the independent review)
+
+- Section 8 says "time to the first monitor alert and time to the first reconciliation finding". Both are now given from the start of the window and from the first affected invoice, because the first invoice can be hours after the start and a traffic-fed monitor cannot fire before it. The failure modes table gains the no-traffic row. The detection report also repeats the event over seeds and moves the outage window in 14-day steps. Each scenario is still one kind of event.

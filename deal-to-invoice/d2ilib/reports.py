@@ -112,7 +112,7 @@ def lag_md(lag, cfg):
         "", "It is shown so that the assumption is visible. It is not set beside the pipeline figures above.", ""])
 
 
-def detection_md(cfg, det_outage, det_worker, alerts_all):
+def detection_md(cfg, det_outage, det_worker, alerts_all, spread_o=None, spread_w=None, spread_m=None):
     m = cfg["monitor"]
     thr = [("Queue age", f"{m['queue_age_minutes']} minutes or more"),
            ("Error rate", f"{int(m['error_rate'] * 100)}% or more of calls in {m['error_window_minutes']} minutes, with at least {m['error_min_calls']} calls"),
@@ -121,21 +121,51 @@ def detection_md(cfg, det_outage, det_worker, alerts_all):
     def block(title, d, extra=""):
         rows = [("Window", f"{dt(d['window'][0])} to {dt(d['window'][1])}"), ("Invoices that became ready inside the window", f"{d['affected_invoices']} (from {d['affected_deals']} deal(s))"),
                 ("First of them ready at", dt(d["first_ready"])),
+                ("Hours from the window start to the first affected invoice (no traffic before it, so nothing to detect)", f1(d["first_ready_after_start_h"])),
                 ("Queue age first alert", dt(d["alerts"]["queue_age"])), ("Error rate first alert", dt(d["alerts"]["error_rate"])),
                 ("Reconciliation gap first alert", dt(d["alerts"]["recon_gap"])),
+                ("First monitor alert, hours after the window start", f1(d["monitor_from_start_h"])),
                 ("First monitor alert, hours after the first affected invoice was ready", f1(d["monitor_from_ready_h"])),
                 ("First reconciliation finding at", dt(d["recon_first"])),
+                ("First reconciliation finding, hours after the window start", f1(d["recon_from_start_h"])),
                 ("First reconciliation finding, hours after the first affected invoice was ready", f1(d["recon_from_ready_h"])),
                 ("Reconciliation read attempts that failed (it retries every tick until a read works)", d["recon_read_failures"])]
         return [f"## {title}", "", table(["Measure", "Value"], rows), "", extra, ""]
+
+    def spread_block(title, sp):
+        if not sp:
+            return []
+        def rng(c, unit=""):
+            return "none" if c["n"] == 0 else f"{f1(c['min'])} to {f1(c['max'])}, median {f1(c['median'])} (n {c['n']})"
+        rows = [("Runs with at least one invoice ready inside the window", f"{sp['with_traffic']} of {sp['runs']}"),
+                ("Invoices ready inside the window", "none" if sp["affected"]["n"] == 0 else f"{sp['affected']['min']:.0f} to {sp['affected']['max']:.0f}, median {sp['affected']['median']:.0f}"),
+                ("Hours from window start to the first affected invoice", rng(sp["first_ready_after_start_h"])),
+                ("First monitor alert, hours after the window start", rng(sp["monitor_from_start_h"])),
+                ("First monitor alert, hours after the first affected invoice", rng(sp["monitor_from_ready_h"])),
+                ("First reconciliation finding, hours after the window start", rng(sp["recon_from_start_h"])),
+                ("First reconciliation finding, hours after the first affected invoice", rng(sp["recon_from_ready_h"]))]
+        return [f"### {title}", "", table(["Measure", "Over the runs"], rows), ""]
+
     out = ["# Detection time", "", NOTE, "",
-           "Detection times depend on the thresholds below and on the simulated clock. They are from one seed. They are not claims about a real system.", "",
+           "Detection times depend on the thresholds below and on the simulated clock. Each scenario is a single injected event. The first table of each scenario is one run at one seed. "
+           "The spread tables repeat the same event over the default seed and seeds 1 to " + str(cfg["report_seeds"]) + ", where the only thing that changes is which deals are ready inside the window "
+           "(fix delays and random faults). They are small samples and not claims about a real system.", "",
+           "Two clocks are given. From the window start is how long the problem existed before anything fired. From the first affected invoice is how long after the first invoice that the problem touched. "
+           "They differ because a monitor fed by traffic cannot see a fault before traffic arrives: with no invoice ready, the queue is empty and no call is made, so queue age and error rate stay quiet.", "",
            "## Thresholds used", "", table(["Signal", "Fires when"], thr), ""]
     out += block("Finance outage", det_outage,
                  "Reconciliation reads finance through the same API, so during the outage its read fails and it retries every tick. "
-                 "It sees the gap only after finance is back, which is why the monitor signals on queue age and error rate come first.")
+                 "It sees the gap only after finance is back, which is why the monitor signals on queue age and error rate come first. "
+                 "A half hour from the first affected invoice is also hours from the start of the outage, because nothing was sent in between.")
+    out += spread_block("Finance outage, same window, over the default seed and seeds 1 to " + str(cfg["report_seeds"]), spread_o)
+    out += ["The seeds change the random faults and the fix delays. They do not change which deal is ready inside this window, so the spread above is empty: "
+            "it is one event repeated, not independent evidence.", ""]
+    out += spread_block("Finance outage, the same 36-hour window moved in steps of 14 days (20 windows, default seed)", spread_m)
+    out += ["Moving the window changes which deals are ready inside it. A window with no invoice ready inside it has no traffic and so nothing can fire: those runs are the blind spot, "
+            "counted in the first row. They are small samples.", ""]
     out += block("Sender worker stopped, finance healthy", det_worker,
                  "Nothing is attempted, so the error rate has no calls to measure and stays quiet. Queue age and the reconciliation gap fire.")
+    out += spread_block("Sender worker stopped, spread over runs", spread_w)
     rows = [(s, a[0], a[1]) for s, a in alerts_all.items()]
     out += ["## Alert-hours over the whole default run", "",
             "Hourly evaluations at which a signal was on. Inside means inside the injected outage or slow window, or within 3 days after it. Outside means everywhere else, where only the default random fault rates act. "
