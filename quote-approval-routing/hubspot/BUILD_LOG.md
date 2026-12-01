@@ -190,3 +190,11 @@ Suspected, not proven (open points, none can be settled offline):
 - What the API does NOT show: aggregation (sum, max, min), source object, source property, conditions. Neither the v3 nor the v2 read returns any rollup settings. So the sources picked by label in the UI cannot be confirmed from the definition. They can only be confirmed from values, in compare.
 - Meaning of the red outline in the UI: not learned here. The API shows nothing that differs between the 10 rollups (identical key sets, no error field).
 - Next: `create_properties`.
+
+## Live build, step 2: create_properties, run 1 (2026-12-01)
+
+- Run 46681662580: SUCCESS, `failures: none`. 21 quote calculations created (201 each): `nb_annual_list`, `nb_annual_net`, `nb_effective_discount_pct`, `nb_rule_discount`, `nb_rule_term`, `nb_rank_discount`, `nb_rank_term`, `nb_required_rank`, `nb_fix_missing_term`, `nb_fix_total`, `nb_fix_messages`, `nb_dd_no_recurring`, `nb_dd_mixed_terms`, `nb_dd_no_list_price`, `nb_dd_one_time_credit`, `nb_dd_zero_list`, `nb_dd_term_not_covered`, `nb_dd_unreadable`, `nb_dd_total`, `nb_required_approver`, `nb_route_outcome`. 25 existing properties were `unchanged`.
+- The open points from the earlier entry are settled for the API: it accepted `nb_rule_term` (1,279 characters) and `nb_fix_messages` (1,343 characters), `max` with three arguments in `nb_required_rank`, a parenthesised `if` as a function argument in `nb_annual_list` and `nb_annual_net`, and a parenthesised `if` as the first operand of a comparison chain in `nb_rule_term`. Accepted means the create call returned 201. Whether the values come out right is for compare.
+- Result lines: `line_items calculated: 13 of 13`, `quotes calculated: 27 of 27`, `quotes input: 2 of 2`, `quotes rollup: 10 of 10`, `blocked quote calculations: 0`. All 56 of 56 properties exist.
+- No formula was refused, so `render_formulas.py` is unchanged.
+- Next: run the same step again to show 0 creates and 0 updates.
