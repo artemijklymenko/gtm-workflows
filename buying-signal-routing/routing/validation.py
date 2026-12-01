@@ -1,0 +1,334 @@
+"""Compare the pipeline with the answer file. Only this module and the generator read the answer file."""
+from collections import Counter, defaultdict
+from datetime import datetime
+from unittest import mock
+
+from . import lookahead, suppress
+from .backtest import hit, last_unit_date, new_business_dates
+from .common import REPO_ROOT, parse_ts, read_csv
+from .context import Context
+from .reports import SYNTH, num, pct, reasons, table
+
+ORDER = ["do_not_contact", "existing_customer", "open_deal", "too_old"]
+
+
+def load_truth(answer_dir):
+    rows = read_csv(answer_dir / "signals_truth.csv")
+    return {int(t["row_number"]): t for t in rows}
+
+
+def truth_conditions(t):
+    conds = []
+    if str(t["true_dnc"]) == "1":
+        conds.append("do_not_contact")
+    if str(t["true_customer"]) == "1":
+        conds.append("existing_customer")
+    if str(t["true_open_deal"]) == "1":
+        conds.append("open_deal")
+    if str(t["is_stale"]) == "1":
+        conds.append("too_old")
+    return conds
+
+
+def intake_section(dec, T):
+    planted = Counter()
+    got = defaultdict(Counter)
+    for n, t in T.items():
+        r = t["malformed_reason"]
+        if not r:
+            continue
+        planted[r] += 1
+        d = dec[n]
+        got[r]["same" if (d["final_stage"] == "intake" and d["reason"] == r) else ("other" if d["final_stage"] == "intake" else "missed")] += 1
+    unplanted = Counter(d["reason"] for n, d in dec.items() if d["final_stage"] == "intake" and not T[n]["malformed_reason"])
+    rows = [[r, planted[r], got[r]["same"], got[r]["other"], got[r]["missed"]] for r in sorted(planted)]
+    rows.append(["all", sum(planted.values()), sum(g["same"] for g in got.values()), sum(g["other"] for g in got.values()), sum(g["missed"] for g in got.values())])
+    return rows, unplanted
+
+
+def match_section(dec, T, queue):
+    by_variant = defaultdict(Counter)
+    tot = Counter()
+    cand = {q["row_number"]: q for q in queue}
+    in_cands = 0
+    for n, d in dec.items():
+        t = T[n]
+        if d["final_stage"] == "intake":
+            continue
+        true = t["true_account_id"]
+        v = t["name_variant"]
+        if d["match_status"] == "matched":
+            kind = "matched_right" if d["account_id"] == true else ("matched_wrong" if true else "matched_non_account")
+        elif d["match_status"] == "ambiguous":
+            kind = "queued" if true else "queued_non_account"
+            q = cand[n]
+            if true and (true in q["candidates"] or q["domain_account"] == true):
+                in_cands += 1
+        else:
+            kind = "no_account_missed" if true else "no_account_right"
+        by_variant[v][kind] += 1
+        tot[kind] += 1
+    return by_variant, tot, in_cands
+
+
+def dedupe_section(dec, T, raw_events, window_hours):
+    cnt = Counter()
+    missed_why = Counter()
+    for n, t in T.items():
+        if str(t["is_second_report"]) != "1" or t["malformed_reason"]:
+            continue
+        d = dec[n]
+        if d["final_stage"] in ("intake", "matching"):
+            cnt["left_before_dedupe"] += 1
+        elif d["final_stage"] == "dedupe":
+            link = T[d["duplicate_of_row"]]
+            cnt["found" if link["event_id"] == t["event_id"] else "wrong_link"] += 1
+        else:
+            cnt["missed"] += 1
+            orig = next((m for m, x in T.items() if x["event_id"] == t["event_id"] and str(x["is_second_report"]) != "1" and not x["malformed_reason"]), None)
+            if orig is None or dec[orig]["final_stage"] in ("intake", "matching"):
+                missed_why["original never reached dedupe"] += 1
+            else:
+                gap = abs((raw_events[n] - raw_events[orig]).total_seconds()) / 3600
+                missed_why["event times more than %d hours apart" % window_hours if gap > window_hours else "other"] += 1
+    false_merge = Counter()
+    for n, d in dec.items():
+        if d["final_stage"] != "dedupe":
+            continue
+        a, b = T[n], T[d["duplicate_of_row"]]
+        if a["event_id"] == b["event_id"]:
+            continue
+        if a["burst_id"] and a["burst_id"] == b["burst_id"]:
+            false_merge["inside a planted burst (intended)"] += 1
+        elif d["account_id"] != a["true_account_id"] or dec[d["duplicate_of_row"]]["account_id"] != b["true_account_id"]:
+            false_merge["after a wrong account match"] += 1
+        else:
+            false_merge["two distinct events on the true account"] += 1
+    bursts = defaultdict(lambda: Counter())
+    for n, t in T.items():
+        if t["burst_id"] and not t["malformed_reason"]:
+            d = dec[n]
+            bursts[t["burst_id"]]["rows"] += 1
+            if d["final_stage"] not in ("intake", "matching") and d["account_id"]:
+                bursts[t["burst_id"]]["reached"] += 1
+            if d["final_stage"] not in ("intake", "matching", "dedupe"):
+                bursts[t["burst_id"]]["kept"] += 1
+            if d["final_stage"] == "alert":
+                bursts[t["burst_id"]]["alerts"] += 1
+    return cnt, missed_why, false_merge, bursts
+
+
+def suppression_section(dec, T):
+    right, wrong_match = Counter(), Counter()
+    recent = 0
+    for n, d in dec.items():
+        if d["final_stage"] in ("intake", "matching", "dedupe") or not d["account_id"]:
+            continue
+        t = T[n]
+        conds = truth_conditions(t) if t["true_account_id"] else []
+        exp = next((c for c in ORDER if c in conds), None)
+        suppressed = d["final_stage"] == "suppression"
+        why = d["reason"] if suppressed else None
+        bucket = right if d["account_id"] == t["true_account_id"] else wrong_match
+        if suppressed and why == "recently_alerted":
+            recent += 1
+            bucket["recently_alerted (state, not in the answer file)"] += 1
+        elif suppressed and exp == why:
+            bucket["suppressed, same reason"] += 1
+        elif suppressed and exp is not None:
+            bucket["suppressed, different reason"] += 1
+        elif suppressed:
+            bucket["suppressed with no true reason (error)"] += 1
+        elif exp is not None:
+            bucket["passed although a true reason applied (error)"] += 1
+        else:
+            bucket["passed, none applied"] += 1
+    bad_alerts = Counter()
+    for n, d in dec.items():
+        if d["final_stage"] != "alert":
+            continue
+        t = T[n]
+        if not t["true_account_id"]:
+            bad_alerts["alert on a company that is not an account"] += 1
+        elif d["account_id"] != t["true_account_id"]:
+            bad_alerts["alert on the wrong account"] += 1
+        else:
+            for c in truth_conditions(t):
+                bad_alerts["alert although " + c] += 1
+    return right, wrong_match, bad_alerts
+
+
+def routing_section(result, T):
+    c = Counter()
+    for a in result["alerts"]:
+        t = T[a["row"]]
+        if not t["true_account_id"] or a["account_id"] != t["true_account_id"]:
+            continue
+        state = t["true_owner_state"]
+        if state:
+            c[f"owner {state}: alert went to someone else"] += int(a["receiver"] != t["true_owner"])
+            c[f"owner {state}: alert went to the away owner (error)"] += int(a["receiver"] == t["true_owner"])
+        else:
+            c["owner available: owner received it"] += int(a["receiver"] == t["true_owner"])
+            c["owner available: someone else received it (error)"] += int(a["receiver"] != t["true_owner"])
+    return c
+
+
+def effect_section(R, T, gcfg):
+    cfg, bt, dec = R["cfg"], R["backtest"], {d["row"]: d for d in R["result"]["decisions"]}
+    nb = new_business_dates(R["ctx"], cfg)
+    last = last_unit_date(cfg)
+    win = cfg["backtest"]["outcome_window_days"]
+    funnel = defaultdict(Counter)
+    split = defaultdict(lambda: defaultdict(Counter))
+    for n, t in T.items():
+        if t["malformed_reason"] or t["planted_kind"] != "tied" or str(t["is_second_report"]) == "1":
+            continue
+        d, f = dec[n], funnel[t["true_type"]]
+        f["tied signals"] += 1
+        if d["account_id"] == t["true_account_id"]:
+            f["auto-matched to the right account"] += 1
+            if d["final_stage"] not in ("dedupe",):
+                f["survived dedupe"] += 1
+            if d["final_stage"] in ("scoring", "routing", "alert"):
+                f["survived suppression"] += 1
+            if d["final_stage"] == "alert":
+                f["alerted"] += 1
+    for n, d in dec.items():
+        if d["final_stage"] in ("scoring", "routing", "alert") and d["account_id"]:
+            day = datetime.fromisoformat(d["arrived_at"]).date()
+            if day > last:
+                continue
+            t = T[n]
+            kind = "tied" if t["planted_kind"] == "tied" else "not tied"
+            split[d["type"]][kind]["n"] += 1
+            split[d["type"]][kind]["hits"] += int(hit(nb.get(d["account_id"], []), day, win))
+    return funnel, split
+
+
+def lookahead_section(R):
+    cfg, ctx, raw = R["cfg"], R["ctx"], R["raw"]
+    cuts = [datetime(2026, 3, 15).date(), datetime(2026, 6, 30).date(), datetime(2026, 9, 15).date()]
+    rows = []
+    for cut in cuts:
+        bad, n = lookahead.check(ctx, raw, cfg, cut)
+        rows.append(["real pipeline", cut.isoformat(), num(lookahead.mutated_future_differs(ctx, raw, cut)), num(n), len(bad)])
+    leaks = [("customer flag read from end-of-data outcomes", suppress, "is_customer", lambda c, a, d: any(x["outcome"] == "won" for x in c.deals_by_account.get(a, []))),
+             ("do-not-contact date ignored", suppress, "is_dnc", lambda c, a, d: a in c.dnc)]
+    for label, mod, name, fn in leaks:
+        with mock.patch.object(mod, name, fn):
+            bad, n = lookahead.check(ctx, raw, cfg, cuts[0])
+        rows.append([f"leaky: {label}", cuts[0].isoformat(), num(lookahead.mutated_future_differs(ctx, raw, cuts[0])), num(n), len(bad)])
+    with mock.patch.object(Context, "known", lambda self, acct, day: True):
+        bad, n = lookahead.check(ctx, raw, cfg, cuts[0])
+    rows.append(["leaky: accounts created later can be matched", cuts[0].isoformat(), num(lookahead.mutated_future_differs(ctx, raw, cuts[0])), num(n), len(bad)])
+    return rows
+
+
+def build(R, answer_dir, gcfg):
+    cfg, result = R["cfg"], R["result"]
+    T = load_truth(answer_dir)
+    dec = {d["row"]: d for d in result["decisions"]}
+    raw_events = {}
+    for n, r in enumerate(R["raw"], start=1):
+        try:
+            raw_events[n] = parse_ts(r["event_at"])
+        except (ValueError, TypeError):
+            pass
+    out = ["# Validation against the answer file", "", SYNTH, "",
+           "The answer file is `answer/signals_truth.csv`, written by the generator. The pipeline never reads it: a test fails if any pipeline code opens it. This page compares the two, with exact counts. "
+           "Rebuilt by `python buying-signal-routing/run.py`.", "",
+           "The suppression truth is computed by the generator with plain scans over the shared tables, written separately from the pipeline's rules, but from the same definitions. So the suppression check finds implementation errors, not wrong definitions.", ""]
+    # 1 intake
+    rows, unplanted = intake_section(dec, T)
+    out += ["## 1. Intake", "", table(["Planted defect", "Rows", "Rejected, same reason", "Rejected, other reason", "Not rejected"], rows), "",
+            f"Rejected rows with no planted defect: {num(sum(unplanted.values()))} ({reasons(unplanted)}).", ""]
+    # 2 matching
+    by_v, tot, in_c = match_section(dec, T, result["queue"])
+    heads = ["Name variant", "Rows", "Auto-matched, right account", "Auto-matched, wrong account", "Queued for a person", "No account"]
+    rows = []
+    for v in sorted(by_v):
+        c = by_v[v]
+        rows.append([v, num(sum(c.values())), c["matched_right"], c["matched_wrong"] + c["matched_non_account"], c["queued"] + c["queued_non_account"], c["no_account_missed"] + c["no_account_right"]])
+    rows.append(["all", num(sum(tot.values())), tot["matched_right"], tot["matched_wrong"] + tot["matched_non_account"], tot["queued"] + tot["queued_non_account"], tot["no_account_missed"] + tot["no_account_right"]])
+    auto = tot["matched_right"] + tot["matched_wrong"] + tot["matched_non_account"]
+    out += ["## 2. Matching", "",
+            "For `non_account` rows the right answer is 'No account'. For all others it is the true account. 'No account' for a real account is a missed match. A queued row is not an error, it is the rule working; the table says how many rows needed a person.", "",
+            table(heads, rows), "",
+            f"- Auto-matched: {num(auto)}. Right: {num(tot['matched_right'])}. Wrong account: {num(tot['matched_wrong'])}. Companies that are not accounts matched to an account: {num(tot['matched_non_account'])}. Precision of auto-matches: {pct(tot['matched_right'] / auto)}.",
+            f"- Real accounts queued for a person: {num(tot['queued'])}, of which the right account was among the candidates or the domain: {num(in_c)}. Real accounts not found (`no_account`): {num(tot['no_account_missed'])}.",
+            f"- Companies that are not accounts: {num(tot['no_account_right'])} correctly unmatched, {num(tot['queued_non_account'])} queued for a person, {num(tot['matched_non_account'])} matched to an account by mistake.",
+            "- A wrong domain on a website row with no company name cannot be seen by the rule. Those rows are the main source of wrong matches.", ""]
+    # 3 dedupe
+    cnt, why, fm, bursts = dedupe_section(dec, T, raw_events, cfg["dedupe"]["window_hours"])
+    tested = cnt["found"] + cnt["wrong_link"] + cnt["missed"]
+    out += ["## 3. Duplicates", "",
+            table(["Second report of an event", "Rows"], [["found, linked to its own first report", cnt["found"]], ["removed, linked to a different event", cnt["wrong_link"]],
+                                                          ["missed (passed dedupe)", cnt["missed"]], ["left earlier (intake, queue or unmatched), not testable", cnt["left_before_dedupe"]]]), "",
+            f"Of {num(tested)} second reports that reached dedupe, {num(cnt['found'])} were found and {num(cnt['missed'])} missed. Why the misses: {reasons(why)}.", "",
+            f"Distinct events merged by mistake: {num(fm['two distinct events on the true account'])} on the true account, and {num(fm['after a wrong account match'])} after a wrong account match (a website row with a wrong domain lands on another account and is merged with that account's own visit). Removed inside a planted burst, as intended: {num(fm['inside a planted burst (intended)'])}.", ""]
+    full = [b for b, c in bursts.items() if c["reached"] == c["rows"]]
+    one = [b for b in full if bursts[b]["kept"] == 1]
+    out += [f"Bursts: {len(bursts)} planted. {len(full)} had every row matched to an account; of those, {len(one)} left exactly one signal after dedupe. Bursts that produced more than one alert: {sum(1 for c in bursts.values() if c['alerts'] > 1)}. Bursts that produced one alert: {sum(1 for c in bursts.values() if c['alerts'] == 1)}.", ""]
+    # 4 suppression
+    right, wrong, bad = suppression_section(dec, T)
+    keys = sorted(set(right) | set(wrong))
+    out += ["## 4. Suppression, in both directions", "",
+            "Rows that reached the suppression stage, split by whether the match was right. 'Error' lines are the two directions: suppressed for no true reason, and passed although a true reason applied.", "",
+            table(["Outcome", "Matched to the right account", "Matched to a wrong account or a non-account"], [[k, right[k], wrong[k]] for k in keys]), "",
+            f"Alerts that should not have been sent: {reasons(bad) if bad else 'none'}.", ""]
+    # 5 routing
+    rc = routing_section(result, T)
+    out += ["## 5. Routing", "", table(["Case", "Alerts"], [[k, v] for k, v in sorted(rc.items())]), "",
+            f"Unrouted alerts: {num(len(result['unrouted']))}.", ""]
+    # 6 effect
+    funnel, split = effect_section(R, T, gcfg)
+    bt = R["backtest"]
+    rows, found = [], {}
+    for typ in cfg["signal_types"]:
+        planted = gcfg["types"][typ]["tied_fraction"]
+        e, a = bt["eligible"][typ], bt["alerts"][typ]
+        detected = e["p_value"] < 0.05 and e["lift"] > 1
+        if planted > 0:
+            verdict = "found" if detected else "not separable from chance"
+        else:
+            verdict = "false positive" if detected else "at chance, as planted"
+        found[typ] = verdict
+        rows.append([typ, pct(planted, 0), num(e["units"]), f"{e['lift']:.2f}", f"{e['p_value']:.4f}", num(a["units"]), f"{a['lift']:.2f}", f"{a['p_value']:.4f}", verdict])
+    order_obs = sorted(cfg["signal_types"], key=lambda t: -bt["eligible"][t]["lift"])
+    planted_pos = sorted([t for t in cfg["signal_types"] if gcfg["types"][t]["tied_fraction"] > 0], key=lambda t: -gcfg["types"][t]["tied_fraction"])
+    obs_pos = sorted(planted_pos, key=lambda t: -bt["eligible"][t]["lift"])
+    noise = [t for t in cfg["signal_types"] if gcfg["types"][t]["tied_fraction"] == 0]
+    weakest = planted_pos[-1]
+    out += ["## 6. Does the backtest rank the signal types as planted?", "",
+            "Planted: a share of each type's signals was placed 3 to 40 days before a real new-business deal on the same account (`generator_config.yaml`). Two types have none, and one of them (`web_visit`) is the most frequent and scores highest in the rule on purpose. Detected means a shuffle result under 0.05 and a lift above 1. The test uses all signals that cleared suppression, which has the most signals per type. The alert columns are shown next to it.", "",
+            table(["Type", "Planted tied share", "Cleared suppression", "Lift", "Chance gives this or more", "Alerts", "Lift", "Chance gives this or more", "Verdict"], rows), "",
+            f"- Order of the planted types by tied share: {', '.join(planted_pos)}. Order by observed lift among them: {', '.join(obs_pos)}. Same order: {'yes' if obs_pos == planted_pos else 'no'}.",
+            f"- Observed order of all five by lift: {', '.join(order_obs)}.",
+            f"- Noise types: " + "; ".join(f"{t} lift {bt['eligible'][t]['lift']:.2f}, shuffle result {bt['eligible'][t]['p_value']:.3f}" for t in noise) + f". {weakest} was planted with a tied share of {pct(gcfg['types'][weakest]['tied_fraction'], 0)}: lift {bt['eligible'][weakest]['lift']:.2f}, shuffle result {bt['eligible'][weakest]['p_value']:.3f}, which is {'separable' if found[weakest] == 'found' else 'not separable'} from the noise types on this data.",
+            f"- `web_visit` produces {pct(bt['alerts']['web_visit']['units'] / bt['alerts']['all']['units'], 0)} of the alerts, and its lift on alerts is {bt['alerts']['web_visit']['lift']:.2f} (shuffle result {bt['alerts']['web_visit']['p_value']:.3f}).",
+            "- No weight, threshold or rule was changed after these numbers were seen. Where a planted effect is not separable from chance, the rule is left as designed.", ""]
+    rows = []
+    for typ in cfg["signal_types"]:
+        f = funnel.get(typ, Counter())
+        s = split[typ]
+        rows.append([typ, f["tied signals"], f["auto-matched to the right account"], f["survived dedupe"], f["survived suppression"], f["alerted"],
+                     f"{s['tied']['hits']} of {s['tied']['n']}", f"{s['not tied']['hits']} of {s['not tied']['n']}"])
+    tt = sum(f["tied signals"] for f in funnel.values())
+    tm = sum(f["auto-matched to the right account"] for f in funnel.values())
+    ts = sum(f["survived suppression"] for f in funnel.values())
+    ta = sum(f["alerted"] for f in funnel.values())
+    out += ["### Where the planted signals went, and how the tied signals did", "",
+            "Only first reports of tied signals. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.", "",
+            table(["Type", "Tied signals", "Auto-matched, right account", "Survived dedupe", "Survived suppression", "Alerted", "Tied: opened a deal", "Not tied: opened a deal"], rows), "",
+            f"Of {num(tt)} tied first reports, {num(ta)} ended as an alert ({pct(ta / tt)}). {num(tt - tm)} were not auto-matched to the right account, and {num(tm - ts)} more were removed by dedupe or suppression. Suppression removes a signal when the account already has an open deal, is a customer or is do-not-contact on the arrival date, which is the rule working as designed.", ""]
+    # 7 look-ahead
+    out += ["## 7. No-look-ahead mutation test", "",
+            "Everything dated after the cut-off is changed (deals, closes, customers, accounts, do-not-contact dates, leave periods, later signals). Decisions and alert text dated on or before the cut-off are compared one by one. The three leaky lines make a rule read the future on purpose. They must fail.", "",
+            table(["Pipeline", "Cut-off", "Rows changed after the cut-off", "Decisions compared", "Decisions that moved"], lookahead_section(R)), ""]
+    out += ["## What was set after the answer file existed", "",
+            "The answer file was written by the same build as the pipeline, so none of this is blind or independent. What changed after looking at counts that involve it:", "",
+            "- Matching: the score floor was applied to the real score, and an exact name now wins over a near-identical sibling. Both are in CHANGELOG 4.",
+            "- Monitor thresholds were made noise-aware after the first run raised many flags on quiet feeds (CHANGELOG 10).",
+            "- Type points, the alert threshold, freshness, fit and stacking were set in the design and have not changed since.", ""]
+    return "\n".join(out)

@@ -148,7 +148,7 @@ def test_the_output_is_the_same_without_the_answer_file(cfg, generated, tmp_path
 
 def test_no_pipeline_module_names_the_answer_file():
     banned = ("signals_truth", "generator_config", "answer/", "answer\"")
-    allowed = {"generate.py"}
+    allowed = {"generate.py", "validation.py"}
     for p in (HERE / "routing").glob("*.py"):
         if p.name in allowed:
             continue
