@@ -9,7 +9,7 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
     _, s, _ = built
     readme = (HERE / "README.md").read_text(encoding="utf-8")
     for key in ("deals in scope (accepted quote)", "ready at close", "in the fix queue at close", "fix-queue rows", "chaos runs", "chaos runs with invariants held",
-                "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
+                "chaos duplicate deliveries that made an extra invoice, finance ignores keys", "chaos duplicates reported by reconciliation, finance ignores keys", "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
         assert str(s[key]) in readme, key
     for key in ("ready: baseline median days", "ready: pipeline median days (one seed)", "waited: baseline median days", "waited: pipeline median days (one seed)",
                 "waited: pipeline p90 days (one seed)", "waited: baseline p90 days", "ready: baseline p90 days",

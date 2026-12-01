@@ -66,3 +66,14 @@ Wrote `DESIGN.md` first and committed it alone, before any code: workflow diagra
 ## 14. Documents
 - Added `README.md`, this change log, dated amendments to `DESIGN.md` (monitor definitions, reconciliation reads through the API, corrections and scenarios), and `tests/test_docs.py`.
 - Reworded one phrase in `DESIGN.md` section 10 (a typo-level change).
+
+## After the independent review
+
+The review found the evidence weaker than the headline. The entries below are the fixes, one per commit, in order. Each gives the number before and after. Numbers marked "run" come from a run of the code in this folder.
+
+## 15. D1: the chaos suite now tests the sender
+- Before: 42 of 42 chaos runs held, against a finance stand-in that always honored idempotency keys. With the sender's lookup removed, 42 of 42 still held. With retries made unlimited so nothing was dead-lettered, 42 of 42 still held.
+- Change: the matrix runs twice, against a stand-in that honors keys and one that ignores them (`honors` switch on the stand-in). The stand-in logs how each invoice came to be (a create request, or a duplicate delivery). New invariants when keys are ignored: the sender created no key twice, the extra invoices are exactly the duplicate deliveries, and reconciliation reports exactly those. New for both: no item goes past its attempt limit, reconciliation finds only duplicates and missing invoices that sit in a named queue, and the outage must drive items into the dead-letter queue. The invariant function was rewritten for this, and two checks that could never fire (a deal "in no named place", a key "in no queue") were dropped in the rewrite.
+- After (run): 84 of 84 runs hold (42 per kind of finance). With keys ignored: 0 duplicates caused by the sender, 205 extra invoices from duplicate delivery, 205 of 205 reported by reconciliation.
+- Mutation tests, permanent: no lookup after an ambiguous result makes 12 of 12 chaos runs fail when finance ignores keys (lost response alone and all faults, 6 seeds each) and 0 of 6 fail when finance honors keys, which is pinned as a test because it is the limit of the first run. No dead-lettering makes 24 of 24 chaos runs fail (outage and all faults, 6 seeds, both kinds of finance).
+- Tests: 288 before, 373 after (run).

@@ -49,7 +49,7 @@ def test_reports_say_it_is_synthetic(built):
 def test_headline_numbers_are_pinned(built):
     _, s, _ = built
     assert s["deals in scope (accepted quote)"] == 35 and s["ready at close"] == 13 and s["in the fix queue at close"] == 22
-    assert s["chaos runs"] == 42 and s["chaos runs with invariants held"] == 42
+    assert s["chaos runs"] == 84 and s["chaos runs with invariants held"] == 84
     assert s["gate: missed"] == 0 and s["gate: false alarms"] == 0
     assert s["reconciliation: missed"] == 0 and s["reconciliation: false alarms"] == 0
 

@@ -216,3 +216,7 @@ Calendar-aligned proration of the first period. It is the largest source of extr
 - A worker-stopped scenario was added to the detection report, because the error rate cannot see it.
 - Finance-side error kinds for the reconciliation validation: deleted, duplicate (a hand-made copy with another key), amount, customer, orphan.
 - The chaos tests count calls made inside each fault window, so a fault that never fired fails the test.
+
+### 2026-12-01: chaos suite against both kinds of finance (after the independent review)
+
+- The chaos matrix runs against a finance stand-in that honors idempotency keys and against one that ignores them. Only the second run exercises the sender's own duplicate defense, because with keys honored the stand-in hides a missing lookup. The invariants differ by mode (section 8 lists them as they were first written; `d2ilib/simulate.py` `check_invariants` is the current list). Two permanent mutation tests (no lookup, no dead-lettering) must make the suite fail.

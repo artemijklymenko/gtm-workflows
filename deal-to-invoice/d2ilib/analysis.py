@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 
 from .config import FAULT_NAMES, fault_profile
+from .reconcile import reconcile
 from .simulate import check_invariants, deal_state, issued_at, run_pipeline
 
 SIGNALS = ("queue_age", "error_rate", "recon_gap")
@@ -98,14 +99,16 @@ def readiness(res):
             "reasons_per_deal": dict(sorted(Counter(len(r.reasons_at_close) for r in recs.values()).items()))}
 
 
-def chaos_matrix(cfg, crm, inputs, store_factory, workdir):
-    """Run every fault profile at every chaos seed. Returns one row per profile."""
+def chaos_matrix(cfg, crm, inputs, store_factory, workdir, honors=True):
+    """Run every fault profile at every chaos seed against a finance stand-in that honors idempotency keys (honors=True) or ignores them.
+    Returns one row per profile."""
     out = []
     for profile in [[n] for n in FAULT_NAMES] + [FAULT_NAMES]:
         label = profile[0] if len(profile) == 1 else "all faults together"
-        agg = {"profile": label, "runs": 0, "held": 0, "violations": 0, "states": Counter(), "stats": Counter(), "found_by_key": 0, "created_min": None, "created_max": 0}
+        agg = {"profile": label, "honors": honors, "runs": 0, "held": 0, "violations": 0, "states": Counter(), "stats": Counter(), "found_by_key": 0,
+               "created_min": None, "created_max": 0, "sender_dups": 0, "delivery_extras": 0, "recon_dups": 0, "dead_lettered": 0}
         for seed in cfg["chaos"]["seeds"]:
-            r = run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=seed, faults=fault_profile(cfg, profile), name="chaos")
+            r = run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=seed, faults=fault_profile(cfg, profile), name="chaos", honors=honors)
             v = check_invariants(r)
             agg["runs"] += 1
             agg["held"] += not v
@@ -118,6 +121,13 @@ def chaos_matrix(cfg, crm, inputs, store_factory, workdir):
             c = r.finance.stats["created"]
             agg["created_min"] = c if agg["created_min"] is None else min(agg["created_min"], c)
             agg["created_max"] = max(agg["created_max"], c)
+            agg["dead_lettered"] += r.sender.stats["dead_lettered"]
+            logs = [r.finance.creations(k) for k in r.sender.items]
+            agg["sender_dups"] += sum(max(0, x.count("request") - 1) for x in logs)
+            agg["delivery_extras"] += sum(x.count("duplicate_delivery") for x in logs)
+            snap = r.finance.snapshot()
+            found = reconcile(r.expected, snap, r.t_end, cfg, r.sender.queue_states())
+            agg["recon_dups"] += sum(int(f.detail.split()[0]) - 1 for f in found if f.kind == "duplicate")
         out.append(agg)
     return out
 
@@ -142,8 +152,15 @@ def headline(cfg, scope, rd, lag, det_o, det_w, matrix, gate_v, recon_v, primary
         s[f"{k}: baseline p90 days"] = f2(g[k]["baseline"]["p90"])
         s[f"{k}: pipeline median days (pooled seeds)"] = f2(g[k]["pooled"]["median"])
     s["deals not issued by the end"] = g["all"]["not_issued"]
-    s["chaos runs"] = sum(a["runs"] for a in matrix)
-    s["chaos runs with invariants held"] = sum(a["held"] for a in matrix)
+    for k, label in (("honors", "finance honors keys"), ("ignores", "finance ignores keys")):
+        m = matrix[k]
+        s[f"chaos runs, {label}"] = sum(a["runs"] for a in m)
+        s[f"chaos runs held, {label}"] = sum(a["held"] for a in m)
+        s[f"chaos sender-caused duplicates, {label}"] = sum(a["sender_dups"] for a in m)
+        s[f"chaos duplicate deliveries that made an extra invoice, {label}"] = sum(a["delivery_extras"] for a in m)
+        s[f"chaos duplicates reported by reconciliation, {label}"] = sum(a["recon_dups"] for a in m)
+    s["chaos runs"] = sum(a["runs"] for m in matrix.values() for a in m)
+    s["chaos runs with invariants held"] = sum(a["held"] for m in matrix.values() for a in m)
     s["outage: monitor first alert, hours after first affected invoice ready"] = f1(det_o["monitor_from_ready_h"])
     s["outage: reconciliation first finding, hours after first affected invoice ready"] = f1(det_o["recon_from_ready_h"])
     s["worker stopped: monitor first alert, hours after first affected invoice ready"] = f1(det_w["monitor_from_ready_h"])

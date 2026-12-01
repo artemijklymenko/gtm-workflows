@@ -37,7 +37,7 @@ def main(out_dir=None, quiet=False):
         det_w = an.detection(worker, w["start"], w["end"])
         windows = [(o["start"], o["end"]), (cfg["faults"]["slow"]["start"], cfg["faults"]["slow"]["end"])]
         alerts_all = an.all_window_alerts(primary, windows)
-        matrix = an.chaos_matrix(cfg, crm, inputs, sf, work)
+        matrix = {"honors": an.chaos_matrix(cfg, crm, inputs, sf, work, honors=True), "ignores": an.chaos_matrix(cfg, crm, inputs, sf, work, honors=False)}
         answer = validation.read_answer(REPO_ROOT / cfg["answer_dir"])
         gate_v = validation.validate_gate(primary, crm, answer)
         seeds = [cfg["seed"]] + list(range(1, n_seeds + 1))

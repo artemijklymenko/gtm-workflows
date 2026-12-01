@@ -5,6 +5,7 @@ config and a seed: timeouts, a success whose response is lost, duplicate deliver
 and a slow period. All faults are decided from the seed and the call number, so a run repeats exactly.
 """
 import json
+import os
 import random
 from datetime import date, timedelta
 from pathlib import Path
@@ -33,25 +34,28 @@ def _in(window, now):
 
 
 class FinanceStub:
-    def __init__(self, path, cfg, faults=None, seed=1):
+    def __init__(self, path, cfg, faults=None, seed=1, honors=None):
         self.path = Path(path)
         self.cfg = cfg
         self.faults = faults if faults is not None else cfg["faults"]
         self.seed = seed
-        self.honors = cfg["finance_stub"]["honors_idempotency_key"]
+        self.honors = cfg["finance_stub"]["honors_idempotency_key"] if honors is None else honors
         self.reject_reasons = cfg["finance_stub"]["reject_reasons"]
         self.stats = {"calls": 0, "unavailable": 0, "timeout_not_created": 0, "lost_response": 0, "duplicate_delivered": 0,
                       "rejected": 0, "replayed": 0, "created": 0, "slow_calls": 0}
         if self.path.exists():
             self.state = json.loads(self.path.read_text(encoding="utf-8"))
         else:
-            self.state = {"next_number": 1, "invoices": []}
+            self.state = {"next_number": 1, "invoices": [], "creation_log": []}
             self._save()
+        self.state.setdefault("creation_log", [])
 
     # ---- storage ----
     def _save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.state, sort_keys=True, indent=1), encoding="utf-8")
+        tmp = self.path.with_name(self.path.name + ".tmp")
+        tmp.write_text(json.dumps(self.state, sort_keys=True, indent=1), encoding="utf-8")
+        os.replace(tmp, self.path)          # atomic: a reader never sees a half-written file
 
     def snapshot(self):
         """Every stored invoice, with no faults. For tests, the error injector and validation. Not part of the API."""
@@ -91,10 +95,10 @@ class FinanceStub:
         if reason and not self._find(idempotency_key):
             self.stats["rejected"] += 1
             raise Rejected(reason)
-        inv = self._create_once(payload, idempotency_key, now)
+        inv = self._create_once(payload, idempotency_key, now, "request")
         if rng.random() < self.faults.get("duplicate_delivery_rate", 0.0):
             self.stats["duplicate_delivered"] += 1
-            self._create_once(payload, idempotency_key, now)
+            self._create_once(payload, idempotency_key, now, "duplicate_delivery")
         if rng.random() < self.faults.get("lost_response_rate", 0.0):
             self.stats["lost_response"] += 1
             raise Timeout("response lost")
@@ -103,7 +107,12 @@ class FinanceStub:
     def _find(self, key):
         return [i for i in self.state["invoices"] if i["idempotency_key"] == key]
 
-    def _create_once(self, payload, key, now):
+    def creations(self, key):
+        """How each stored invoice for this key came to be: 'request' (a create call from the caller) or 'duplicate_delivery' (the same request arriving twice).
+        Test and validation view, not part of the API. A replay of a known key is not a creation."""
+        return [e["via"] for e in self.state["creation_log"] if e["key"] == key]
+
+    def _create_once(self, payload, key, now, via="request"):
         known = self._find(key)
         if known and self.honors:
             same = {k: known[0].get(k) for k in ("deal_id", "customer_id", "net", "gross", "period_no")} == {k: payload.get(k) for k in ("deal_id", "customer_id", "net", "gross", "period_no")}
@@ -122,6 +131,7 @@ class FinanceStub:
                     "due_date": (date.fromisoformat(inv_date) + timedelta(days=int(payload["payment_terms_days"]))).isoformat(),
                     "status": "issued" if inv_date <= created.date().isoformat() else "scheduled"})
         self.state["invoices"].append(inv)
+        self.state["creation_log"].append({"key": key, "via": via})
         self.stats["created"] += 1
         self._save()
         return inv

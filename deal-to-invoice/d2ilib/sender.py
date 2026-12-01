@@ -40,6 +40,7 @@ class Sender:
         self.items = {}
         self._open = {}               # items not yet sent and not waiting for a person: what step and the monitor look at
         self.call_log = []            # (time, failed) for every finance call the sender made
+        self.stats = {"dead_lettered": 0, "max_attempts_seen": 0}     # dead_lettered: items that ran out of attempts, once per time they did, redrives included
         self._call_times = []
 
     def enqueue(self, payload, now):
@@ -58,6 +59,7 @@ class Sender:
         for item in list(self._open.values()):
             if item.state == "pending" and item.next_at <= now:
                 self._attempt(item, now)
+                self.stats["max_attempts_seen"] = max(self.stats["max_attempts_seen"], item.attempts)
                 self._refresh(item)
 
     def _refresh(self, item):
@@ -75,6 +77,7 @@ class Sender:
         item.last_error = why
         if item.attempts >= self.cfg["max_attempts"]:
             item.state, item.dead_reason = "dead", "retries_exhausted"
+            self.stats["dead_lettered"] += 1
         else:
             item.next_at = now + self.backoff(item.attempts)
 
@@ -133,6 +136,11 @@ class Sender:
         lo = now - timedelta(minutes=window_minutes)
         calls = [failed for _, failed in self.call_log[bisect_right(self._call_times, lo):bisect_right(self._call_times, now)]]
         return (sum(calls) / len(calls) if calls else 0.0), len(calls)
+
+    def queue_states(self):
+        """Key to the named queue an unsent item sits in: pending, dead_retries_exhausted or dead_rejected. Sent items are left out."""
+        return {k: (("dead_rejected" if i.dead_reason.startswith("rejected") else "dead_retries_exhausted") if i.state == "dead" else i.state)
+                for k, i in self.items.items() if i.state != "sent"}
 
     def counts(self):
         out = {"pending": 0, "sent": 0, "dead_retries_exhausted": 0, "dead_rejected": 0}

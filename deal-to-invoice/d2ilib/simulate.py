@@ -33,7 +33,7 @@ class Result:
     pass
 
 
-def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=None, worker_down=(), name="run"):
+def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=None, worker_down=(), name="run", honors=None):
     """Run one simulation. `store_factory()` returns a fresh RecordStore. Returns a Result."""
     seed = cfg["seed"] if seed is None else seed
     faults = deepcopy(cfg["faults"]) if faults is None else faults
@@ -42,7 +42,7 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
     path = Path(workdir) / f"finance_{name}_{seed}.json"
     if path.exists():
         path.unlink()
-    finance = FinanceStub(path, cfg, faults, seed)
+    finance = FinanceStub(path, cfg, faults, seed, honors)
     sender, monitor = Sender(finance, cfg), Monitor(cfg)
     ids = sorted(scope_deals(crm, cfg), key=lambda d: (inputs.close_times[d], d))
     recs = {d: DealRec(d, inputs.close_times[d]) for d in ids}
@@ -112,9 +112,7 @@ def run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=None, faults=Non
         if recon_due:
             try:
                 listing = finance.list_invoices(t)
-                qs = {k: (("dead_rejected" if i.dead_reason.startswith("rejected") else "dead_retries_exhausted") if i.state == "dead" else i.state)
-                      for k, i in sender.items.items() if i.state != "sent"}
-                last_recon = reconcile(expected, listing, t, cfg, qs)
+                last_recon = reconcile(expected, listing, t, cfg, sender.queue_states())
                 recon_runs.append((t, last_recon))
                 recon_due = False
             except FinanceError:
@@ -154,17 +152,33 @@ def issued_at(res, deal_id):
 
 
 def check_invariants(res):
-    """Violations as a list of strings. Empty means the three invariants hold."""
+    """Violations as a list of strings. Empty means the invariants hold. Which ones apply depends on whether finance honors idempotency keys.
+
+    Finance honors keys:  1. every deal is in one named place and a deal that is invoiced has each key once in finance;
+                          2. no key appears twice; 3. finance equals the schedule built from the quote for invoiced deals;
+                          4. no item ever goes past its attempt limit (it must be dead-lettered).
+    Finance ignores keys: 2 becomes two claims. The sender created no key twice (every extra invoice came from a duplicate delivery, which the
+                          stand-in logs), and the extras are exactly what reconciliation reports as duplicates. 3 is checked on the first
+                          invoice per key.
+    Both:                 5. reconciliation finds nothing but duplicates and missing invoices that sit in a named queue.
+    """
     bad = []
+    honors = res.finance.honors
     snap = res.finance.snapshot()
     by_key, by_slot = Counter(i["idempotency_key"] for i in snap), Counter((i["deal_id"], i["period_no"]) for i in snap)
-    for s_, n in sorted(by_slot.items()):
-        if n > 1:
-            bad.append(f"duplicate invoices for {s_[0]} period {s_[1]}: {n}")
+    log = {k: res.finance.creations(k) for k in by_key}
+    if honors:
+        for s_, n in sorted(by_slot.items()):
+            if n > 1:
+                bad.append(f"duplicate invoices for {s_[0]} period {s_[1]}: {n}")
+    else:
+        for k, via in sorted(log.items()):
+            if via.count("request") > 1:
+                bad.append(f"sender created key {k} {via.count('request')} times")
+            if by_key[k] != len(via):
+                bad.append(f"key {k} has {by_key[k]} invoices but {len(via)} creations were logged")
     for d, rec in res.recs.items():
         state = deal_state(res, d)
-        if state not in ("fix_queue", "send_queue", "dead_letter", "invoiced"):
-            bad.append(f"{d} in no named place")
         if state == "fix_queue" and not any(r["resolved_at"] is None for r in rec.fix_rows) and rec.ready_at is None:
             bad.append(f"{d} in the fix queue with no open row")
         if rec.ready_at is None:
@@ -173,18 +187,29 @@ def check_invariants(res):
             continue
         if state == "invoiced":
             for k in rec.keys:
-                if by_key.get(k, 0) != 1:
+                if by_key.get(k, 0) < 1 or (honors and by_key[k] != 1):
                     bad.append(f"{d} invoiced but key {k} has {by_key.get(k, 0)} invoices")
-            mine = [i for i in snap if i["deal_id"] == d]
+            first = {}
+            for i in snap:
+                if i["deal_id"] == d:
+                    first.setdefault(i["idempotency_key"], i)
             exp_net = sum((D(res.expected[k]["net"]) for k in rec.keys), D(0))
             exp_gross = sum((D(res.expected[k]["gross"]) for k in rec.keys), D(0))
-            if sum((D(i["net"]) for i in mine), D(0)) != exp_net or sum((D(i["gross"]) for i in mine), D(0)) != exp_gross:
-                bad.append(f"{d} totals in finance differ from the CRM side")
-        else:
-            for k in rec.keys:
-                it = res.sender.items[k]
-                if it.state not in ("pending", "dead", "sent"):
-                    bad.append(f"{d} key {k} in no queue")
+            if sum((D(i["net"]) for i in first.values()), D(0)) != exp_net or sum((D(i["gross"]) for i in first.values()), D(0)) != exp_gross:
+                bad.append(f"{d} totals in finance differ from the schedule built from the quote")
+    seen, max_attempts = res.sender.stats["max_attempts_seen"], res.cfg["sender"]["max_attempts"]
+    if seen > max_attempts:
+        bad.append(f"an item used {seen} attempts in one go, more than the limit of {max_attempts}, and was not dead-lettered")
+    found = reconcile(res.expected, snap, res.t_end, res.cfg, res.sender.queue_states())
+    dup = {f.key: int(f.detail.split()[0]) for f in found if f.kind == "duplicate"}
+    want = {k: len(v) for k, v in log.items() if len(v) > 1}
+    if honors:
+        want = {}
+    if dup != want:
+        bad.append(f"reconciliation reports duplicates {dup}, delivery duplicates were {want}")
+    for f in found:
+        if f.kind not in ("duplicate", "missing") or (f.kind == "missing" and f.queue_state == "no_queue"):
+            bad.append(f"reconciliation finding {f.kind} {f.key} ({f.queue_state})")
     return bad
 
 

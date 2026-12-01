@@ -55,7 +55,7 @@ def validate_recon(cfg, crm, inputs, store_factory, workdir, seeds, primary_seed
         res = run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=seed, name="recon")
         before = {k for k, i in res.sender.items.items() if i.state == "dead"}
         errors = inject(res, cfg, seed)
-        qs = {k: ("dead_rejected" if i.dead_reason.startswith("rejected") else i.state) for k, i in res.sender.items.items() if i.state != "sent"}
+        qs = res.sender.queue_states()
         findings = reconcile(res.expected, res.finance.snapshot(), res.t_end, cfg, qs)
         got = {(f.kind, f.key): f for f in findings}
         want = {(EXPECTED_KIND[e["kind"]], e["key"]): e for e in errors}

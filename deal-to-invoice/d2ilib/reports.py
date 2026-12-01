@@ -106,21 +106,38 @@ def detection_md(cfg, det_outage, det_worker, alerts_all):
 
 
 def chaos_md(matrix, cfg):
-    rows = []
-    for a in matrix:
-        s = a["stats"]
-        rows.append((a["profile"], a["runs"], f"{a['held']} of {a['runs']}", a["violations"], f"{a['created_min']} to {a['created_max']}",
-                     s["timeout_not_created"], s["lost_response"], a["found_by_key"], s["duplicate_delivered"], s["rejected"], s["unavailable"], s["slow_calls"]))
-    st = {k: sum(a["states"][k] for a in matrix) for k in ("invoiced", "fix_queue", "send_queue", "dead_letter")}
-    return "\n".join([
-        "# Chaos runs", "", NOTE, "",
-        f"The whole pipeline under each fault alone and under all six together, at the stress rates in `config.yaml`, with seeds {cfg['chaos']['seeds']}. "
-        "Invariants: every deal is in one named place and each ready deal has every invoice once in finance or the missing ones in a named queue; "
-        "no invoice appears twice; for invoiced deals the totals in finance equal the CRM side.", "",
-        table(["Fault", "Runs", "Invariants held", "Violations", "Invoices created (min to max)", "Timeouts, not created", "Lost responses", "Recovered by key lookup",
-               "Duplicate deliveries", "Rejected", "Calls refused (outage)", "Calls in slow period"], rows),
-        "", "Final deal states summed over all runs: " + ", ".join(f"{k} {v}" for k, v in st.items()) + ".", "",
-        "Dead-letter deals are the ones finance rejected. They wait for a person and are not redriven. Every fault in a row fired at least once in every run of that row.", ""])
+    def rows_for(m):
+        rows = []
+        for a in m:
+            s = a["stats"]
+            rows.append((a["profile"], a["runs"], f"{a['held']} of {a['runs']}", a["violations"], f"{a['created_min']} to {a['created_max']}",
+                         s["timeout_not_created"], s["lost_response"], a["found_by_key"], s["duplicate_delivered"], a["sender_dups"], a["delivery_extras"], a["recon_dups"],
+                         s["rejected"], s["unavailable"], s["slow_calls"], a["dead_lettered"]))
+        return rows
+    heads = ["Fault", "Runs", "Invariants held", "Violations", "Invoices created (min to max)", "Timeouts, not created", "Lost responses", "Recovered by key lookup",
+             "Duplicate deliveries", "Extra invoices the sender caused", "Extra invoices from duplicate delivery", "Extra invoices reconciliation reported",
+             "Rejected", "Calls refused (outage)", "Calls in slow period", "Times an item was dead-lettered"]
+    out = ["# Chaos runs", "", NOTE, "",
+           f"The whole pipeline under each fault alone and under all six together, at the stress rates in `config.yaml`, with seeds {cfg['chaos']['seeds']}, "
+           "twice: once against a finance stand-in that honors idempotency keys and once against one that ignores them.", ""]
+    for key, title, text in (
+            ("honors", "Finance honors idempotency keys",
+             "Invariants: every deal is in one named place; every invoiced deal has each key once in finance; no key appears twice; for invoiced deals finance equals "
+             "the schedule built from the quote; no item sits pending after it used its attempts (it must be dead-lettered); reconciliation reports only missing invoices "
+             "that sit in a named queue. Part of what holds here is the stand-in's own key handling, not the sender."),
+            ("ignores", "Finance ignores idempotency keys",
+             "Invariants: the sender created no key twice (so a lost response never makes a duplicate); every extra invoice came from a duplicate delivery, which no sender can "
+             "prevent; the extras are exactly what reconciliation reports as duplicates; finance equals the schedule built from the quote on the first invoice per key; "
+             "no item sits pending after it used its attempts; reconciliation reports only duplicates and missing invoices that sit in a named queue.")):
+        m = matrix[key]
+        st = {k: sum(a["states"][k] for a in m) for k in ("invoiced", "fix_queue", "send_queue", "dead_letter")}
+        out += [f"## {title}", "", text, "", table(heads, rows_for(m)), "",
+                "Final deal states summed over all runs: " + ", ".join(f"{k} {v}" for k, v in st.items()) + ".", ""]
+    out += ["Dead-letter deals are the ones finance rejected. They wait for a person and are not redriven. Every fault in a row fired at least once in every run of that row.", "",
+            "Mutation tests keep the suite honest (`tests/test_chaos.py`): with the sender's lookup after an ambiguous result removed, the suite fails when finance ignores keys "
+            "and still passes when it honors them, because the stand-in then hides the missing lookup. With retries made unlimited so that nothing is dead-lettered, "
+            "the suite fails under both.", ""]
+    return "\n".join(out)
 
 
 def runbook_md(cfg):
