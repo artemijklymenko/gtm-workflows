@@ -87,3 +87,10 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - The README says the scoring step shows no gain over alerting on everything that clears suppression. `DESIGN.md` section 8 and the README now recommend the scoring threshold as the step to cut, with stacking going with it. Not the cap (it binds on 9 rep-days) and not suppression (it does most of the work). Limit stated: the generator ties planted signals to deals by type only, so fit, freshness and stacking cannot show a gain in this data. A recommendation for the owner. No config value changed.
 - Tests: 2 more (the comparison counts by hand; the two groups cover every account-day that cleared suppression exactly once).
 
+## 16. Review fix 3: noise blocks the useful signals
+- Review finding: the highest-weighted type is the noise type, and its alerts block the planted signals through the 14-day recently-alerted window.
+- Before: `VALIDATION.md` followed only first reports of tied signals through the stages (421 of them, 152 alerted) and did not say what blocked the rest.
+- After: `VALIDATION.md` section 6 has "What happened to the planted signals" (`validation.planted_fate`), covering all 465 tied signals that reached the pipeline, second reports included. 154 became alerts (33.1%). 126 fell below the threshold, 89 were suppressed as recently alerted, 23 went to the ambiguous queue, 36 and 3 were removed as duplicates, 15 were too old, 11 do-not-contact, 8 on an open deal. Of the 89 blocked, 56 sat behind an earlier `web_visit` alert, and none of those 56 earlier alerts was tied to a deal.
+- The README weak-spot text carries one sentence with these numbers. No rule or weight changed.
+- Tests: 1 more (every tied signal is counted once; every block has an earlier alert).
+

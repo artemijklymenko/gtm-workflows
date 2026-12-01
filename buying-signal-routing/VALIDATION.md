@@ -138,6 +138,35 @@ Only first reports of tied signals. The last two columns are signals that cleare
 
 Of 421 tied first reports, 152 ended as an alert (36.1%). 21 were not auto-matched to the right account, and 122 more were removed by dedupe or suppression. Suppression removes a signal when the account already has an open deal, is a customer or is do-not-contact on the arrival date, which is the rule working as designed.
 
+### What happened to the planted signals
+
+Every signal that the generator tied to a real deal, second reports included, and where it ended. A signal on the wrong account is counted where it ended.
+
+| Where it ended | Tied signals | Share |
+|---|---|---|
+| matching: ambiguous | 23 | 4.9% |
+| dedupe: duplicate_cross_source | 36 | 7.7% |
+| dedupe: duplicate_same_feed | 3 | 0.6% |
+| suppression: do_not_contact | 11 | 2.4% |
+| suppression: open_deal | 8 | 1.7% |
+| suppression: too_old | 15 | 3.2% |
+| suppression: recently_alerted | 89 | 19.1% |
+| scoring: below_threshold | 126 | 27.1% |
+| alert | 154 | 33.1% |
+| all tied signals | 465 | 100.0% |
+
+Suppressed as recently alerted: 89 of 465. The earlier alert on the same account that blocked each of them, by type, and how many of those earlier alerts were not themselves tied to a deal:
+
+| Type of the earlier alert | Tied signals blocked | Earlier alert not tied |
+|---|---|---|
+| web_visit | 56 | 56 |
+| new_hire | 17 | 6 |
+| job_advert | 13 | 6 |
+| partner_post | 2 | 2 |
+| company_news | 1 | 1 |
+
+The highest-weighted type is `web_visit` (45 points) and it is the noise type. An earlier `web_visit` alert blocked 56 of the 89 tied signals suppressed as recently alerted, and 56 of those earlier alerts were not tied to any deal. The noise type displaces signals that matter. 126 more tied signals fell below the threshold and 23 went to the ambiguous queue. 154 of 465 became alerts.
+
 ## 7. No-look-ahead mutation test
 
 Everything dated after the cut-off is changed (deals, closes, customers, accounts, do-not-contact dates, leave periods, later signals). Decisions and alert text dated on or before the cut-off are compared one by one. The three leaky lines make a rule read the future on purpose. They must fail.

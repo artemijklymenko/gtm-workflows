@@ -234,6 +234,44 @@ def tied_split(R, T):
     return rows
 
 
+def planted_fate(R, T):
+    """Where every tied signal ended: one line per final place, and who blocked the ones suppressed as recently alerted.
+
+    Tied rows are all planted rows tied to a real deal, second reports included, malformed rows excluded (they never reach the
+    pipeline as signals). A blocker is the latest alert on the same account, in arrival order, before the blocked signal."""
+    dec = {d["row"]: d for d in R["result"]["decisions"]}
+    alerts = defaultdict(list)
+    for a in sorted(R["result"]["alerts"], key=lambda a: (a["arrived_at"], a["row"])):
+        alerts[a["account_id"]].append(a)
+    fate, blockers = Counter(), Counter()
+    for n, t in T.items():
+        if t["planted_kind"] != "tied" or t["malformed_reason"]:
+            continue
+        d = dec[n]
+        if d["final_stage"] in ("matching", "suppression", "dedupe"):
+            key = f"{d['final_stage']}: {d['reason']}"
+        elif d["final_stage"] == "scoring":
+            key = "scoring: below_threshold"
+        elif d["final_stage"] == "alert":
+            key = "alert"
+        else:
+            key = f"{d['final_stage']}: {d['reason']}"
+        fate[key] += 1
+        if d["reason"] == "recently_alerted":
+            prior = [a for a in alerts[d["account_id"]] if (fmt(a["arrived_at"]), a["row"]) <= (d["arrived_at"], n)]
+            b = prior[-1] if prior else None
+            if b is None:
+                blockers["no earlier alert found"] += 1
+            else:
+                tied_b = T[b["row"]]["planted_kind"] == "tied" and b["account_id"] == T[b["row"]]["true_account_id"]
+                blockers[(b["type"], tied_b)] += 1
+    return fate, blockers
+
+
+def fmt(ts):
+    return ts.isoformat(timespec="seconds")
+
+
 def lookahead_section(R):
     cfg, ctx, raw = R["cfg"], R["ctx"], R["raw"]
     cuts = [datetime(2026, 3, 15).date(), datetime(2026, 6, 30).date(), datetime(2026, 9, 15).date()]
@@ -371,6 +409,27 @@ def build(R, answer_dir, gcfg):
             "Only first reports of tied signals. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.", "",
             table(["Type", "Tied signals", "Auto-matched, right account", "Survived dedupe", "Survived suppression", "Alerted", "Tied: opened a deal", "Not tied: opened a deal"], rows), "",
             f"Of {num(tt)} tied first reports, {num(ta)} ended as an alert ({pct(ta / tt)}). {num(tt - tm)} were not auto-matched to the right account, and {num(tm - ts)} more were removed by dedupe or suppression. Suppression removes a signal when the account already has an open deal, is a customer or is do-not-contact on the arrival date, which is the rule working as designed.", ""]
+    fate, blockers = planted_fate(R, T)
+    n_tied = sum(fate.values())
+    order = ["matching: ambiguous", "matching: no_account", "dedupe: duplicate_cross_source", "dedupe: duplicate_same_feed", "suppression: do_not_contact",
+             "suppression: existing_customer", "suppression: open_deal", "suppression: too_old", "suppression: recently_alerted", "scoring: below_threshold", "alert"]
+    rows = [[k, fate[k], pct(fate[k] / n_tied)] for k in order if fate[k]] + [[k, v, pct(v / n_tied)] for k, v in sorted(fate.items()) if k not in order]
+    rows.append(["all tied signals", n_tied, "100.0%"])
+    behind = {}
+    for k, v in blockers.items():
+        typ = k[0] if isinstance(k, tuple) else k
+        behind.setdefault(typ, [0, 0])
+        behind[typ][0] += v
+        if isinstance(k, tuple) and not k[1]:
+            behind[typ][1] += v
+    top = max(cfg["scoring"]["type_points"], key=cfg["scoring"]["type_points"].get)
+    blocked = fate["suppression: recently_alerted"]
+    out += ["### What happened to the planted signals", "",
+            "Every signal that the generator tied to a real deal, second reports included, and where it ended. A signal on the wrong account is counted where it ended.", "",
+            table(["Where it ended", "Tied signals", "Share"], rows), "",
+            f"Suppressed as recently alerted: {num(blocked)} of {num(n_tied)}. The earlier alert on the same account that blocked each of them, by type, and how many of those earlier alerts were not themselves tied to a deal:", "",
+            table(["Type of the earlier alert", "Tied signals blocked", "Earlier alert not tied"], [[k, v[0], v[1]] for k, v in sorted(behind.items(), key=lambda kv: -kv[1][0])]), "",
+            f"The highest-weighted type is `{top}` ({cfg['scoring']['type_points'][top]} points) and it is the noise type. An earlier `{top}` alert blocked {num(behind.get(top, [0, 0])[0])} of the {num(blocked)} tied signals suppressed as recently alerted, and {num(behind.get(top, [0, 0])[1])} of those earlier alerts were not tied to any deal. The noise type displaces signals that matter. {num(fate['scoring: below_threshold'])} more tied signals fell below the threshold and {num(fate['matching: ambiguous'])} went to the ambiguous queue. {num(fate['alert'])} of {num(n_tied)} became alerts.", ""]
     # 7 look-ahead
     out += ["## 7. No-look-ahead mutation test", "",
             "Everything dated after the cut-off is changed (deals, closes, customers, accounts, do-not-contact dates, leave periods, later signals). Decisions and alert text dated on or before the cut-off are compared one by one. The three leaky lines make a rule read the future on purpose. They must fail.", "",

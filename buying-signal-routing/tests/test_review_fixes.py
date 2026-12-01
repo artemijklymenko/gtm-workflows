@@ -52,3 +52,14 @@ def test_the_two_groups_partition_the_cleared_account_days(review_R):
     cleared = {(a, d) for a, d, _ in review_R["backtest"]["eligible_units"]}
     assert v["groups"]["alerted"]["units"] + v["groups"]["cleared, not alerted"]["units"] == len(cleared)
     assert v["groups"]["alerted"]["units"] == review_R["backtest"]["alerts"]["all"]["units"]
+
+
+# ---- fix 3: what happened to the planted signals
+
+def test_every_tied_signal_is_counted_once_and_every_block_has_a_blocker(review_R):
+    T = review_R["T"]
+    fate, blockers = validation.planted_fate(review_R, T)
+    tied = [t for t in T.values() if t["planted_kind"] == "tied" and not t["malformed_reason"]]
+    assert sum(fate.values()) == len(tied)
+    assert sum(blockers.values()) == fate["suppression: recently_alerted"]
+    assert "no earlier alert found" not in blockers
