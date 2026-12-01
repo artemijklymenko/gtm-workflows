@@ -6,9 +6,12 @@ It is a reference build for review. It is not a finished CRM integration, and it
 
 ## Status
 
-- Done: the written policy, a Python reference engine, and the test suite (199 tests).
-- Done, offline only: HubSpot field definitions (56 properties) generated from the policy and checked in a small simulator.
-- Not done: the live HubSpot build. No fields, test quotes or approval workflow have been created in HubSpot. The first CRM run failed before it reached HubSpot (see "What breaks").
+- Done: the written policy, a Python reference engine, and the test suite (273 tests).
+- Done: HubSpot field definitions (56 properties) generated from the policy and checked in a small simulator. The formula grammar was corrected after probing the live developer test account (see CHANGELOG D1 to D4).
+- Done in HubSpot (developer test account): all 56 properties exist. The 10 rollups were created by hand in the UI and are confirmed by the API (name, type, group). 46 properties were created through the API; re-running `create_properties` changes nothing.
+- Done in HubSpot: 44 seeded test quotes with 85 line items (`hubspot/seed_cases.yaml`). The compare step read all 44 back: 44 of 44 matched the Python engine and the simulator, 1,325 of 1,325 values (`hubspot/results/COMPARE.md`). The 10 rollups returned the expected sum, max or min on every quote (`hubspot/results/ROLLUP_CHECK.md`). An exact-half rounding case (10.005 percent) came back as 10.01, the same as the engine.
+- Limits of that result: HubSpot refuses a negative line item price, so the 4 credit cases (examples 05 and 09, a credit-only quote, a one-time credit) could not be seeded and are not tested live. Two rollups (`nb_ru_bad_lines`, `nb_ru_one_time_credit_lines`) returned 0 on every seeded quote, so the data cannot show that their source property is right.
+- Not done: the approval workflow in HubSpot. Nothing in HubSpot reads `nb_route_outcome` yet. Leftovers in the test account that cannot be deleted by this build: probe records and four half-made credit quotes (see `hubspot/BUILD_LOG.md`).
 
 Every company, price and policy here is fictional.
 
@@ -30,7 +33,7 @@ flowchart TD
   I --> J
 ```
 
-The approval workflow reads only the one field. A policy change changes the fields, not the workflow. Not built yet in HubSpot (see Status).
+The approval workflow reads only the one field. A policy change changes the fields, not the workflow. The workflow is not built yet in HubSpot (see Status).
 
 ## The policy in brief
 
@@ -70,7 +73,13 @@ Each item below is real. The change log has the details and the test numbers: [C
 - A negative one-time line hid a discount. One-time lines were ignored, so a 40,000 quote with a one-time credit of 8,000 auto-approved with "discount 0%". Caught by the review. Changed: such a quote now goes to deal desk. This is a rule change that needs the owner's confirmation.
 - A test filter, not a formula, caused the first simulator mismatch. In the first full run of the generated formulas against the engine, 1 quote differed. In Python, `1 == True`, so the test let an integer through as a checkbox value. Fixed in the test.
 - A deliberate bug that a thin sample missed. Changing `<= 10` to `< 10` in the generated discount formula was not caught by the sampled grid slice but was caught by the edge test, so both tests stay.
-- The first CRM run failed on a missing dependency, then on a missing secret. Run 1 stopped with `ModuleNotFoundError: No module named 'requests'`, because the requirements file did not list it. After that was fixed, run 2 stopped with `HUBSPOT_TOKEN is not set`: the repository secret was missing or not visible, so no HubSpot call was made. All HubSpot work stopped there, by design. Details in [hubspot/BUILD_LOG.md](hubspot/BUILD_LOG.md).
+- The first CRM runs failed on a missing dependency, then on a missing secret. Run 1 stopped with `ModuleNotFoundError: No module named 'requests'`. Run 2 stopped with `HUBSPOT_TOKEN is not set`. After the secret was added, ping succeeded. Details in [hubspot/BUILD_LOG.md](hubspot/BUILD_LOG.md).
+- The result files of the first live run were never committed. The commit-back step passed three folder names to `git add`, two of which did not exist yet, so git added nothing and the `|| true` hid it. Changed: each folder is added only if it exists.
+- A blank input did not behave as designed. The design assumed a blank in a condition counts as false, so the else branch runs. The live account returned blank for the whole `if`. In the simulator, 31 of 63,954 grid quotes then gave a wrong answer, including a blank line kind that approved a quote the engine sends to deal desk. Changed: every comparison sits behind an `is_present` check (CHANGELOG D2).
+- The API refused the first formulas. `else ... endif` gave a `ParserException` (D1). A bare reference to a text calculation gave `String is not compatible with input type: BigDecimal` (D3). `is_present(x)` on a select or checkbox was false even when set (D2). Each was found in a live run, fixed in the generator and pinned by a test.
+- Rollups cannot be created through the API: `Invalid input JSON ... Enum type must be one of: [calculation_equation, checkbox, ...]`. They were created in the HubSpot UI. The API shows their type and group but not their aggregation or source property, so the sources were proven by values (`hubspot/results/ROLLUP_CHECK.md`).
+- HubSpot refuses a negative line item price. The first seed run failed 4 cases with `Price: '-15000' was not valid (must not be negative)`. A probe showed that updating a line to a negative price fails the same way. The credit cases cannot be seeded, so the credit rules are covered by the engine and the simulator only. A policy question follows for the owner: credits cannot be entered as a negative price in HubSpot at all.
+- A check that looks complete was not. The first compare passed 43 of 43 but read only five quote values, so 8 of 10 rollups were checked only through their effect on the approver. A separate read-only check of all 10 rollups was added. It also showed that two rollups cannot be told from a wrong source with the seeded data.
 
 ## What was cut and why
 
@@ -93,15 +102,16 @@ The open decisions are listed in [DESIGN.md](DESIGN.md) section 7.
 
 ## How it is tested
 
-199 tests pass. They run on every push in GitHub Actions.
+273 tests pass. They run on every push in GitHub Actions.
 
 - Scenario tests (83): hand-written quotes for each outcome, each pre-check and each kind of bad input, plus the nine example files.
-- Boundary tests (77): every band edge and threshold, exactly at it, just below and just above, with answers typed in by hand.
+- Boundary tests (77): every band edge and threshold, exactly at it, just below and just above, with the expected answers written out as literal values.
 - Reason tests (17): exact text for each kind of reason, and the label each reason must carry.
-- Generated grid (9 tests, plus a full run by script): 65,772 quotes (1,137 auto-approved, 30,131 approval required, 11,251 fix and resubmit, 23,253 deal desk). Each goes through the engine and through a second implementation, the oracle, and the answers are compared. The oracle shares no code with the engine, does not read the YAML, and has every policy number typed in. Result: 0 mismatches. In 65,772 quotes no quote hit the engine's internal error path.
-- HubSpot formulas (13 tests): the generated formulas, run in an offline simulator, give the same outcome as the engine.
+- Generated grid (9 tests, plus a full run by script): 65,772 quotes (1,137 auto-approved, 30,131 approval required, 11,251 fix and resubmit, 23,253 deal desk). Each goes through the engine and through a second implementation, the oracle, and the answers are compared. The oracle shares no code with the engine, does not read the YAML, and has every policy number written in as a literal. Result: 0 mismatches. In 65,772 quotes no quote hit the engine's internal error path.
+- HubSpot formulas (20 tests): the generated formulas, run in an offline simulator that follows the blank and grammar rules read from HubSpot, give the same outcome as the engine. They include one-blank-field variants of every example quote and checks on the grammar the API accepted.
+- HubSpot build steps (67 tests): the seed, compare and rollup-check steps and the seed case list, run against a fake HubSpot client. No test calls HubSpot.
 
-Limit of the grid check: the engine and the oracle were written from the same reading of the policy. If both misread it the same way, they agree and are both wrong. The hand-written boundary tests are the protection against a shared misreading. The simulator proves the formula logic, not that HubSpot accepts the syntax or rounds the same way.
+Limit of the grid check: the engine and the oracle were written from the same reading of the policy. If both misread it the same way, they agree and are both wrong. The hand-written boundary tests are the protection against a shared misreading. The simulator proves the formula logic. HubSpot accepted all 56 generated properties and matched the engine on 44 seeded quotes (see Status). The 4 credit cases were not tested there. One exact-half rounding case matched; that is one case.
 
 Deliberate-breakage checks, to show the tests can fail:
 

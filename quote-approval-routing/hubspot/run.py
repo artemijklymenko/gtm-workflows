@@ -14,6 +14,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))     # so the compare step can import the routing engine
 
 from client import Abort, EXIT_API_ERROR, HubSpotError, connect  # noqa: E402
 

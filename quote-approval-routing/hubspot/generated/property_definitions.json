@@ -131,7 +131,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if string(nb_line_kind) = 'recurring' then 1 else 0 endif",
+      "calculationFormula": "if is_present(string(nb_line_kind)) and string(nb_line_kind) = 'recurring' then 1 else 0",
       "description": ""
     },
     {
@@ -142,7 +142,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(price) and price < 0 then 1 else 0 endif",
+      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(price) and price < 0 then 1 else 0",
       "description": "A recurring line with a negative unit price"
     },
     {
@@ -153,7 +153,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if string(nb_line_kind) = 'one_time' and is_present(price) and price < 0 then 1 else 0 endif",
+      "calculationFormula": "if is_present(string(nb_line_kind)) and string(nb_line_kind) = 'one_time' and is_present(price) and price < 0 then 1 else 0",
       "description": "A one-time line with a negative unit price. The quote goes to deal desk"
     },
     {
@@ -164,7 +164,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if string(recurringbillingfrequency) = 'monthly' then 12 elseif string(recurringbillingfrequency) = 'quarterly' then 4 elseif string(recurringbillingfrequency) = 'annually' then 1 else 0 endif",
+      "calculationFormula": "if not is_present(string(recurringbillingfrequency)) then 0 elseif string(recurringbillingfrequency) = 'monthly' then 12 elseif string(recurringbillingfrequency) = 'quarterly' then 4 elseif string(recurringbillingfrequency) = 'annually' then 1 else 0",
       "description": "0 means the billing frequency is not one the policy knows"
     },
     {
@@ -175,7 +175,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if is_present(hs_discount_percentage) then hs_discount_percentage else 0 endif",
+      "calculationFormula": "if is_present(hs_discount_percentage) then hs_discount_percentage else 0",
       "description": ""
     },
     {
@@ -186,7 +186,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if not (string(nb_line_kind) = 'recurring' or string(nb_line_kind) = 'one_time') then 1 elseif nb_line_is_recurring = 1 and (not is_present(price) or not is_present(quantity) or quantity <= 0 or quantity > 1000000 or (price > 10000000 or 0 - price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price < 0) or (is_present(hs_discount_percentage) and (hs_discount_percentage < 0 or hs_discount_percentage > 100)) or nb_line_billings_per_year = 0 or (is_present(nb_term_months) and (nb_term_months < 1 or round_down(nb_term_months, 0) != nb_term_months))) then 1 else 0 endif",
+      "calculationFormula": "if not (is_present(string(nb_line_kind)) and (string(nb_line_kind) = 'recurring' or string(nb_line_kind) = 'one_time')) then 1 elseif nb_line_is_recurring = 1 and (not is_present(price) or not is_present(quantity) or quantity <= 0 or quantity > 1000000 or (price > 10000000 or 0 - price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price > 10000000) or (is_present(nb_list_unit_price) and nb_list_unit_price < 0) or (is_present(hs_discount_percentage) and (hs_discount_percentage < 0 or hs_discount_percentage > 100)) or nb_line_billings_per_year = 0 or (is_present(nb_term_months) and (nb_term_months < 1 or round_down(nb_term_months, 0) != nb_term_months))) then 1 else 0",
       "description": "1 when a value cannot be worked with. The quote goes to deal desk"
     },
     {
@@ -197,7 +197,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and not is_present(nb_term_months) then 1 else 0 endif",
+      "calculationFormula": "if nb_line_is_recurring = 1 and not is_present(nb_term_months) then 1 else 0",
       "description": ""
     },
     {
@@ -208,7 +208,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and nb_line_is_credit = 0 and (not is_present(nb_list_unit_price) or nb_list_unit_price = 0) then 1 else 0 endif",
+      "calculationFormula": "if nb_line_is_recurring = 1 and nb_line_is_credit = 0 and (not is_present(nb_list_unit_price) or nb_list_unit_price = 0) then 1 else 0",
       "description": ""
     },
     {
@@ -219,7 +219,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and not bool(nb_auto_renew) then 1 else 0 endif",
+      "calculationFormula": "if nb_line_is_recurring = 1 and not (is_present(bool(nb_auto_renew)) and bool(nb_auto_renew)) then 1 else 0",
       "description": ""
     },
     {
@@ -230,7 +230,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(nb_term_months) then nb_term_months else 0 endif",
+      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(nb_term_months) then nb_term_months else 0",
       "description": ""
     },
     {
@@ -241,7 +241,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(nb_term_months) then nb_term_months else 1000000 endif",
+      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(nb_term_months) then nb_term_months else 1000000",
       "description": ""
     },
     {
@@ -252,7 +252,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and nb_line_is_credit = 0 and is_present(nb_list_unit_price) and is_present(quantity) then nb_list_unit_price * quantity * nb_line_billings_per_year else 0 endif",
+      "calculationFormula": "if nb_line_is_recurring = 1 and nb_line_is_credit = 0 and is_present(nb_list_unit_price) and is_present(quantity) then nb_list_unit_price * quantity * nb_line_billings_per_year else 0",
       "description": "List price x quantity x billings per year. Credits add nothing"
     },
     {
@@ -263,7 +263,7 @@
       "objectType": "line_items",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(price) and is_present(quantity) then if nb_line_is_credit = 1 then price * quantity * nb_line_billings_per_year else price * quantity * nb_line_billings_per_year * (1 - nb_line_discount_used / 100) endif else 0 endif",
+      "calculationFormula": "if nb_line_is_recurring = 1 and is_present(price) and is_present(quantity) then (if nb_line_is_credit = 1 then price * quantity * nb_line_billings_per_year else price * quantity * nb_line_billings_per_year * (1 - nb_line_discount_used / 100)) else 0",
       "description": "Unit price x quantity x billings per year, less the line discount. A credit's own discount is ignored"
     },
     {
@@ -424,8 +424,8 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "round_nearest(nb_ru_annual_list, 2)",
-      "description": "Rounded before any comparison"
+      "calculationFormula": "round_nearest((if is_present(nb_ru_annual_list) then nb_ru_annual_list else 0), 2)",
+      "description": "Rounded before any comparison. A blank rollup counts as 0 here; nb_dd_unreadable still catches it"
     },
     {
       "name": "nb_annual_net",
@@ -435,7 +435,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "round_nearest(nb_ru_annual_net, 2)",
+      "calculationFormula": "round_nearest((if is_present(nb_ru_annual_net) then nb_ru_annual_net else 0), 2)",
       "description": ""
     },
     {
@@ -446,7 +446,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_annual_list > 0 then round_nearest((nb_annual_list - nb_annual_net) / nb_annual_list * 100, 2) else 0 endif",
+      "calculationFormula": "if nb_annual_list > 0 then round_nearest((nb_annual_list - nb_annual_net) / nb_annual_list * 100, 2) else 0",
       "description": "Calculated from the rounded totals, then rounded"
     },
     {
@@ -457,7 +457,7 @@
       "objectType": "quotes",
       "type": "string",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_annual_list <= 20000 then if nb_effective_discount_pct <= 10 then 'none' elseif nb_effective_discount_pct <= 20 then 'sales_manager' elseif nb_effective_discount_pct <= 30 then 'vp_sales' else 'finance' endif elseif nb_annual_list <= 75000 then if nb_effective_discount_pct <= 10 then 'none' elseif nb_effective_discount_pct <= 25 then 'sales_manager' elseif nb_effective_discount_pct <= 35 then 'vp_sales' else 'finance' endif else if nb_effective_discount_pct <= 5 then 'none' elseif nb_effective_discount_pct <= 15 then 'sales_manager' elseif nb_effective_discount_pct <= 30 then 'vp_sales' else 'finance' endif endif",
+      "calculationFormula": "if nb_annual_list <= 20000 then (if nb_effective_discount_pct <= 10 then 'none' elseif nb_effective_discount_pct <= 20 then 'sales_manager' elseif nb_effective_discount_pct <= 30 then 'vp_sales' else 'finance') elseif nb_annual_list <= 75000 then (if nb_effective_discount_pct <= 10 then 'none' elseif nb_effective_discount_pct <= 25 then 'sales_manager' elseif nb_effective_discount_pct <= 35 then 'vp_sales' else 'finance') else (if nb_effective_discount_pct <= 5 then 'none' elseif nb_effective_discount_pct <= 15 then 'sales_manager' elseif nb_effective_discount_pct <= 30 then 'vp_sales' else 'finance')",
       "description": ""
     },
     {
@@ -468,7 +468,7 @@
       "objectType": "quotes",
       "type": "string",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_term_max >= 1 and nb_ru_term_max <= 1 and nb_ru_no_autorenew_lines = 0 then 'sales_manager' elseif nb_ru_term_max >= 2 and nb_ru_term_max <= 11 then 'vp_sales' elseif nb_ru_term_max >= 12 and nb_ru_term_max <= 12 then 'none' elseif nb_ru_term_max >= 13 and nb_ru_term_max <= 23 then 'vp_sales' elseif nb_ru_term_max >= 24 and nb_ru_term_max <= 24 then 'none' elseif nb_ru_term_max >= 25 and nb_ru_term_max <= 35 then 'vp_sales' elseif nb_ru_term_max >= 36 and nb_ru_term_max <= 36 then 'vp_sales' elseif nb_ru_term_max >= 37 then 'finance' else 'uncovered' endif",
+      "calculationFormula": "if (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 1 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 1 and (if is_present(nb_ru_no_autorenew_lines) then nb_ru_no_autorenew_lines else 0) = 0 then 'sales_manager' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 2 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 11 then 'vp_sales' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 12 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 12 then 'none' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 13 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 23 then 'vp_sales' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 24 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 24 then 'none' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 25 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 35 then 'vp_sales' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 36 and (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) <= 36 then 'vp_sales' elseif (if is_present(nb_ru_term_max) then nb_ru_term_max else 0) >= 37 then 'finance' else 'uncovered'",
       "description": ""
     },
     {
@@ -479,7 +479,7 @@
       "objectType": "quotes",
       "type": "string",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if is_present(nb_payment_terms_days) then if nb_payment_terms_days <= 30 then 'none' elseif nb_payment_terms_days <= 60 then 'finance' else 'too_long' endif else 'missing' endif",
+      "calculationFormula": "if is_present(nb_payment_terms_days) then (if nb_payment_terms_days <= 30 then 'none' elseif nb_payment_terms_days <= 60 then 'finance' else 'too_long') else 'missing'",
       "description": ""
     },
     {
@@ -490,7 +490,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_rule_discount = 'none' then 0 elseif nb_rule_discount = 'sales_manager' then 1 elseif nb_rule_discount = 'vp_sales' then 2 elseif nb_rule_discount = 'finance' then 3 else 3 endif",
+      "calculationFormula": "if string(nb_rule_discount) = 'none' then 0 elseif string(nb_rule_discount) = 'sales_manager' then 1 elseif string(nb_rule_discount) = 'vp_sales' then 2 elseif string(nb_rule_discount) = 'finance' then 3 else 3",
       "description": ""
     },
     {
@@ -501,7 +501,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_rule_term = 'none' then 0 elseif nb_rule_term = 'sales_manager' then 1 elseif nb_rule_term = 'vp_sales' then 2 elseif nb_rule_term = 'finance' then 3 else 3 endif",
+      "calculationFormula": "if string(nb_rule_term) = 'none' then 0 elseif string(nb_rule_term) = 'sales_manager' then 1 elseif string(nb_rule_term) = 'vp_sales' then 2 elseif string(nb_rule_term) = 'finance' then 3 else 3",
       "description": ""
     },
     {
@@ -512,7 +512,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_rule_payment_terms = 'none' then 0 elseif nb_rule_payment_terms = 'sales_manager' then 1 elseif nb_rule_payment_terms = 'vp_sales' then 2 elseif nb_rule_payment_terms = 'finance' then 3 else 3 endif",
+      "calculationFormula": "if string(nb_rule_payment_terms) = 'none' then 0 elseif string(nb_rule_payment_terms) = 'sales_manager' then 1 elseif string(nb_rule_payment_terms) = 'vp_sales' then 2 elseif string(nb_rule_payment_terms) = 'finance' then 3 else 3",
       "description": ""
     },
     {
@@ -534,7 +534,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if is_present(nb_payment_terms_days) then 0 else 1 endif",
+      "calculationFormula": "if is_present(nb_payment_terms_days) then 0 else 1",
       "description": ""
     },
     {
@@ -545,7 +545,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_missing_term_lines > 0 then 1 else 0 endif",
+      "calculationFormula": "if is_present(nb_ru_missing_term_lines) and nb_ru_missing_term_lines > 0 then 1 else 0",
       "description": ""
     },
     {
@@ -556,7 +556,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if is_present(nb_quote_discount_pct) and nb_quote_discount_pct > 0 then 1 else 0 endif",
+      "calculationFormula": "if is_present(nb_quote_discount_pct) and nb_quote_discount_pct > 0 then 1 else 0",
       "description": ""
     },
     {
@@ -578,7 +578,7 @@
       "objectType": "quotes",
       "type": "string",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 0 then 'Add payment terms to the quote (for example Net 30).' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 0 then 'Add a contract term to every recurring line.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 0 then 'Add payment terms to the quote (for example Net 30). Add a contract term to every recurring line.' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 1 then 'Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 1 then 'Add payment terms to the quote (for example Net 30). Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 1 then 'Add a contract term to every recurring line. Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 1 then 'Add payment terms to the quote (for example Net 30). Add a contract term to every recurring line. Remove the quote-level discount and put it on the line items.' else '' endif",
+      "calculationFormula": "if nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 0 then 'Add payment terms to the quote (for example Net 30).' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 0 then 'Add a contract term to every recurring line.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 0 then 'Add payment terms to the quote (for example Net 30). Add a contract term to every recurring line.' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 1 then 'Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 0 and nb_fix_quote_discount = 1 then 'Add payment terms to the quote (for example Net 30). Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 0 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 1 then 'Add a contract term to every recurring line. Remove the quote-level discount and put it on the line items.' elseif nb_fix_no_payment_terms = 1 and nb_fix_missing_term = 1 and nb_fix_quote_discount = 1 then 'Add payment terms to the quote (for example Net 30). Add a contract term to every recurring line. Remove the quote-level discount and put it on the line items.' else ''",
       "description": ""
     },
     {
@@ -589,7 +589,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if string(hs_currency) = 'EUR' then 0 else 1 endif",
+      "calculationFormula": "if is_present(string(hs_currency)) and string(hs_currency) = 'EUR' then 0 else 1",
       "description": ""
     },
     {
@@ -600,7 +600,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_recurring_lines > 0 then 0 else 1 endif",
+      "calculationFormula": "if is_present(nb_ru_recurring_lines) and nb_ru_recurring_lines > 0 then 0 else 1",
       "description": ""
     },
     {
@@ -611,7 +611,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_term_max = nb_ru_term_min then 0 else 1 endif",
+      "calculationFormula": "if is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and nb_ru_term_max = nb_ru_term_min then 0 else 1",
       "description": ""
     },
     {
@@ -622,7 +622,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_no_list_price_lines > 0 then 1 else 0 endif",
+      "calculationFormula": "if is_present(nb_ru_no_list_price_lines) and nb_ru_no_list_price_lines > 0 then 1 else 0",
       "description": ""
     },
     {
@@ -633,7 +633,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_ru_one_time_credit_lines > 0 then 1 else 0 endif",
+      "calculationFormula": "if is_present(nb_ru_one_time_credit_lines) and nb_ru_one_time_credit_lines > 0 then 1 else 0",
       "description": ""
     },
     {
@@ -644,7 +644,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if is_present(nb_payment_terms_days) and nb_payment_terms_days > 60 then 1 else 0 endif",
+      "calculationFormula": "if is_present(nb_payment_terms_days) and nb_payment_terms_days > 60 then 1 else 0",
       "description": ""
     },
     {
@@ -655,7 +655,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_annual_list > 0 then 0 else 1 endif",
+      "calculationFormula": "if nb_annual_list > 0 then 0 else 1",
       "description": ""
     },
     {
@@ -666,7 +666,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_rule_term = 'uncovered' then 1 else 0 endif",
+      "calculationFormula": "if string(nb_rule_term) = 'uncovered' then 1 else 0",
       "description": ""
     },
     {
@@ -677,7 +677,7 @@
       "objectType": "quotes",
       "type": "number",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if is_present(nb_ru_annual_list) and is_present(nb_ru_annual_net) and is_present(nb_ru_bad_lines) and is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and is_present(nb_ru_no_autorenew_lines) and is_present(nb_ru_no_list_price_lines) and is_present(nb_ru_one_time_credit_lines) and nb_ru_bad_lines = 0 and not (is_present(nb_payment_terms_days) and (nb_payment_terms_days < 0 or round_down(nb_payment_terms_days, 0) != nb_payment_terms_days)) and not (is_present(nb_quote_discount_pct) and nb_quote_discount_pct < 0) then 0 else 1 endif",
+      "calculationFormula": "if is_present(nb_ru_annual_list) and is_present(nb_ru_annual_net) and is_present(nb_ru_bad_lines) and is_present(nb_ru_term_max) and is_present(nb_ru_term_min) and is_present(nb_ru_no_autorenew_lines) and is_present(nb_ru_no_list_price_lines) and is_present(nb_ru_one_time_credit_lines) and is_present(nb_ru_missing_term_lines) and nb_ru_bad_lines = 0 and not (is_present(nb_payment_terms_days) and (nb_payment_terms_days < 0 or round_down(nb_payment_terms_days, 0) != nb_payment_terms_days)) and not (is_present(nb_quote_discount_pct) and nb_quote_discount_pct < 0) then 0 else 1",
       "description": "Safety net: any blank rollup or unreadable value counts"
     },
     {
@@ -699,7 +699,7 @@
       "objectType": "quotes",
       "type": "string",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_fix_total > 0 then 'fix_and_resubmit' elseif nb_dd_total = 0 and is_present(nb_required_rank) then if nb_required_rank = 0 then 'none' elseif nb_required_rank = 1 then 'sales_manager' elseif nb_required_rank = 2 then 'vp_sales' elseif nb_required_rank = 3 then 'finance' else 'deal_desk' endif else 'deal_desk' endif",
+      "calculationFormula": "if nb_fix_total > 0 then 'fix_and_resubmit' elseif nb_dd_total = 0 and is_present(nb_required_rank) then (if nb_required_rank = 0 then 'none' elseif nb_required_rank = 1 then 'sales_manager' elseif nb_required_rank = 2 then 'vp_sales' elseif nb_required_rank = 3 then 'finance' else 'deal_desk') else 'deal_desk'",
       "description": "The one field the approval workflow branches on"
     },
     {
@@ -710,7 +710,7 @@
       "objectType": "quotes",
       "type": "string",
       "fieldType": "calculation_equation",
-      "calculationFormula": "if nb_fix_total > 0 then 'fix_and_resubmit' elseif nb_dd_total = 0 and is_present(nb_required_rank) then if nb_required_rank = 0 then 'auto_approved' else 'approval_required' endif else 'deal_desk' endif",
+      "calculationFormula": "if nb_fix_total > 0 then 'fix_and_resubmit' elseif nb_dd_total = 0 and is_present(nb_required_rank) then (if nb_required_rank = 0 then 'auto_approved' else 'approval_required') else 'deal_desk'",
       "description": ""
     }
   ]

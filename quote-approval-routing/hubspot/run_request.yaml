@@ -1,4 +1,3 @@
 # Steps to run on the next push. One step at a time; see BUILD_LOG.md.
-# Empty on purpose: the HUBSPOT_TOKEN secret is missing (see BUILD_LOG.md), so nothing is requested.
-# To resume: add the secret, then list `ping` here and push.
+# Empty on purpose. The live build is done as far as listed in BUILD_LOG.md.
 steps: []

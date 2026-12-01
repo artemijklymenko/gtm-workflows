@@ -1,0 +1,44 @@
+[
+  {
+    "archived": false,
+    "displayOrder": 0,
+    "label": "Quote information",
+    "name": "quoteinformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 1,
+    "label": "Sender information",
+    "name": "senderinformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 2,
+    "label": "Sender company information",
+    "name": "sendercompanyinformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 3,
+    "label": "Quote Tracking Information",
+    "name": "quotetrackinginformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 4,
+    "label": "Quote reminders information",
+    "name": "quoteremindersinformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 6,
+    "label": "Deal Information",
+    "name": "dealinformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 7,
+    "label": "Nethbrook approval",
+    "name": "nb_approval"
+  }
+]

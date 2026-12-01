@@ -1,0 +1,950 @@
+{
+  "archived": [
+    "quotes.nb_probe_v4_q_c2:204",
+    "quotes.nb_probe_v4_q_c1:204",
+    "quotes.nb_probe_v4_q_s11:204",
+    "quotes.nb_probe_v4_q_in:204",
+    "line_items.nb_probe_v4_li_s16:204",
+    "line_items.nb_probe_v4_li_s15:204",
+    "line_items.nb_probe_v4_li_s12:204",
+    "line_items.nb_probe_v4_li_s10:204",
+    "line_items.nb_probe_v4_li_s9:204",
+    "line_items.nb_probe_v4_li_s8:204",
+    "line_items.nb_probe_v4_li_s7:204",
+    "line_items.nb_probe_v4_li_s6:204",
+    "line_items.nb_probe_v4_li_s5:204",
+    "line_items.nb_probe_v4_li_s4:204",
+    "line_items.nb_probe_v4_li_s3:204",
+    "line_items.nb_probe_v4_li_s2:204",
+    "line_items.nb_probe_v4_li_s1:204",
+    "line_items.nb_probe_v4_li_s11:204",
+    "line_items.nb_probe_v4_li_kind:204",
+    "line_items.nb_probe_v4_li_flag:204",
+    "line_items.nb_probe_v4_li_in2:204",
+    "line_items.nb_probe_v4_li_in:204"
+  ],
+  "created": {
+    "line_items": [
+      "nb_probe_v4_li_in",
+      "nb_probe_v4_li_in2",
+      "nb_probe_v4_li_flag",
+      "nb_probe_v4_li_kind",
+      "nb_probe_v4_li_s11",
+      "nb_probe_v4_li_s1",
+      "nb_probe_v4_li_s2",
+      "nb_probe_v4_li_s3",
+      "nb_probe_v4_li_s4",
+      "nb_probe_v4_li_s5",
+      "nb_probe_v4_li_s6",
+      "nb_probe_v4_li_s7",
+      "nb_probe_v4_li_s8",
+      "nb_probe_v4_li_s9",
+      "nb_probe_v4_li_s10",
+      "nb_probe_v4_li_s12",
+      "nb_probe_v4_li_s15",
+      "nb_probe_v4_li_s16"
+    ],
+    "quotes": [
+      "nb_probe_v4_q_in",
+      "nb_probe_v4_q_s11",
+      "nb_probe_v4_q_c1",
+      "nb_probe_v4_q_c2"
+    ]
+  },
+  "readings": {
+    "line_blank": {
+      "createdate": "2026-12-01T14:11:45.529Z",
+      "hs_lastmodifieddate": "2026-12-01T14:11:45.529Z",
+      "hs_object_id": "519604347103",
+      "nb_probe_v4_li_flag": null,
+      "nb_probe_v4_li_in": null,
+      "nb_probe_v4_li_in2": null,
+      "nb_probe_v4_li_kind": null,
+      "nb_probe_v4_li_s1": null,
+      "nb_probe_v4_li_s10": null,
+      "nb_probe_v4_li_s11": "1",
+      "nb_probe_v4_li_s12": null,
+      "nb_probe_v4_li_s15": null,
+      "nb_probe_v4_li_s16": "0",
+      "nb_probe_v4_li_s2": "9",
+      "nb_probe_v4_li_s3": "0",
+      "nb_probe_v4_li_s4": null,
+      "nb_probe_v4_li_s5": "9",
+      "nb_probe_v4_li_s6": null,
+      "nb_probe_v4_li_s7": "0",
+      "nb_probe_v4_li_s8": null,
+      "nb_probe_v4_li_s9": "0",
+      "recurringbillingfrequency": null
+    },
+    "line_other": {
+      "createdate": "2026-12-01T14:11:46.601Z",
+      "hs_lastmodifieddate": "2026-12-01T14:11:46.601Z",
+      "hs_object_id": "519589426366",
+      "nb_probe_v4_li_flag": "false",
+      "nb_probe_v4_li_in": "3",
+      "nb_probe_v4_li_in2": null,
+      "nb_probe_v4_li_kind": "one_time",
+      "nb_probe_v4_li_s1": "0",
+      "nb_probe_v4_li_s10": null,
+      "nb_probe_v4_li_s11": "0",
+      "nb_probe_v4_li_s12": "1",
+      "nb_probe_v4_li_s15": null,
+      "nb_probe_v4_li_s16": "0",
+      "nb_probe_v4_li_s2": "0",
+      "nb_probe_v4_li_s3": "0",
+      "nb_probe_v4_li_s4": "0",
+      "nb_probe_v4_li_s5": "0",
+      "nb_probe_v4_li_s6": "1",
+      "nb_probe_v4_li_s7": "0",
+      "nb_probe_v4_li_s8": "1",
+      "nb_probe_v4_li_s9": "0",
+      "recurringbillingfrequency": null
+    },
+    "line_set": {
+      "createdate": "2026-12-01T14:11:46.052Z",
+      "hs_lastmodifieddate": "2026-12-01T14:11:46.052Z",
+      "hs_object_id": "519562852560",
+      "nb_probe_v4_li_flag": "true",
+      "nb_probe_v4_li_in": "7",
+      "nb_probe_v4_li_in2": "9",
+      "nb_probe_v4_li_kind": "recurring",
+      "nb_probe_v4_li_s1": "1",
+      "nb_probe_v4_li_s10": "1",
+      "nb_probe_v4_li_s11": "0",
+      "nb_probe_v4_li_s12": "0",
+      "nb_probe_v4_li_s15": "T",
+      "nb_probe_v4_li_s16": "0",
+      "nb_probe_v4_li_s2": "1",
+      "nb_probe_v4_li_s3": "0",
+      "nb_probe_v4_li_s4": "1",
+      "nb_probe_v4_li_s5": "1",
+      "nb_probe_v4_li_s6": "0",
+      "nb_probe_v4_li_s7": "0",
+      "nb_probe_v4_li_s8": "0",
+      "nb_probe_v4_li_s9": "1",
+      "recurringbillingfrequency": "monthly"
+    },
+    "quote_blank": {
+      "hs_createdate": "2026-12-01T14:11:44.942Z",
+      "hs_currency": null,
+      "hs_lastmodifieddate": "2026-12-01T14:11:45.710Z",
+      "hs_object_id": "455906023634",
+      "nb_probe_v4_q_c1": null,
+      "nb_probe_v4_q_c2": "0",
+      "nb_probe_v4_q_in": null,
+      "nb_probe_v4_q_s11": "1"
+    }
+  },
+  "record_counts": {
+    "line_items": 3,
+    "quotes": 1
+  },
+  "requests": [
+    {
+      "body": {
+        "displayOrder": -1,
+        "label": "Nethbrook approval",
+        "name": "nb_approval"
+      },
+      "label": "group quotes",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes/groups",
+      "reply": {
+        "correlationId": "01a231f2-5fed-75ab-8466-1d1d8f42a146",
+        "groupsErrorCode": "GROUP_EXISTS",
+        "message": "The Group named '{\"status\":\"error\",\"message\":\"The Group named 'nb_approval' already exists.\",\"correlationId\":\"01a231f2-5fed-75ab-8466-1d1d8f42a146\",\"groupsErrorCode\":\"GROUP_EXISTS\"}' already exists.",
+        "status": "error"
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "displayOrder": -1,
+        "label": "Nethbrook approval",
+        "name": "nb_approval"
+      },
+      "label": "group line_items",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items/groups",
+      "reply": {
+        "correlationId": "01a231f2-609d-75cd-9a7b-68818404686b",
+        "groupsErrorCode": "GROUP_EXISTS",
+        "message": "The Group named '{\"status\":\"error\",\"message\":\"The Group named 'nb_approval' already exists.\",\"correlationId\":\"01a231f2-609d-75cd-9a7b-68818404686b\",\"groupsErrorCode\":\"GROUP_EXISTS\"}' already exists.",
+        "status": "error"
+      },
+      "status": 409
+    },
+    {
+      "body": {
+        "fieldType": "number",
+        "groupName": "nb_approval",
+        "label": "probe line input",
+        "name": "nb_probe_v4_li_in",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_in",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_in",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "fieldType": "number",
+        "groupName": "nb_approval",
+        "label": "probe line input 2",
+        "name": "nb_probe_v4_li_in2",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_in2",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_in2",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "fieldType": "booleancheckbox",
+        "groupName": "nb_approval",
+        "label": "probe line flag",
+        "name": "nb_probe_v4_li_flag",
+        "options": [
+          {
+            "displayOrder": 0,
+            "label": "Yes",
+            "value": "true"
+          },
+          {
+            "displayOrder": 1,
+            "label": "No",
+            "value": "false"
+          }
+        ],
+        "type": "bool"
+      },
+      "label": "create line_items.nb_probe_v4_li_flag",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_flag",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "fieldType": "select",
+        "groupName": "nb_approval",
+        "label": "probe line kind",
+        "name": "nb_probe_v4_li_kind",
+        "options": [
+          {
+            "displayOrder": 0,
+            "label": "recurring",
+            "value": "recurring"
+          },
+          {
+            "displayOrder": 1,
+            "label": "one_time",
+            "value": "one_time"
+          }
+        ],
+        "type": "enumeration"
+      },
+      "label": "create line_items.nb_probe_v4_li_kind",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_kind",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if not is_present(nb_probe_v4_li_in) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s11",
+        "name": "nb_probe_v4_li_s11",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s11",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s11",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if string(nb_probe_v4_li_kind) = 'recurring' then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s1",
+        "name": "nb_probe_v4_li_s1",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s1",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s1",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(string(nb_probe_v4_li_kind)) then (if string(nb_probe_v4_li_kind) = 'recurring' then 1 else 0) else 9",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s2",
+        "name": "nb_probe_v4_li_s2",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s2",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s2",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(nb_probe_v4_li_kind) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s3",
+        "name": "nb_probe_v4_li_s3",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s3",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s3",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if bool(nb_probe_v4_li_flag) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s4",
+        "name": "nb_probe_v4_li_s4",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s4",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s4",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(bool(nb_probe_v4_li_flag)) then (if bool(nb_probe_v4_li_flag) then 1 else 0) else 9",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s5",
+        "name": "nb_probe_v4_li_s5",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s5",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s5",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if not bool(nb_probe_v4_li_flag) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s6",
+        "name": "nb_probe_v4_li_s6",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s6",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s6",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(nb_probe_v4_li_flag) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s7",
+        "name": "nb_probe_v4_li_s7",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s7",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s7",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if string(nb_probe_v4_li_kind) != 'recurring' then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s8",
+        "name": "nb_probe_v4_li_s8",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s8",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s8",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(string(nb_probe_v4_li_kind)) and string(nb_probe_v4_li_kind) = 'recurring' then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s9",
+        "name": "nb_probe_v4_li_s9",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s9",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s9",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if string(recurringbillingfrequency) = 'monthly' then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s10",
+        "name": "nb_probe_v4_li_s10",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s10",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s10",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if not (nb_probe_v4_li_in > 5) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s12",
+        "name": "nb_probe_v4_li_s12",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s12",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s12",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if nb_probe_v4_li_in > 0 and nb_probe_v4_li_in2 > 5 then 'T' else 'F'",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s15",
+        "name": "nb_probe_v4_li_s15",
+        "type": "string"
+      },
+      "label": "create line_items.nb_probe_v4_li_s15",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s15",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(recurringbillingfrequency) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_li_s16",
+        "name": "nb_probe_v4_li_s16",
+        "type": "number"
+      },
+      "label": "create line_items.nb_probe_v4_li_s16",
+      "method": "POST",
+      "path": "/crm/v3/properties/line_items",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_li_s16",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "fieldType": "number",
+        "groupName": "nb_approval",
+        "label": "probe quote input",
+        "name": "nb_probe_v4_q_in",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_v4_q_in",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_q_in",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if not is_present(nb_probe_v4_q_in) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_q_s11",
+        "name": "nb_probe_v4_q_s11",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_v4_q_s11",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_q_s11",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if string(hs_currency) = 'USD' then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_q_c1",
+        "name": "nb_probe_v4_q_c1",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_v4_q_c1",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_q_c1",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "calculationFormula": "if is_present(hs_currency) then 1 else 0",
+        "fieldType": "calculation_equation",
+        "groupName": "nb_approval",
+        "label": "nb_probe_v4_q_c2",
+        "name": "nb_probe_v4_q_c2",
+        "type": "number"
+      },
+      "label": "create quotes.nb_probe_v4_q_c2",
+      "method": "POST",
+      "path": "/crm/v3/properties/quotes",
+      "reply": {
+        "id": null,
+        "name": "nb_probe_v4_q_c2",
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "hs_expiration_date": "2027-12-31",
+        "hs_title": "NB-TEST probe4 blank"
+      },
+      "label": "create quotes record NB-TEST probe4 blank",
+      "method": "POST",
+      "path": "/crm/v3/objects/quotes",
+      "reply": {
+        "id": "455906023634",
+        "name": null,
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "name": "NB-TEST probe4 line blank",
+        "price": "10",
+        "quantity": "1"
+      },
+      "label": "create line_items record NB-TEST probe4 line blank",
+      "method": "POST",
+      "path": "/crm/v3/objects/line_items",
+      "reply": {
+        "id": "519604347103",
+        "name": null,
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "name": "NB-TEST probe4 line set",
+        "nb_probe_v4_li_flag": "true",
+        "nb_probe_v4_li_in": "7",
+        "nb_probe_v4_li_in2": "9",
+        "nb_probe_v4_li_kind": "recurring",
+        "price": "10",
+        "quantity": "1",
+        "recurringbillingfrequency": "monthly"
+      },
+      "label": "create line_items record NB-TEST probe4 line set",
+      "method": "POST",
+      "path": "/crm/v3/objects/line_items",
+      "reply": {
+        "id": "519562852560",
+        "name": null,
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": {
+        "name": "NB-TEST probe4 line other",
+        "nb_probe_v4_li_flag": "false",
+        "nb_probe_v4_li_in": "3",
+        "nb_probe_v4_li_kind": "one_time",
+        "price": "10",
+        "quantity": "1"
+      },
+      "label": "create line_items record NB-TEST probe4 line other",
+      "method": "POST",
+      "path": "/crm/v3/objects/line_items",
+      "reply": {
+        "id": "519589426366",
+        "name": null,
+        "ok": true
+      },
+      "status": 201
+    },
+    {
+      "body": null,
+      "label": "archive quotes.nb_probe_v4_q_c2",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/quotes/nb_probe_v4_q_c2",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive quotes.nb_probe_v4_q_c1",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/quotes/nb_probe_v4_q_c1",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive quotes.nb_probe_v4_q_s11",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/quotes/nb_probe_v4_q_s11",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive quotes.nb_probe_v4_q_in",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/quotes/nb_probe_v4_q_in",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s16",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s16",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s15",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s15",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s12",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s12",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s10",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s10",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s9",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s9",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s8",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s8",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s7",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s7",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s6",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s6",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s5",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s5",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s4",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s4",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s3",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s3",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s2",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s2",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s1",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s1",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_s11",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_s11",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_kind",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_kind",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_flag",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_flag",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_in2",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_in2",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    },
+    {
+      "body": null,
+      "label": "archive line_items.nb_probe_v4_li_in",
+      "method": "DELETE",
+      "path": "/crm/v3/properties/line_items/nb_probe_v4_li_in",
+      "reply": {
+        "id": null,
+        "name": null,
+        "ok": true
+      },
+      "status": 204
+    }
+  ]
+}

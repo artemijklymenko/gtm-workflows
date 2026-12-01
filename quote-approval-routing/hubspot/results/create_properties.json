@@ -1,0 +1,194 @@
+[
+  {
+    "label": "group quotes.nb_approval exists",
+    "status": 200
+  },
+  {
+    "label": "group line_items.nb_approval exists",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_kind",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_list_unit_price",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_term_months",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_auto_renew",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_payment_terms_days",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_quote_discount_pct",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_is_recurring",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_is_credit",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_one_time_credit",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_billings_per_year",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_discount_used",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_bad",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_missing_term",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_no_list_price",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_no_autorenew",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_term_hi",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_term_lo",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_annual_list",
+    "status": 200
+  },
+  {
+    "label": "unchanged line_items.nb_line_annual_net",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_annual_list",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_annual_net",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_effective_discount_pct",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_rule_discount",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_rule_term",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_rule_payment_terms",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_rank_discount",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_rank_term",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_rank_payment_terms",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_required_rank",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_fix_no_payment_terms",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_fix_missing_term",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_fix_quote_discount",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_fix_total",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_fix_messages",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_currency",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_no_recurring",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_mixed_terms",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_no_list_price",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_one_time_credit",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_payment_too_long",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_zero_list",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_term_not_covered",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_unreadable",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_dd_total",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_required_approver",
+    "status": 200
+  },
+  {
+    "label": "unchanged quotes.nb_route_outcome",
+    "status": 200
+  }
+]

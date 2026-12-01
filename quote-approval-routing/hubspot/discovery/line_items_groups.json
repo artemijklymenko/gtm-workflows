@@ -1,0 +1,56 @@
+[
+  {
+    "archived": false,
+    "displayOrder": 0,
+    "label": "Line item information",
+    "name": "lineiteminformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 1,
+    "label": "Line item product information",
+    "name": "lineitemproductinformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 2,
+    "label": "Line item quote information",
+    "name": "lineitemquoteinformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 3,
+    "label": "Price",
+    "name": "price"
+  },
+  {
+    "archived": false,
+    "displayOrder": 4,
+    "label": "Billing",
+    "name": "term"
+  },
+  {
+    "archived": false,
+    "displayOrder": 5,
+    "label": "Multi currency prices",
+    "name": "multi_currency_prices"
+  },
+  {
+    "archived": false,
+    "displayOrder": 6,
+    "label": "Product line item information",
+    "name": "productlineiteminformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 7,
+    "label": "Bundle information",
+    "name": "bundleinformation"
+  },
+  {
+    "archived": false,
+    "displayOrder": 8,
+    "label": "Nethbrook approval",
+    "name": "nb_approval"
+  }
+]
