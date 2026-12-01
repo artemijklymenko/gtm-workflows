@@ -84,111 +84,111 @@
     "status": 200
   },
   {
-    "label": "create quotes.nb_annual_list",
-    "status": 201
+    "label": "unchanged quotes.nb_annual_list",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_annual_net",
-    "status": 201
+    "label": "unchanged quotes.nb_annual_net",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_effective_discount_pct",
-    "status": 201
+    "label": "unchanged quotes.nb_effective_discount_pct",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_rule_discount",
-    "status": 201
+    "label": "unchanged quotes.nb_rule_discount",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_rule_term",
-    "status": 201
+    "label": "unchanged quotes.nb_rule_term",
+    "status": 200
   },
   {
     "label": "unchanged quotes.nb_rule_payment_terms",
     "status": 200
   },
   {
-    "label": "create quotes.nb_rank_discount",
-    "status": 201
+    "label": "unchanged quotes.nb_rank_discount",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_rank_term",
-    "status": 201
+    "label": "unchanged quotes.nb_rank_term",
+    "status": 200
   },
   {
     "label": "unchanged quotes.nb_rank_payment_terms",
     "status": 200
   },
   {
-    "label": "create quotes.nb_required_rank",
-    "status": 201
+    "label": "unchanged quotes.nb_required_rank",
+    "status": 200
   },
   {
     "label": "unchanged quotes.nb_fix_no_payment_terms",
     "status": 200
   },
   {
-    "label": "create quotes.nb_fix_missing_term",
-    "status": 201
+    "label": "unchanged quotes.nb_fix_missing_term",
+    "status": 200
   },
   {
     "label": "unchanged quotes.nb_fix_quote_discount",
     "status": 200
   },
   {
-    "label": "create quotes.nb_fix_total",
-    "status": 201
+    "label": "unchanged quotes.nb_fix_total",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_fix_messages",
-    "status": 201
+    "label": "unchanged quotes.nb_fix_messages",
+    "status": 200
   },
   {
     "label": "unchanged quotes.nb_dd_currency",
     "status": 200
   },
   {
-    "label": "create quotes.nb_dd_no_recurring",
-    "status": 201
+    "label": "unchanged quotes.nb_dd_no_recurring",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_dd_mixed_terms",
-    "status": 201
+    "label": "unchanged quotes.nb_dd_mixed_terms",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_dd_no_list_price",
-    "status": 201
+    "label": "unchanged quotes.nb_dd_no_list_price",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_dd_one_time_credit",
-    "status": 201
+    "label": "unchanged quotes.nb_dd_one_time_credit",
+    "status": 200
   },
   {
     "label": "unchanged quotes.nb_dd_payment_too_long",
     "status": 200
   },
   {
-    "label": "create quotes.nb_dd_zero_list",
-    "status": 201
+    "label": "unchanged quotes.nb_dd_zero_list",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_dd_term_not_covered",
-    "status": 201
+    "label": "unchanged quotes.nb_dd_term_not_covered",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_dd_unreadable",
-    "status": 201
+    "label": "unchanged quotes.nb_dd_unreadable",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_dd_total",
-    "status": 201
+    "label": "unchanged quotes.nb_dd_total",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_required_approver",
-    "status": 201
+    "label": "unchanged quotes.nb_required_approver",
+    "status": 200
   },
   {
-    "label": "create quotes.nb_route_outcome",
-    "status": 201
+    "label": "unchanged quotes.nb_route_outcome",
+    "status": 200
   }
 ]
