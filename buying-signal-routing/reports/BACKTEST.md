@@ -25,7 +25,7 @@ The shuffle test picks the same number of accounts at random from the same date 
 | company_news | 45 | 16 | 35.6% | 23.2% to 50.2% | 1,170 of 4,041 | 29.0% | 30.0% | 1.18 | 13.6 | 20 | 0.2569 |
 | web_visit | 599 | 204 | 34.1% | 30.4% to 37.9% | 8,853 of 27,947 | 31.7% | 32.8% | 1.04 | 196.0 | 217 | 0.2584 |
 
-'Trigger type' is the type of the signal that produced the alert. A small sample is under 30 alerts.
+'Trigger type' is the type of the signal that produced the alert. A small sample is under 30 alerts. Read the Lift column together with 'What the backtest shows, and what it does not' below: a lift above 1 here is the planted share counted back.
 
 ## Every signal that cleared suppression, by type
 
@@ -40,10 +40,16 @@ The same test on all signals that survived dedupe and suppression, whatever thei
 | company_news | 337 | 109 | 32.3% | 27.6% to 37.5% | 6,312 of 20,094 | 31.4% | 33.1% | 0.98 | 111.1 | 127 | 0.6322 |
 | web_visit | 627 | 213 | 34.0% | 30.4% to 37.8% | 8,974 of 28,396 | 31.6% | 33.0% | 1.03 | 204.8 | 227 | 0.2364 |
 
+## What the backtest shows, and what it does not
+
+- Shows: the measuring code recovers a planted effect. It ranks the planted types in the planted order, and it finds no effect in the types that were planted with none.
+- Does not show: that the alert rule picks accounts that are better than the rest. The generator places the planted signals before real deals on the same account, and the longest lead is shorter than the outcome window. So an alert on a planted signal opens a deal by construction, and any other alert sits at the base rate. The whole-rule lift is the share of planted signals among the alerts, written as a ratio. It is a setting of the generator and not a finding. The split into tied and not tied alerts is in `VALIDATION.md` section 6, because only the answer file knows which alerts are tied.
+- The same holds for the lift of each type. A lift above 1 for a type is that type's planted signals counted back.
+
 ## Reading
 
-- Whole rule: 427 of 997 alerted accounts opened a deal (42.8%), against 33.9% for matched comparable accounts. Chance gave at least that many in 0.0005 of the shuffles.
-- Types with a lift above 1 and a shuffle result under 0.05, on alerts: new_hire, job_advert. On all signals that cleared suppression: new_hire, job_advert.
+- Whole rule: 427 of 997 alerted accounts opened a deal (42.8%), against 33.9% for matched comparable accounts (lift 1.26, shuffle result 0.0005). Read this with the first section above: the lift restates the planted share.
+- Types with a lift above 1 and a shuffle result under 0.05, on alerts: new_hire, job_advert. On all signals that cleared suppression: new_hire, job_advert. These are the types that were planted with a tie to deals.
 - Share of alerts by trigger type: new_hire 20%, job_advert 11%, partner_post 5%, company_news 5%, web_visit 60%.
 - A shuffle result of 0.0005 means that none of the 2,000 shuffles reached the observed number of deals. It is the smallest value this test can give, not zero.
 - Alerts on one account are not independent. Several accounts get several alerts and several deals. The shuffle test works by date and band and does not remove this, so its p value may be too small.

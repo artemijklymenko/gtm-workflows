@@ -4,7 +4,7 @@ from datetime import datetime
 from unittest import mock
 
 from . import lookahead, suppress
-from .backtest import hit, last_unit_date, new_business_dates
+from .backtest import evaluate_group, hit, last_unit_date, new_business_dates
 from .common import REPO_ROOT, parse_ts, read_csv
 from .context import Context
 from .reports import SYNTH, num, pct, reasons, table
@@ -206,6 +206,34 @@ def effect_section(R, T, gcfg):
     return funnel, split
 
 
+def tied_split(R, T):
+    """Alerts in the evaluation window, split by whether the generator tied them to a real deal on the alerted account.
+
+    A tied alert is a signal the generator placed before a real new-business deal on the same account. Rows: one per type
+    and one for all. Each has the tied count and hits, and the not-tied group evaluated like any other group."""
+    cfg, bt = R["cfg"], R["backtest"]
+    last = last_unit_date(cfg)
+    nb = new_business_dates(R["ctx"], cfg)
+    win = cfg["backtest"]["outcome_window_days"]
+    units = {"tied": [], "not tied": []}
+    for a in R["result"]["alerts"]:
+        day = a["arrived_at"].date()
+        if day > last:
+            continue
+        t = T[a["row"]]
+        kind = "tied" if (t["planted_kind"] == "tied" and a["account_id"] == t["true_account_id"]) else "not tied"
+        units[kind].append((a["account_id"], day, a["type"]))
+    rows = {}
+    for g in ["all"] + list(cfg["signal_types"]):
+        sel = (lambda u: True) if g == "all" else (lambda u, g=g: u[2] == g)
+        tied = [u for u in units["tied"] if sel(u)]
+        other = [u for u in units["not tied"] if sel(u)]
+        tied_hits = sum(hit(nb.get(a, []), d, win) for a, d, _ in tied)
+        ev = evaluate_group(other, bt["pools"], bt["bands"], cfg, f"alerts-not-tied:{g}")
+        rows[g] = {"tied": len(tied), "tied_hits": tied_hits, "other": ev, "all": bt["alerts"][g]}
+    return rows
+
+
 def lookahead_section(R):
     cfg, ctx, raw = R["cfg"], R["ctx"], R["raw"]
     cuts = [datetime(2026, 3, 15).date(), datetime(2026, 6, 30).date(), datetime(2026, 9, 15).date()]
@@ -308,6 +336,27 @@ def build(R, answer_dir, gcfg):
             f"- Noise types: " + "; ".join(f"{t} lift {bt['eligible'][t]['lift']:.2f}, shuffle result {bt['eligible'][t]['p_value']:.3f}" for t in noise) + f". {weakest} was planted with a tied share of {pct(gcfg['types'][weakest]['tied_fraction'], 0)}: lift {bt['eligible'][weakest]['lift']:.2f}, shuffle result {bt['eligible'][weakest]['p_value']:.3f}, which is {'separable' if found[weakest] == 'found' else 'not separable'} from the noise types on this data.",
             f"- `web_visit` produces {pct(bt['alerts']['web_visit']['units'] / bt['alerts']['all']['units'], 0)} of the alerts, and its lift on alerts is {bt['alerts']['web_visit']['lift']:.2f} (shuffle result {bt['alerts']['web_visit']['p_value']:.3f}).",
             "- No weight, threshold or rule was changed after these numbers were seen. Where a planted effect is not separable from chance, the rule is left as designed.", ""]
+    ts = tied_split(R, T)
+    srows = []
+    for g in ["all"] + cfg["signal_types"]:
+        r = ts[g]
+        o = r["other"]
+        srows.append([g, num(r["all"]["units"]), num(r["tied"]), f"{r['tied_hits']} of {r['tied']}", num(o["units"]), f"{o['hits']} of {o['units']}", pct(o["rate"]),
+                      pct(o["matched_rate"]), f"{o['lift']:.2f}", f"{o['p_value']:.4f}", f"{r['all']['lift']:.2f}"])
+    al, ao = ts["all"], ts["all"]["other"]
+    lead_max, win = gcfg["lead_days"]["max"], cfg["backtest"]["outcome_window_days"]
+    expect = al["tied"] + ao["units"] * ao["matched_rate"]
+    n_all = al["all"]["units"]
+    planted_types = [t for t in cfg["signal_types"] if ts[t]["tied"] > 0]
+    above = [t for t in planted_types if ts[t]["other"]["p_value"] < 0.05 and ts[t]["other"]["lift"] > 1]
+    out += ["### Alerts split into tied and not tied", "",
+            f"A tied alert is an alert on a signal that the generator placed {gcfg['lead_days']['min']} to {lead_max} days before the creation date of a real new-business deal on the same account, and the alert is on that account. The longest lead ({lead_max} days) is shorter than the outcome window ({win} days), so a tied alert is inside the window of its own deal. It hits by construction. The not-tied group is evaluated like any other group, against comparable accounts on the same date and fit band.", "",
+            table(["Type", "Alerts", "Tied alerts", "Tied: opened a deal", "Not tied alerts", "Not tied: opened a deal", "Not tied rate", "Not tied matched rate", "Not tied lift", "Not tied: chance gives this or more", "Lift on all alerts"], srows), "",
+            f"- Tied alerts: {num(al['tied'])} of {num(n_all)} ({pct(al['tied'] / n_all)}). {num(al['tied_hits'])} of them opened a deal, by construction.",
+            f"- Not tied alerts: {num(ao['units'])}. {num(ao['hits'])} opened a deal ({pct(ao['rate'])}), against {pct(ao['matched_rate'])} for matched comparable accounts. Lift {ao['lift']:.2f}, chance gives this many or more in {ao['p_value']:.4f} of the shuffles. That is the base rate.",
+            f"- Check by arithmetic: tied alerts counted as hits plus every other alert at the matched comparable rate gives {expect:.0f} of {num(n_all)} ({pct(expect / n_all)}). Observed: {num(al['all']['hits'])} ({pct(al['all']['rate'])}). The whole-rule lift of {al['all']['lift']:.2f} is the share of planted signals among the alerts, written as a ratio.",
+            "- Lift on the not tied alerts of the planted types: " + ", ".join(f"{t} {ts[t]['other']['lift']:.2f}" for t in planted_types) + (". " + (", ".join(above) + " has" if above else "None has") + " a shuffle result under 0.05 and a lift above 1 once the tied alerts are taken out."),
+            "- What the backtest does show is narrower. The measuring code recovers a planted effect (the tied signals), it ranks the planted types in the planted order, and it finds no effect in the noise types. It does not show that the rule picks accounts that are better than the rest.", ""]
     rows = []
     for typ in cfg["signal_types"]:
         f = funnel.get(typ, Counter())

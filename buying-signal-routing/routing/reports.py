@@ -104,15 +104,20 @@ def backtest_report(R):
     order = ["all"] + cfg["signal_types"]
     out += [table(HEAD, [_row(bt["alerts"][g], g) for g in order]), "",
             "'Trigger type' is the type of the signal that produced the alert. A small sample is under "
-            f"{b['small_sample_units']} alerts.", "",
+            f"{b['small_sample_units']} alerts. Read the Lift column together with 'What the backtest shows, and what it does not' below: a lift above 1 here is the planted share counted back.", "",
             "## Every signal that cleared suppression, by type", "",
             "The same test on all signals that survived dedupe and suppression, whatever their score. 'Alerted account-days' in this table means account-days with such a signal. This separates what the type carries from what the score rule chose.", "",
             table(HEAD, [_row(bt["eligible"][g], g) for g in order]), ""]
     sig_a = [g for g in cfg["signal_types"] if bt["alerts"][g]["p_value"] < 0.05 and bt["alerts"][g]["lift"] > 1]
     sig_e = [g for g in cfg["signal_types"] if bt["eligible"][g]["p_value"] < 0.05 and bt["eligible"][g]["lift"] > 1]
-    out += ["## Reading", "",
-            f"- Whole rule: {bt['alerts']['all']['hits']} of {bt['alerts']['all']['units']} alerted accounts opened a deal ({pct(bt['alerts']['all']['rate'])}), against {pct(bt['alerts']['all']['matched_rate'])} for matched comparable accounts. Chance gave at least that many in {bt['alerts']['all']['p_value']:.4f} of the shuffles.",
-            f"- Types with a lift above 1 and a shuffle result under 0.05, on alerts: {', '.join(sig_a) or 'none'}. On all signals that cleared suppression: {', '.join(sig_e) or 'none'}.",
+    all_ = bt["alerts"]["all"]
+    out += ["## What the backtest shows, and what it does not", "",
+            "- Shows: the measuring code recovers a planted effect. It ranks the planted types in the planted order, and it finds no effect in the types that were planted with none.",
+            "- Does not show: that the alert rule picks accounts that are better than the rest. The generator places the planted signals before real deals on the same account, and the longest lead is shorter than the outcome window. So an alert on a planted signal opens a deal by construction, and any other alert sits at the base rate. The whole-rule lift is the share of planted signals among the alerts, written as a ratio. It is a setting of the generator and not a finding. The split into tied and not tied alerts is in `VALIDATION.md` section 6, because only the answer file knows which alerts are tied.",
+            "- The same holds for the lift of each type. A lift above 1 for a type is that type's planted signals counted back.", "",
+            "## Reading", "",
+            f"- Whole rule: {all_['hits']} of {all_['units']} alerted accounts opened a deal ({pct(all_['rate'])}), against {pct(all_['matched_rate'])} for matched comparable accounts (lift {all_['lift']:.2f}, shuffle result {all_['p_value']:.4f}). Read this with the section above: the lift restates the planted share.",
+            f"- Types with a lift above 1 and a shuffle result under 0.05, on alerts: {', '.join(sig_a) or 'none'}. On all signals that cleared suppression: {', '.join(sig_e) or 'none'}. These are the types that were planted with a tie to deals.",
             f"- Share of alerts by trigger type: " + ", ".join(f"{g} {pct(bt['alerts'][g]['units'] / bt['alerts']['all']['units'], 0)}" for g in cfg["signal_types"]) + ".",
             f"- A shuffle result of {1 / (1 + b['permutations']):.4f} means that none of the {num(b['permutations'])} shuffles reached the observed number of deals. It is the smallest value this test can give, not zero.",
             "- Alerts on one account are not independent. Several accounts get several alerts and several deals. The shuffle test works by date and band and does not remove this, so its p value may be too small.",

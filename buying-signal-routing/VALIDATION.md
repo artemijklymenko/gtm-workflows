@@ -105,6 +105,25 @@ Planted: a share of each type's signals was placed 3 to 40 days before a real ne
 - `web_visit` produces 60% of the alerts, and its lift on alerts is 1.04 (shuffle result 0.258).
 - No weight, threshold or rule was changed after these numbers were seen. Where a planted effect is not separable from chance, the rule is left as designed.
 
+### Alerts split into tied and not tied
+
+A tied alert is an alert on a signal that the generator placed 3 to 40 days before the creation date of a real new-business deal on the same account, and the alert is on that account. The longest lead (40 days) is shorter than the outcome window (60 days), so a tied alert is inside the window of its own deal. It hits by construction. The not-tied group is evaluated like any other group, against comparable accounts on the same date and fit band.
+
+| Type | Alerts | Tied alerts | Tied: opened a deal | Not tied alerts | Not tied: opened a deal | Not tied rate | Not tied matched rate | Not tied lift | Not tied: chance gives this or more | Lift on all alerts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all | 997 | 141 | 141 of 141 | 856 | 286 of 856 | 33.4% | 32.5% | 1.03 | 0.2799 | 1.26 |
+| new_hire | 199 | 104 | 104 of 104 | 95 | 27 of 95 | 28.4% | 32.7% | 0.87 | 0.8541 | 1.70 |
+| job_advert | 107 | 31 | 31 of 31 | 76 | 26 of 76 | 34.2% | 30.3% | 1.13 | 0.2619 | 1.59 |
+| partner_post | 47 | 6 | 6 of 6 | 41 | 13 of 41 | 31.7% | 33.7% | 0.94 | 0.6647 | 1.15 |
+| company_news | 45 | 0 | 0 of 0 | 45 | 16 of 45 | 35.6% | 30.0% | 1.18 | 0.2589 | 1.18 |
+| web_visit | 599 | 0 | 0 of 0 | 599 | 204 of 599 | 34.1% | 32.8% | 1.04 | 0.2469 | 1.04 |
+
+- Tied alerts: 141 of 997 (14.1%). 141 of them opened a deal, by construction.
+- Not tied alerts: 856. 286 opened a deal (33.4%), against 32.5% for matched comparable accounts. Lift 1.03, chance gives this many or more in 0.2799 of the shuffles. That is the base rate.
+- Check by arithmetic: tied alerts counted as hits plus every other alert at the matched comparable rate gives 419 of 997 (42.0%). Observed: 427 (42.8%). The whole-rule lift of 1.26 is the share of planted signals among the alerts, written as a ratio.
+- Lift on the not tied alerts of the planted types: new_hire 0.87, job_advert 1.13, partner_post 0.94. None has a shuffle result under 0.05 and a lift above 1 once the tied alerts are taken out.
+- What the backtest does show is narrower. The measuring code recovers a planted effect (the tied signals), it ranks the planted types in the planted order, and it finds no effect in the noise types. It does not show that the rule picks accounts that are better than the rest.
+
 ### Where the planted signals went, and how the tied signals did
 
 Only first reports of tied signals. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.

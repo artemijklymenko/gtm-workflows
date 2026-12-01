@@ -147,7 +147,8 @@ def run_backtest(result, ctx, cfg, groups_only=None):
     days = {d for _, d, _ in eligible} | {d for _, d, _ in alerted_in}
     pools, bands = build_pools(ctx, cfg, days, alerted, nb)
     out = {"last_date": last, "alerts_total": all_alert_n, "alerts_in_window": len(alerted_in), "eligible_total": all_elig_n,
-           "eligible_in_window": len(eligible), "alerts": {}, "eligible": {}}
+           "eligible_in_window": len(eligible), "alerts": {}, "eligible": {}, "pools": pools, "bands": bands,
+           "alerted_in_window": alerted_in, "eligible_units": eligible}
     wanted = groups_only or ["all"] + list(cfg["signal_types"])
     for g in wanted:
         sel = (lambda u: True) if g == "all" else (lambda u, g=g: u[2] == g)
