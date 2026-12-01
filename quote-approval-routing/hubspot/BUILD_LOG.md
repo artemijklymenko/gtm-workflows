@@ -99,3 +99,25 @@ Nothing was created in HubSpot after this entry. The live build is still not don
   - Same results on quotes and line items.
 - Consequence: the generated formulas must put an `is_present` check before every comparison in an `and` or `or` chain, or wrap each input. The simulator treated a blank condition as false, which is not what HubSpot does. See step 3.
 - Not read yet: `string()`, `bool()` and `is_present()` on blank text and checkbox inputs. Round 4.
+
+## Step 2: probe, round 4
+
+- Run 46664544142: SUCCESS. File `results/probe_results_run4.json`. 22 properties created, 22 archived (204). Three NB-TEST probe line items (blank, all set, one_time with the checkbox false) and one probe quote, created after the properties existed.
+- Blank select, text and checkbox inputs:
+  - `string(kind) = 'recurring'` gave null on the blank record. `string(kind) != 'recurring'` also null.
+  - `bool(flag)` gave null on blank. `not bool(flag)` gave null.
+  - `is_present(string(kind))` and `is_present(bool(flag))` work: they gave false on blank and true when set (including `false` for the checkbox).
+  - `is_present(kind)`, `is_present(flag)` and `is_present(recurringbillingfrequency)` without the wrapper gave 0 even when a value was set (`recurring`, `true`, `monthly`). So a bare `is_present` on a select or checkbox is always false.
+  - `not (x > 5)` with x blank gave null. `x > 0 and y > 5` with y blank gave null (true and blank).
+  - A quote created without a currency has a blank `hs_currency`. `string(hs_currency) = 'USD'` gave null; `is_present(hs_currency)` gave 0.
+- Next: step 3, change `render_formulas.py` as far as the probes require.
+
+## Step 3: formula changes from the probes
+
+- Two grammar changes, each its own commit and CHANGELOG entry:
+  - D1 (commit ca492bb): no `endif` after an `else`; nested `if` in parentheses.
+  - D2 (commit 0d58402): blank-safe conditions; `is_present(string(x))` and `is_present(bool(x))`; simulator follows HubSpot's blank rules.
+- What the simulator showed: under HubSpot's blank rules the old formulas gave a wrong answer for 31 of 63,954 representable grid quotes (blank kind or billing frequency gave `approval_required`; blank currency or no lines gave a blank). After D2: 0 of 63,954. Tests 199 before, 204 after.
+- Not changed: the policy numbers, the property count (56), the rollup definitions.
+- `run_request.yaml` is `steps: []` for this push, so no HubSpot run is triggered by the formula work.
+- Next: step 4, create_properties. Rollups cannot be created through the API (probe round 1), so that step creates the group, the inputs and the line item calculations, and writes `results/ROLLUPS_TO_CREATE_IN_UI.md`. The 27 quote calculations read the rollups, so they cannot exist until the rollups do.
