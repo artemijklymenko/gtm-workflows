@@ -123,3 +123,23 @@ def test_the_validation_page_has_the_bases_table_and_the_readme_points_to_it():
         assert f"| {label} |" in val
     readme = (root / "README.md").read_text(encoding="utf-8")
     assert "What 'tied' counts" in readme and "every sentence below names its base" in readme
+
+
+# ---- fix 5: the experiments page says what its hypotheses were and were not
+
+def test_experiment_a_prose_matches_its_numbers_and_marks_the_circular_check():
+    import re
+    from pathlib import Path
+    from routing.experiments import EXPERIMENTS
+    root = Path(__file__).resolve().parent.parent
+    page = (root / "reports" / "EXPERIMENTS.md").read_text(encoding="utf-8")
+    a = EXPERIMENTS[0]
+    assert not any("a third" in h for h in a["hypothesis"])
+    lo, hi = next((lo, hi) for m, lo, hi, _ in a["checks"] if m == "mean_per_rep_day")
+    assert f"between {lo:.2f} and {hi:.2f}" in " ".join(a["hypothesis"])
+    block = page.split("## Experiment a")[1].split("## Experiment b")[0]
+    circular_rows = [r for r in block.splitlines() if r.startswith("|") and "(circular" in r]
+    assert len(circular_rows) == 1 and circular_rows[0].rstrip().endswith("| held |")
+    assert "Of those, 1 is circular" in block
+    assert page.count("were not blind") == 2 and page.count("committed minutes apart") == 2
+    assert "not blind" in (root / "README.md").read_text(encoding="utf-8")

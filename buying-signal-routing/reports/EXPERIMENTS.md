@@ -36,8 +36,12 @@ Hypothesis, written before the run:
 - Most website alerts are alone on their account, so removing them cuts the alerts by about half.
 - Most of the wrong-account alerts are website visits, so they fall by most of the 66 that sit on website alerts.
 - Fewer website alerts block later signals as recently alerted, so more planted signals reach an alert.
-- Alerts per rep per day fall to about a third of the baseline.
+- Alerts per rep per day fall to between 0.15 and 0.30, against 0.430 at baseline.
 - The hit rate of the alerts that are left rises. This is circular, because the removed alerts are the noise type.
+
+The ranges were written with the baseline numbers in view, so they were not blind. The hypotheses and the results were committed minutes apart (`CHANGELOG.md` entries 26 and 27).
+
+Wording corrected after the run (`CHANGELOG.md` entry 32): the line on alerts per rep per day first said "about a third of the baseline", which is 0.143 and sits outside the range of 0.15 to 0.30 that was checked. The line now states the range. The ranges were not changed.
 
 | Check | Range | Result | Verdict |
 |---|---|---|---|
@@ -45,9 +49,9 @@ Hypothesis, written before the run:
 | wrong-account alerts fall by 40 or more | -67 to -40 | -34 | did not hold |
 | planted signals that reach an alert rise by 5 to 56 | 5 to 56 | 20 | held |
 | alerts per rep per day fall to 0.15 to 0.30 | 0.15 to 0.3 | 0.311 | did not hold |
-| the hit rate of the kept alerts is above the baseline hit rate | 0 to 100 | 5.4 | held |
+| the hit rate of the kept alerts is above the baseline hit rate (circular: removing the noise type raises the hit rate of what is kept, whichever way the data fall) | 0 to 100 | 5.4 | held |
 
-2 of 5 checks held.
+2 of 5 checks held. Of those, 1 is circular and shows nothing about better alerts.
 
 Worse than the baseline: 1 alert(s) that the baseline sent on a planted signal are gone; alerts in the window that opened a deal 427 to 341.
 
@@ -71,6 +75,8 @@ Hypothesis, written before the run:
 - Repeat alerts (an alert within 14 days of an earlier one on the same account) go from none to between 80 and 300.
 - The alerts that are added hit at about the base rate (25% to 45%), because most of them are not tied to a deal.
 - Wrong-account alerts change by fewer than 10.
+
+The ranges were written with the baseline numbers in view, so they were not blind. The hypotheses and the results were committed minutes apart (`CHANGELOG.md` entries 26 and 27).
 
 | Check | Range | Result | Verdict |
 |---|---|---|---|

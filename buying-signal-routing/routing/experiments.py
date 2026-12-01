@@ -28,7 +28,7 @@ EXPERIMENTS = [
             "Most website alerts are alone on their account, so removing them cuts the alerts by about half.",
             "Most of the wrong-account alerts are website visits, so they fall by most of the 66 that sit on website alerts.",
             "Fewer website alerts block later signals as recently alerted, so more planted signals reach an alert.",
-            "Alerts per rep per day fall to about a third of the baseline.",
+            "Alerts per rep per day fall to between 0.15 and 0.30, against 0.430 at baseline.",
             "The hit rate of the alerts that are left rises. This is circular, because the removed alerts are the noise type.",
         ],
         "checks": [
@@ -36,7 +36,7 @@ EXPERIMENTS = [
             ("wrong_account_change", -67, -40, "wrong-account alerts fall by 40 or more"),
             ("tied_reach_change", 5, 56, "planted signals that reach an alert rise by 5 to 56"),
             ("mean_per_rep_day", 0.15, 0.30, "alerts per rep per day fall to 0.15 to 0.30"),
-            ("kept_rate_minus_base", 0.0, 100.0, "the hit rate of the kept alerts is above the baseline hit rate"),
+            ("kept_rate_minus_base", 0.0, 100.0, "the hit rate of the kept alerts is above the baseline hit rate (circular: removing the noise type raises the hit rate of what is kept, whichever way the data fall)"),
         ],
         "worse_to_watch": "A real buyer's first visible sign may be a visit, and a rule that waits for a second signal delays or loses it. This data cannot show that, because website visits were planted with no tie to deals.",
     },
