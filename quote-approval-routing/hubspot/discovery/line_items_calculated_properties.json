@@ -941,7 +941,7 @@
     "name": "nb_line_annual_list",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:52.568Z"
+    "updatedAt": "2026-12-03T18:03:36.628Z"
   },
   {
     "archived": false,
@@ -966,7 +966,7 @@
     "name": "nb_line_annual_net",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:53.237Z"
+    "updatedAt": "2026-12-03T18:03:37.112Z"
   },
   {
     "archived": false,
@@ -991,7 +991,7 @@
     "name": "nb_line_bad",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:48.180Z"
+    "updatedAt": "2026-12-03T18:03:33.515Z"
   },
   {
     "archived": false,
@@ -1016,7 +1016,7 @@
     "name": "nb_line_billings_per_year",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:47.188Z"
+    "updatedAt": "2026-12-03T18:03:32.317Z"
   },
   {
     "archived": false,
@@ -1041,7 +1041,7 @@
     "name": "nb_line_discount_used",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:27:53.167Z"
+    "updatedAt": "2026-12-03T18:03:32.813Z"
   },
   {
     "archived": false,
@@ -1066,7 +1066,7 @@
     "name": "nb_line_is_credit",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:45.885Z"
+    "updatedAt": "2026-12-03T18:03:31.232Z"
   },
   {
     "archived": false,
@@ -1091,7 +1091,7 @@
     "name": "nb_line_is_recurring",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:45.253Z"
+    "updatedAt": "2026-12-03T18:03:30.759Z"
   },
   {
     "archived": false,
@@ -1116,7 +1116,7 @@
     "name": "nb_line_missing_term",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:48.859Z"
+    "updatedAt": "2026-12-03T18:03:34.045Z"
   },
   {
     "archived": false,
@@ -1141,7 +1141,7 @@
     "name": "nb_line_no_autorenew",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:50.485Z"
+    "updatedAt": "2026-12-03T18:03:35.102Z"
   },
   {
     "archived": false,
@@ -1166,7 +1166,7 @@
     "name": "nb_line_no_list_price",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:49.497Z"
+    "updatedAt": "2026-12-03T18:03:34.602Z"
   },
   {
     "archived": false,
@@ -1191,7 +1191,7 @@
     "name": "nb_line_one_time_credit",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:46.539Z"
+    "updatedAt": "2026-12-03T18:03:31.804Z"
   },
   {
     "archived": false,
@@ -1216,7 +1216,7 @@
     "name": "nb_line_term_hi",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:51.146Z"
+    "updatedAt": "2026-12-03T18:03:35.605Z"
   },
   {
     "archived": false,
@@ -1241,6 +1241,6 @@
     "name": "nb_line_term_lo",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:51.808Z"
+    "updatedAt": "2026-12-03T18:03:36.088Z"
   }
 ]

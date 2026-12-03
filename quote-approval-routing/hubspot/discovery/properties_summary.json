@@ -73,6 +73,7 @@
       "lineitemquoteinformation",
       "multi_currency_prices",
       "nb_approval",
+      "nb_approval",
       "price",
       "productlineiteminformation",
       "term"
@@ -284,6 +285,7 @@
     ],
     "group_names": [
       "dealinformation",
+      "nb_approval",
       "nb_approval",
       "quoteinformation",
       "quoteremindersinformation",

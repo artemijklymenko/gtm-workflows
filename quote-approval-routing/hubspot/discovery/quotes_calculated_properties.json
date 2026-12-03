@@ -507,7 +507,7 @@
     "name": "nb_annual_list",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:30.043Z"
+    "updatedAt": "2026-12-03T18:03:37.616Z"
   },
   {
     "archived": false,
@@ -532,7 +532,7 @@
     "name": "nb_annual_net",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:30.624Z"
+    "updatedAt": "2026-12-03T18:03:38.116Z"
   },
   {
     "archived": false,
@@ -557,7 +557,7 @@
     "name": "nb_dd_currency",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:55.868Z"
+    "updatedAt": "2026-12-03T18:03:45.372Z"
   },
   {
     "archived": false,
@@ -582,7 +582,7 @@
     "name": "nb_dd_mixed_terms",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:38.061Z"
+    "updatedAt": "2026-12-03T18:03:46.429Z"
   },
   {
     "archived": false,
@@ -607,7 +607,7 @@
     "name": "nb_dd_no_list_price",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:38.646Z"
+    "updatedAt": "2026-12-03T18:03:46.935Z"
   },
   {
     "archived": false,
@@ -632,7 +632,7 @@
     "name": "nb_dd_no_recurring",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:37.558Z"
+    "updatedAt": "2026-12-03T18:03:45.903Z"
   },
   {
     "archived": false,
@@ -657,7 +657,7 @@
     "name": "nb_dd_one_time_credit",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:39.178Z"
+    "updatedAt": "2026-12-03T18:03:47.437Z"
   },
   {
     "archived": false,
@@ -682,7 +682,7 @@
     "name": "nb_dd_payment_too_long",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:28:02.204Z"
+    "updatedAt": "2026-12-03T18:03:47.915Z"
   },
   {
     "archived": false,
@@ -707,7 +707,7 @@
     "name": "nb_dd_term_not_covered",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:40.465Z"
+    "updatedAt": "2026-12-03T18:03:49.040Z"
   },
   {
     "archived": false,
@@ -732,7 +732,7 @@
     "name": "nb_dd_total",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:41.577Z"
+    "updatedAt": "2026-12-03T18:03:50.046Z"
   },
   {
     "archived": false,
@@ -757,7 +757,7 @@
     "name": "nb_dd_unreadable",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:40.992Z"
+    "updatedAt": "2026-12-03T18:03:49.540Z"
   },
   {
     "archived": false,
@@ -782,7 +782,7 @@
     "name": "nb_dd_zero_list",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:39.938Z"
+    "updatedAt": "2026-12-03T18:03:48.439Z"
   },
   {
     "archived": false,
@@ -807,7 +807,7 @@
     "name": "nb_effective_discount_pct",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:31.197Z"
+    "updatedAt": "2026-12-03T18:03:38.622Z"
   },
   {
     "archived": false,
@@ -832,7 +832,7 @@
     "name": "nb_fix_messages",
     "options": [],
     "type": "string",
-    "updatedAt": "2026-12-01T15:39:36.741Z"
+    "updatedAt": "2026-12-03T18:03:44.859Z"
   },
   {
     "archived": false,
@@ -857,7 +857,7 @@
     "name": "nb_fix_missing_term",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:35.418Z"
+    "updatedAt": "2026-12-03T18:03:43.282Z"
   },
   {
     "archived": false,
@@ -882,7 +882,7 @@
     "name": "nb_fix_no_payment_terms",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:28:00.230Z"
+    "updatedAt": "2026-12-03T18:03:42.750Z"
   },
   {
     "archived": false,
@@ -907,7 +907,7 @@
     "name": "nb_fix_quote_discount",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:28:00.886Z"
+    "updatedAt": "2026-12-03T18:03:43.841Z"
   },
   {
     "archived": false,
@@ -932,7 +932,7 @@
     "name": "nb_fix_total",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:36.196Z"
+    "updatedAt": "2026-12-03T18:03:44.352Z"
   },
   {
     "archived": false,
@@ -957,7 +957,7 @@
     "name": "nb_rank_discount",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:33.367Z"
+    "updatedAt": "2026-12-03T18:03:40.603Z"
   },
   {
     "archived": false,
@@ -982,7 +982,7 @@
     "name": "nb_rank_payment_terms",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T14:30:54.641Z"
+    "updatedAt": "2026-12-03T18:03:41.642Z"
   },
   {
     "archived": false,
@@ -1007,7 +1007,7 @@
     "name": "nb_rank_term",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:33.879Z"
+    "updatedAt": "2026-12-03T18:03:41.142Z"
   },
   {
     "archived": false,
@@ -1032,7 +1032,7 @@
     "name": "nb_required_approver",
     "options": [],
     "type": "string",
-    "updatedAt": "2026-12-01T15:39:42.254Z"
+    "updatedAt": "2026-12-03T18:03:50.564Z"
   },
   {
     "archived": false,
@@ -1057,7 +1057,7 @@
     "name": "nb_required_rank",
     "options": [],
     "type": "number",
-    "updatedAt": "2026-12-01T15:39:34.589Z"
+    "updatedAt": "2026-12-03T18:03:42.193Z"
   },
   {
     "archived": false,
@@ -1082,7 +1082,7 @@
     "name": "nb_route_outcome",
     "options": [],
     "type": "string",
-    "updatedAt": "2026-12-01T15:39:42.789Z"
+    "updatedAt": "2026-12-03T18:03:51.053Z"
   },
   {
     "archived": false,
@@ -1108,7 +1108,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:26:28.872Z"
+    "updatedAt": "2026-12-03T18:03:22.569Z"
   },
   {
     "archived": false,
@@ -1134,7 +1134,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:27:56.703Z"
+    "updatedAt": "2026-12-03T18:03:23.100Z"
   },
   {
     "archived": false,
@@ -1160,7 +1160,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:30:09.654Z"
+    "updatedAt": "2026-12-03T18:03:24.164Z"
   },
   {
     "archived": false,
@@ -1186,7 +1186,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:31:04.051Z"
+    "updatedAt": "2026-12-03T18:03:24.683Z"
   },
   {
     "archived": false,
@@ -1212,7 +1212,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:33:08.877Z"
+    "updatedAt": "2026-12-03T18:03:25.762Z"
   },
   {
     "archived": false,
@@ -1238,7 +1238,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:32:15.426Z"
+    "updatedAt": "2026-12-03T18:03:25.187Z"
   },
   {
     "archived": false,
@@ -1264,7 +1264,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:34:00.034Z"
+    "updatedAt": "2026-12-03T18:03:26.256Z"
   },
   {
     "archived": false,
@@ -1290,7 +1290,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:29:03.321Z"
+    "updatedAt": "2026-12-03T18:03:23.635Z"
   },
   {
     "archived": false,
@@ -1316,7 +1316,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:34:50.111Z"
+    "updatedAt": "2026-12-03T18:03:26.835Z"
   },
   {
     "archived": false,
@@ -1342,7 +1342,7 @@
     "options": [],
     "showCurrencySymbol": false,
     "type": "number",
-    "updatedAt": "2026-12-01T15:35:37.226Z"
+    "updatedAt": "2026-12-03T18:03:27.364Z"
   },
   {
     "archived": false,
@@ -1367,7 +1367,7 @@
     "name": "nb_rule_discount",
     "options": [],
     "type": "string",
-    "updatedAt": "2026-12-01T15:39:31.718Z"
+    "updatedAt": "2026-12-03T18:03:39.116Z"
   },
   {
     "archived": false,
@@ -1392,7 +1392,7 @@
     "name": "nb_rule_payment_terms",
     "options": [],
     "type": "string",
-    "updatedAt": "2026-12-01T14:30:53.986Z"
+    "updatedAt": "2026-12-03T18:03:40.117Z"
   },
   {
     "archived": false,
@@ -1417,6 +1417,6 @@
     "name": "nb_rule_term",
     "options": [],
     "type": "string",
-    "updatedAt": "2026-12-01T15:39:32.305Z"
+    "updatedAt": "2026-12-03T18:03:39.627Z"
   }
 ]

@@ -40,5 +40,11 @@
     "displayOrder": 7,
     "label": "Nethbrook approval",
     "name": "nb_approval"
+  },
+  {
+    "archived": false,
+    "displayOrder": 8,
+    "label": "NB approval",
+    "name": "nb_approval"
   }
 ]
