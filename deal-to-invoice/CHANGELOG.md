@@ -175,3 +175,6 @@ A separate reviewer that had not seen the build being made found the evidence we
 - Change: a new line in the limits section of VALIDATION.md (written by `d2ilib/vtext.py`) says they are two different checks. Reconciliation compares finance with the builder's own cent amounts, invoice by invoice, and a cent is a finding. The chaos test compares the total net of an invoiced deal with the oracle's exact total, and the builder rounds each line to the cent, so the sum of rounded lines can differ from the exact total by up to half a cent per line. The tolerance belongs to the second check only.
 - After (run), on the tree after entries 24 to 31: 474 tests passed in 3 minutes 15 seconds, `run.py` took 1 minute 18 seconds, and `git status` was clean after both.
 - Tests: 474 before, 474 after.
+
+## Company rename
+Renamed the invented company; the earlier name turned out to belong to a real business.

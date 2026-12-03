@@ -4,7 +4,7 @@
 
 Worked examples of revenue operations problems on one fictional company, Nethbrook. Each example has a design page written before the code, tests, an independent review and an honest list of what broke.
 
-This repo is not real company data. It is not connected to a production CRM. One build ran its calculated fields in a HubSpot developer test account, with test records (see "What the repo does not show"). It claims no real-world results.
+Account, customer, rep and person names are generated, and any match with a real company or person is a coincidence. This repo is not real company data. It is not connected to a production CRM. One build ran its calculated fields in a HubSpot developer test account, with test records (see "What the repo does not show"). It claims no real-world results.
 
 Draft for review. The open decisions in each build are not yet confirmed by the owner.
 

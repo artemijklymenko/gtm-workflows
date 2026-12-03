@@ -144,3 +144,6 @@ Numbers come from a run after the fixes.
 - Heatmap: a one-line note under the title says the data is synthetic with strong planted signals and a real version should catch fewer.
 - "For Artem" phrasing replaced by "open decision" or "owner to confirm".
 - Tests: 101 passed.
+
+## Company rename
+Renamed the invented company; the earlier name turned out to belong to a real business.

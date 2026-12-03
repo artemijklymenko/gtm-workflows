@@ -210,3 +210,6 @@ After:
 11. Mermaid labels in README and DESIGN were already quoted; the test now covers both files. No decision wording naming a person was left in the folder ("owner to confirm" is used); a test guards it.
 
 Tests: 90 before, 104 after (14 new in `tests/test_consistency.py`: hand-computed bias sentences, displayed parts adding up, generated sentences present in the README and `BACKTEST.md`, the worked pack matching its table, the failure example calculation and list cap, the universe table, named pull-in windows, no dangling report names, mermaid labels quoted in both documents).
+
+## Company rename
+Renamed the invented company; the earlier name turned out to belong to a real business.

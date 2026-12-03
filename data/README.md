@@ -2,7 +2,7 @@
 
 Synthetic data for a fictional company, built so that several projects in this repo can share one set of numbers. Read `DESIGN.md` for the why. Read `PLANTED_PATTERNS.md` for the behaviours hidden in the data. Company facts are in `../company/README.md`.
 
-All people, companies and numbers are invented.
+All people, companies and numbers are invented. Account, customer, rep and person names are generated, and any match with a real company or person is a coincidence.
 
 ## Regenerate
 

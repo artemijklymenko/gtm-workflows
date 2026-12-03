@@ -109,3 +109,6 @@ Model ID: `claude-sonnet-5-5` is listed as the Claude API ID for Claude Sonnet 5
 Found while building: three account ids appear twice in the eval set (field overrides), so brief files are numbered. The model may think before it answers and thinking tokens count against the output limit, so the limit is 3000 and not a few hundred.
 Tests: 127 passed before, 150 passed after (`tests/test_live_run.py`: nothing runs when `run` is false or the key is missing or empty, the request cap, authentication, permission and other client errors stop the run, one retry on a transient error that counts against the cap, live output passes through the pipeline's own check call and gives the same result as running the checks directly on all 29 red-team briefs, non-JSON output is a schema failure, a sentinel key never appears in a request, a result file or a printed line, the workflow triggers, permissions, concurrency and single use of the secret, and the live code imports no `anthropic`). No test touches the network and none needs the `anthropic` package.
 No live model has been run.
+
+## Company rename
+Renamed the invented company; the earlier name turned out to belong to a real business.

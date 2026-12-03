@@ -187,3 +187,6 @@ Wording and one report section; no threshold or rule changed.
 Wording plus one open decision. No number, threshold or rule changed.
 - The judgment-call paragraph (memo, README, DESIGN) said "the model uses one bar for everything". That was wrong. There are two bars, each set by its own false-flag rule (rep target 0.5, segment target 0.25), and both land on 95 percent. Neither rule weighs what a wrong call costs. The wording now says so. The memo prints the two bar levels from the run.
 - New open decision in the memo and in DESIGN section 11: the segment target is stricter than the rep target, although the segment step is the cheaper one to reverse. At a target of 0.5 the rule would pick a 90 percent bar (0.32 chance flags per run) and Healthcare Mid-Market, at 94 percent, would clear it. The 90 percent lead level is not calibrated. The memo takes these figures from the bar table of the run. No new experiment was run.
+
+## Company rename
+Renamed the invented company; the earlier name turned out to belong to a real business.

@@ -302,3 +302,6 @@ Why: DESIGN section 6 and NOTES.md left open how HubSpot rounds an exact half. A
 Also in this commit: `hubspot/step_rollup_check.py` (read only) with `tests/test_rollup_check_step.py`.
 
 Test run after: 272 passed. Exhaustive check: 0 mismatches. `render_formulas.py --check`: up to date.
+
+## Company rename
+Renamed the invented company; the earlier name turned out to belong to a real business.

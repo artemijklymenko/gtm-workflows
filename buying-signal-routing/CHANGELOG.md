@@ -211,3 +211,6 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - Default reports: byte-identical (a full `run.py` left no text or chart file changed).
 - Run times, measured on one machine with Python 3.13: the test suite took 203 seconds (197 tests) and `run.py` 50 seconds. The README range for the suite is now 100 to 205 seconds.
 - Tests: 1 more in `tests/test_pipeline.py`. It fails with the same `IndexError` without the fix.
+
+## Company rename
+Renamed the invented company; the earlier name turned out to belong to a real business.
