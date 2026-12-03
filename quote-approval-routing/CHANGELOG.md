@@ -169,7 +169,7 @@ Documentation only. Engine behaviour is unchanged.
 
 ## D1. Formula grammar: no `endif` after an `else` (found by the live probe, 2026-12-01)
 
-Why: the first probe run against the developer test account (run 46662368333, `hubspot/results/probe_results_run1.json`)
+Why: the first probe run against the developer test account (run 46662368333, probe round 1)
 refused every `if` formula that had an `else` and ended in `endif`. The error was
 `Unable to parse calculation formula in line 1 and column 45 (ParserException)`, with the column on the `endif`.
 HubSpot's own formulas end an `if ... else ...` without `endif`. Round 2 (run 46663411433) showed the forms
@@ -192,7 +192,7 @@ Not covered: that HubSpot accepts the full generated formulas. The create step i
 
 ## D2. Formula grammar: blank inputs, `is_present` on text and checkboxes (found by the live probe, 2026-12-01)
 
-Why: probe rounds 2 to 4 (`hubspot/results/probe_results_run2.json` to `run4.json`) read how HubSpot treats a blank input.
+Why: probe rounds 2 to 4 (runs 46663411433, 46664138134 and 46664544142) read how HubSpot treats a blank input.
 Assumption 1 in `hubspot/NOTES.md` (a blank in a condition counts as false) was wrong. What HubSpot did:
 - `if x > 5 then 'big' else 'else_branch'` with x blank gave blank, not the else branch.
 - `and` and `or` read left to right. `is_present(x) and x > 5` gave false. `x > 5 and is_present(x)` gave blank.

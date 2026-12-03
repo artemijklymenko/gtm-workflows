@@ -30,7 +30,7 @@ Items marked "Not verified" were not tried or not read.
 
 ### Formula grammar the API refused
 
-- `... else ... endif`. Exact text: `Unable to parse calculation formula in line 1 and column 45 (ParserException)`, the column on `endif`. (run 46662368333, `results/probe_results_run1.json`)
+- `... else ... endif`. Exact text: `Unable to parse calculation formula in line 1 and column 45 (ParserException)`, the column on `endif`. (run 46662368333, probe round 1)
 - A bare reference to a text calculation: `if nb_rule_payment_terms = 'none' ...`. Exact text: `Sub-expression output type: String is not compatible with input type: BigDecimal`. Text must be read as `string(name)`. (run 46667609333)
 
 ### Blank inputs (this decided the fail-closed design)
@@ -49,7 +49,7 @@ Assumption 1 was that a blank in a condition counts as false. It does not. (roun
 
 - Learned: rollups cannot be created through the properties API. `fieldType: calculation_rollup` is refused with: `Invalid input JSON on line 1, column 91: Enum type must be one of: [calculation_equation, checkbox, phonenumber, number, textarea, booleancheckbox, file, text, date, html, select, radio]`. Three body shapes were tried; the error comes before any body field is read. (run 46662368333)
 - Learned: HubSpot's own rollups show `fieldType: calculation_rollup` on read, with no rollup settings in the reply. (`discovery/line_items_calculated_properties.json`)
-- So the 10 rollups were made by hand in the UI (list in `results/ROLLUPS_TO_CREATE_IN_UI.md`). The API confirms each exists with the exact internal name, `type` number, `fieldType` `calculation_rollup`, group `nb_approval`, `numberDisplayHint` unformatted, read only value. (`discovery/rollups.json`, run 46681458420)
+- So the 10 rollups were made by hand in the UI (list in `results/ROLLUPS_TO_CREATE_IN_UI.md`). The API confirms each exists with the exact internal name, `type` number, `fieldType` `calculation_rollup`, the property group of the time (now `nb_approval`), `numberDisplayHint` unformatted, read only value. (`discovery/rollups.json`, run 46681458420)
 - Learned: the API does NOT show a rollup's aggregation, source object, source property or conditions. The v3 detail and the legacy v2 `named` read return the same keys for a rollup as for any other property, and nothing differs between the 10. The sources can only be proven by values: all 10 returned the sum, max or min of the intended line property on all 44 seeded quotes (`results/ROLLUP_CHECK.md`). `nb_ru_bad_lines` and `nb_ru_one_time_credit_lines` returned 0 everywhere, so for those two the data cannot tell a right source from a wrong one.
 - Learned: a rollup over a quote with no associated lines is blank, not 0 (all 10, on 4 quotes). The rollups also worked for the 9 that showed a red outline on the source property in the UI edit view. What the outline means is not known.
 - Learned: a rollup can sum, min and max a calculated line item property (all 10 sources are calculated properties).
@@ -84,4 +84,4 @@ Assumption 1 was that a blank in a condition counts as false. It does not. (roun
 
 ## Probe history
 
-Four probe rounds, each in its own file under `results/`: `probe_results_run1.json` to `probe_results_run4.json`. All `nb_probe_*` properties were archived. The NB-TEST probe records stay (no deletes allowed). A fifth probe, `probe_price`, left one line named `NB-TEST probe-negative-price` (price 0, no association).
+Four probe rounds. Their result files were removed on 2026-12-03 (see BUILD_LOG.md); the findings above and the run ids in BUILD_LOG.md are what remain. All `nb_probe_*` properties were archived. The NB-TEST probe records stay (no deletes allowed). A fifth probe, `probe_price`, left one line named `NB-TEST probe-negative-price` (price 0, no association).

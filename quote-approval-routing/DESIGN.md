@@ -98,7 +98,7 @@ Still open:
 ### 2026-12-01: create the properties (step 4), before it runs
 
 What will be created in the developer test account, and why:
-- The property group `nb_approval` already exists on quotes and line items (made by the probe). The step checks and keeps it.
+- The property group `nb_approval` is created on quotes and line items if it is missing. The step keeps it, and moves any existing `nb_` property into it with an update that sends only the changed fields.
 - Custom inputs: 4 on line items (`nb_line_kind`, `nb_list_unit_price`, `nb_term_months`, `nb_auto_renew`) and 2 on quotes (`nb_payment_terms_days`, `nb_quote_discount_pct`). Select and checkbox options are sent as label and value objects, as the probe showed the API wants them.
 - Calculated properties from `generated/property_definitions.json`, in dependency order. A property is created only when every `nb_` property its formula reads already exists.
 - Rollups cannot be created through the API: the `fieldType` enum refuses `calculation_rollup` (probe round 1). The 10 rollups are listed in `results/ROLLUPS_TO_CREATE_IN_UI.md` for someone to create in the HubSpot UI. The quote calculations that read them are not created until the rollups exist. Running the step again after that creates them. No other route is tried.

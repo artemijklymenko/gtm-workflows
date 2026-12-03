@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "discovery"
 OBJECTS = ["quotes", "line_items"]
 DROP_KEYS = {"createdUserId", "updatedUserId"}            # user IDs: never saved
-ACCOUNT_KEYS = ["portalId", "accountType", "timeZone", "companyCurrency", "dataHostingLocation"]
+ACCOUNT_KEYS = ["accountType", "timeZone", "companyCurrency", "dataHostingLocation"]          # the portal ID is deliberately not saved
 # Standard properties that quote_mapping.py and render_formulas.py rely on.
 NEEDED = {
     "quotes": ["hs_title", "hs_currency"],
@@ -27,6 +27,21 @@ def save(name, data):
 
 def clean(definition):
     return {k: v for k, v in definition.items() if k not in DROP_KEYS}
+
+
+EARLIER_GROUP = {"name": "earlier_group_name_withheld", "label": "Earlier group (name withheld)"}
+
+
+def publishable_group(group):
+    """The account still holds the build's earlier property group, which HubSpot lets this build leave in place.
+
+    Its name is withheld in the saved files. Every other group is saved as HubSpot returned it. The earlier group is
+    recognised as a custom group whose internal name ends in _approval and is not nb_approval.
+    """
+    name = str(group.get("name", ""))
+    if name.endswith("_approval") and name != "nb_approval":
+        return {**clean(group), **EARLIER_GROUP}
+    return clean(group)
 
 
 def is_calculated(definition):
@@ -142,7 +157,7 @@ def run(client):
         calculated = [clean(p) for p in props if is_calculated(p)]
         custom = [p["name"] for p in props if not p.get("hubspotDefined")]
         keys_seen = sorted({k for p in props for k in p})
-        save(f"{obj}_groups.json", [clean(g) for g in groups])
+        save(f"{obj}_groups.json", [publishable_group(g) for g in groups])
         save(f"{obj}_calculated_properties.json", calculated)
         save(f"{obj}_property_names.json", sorted(by_name))
         needed = {}
@@ -152,7 +167,7 @@ def run(client):
                                                    ("type", "fieldType", "calculated", "readOnlyValue", "hubspotDefined")}
         summary[obj] = {
             "property_count": len(props),
-            "group_names": sorted(g["name"] for g in groups),
+            "group_names": sorted(publishable_group(g)["name"] for g in groups),
             "calculated_property_names": sorted(p["name"] for p in calculated),
             "custom_property_names": sorted(custom),
             "nb_property_names": sorted(n for n in by_name if n.startswith("nb_")),

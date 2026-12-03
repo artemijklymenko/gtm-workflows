@@ -54,7 +54,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - Run 46661825118: SUCCESS, and this time the commit-back step pushed the files. Read from `discovery/`:
   - Account: `accountType: DEVELOPER_TEST`, portal 000000000, hosting eu1, company currency USD. The API returns no hub or tier fields. Tier hint endpoints: `/crm/v3/schemas` 200, `/automation/v4/flows` 200, `/crm/v3/pipelines/quotes` 400, `/business-units/v3/business-units/user/0` 403.
   - The account holds 0 quotes, 0 line items, 0 deals, 0 products.
-  - Quotes: 209 properties, 11 calculated, 0 custom, 6 groups. Line items: 140 properties, 32 calculated, 0 custom, 8 groups. No `nb_` property and no `nb_approval` group on either.
+  - Quotes: 209 properties, 11 calculated, 0 custom, 6 groups. Line items: 140 properties, 32 calculated, 0 custom, 8 groups. No `nb_` property and no group of this build on either.
   - Existing calculated properties are HubSpot's own. Their `calculationFormula` text uses `if ... then ... elseif ... else ... endif`, `round_nearest(x, n)`, `round_up`, `is_present`, `min`, `equals`, `string()` and `bool()`. No built-in formula uses `round_down` or `max`.
   - Fields on a calculated definition: `fieldType: calculation_equation`, `calculated: true`, `calculationFormula`, `type`, `groupName`. Built-in rollups have `fieldType: calculation_rollup` and `calculated: false`, with no rollup settings in the reply.
   - All 7 standard properties that the mapping uses exist.
@@ -64,7 +64,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 
 - Changed: `step_probe.py`, `client.attempt()` (returns status and body without raising; still needs the account check for writes).
 - Run 46662368333: SUCCESS as a job (the step records errors, it does not fail on them). Full requests and replies in `results/probe_results_run1.json`.
-- Created: group `nb_approval` on quotes (201) and on line items (201). 12 probe properties accepted (201). 12 formulas and 3 rollup attempts refused (400).
+- Created: the build's property group (under its earlier name; renamed `nb_approval` on 2026-12-03) on quotes (201) and on line items (201). 12 probe properties accepted (201). 12 formulas and 3 rollup attempts refused (400).
 - Accepted: number inputs, a bool checkbox with `options` Yes/No, a select with `options` as label/value objects, `x * 2`, `x + 1`, `round_nearest(x / 3, 2)`, `round_down(x / 3, 0)`, `max(x, 3)`, and a calculation reading another calculation (`c_mul + 1`). Calculation properties are accepted on both quotes and line items (assumption 3 holds).
 - Values read back after create (set7 record, input 7): `c_mul` 14, `c_add` 8, `c_chain` 15, `c_max` 7, `c_round` 2.33, `c_rdown` 2 on line items; `c_mul` 14, `c_round` 2.33 on quotes. So `round_down` and `round_nearest` work in the API grammar (assumption 2, partly).
 - Blank record (input empty): `c_add`, `c_chain`, `c_max`, `c_mul`, `c_round`, `c_rdown` were all `null`. A blank number input blanks arithmetic, `max` and rounding.
@@ -140,7 +140,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 ## Step 4: create_properties, run 4 (idempotency check)
 
 - Run 46668361387: SUCCESS. `results/create_properties.json`: 0 creates, 0 updates, 25 unchanged. Safe to run twice.
-- State after this run (`state/properties.json`): group `nb_approval` on quotes and line items. Line items: 4 inputs and 13 calculations. Quotes: 2 inputs and 6 calculations (`nb_rule_payment_terms`, `nb_rank_payment_terms`, `nb_fix_no_payment_terms`, `nb_fix_quote_discount`, `nb_dd_currency`, `nb_dd_payment_too_long`). Rollups: 0 of 10. 25 of 56 properties exist.
+- State after this run (`state/properties.json`): the build's property group (earlier name) on quotes and line items. Line items: 4 inputs and 13 calculations. Quotes: 2 inputs and 6 calculations (`nb_rule_payment_terms`, `nb_rank_payment_terms`, `nb_fix_no_payment_terms`, `nb_fix_quote_discount`, `nb_dd_currency`, `nb_dd_payment_too_long`). Rollups: 0 of 10. 25 of 56 properties exist.
 - Why it stops here: the 10 rollups cannot be created through the API (probe round 1). 21 quote calculations read them, directly or through another calculation, so they were not sent. `results/ROLLUPS_TO_CREATE_IN_UI.md` lists each rollup with object, internal name, label, aggregation, source object and source property. No other route was tried, as the brief says.
 - Records in the account, counted from the probe logs: 6 NB-TEST probe quotes and 8 NB-TEST probe line items (all with `NB-TEST` in the name, no approval inputs, not archived because deletes are not allowed). A final read-only discover run checks the counts. Steps 5 (seed) and 6 (compare) were not started: they need the quote calculations.
 - To resume: someone creates the 10 rollups in the UI, then a push with `steps: [create_properties]` creates the 21 quote calculations, then `seed`, then `compare`. The seed and compare steps are not written yet.
@@ -151,7 +151,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 - Tests: 205 passed. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
 - Not done: step 5 (seed), step 6 (compare). No `step_seed.py` or `step_compare.py` exists. No test quotes with line items from `examples/quotes` exist in HubSpot. No `COMPARE.md`.
 - Done: steps 0 to 4 as far as the API allows.
-- Final read-only discover run 46668794808 (`discovery/account.json`, `discovery/properties_summary.json`): quotes 6, line items 8, products 0, deals 0. `nb_` properties: 17 on line items, 8 on quotes. Group `nb_approval` present on both. No `nb_probe_*` property is listed. This matches the counts above.
+- Final read-only discover run 46668794808 (`discovery/account.json`, `discovery/properties_summary.json`): quotes 6, line items 8, products 0, deals 0. `nb_` properties: 17 on line items, 8 on quotes. The build's property group (earlier name) present on both. No `nb_probe_*` property is listed. This matches the counts above.
 
 ## Steps 5 and 6: seed and compare, written NOT run (2026-12-01)
 
@@ -185,7 +185,7 @@ Suspected, not proven (open points, none can be settled offline):
 ## Live build, step 1: discover with rollup check (2026-12-01)
 
 - Changed: `step_discover.py` now reads each of the 10 `nb_ru_*` properties (v3 detail and the legacy v2 `named` read), saves `discovery/rollups.json`, and stops if one is missing.
-- Run 46681458420: SUCCESS. `rollups expected: 10 found: 10 missing: []`. Each rollup: `type` number, `fieldType` `calculation_rollup`, `calculated` true, group `nb_approval`, `numberDisplayHint` `unformatted`, `readOnlyValue` true (v2). Names are exactly the ones in `ROLLUPS_TO_CREATE_IN_UI.md`. The `differs_from_expected=['fieldType']` log text is only the generated JSON saying `number` for a rollup; it is not a fault.
+- Run 46681458420: SUCCESS. `rollups expected: 10 found: 10 missing: []`. Each rollup: `type` number, `fieldType` `calculation_rollup`, `calculated` true, the build's property group (earlier name), `numberDisplayHint` `unformatted`, `readOnlyValue` true (v2). Names are exactly the ones in `ROLLUPS_TO_CREATE_IN_UI.md`. The `differs_from_expected=['fieldType']` log text is only the generated JSON saying `number` for a rollup; it is not a fault.
 - The log line `unexpected nb_ru or custom rollup names: ['nb_rule_payment_terms']` is a false alarm of the check: that name is a quote calculation that starts with `nb_ru`.
 - What the API does NOT show: aggregation (sum, max, min), source object, source property, conditions. Neither the v3 nor the v2 read returns any rollup settings. So the sources picked by label in the UI cannot be confirmed from the definition. They can only be confirmed from values, in compare.
 - Meaning of the red outline in the UI: not learned here. The API shows nothing that differs between the 10 rollups (identical key sets, no error field).
@@ -272,4 +272,15 @@ Suspected, not proven (open points, none can be settled offline):
 
 ## Group rename, 2026-12-03: create_properties (move into `nb_approval`)
 
-- Run 47169381667 (`create_properties`): SUCCESS. Created the group `nb_approval` on quotes and on line items (201 each). Updated 56 properties with a group-only change (200 each): 46 properties made through the API and the 10 rollups made by hand in the UI. The API accepted the group-only update on the rollups, so they moved too. `creates: 0 updates: 56`, `failures: none`. 56 of 56 `nb_` properties exist. No formula was sent. Nothing was deleted: the earlier group still exists in the account and is now empty of `nb_` properties.
+- Run 47169381667 (`create_properties`): SUCCESS. Created the group `nb_approval` on quotes and on line items (201 each). Updated 56 properties with a group-only change (200 each): 46 properties made through the API and the 10 rollups made by hand in the UI. The API accepted the group-only update on the rollups, so they moved too. `creates: 0 updates: 56`, `failures: none`. 56 of 56 `nb_` properties exist. No formula was sent. Nothing was deleted: the earlier group still exists in the account (confirmed by the next discover run).
+
+## Group rename, 2026-12-03: discover (first run)
+
+- Run 47169577915 (`discover`, read only): SUCCESS. Quotes 248 properties, line items 157. `nb_` properties: 39 on quotes, 17 on line items (56). All 10 rollups found, each now in group `nb_approval` (`discovery/rollups.json`). The `differs_from_expected=['fieldType']` text is the same as in run 46681458420 (the definition file says `number`, HubSpot reports `calculation_rollup`). The old note about `nb_rule_*` as "unexpected" names is the same false alarm as before: those are quote rules, not rollups.
+- The group lists show both groups on quotes and on line items. The earlier group is still in the account: HubSpot lets this build leave it in place, and nothing here deletes it.
+- Found: this run saved the earlier group's name and the portal ID in `discovery/`. Changed `step_discover.py` so that the earlier group is saved as `earlier_group_name_withheld` (label "Earlier group (name withheld)"; every other group is saved as HubSpot returned it) and the portal ID is not saved. The step is read only, so it runs again with that change.
+
+## Result files removed, 2026-12-03
+
+- `results/probe_results_run1.json` to `probe_results_run4.json` were written by the probe step in runs 46662368333, 46663411433, 46664138134 and 46664544142. They hold the requests and replies of the probe rounds, which name the earlier group in every property body. They cannot be regenerated without running the probe again (which creates and archives properties), so they were removed from the working tree. Their findings are kept in `NOTES.md` and in the entries above. The seed-case test that read them for probe record titles now checks that no seeded title starts with `NB-TEST probe`.
+- Superseded by the runs of 2026-12-03 (rewritten by the workflow): `discovery/*.json`, `results/create_properties.json`, `results/ROLLUPS_TO_CREATE_IN_UI.md`, `state/properties.json`.

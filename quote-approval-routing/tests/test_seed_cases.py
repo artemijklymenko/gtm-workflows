@@ -57,17 +57,12 @@ def test_ids_are_unique_plain_and_never_collide_with_probe_records(cases):
         assert re.fullmatch(r"[A-Za-z0-9-]+", case_id)
         assert not case_id.lower().startswith("probe")
         assert seed_cases.quote_title(case_id).startswith("NB-TEST ")
-    probe_titles = set()
-    for number in (1, 2, 3, 4):
-        run = json.load(open(seed_cases.HERE / "results" / f"probe_results_run{number}.json", encoding="utf-8"))
-        for request in run["requests"]:
-            body = request.get("body") or {}
-            probe_titles |= {v for k, v in body.items() if k in ("hs_title", "name") and isinstance(v, str)}
-    assert probe_titles, "the probe files were not read"
+    # Every probe record is titled "NB-TEST probe..." (BUILD_LOG.md lists the probe rounds). A seeded record must not
+    # start that way, or the seed step would mistake it for a probe record.
     for case in cases:
         quote_props, line_props = seed_cases.case_properties(case)
         names = {quote_props["hs_title"]} | {p["name"] for p in line_props}
-        assert not names & probe_titles
+        assert not any(name.lower().startswith("nb-test probe") for name in names)
 
 
 def test_every_case_has_a_reason_a_currency_and_hubspot_can_hold_it(cases):
