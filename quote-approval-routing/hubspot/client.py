@@ -1,9 +1,13 @@
 """A small HubSpot API client with the safety checks built in.
 
 Every script that talks to HubSpot goes through `connect()`. It reads the token
-from the HUBSPOT_TOKEN environment variable, asks HubSpot which account the
-token belongs to, and refuses to continue unless that is the sandbox account.
-The token is never printed, logged or written to a file.
+from HUBSPOT_TOKEN and the expected account ID from HUBSPOT_PORTAL_ID (both are
+repository secrets in the workflow). If either is missing or empty it stops before
+any request. It then asks HubSpot which account the token belongs to and refuses
+to continue unless BOTH hold: the account ID equals HUBSPOT_PORTAL_ID, and the
+account reports accountType DEVELOPER_TEST. The second condition is fixed in this
+file and does not depend on any setting. The token and the account ID are never
+printed, logged or written to a file.
 """
 
 import os
@@ -13,7 +17,7 @@ import time
 import requests
 
 API_BASE = "https://api.hubapi.com"
-SANDBOX_PORTAL_ID = 000000000          # "developer test account", the only account these scripts may touch
+REQUIRED_ACCOUNT_TYPE = "DEVELOPER_TEST"     # fixed on purpose: no setting, argument or variable changes it
 EXIT_NO_TOKEN = 2
 EXIT_WRONG_ACCOUNT = 3
 EXIT_API_ERROR = 4
@@ -34,8 +38,8 @@ class Abort(Exception):
 class HubSpot:
     """Thin wrapper around requests. Writes are refused until the account check has passed."""
 
-    def __init__(self, token):
-        self._session = requests.Session()
+    def __init__(self, token, session=None):
+        self._session = session if session is not None else requests.Session()
         self._session.headers.update({"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
         self.verified = False
         self.account = {}
@@ -88,27 +92,40 @@ class HubSpot:
         return self.request("PATCH", path, body=body, **kwargs)
 
 
-def account_is_sandbox(details):
-    """True only for the sandbox portal AND a developer test account type."""
-    kind = str(details.get("accountType", "")).upper()
-    return details.get("portalId") == SANDBOX_PORTAL_ID and "DEVELOPER" in kind and "TEST" in kind
+def account_is_sandbox(details, expected_portal_id):
+    """True only when the account ID equals the expected one AND the account type is exactly DEVELOPER_TEST.
+
+    Both conditions are always evaluated; neither can stand in for the other. An empty expected ID never matches.
+    """
+    expected = str(expected_portal_id or "").strip()
+    id_matches = bool(expected) and str(details.get("portalId", "")).strip() == expected
+    type_matches = details.get("accountType") == REQUIRED_ACCOUNT_TYPE
+    return id_matches and type_matches
 
 
-def connect():
-    """Return a verified client, or raise Abort. This is the first call of every script."""
+def connect(session=None):
+    """Return a verified client, or raise Abort. This is the first call of every script.
+
+    `session` is for tests only: an object with the requests.Session interface (a fake transport).
+    """
     token = os.environ.get("HUBSPOT_TOKEN", "").strip()
     if not token:
         raise Abort("HUBSPOT_TOKEN is not set", EXIT_NO_TOKEN)
-    client = HubSpot(token)
+    expected_id = os.environ.get("HUBSPOT_PORTAL_ID", "").strip()
+    if not expected_id:
+        raise Abort("HUBSPOT_PORTAL_ID is not set or is empty. Nothing was contacted.", EXIT_NO_TOKEN)
+    client = HubSpot(token, session=session)
     try:
         details = client.get("/account-info/v3/details")
     except HubSpotError as error:
         raise Abort(f"Account check failed, nothing was changed: {error}", EXIT_WRONG_ACCOUNT)
-    print(f"Account check: portalId={details.get('portalId')} accountType={details.get('accountType')} "
-          f"dataHostingLocation={details.get('dataHostingLocation')}")
-    if not account_is_sandbox(details):
-        raise Abort(f"This is not the sandbox account (expected portal {SANDBOX_PORTAL_ID}, developer test). "
-                    "Nothing was changed.", EXIT_WRONG_ACCOUNT)
+    print(f"Account check: accountType={details.get('accountType')} dataHostingLocation={details.get('dataHostingLocation')}")
+    if str(details.get("portalId", "")).strip() != expected_id:
+        raise Abort("The account ID does not match HUBSPOT_PORTAL_ID. Nothing was changed.", EXIT_WRONG_ACCOUNT)
+    if details.get("accountType") != REQUIRED_ACCOUNT_TYPE:
+        raise Abort(f"The account type is not {REQUIRED_ACCOUNT_TYPE}. Nothing was changed.", EXIT_WRONG_ACCOUNT)
+    if not account_is_sandbox(details, expected_id):          # unreachable unless the two checks above are edited
+        raise Abort("The account check failed. Nothing was changed.", EXIT_WRONG_ACCOUNT)
     client.verified = True
     client.account = details
     return client

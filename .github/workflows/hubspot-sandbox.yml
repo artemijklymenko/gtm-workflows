@@ -7,8 +7,9 @@ name: hubspot-sandbox
 # refuses any other ref.
 
 # Runs the HubSpot build steps listed in quote-approval-routing/hubspot/run_request.yaml.
-# Talks to the developer test account only (the scripts check the account
-# before doing anything).
+# Talks to the developer test account only. Two repository secrets are needed:
+# HUBSPOT_TOKEN and HUBSPOT_PORTAL_ID. The scripts abort unless the account ID
+# equals HUBSPOT_PORTAL_ID and the account type is DEVELOPER_TEST.
 
 on:
   push:
@@ -38,6 +39,7 @@ jobs:
       - name: Run the requested HubSpot steps
         env:
           HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          HUBSPOT_PORTAL_ID: ${{ secrets.HUBSPOT_PORTAL_ID }}
         run: python quote-approval-routing/hubspot/run.py
       - name: Commit result files back to the branch
         if: always()

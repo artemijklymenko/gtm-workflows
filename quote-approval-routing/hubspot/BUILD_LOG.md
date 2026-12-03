@@ -5,7 +5,7 @@ One entry per change: what changed, what the run showed, what came next. Failure
 ## Step 0: ping
 
 - Changed: added `.github/workflows/hubspot-sandbox.yml`, `client.py` (token read, account check, retries), `run.py` and `run_request.yaml` (`ping` only).
-- Safety built in: the first call is GET /account-info/v3/details. The scripts stop unless portal ID is 000000000 and the account type is a developer test account. Writes are refused until that check passes.
+- Safety built in: the first call is GET /account-info/v3/details. The scripts stop unless the account is the developer test account (at the time: a fixed account ID in `client.py` plus a developer test account type; see the 2026-12-03 entry on the change to a secret). Writes are refused until that check passes.
 - Run 1 (46505487623): FAILED before any HubSpot call. `ModuleNotFoundError: No module named 'requests'`. The CI requirements file did not list `requests`. The step env line showed `HUBSPOT_TOKEN:` empty, a first hint that the secret may be missing, but the token check had not run yet.
 - Next: add `requests` to requirements.txt and re-run ping.
 - Run 2 (46505621260): FAILED as designed. Output: `Steps requested: ['ping']`, then `STOP: HUBSPOT_TOKEN is not set`, exit code 2. The job env showed `HUBSPOT_TOKEN:` empty. So the repository secret `HUBSPOT_TOKEN` does not exist, or it is empty, or it is not visible to this workflow. No HubSpot call was made, so the portal check never ran.
@@ -38,7 +38,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 ## Step 0 retry, 2026-12-01: ping
 
 - Changed: `run_request.yaml` set to `[ping]` after the owner reported the secret exists.
-- Run 46661271728: SUCCESS. Log lines: `Account check: portalId=000000000 accountType=DEVELOPER_TEST dataHostingLocation=eu1`, `ping ok: token present, portal check passed`. The step env showed `HUBSPOT_TOKEN: ***`.
+- Run 46661271728: SUCCESS. Log lines: `Account check: portalId=<account ID> accountType=DEVELOPER_TEST dataHostingLocation=eu1`, `ping ok: token present, portal check passed`. The step env showed `HUBSPOT_TOKEN: ***`.
 - Next: step 1, discover (read only).
 
 ## Step 1: discover (first run, files lost)
@@ -52,7 +52,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 ## Step 1: discover (second run)
 
 - Run 46661825118: SUCCESS, and this time the commit-back step pushed the files. Read from `discovery/`:
-  - Account: `accountType: DEVELOPER_TEST`, portal 000000000, hosting eu1, company currency USD. The API returns no hub or tier fields. Tier hint endpoints: `/crm/v3/schemas` 200, `/automation/v4/flows` 200, `/crm/v3/pipelines/quotes` 400, `/business-units/v3/business-units/user/0` 403.
+  - Account: `accountType: DEVELOPER_TEST`, hosting eu1, company currency USD. The API returns no hub or tier fields. Tier hint endpoints: `/crm/v3/schemas` 200, `/automation/v4/flows` 200, `/crm/v3/pipelines/quotes` 400, `/business-units/v3/business-units/user/0` 403.
   - The account holds 0 quotes, 0 line items, 0 deals, 0 products.
   - Quotes: 209 properties, 11 calculated, 0 custom, 6 groups. Line items: 140 properties, 32 calculated, 0 custom, 8 groups. No `nb_` property and no group of this build on either.
   - Existing calculated properties are HubSpot's own. Their `calculationFormula` text uses `if ... then ... elseif ... else ... endif`, `round_nearest(x, n)`, `round_up`, `is_present`, `min`, `equals`, `string()` and `bool()`. No built-in formula uses `round_down` or `max`.
@@ -302,3 +302,10 @@ Suspected, not proven (open points, none can be settled offline):
 - Run 47170726971 (`create_properties`): SUCCESS. `creates: 0 updates: 0 (properties updated 0, rollups moved 0, unchanged 56)`, `failures: none`. The step is idempotent after the move.
 - Account after the runs of this date: the group `nb_approval` on quotes and on line items holds all 56 `nb_` properties (46 made through the API, 10 rollups made by hand in the UI, all moved by a group-only update). 44 seeded NB-TEST quotes still match the engine, 1,325 values. The earlier group still exists on both objects, because this build deletes nothing in HubSpot; removing it is a manual step in the HubSpot UI.
 - `run_request.yaml` is `steps: []` again.
+
+## Account check changed to a secret, 2026-12-03
+
+- `client.py`: the expected account ID no longer sits in the code. It comes from the environment variable `HUBSPOT_PORTAL_ID` (in the workflow: the repository secret of the same name). If the variable is missing or empty, `connect()` aborts before any request. If the account ID differs, it aborts. Independently of the ID, it aborts unless the account reports `accountType` `DEVELOPER_TEST`. Both must hold. The type rule is a constant in the file; no variable or argument changes it. The log line no longer prints the account ID.
+- 24 offline tests with a fake transport cover each abort path (missing or empty variable, missing token, wrong ID, wrong type with the right ID, failed account read), the success path, and that nothing is printed that holds the ID or token.
+- The account ID and display name were removed from the code, the docs and the saved results.
+- The repository secret `HUBSPOT_PORTAL_ID` has to be added before the next live run. Until then a live run stops with `HUBSPOT_PORTAL_ID is not set or is empty` and contacts nothing. No live run was made after this change.

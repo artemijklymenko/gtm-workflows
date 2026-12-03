@@ -1,6 +1,6 @@
 # Notes: what HubSpot's API actually did
 
-Everything marked "Learned" was read from the developer test account (portal 000000000) on 2026-12-01. The source is
+Everything marked "Learned" was read from the developer test account on 2026-12-01. The source is
 named for each item: a run ID, and a file in `results/` or `discovery/`. Where the docs and the API disagree, the API wins.
 Items marked "Not verified" were not tried or not read.
 

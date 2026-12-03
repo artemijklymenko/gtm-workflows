@@ -6,9 +6,9 @@ It is a reference build for review. It is not a finished CRM integration, and it
 
 ## Status
 
-- Done: the written policy, a Python reference engine, and the test suite (273 tests).
+- Done: the written policy, a Python reference engine, and the test suite (303 tests).
 - Done: HubSpot field definitions (56 properties) generated from the policy and checked in a small simulator. The formula grammar was corrected after probing the live developer test account (see CHANGELOG D1 to D4).
-- Done in HubSpot (developer test account): all 56 properties exist. The 10 rollups were created by hand in the UI and are confirmed by the API (name, type, group). 46 properties were created through the API; re-running `create_properties` changes nothing.
+- Done in HubSpot (developer test account): all 56 properties exist, in the property group `nb_approval` on quotes and line items. The 10 rollups were created by hand in the UI and are confirmed by the API (name, type, group). 46 properties were created through the API; re-running `create_properties` changes nothing. When the invented company was renamed, the properties were moved into the new group with group-only updates (the API accepted this for the rollups too); the 44 quotes still match the engine. The earlier group still exists in the account and holds none of the 56 properties; removing it is a manual step in the HubSpot UI.
 - Done in HubSpot: 44 seeded test quotes with 85 line items (`hubspot/seed_cases.yaml`). The compare step read all 44 back: 44 of 44 matched the Python engine and the simulator, 1,325 of 1,325 values (`hubspot/results/COMPARE.md`). The 10 rollups returned the expected sum, max or min on every quote (`hubspot/results/ROLLUP_CHECK.md`). An exact-half rounding case (10.005 percent) came back as 10.01, the same as the engine.
 - Limits of that result: HubSpot refuses a negative line item price, so the 4 credit cases (examples 05 and 09, a credit-only quote, a one-time credit) could not be seeded and are not tested live. Two rollups (`nb_ru_bad_lines`, `nb_ru_one_time_credit_lines`) returned 0 on every seeded quote, so the data cannot show that their source property is right.
 - Not done: the approval workflow in HubSpot. Nothing in HubSpot reads `nb_route_outcome` yet. Leftovers in the test account that cannot be deleted by this build: probe records and four half-made credit quotes (see `hubspot/BUILD_LOG.md`).
@@ -102,14 +102,14 @@ The open decisions are listed in [DESIGN.md](DESIGN.md) section 7.
 
 ## How it is tested
 
-273 tests pass. They run on every push in GitHub Actions.
+303 tests pass. They run on every push in GitHub Actions.
 
 - Scenario tests (83): hand-written quotes for each outcome, each pre-check and each kind of bad input, plus the nine example files.
 - Boundary tests (77): every band edge and threshold, exactly at it, just below and just above, with the expected answers written out as literal values.
 - Reason tests (17): exact text for each kind of reason, and the label each reason must carry.
 - Generated grid (9 tests, plus a full run by script): 65,772 quotes (1,137 auto-approved, 30,131 approval required, 11,251 fix and resubmit, 23,253 deal desk). Each goes through the engine and through a second implementation, the oracle, and the answers are compared. The oracle shares no code with the engine, does not read the YAML, and has every policy number written in as a literal. Result: 0 mismatches. In 65,772 quotes no quote hit the engine's internal error path.
 - HubSpot formulas (20 tests): the generated formulas, run in an offline simulator that follows the blank and grammar rules read from HubSpot, give the same outcome as the engine. They include one-blank-field variants of every example quote and checks on the grammar the API accepted.
-- HubSpot build steps (67 tests): the seed, compare and rollup-check steps and the seed case list, run against a fake HubSpot client. No test calls HubSpot.
+- HubSpot build steps (97 tests): the seed, compare, rollup-check and create-properties steps, the seed case list and the account check in `hubspot/client.py` (24 tests: missing or empty variable, missing token, wrong account ID, wrong account type, failed read), run against fake HubSpot clients. No test calls HubSpot.
 
 Limit of the grid check: the engine and the oracle were written from the same reading of the policy. If both misread it the same way, they agree and are both wrong. The hand-written boundary tests are the protection against a shared misreading. The simulator proves the formula logic. HubSpot accepted all 56 generated properties and matched the engine on 44 seeded quotes (see Status). The 4 credit cases were not tested there. One exact-half rounding case matched; that is one case.
 
@@ -131,5 +131,14 @@ python scripts/route_example.py examples/quotes/02_sales_manager_discount.json
 ```
 
 `render_formulas.py` without `--check` rewrites `hubspot/generated/property_definitions.json` from the policy file. Nothing in these commands contacts HubSpot.
+
+## Running the HubSpot steps
+
+Everything above runs offline. The live steps run only through the GitHub Actions workflow `hubspot-sandbox`, from the branch `hubspot-sandbox`, and only against a HubSpot developer test account.
+
+1. Add two repository secrets (Settings, Secrets and variables, Actions): `HUBSPOT_TOKEN` (a private app token for the developer test account) and `HUBSPOT_PORTAL_ID` (the account ID of that same account).
+2. On the branch `hubspot-sandbox`, list one step in `hubspot/run_request.yaml` (`steps: [ping]`, then `discover`, `create_properties`, `rollup_check`, `compare`) and push. A push that touches `hubspot/` starts the workflow. A push to `integration` or `main` never does.
+3. The scripts stop before changing anything unless both checks hold: the account ID equals `HUBSPOT_PORTAL_ID`, and HubSpot reports the account type `DEVELOPER_TEST`. If `HUBSPOT_PORTAL_ID` is missing or empty, nothing is contacted at all. The account type rule is fixed in `hubspot/client.py`; no setting changes it.
+4. The workflow commits the result files (`discovery/`, `results/`, `state/`) back to the branch. `steps: []` makes a run contact nothing.
 
 Built with an AI coding assistant. The change log lists every change in order.

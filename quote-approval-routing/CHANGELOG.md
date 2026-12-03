@@ -305,3 +305,8 @@ Test run after: 272 passed. Exhaustive check: 0 mismatches. `render_formulas.py 
 
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
+
+## HubSpot group move and account check
+- `step_create_properties.py` updates an existing property's group, label and description with a body that holds only the changed fields, sends a group-only update for each existing rollup (it still never creates one), leaves an unchanged formula out of an update, and prints the number of creates and updates. 6 offline tests. Live: 56 group updates, then 0 creates and 0 updates (BUILD_LOG.md, 2026-12-03).
+- `client.py` reads the expected account ID from `HUBSPOT_PORTAL_ID` and, independently of the ID, requires the account type `DEVELOPER_TEST`. A missing or empty variable stops the run before any request. 24 offline tests. The account ID is no longer in any file, and `discover` no longer saves it.
+- Tests: 273 before, 303 after (6 + 24 new). The exhaustive check and `render_formulas.py --check` are unchanged.
