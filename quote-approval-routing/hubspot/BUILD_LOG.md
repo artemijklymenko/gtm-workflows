@@ -284,3 +284,7 @@ Suspected, not proven (open points, none can be settled offline):
 
 - `results/probe_results_run1.json` to `probe_results_run4.json` were written by the probe step in runs 46662368333, 46663411433, 46664138134 and 46664544142. They hold the requests and replies of the probe rounds, which name the earlier group in every property body. They cannot be regenerated without running the probe again (which creates and archives properties), so they were removed from the working tree. Their findings are kept in `NOTES.md` and in the entries above. The seed-case test that read them for probe record titles now checks that no seeded title starts with `NB-TEST probe`.
 - Superseded by the runs of 2026-12-03 (rewritten by the workflow): `discovery/*.json`, `results/create_properties.json`, `results/ROLLUPS_TO_CREATE_IN_UI.md`, `state/properties.json`.
+
+## Group rename, 2026-12-03: discover (second run, after the change above)
+
+- Run 47170132761 (`discover`, read only): SUCCESS. `discovery/` no longer holds the earlier group's name or the portal ID. Same counts as the first discover run.
