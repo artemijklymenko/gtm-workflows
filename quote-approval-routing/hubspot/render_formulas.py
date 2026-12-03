@@ -389,7 +389,7 @@ def render(policy):
     return {
         "generated_from": "policy/approval_policy.yaml",
         "do_not_edit": "Run render_formulas.py to regenerate this file",
-        "group": {"name": GROUP, "label": "Nethbrook approval"},
+        "group": {"name": GROUP, "label": "NB approval"},
         "inputs": {"line_items": LINE_INPUTS, "quotes": QUOTE_INPUTS, "billing_frequencies": frequencies},
         "properties": properties,
     }

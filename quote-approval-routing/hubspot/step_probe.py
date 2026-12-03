@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
-GROUP = {"name": "nb_approval", "label": "Nethbrook approval", "displayOrder": -1}
+GROUP = {"name": "nb_approval", "label": "NB approval", "displayOrder": -1}
 RECORDS = []          # (label, status, summary) in order, printed at the end
 
 BOOL_OPTIONS = [{"label": "Yes", "value": "true", "displayOrder": 0}, {"label": "No", "value": "false", "displayOrder": 1}]
