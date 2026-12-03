@@ -1,6 +1,7 @@
 """Step create_properties: create or update the group and the nb_ properties in the sandbox.
 
-Idempotent. Touches only the group nb_approval and properties whose names start with nb_.
+Idempotent. Touches only the group nb_approval and properties whose names start with nb_. An update that changes a property's
+group, label or description sends only the changed fields. A rollup that exists gets a group-only update.
 Creates in dependency order. A calculated property is created only when every nb_ property its formula
 reads already exists (rollups cannot be created through the API, so the quote calculations wait for them).
 Writes state/properties.json and results/create_properties.json, and results/ROLLUPS_TO_CREATE_IN_UI.md.
@@ -89,8 +90,9 @@ def ensure_property(client, definition):
                    and not (k == "description" and not current.get(k) and not body[k])}
     # HubSpot stores a formula in its own text form, so an exact match is rare. A formula counts as unchanged
     # when the hash of what was sent last time (state file) equals the hash of what would be sent now.
-    if set(differences) == {"calculationFormula"} and SENT.get(f"{object_type}.{name}") == sha(body["calculationFormula"]):
-        differences = {}
+    # The same holds when other fields differ too (a group move, a new label): the formula is then left out of the update.
+    if "calculationFormula" in differences and SENT.get(f"{object_type}.{name}") == sha(body["calculationFormula"]):
+        del differences["calculationFormula"]
     if not differences:
         record(f"unchanged {object_type}.{name}", 200)
         return "unchanged"
@@ -103,6 +105,27 @@ def ensure_property(client, definition):
     if status == 200 and "calculationFormula" in patch:
         SENT[f"{object_type}.{name}"] = sha(patch["calculationFormula"])
     return "updated" if status == 200 else f"failed:{status}"
+
+
+def ensure_rollup_group(client, definition):
+    """A rollup that exists is never created or redefined here. Only its group is brought in line.
+
+    The update sends the group name and nothing else. If HubSpot refuses, the exact reply is recorded and the
+    rollup stays where it is. Returns 'unchanged', 'moved' or 'failed:<status>'.
+    """
+    name, object_type = definition["name"], definition["objectType"]
+    if not name.startswith("nb_"):
+        return "failed:name does not start with nb_"
+    status, current = client.attempt("GET", f"/crm/v3/properties/{object_type}/{name}")
+    if status != 200:
+        record(f"read rollup {object_type}.{name}", status, current)
+        return f"failed:read {status}"
+    if current.get("groupName") == definition["groupName"]:
+        record(f"unchanged rollup {object_type}.{name}", 200)
+        return "unchanged"
+    status, data = client.attempt("PATCH", f"/crm/v3/properties/{object_type}/{name}", {"groupName": definition["groupName"]})
+    record(f"update rollup {object_type}.{name} (groupName)", status, data)
+    return "moved" if status == 200 else f"failed:{status}"
 
 
 def write_rollup_instructions(rollups, blocked):
@@ -150,8 +173,9 @@ def run(client):
     outcome = {}
     pending = [d for d in definitions if d["kind"] != "rollup"]
     rollups = [d for d in definitions if d["kind"] == "rollup"]
-    for rollup in rollups:                             # rollups: report whether they exist, never create
-        outcome[f"{rollup['objectType']}.{rollup['name']}"] = "exists" if f"{rollup['objectType']}.{rollup['name']}" in existing else "missing (UI)"
+    for rollup in rollups:                             # rollups: never created here; an existing one only has its group checked
+        key = f"{rollup['objectType']}.{rollup['name']}"
+        outcome[key] = ensure_rollup_group(client, rollup) if key in existing else "missing (UI)"
     progress = True
     while pending and progress:
         progress, waiting = False, []
@@ -193,6 +217,9 @@ def run(client):
     write_rollup_instructions(rollups, blocked)
     for key, value in summary.items():
         print(f"{key}: {value['exist']} of {value['defined']} exist")
+    counts = {word: sum(1 for v in outcome.values() if v == word) for word in ("created", "updated", "moved", "unchanged")}
+    print("creates:", counts["created"], "updates:", counts["updated"] + counts["moved"],
+          f"(properties updated {counts['updated']}, rollups moved {counts['moved']}, unchanged {counts['unchanged']})")
     print("blocked quote calculations:", len(blocked))
     failures = {k: v for k, v in outcome.items() if v.startswith("failed")}
     print("failures:", failures if failures else "none")
