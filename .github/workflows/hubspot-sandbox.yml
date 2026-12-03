@@ -1,14 +1,20 @@
 name: hubspot-sandbox
 
-# MANUAL ONLY on the integration branch. This workflow can write to a HubSpot
-# sandbox when the HUBSPOT_TOKEN secret is present, so it must never start from
-# a push to the combined branch. The push trigger was removed on purpose.
+# This workflow can write to a HubSpot developer test account when the
+# HUBSPOT_TOKEN secret is present. It starts only from the hubspot-sandbox
+# branch (a push that touches quote-approval-routing/hubspot/, or a manual run).
+# A push to integration or main never starts it, and the job guard below also
+# refuses any other ref.
 
 # Runs the HubSpot build steps listed in quote-approval-routing/hubspot/run_request.yaml.
-# Only on the quote-approval-hubspot branch. Talks to the developer test account only
-# (the scripts check the portal ID before doing anything).
+# Talks to the developer test account only (the scripts check the account
+# before doing anything).
 
 on:
+  push:
+    branches: [hubspot-sandbox]
+    paths:
+      - "quote-approval-routing/hubspot/**"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +26,7 @@ concurrency:
 
 jobs:
   run:
-    if: github.ref == 'refs/heads/quote-approval-hubspot'
+    if: github.ref == 'refs/heads/hubspot-sandbox'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -43,5 +49,5 @@ jobs:
           done
           if git diff --cached --quiet; then echo "No result files to commit"; exit 0; fi
           git commit -m "HubSpot run results [skip ci]"
-          git pull --rebase origin quote-approval-hubspot
-          git push origin HEAD:quote-approval-hubspot
+          git pull --rebase origin hubspot-sandbox
+          git push origin HEAD:hubspot-sandbox
