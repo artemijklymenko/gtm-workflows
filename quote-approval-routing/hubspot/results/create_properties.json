@@ -1,194 +1,234 @@
 [
   {
-    "label": "group quotes.nb_approval exists",
+    "label": "create group quotes.nb_approval",
+    "status": 201
+  },
+  {
+    "label": "create group line_items.nb_approval",
+    "status": 201
+  },
+  {
+    "label": "update rollup quotes.nb_ru_annual_list (groupName)",
     "status": 200
   },
   {
-    "label": "group line_items.nb_approval exists",
+    "label": "update rollup quotes.nb_ru_annual_net (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_kind",
+    "label": "update rollup quotes.nb_ru_recurring_lines (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_list_unit_price",
+    "label": "update rollup quotes.nb_ru_bad_lines (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_term_months",
+    "label": "update rollup quotes.nb_ru_missing_term_lines (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_auto_renew",
+    "label": "update rollup quotes.nb_ru_no_list_price_lines (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_payment_terms_days",
+    "label": "update rollup quotes.nb_ru_no_autorenew_lines (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_quote_discount_pct",
+    "label": "update rollup quotes.nb_ru_one_time_credit_lines (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_is_recurring",
+    "label": "update rollup quotes.nb_ru_term_max (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_is_credit",
+    "label": "update rollup quotes.nb_ru_term_min (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_one_time_credit",
+    "label": "update line_items.nb_line_kind (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_billings_per_year",
+    "label": "update line_items.nb_list_unit_price (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_discount_used",
+    "label": "update line_items.nb_term_months (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_bad",
+    "label": "update line_items.nb_auto_renew (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_missing_term",
+    "label": "update quotes.nb_payment_terms_days (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_no_list_price",
+    "label": "update quotes.nb_quote_discount_pct (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_no_autorenew",
+    "label": "update line_items.nb_line_is_recurring (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_term_hi",
+    "label": "update line_items.nb_line_is_credit (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_term_lo",
+    "label": "update line_items.nb_line_one_time_credit (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_annual_list",
+    "label": "update line_items.nb_line_billings_per_year (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged line_items.nb_line_annual_net",
+    "label": "update line_items.nb_line_discount_used (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_annual_list",
+    "label": "update line_items.nb_line_bad (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_annual_net",
+    "label": "update line_items.nb_line_missing_term (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_effective_discount_pct",
+    "label": "update line_items.nb_line_no_list_price (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_rule_discount",
+    "label": "update line_items.nb_line_no_autorenew (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_rule_term",
+    "label": "update line_items.nb_line_term_hi (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_rule_payment_terms",
+    "label": "update line_items.nb_line_term_lo (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_rank_discount",
+    "label": "update line_items.nb_line_annual_list (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_rank_term",
+    "label": "update line_items.nb_line_annual_net (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_rank_payment_terms",
+    "label": "update quotes.nb_annual_list (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_required_rank",
+    "label": "update quotes.nb_annual_net (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_fix_no_payment_terms",
+    "label": "update quotes.nb_effective_discount_pct (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_fix_missing_term",
+    "label": "update quotes.nb_rule_discount (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_fix_quote_discount",
+    "label": "update quotes.nb_rule_term (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_fix_total",
+    "label": "update quotes.nb_rule_payment_terms (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_fix_messages",
+    "label": "update quotes.nb_rank_discount (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_currency",
+    "label": "update quotes.nb_rank_term (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_no_recurring",
+    "label": "update quotes.nb_rank_payment_terms (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_mixed_terms",
+    "label": "update quotes.nb_required_rank (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_no_list_price",
+    "label": "update quotes.nb_fix_no_payment_terms (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_one_time_credit",
+    "label": "update quotes.nb_fix_missing_term (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_payment_too_long",
+    "label": "update quotes.nb_fix_quote_discount (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_zero_list",
+    "label": "update quotes.nb_fix_total (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_term_not_covered",
+    "label": "update quotes.nb_fix_messages (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_unreadable",
+    "label": "update quotes.nb_dd_currency (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_dd_total",
+    "label": "update quotes.nb_dd_no_recurring (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_required_approver",
+    "label": "update quotes.nb_dd_mixed_terms (groupName)",
     "status": 200
   },
   {
-    "label": "unchanged quotes.nb_route_outcome",
+    "label": "update quotes.nb_dd_no_list_price (groupName)",
+    "status": 200
+  },
+  {
+    "label": "update quotes.nb_dd_one_time_credit (groupName)",
+    "status": 200
+  },
+  {
+    "label": "update quotes.nb_dd_payment_too_long (groupName)",
+    "status": 200
+  },
+  {
+    "label": "update quotes.nb_dd_zero_list (groupName)",
+    "status": 200
+  },
+  {
+    "label": "update quotes.nb_dd_term_not_covered (groupName)",
+    "status": 200
+  },
+  {
+    "label": "update quotes.nb_dd_unreadable (groupName)",
+    "status": 200
+  },
+  {
+    "label": "update quotes.nb_dd_total (groupName)",
+    "status": 200
+  },
+  {
+    "label": "update quotes.nb_required_approver (groupName)",
+    "status": 200
+  },
+  {
+    "label": "update quotes.nb_route_outcome (groupName)",
     "status": 200
   }
 ]
