@@ -262,3 +262,10 @@ Suspected, not proven (open points, none can be settled offline):
 - Not built: the approval workflow. Nothing in HubSpot reads `nb_route_outcome`.
 - Tests: 273 passed. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
 - `run_request.yaml` is `steps: []`.
+
+## Group rename, 2026-12-03: preparation
+
+- Renamed the invented company everywhere in the repository. The HubSpot property group is now `nb_approval` (label "NB approval"). Property names are unchanged. No generated report number changed (checked by a text comparison of every tracked file against the pre-rename tree with only the name strings mapped).
+- `step_create_properties.py` now also (a) updates the group, label and description of an existing property, (b) sends a group-only update for each of the 10 rollups, which it never creates, (c) leaves an unchanged formula out of an update that changes other fields, (d) prints the number of creates and updates. 6 offline tests with a fake property store cover these paths.
+- The workflow now runs from the branch `hubspot-sandbox`.
+- Run 47169168286 (`ping`): SUCCESS. `ping ok: token present, portal check passed`. No file changed.
