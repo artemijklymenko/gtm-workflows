@@ -68,11 +68,11 @@
     ],
     "group_names": [
       "bundleinformation",
+      "earlier_group_name_withheld",
       "lineiteminformation",
       "lineitemproductinformation",
       "lineitemquoteinformation",
       "multi_currency_prices",
-      "nb_approval",
       "nb_approval",
       "price",
       "productlineiteminformation",
@@ -285,7 +285,7 @@
     ],
     "group_names": [
       "dealinformation",
-      "nb_approval",
+      "earlier_group_name_withheld",
       "nb_approval",
       "quoteinformation",
       "quoteremindersinformation",

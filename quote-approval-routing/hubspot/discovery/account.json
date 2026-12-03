@@ -3,7 +3,6 @@
     "accountType": "DEVELOPER_TEST",
     "companyCurrency": "USD",
     "dataHostingLocation": "eu1",
-    "portalId": 000000000,
     "timeZone": "US/Eastern"
   },
   "account_keys_returned": [
