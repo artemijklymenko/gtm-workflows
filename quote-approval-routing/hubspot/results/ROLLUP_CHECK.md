@@ -4,16 +4,16 @@ Expected value = sum, max or min of the source line property over the line items
 
 | Rollup | Function | Source property | Quotes | Matched | Mismatched | Blank | Distinct expected values |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `nb_ru_annual_list` | sum | `nb_line_annual_list` | 43 | 43 | 0 | 0 | 15 |
-| `nb_ru_annual_net` | sum | `nb_line_annual_net` | 43 | 43 | 0 | 0 | 25 |
-| `nb_ru_recurring_lines` | sum | `nb_line_is_recurring` | 43 | 43 | 0 | 0 | 3 |
-| `nb_ru_bad_lines` | sum | `nb_line_bad` | 43 | 43 | 0 | 0 | 1 |
-| `nb_ru_missing_term_lines` | sum | `nb_line_missing_term` | 43 | 43 | 0 | 0 | 2 |
-| `nb_ru_no_list_price_lines` | sum | `nb_line_no_list_price` | 43 | 43 | 0 | 0 | 2 |
-| `nb_ru_no_autorenew_lines` | sum | `nb_line_no_autorenew` | 43 | 43 | 0 | 0 | 3 |
-| `nb_ru_one_time_credit_lines` | sum | `nb_line_one_time_credit` | 43 | 43 | 0 | 0 | 1 |
-| `nb_ru_term_max` | max | `nb_line_term_hi` | 43 | 43 | 0 | 0 | 12 |
-| `nb_ru_term_min` | min | `nb_line_term_lo` | 43 | 43 | 0 | 0 | 12 |
+| `nb_ru_annual_list` | sum | `nb_line_annual_list` | 44 | 44 | 0 | 0 | 15 |
+| `nb_ru_annual_net` | sum | `nb_line_annual_net` | 44 | 44 | 0 | 0 | 26 |
+| `nb_ru_recurring_lines` | sum | `nb_line_is_recurring` | 44 | 44 | 0 | 0 | 3 |
+| `nb_ru_bad_lines` | sum | `nb_line_bad` | 44 | 44 | 0 | 0 | 1 |
+| `nb_ru_missing_term_lines` | sum | `nb_line_missing_term` | 44 | 44 | 0 | 0 | 2 |
+| `nb_ru_no_list_price_lines` | sum | `nb_line_no_list_price` | 44 | 44 | 0 | 0 | 2 |
+| `nb_ru_no_autorenew_lines` | sum | `nb_line_no_autorenew` | 44 | 44 | 0 | 0 | 3 |
+| `nb_ru_one_time_credit_lines` | sum | `nb_line_one_time_credit` | 44 | 44 | 0 | 0 | 1 |
+| `nb_ru_term_max` | max | `nb_line_term_hi` | 44 | 44 | 0 | 0 | 12 |
+| `nb_ru_term_min` | min | `nb_line_term_lo` | 44 | 44 | 0 | 0 | 12 |
 
 ## Mismatches
 
