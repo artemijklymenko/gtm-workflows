@@ -296,3 +296,9 @@ Suspected, not proven (open points, none can be settled offline):
 ## Group rename, 2026-12-03: compare
 
 - Run 47170541508 (`compare`): SUCCESS. `results/COMPARE.md`: PASS, 44 of 44 quotes matched, 0 mismatched, 0 not calculated, 1,325 of 1,325 values matched. Same counts as the runs of 2026-12-01. Nothing went blank after the move.
+
+## Group rename, 2026-12-03: create_properties again, then steps empty
+
+- Run 47170726971 (`create_properties`): SUCCESS. `creates: 0 updates: 0 (properties updated 0, rollups moved 0, unchanged 56)`, `failures: none`. The step is idempotent after the move.
+- Account after the runs of this date: the group `nb_approval` on quotes and on line items holds all 56 `nb_` properties (46 made through the API, 10 rollups made by hand in the UI, all moved by a group-only update). 44 seeded NB-TEST quotes still match the engine, 1,325 values. The earlier group still exists on both objects, because this build deletes nothing in HubSpot; removing it is a manual step in the HubSpot UI.
+- `run_request.yaml` is `steps: []` again.
