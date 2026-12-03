@@ -269,3 +269,7 @@ Suspected, not proven (open points, none can be settled offline):
 - `step_create_properties.py` now also (a) updates the group, label and description of an existing property, (b) sends a group-only update for each of the 10 rollups, which it never creates, (c) leaves an unchanged formula out of an update that changes other fields, (d) prints the number of creates and updates. 6 offline tests with a fake property store cover these paths.
 - The workflow now runs from the branch `hubspot-sandbox`.
 - Run 47169168286 (`ping`): SUCCESS. `ping ok: token present, portal check passed`. No file changed.
+
+## Group rename, 2026-12-03: create_properties (move into `nb_approval`)
+
+- Run 47169381667 (`create_properties`): SUCCESS. Created the group `nb_approval` on quotes and on line items (201 each). Updated 56 properties with a group-only change (200 each): 46 properties made through the API and the 10 rollups made by hand in the UI. The API accepted the group-only update on the rollups, so they moved too. `creates: 0 updates: 56`, `failures: none`. 56 of 56 `nb_` properties exist. No formula was sent. Nothing was deleted: the earlier group still exists in the account and is now empty of `nb_` properties.
