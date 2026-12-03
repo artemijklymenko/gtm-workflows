@@ -292,3 +292,7 @@ Suspected, not proven (open points, none can be settled offline):
 ## Group rename, 2026-12-03: rollup_check
 
 - Run 47170314359 (`rollup_check`, read only): SUCCESS. 440 of 440 rollup values matched (10 rollups on 44 quotes), 0 mismatched, 0 blank. The 4 quotes with no associated line items returned blank for all 10 rollups, as before. The rollups give the same values after the move to the new group.
+
+## Group rename, 2026-12-03: compare
+
+- Run 47170541508 (`compare`): SUCCESS. `results/COMPARE.md`: PASS, 44 of 44 quotes matched, 0 mismatched, 0 not calculated, 1,325 of 1,325 values matched. Same counts as the runs of 2026-12-01. Nothing went blank after the move.
