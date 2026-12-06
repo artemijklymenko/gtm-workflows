@@ -58,7 +58,7 @@ python ai-account-scoring/check_promotion.py   # exits with code 1 on purpose, s
 python -m pytest deal-to-invoice -q
 python deal-to-invoice/run.py
 
-# buying signal routing (the tests take about 100 to 205 s, run.py about 33 to 58 s)
+# buying signal routing (the tests take about 100 to 205 s, run.py about 38 to 58 s)
 python -m pytest buying-signal-routing -q
 python buying-signal-routing/run.py
 ```

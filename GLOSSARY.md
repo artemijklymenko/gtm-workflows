@@ -4,9 +4,9 @@ Plain meanings for terms used across the builds, in the sense each build uses th
 
 **Second implementation used for checking (the repo calls it an oracle).** A separately written version of the rules, used only to check the first. Both get the same cases and their answers are compared. Used in quote-approval-routing and deal-to-invoice. It cannot catch a mistake that both versions share, such as a misreading of the policy.
 
-**Idempotency key.** A unique label on a request, so that sending it twice has the effect of sending it once. In deal-to-invoice each invoice request carries one, and a finance system that honors it returns the original invoice instead of making a second.
+**Idempotency key.** A unique label on a request, so that sending it twice has the effect of sending it once. In deal-to-invoice each invoice request carries one, and a finance system that honors it returns the original invoice instead of making a second. If finance ignores keys, the sender's own lookup by key before any resend is the protection, and duplicate delivery by finance itself is not prevented.
 
-**Shadow mode.** The score is calculated and logged but not shown to anyone, so no rep acts on it. ai-account-scoring keeps its fit score in shadow mode because the score did not meet its own promotion bar.
+**Shadow mode.** The score is calculated and logged but not shown to anyone, so no rep acts on it. ai-account-scoring keeps its fit score in shadow mode: it is computed and logged and shown to nobody, because the score has not met a bar that was written after its first test failed.
 
 **Backtest.** Replaying the rules on past data to see what they would have done, then comparing with what really happened. Used in buying-signal-routing, forecast-and-pipeline and customer-health-and-solution-priority. Here the past data is synthetic.
 

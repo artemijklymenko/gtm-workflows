@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml/badge.svg?branch=integration)](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml)
 
-Seven worked revenue-operations problems on one invented company, Nethbrook, each drawn on one page before any code, tested, independently reviewed, with a plain list of what broke and what was cut.
+Seven worked revenue-operations problems on one invented company, Nethbrook. Each has a one-page workflow diagram, a design document, tests, an independent review, and a plain list of what broke and what was cut.
 
 ## Who built this
 
@@ -18,21 +18,21 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 
 ## The seven builds
 
-| Build | The question | What it found |
+| Build | The question | What it found (synthetic data) |
 | --- | --- | --- |
-| [quote-approval-routing](quote-approval-routing/) | Who must approve a sales quote, and why? | The written policy became one tested decision, and its HubSpot formulas matched it on all 44 test quotes. |
-| [forecast-and-pipeline](forecast-and-pipeline/) | What should the quarter forecast say, and which deals need review? | No weighted method clearly beat the reps' own Commit. The flags rank loss risk but do not predict slips. |
-| [customer-health-and-solution-priority](customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions get built? | Red flagged all 15 churns or downgrades a month ahead, on an easy test. A simpler score is nearly as good. |
-| [segment-coverage](segment-coverage/) | Which segments earn their rep coverage, and who should cover what? | The model recommends no rep move and no segment cut. One segment narrowly misses the evidence bar. |
-| [ai-account-scoring](ai-account-scoring/) | Can rules and a model write a checked pre-meeting brief? | The fit score did not meet its own bar, so it runs hidden in shadow mode. The later-deal test was inconclusive. |
-| [deal-to-invoice](deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Only 13 of 126 closed deals were ready to invoice at close, and a wrong invoice builder still passes the reconciliation check. |
-| [buying-signal-routing](buying-signal-routing/) | Which buying signals deserve a rep's time, and who gets the alert? | The test recovers the planted effect and little else. Suppression does the work; the score threshold adds nothing. |
+| [quote-approval-routing](quote-approval-routing/) | Who must approve a sales quote, and why? | The written policy became one tested decision. Its HubSpot formulas matched it on all 44 test quotes; 4 credit cases could not be tested there, and the approval workflow is not built. |
+| [forecast-and-pipeline](forecast-and-pipeline/) | What should the quarter forecast say, and which deals need review? | No weighted method clearly beat the reps' own Commit on three finished quarters. The flags rank loss risk on a small sample and do not predict slips. |
+| [customer-health-and-solution-priority](customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions get built? | Red flagged all 15 churns or downgrades a month ahead, on an easy test. A simpler usage-and-trend score matched it at one month, did better at two and caught fewer at three (6 against 9 of 13). |
+| [segment-coverage](segment-coverage/) | Which segments earn their rep coverage, and who should cover what? | The model recommends no rep move and no segment cut. One segment is just under the evidence bar. |
+| [ai-account-scoring](ai-account-scoring/) | Can rules and a model write a checked pre-meeting brief? | The fit score did not meet its bar, so it is computed and logged but shown to nobody. The later-deal test was inconclusive, with the best estimate unfavourable. |
+| [deal-to-invoice](deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had a quote in the data and 13 passed the readiness gate. Duplicate protection depends on finance honoring keys, and a wrong invoice builder still passes reconciliation. |
+| [buying-signal-routing](buying-signal-routing/) | Which buying signals deserve a rep's time, and who gets the alert? | Suppression removes most of the volume. The score threshold adds nothing measurable, on data built so that only signal type matters. |
 
 Terms are explained in [GLOSSARY.md](GLOSSARY.md).
 
 ## How each build is made
 
-- Design page first, written before any code.
+- A design page before the code. The first build, quote approvals, is the exception: its first code was committed before its design page.
 - One change at a time, each recorded in a change log with before and after numbers.
 - An independent review. A separate reviewer that had not seen the build being made reviewed each finished build.
 - A list of what broke and how it was found, in each build's README.
@@ -51,4 +51,4 @@ Built with an AI coding assistant. The change log in each build lists every chan
 
 ## Run it
 
-Python 3.12 or later: `pip install "pyyaml>=6.0" "pytest>=8.0" "matplotlib>=3.8" "requests>=2.31"`. There are 1,531 tests across eight test sets. [RUNNING.md](RUNNING.md) has a five-minute start, every run command and the shared data notes. The Nethbrook company brief is in [company/](company/README.md).
+Python 3.12 or later: `pip install "pyyaml>=6.0" "pytest>=8.0" "matplotlib>=3.8" "requests>=2.31"`. There are 1,536 tests across eight test sets. [RUNNING.md](RUNNING.md) has a five-minute start, every run command and the shared data notes. The Nethbrook company brief is in [company/](company/README.md).
