@@ -310,3 +310,8 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 - `step_create_properties.py` updates an existing property's group, label and description with a body that holds only the changed fields, sends a group-only update for each existing rollup (it still never creates one), leaves an unchanged formula out of an update, and prints the number of creates and updates. 6 offline tests. Live: 56 group updates, then 0 creates and 0 updates (BUILD_LOG.md, 2026-12-03).
 - `client.py` reads the expected account ID from `HUBSPOT_PORTAL_ID` and, independently of the ID, requires the account type `DEVELOPER_TEST`. A missing or empty variable stops the run before any request. 24 offline tests. The account ID is no longer in any file, and `discover` no longer saves it.
 - Tests: 273 before, 303 after (6 + 24 new). The exhaustive check and `render_formulas.py --check` are unchanged.
+
+## README first screen for a non-engineer (6 December 2026)
+- Moved: the README now opens with the problem (reps do not know who must approve a quote, so quotes wait), then a short Limits block, the workflow diagram, a three-bullet Status and a five-bullet "What it found". The eight HubSpot status bullets moved to the new `hubspot/STATUS.md`, with only the file paths adjusted. `hubspot/BUILD_LOG.md` was not touched.
+- Reworded: the sentence "Each item below is real." was cut. "All 164 tests" now reads "All 164 tests that existed at the time", because the count is historical. Rollup and oracle are explained where they first appear. The closing line about the AI coding assistant was removed, since it is stated once in the top-level README.
+- No doc test pins the README of this build, so none changed. Tests: counts unchanged.

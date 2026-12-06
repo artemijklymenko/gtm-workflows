@@ -1,21 +1,16 @@
 # Quote approval routing
 
-Quotes wait for approval because nobody is sure who must approve them, and a wrong route means a wrong discount reaches a customer.
-This build turns a written approval policy for a fictional company, Nethbrook, into one tested decision: for each quote, who approves it and why.
-It is a reference build for review. It is not a finished CRM integration, and it is not a general pricing engine.
+## What this does for a revenue team
 
-## Status
+Quotes wait for approval because reps do not know who must approve them, and a wrong route means a wrong discount reaches a customer. This build turns a written approval policy for a fictional company, Nethbrook, into one tested decision for each quote: who approves it and why, or what the rep must fix first. Reps, approvers and the deal desk all work from the same answer.
 
-- Done: the written policy, a Python reference engine, and the test suite (303 tests).
-- Done: HubSpot field definitions (56 properties) generated from the policy and checked in a small simulator. The formula grammar was corrected after probing the live developer test account (see CHANGELOG D1 to D4).
-- Done in HubSpot (developer test account): all 56 properties exist, in the property group `nb_approval` on quotes and line items. The 10 rollups were created by hand in the UI and are confirmed by the API (name, type, group). 46 properties were created through the API; re-running `create_properties` changes nothing. When the invented company was renamed, the properties were moved into the new group with group-only updates (the API accepted this for the rollups too); the 44 quotes still match the engine. The earlier group still exists in the account and holds none of the 56 properties; removing it is a manual step in the HubSpot UI.
-- Done in HubSpot: 44 seeded test quotes with 85 line items (`hubspot/seed_cases.yaml`). The compare step read all 44 back: 44 of 44 matched the Python engine and the simulator, 1,325 of 1,325 values (`hubspot/results/COMPARE.md`). The 10 rollups returned the expected sum, max or min on every quote (`hubspot/results/ROLLUP_CHECK.md`). An exact-half rounding case (10.005 percent) came back as 10.01, the same as the engine.
-- Limits of that result: HubSpot refuses a negative line item price, so the 4 credit cases (examples 05 and 09, a credit-only quote, a one-time credit) could not be seeded and are not tested live. Two rollups (`nb_ru_bad_lines`, `nb_ru_one_time_credit_lines`) returned 0 on every seeded quote, so the data cannot show that their source property is right.
-- Not done: the approval workflow in HubSpot. Nothing in HubSpot reads `nb_route_outcome` yet. Leftovers in the test account that cannot be deleted by this build: probe records and four half-made credit quotes (see `hubspot/BUILD_LOG.md`).
+## Limits
 
-Every company, price and policy here is fictional.
+- A reference build for review. It is not a finished CRM integration, and it is not a general pricing engine.
+- Every company, price and policy here is fictional.
+- The approval workflow in HubSpot is not built, and credit lines could not be tested there (see Status).
 
-## The workflow
+## The workflow on one page
 
 ```mermaid
 flowchart TD
@@ -33,7 +28,25 @@ flowchart TD
   I --> J
 ```
 
-The approval workflow reads only the one field. A policy change changes the fields, not the workflow. The workflow is not built yet in HubSpot (see Status).
+The approval workflow reads only the one field. A policy change changes the fields, not the workflow. The workflow is not built yet in HubSpot (see Status below).
+
+## Status
+
+- Built and tested: the written policy, a Python reference engine, the test suite (303 tests) and 56 HubSpot field definitions generated from the policy and checked in an offline simulator.
+- Ran in a HubSpot developer test account: all 56 properties exist, and 44 seeded test quotes read back from HubSpot matched the engine (44 of 44, 1,325 of 1,325 values).
+- Not built: the approval workflow in HubSpot (nothing reads the result field yet). Credit lines could not be tested there, because HubSpot refuses a negative line item price.
+
+The detailed HubSpot status, with the leftovers in the test account, is in [hubspot/STATUS.md](hubspot/STATUS.md).
+
+## What it found
+
+- A negative one-time line hid a discount: a quote with a one-time credit auto-approved at "0% discount". It now goes to the deal desk. This is a rule change that needs the owner's confirmation.
+- A wrong approver name in a reason passed every test until an independent review caught it. The tests now check the exact reason text and the approver each reason names.
+- Two implementations of the policy disagreed on absurdly large values, so sanity limits now apply in both, in the test grid and in the HubSpot formulas.
+- The live HubSpot account treated blank inputs differently from what the design assumed. Every comparison now checks that a value is present before using it.
+- HubSpot refuses a negative line item price, so credits cannot be entered that way at all. This is a policy question for the owner.
+
+Details, in order: [What breaks, and how it was found](#what-breaks-and-how-it-was-found) and [CHANGELOG.md](CHANGELOG.md).
 
 ## The policy in brief
 
@@ -65,10 +78,10 @@ More detail in [DESIGN.md](DESIGN.md).
 
 ## What breaks, and how it was found
 
-Each item below is real. The change log has the details and the test numbers: [CHANGELOG.md](CHANGELOG.md).
+The change log has the details and the test numbers: [CHANGELOG.md](CHANGELOG.md).
 
 - Float maths at exact edges. A quote with exactly a 10% discount works out as 10.000000000000007% in ordinary floats, which would tip it above the "up to 10%" line. Pinned by a hand-written test. Changed: the engine uses exact decimals and rounds before comparing.
-- A wrong approver label in a reason passed every test. An independent review changed the payment-terms reason to name the discount rule's approver. All 164 tests and the full grid still passed. Caught by the reviewer, not by the suite. Changed: exact-text reason tests and a check on every generated quote that each reason names its own rule's approver.
+- A wrong approver label in a reason passed every test. An independent review changed the payment-terms reason to name the discount rule's approver. All 164 tests that existed at the time and the full grid still passed. Caught by the reviewer, not by the suite. Changed: exact-text reason tests and a check on every generated quote that each reason names its own rule's approver.
 - Huge values made the two implementations disagree. A quantity of 1e30 made the engine fail with an internal error while the independent second implementation approved the quote. Caught by the review. Changed: sanity limits in the policy file (quantity 1,000,000, price 10,000,000), applied in both implementations, the test grid and the HubSpot formulas.
 - A negative one-time line hid a discount. One-time lines were ignored, so a 40,000 quote with a one-time credit of 8,000 auto-approved with "discount 0%". Caught by the review. Changed: such a quote now goes to deal desk. This is a rule change that needs the owner's confirmation.
 - A test filter, not a formula, caused the first simulator mismatch. In the first full run of the generated formulas against the engine, 1 quote differed. In Python, `1 == True`, so the test let an integer through as a checkbox value. Fixed in the test.
@@ -77,7 +90,7 @@ Each item below is real. The change log has the details and the test numbers: [C
 - The result files of the first live run were never committed. The commit-back step passed three folder names to `git add`, two of which did not exist yet, so git added nothing and the `|| true` hid it. Changed: each folder is added only if it exists.
 - A blank input did not behave as designed. The design assumed a blank in a condition counts as false, so the else branch runs. The live account returned blank for the whole `if`. In the simulator, 31 of 63,954 grid quotes then gave a wrong answer, including a blank line kind that approved a quote the engine sends to deal desk. Changed: every comparison sits behind an `is_present` check (CHANGELOG D2).
 - The API refused the first formulas. `else ... endif` gave a `ParserException` (D1). A bare reference to a text calculation gave `String is not compatible with input type: BigDecimal` (D3). `is_present(x)` on a select or checkbox was false even when set (D2). Each was found in a live run, fixed in the generator and pinned by a test.
-- Rollups cannot be created through the API: `Invalid input JSON ... Enum type must be one of: [calculation_equation, checkbox, ...]`. They were created in the HubSpot UI. The API shows their type and group but not their aggregation or source property, so the sources were proven by values (`hubspot/results/ROLLUP_CHECK.md`).
+- Rollups (quote fields that total up, or take the highest or lowest of, line item values) cannot be created through the API: `Invalid input JSON ... Enum type must be one of: [calculation_equation, checkbox, ...]`. They were created in the HubSpot UI. The API shows their type and group but not their aggregation or source property, so the sources were proven by values (`hubspot/results/ROLLUP_CHECK.md`).
 - HubSpot refuses a negative line item price. The first seed run failed 4 cases with `Price: '-15000' was not valid (must not be negative)`. A probe showed that updating a line to a negative price fails the same way. The credit cases cannot be seeded, so the credit rules are covered by the engine and the simulator only. A policy question follows for the owner: credits cannot be entered as a negative price in HubSpot at all.
 - A check that looks complete was not. The first compare passed 43 of 43 but read only five quote values, so 8 of 10 rollups were checked only through their effect on the approver. A separate read-only check of all 10 rollups was added. It also showed that two rollups cannot be told from a wrong source with the seeded data.
 
@@ -107,7 +120,7 @@ The open decisions are listed in [DESIGN.md](DESIGN.md) section 7.
 - Scenario tests (83): hand-written quotes for each outcome, each pre-check and each kind of bad input, plus the nine example files.
 - Boundary tests (77): every band edge and threshold, exactly at it, just below and just above, with the expected answers written out as literal values.
 - Reason tests (17): exact text for each kind of reason, and the label each reason must carry.
-- Generated grid (9 tests, plus a full run by script): 65,772 quotes (1,137 auto-approved, 30,131 approval required, 11,251 fix and resubmit, 23,253 deal desk). Each goes through the engine and through a second implementation, the oracle, and the answers are compared. The oracle shares no code with the engine, does not read the YAML, and has every policy number written in as a literal. Result: 0 mismatches. In 65,772 quotes no quote hit the engine's internal error path.
+- Generated grid (9 tests, plus a full run by script): 65,772 quotes (1,137 auto-approved, 30,131 approval required, 11,251 fix and resubmit, 23,253 deal desk). Each goes through the engine and through a second implementation (the oracle: a separately written version of the rules, used only to check the first), and the answers are compared. The oracle shares no code with the engine, does not read the YAML, and has every policy number written in as a literal. Result: 0 mismatches. In 65,772 quotes no quote hit the engine's internal error path.
 - HubSpot formulas (20 tests): the generated formulas, run in an offline simulator that follows the blank and grammar rules read from HubSpot, give the same outcome as the engine. They include one-blank-field variants of every example quote and checks on the grammar the API accepted.
 - HubSpot build steps (97 tests): the seed, compare, rollup-check and create-properties steps, the seed case list and the account check in `hubspot/client.py` (24 tests: missing or empty variable, missing token, wrong account ID, wrong account type, failed read), run against fake HubSpot clients. No test calls HubSpot.
 
@@ -140,5 +153,3 @@ Everything above runs offline. The live steps run only through the GitHub Action
 2. On the branch `hubspot-sandbox`, list one step in `hubspot/run_request.yaml` (`steps: [ping]`, then `discover`, `create_properties`, `rollup_check`, `compare`) and push. A push that touches `hubspot/` starts the workflow. A push to `integration` or `main` never does.
 3. The scripts stop before changing anything unless both checks hold: the account ID equals `HUBSPOT_PORTAL_ID`, and HubSpot reports the account type `DEVELOPER_TEST`. If `HUBSPOT_PORTAL_ID` is missing or empty, nothing is contacted at all. The account type rule is fixed in `hubspot/client.py`; no setting changes it.
 4. The workflow commits the result files (`discovery/`, `results/`, `state/`) back to the branch. `steps: []` makes a run contact nothing.
-
-Built with an AI coding assistant. The change log lists every change in order.
