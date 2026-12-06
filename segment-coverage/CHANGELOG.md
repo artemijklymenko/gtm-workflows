@@ -205,3 +205,7 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 - Doc test changed: `tests/test_docs.py`, `test_the_readme_puts_the_limits_on_the_first_screen_and_keeps_its_order`. It now pins: no "Limits in short" line, "## Limits" with 3 to 5 bullets inside the first 30 lines and above the diagram, the answer-file and bar-rule wording in the first 30 lines, the glossary link as the last bullet, an opener with no figures, and at most 6 findings.
 - No number, rule, config value or generated file changed.
 
+## 26. Final accuracy pass (2026-12-06)
+- Reworded: "It points to one segment and to no individual" now says that one rep-by-segment cell is on a watch list and cannot be told apart from chance (README "Limits" and the watch-list finding agree).
+- Reworded: "pulls every win rate toward its segment average" now says each rep's win rate is pulled toward the rate of the other reps in the same segment, which is the comparator in the Method table.
+- No test changed. No number, rule, config value or generated file changed.

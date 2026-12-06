@@ -4,13 +4,13 @@
 
 This model helps a VP Sales and a CEO decide which account executives (AEs) cover which segments, and which segments are not earning their coverage. It separates what the numbers support from the judgment call a sales leader still has to make.
 
-It pulls every win rate toward its segment average and recommends a change only when the evidence clears a stated bar. The evidence bar is how sure the model must be before it recommends acting. Anything under the bar is shown as a lead or a watch item, not as a finding.
+It pulls each rep's win rate toward the rate of the other reps in the same segment, and recommends a change only when the evidence clears a stated bar. The evidence bar is how sure the model must be before it recommends acting. Anything under the bar is shown as a lead or a watch item, not as a finding.
 
 ## Limits
 
 - **Synthetic data on an invented company.** Nethbrook is fictional and the data was generated with behaviours planted on purpose. The model claims no real-world result.
 - **A planning model, not a live system.** It runs once on a CSV export. Nothing is connected to a CRM.
-- **One year of data is thin.** It points to one segment and to no individual. Even the segment evidence stops just short of the bar. The rule that sets the bar was written after the answer key was read, so the bar was not fixed in advance of the key (see [VALIDATION.md](VALIDATION.md)).
+- **One year of data is thin.** It points to one segment. One rep-by-segment cell is on a watch list and cannot be told apart from chance. Even the segment evidence stops just short of the bar. The rule that sets the bar was written after the answer key was read, so the bar was not fixed in advance of the key (see [VALIDATION.md](VALIDATION.md)).
 - The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
 - Terms are explained in the [glossary](../GLOSSARY.md).
 
