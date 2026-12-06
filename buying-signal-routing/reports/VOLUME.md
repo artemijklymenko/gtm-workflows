@@ -95,7 +95,7 @@ Shares of the reduction from all 9,657 rows to 1,256 alerts, and from the matche
 | scoring | 845 | 10.1% | 11.7% |
 | routing | 0 | 0.0% | 0.0% |
 
-Suppression does the work: 74.5% of the reduction from matched items to alerts. Most of it is account state (an open deal or a customer), not anything about the signal. The cap removes nothing and moves 10 of 1,256 alerts into a digest. The cap almost never binds.
+Suppression removes most of the volume: 74.5% of the reduction from matched items to alerts. Most of it is account state (an open deal or a customer), not anything about the signal. The cap removes nothing and moves 10 of 1,256 alerts into a digest. The cap almost never binds.
 
 ## The cap at several values
 

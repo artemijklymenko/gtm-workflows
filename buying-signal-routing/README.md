@@ -8,7 +8,7 @@ The filtering rules are called suppression: the account is already a customer, a
 
 ## Limits
 
-- **Synthetic data on an invented company.** The generator read the creation dates of real deals and placed signals tied to them 3 to 40 days before, so the backtest can only recover what was planted. Nothing here is blind or independent, and nothing says that an alert causes a deal.
+- **Synthetic data on an invented company.** The generator read the creation dates of the deals in the shared synthetic data and placed signals tied to them 3 to 40 days before, so the backtest can only recover what was planted. Nothing here is blind or independent, and nothing says that an alert causes a deal.
 - **No real rep saw an alert.** Rep responses are simulated and marked `simulated` in every output file that carries one. They support no conclusion about rep behaviour.
 - **Nothing is connected.** No CRM, chat tool, email or AI model is called. The alert text is a template and the CRM output is a set of CSV files.
 - The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
@@ -93,7 +93,7 @@ Full counts in [VALIDATION.md](VALIDATION.md).
 - Duplicates: 457 second reports found and 155 missed (100 with event times more than 48 hours apart, 55 whose first report never reached dedupe). The 100 are by construction: the generator gives 20% of second reports an event time 49 to 72 hours from the first, against a 48-hour window. All 20 bursts left one signal.
 - Suppression: no error in either direction when the match was right. All errors follow a wrong match. The check shares its definitions with the pipeline, so it finds implementation errors and not wrong definitions.
 - Ranking of the types: `new_hire` and `job_advert` found. `partner_post` not separable from chance. `company_news` and `web_visit` at chance.
-- Tied alerts are alerts on a signal that the generator placed before a real deal. "Tied" is counted on six bases, each defined in the table "What 'tied' counts" in `VALIDATION.md` section 6, and every sentence below names its base.
+- Tied alerts are alerts on a signal that the generator placed before a deal in the shared synthetic data. "Tied" is counted on six bases, each defined in the table "What 'tied' counts" in `VALIDATION.md` section 6, and every sentence below names its base.
 - Alerts split into tied and not tied (section 6, base: the 997 alerts with a full outcome window): 141 tied alerts, 141 hits by construction. 856 not tied alerts, lift 1.03.
 
 ## What breaks, and how it was found

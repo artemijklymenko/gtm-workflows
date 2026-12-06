@@ -208,7 +208,7 @@ def effect_section(R, T, gcfg):
 
 
 def tied_split(R, T):
-    """Alerts in the evaluation window, split by whether the generator tied them to a real deal on the alerted account.
+    """Alerts in the evaluation window, split by whether the generator tied them to a deal in the shared data on the alerted account.
 
     A tied alert is a signal the generator placed before a real new-business deal on the same account. Rows: one per type
     and one for all. Each has the tied count and hits, and the not-tied group evaluated like any other group."""
@@ -278,7 +278,7 @@ def tied_by_half(R, T):
 def planted_fate(R, T):
     """Where every tied signal ended: one line per final place, and who blocked the ones suppressed as recently alerted.
 
-    Tied rows are all planted rows tied to a real deal, second reports included, malformed rows excluded (they never reach the
+    Tied rows are all planted rows tied to a deal in the shared data, second reports included, malformed rows excluded (they never reach the
     pipeline as signals). A blocker is the latest alert on the same account, in arrival order, before the blocked signal."""
     dec = {d["row"]: d for d in R["result"]["decisions"]}
     alerts = defaultdict(list)
@@ -615,7 +615,7 @@ def build(R, answer_dir, gcfg):
     ts = sum(f["survived suppression"] for f in funnel.values())
     ta = sum(f["alerted"] for f in funnel.values())
     out += ["### Where the planted signals went, and how the tied signals did", "",
-            "Base: tied first reports that passed intake. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.", "",
+            "Base: tied first reports that passed intake. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a deal in the shared synthetic data) and not tied, with the number that opened a deal.", "",
             table(["Type", "Tied signals", "Auto-matched, right account", "Survived dedupe", "Survived suppression", "Alerted", "Tied: opened a deal", "Not tied: opened a deal"], rows), "",
             f"Of {num(tt)} tied first reports that passed intake, {num(ta)} ended as an alert on the right account ({pct(ta / tt)}). {num(tt - tm)} were not auto-matched to the right account, and {num(tm - ts)} more were removed by dedupe or suppression. Suppression removes a signal when the account already has an open deal, is a customer or is do-not-contact on the arrival date, which is the rule working as designed.", ""]
     fate, blockers = planted_fate(R, T)

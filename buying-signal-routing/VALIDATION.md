@@ -173,7 +173,7 @@ A tied alert is an alert on a signal that the generator placed 3 to 40 days befo
 
 ### Where the planted signals went, and how the tied signals did
 
-Base: tied first reports that passed intake. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a real deal) and not tied, with the number that opened a deal.
+Base: tied first reports that passed intake. The last two columns are signals that cleared suppression and had a full 60-day window: tied (placed before a deal in the shared synthetic data) and not tied, with the number that opened a deal.
 
 | Type | Tied signals | Auto-matched, right account | Survived dedupe | Survived suppression | Alerted | Tied: opened a deal | Not tied: opened a deal |
 |---|---|---|---|---|---|---|---|

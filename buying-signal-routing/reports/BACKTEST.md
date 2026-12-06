@@ -96,7 +96,7 @@ Limits. The generator ties planted signals to deals by type only. It places no t
 ## What the backtest shows, and what it does not
 
 - Shows: the measuring code recovers a planted effect. It ranks the planted types in the planted order, and it finds no effect in the types that were planted with none.
-- Does not show: that the alert rule picks accounts that are better than the rest. The generator places the planted signals before real deals on the same account, and the longest lead is shorter than the outcome window. So an alert on a planted signal opens a deal by construction, and any other alert sits at the base rate. The whole-rule lift is the share of planted signals among the alerts, written as a ratio. It is a setting of the generator and not a finding. The split into tied and not tied alerts is in `VALIDATION.md` section 6, because only the answer file knows which alerts are tied.
+- Does not show: that the alert rule picks accounts that are better than the rest. The generator places the planted signals before deals in the shared synthetic data on the same account, and the longest lead is shorter than the outcome window. So an alert on a planted signal opens a deal by construction, and any other alert sits at the base rate. The whole-rule lift is the share of planted signals among the alerts, written as a ratio. It is a setting of the generator and not a finding. The split into tied and not tied alerts is in `VALIDATION.md` section 6, because only the answer file knows which alerts are tied.
 - The same holds for the lift of each type. A lift above 1 for a type is that type's planted signals counted back.
 
 ## Reading

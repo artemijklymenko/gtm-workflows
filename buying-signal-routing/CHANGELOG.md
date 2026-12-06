@@ -238,3 +238,8 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 - Reworded: "The noise type blocked the useful signals" is now "The noise type displaced some useful signals." The evidence is 56 of 89 suppressed tied rows sitting behind an untied website visit. That supports "displaced some", not "blocked".
 - Doc test changed: `tests/test_review_fixes.py`, `test_what_breaks_tells_the_review_and_does_not_soften_it`, now pins "displaced some useful signals" instead of the old phrase.
 - No number, rule, config value or generated file changed.
+
+## 40. Final accuracy pass (6 December 2026)
+- Reworded: "real deals" is now "the deals in the shared synthetic data" in `README.md` (Limits and the tied-alert bullet), `FINDINGS.md`, and the generated `VALIDATION.md` and `reports/BACKTEST.md` (changed in `routing/validation.py` and `routing/reports.py`), because the data is synthetic and the old wording could be read as real-world deals.
+- Reworded in the generator (`routing/reports.py`) and regenerated with `python buying-signal-routing/run.py`: "Suppression does the work" is now "Suppression removes most of the volume" in `reports/VOLUME.md`. Only those wording lines changed in the generated files; no number changed.
+- No test pinned the old phrases, so no test changed.
