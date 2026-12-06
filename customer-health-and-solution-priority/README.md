@@ -2,11 +2,17 @@
 
 ## What this does for a revenue team
 
-This build turns raw monthly customer signals into a readable health score, and ranks requested solutions by what they protect and what they grow.
-It shows how a CS and product team could decide which solutions to build, sell, verify or decline, using health and contract revenue instead of request counts.
+This build turns raw monthly customer signals into a readable health score, and ranks requested solutions by what they protect and what they grow. It shows how a CS and product team could decide which solutions to build, sell, verify or decline, using health and contract revenue instead of request counts.
+
 The health score is meant for customer success managers and a Head of CS, and the ranked solution list for a product and CS meeting.
 
-**Limits in short:** the data is synthetic on an invented company, the samples are small, and nothing is connected to a CRM. The full block follows the diagram.
+## Limits
+
+- **Synthetic data on an invented company.** Nethbrook (B2B SaaS, EUR) has 131 customers, 955 customer-months and 220 solution requests. Behaviours were planted in the data on purpose. The build claims no real-world result.
+- **Not connected to a CRM.** Nothing writes stages back.
+- **Small samples.** 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
+- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
+- Terms are explained in the [glossary](../GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -35,20 +41,15 @@ flowchart TD
   O -.-> R
 ```
 
-## Limits
-
-- **Synthetic data on an invented company.** Nethbrook (B2B SaaS, EUR) has 131 customers, 955 customer-months and 220 solution requests. Behaviours were planted in the data on purpose. The build claims no real-world result.
-- **Not connected to a CRM.** Nothing writes stages back.
-- **Small samples.** 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
-- **The answer key.** How it was kept apart from the analysis, and what cannot be proven about that, is in [VALIDATION.md](VALIDATION.md) and in the top-level README under [What this is and is not](../README.md#what-this-is-and-is-not). An independent review found problems after the first version. They were fixed one at a time, and `CHANGELOG.md` has the before and after numbers for each.
-
 ## What it found
 
 - **Red flagged every churn or downgrade event one month ahead, on a backtest that is easier than real life.** The signals are strong and clean by construction, so a real version should catch fewer and raise more false alarms.
-- **A simpler score does almost as well.** Usage and its trend alone match the full score at one and two months. The full score's edge is earlier warning at three months, on a very small sample.
+- **On this data a simpler score (usage plus its trend) matched the full score at one month, caught more at two months, and fewer at three.** The counts are 15 against 15 of 15 at one month, 14 against 12 of 14 at two, and 6 against 9 of 13 at three. The samples are very small.
 - **The at-risk list separates customers where action is still possible from history.** Of 16 at-risk customers, only 10 are open alerts with a renewal still ahead. The rest already renewed and are red again, or already downgraded.
 - **Only one of the three "build now" recommendations holds in every setting tested.** It is Shift swap marketplace, which stays "build now" in all 12 sensitivity settings.
 - **Demand for one solution comes mostly from customers lost or at risk.** For Offline mobile mode that share is 61%.
+
+An independent review found problems after the first version. They were fixed one at a time, and [CHANGELOG.md](CHANGELOG.md) has the before and after numbers for each. The answer-key comparison is in [VALIDATION.md](VALIDATION.md), with the top-level context under [What this is and is not](../README.md#what-this-is-and-is-not).
 
 The full numbers are in [reports/HEALTH_REPORT.md](reports/HEALTH_REPORT.md) and [reports/SOLUTION_PRIORITY.md](reports/SOLUTION_PRIORITY.md), and under "Results from this run" below.
 
@@ -140,7 +141,7 @@ A custom object for solution requests linked to companies, with the three scores
 
 ## How it is tested
 
-- 101 pytest tests in `tests/`. Unit tests use tiny hand-made fixtures with hand-computed values for every component, the score, banding, too-new customers, onboarding, the second opinion, both lenses, the release rule, the decline guards, the budget, the baselines and the at-risk statuses.
+- 103 pytest tests in `tests/`. Unit tests use tiny hand-made fixtures with hand-computed values for every component, the score, banding, too-new customers, onboarding, the second opinion, both lenses, the release rule, the decline guards, the budget, the baselines and the at-risk statuses.
 - No-lookahead checks: later rows do not change a score, and later months do not change a baseline band.
 - Regression tests pin headline numbers from the committed data and check that the reports keep the sections the review asked for.
 - Unit tests use their own fixed config, so tuning `config.yaml` keeps them passing. Three regression tests pin headline numbers from the committed data (health bands and at-risk counts, backtest hits and AUC, priority actions) and fail on any weight or threshold change, by design. When a setting is changed on purpose, those pins and the numbers in the documents are updated on purpose too.

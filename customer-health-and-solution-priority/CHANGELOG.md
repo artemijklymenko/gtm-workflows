@@ -153,3 +153,11 @@ Numbers come from a run after the fixes.
 
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
+
+## R16. README accuracy pass after the restructure (2026-12-06)
+- Reworded: "A simpler score does almost as well" is replaced by the counts at each horizon, from `VALIDATION.md` and `reports/HEALTH_REPORT.md`: on this data usage plus trend matched the full score at one month (15 against 15 of 15), caught more at two months (14 against 12 of 14) and fewer at three (6 against 9 of 13).
+- Restored in Limits: the answer-file bullet (the first analysis was written without consulting the answer file, which cannot be proven from the git history). The sentence about the independent review moved below "What it found".
+- Moved: "Limits" (5 bullets) now sits above the diagram. The "Limits in short" line is gone. The last Limits bullet links the glossary.
+- Doc tests: new file `tests/test_docs.py` (2 tests, so the suite is 103 and the README says so) pins the page pattern (no "Limits in short" line, "## Limits" with 3 to 5 bullets inside the first 30 lines and above the diagram, glossary link last, opener with no figures, at most 6 findings) and the three-horizon comparison. Entry R15 said no doc test pinned the README; that is still true of the older tests, and these are new.
+- No number, rule, config value or generated file changed.
+
