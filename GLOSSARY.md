@@ -10,7 +10,7 @@ Plain meanings for terms used across the builds, in the sense each build uses th
 
 **Backtest.** Replaying the rules on past data to see what they would have done, then comparing with what really happened. Used in buying-signal-routing, forecast-and-pipeline and customer-health-and-solution-priority. Here the past data is synthetic.
 
-**Look-ahead.** A check that wrongly uses information from after the moment of the decision. buying-signal-routing processes signals in arrival order and a test confirms that changing anything dated later does not change any earlier decision.
+**Look-ahead.** A check that wrongly uses information from after the moment of the decision. buying-signal-routing processes signals in arrival order and a test confirms that changing anything dated later does not change any earlier decision. The no-look-ahead tests cover dated events. Fields that only hold a current state with no date are not covered.
 
 **Lift.** How much better the alerted accounts did than comparable accounts that were not alerted. A lift of 1.0 means no difference. Used in buying-signal-routing.
 
@@ -22,7 +22,7 @@ Plain meanings for terms used across the builds, in the sense each build uses th
 
 **Stand-in.** A simple replacement for a system the build could not connect to. deal-to-invoice uses a file-backed finance stand-in, and ai-account-scoring uses an offline brief writer. Results tell you about the build's logic, not about any real product.
 
-**Reconciliation.** A daily comparison of what the CRM says should exist with what finance holds, to find missing, duplicate or wrong invoices. Used in deal-to-invoice.
+**Reconciliation.** A daily comparison of what the CRM says should exist with what finance holds, to find missing, duplicate or wrong invoices. Used in deal-to-invoice. In deal-to-invoice the reconciliation takes its expectation from the invoice builder, so an invoice builder that is wrong in the same way still passes.
 
 **False alarm.** A flag or alert raised when nothing was wrong. customer-health-and-solution-priority counts renewed customers who were flagged red. deal-to-invoice counts failures its gate flagged that were not real.
 

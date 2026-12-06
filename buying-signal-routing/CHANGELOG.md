@@ -233,3 +233,8 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 - Fixed: two entries were numbered 36; the later one is now 37, and its test count is corrected from 197 to 198 (the real count from `--collect-only`). The count in entry 35 is a count from the earlier date and is unchanged.
 - Doc test changed: `tests/test_readme.py`, `test_the_readme_has_its_sections_and_the_limits_on_the_first_screen`. It now pins the page pattern: no "Limits in short" line anywhere, "## Limits" with 3 to 5 bullets inside the first 30 lines and above the diagram, the answer-file and 3-to-40-days wording in the first 30 lines, the glossary link as the last bullet, an opener with no figures, and at most 6 findings.
 - No number, rule, config value or generated file changed.
+
+## 39. One wording change in "What breaks" (2026-12-06)
+- Reworded: "The noise type blocked the useful signals" is now "The noise type displaced some useful signals." The evidence is 56 of 89 suppressed tied rows sitting behind an untied website visit. That supports "displaced some", not "blocked".
+- Doc test changed: `tests/test_review_fixes.py`, `test_what_breaks_tells_the_review_and_does_not_soften_it`, now pins "displaced some useful signals" instead of the old phrase.
+- No number, rule, config value or generated file changed.
