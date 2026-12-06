@@ -182,5 +182,11 @@ A separate reviewer that had not seen the build being made found the evidence we
 - Doc tests changed in `tests/test_docs.py`: the number test now reads the README and `FINDINGS.md` together; the rule that the README ends with the AI-assistant line is replaced by rules that the first 30 lines hold the Limits block with the synthetic, stand-in and not-tax-advice statements, that the runbook link is in the first 12 lines, that the diagram comes before "What breaks", and that the AI-assistant line is absent.
 - Tests: counts unchanged.
 
+## 33. README accuracy pass (6 December 2026)
+- Reworded: the opener no longer promises a same-day alert and explains the readiness gate, idempotency key, dead-letter queue and reconciliation in plain words. The Sender row no longer says a retry cannot make a second invoice: it says what holds when finance honors keys and what the sender itself does when it does not. The Limits block again says that the faults and gaps were injected by the same build that detects them.
+- Added to "What it found": the one-outage detection result (9.0 hours, 8.5 hours, 19 of 20 windows, 36.2 hours), the 126, 35 and 13 deal counts with the 91 deals that have no quote, and the finding that duplicate protection depends on finance honoring keys. The sections follow the shared page order: summary, Limits, diagram, What it found.
+- Doc test changed in `tests/test_docs.py`: it now pins the heading order (summary, Limits, diagram, What it found, How the parts work), that the glossary link sits in Limits above the diagram, that the injected-by-the-same-build limit is in the first 30 lines, that "Limits in short", "same-day alert" and "cannot make a second invoice" are absent, and that the honors-keys finding is in "What it found".
+- Tests: counts unchanged. No number changed.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.

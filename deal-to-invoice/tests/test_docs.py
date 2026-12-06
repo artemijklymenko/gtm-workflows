@@ -32,6 +32,15 @@ def test_readme_has_the_required_parts():
         assert h in readme
     head = "\n".join(readme.split("\n")[:30]).lower()
     assert "synthetic" in head and "stand-in" in head and "not tax advice" in head and "## limits" in head
+    lines = readme.split("\n")
+    first30 = "\n".join(lines[:30])
+    assert "## What this does for a revenue team" in readme and "## The workflow on one page" in readme and "## What it found" in readme
+    assert "Limits in short" not in readme
+    assert readme.index("## What this does for a revenue team") < readme.index("## Limits") < readme.index("```mermaid") < readme.index("## What it found") < readme.index("## How the parts work")
+    assert "injected by the same build that detects them" in first30
+    assert "[glossary](../GLOSSARY.md)" in readme.split("```mermaid")[0]
+    assert "same-day alert" not in readme and "cannot make a second invoice" not in readme
+    assert "honoring the keys" in readme.split("## What it found")[1].split("## How the parts work")[0]
     assert "reports/RUNBOOK.md" in "\n".join(readme.split("\n")[:12]) and "FINDINGS.md" in readme
     assert readme.index("```mermaid") < readme.index("## What breaks")
     assert "Built with an AI coding assistant" not in readme

@@ -2,16 +2,17 @@
 
 ## What this does for a revenue team
 
-At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Finance types an invoice by hand. This build replaces the typing with a pipeline: a readiness gate at close, an invoice builder, a sender that is safe to retry, a daily reconciliation and a monitor. It is tested by breaking the link on purpose. Sales ops gets a list of what to fix before a deal can be billed, finance gets invoices it did not have to type, and whoever is on call gets a same-day alert when the link stops.
+At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Finance types an invoice by hand. This build replaces the typing with a pipeline of five parts. A check at close tests that the deal has what an invoice needs (the readiness gate). An invoice builder works out the invoices. A sender hands them to finance and retries after failures: each invoice carries a label (an idempotency key) that lets finance recognise a repeat of the same invoice, and invoices that could not be sent wait in a holding list for a person (the dead-letter queue). A daily comparison of what should have been invoiced with what finance has (the reconciliation) finds missing, duplicate and wrong invoices. A monitor raises an alert when invoices queue up or sends fail.
 
-What to do when the invoice sync stops: [`reports/RUNBOOK.md`](reports/RUNBOOK.md).
+In the design, sales ops gets a list of what to fix before a deal can be billed, and finance gets invoices it did not have to type. The build is tested by breaking the link on purpose. What to do when the invoice sync stops: [`reports/RUNBOOK.md`](reports/RUNBOOK.md).
 
 ## Limits
 
 - Synthetic data on an invented company. Nothing here is a real-world result, and nothing claims time saved.
-- The finance system is a small stand-in file with a fault injector, not a model of any real product. No CRM is connected and nothing touches the network.
-- Tax is simplified: one placeholder VAT rate per country. This is not tax advice and not a compliant invoicing system.
+- The faults and gaps were injected by the same build that detects them, so catching them shows the code agrees with its own test data, not that it would catch real problems.
+- The finance system is a small stand-in file with a fault injector, not a model of any real product. No CRM is connected and nothing touches the network. Tax is simplified: one placeholder VAT rate per country. This is not tax advice and not a compliant invoicing system.
 - Draft for review. The open decisions below are not confirmed by the owner. How the checks were built, and what they cannot show, is in [`VALIDATION.md`](VALIDATION.md) and in the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not).
+- Terms are explained in the [glossary](../GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -36,11 +37,12 @@ flowchart TD
 
 ## What it found
 
-- A monitor sees nothing until there is traffic. In the outage test the first alert came 9.0 hours after the outage began, because no invoice was waiting before then. The daily reconciliation could not read finance until the outage ended.
-- The step the build recommends cutting is calendar proration of the first period (billing a part month or quarter at the start). It is the source of one-day invoices. The default setting still keeps it on, so the build recommends a cut it does not make. Whether it stays is open decision 2.
-- Most closed deals cannot be invoiced at close. Only 13 pass the readiness gate. The rest go to a fix queue where each failure has a named owner role, and most have no accepted quote in the shared data.
-- The first chaos test passed even with the sender's safety check removed, because the finance stand-in did the work. A reviewer found this, and the suite now also runs against a stand-in that ignores the duplicate-protection keys.
+- In the one outage tested, the monitor first alerted 9.0 hours after the outage began, because no invoice was waiting before 8.5 hours in, and a monitor that depends on traffic cannot fire without one. Moving the same outage window across the data, in 19 of 20 positions nothing could fire. The daily reconciliation could not read finance until the outage ended and flagged it 36.2 hours after it began. This rests on one event and one seed.
+- Of 126 closed deals, 35 had an accepted quote in the data and 13 passed the readiness gate at close. The other 91 have no quote in the synthetic data and stay in the fix queue, where each failure has a named owner role.
+- Duplicate protection depends on finance honoring the keys, which is open decision 6. With keys honored, a repeated request returns the original invoice. With keys ignored, the sender's own lookup still prevents its own repeats, but duplicate delivery by finance made 213 extra invoices in the chaos runs, and reconciliation reported all 213.
+- The first chaos test passed even with the sender's safety check removed, because the finance stand-in did the work. A reviewer found this, and the suite now also runs against a stand-in that ignores the keys.
 - The daily reconciliation finds the injected finance errors, but it cannot see a wrong invoice formula, because it takes its expectation from the builder. Separate hand-checked tests cover the formula.
+- The step the build recommends cutting is calendar proration of the first period (billing a part month or quarter at the start). It is the source of one-day invoices. The default setting still keeps it on, so the build recommends a cut it does not make. Whether it stays is open decision 2.
 
 Full statistics, with every caveat: [`FINDINGS.md`](FINDINGS.md). Report files: [`reports/`](reports/).
 
@@ -50,7 +52,7 @@ Full statistics, with every caveat: [`FINDINGS.md`](FINDINGS.md). Report files: 
 | --- | --- | --- |
 | Readiness gate | Eleven checks at close, plus a quote check first and numeric bounds on payment terms and term. A blank is never filled. Each failure is a fix-queue row with a reason and an owner role. | `d2ilib/gate.py` |
 | Invoice builder | Quote lines to an invoice schedule: annual, quarterly or monthly, calendar stub first period where config says so, one-time lines on invoice 1, quote-level discount and credit lines carried through. Decimal money. | `d2ilib/builder.py` |
-| Sender | One idempotency key per invoice (a unique key that lets finance recognise a repeat request, so a retry cannot make a second invoice), bounded retries with backoff on a simulated clock, dead-letter queue (invoices that could not be sent wait there for a person), daily redrive. After a timeout the next step is a lookup by key, never a blind resend. The queue is kept in SQLite: an item is marked as attempting before the create call, and an item found attempting after a restart is treated as ambiguous, so its first step is a lookup. A new item also starts with a lookup. | `d2ilib/sender.py` |
+| Sender | One idempotency key per invoice (a label that lets finance recognise a repeat of the same invoice). When finance honors keys, a repeated request returns the original invoice. When it does not, the sender's own protection is the rule of looking up by key before any resend, but duplicate delivery by finance itself is not prevented. Bounded retries with backoff on a simulated clock, dead-letter queue (invoices that could not be sent wait there for a person), daily redrive. After a timeout the next step is a lookup by key, never a blind resend. The queue is kept in SQLite: an item is marked as attempting before the create call, and an item found attempting after a restart is treated as ambiguous, so its first step is a lookup. A new item also starts with a lookup. | `d2ilib/sender.py` |
 | Finance stand-in | Create, get and list invoices in a JSON file. Faults: timeout, lost response, duplicate delivery, rejection with a reason, outage window, slow period. | `d2ilib/finance_stub.py` |
 | Reconciliation | Daily. Missing (tagged with the queue it sits in; a void or cancelled invoice counts as missing), duplicate, amount mismatch (net, VAT, gross, VAT rate, exact), currency mismatch, wrong customer, field mismatch (entity, VAT ID, period dates, payment terms, due date), invoice without a deal. | `d2ilib/reconcile.py` |
 | Monitor | Queue age, error rate, reconciliation gap. Thresholds in config. | `d2ilib/monitor.py` |
