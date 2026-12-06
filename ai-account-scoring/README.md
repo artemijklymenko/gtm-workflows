@@ -1,12 +1,47 @@
 # AI account research and fit scoring, with a human approval step
 
-Two facts come first.
-1. **The fit score is not validated.** It runs in shadow mode. It is computed and logged, and no reviewer, brief, prompt or CRM field shows it. On later deals the test was inconclusive, with the point estimate unfavourable.
-2. **No live model has been run.** There was no API key. Briefs come from an offline template stand-in, so brief quality is unknown. A live client is built and switched off (see "How to run it live").
+## What this build does for a revenue team
 
-The build scores new accounts with transparent rules, writes a short pre-meeting brief from account facts, checks the brief automatically, and puts a person between the output and the CRM. Data is synthetic (a fictional company, Nethbrook). It claims no real-world result. The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](CHANGELOG.md).
+Simple rules score how well a new account fits, and a short brief is written for the first meeting from the account facts. Automatic checks run on every brief, and nothing reaches the CRM until a person approves it. The account executive gets a brief to read before the call, a reviewer decides what is written to the CRM, and the score stays hidden from reps until it passes a bar that was written down in advance.
 
-Two design changes made after an independent review wait for the owner to confirm: shadow mode with its promotion bar, and where the approval boundary sits. Other open items are in DESIGN.md section 10.
+## Limits
+
+- **The fit score is not validated.** It runs in shadow mode: it is computed and logged, and no reviewer, brief, prompt or CRM field shows it. On later deals the test was inconclusive, and the best single estimate was unfavourable.
+- **No live model has been run.** There was no API key. Briefs come from an offline template stand-in, so brief quality is unknown. A live client is built and switched off (see "How to run it live").
+- Data is synthetic (a fictional company, Nethbrook). The build claims no real-world result.
+- Two design changes made after an independent review wait for the owner to confirm: keeping the score hidden until it passes the bar, and where the approval boundary sits. Other open items are in DESIGN.md section 10.
+
+## The workflow on one page
+
+```mermaid
+flowchart TD
+  A["New account"] --> B["Facts: CRM fields now. Enrichment: Planned"]
+  B --> C["Rubric runs in shadow mode: score logged, not shown"]
+  B --> D["Model writes brief from account facts only"]
+  D --> E{"Automatic checks"}
+  E -- fail --> D2["Retry once"] --> E2{"Checks again"}
+  E -- pass --> F["Review queue"]
+  E2 -- pass --> F
+  E2 -- fail --> F
+  F --> G{"Person: approve, edit or reject"}
+  G -- "approve or edit" --> H["Write to CRM stand-in (function; CLI: Planned)"]
+  G -- reject --> I["Nothing written"]
+  H --> J["Audit log"]
+  I --> J
+  J -.-> K["Planned: edits and rejections feed the rubric and prompt"]
+```
+
+A failing brief is never dropped or fixed silently. It goes to the queue with the failures shown and cannot be approved until it passes (edit it, or reject it).
+
+## What it found
+
+- The fit score failed its own test. On later deals the top tier did slightly worse than the bottom tier, so the score stays hidden and a written bar decides when it may be shown.
+- A simpler rule based on segment alone looked better, but it is not validated either: it rests on one segment and was picked after the first result was seen.
+- The automatic checks catch crude failures such as invented names and numbers. Some bad briefs cannot be caught by patterns, so the person who approves is the real control.
+- A review found that one file edit could change an approved proposal. The writer now checks a fingerprint of the approved content and the reviewer list itself. It is a workflow control, not a security boundary.
+- A test that could not fail was found by re-reading the code, and the test files were searched for the same pattern.
+
+The full numbers are in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) and [VALIDATION.md](VALIDATION.md). How the checks were built, and what they cannot show, is explained in VALIDATION.md and in the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not). The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Status
 
@@ -34,32 +69,11 @@ Not built (Planned):
 - A rule that the account executive cannot approve their own account.
 - Matching the shadow log to later outcomes. `check_promotion.py` reads the deal data, not the log.
 
-## The workflow
-
-```mermaid
-flowchart TD
-  A["New account"] --> B["Facts: CRM fields now. Enrichment: Planned"]
-  B --> C["Rubric runs in shadow mode: score logged, not shown"]
-  B --> D["Model writes brief from account facts only"]
-  D --> E{"Automatic checks"}
-  E -- fail --> D2["Retry once"] --> E2{"Checks again"}
-  E -- pass --> F["Review queue"]
-  E2 -- pass --> F
-  E2 -- fail --> F
-  F --> G{"Person: approve, edit or reject"}
-  G -- "approve or edit" --> H["Write to CRM stand-in (function; CLI: Planned)"]
-  G -- reject --> I["Nothing written"]
-  H --> J["Audit log"]
-  I --> J
-  J -.-> K["Planned: edits and rejections feed the rubric and prompt"]
-```
-
-A failing brief is never dropped or fixed silently. It goes to the queue with the failures shown and cannot be approved until it passes (edit it, or reject it).
 
 ## Who decides the score
 
 Nobody yet. The rubric has to earn it. The tier becomes visible only when all of these hold on new closed deals that were not used to derive the rubric:
-- the 95% lower bound of the AUC is above 0.5;
+- the 95% lower bound of the AUC (a score of how well the rubric ranks winning deals above losing ones; 0.5 is no better than chance) is above 0.5;
 - the lower bound of the tier A minus tier C win-rate gap is above 0;
 - the rubric beats the segment-only baseline in a paired comparison;
 - a named sales leader has signed off the rubric file (`reviewed_by`).
@@ -80,7 +94,9 @@ How it was tested: derive on the 200 deals closed before 2026-07-01, then check 
 | Segment only | 26.8% (11/41) | 15.6% (19/122) | +11.3 (-3.0 to +27.1) | 0.59 (0.49 to 0.68) |
 | No scoring | 18.4% | 18.4% | 0 | 0.50 |
 
-The result is inconclusive, with the point estimate unfavourable. The rubric's interval includes no effect. The paired AUC difference, segment-only minus rubric (positive means segment-only is higher), is +0.14 (+0.01 to +0.26). The segment-only baseline is not validated either: its tier A is one segment (FS_SMB), its own interval includes 0.5, and it was picked after the rubric result was seen. Cut-off rows overlap and are not independent. Some accounts appear in both training and test, so intervals are slightly narrow. Account attributes here are a snapshot taken after outcomes. In a real CRM a field edited after a win or loss would leak.
+The result is inconclusive, with the point estimate (the single best estimate) unfavourable. The rubric's interval includes no effect.
+
+ The paired AUC difference, segment-only minus rubric (positive means segment-only is higher), is +0.14 (+0.01 to +0.26). The segment-only baseline is not validated either: its tier A is one segment (FS_SMB), its own interval includes 0.5, and it was picked after the rubric result was seen. Cut-off rows overlap and are not independent. Some accounts appear in both training and test, so intervals are slightly narrow. Account attributes here are a snapshot taken after outcomes. In a real CRM a field edited after a win or loss would leak.
 
 More in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) (permutation test, within-segment AUCs, charts). [VALIDATION.md](VALIDATION.md) compares the result with the planted effects: they are small, and a simulated perfect scorer would show a gap that excludes zero in only 27% of runs at this sample size. The shipped rubric is a worked example of the method, not a usable score.
 
@@ -109,7 +125,7 @@ At approval the checks run again on the content being approved. A stored pass fl
 - **A test that could not fail.** An early prompt test ended in `or True`. Re-reading found it. It was replaced with real checks, and the test files were searched for the same pattern.
 - **The phone pattern matched a date.** The date 2026-11-30 looked like a phone number. Found while designing the check tests. The pattern now needs nine or more digits.
 
-Smaller findings are in [CHANGELOG.md](CHANGELOG.md): a bootstrap crash on a tiny fixture, a size-cut leak from accounts first seen after the cut-off, 7 of 20 hand-picked accounts being existing customers, and accounts with blank fields drifting to the middle tier.
+Smaller findings are in [CHANGELOG.md](CHANGELOG.md): a crash in the resampling step used for the intervals (the bootstrap) on a tiny fixture, a size-cut leak from accounts first seen after the cut-off, 7 of 20 hand-picked accounts being existing customers, and accounts with blank fields drifting to the middle tier.
 
 ## What remains to do with a live model
 
@@ -144,5 +160,3 @@ cd ai-account-scoring && python derive_rubric.py && python build_report.py
 ```
 
 Every weight, threshold and limit is in `config.yaml`. Main paths: `rubric/rubric.yaml` (the derived rubric, to be reviewed by a person), `acctscore/` (code), `prompts/` (with `README.md` explaining each choice), `eval/`, `live/` (the switched-off live run), `reports/`, `examples/`, `tests/`.
-
-Built with an AI coding assistant. The change log lists every change in order.

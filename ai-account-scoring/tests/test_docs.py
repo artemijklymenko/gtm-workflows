@@ -11,10 +11,15 @@ def text(p):
     return p.read_text(encoding="utf-8")
 
 
-def test_readme_first_screen_states_the_two_headline_facts():
-    first = "\n".join(text(ROOT / "README.md").splitlines()[:8]).lower()
-    assert "not validated" in first and "shadow mode" in first
-    assert "no live model has been run" in first
+def test_readme_limits_block_states_the_two_headline_facts_in_the_first_30_lines():
+    lines = text(ROOT / "README.md").splitlines()
+    first = "\n".join(lines[:30]).lower()
+    assert "\n## limits\n" in "\n" + first + "\n"
+    block = first.split("## limits", 1)[1].split("\n## ", 1)[0]
+    assert "not validated" in block and "shadow mode" in block
+    assert "no live model has been run" in block
+    assert first.index("## limits") < first.index("```mermaid") or "```mermaid" not in first
+    assert "Built with an AI coding assistant" not in "\n".join(lines)
 
 
 def test_readme_has_the_three_status_lists_and_is_about_150_lines():
