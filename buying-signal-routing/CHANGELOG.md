@@ -212,6 +212,12 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 - Run times, measured on one machine with Python 3.13: the test suite took 203 seconds (197 tests) and `run.py` 50 seconds. The README range for the suite is now 100 to 205 seconds.
 - Tests: 1 more in `tests/test_pipeline.py`. It fails with the same `IndexError` without the fix.
 
+## 36. README restructured for a first-time reader (2026-12-06)
+- What moved: the README now opens with what the build does for a revenue team, then the workflow diagram, then a short "Limits" block (a one-line summary of the limits sits above the diagram, so it is within the first 30 lines; the three caveats that opened the page, each in one or two lines, plus a link for the answer file), then five findings. The full list of 11 findings moved unchanged to `FINDINGS.md`, which also explains lift, shuffle test, tied alert and backtest in a few words. Long bullets in "How the evidence is built" and "Validation against the answer file" were split into sub-bullets with no text dropped.
+- What was reworded: the opening paragraph and the five findings are new plain-language summaries. A sentence on what "tied" means and that every sentence below names its base was added above the tied-alert split. The reference to the first findings bullet now points to `FINDINGS.md`. The closing line "Built with an AI coding assistant..." was removed, because it now appears once in the top-level README.
+- Doc test changed: `tests/test_readme.py`, `test_the_readme_has_its_sections_and_the_limits_on_the_first_screen`. It no longer requires the closing line or "synthetic" in the first 2,500 characters. It now requires the one-line limits summary (synthetic data, no real rep, nothing connected) within the first 30 lines and the full "Limits" block, the section order (what it does, diagram, limits, findings, what breaks), "The one step to cut", and the link to `FINDINGS.md`. The number check still covers every number in the README.
+- No number, result, rule, config value or generated file changed.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
 

@@ -4,12 +4,17 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 
 
-def test_the_readme_has_its_sections_and_closing_line():
+def test_the_readme_has_its_sections_and_the_limits_on_the_first_screen():
     text = (HERE / "README.md").read_text(encoding="utf-8")
     for h in ("## What breaks, and how it was found", "## What was cut", "## Open decisions (owner to confirm)"):
         assert h in text
-    assert text.rstrip().split("\n\n")[-1] == "Built with an AI coding assistant. The change log lists every change in order."
-    assert text.count("synthetic") >= 1 and text.index("synthetic") < 2500
+    assert "Built with an AI coding assistant" not in text   # said once, in the top-level README
+    first30 = "\n".join(text.split("\n")[:30])
+    low = first30.lower()
+    assert "limits in short" in low and "synthetic" in low and "no real rep saw an alert" in low and "nothing is connected" in low
+    assert "## Limits" in text and "No real rep saw an alert" in text and "Nothing is connected" in text
+    assert text.index("## What this does for a revenue team") < text.index("```mermaid") < text.index("## Limits") < text.index("## What it found") < text.index("## What breaks, and how it was found")
+    assert "## The one step to cut" in text and (HERE / "FINDINGS.md").exists() and "FINDINGS.md" in text
 
 
 NUMBER = re.compile(r"(?<![\w.,])\d+(?:,\d{3})*(?:\.\d+)?")
