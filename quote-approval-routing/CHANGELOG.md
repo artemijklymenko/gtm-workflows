@@ -309,6 +309,11 @@ Test run after: 272 passed. Exhaustive check: 0 mismatches. `render_formulas.py 
 - Doc test added: `tests/test_readme_pattern.py` pins the heading order, Limits above the diagram and inside the first 30 lines, the glossary link, and the conditional wording in the opener. The earlier entry said no doc test pinned this README.
 - Tests: 303 before, 305 after (two new doc tests). The test counts in the README are updated. `hubspot/STATUS.md` still says 303.
 
+## Final accuracy pass (6 December 2026)
+- Reworded: "The approval workflow reads only the one field" is now "would read", because the workflow is not built.
+- Corrected: the list of test groups in "How it is tested" summed to 303. It now adds up to the 305 collected: scenario 83, boundary 77, reason 17, generated grid 9, HubSpot formulas 20, HubSpot build steps 97, doc tests 2.
+- No test changed. Tests: counts unchanged at 305.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
 

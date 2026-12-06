@@ -29,7 +29,7 @@ flowchart TD
   I --> J
 ```
 
-The approval workflow reads only the one field. A policy change changes the fields, not the workflow. The workflow is not built yet in HubSpot (see Status below).
+The approval workflow would read only the one field. A policy change changes the fields, not the workflow. The workflow is not built yet in HubSpot (see Status below).
 
 ## What it found
 
@@ -124,6 +124,7 @@ The open decisions are listed in [DESIGN.md](DESIGN.md) section 7.
 - Generated grid (9 tests, plus a full run by script): 65,772 quotes (1,137 auto-approved, 30,131 approval required, 11,251 fix and resubmit, 23,253 deal desk). Each goes through the engine and through a second implementation (the oracle: a separately written version of the rules, used only to check the first), and the answers are compared. The oracle shares no code with the engine, does not read the YAML, and has every policy number written in as a literal. Result: 0 mismatches. In 65,772 quotes no quote hit the engine's internal error path.
 - HubSpot formulas (20 tests): the generated formulas, run in an offline simulator that follows the blank and grammar rules read from HubSpot, give the same outcome as the engine. They include one-blank-field variants of every example quote and checks on the grammar the API accepted.
 - HubSpot build steps (97 tests): the seed, compare, rollup-check and create-properties steps, the seed case list and the account check in `hubspot/client.py` (24 tests: missing or empty variable, missing token, wrong account ID, wrong account type, failed read), run against fake HubSpot clients. No test calls HubSpot.
+- Doc tests (2): the README's page order, and its first-screen limits and opener wording.
 
 Limit of the grid check: the engine and the oracle were written from the same reading of the policy. If both misread it the same way, they agree and are both wrong. The hand-written boundary tests are the protection against a shared misreading. The simulator proves the formula logic. HubSpot accepted all 56 generated properties and matched the engine on 44 seeded quotes (see Status). The 4 credit cases were not tested there. One exact-half rounding case matched; that is one case.
 
