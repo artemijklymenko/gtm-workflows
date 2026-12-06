@@ -4,7 +4,15 @@
 
 A weekly snapshot of open deals goes in. A forecast call, a short list of Commit deals to inspect with the rep, and a review pack for a VP Sales come out. The forecast is replayed on three past quarters and the flags are scored on deals that later missed.
 
-The call stays the reps' own Commit, with a second figure next to it to challenge it, because no weighted method clearly beat raw Commit on three finished quarters. The early-warning flags rank which Commit deals are most at risk of being lost, but they do not predict which deals will slip.
+The call stays the reps' own Commit, with a second figure next to it to challenge it, because no weighted method clearly beat raw Commit on three finished quarters. The early-warning flags rank which Commit deals are most at risk of being lost, on a small sample, and they do not predict which deals will slip.
+
+## Limits
+
+- Synthetic data for an invented company (Nethbrook, EUR), with behaviours planted in it. Nothing here is a claim about a real company or a real result.
+- Not connected to a CRM. The write-back step in the diagram makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
+- Three finished quarters are too few for a probability range: a real range needs about eight.
+- The first analysis was written without consulting the answer file (the file that describes the planted behaviours), but that cannot be proven from the git history, because the file was in the repository throughout. Some thresholds were set after reading it and are footnoted where they matter. See [VALIDATION.md](VALIDATION.md) and the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not).
+- Terms are explained in the [glossary](../GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -20,18 +28,11 @@ flowchart LR
     G --> A
 ```
 
-## Limits
-
-- Synthetic data for an invented company (Nethbrook, EUR), with behaviours planted in it. Nothing here is a claim about a real company or a real result.
-- Not connected to a CRM. The write-back step in the diagram makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
-- Three finished quarters are too few for a probability range: a real range needs about eight.
-- Some thresholds were set after reading the answer key (the file that describes the planted behaviours) and are footnoted where they matter. What that means is in [VALIDATION.md](VALIDATION.md) and in the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not).
-
 ## What it found
 
 - No weighted method clearly beat raw rep Commit on three finished quarters, so the call stays the reps' own number. Raw Commit's average error was 22.7%.
 - The weighted methods run low mostly because some deals dated after the quarter end close inside it. A team-level correction for that helped in some quarters and made one worse.
-- The early-warning flags rank loss risk inside Commit. They do not separate deals that will slip from deals that will not, and most misses are losses, not delays.
+- The early-warning flags rank loss risk inside Commit, on 20 deals for the deal-level flags and 46 for all flags together. They do not separate deals that will slip from deals that will not, and most misses are losses, not delays.
 - An early-warning result that looked strong fell apart when it was measured by lead time and by kind of miss.
 - Rep track records are shown as counts, not multipliers, because most reps have too few Commit deals on record.
 

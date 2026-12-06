@@ -153,7 +153,11 @@ def test_readme_carries_the_generated_early_warning_sentence_and_the_limits_bloc
     assert "Built with an AI coding assistant" not in readme     # stated once, in the top-level README
     first = "\n".join(readme.splitlines()[:30]).lower()
     assert "## limits" in first and "synthetic" in first and "not connected to a crm" in first and "three finished quarters" in first
-    assert readme.index("```mermaid") < readme.index("## What it found") < readme.index("## Definitions")
+    order = ["## What this does for a revenue team", "## Limits", "## The workflow on one page", "## What it found", "## Definitions"]
+    positions = [readme.index(h) for h in order]
+    assert positions == sorted(positions) and readme.index("## Limits") < readme.index("```mermaid") < readme.index("## What it found")
+    assert "Limits in short" not in readme and "[glossary](../GLOSSARY.md)" in readme.split("```mermaid")[0]
+    assert "cannot be proven from the git history" in first and "on 20 deals" in readme.split("## What it found")[1] and "46 for all flags" in readme
     assert "Decisions for" not in readme and "—" not in readme
     assert len(readme.splitlines()) <= 160
     for block in re.findall(r"```mermaid(.*?)```", readme, re.S):

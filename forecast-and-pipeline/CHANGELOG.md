@@ -216,5 +216,11 @@ Tests: 90 before, 104 after (14 new in `tests/test_consistency.py`: hand-compute
 - Doc tests changed: the generated bias sentence and the early-warning sentence are now looked for in the README and `FINDINGS.md` together (`tests/test_consistency.py`, `tests/test_regression.py`); `FINDINGS.md` joins the documents checked for dangling names, em dashes and first person; the rule that the README ends with the AI-assistant line is replaced by rules that the first 30 lines hold the Limits block, that the diagram comes before "What it found" and "Definitions", and that the AI-assistant line is absent. The 160-line limit is unchanged.
 - No number changed. Tests: counts unchanged.
 
+## 17. README accuracy pass (6 December 2026)
+- Moved: the Limits block now sits above the workflow diagram. A glossary link is its last bullet.
+- Reworded: the opener says the flags rank loss risk "on a small sample", and the "What it found" bullet gives the bases (20 deals for the deal-level flags, 46 for all flags together, from `reports/BACKTEST.md`). The answer-key limit is back in Limits as a plain statement: the first analysis was written without consulting the answer file, which cannot be proven from the git history because the file was in the repository throughout.
+- Doc test changed in `tests/test_regression.py`: the README rule now pins the order summary, Limits, diagram, What it found, Definitions, the glossary link above the diagram, the answer-key statement inside the first 30 lines, the sample sizes in "What it found", and the absence of "Limits in short".
+- Tests: counts unchanged. No number changed.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
