@@ -22,7 +22,7 @@ One entry per change: what changed, what the run showed, what came next. Failure
   1. First big run showed 1 mismatch. It was the test's own filter (`1 == True` in Python made an integer pass as a checkbox value), not a formula bug. Fixed the filter.
   2. A deliberate bug (`<= 10` changed to `< 10` in the discount formula) is not caught by the thin random slice but is caught by the edge test. So both tests stay.
 - Not proven: that HubSpot accepts this syntax, that quotes and line items accept calculated properties, that rollups can be created through the API, and how HubSpot rounds an exact half (it works in floating point; the engine uses exact decimals). These need the live account.
-- Not done: steps 1 (discover), 3 (create properties), 4 (seed data), 5 (compare). No `step_*.py` or `compare.py` was written, because untested code against a live API that could not be reached would be guesses. To resume: add the `HUBSPOT_TOKEN` secret, put `ping` in `run_request.yaml`, push.
+- Not done: steps 1 (discover), 3 (create properties), 4 (seed data), 5 (compare). No `step_*.py` or `step_compare.py` was written, because untested code against a live API that could not be reached would be guesses. To resume: add the `HUBSPOT_TOKEN` secret, put `ping` in `run_request.yaml`, push.
 
 ## Note, 2026-11-30: numbers above are stale
 
@@ -63,7 +63,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 ## Step 2: probe, round 1
 
 - Changed: `step_probe.py`, `client.attempt()` (returns status and body without raising; still needs the account check for writes).
-- Run 46662368333: SUCCESS as a job (the step records errors, it does not fail on them). Full requests and replies in `results/probe_results_run1.json`.
+- Run 46662368333: SUCCESS as a job (the step records errors, it does not fail on them). Full requests and replies in `results/probe_results_run1.json` (file removed later; the findings are summarised in this log).
 - Created: the build's property group (under its earlier name; renamed `nb_approval` on 2026-12-03) on quotes (201) and on line items (201). 12 probe properties accepted (201). 12 formulas and 3 rollup attempts refused (400).
 - Accepted: number inputs, a bool checkbox with `options` Yes/No, a select with `options` as label/value objects, `x * 2`, `x + 1`, `round_nearest(x / 3, 2)`, `round_down(x / 3, 0)`, `max(x, 3)`, and a calculation reading another calculation (`c_mul + 1`). Calculation properties are accepted on both quotes and line items (assumption 3 holds).
 - Values read back after create (set7 record, input 7): `c_mul` 14, `c_add` 8, `c_chain` 15, `c_max` 7, `c_round` 2.33, `c_rdown` 2 on line items; `c_mul` 14, `c_round` 2.33 on quotes. So `round_down` and `round_nearest` work in the API grammar (assumption 2, partly).
@@ -77,7 +77,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 ## Step 2: probe, round 2
 
 - Changed: the formulas now end without `endif` after an `else`. New names (`nb_probe_v2_*`), three NB-TEST probe records each (blank, 7, 0), the two round 1 records reused through PATCH.
-- Run 46663411433: SUCCESS. Files: `results/probe_results_run2.json` (round 1 file renamed to `probe_results_run1.json`). All 28 properties created (201). All 28 archived (204). Groups returned 409 `GROUP_EXISTS`, as expected.
+- Run 46663411433: SUCCESS. Files: `results/probe_results_run2.json` (file removed later; the findings are summarised in this log) (round 1 file renamed to `probe_results_run1.json`). All 28 properties created (201). All 28 archived (204). Groups returned 409 `GROUP_EXISTS`, as expected.
 - Grammar accepted by the API, each with a value read back: `if c then a else b`; `elseif` chain; `=` and `equals` on text via `string(x)`; `bool(x)`; `!=`; `and`; `or`; `not`; `is_present`; nested `if` with parentheses and without; `(if is_present(x) then x else 0) + 1`; `if c then a endif` (no else; false gives null).
 - Readings, input 7: `if x > 5` gives `big`; `=` and `equals` both give 1; `bool(flag)` gives 1; wrapper gives 8. Input 0: `x = 0` gives `zero`; `x != 0` gives `zero_or_blank`; `is_present(0)` is true (`set`); wrapper gives 1. So 0 and blank are different to `is_present`.
 - Quote, blank input: `not is_present(x)` gave `blank`. `if x > 5 then 'big' else 'else_branch'` gave null, not the else branch. The nested formula gave null. `round_nearest(x / 3, 2)` gave null.
@@ -88,7 +88,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 
 ## Step 2: probe, round 3
 
-- Run 46664138134: SUCCESS. File `results/probe_results_run3.json`. 25 properties created, 25 archived (204). Two NB-TEST probe quotes and two probe line items created after the properties existed, so HubSpot calculated them on create.
+- Run 46664138134: SUCCESS. File `results/probe_results_run3.json` (file removed later; the findings are summarised in this log). 25 properties created, 25 archived (204). Two NB-TEST probe quotes and two probe line items created after the properties existed, so HubSpot calculated them on create.
 - What a blank number input does (blank record; set record has input 7):
   - `if x > 5 then 'big' else 'else_branch'`: null. A blank comparison makes the whole `if` blank. The else branch does NOT run. Assumption 1 is wrong for a bare comparison.
   - `is_present(x)` and `not is_present(x)` give true or false for a blank. A blank is not present. 0 is present (round 2).
@@ -102,7 +102,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 
 ## Step 2: probe, round 4
 
-- Run 46664544142: SUCCESS. File `results/probe_results_run4.json`. 22 properties created, 22 archived (204). Three NB-TEST probe line items (blank, all set, one_time with the checkbox false) and one probe quote, created after the properties existed.
+- Run 46664544142: SUCCESS. File `results/probe_results_run4.json` (file removed later; the findings are summarised in this log). 22 properties created, 22 archived (204). Three NB-TEST probe line items (blank, all set, one_time with the checkbox false) and one probe quote, created after the properties existed.
 - Blank select, text and checkbox inputs:
   - `string(kind) = 'recurring'` gave null on the blank record. `string(kind) != 'recurring'` also null.
   - `bool(flag)` gave null on blank. `not bool(flag)` gave null.
@@ -282,7 +282,7 @@ Suspected, not proven (open points, none can be settled offline):
 
 ## Result files removed, 2026-12-03
 
-- `results/probe_results_run1.json` to `probe_results_run4.json` were written by the probe step in runs 46662368333, 46663411433, 46664138134 and 46664544142. They hold the requests and replies of the probe rounds, which name the earlier group in every property body. They cannot be regenerated without running the probe again (which creates and archives properties), so they were removed from the working tree. Their findings are kept in `NOTES.md` and in the entries above. The seed-case test that read them for probe record titles now checks that no seeded title starts with `NB-TEST probe`.
+- `results/probe_results_run1.json` to `probe_results_run4.json` (file removed later; the findings are summarised in this log) were written by the probe step in runs 46662368333, 46663411433, 46664138134 and 46664544142. They hold the requests and replies of the probe rounds, which name the earlier group in every property body. They cannot be regenerated without running the probe again (which creates and archives properties), so they were removed from the working tree. Their findings are kept in `NOTES.md` and in the entries above. The seed-case test that read them for probe record titles now checks that no seeded title starts with `NB-TEST probe`.
 - Superseded by the runs of 2026-12-03 (rewritten by the workflow): `discovery/*.json`, `results/create_properties.json`, `results/ROLLUPS_TO_CREATE_IN_UI.md`, `state/properties.json`.
 
 ## Group rename, 2026-12-03: discover (second run, after the change above)
