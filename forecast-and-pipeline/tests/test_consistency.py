@@ -9,7 +9,7 @@ from forecastlib.pullin import bias_sentence, bias_split, bias_title, cancel_sen
 from forecastlib.reports import M3_LABEL
 
 HERE = Path(run.__file__).parent
-DOCS = ("README.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md")
+DOCS = ("README.md", "FINDINGS.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md")
 
 
 @pytest.fixture(scope="module")
@@ -61,7 +61,7 @@ def test_displayed_parts_add_up_on_the_real_run(result):
 def test_the_generated_bias_sentences_are_in_the_readme_and_the_backtest(result):
     R, out = result
     comps = R["backtest"]["components"]
-    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    readme = (HERE / "README.md").read_text(encoding="utf-8") + (HERE / "FINDINGS.md").read_text(encoding="utf-8")   # the statistics moved to FINDINGS.md
     backtest = (out / "BACKTEST.md").read_text(encoding="utf-8")
     m3 = bias_sentence(mean_parts(comps, "team_all"), M3_LABEL)
     m2 = bias_sentence(mean_parts(comps, "team_cb"), "method 2 (does not count Pipeline deals)")

@@ -145,11 +145,15 @@ def test_chart_titles_must_fit_on_one_line():
         charts._check_title("x" * (charts.MAX_TITLE + 1))
 
 
-def test_readme_carries_the_generated_early_warning_sentence_and_the_closing_line(result):
+def test_readme_carries_the_generated_early_warning_sentence_and_the_limits_block(result):
     from forecastlib.reports import warning_sentence
     readme = (Path(run.__file__).parent / "README.md").read_text(encoding="utf-8")
-    assert warning_sentence(result[0]) in readme
-    assert readme.rstrip().endswith("Built with an AI coding assistant. The change log lists every change in order.")
+    findings = (Path(run.__file__).parent / "FINDINGS.md").read_text(encoding="utf-8")
+    assert warning_sentence(result[0]) in readme + findings     # the statistics moved from the README to FINDINGS.md
+    assert "Built with an AI coding assistant" not in readme     # stated once, in the top-level README
+    first = "\n".join(readme.splitlines()[:30]).lower()
+    assert "## limits" in first and "synthetic" in first and "not connected to a crm" in first and "three finished quarters" in first
+    assert readme.index("```mermaid") < readme.index("## What it found") < readme.index("## Definitions")
     assert "Decisions for" not in readme and "—" not in readme
     assert len(readme.splitlines()) <= 160
     for block in re.findall(r"```mermaid(.*?)```", readme, re.S):

@@ -211,5 +211,10 @@ After:
 
 Tests: 90 before, 104 after (14 new in `tests/test_consistency.py`: hand-computed bias sentences, displayed parts adding up, generated sentences present in the README and `BACKTEST.md`, the worked pack matching its table, the failure example calculation and list cap, the universe table, named pull-in windows, no dangling report names, mermaid labels quoted in both documents).
 
+## 16. README first screen for a non-engineer (6 December 2026)
+- Moved: the README now opens with what the build does for a revenue team (the call stays the reps' own Commit, with a second figure to challenge it), then the workflow diagram, a labelled Limits block and a five-bullet "What it found". The three statistics bullets that opened the README moved unchanged to the new `FINDINGS.md`, with a short note explaining pull-in, bias and lift. The Status paragraph was folded into the Limits block; its answer-key sentence is now a link to `VALIDATION.md` and to the top-level section "What this is and is not". The closing line about the AI coding assistant was removed, since it is stated once in the top-level README.
+- Doc tests changed: the generated bias sentence and the early-warning sentence are now looked for in the README and `FINDINGS.md` together (`tests/test_consistency.py`, `tests/test_regression.py`); `FINDINGS.md` joins the documents checked for dangling names, em dashes and first person; the rule that the README ends with the AI-assistant line is replaced by rules that the first 30 lines hold the Limits block, that the diagram comes before "What it found" and "Definitions", and that the AI-assistant line is absent. The 160-line limit is unchanged.
+- No number changed. Tests: counts unchanged.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.

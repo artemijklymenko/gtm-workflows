@@ -1,16 +1,12 @@
 # Forecast accuracy and pipeline governance
 
-A weekly CRM snapshot goes in; a forecast call, a list of Commit deals to inspect and a review pack for a VP Sales come out. The forecast is replayed on three past quarters and the flags are scored on deals that later missed.
+## What this does for a revenue team
 
-- No weighted method clearly beats raw rep Commit on three finished quarters (mean absolute error 22.7% raw Commit; 23.5% and 18.9% for the two team-weight methods). The weighted methods run low mainly because deals dated after the quarter close inside it. For method 3 (counts Pipeline deals), pull-ins account for 17.9 points of low bias; the other parts offset 0.4 of it (weighting of counted deals +0.5, created and closed in the quarter -0.1, in points of final bookings), leaving a total bias of 17.5 points low.
-- On synthetic data, flags raised 4 or more weeks before quarter end covered 21 of 124 deals whose dates later moved out of the quarter (15% of the euros; all forecast deals, whatever their lead). Within Commit, deal-level flags were right 95% of the time against a 63% base rate, on 20 deals (Commit deals with 4 or more weeks of lead). The flags rank loss risk; they do not separate deals that will slip from deals that will not. `reports/BACKTEST.md` has a table that says which set each count refers to.
-- Rep track records are counts, not multipliers. Only one rep has 20 or more Commit deals on record (4 of 67 closed in the quarter); the other seven rest on 3 to 16 deals each.
+A weekly snapshot of open deals goes in. A forecast call, a short list of Commit deals to inspect with the rep, and a review pack for a VP Sales come out. The forecast is replayed on three past quarters and the flags are scored on deals that later missed.
 
-## Status
+The call stays the reps' own Commit, with a second figure next to it to challenge it, because no weighted method clearly beat raw Commit on three finished quarters. The early-warning flags rank which Commit deals are most at risk of being lost, but they do not predict which deals will slip.
 
-Built on synthetic data for a fictional company (Nethbrook, EUR). The data has behaviours planted in it. The file describing them (the answer key) was in the repository throughout; the first analysis was written without consulting it, which cannot be proven from git history. Some thresholds were set after reading it and are footnoted where they matter. Nothing here is a claim about a real company or a real result. It is not connected to a CRM. With three finished quarters there is no probability range: a real range needs about eight.
-
-## The workflow
+## The workflow on one page
 
 ```mermaid
 flowchart LR
@@ -24,7 +20,22 @@ flowchart LR
     G --> A
 ```
 
-The write-back step makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
+## Limits
+
+- Synthetic data for an invented company (Nethbrook, EUR), with behaviours planted in it. Nothing here is a claim about a real company or a real result.
+- Not connected to a CRM. The write-back step in the diagram makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
+- Three finished quarters are too few for a probability range: a real range needs about eight.
+- Some thresholds were set after reading the answer key (the file that describes the planted behaviours) and are footnoted where they matter. What that means is in [VALIDATION.md](VALIDATION.md) and in the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not).
+
+## What it found
+
+- No weighted method clearly beat raw rep Commit on three finished quarters, so the call stays the reps' own number. Raw Commit's average error was 22.7%.
+- The weighted methods run low mostly because some deals dated after the quarter end close inside it. A team-level correction for that helped in some quarters and made one worse.
+- The early-warning flags rank loss risk inside Commit. They do not separate deals that will slip from deals that will not, and most misses are losses, not delays.
+- An early-warning result that looked strong fell apart when it was measured by lead time and by kind of miss.
+- Rep track records are shown as counts, not multipliers, because most reps have too few Commit deals on record.
+
+The full statistics, with every count and its base: [FINDINGS.md](FINDINGS.md). The tables behind them: `reports/BACKTEST.md`.
 
 ## Definitions
 
@@ -133,5 +144,3 @@ python -m pytest forecast-and-pipeline
 ```
 
 Python 3.12 or later; standard library, PyYAML, matplotlib and pytest only. No network calls.
-
-Built with an AI coding assistant. The change log lists every change in order.
