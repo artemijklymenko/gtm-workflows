@@ -196,3 +196,12 @@ Wording plus one open decision. No number, threshold or rule changed.
 
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
+
+## 25. README accuracy pass after the restructure (2026-12-06)
+- Reworded: "stops just short of the bar set in advance" now says the rule that sets the bar was written after the answer key was read (as the validation section of the README and `VALIDATION.md` already say). "Chance alone flags about as many" is replaced by what the memo supports: shuffling the deal owners flags at least one cell in about 1 of 5 runs (20%). "Wins far less often than its deal mix predicts" is replaced by the figures: 1 of 28 closed deals against 14.7% expected, a 94% chance of being below that rate, under the 95% bar. The result paragraph left the opener, which now carries no figures.
+- Restored in Limits: the answer-file bullet (the first analysis was written without consulting the answer file, which cannot be proven from the git history).
+- Moved: "Limits" (5 bullets) now sits above the diagram. The "Limits in short" line is gone. The last Limits bullet links the glossary.
+- Corrected: the test count in the README is 155 (it said 154; entry 23 recorded 154 at that time). `--collect-only` counts 155.
+- Doc test changed: `tests/test_docs.py`, `test_the_readme_puts_the_limits_on_the_first_screen_and_keeps_its_order`. It now pins: no "Limits in short" line, "## Limits" with 3 to 5 bullets inside the first 30 lines and above the diagram, the answer-file and bar-rule wording in the first 30 lines, the glossary link as the last bullet, an opener with no figures, and at most 6 findings.
+- No number, rule, config value or generated file changed.
+

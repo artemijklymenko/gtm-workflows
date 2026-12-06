@@ -4,9 +4,15 @@
 
 This model helps a VP Sales and a CEO decide which account executives (AEs) cover which segments, and which segments are not earning their coverage. It separates what the numbers support from the judgment call a sales leader still has to make.
 
-On this data the model recommends no rep move and no segment cut this cycle. One segment, Healthcare Mid-Market, is just under the evidence bar and is treated as a lead for a person to look at, not as a finding. The evidence bar is how sure the model must be before it recommends acting. It is set so that it rarely raises a false alarm on data where nothing is going on.
+It pulls every win rate toward its segment average and recommends a change only when the evidence clears a stated bar. The evidence bar is how sure the model must be before it recommends acting. Anything under the bar is shown as a lead or a watch item, not as a finding.
 
-**Limits in short:** the data is synthetic on an invented company, this is a planning model run once on a CSV export, and one year of data is thin. The full block follows the diagram.
+## Limits
+
+- **Synthetic data on an invented company.** Nethbrook is fictional and the data was generated with behaviours planted on purpose. The model claims no real-world result.
+- **A planning model, not a live system.** It runs once on a CSV export. Nothing is connected to a CRM.
+- **One year of data is thin.** It points to one segment and to no individual. Even the segment evidence stops just short of the bar. The rule that sets the bar was written after the answer key was read, so the bar was not fixed in advance of the key (see [VALIDATION.md](VALIDATION.md)).
+- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
+- Terms are explained in the [glossary](../GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -31,18 +37,11 @@ flowchart TD
   L --> M["CRM changes: owner fields and routing rules"]
 ```
 
-## Limits
-
-- **Synthetic data on an invented company.** Nethbrook is fictional and the data was generated with behaviours planted on purpose. The model claims no real-world result.
-- **A planning model, not a live system.** It runs once on a CSV export. Nothing is connected to a CRM.
-- **One year of data is thin.** It points to one segment and to no individual. Even the segment evidence stops just short of the bar set in advance.
-- **The answer key.** How it was kept apart from the model, and what cannot be proven about that, is in [VALIDATION.md](VALIDATION.md) and in the top-level README under [What this is and is not](../README.md#what-this-is-and-is-not).
-
 ## What it found
 
 - **No rep move and no segment cut.** Every rep-by-segment comparison is either too thin or below the evidence bar, except one flagged cell that stays on a watch list.
-- **One segment is a lead, not a finding.** Healthcare Mid-Market wins far less often than its deal mix predicts, but the evidence falls just short of the bar, so the model describes it in full and does not act on it.
-- **The watch list holds one cell, and chance alone flags about as many.** It is shown as something to watch, and it moves nobody.
+- **One segment is a lead, not a finding.** Healthcare Mid-Market won 1 of 28 closed deals, against 14.7% expected from its deal mix. The chance that its true rate is below that is 94%, under the bar of 95%, so the model describes it in full and does not act on it.
+- **The watch list holds one cell, and it is not distinguishable from chance.** Shuffling the deal owners flags at least one cell in about 1 of 5 runs (20%). It is shown as something to watch, and it moves nobody.
 - **Most cells rest on little evidence.** Only 4 of 27 rep-by-segment cells have 25 or more closed deals.
 - **The last step is a judgment call and stays with a person.** Reducing Healthcare Mid-Market from 3 AEs to 2 is cheap and reversible, and a VP could defensibly do it at a lower bar. The model does not make that call. It is set out below.
 
@@ -129,7 +128,7 @@ The change log has the full list. The main findings:
 
 ## Tests
 
-154 tests, pytest, in `tests/`.
+155 tests, pytest, in `tests/`.
 
 - Unit tests on small hand-made fixtures with hand-computed values: Beta probabilities, the mix adjustment, leave-one-out, the scorecard, each constraint, assignment, capacity, impact, the null test.
 - Config tests: each setting (evidence bar, shrinkage, minimum deals, comparator) is changed on a fixture and the output must move.

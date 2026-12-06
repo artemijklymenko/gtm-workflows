@@ -51,10 +51,21 @@ def test_design_body_does_not_describe_removed_machinery():
 def test_the_readme_puts_the_limits_on_the_first_screen_and_keeps_its_order():
     with open(os.path.join(ROOT, "README.md")) as f:
         text = f.read()
-    first30 = "\n".join(text.split("\n")[:30]).lower()
-    assert "limits in short" in first30 and "synthetic" in first30 and "planning model" in first30
+    lines = text.split("\n")
+    first30 = "\n".join(lines[:30])
+    low = first30.lower()
+    assert "limits in short" not in text.lower()
+    assert "## Limits" in first30 and "synthetic" in low and "planning model" in low
+    assert "cannot be proven from the git history" in first30 and "written after the answer key was read" in first30
     assert "Built with an AI coding assistant" not in text   # said once, in the top-level README
-    order = ["## What this does for a revenue team", "```mermaid", "## Limits", "## What it found", "## What breaks, and how it was found"]
+    order = ["## What this does for a revenue team", "## Limits", "## The workflow on one page", "```mermaid", "## What it found", "## What breaks, and how it was found"]
     positions = [text.index(h) for h in order]
     assert positions == sorted(positions)
-    assert "VALIDATION.md" in text.split("## Limits")[1].split("## What it found")[0]
+    limits = text.split("## Limits\n")[1].split("\n## ")[0]
+    bullets = [l for l in limits.split("\n") if l.startswith("- ")]
+    assert 3 <= len(bullets) <= 5 and bullets[-1] == "- Terms are explained in the [glossary](../GLOSSARY.md)."
+    assert "VALIDATION.md" in limits
+    opener = text.split("## What this does for a revenue team")[1].split("\n## ")[0]
+    assert not re.search(r"\d", opener)
+    found = text.split("## What it found\n")[1].split("\n## ")[0]
+    assert len([l for l in found.split("\n") if l.startswith("- ")]) <= 6
