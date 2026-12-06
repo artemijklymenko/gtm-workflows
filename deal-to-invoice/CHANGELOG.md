@@ -176,5 +176,11 @@ A separate reviewer that had not seen the build being made found the evidence we
 - After (run), on the tree after entries 24 to 31: 474 tests passed in 3 minutes 15 seconds, `run.py` took 1 minute 18 seconds, and `git status` was clean after both.
 - Tests: 474 before, 474 after.
 
+## 32. README first screen for a non-engineer (6 December 2026)
+- Moved: the plain summary, a short Limits block (placed above the diagram so the main limits stay inside the first 30 lines), the workflow diagram and a five-bullet "What it found" now come first. The eight long statistics bullets moved unchanged (with a few terms explained in plain words) to the new `FINDINGS.md`. The closing line about the AI coding assistant was removed from this README, since it is stated once in the top-level README. A link to `VALIDATION.md` and to the top-level section "What this is and is not" replaced any need to repeat the answer-key caveat here.
+- Reworded: three long "What breaks" bullets were split into shorter paragraphs without dropping a fact. Terms (idempotency key, dead-letter queue, oracle) are explained where they first appear lower down. No number changed.
+- Doc tests changed in `tests/test_docs.py`: the number test now reads the README and `FINDINGS.md` together; the rule that the README ends with the AI-assistant line is replaced by rules that the first 30 lines hold the Limits block with the synthetic, stand-in and not-tax-advice statements, that the runbook link is in the first 12 lines, that the diagram comes before "What breaks", and that the AI-assistant line is absent.
+- Tests: counts unchanged.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
