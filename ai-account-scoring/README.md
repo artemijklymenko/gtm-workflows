@@ -1,15 +1,18 @@
 # AI account research and fit scoring, with a human approval step
 
-## What this build does for a revenue team
+## What this does for a revenue team
 
-Simple rules score how well a new account fits, and a short brief is written for the first meeting from the account facts. Automatic checks run on every brief, and nothing reaches the CRM until a person approves it. The account executive gets a brief to read before the call, a reviewer decides what is written to the CRM, and the score stays hidden from reps until it passes a bar that was written down in advance.
+In the design, simple rules score how well a new account fits, and a short brief is written for the first meeting from the account facts. Automatic checks run on every brief, and nothing is written to the CRM until a person approves it. In this repository the briefs come from an offline template, the CRM is a file that stands in for one, and no live model has run.
+
+The fit score runs in shadow mode: it is computed and logged, and shown to nobody. A bar that would decide when it may be shown was written after the first test failed and before any new deals. The owner has not confirmed that bar, and showing the score would need code that is not built.
 
 ## Limits
 
 - **The fit score is not validated.** It runs in shadow mode: it is computed and logged, and no reviewer, brief, prompt or CRM field shows it. On later deals the test was inconclusive, and the best single estimate was unfavourable.
 - **No live model has been run.** There was no API key. Briefs come from an offline template stand-in, so brief quality is unknown. A live client is built and switched off (see "How to run it live").
-- Data is synthetic (a fictional company, Nethbrook). The build claims no real-world result.
+- Data is synthetic (a fictional company, Nethbrook). The build claims no real-world result. The approval gate is a workflow control, not a security boundary.
 - Two design changes made after an independent review wait for the owner to confirm: keeping the score hidden until it passes the bar, and where the approval boundary sits. Other open items are in DESIGN.md section 10.
+- Terms are explained in the [glossary](../GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -35,7 +38,7 @@ A failing brief is never dropped or fixed silently. It goes to the queue with th
 
 ## What it found
 
-- The fit score failed its own test. On later deals the top tier did slightly worse than the bottom tier, so the score stays hidden and a written bar decides when it may be shown.
+- The fit score did not meet its bar. On later deals the top tier won 15.0% (9 of 60) and the bottom tier 17.6% (15 of 85). The interval for the gap (-14.7 to +10.2 points) includes no difference, so the test is inconclusive, and the best estimate is unfavourable. The score stays in shadow mode, and the bar decides when it may be shown.
 - A simpler rule based on segment alone looked better, but it is not validated either: it rests on one segment and was picked after the first result was seen.
 - The automatic checks catch crude failures such as invented names and numbers. Some bad briefs cannot be caught by patterns, so the person who approves is the real control.
 - A review found that one file edit could change an approved proposal. The writer now checks a fingerprint of the approved content and the reviewer list itself. It is a workflow control, not a security boundary.
@@ -78,7 +81,7 @@ Nobody yet. The rubric has to earn it. The tier becomes visible only when all of
 - the rubric beats the segment-only baseline in a paired comparison;
 - a named sales leader has signed off the rubric file (`reviewed_by`).
 
-The bar was written before any new data. Showing the tier would also need a code change that is not built. `python ai-account-scoring/check_promotion.py` evaluates the bar. On the current later deals it fails 4 of 5 conditions (the one pass is that these deals were not used to derive the rubric). The output is in `reports/PROMOTION_CHECK.txt`.
+The bar was written after the first test failed and before any new deals, and the owner has not confirmed it. Showing the tier would also need a code change that is not built. `python ai-account-scoring/check_promotion.py` evaluates the bar. On the current later deals it fails 4 of 5 conditions (the one pass is that these deals were not used to derive the rubric). The output is in `reports/PROMOTION_CHECK.txt`.
 
 Sample size is an estimate, not a fact: arithmetic from the current interval width (half-width 0.10 on 201 deals), not simulated. About 600 new closed deals (about 110 wins) would be enough only if the true AUC were about 0.56 or more, and even then the chance of clearing the bar is about even. A smaller effect needs more.
 

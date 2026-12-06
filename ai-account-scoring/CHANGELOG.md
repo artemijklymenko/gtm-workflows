@@ -116,5 +116,11 @@ No live model has been run.
 - Doc test changed in `tests/test_docs.py`: the rule that both headline facts appear in the first 8 lines is now a rule that the Limits block sits inside the first 30 lines and holds both facts ("not validated", "shadow mode", "no live model has been run"), and that the AI-assistant closing line is absent. The README length rule (120 to 165 lines), the three status lists, the no em dash and no first person rules are unchanged.
 - Tests: counts unchanged.
 
+## 24. README accuracy pass (6 December 2026)
+- Reworded: the opener now describes the workflow as design and names the stand-ins (offline template briefs, a file standing in for the CRM, no live model run). It defines shadow mode in plain words and no longer says the score is hidden "until it passes a bar written in advance". It says the score is computed, logged and shown to nobody, and that the bar was written after the first test failed and before any new deals, and is not confirmed by the owner. The "What it found" bullet on the later-deal test gives both win rates (15.0% and 17.6%) and says the interval includes no difference. "Who decides the score" no longer says the bar was written before any new data without the first-test context.
+- Moved: the heading is now "What this does for a revenue team". A glossary link is the last Limits bullet.
+- Doc test changed in `tests/test_docs.py`: a new test pins the heading order (summary, Limits, diagram, What it found, Status), the glossary link above the diagram, the stand-in wording in the opener, and the absence of "Limits in short" and "written in advance".
+- Tests: counts rose by one (the new doc test). No number changed.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.

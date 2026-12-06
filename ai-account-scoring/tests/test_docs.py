@@ -22,6 +22,20 @@ def test_readme_limits_block_states_the_two_headline_facts_in_the_first_30_lines
     assert "Built with an AI coding assistant" not in "\n".join(lines)
 
 
+def test_readme_follows_the_page_pattern():
+    r = text(ROOT / "README.md")
+    assert "Limits in short" not in r
+    order = ["## What this does for a revenue team", "## Limits", "## The workflow on one page", "## What it found", "## Status"]
+    positions = [r.index(h) for h in order]
+    assert positions == sorted(positions)
+    assert r.index("## Limits") < r.index("```mermaid")
+    assert "[glossary](../GLOSSARY.md)" in r.split("```mermaid")[0]
+    opener = r.split("## Limits")[0]
+    assert "In the design" in opener and "shadow mode" in opener and "shown to nobody" in opener
+    assert "offline template" in opener and "stands in" in opener and "no live model has run" in opener
+    assert "written in advance" not in r
+
+
 def test_readme_has_the_three_status_lists_and_is_about_150_lines():
     r = text(ROOT / "README.md")
     for heading in ("\nBuilt:\n", "\nBuilt but unproven:\n", "\nNot built (Planned):\n"):
