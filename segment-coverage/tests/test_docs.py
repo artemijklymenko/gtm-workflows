@@ -46,3 +46,15 @@ def test_design_body_does_not_describe_removed_machinery():
     for gone in ("Wilson", "cycle ratio", "inferred", "hire is suggested"):
         assert gone not in body.replace("The cycle ratio, average-deal-size shrinkage and Wilson interval: no decision used them.", ""), gone
     assert "463" in body and "401" in body
+
+
+def test_the_readme_puts_the_limits_on_the_first_screen_and_keeps_its_order():
+    with open(os.path.join(ROOT, "README.md")) as f:
+        text = f.read()
+    first30 = "\n".join(text.split("\n")[:30]).lower()
+    assert "limits in short" in first30 and "synthetic" in first30 and "planning model" in first30
+    assert "Built with an AI coding assistant" not in text   # said once, in the top-level README
+    order = ["## What this does for a revenue team", "```mermaid", "## Limits", "## What it found", "## What breaks, and how it was found"]
+    positions = [text.index(h) for h in order]
+    assert positions == sorted(positions)
+    assert "VALIDATION.md" in text.split("## Limits")[1].split("## What it found")[0]

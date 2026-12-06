@@ -1,21 +1,14 @@
 # Segment performance and coverage model
 
-## Summary
+## What this does for a revenue team
 
-This model helps a VP Sales and a CEO decide which account executives (AEs) cover which segments, and which segments are not earning their coverage.
-It pulls every rate toward its segment average and recommends a change only when the evidence clears a stated bar.
-On the synthetic data the model recommends no rep move and no segment cut this cycle. One segment, Healthcare Mid-Market, is a lead: it is 94 percent likely to be below the rate its source mix predicts, and the bar set by a shuffle test is 95 percent.
-One year of data points to one segment and to no individual. Even the segment evidence stops just short of the bar set in advance. The watch list holds one cell, and shuffled owners produce a flag about as often. What remains is a judgment call for a person, described below; the model does not make it.
+This model helps a VP Sales and a CEO decide which account executives (AEs) cover which segments, and which segments are not earning their coverage. It separates what the numbers support from the judgment call a sales leader still has to make.
 
-## Status
+On this data the model recommends no rep move and no segment cut this cycle. One segment, Healthcare Mid-Market, is just under the evidence bar and is treated as a lead for a person to look at, not as a finding. The evidence bar is how sure the model must be before it recommends acting. It is set so that it rarely raises a false alarm on data where nothing is going on.
 
-- The company, Nethbrook, is fictional. The data is synthetic, generated with behaviours planted on purpose.
-- This is a planning model that runs once on a CSV export. It is not a live system and it claims no real-world result.
-- The model was written without consulting the answer key (`data/PLANTED_PATTERNS.md`). That cannot be proven from git history, because the key was already in the repository when the build started. `config.yaml` did not change between the validation commit and the end of the first build. Every later change is in the change log.
-- An independent review after the first build found that its headline exchange did not survive a check. A second review then found the watch list still read as near-certain next to a shuffle test that said it was barely above chance. A third pass (2026-12-01) found places where the documents, the memo and the code disagreed, and calibrated the segment-level test the same way as the rep-level one. That pass changed the segment recommendation, from a cut to a lead. This version is the result of those rounds; the change log has each fix with before and after numbers.
-- Python 3.12-compatible (run here on 3.13). Standard library plus PyYAML, matplotlib and pytest.
+**Limits in short:** the data is synthetic on an invented company, this is a planning model run once on a CSV export, and one year of data is thin. The full block follows the diagram.
 
-## Workflow
+## The workflow on one page
 
 ```mermaid
 flowchart TD
@@ -38,6 +31,29 @@ flowchart TD
   L --> M["CRM changes: owner fields and routing rules"]
 ```
 
+## Limits
+
+- **Synthetic data on an invented company.** Nethbrook is fictional and the data was generated with behaviours planted on purpose. The model claims no real-world result.
+- **A planning model, not a live system.** It runs once on a CSV export. Nothing is connected to a CRM.
+- **One year of data is thin.** It points to one segment and to no individual. Even the segment evidence stops just short of the bar set in advance.
+- **The answer key.** How it was kept apart from the model, and what cannot be proven about that, is in [VALIDATION.md](VALIDATION.md) and in the top-level README under [What this is and is not](../README.md#what-this-is-and-is-not).
+
+## What it found
+
+- **No rep move and no segment cut.** Every rep-by-segment comparison is either too thin or below the evidence bar, except one flagged cell that stays on a watch list.
+- **One segment is a lead, not a finding.** Healthcare Mid-Market wins far less often than its deal mix predicts, but the evidence falls just short of the bar, so the model describes it in full and does not act on it.
+- **The watch list holds one cell, and chance alone flags about as many.** It is shown as something to watch, and it moves nobody.
+- **Most cells rest on little evidence.** Only 4 of 27 rep-by-segment cells have 25 or more closed deals.
+- **The last step is a judgment call and stays with a person.** Reducing Healthcare Mid-Market from 3 AEs to 2 is cheap and reversible, and a VP could defensibly do it at a lower bar. The model does not make that call. It is set out below.
+
+The memo is [reports/COVERAGE_MEMO.md](reports/COVERAGE_MEMO.md) and the detail is in [reports/PERFORMANCE_TABLES.md](reports/PERFORMANCE_TABLES.md). How the first headline was wrong and was removed is under "What breaks, and how it was found" below.
+
+## How this version came about
+
+- This is a planning model that runs once on a CSV export. `config.yaml` did not change between the validation commit and the end of the first build. Every later change is in the change log.
+- An independent review after the first build found that its headline exchange did not survive a check. A second review then found the watch list still read as near-certain next to a shuffle test that said it was barely above chance. A shuffle test re-runs the rule after giving the deals to random owners, to count how many flags chance alone produces. A third pass (2026-12-01) found places where the documents, the memo and the code disagreed, and calibrated the segment-level test the same way as the rep-level one. That pass changed the segment recommendation, from a cut to a lead. This version is the result of those rounds; the change log has each fix with before and after numbers.
+- Python 3.12-compatible (run here on 3.13). Standard library plus PyYAML, matplotlib and pytest.
+
 ## Method
 
 All thresholds live in `config.yaml`.
@@ -49,9 +65,9 @@ All thresholds live in `config.yaml`.
 | Quota | `reps.csv` has an annual quota per AE and the loader reads it. This model does not use it: it judges win rates and coverage, not attainment. An attainment column was left out of the per-rep table, because from the in-scope deals it would understate bookings (no pre-window deals, no expansion) and the data does not say what the quota covers. |
 | Shrunk win rate | The cell is blended with its comparator as if 15 average deals were added (k = 15). A cell with 15 deals is half rep, half comparator. |
 | Comparator | The segment's other reps, so the rep being judged is not part of the benchmark (leave-one-out). Their pooled record has its own uncertainty: their deals plus 10 pseudo-deals at the company rate. |
-| Probability | The chance that the rep's true rate is above (or below) the other reps' true rate, with both rates uncertain, from an integration over the two Beta distributions. It describes the evidence, not the person. Shown as ">99%" or "<1%", never 100 or 0. |
+| Probability | The chance that the rep's true rate is above (or below) the other reps' true rate, with both rates uncertain, from an integration over the two Beta distributions (the standard way to describe how uncertain a win rate is). It describes the evidence, not the person. Shown as ">99%" or "<1%", never 100 or 0. |
 | Evidence label | Strong: 25 or more closed deals. Moderate: 12 to 24. Thin: under 12. |
-| Bar for a flag | At least 12 closed deals and 95 percent probability. The bar is the lowest of 80, 90, 95 and 97.5 percent at which shuffled owners flag at most 0.5 cells per run. A flag goes on the watch list. It moves nobody. |
+| Bar for a flag | At least 12 closed deals and 95 percent probability. The bar is the lowest of 80, 90, 95 and 97.5 percent at which shuffled owners flag at most 0.5 cells per run (a false-flag rule: owners are shuffled at random and the rule is re-run, so the flags it raises are the ones chance alone produces). A flag goes on the watch list. It moves nobody. |
 | Sunset candidate | The probability that the segment is below the rate its source mix predicts (that rate is an estimate too) reaches the segment bar, and bookings per slot are under 60 percent of the company figure. The segment bar is the lowest of 80, 90, 95 and 97.5 percent at which outcomes shuffled among closed deals of the same source flag at most 0.25 segments per run. It is 95 percent. A segment at 90 percent or more but under the bar is a lead: described in full, never acted on. |
 | Bookings per slot | A description, and a second guard on the sunset test. It is not a trigger for "watch": it reflects deal size as much as skill (Field Services SMB and Retail Mid-Market book little per slot because their deals are small, while they win at or above their predicted rate). |
 | Constraints | 2 to 3 segments per AE, at least 2 AEs per kept segment, no AE on all three largest segments, manager teams within 2 slots of each other, at most 6 slot changes. These apply only to the optional line. |
@@ -71,7 +87,11 @@ Only 4 of 27 cells rest on 25 or more closed deals. In the heatmap, colour is th
 
 Shuffling owners at random flags 0.2 cells per run with this rule; the real data shows 1. A shuffle flags at least that many in 20 percent of runs, so the list is not distinguishable from chance and is shown only as things to watch.
 
-JUDGMENT CALL, separate from the model's findings. The rule says the segment evidence (94 percent) is under the bar (95 percent), so the model does not recommend the cut. A VP could still reduce Healthcare Mid-Market from 3 AEs to 2, and that is defensible: an evidence bar should depend on what it costs to be wrong, and the two bars are each set by a false-flag rule and both land on 95 percent, and neither rule weighs what a wrong call costs. The step is cheap and reversible. The three covering AEs won 0 of 25 closed deals; the segment's one win went to an AE who does not cover it; deals created are 8.7 percent of the total against 15 percent of slots; the 24 open deals are worth about EUR 21,000 to EUR 86,000 weighted and finish with their owners. Moving a person or closing the segment is not cheap or reversible. A lower bar for a cheap, reversible step is a legitimate choice, but a person must make it and write it down; it is not in the model. What would settle it: about 12 new closed deals in the segment (about 2 quarters). Meanwhile watch inbound conversion (0 of 14 where about 3 were expected) and loss reasons. The model does not make this call.
+JUDGMENT CALL, separate from the model's findings. The rule says the segment evidence (94 percent) is under the bar (95 percent), so the model does not recommend the cut. A VP could still reduce Healthcare Mid-Market from 3 AEs to 2, and that is defensible: an evidence bar should depend on what it costs to be wrong, and the two bars are each set by a false-flag rule and both land on 95 percent, and neither rule weighs what a wrong call costs.
+
+The step is cheap and reversible. The three covering AEs won 0 of 25 closed deals; the segment's one win went to an AE who does not cover it; deals created are 8.7 percent of the total against 15 percent of slots; the 24 open deals are worth about EUR 21,000 to EUR 86,000 weighted and finish with their owners. Moving a person or closing the segment is not cheap or reversible.
+
+A lower bar for a cheap, reversible step is a legitimate choice, but a person must make it and write it down; it is not in the model. What would settle it: about 12 new closed deals in the segment (about 2 quarters). Meanwhile watch inbound conversion (0 of 14 where about 3 were expected) and loss reasons. The model does not make this call.
 
 The earlier recommendation, a cut of Healthcare Mid-Market from 3 AEs to 2, rested on a segment test of 80 percent that had never been checked against chance, while the rep-level bar had. With the segment test calibrated the same way (outcomes shuffled within source, at most 0.25 chance flags per run), the segment clears 94 percent against a bar of 95 percent. The finding does not hold at the calibrated bar. The model's evidence still points the same way (low win rate, thin pipeline, many "no decision" losses), so it stays a lead and the cut is an open decision.
 
@@ -128,7 +148,11 @@ The change log has the full list. The main findings:
 | Not enough evidence | 15 |
 | Wrong | 0 |
 
-16 planted rep-by-segment pairs (10 strong, 6 weak). The one flagged cell (Dahl in Retail Mid-Market) is a planted effect in the flagged direction. At an 80 percent bar the model recovers 4 (adding Ferrer, Krol and Lambert), but that bar flags 3.7 cells per run by chance. Pooled, the strong pairs won 22.4 percent and the weak pairs 10.0 percent, so the effect is real but mostly invisible cell by cell. Healthcare Mid-Market, the planted weak segment, is found as a lead and not recovered at the calibrated segment bar (94 percent against 95 percent); at the earlier 80 percent test it would have been. The bar rule that moved both bars stricter was introduced after the key had been read, so the bars are not fixed in advance of the key; `VALIDATION.md` says so. For a true effect the model says "not enough evidence" rather than a wrong answer.
+16 planted rep-by-segment pairs (10 strong, 6 weak). The one flagged cell (Dahl in Retail Mid-Market) is a planted effect in the flagged direction. At an 80 percent bar the model recovers 4 (adding Ferrer, Krol and Lambert), but that bar flags 3.7 cells per run by chance.
+
+Pooled, the strong pairs won 22.4 percent and the weak pairs 10.0 percent, so the effect is real but mostly invisible cell by cell. Healthcare Mid-Market, the planted weak segment, is found as a lead and not recovered at the calibrated segment bar (94 percent against 95 percent); at the earlier 80 percent test it would have been.
+
+The bar rule that moved both bars stricter was introduced after the key had been read, so the bars are not fixed in advance of the key; `VALIDATION.md` says so. For a true effect the model says "not enough evidence" rather than a wrong answer.
 
 ## Run it yourself
 
@@ -149,5 +173,3 @@ python segment-coverage/validate.py
 | `reports/` | Memo, tables and charts, generated |
 | `VALIDATION.md` | Comparison with the planted behaviours |
 | `CHANGELOG.md` | Every change in order, including what broke |
-
-Built with an AI coding assistant. The change log lists every change in order.
