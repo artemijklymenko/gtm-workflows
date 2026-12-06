@@ -2,11 +2,17 @@
 
 ## What this does for a revenue team
 
-Sales reps get far more buying signals than they can read: a new hire at a target account, a job advert, a website visit. This build decides which signals deserve a person's attention, sends the account owner one clear alert, logs what happened and updates the CRM. Account executives get fewer, clearer alerts, and RevOps can see why every signal was kept or dropped.
+Sales reps get more buying signals than they can read: a new hire at a target account, a job advert, a website visit. This build decides which signals deserve a person's attention. For each one it writes an alert to the account owner, or a reason for dropping it, and it writes a CRM update. Alerts and CRM updates are written to files that stand in for the CRM, and RevOps can see why every signal was kept or dropped.
 
-On this data, most signals are filtered out before a rep sees anything. The filtering rules (called suppression: the account is already a customer, already has an open deal, is on a do-not-contact list, or was alerted recently) do the work. The scoring threshold adds nothing measurable and is the step the build recommends cutting. Website visits are scored highest and are mostly noise. The company is Nethbrook, a fictional B2B SaaS business (see `../company/`).
+The filtering rules are called suppression: the account is already a customer, already has an open deal, is on a do-not-contact list, or was alerted recently. A scoring step then decides which of the rest alert. The company is Nethbrook, a fictional B2B SaaS business (see `../company/`).
 
-**Limits in short:** the data is synthetic and the link between signals and deals was planted, no real rep saw an alert, and nothing is connected to a live system. The full block follows the diagram.
+## Limits
+
+- **Synthetic data on an invented company.** The generator read the creation dates of real deals and placed signals tied to them 3 to 40 days before, so the backtest can only recover what was planted. Nothing here is blind or independent, and nothing says that an alert causes a deal.
+- **No real rep saw an alert.** Rep responses are simulated and marked `simulated` in every output file that carries one. They support no conclusion about rep behaviour.
+- **Nothing is connected.** No CRM, chat tool, email or AI model is called. The alert text is a template and the CRM output is a set of CSV files.
+- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
+- Terms are explained in the [glossary](../GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -32,19 +38,12 @@ flowchart LR
     L --> N
 ```
 
-## Limits
-
-- **Synthetic data on an invented company.** The same build that measures the result planted the link between signals and deals, so the backtest can only recover what was planted. Nothing here is blind or independent, and nothing says that an alert causes a deal.
-- **No real rep saw an alert.** Rep responses are simulated and marked `simulated` in every output file that carries one. They support no conclusion about rep behaviour.
-- **Nothing is connected.** No CRM, chat tool, email or AI model is called. The alert text is a template and the CRM output is a set of CSV files.
-- **The answer file.** How it was kept apart from the pipeline, and what cannot be proven about that, is in [VALIDATION.md](VALIDATION.md) and in the top-level README under [What this is and is not](../README.md#what-this-is-and-is-not).
-
 ## What it found
 
-- **Most signals never reach a rep.** The year's signals become 1,256 alerts. The rest are rejected at intake, set aside for a person, removed as duplicates, or suppressed.
-- **Suppression does the work.** It accounts for 74.5% of the reduction from matched items to alerts, mostly because the account already has an open deal or is a customer.
-- **The scoring threshold adds nothing measurable.** Account-days scored below it opened a new deal slightly more often (43.6%) than the alerted ones. This is the step the build recommends cutting (see "The one step to cut" below).
-- **Website visits are scored highest and are mostly noise.** They make up 60% of the alerts, perform no better than chance, and block the signals that matter, such as a new hire or a job advert.
+- **Most signals never reach a rep.** The year's signals become 1,256 alerts. The rest are rejected at intake, set aside for a person, removed as duplicates, suppressed, or scored below the threshold (845 of them). In this simulation each rep gets 0.430 alerts a day against an assumed 2.899 items a day (the 2.899 is an assumption about the old process, not a measurement).
+- **Suppression removes most of the volume.** It accounts for 74.5% of the reduction from matched items to alerts, mostly because the account already has an open deal or is a customer.
+- **On this synthetic data the scoring threshold adds nothing measurable.** Account-days scored below it opened a new deal 43.6% of the time, the alerted ones 42.8%. The data was built so that only signal type matters, so it could not show a gain from fit, freshness or stacking. It is the step the build recommends cutting, for the owner to confirm (see "The one step to cut" below).
+- **Website visits are scored highest and look like noise.** They make up 60% of the alerts. Their lift is 1.04, and chance gives that or more in 0.2584 of the shuffles. At account level the test gives 0.0465, which may be chance. They displaced some useful signals in this data: 89 of the 465 tied rows that passed intake were suppressed as recently alerted, and 56 of those 89 sat behind an untied website visit.
 - **The backtest recovers what was planted and little else.** The alert rule looks better than comparable accounts only because the generator planted that link. Without the planted alerts the gain is gone.
 
 The full list, with every count and its base, is in [FINDINGS.md](FINDINGS.md). The report files are in `reports/`: [VOLUME.md](reports/VOLUME.md) and [BACKTEST.md](reports/BACKTEST.md).
@@ -121,7 +120,7 @@ This is a recommendation for the owner to decide. Nothing was changed.
 
 The design page first named the stacking bonus, for upkeep cost and not for evidence. The evidence now points at the scoring threshold. It removes 845 signals that open deals as often as the ones it keeps (43.6% against 42.8%). Without it, the volume after suppression is 2,101 items, 0.720 per rep-day, and 1.1% of rep-days are above 3. That is a ceiling, because more alerts would make more later signals count as recently alerted. The stacking bonus is part of the same scoring step and goes with it.
 
-The cap is not the step to cut. It binds on 9 rep-days and costs almost nothing. Suppression is not it either: it does most of the work and the reason codes are plain. One limit applies to this advice. The generator ties planted signals to deals by type only, so the data cannot show a gain from fit, freshness or stacking in either direction. What it does show is that the type points put the noise type first.
+The cap is not the step to cut. It binds on 9 rep-days and costs almost nothing. Suppression is not it either: it removes most of the volume and the reason codes are plain. One limit applies to this advice. The generator ties planted signals to deals by type only, so the data cannot show a gain from fit, freshness or stacking in either direction. What it does show is that the type points put the noise type first.
 
 ## Two single-rule experiments (in-sample, not applied)
 

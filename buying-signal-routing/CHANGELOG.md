@@ -221,7 +221,15 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
 
-## 36. The tests no longer rewrite the tracked charts (6 December 2026)
+## 37. The tests no longer rewrite the tracked charts (6 December 2026)
 - Found by a clean-clone run: running the test suite rewrote four tracked PNG files in `reports/charts/` (`backtest_by_type`, `cap_sensitivity`, `rep_day_distribution`, `volume_by_stage`). The cause was `test_run_py_regenerates_every_text_file_identically`, which ran `run.py` in the build folder.
 - Changed the test only. It now copies the build folder and the shared `data/` folder into a temporary folder, runs `run.py` there, and compares every text and CSV file with the tracked copy. It also checks that the four charts were written. `run.py` and the chart code are unchanged.
-- Tests: 197 passed. `git status` is clean after the suite.
+- Tests: 198 passed (corrected from 197 on 2026-12-06; `--collect-only` counts 198). `git status` is clean after the suite.
+
+## 38. README accuracy pass after the restructure (2026-12-06)
+- Reworded: the opener no longer says "clearer" alerts or that the build updates the CRM as if live. It says the alerts and CRM update are written to files that stand in for the CRM, and carries no figures. Results moved into "What it found". "Suppression does the work" became "Suppression removes most of the volume" (README and `FINDINGS.md`). The threshold finding now says the data was built so only signal type matters, so it could not show a gain from fit, freshness or stacking, and that cutting it is for the owner to confirm. The "where signals go" bullet now includes "scored below the threshold" (845). The website-visit bullet gives the lift (1.04), what chance gives (0.2584), the account-level 0.0465 and "displaced some useful signals" (89 of 465 tied rows suppressed as recently alerted, 56 of those 89 behind an untied visit). Rep load is stated as 0.430 alerts a day against an assumed 2.899.
+- Restored in Limits: the generator read real deal creation dates and placed tied signals 3 to 40 days before them, so the backtest can only recover what was planted; and the answer-file bullet (cannot be proven from the git history).
+- Moved: "Limits" (5 bullets) now sits above the diagram. The "Limits in short" line is gone. The last Limits bullet links the glossary.
+- Fixed: two entries were numbered 36; the later one is now 37, and its test count is corrected from 197 to 198 (the real count from `--collect-only`). The count in entry 35 is a count from the earlier date and is unchanged.
+- Doc test changed: `tests/test_readme.py`, `test_the_readme_has_its_sections_and_the_limits_on_the_first_screen`. It now pins the page pattern: no "Limits in short" line anywhere, "## Limits" with 3 to 5 bullets inside the first 30 lines and above the diagram, the answer-file and 3-to-40-days wording in the first 30 lines, the glossary link as the last bullet, an opener with no figures, and at most 6 findings.
+- No number, rule, config value or generated file changed.
