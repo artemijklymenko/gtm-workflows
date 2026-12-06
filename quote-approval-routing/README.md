@@ -2,13 +2,14 @@
 
 ## What this does for a revenue team
 
-Quotes wait for approval because reps do not know who must approve them, and a wrong route means a wrong discount reaches a customer. This build turns a written approval policy for a fictional company, Nethbrook, into one tested decision for each quote: who approves it and why, or what the rep must fix first. Reps, approvers and the deal desk all work from the same answer.
+Quotes wait for approval because reps do not know who must approve them, and a wrong route means a wrong discount reaches a customer. This build turns a written approval policy for a fictional company, Nethbrook, into one tested decision for each quote: who approves it and why, or what the rep must fix first. Once the approval workflow is built, reps, approvers and the deal desk would all work from the same answer.
 
 ## Limits
 
 - A reference build for review. It is not a finished CRM integration, and it is not a general pricing engine.
 - Every company, price and policy here is fictional.
 - The approval workflow in HubSpot is not built, and credit lines could not be tested there (see Status).
+- Terms are explained in the [glossary](../GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -30,14 +31,6 @@ flowchart TD
 
 The approval workflow reads only the one field. A policy change changes the fields, not the workflow. The workflow is not built yet in HubSpot (see Status below).
 
-## Status
-
-- Built and tested: the written policy, a Python reference engine, the test suite (303 tests) and 56 HubSpot field definitions generated from the policy and checked in an offline simulator.
-- Ran in a HubSpot developer test account: all 56 properties exist, and 44 seeded test quotes read back from HubSpot matched the engine (44 of 44, 1,325 of 1,325 values).
-- Not built: the approval workflow in HubSpot (nothing reads the result field yet). Credit lines could not be tested there, because HubSpot refuses a negative line item price.
-
-The detailed HubSpot status, with the leftovers in the test account, is in [hubspot/STATUS.md](hubspot/STATUS.md).
-
 ## What it found
 
 - A negative one-time line hid a discount: a quote with a one-time credit auto-approved at "0% discount". It now goes to the deal desk. This is a rule change that needs the owner's confirmation.
@@ -47,6 +40,14 @@ The detailed HubSpot status, with the leftovers in the test account, is in [hubs
 - HubSpot refuses a negative line item price, so credits cannot be entered that way at all. This is a policy question for the owner.
 
 Details, in order: [What breaks, and how it was found](#what-breaks-and-how-it-was-found) and [CHANGELOG.md](CHANGELOG.md).
+
+## Status
+
+- Built and tested: the written policy, a Python reference engine, the test suite (305 tests) and 56 HubSpot field definitions generated from the policy and checked in an offline simulator.
+- Ran in a HubSpot developer test account: all 56 properties exist, and 44 seeded test quotes read back from HubSpot matched the engine (44 of 44, 1,325 of 1,325 values).
+- Not built: the approval workflow in HubSpot (nothing reads the result field yet). Credit lines could not be tested there, because HubSpot refuses a negative line item price.
+
+The detailed HubSpot status, with the leftovers in the test account, is in [hubspot/STATUS.md](hubspot/STATUS.md).
 
 ## The policy in brief
 
@@ -115,7 +116,7 @@ The open decisions are listed in [DESIGN.md](DESIGN.md) section 7.
 
 ## How it is tested
 
-303 tests pass. They run on every push in GitHub Actions.
+305 tests pass. They run on every push in GitHub Actions.
 
 - Scenario tests (83): hand-written quotes for each outcome, each pre-check and each kind of bad input, plus the nine example files.
 - Boundary tests (77): every band edge and threshold, exactly at it, just below and just above, with the expected answers written out as literal values.

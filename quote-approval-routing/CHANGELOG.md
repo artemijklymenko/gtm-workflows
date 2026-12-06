@@ -303,6 +303,12 @@ Also in this commit: `hubspot/step_rollup_check.py` (read only) with `tests/test
 
 Test run after: 272 passed. Exhaustive check: 0 mismatches. `render_formulas.py --check`: up to date.
 
+## README accuracy pass (6 December 2026)
+- Reworded: the opener now says that reps, approvers and the deal desk would all work from the same answer once the approval workflow is built, because no workflow exists yet.
+- Moved: "What it found" now follows the diagram and "Status" follows it. A glossary link is the last Limits bullet.
+- Doc test added: `tests/test_readme_pattern.py` pins the heading order, Limits above the diagram and inside the first 30 lines, the glossary link, and the conditional wording in the opener. The earlier entry said no doc test pinned this README.
+- Tests: 303 before, 305 after (two new doc tests). The test counts in the README are updated. `hubspot/STATUS.md` still says 303.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
 
