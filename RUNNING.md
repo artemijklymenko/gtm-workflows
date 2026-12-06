@@ -77,7 +77,7 @@ Behaviours were planted in the data on purpose and are listed in `data/PLANTED_P
 
 ### What every build folder holds
 
-- `DESIGN.md`, written first. Later changes are dated amendments.
+- `DESIGN.md`, written before the code in every build except quote-approval-routing. Later changes are dated amendments.
 - A config file (`config.yaml`, or `policy/approval_policy.yaml` for quote approvals) that holds the rules and thresholds.
 - Code, and tests that run against it.
 - Generated reports, rebuilt by one command.

@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml/badge.svg?branch=integration)](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml)
 
-Seven worked revenue-operations problems on one invented company, Nethbrook. Each has a one-page workflow diagram, a design document, tests, an independent review, and a plain list of what broke and what was cut.
+Seven worked revenue-operations problems on one invented company, Nethbrook. Each has a one-page workflow diagram, a design document, tests, an independent review, and a plain list of what broke.
 
 ## Who built this
 
@@ -34,9 +34,9 @@ Terms are explained in [GLOSSARY.md](GLOSSARY.md).
 
 - A design page before the code. The first build, quote approvals, is the exception: its first code was committed before its design page.
 - One change at a time, each recorded in a change log with before and after numbers.
-- An independent review. A separate reviewer that had not seen the build being made reviewed each finished build.
+- An independent review. A separate reviewer that had not seen the build being made reviewed each finished build. The reviewer was a second AI session, not a person.
 - A list of what broke and how it was found, in each build's README.
-- The step that was cut, named in the build.
+- What was left out and why, in each build's README or design page. Two builds also name the one step their own results say to cut.
 
 Built with an AI coding assistant. The change log in each build lists every change in order.
 

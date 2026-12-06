@@ -16,9 +16,9 @@ Plain meanings for terms used across the builds, in the sense each build uses th
 
 **Shrinkage.** Pulling a small-sample figure toward a comparison figure, so a rep with few deals is not judged on a lucky or unlucky streak. The fewer the deals, the more the rate is pulled. Used in segment-coverage.
 
-**Dead-letter queue.** A holding place for items the system could not process, each with a named reason, so none is lost or silently dropped. In deal-to-invoice, an invoice request that finance rejects goes there and waits for a person.
+**Dead-letter queue.** A holding place for items the system could not process, each with a named reason, so none is lost or silently dropped. In deal-to-invoice, an invoice that finance rejects waits there for a person, and an invoice whose retries ran out waits there for the daily redrive.
 
-**Rollup.** A property on one record that totals or counts values from the records under it, such as a quote total built from its line items. Used in quote-approval-routing, where the rollups need the HubSpot screens to create.
+**Rollup.** A property on one record that sums, or takes the highest or lowest of, values from the records under it, such as a quote total built from its line items. Used in quote-approval-routing, where the rollups need the HubSpot screens to create.
 
 **Stand-in.** A simple replacement for a system the build could not connect to. deal-to-invoice uses a file-backed finance stand-in, and ai-account-scoring uses an offline brief writer. Results tell you about the build's logic, not about any real product.
 
