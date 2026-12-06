@@ -1,17 +1,14 @@
 # Customer health score and solution request prioritiser
 
+## What this does for a revenue team
+
 This build turns raw monthly customer signals into a readable health score, and ranks requested solutions by what they protect and what they grow.
 It shows how a CS and product team could decide which solutions to build, sell, verify or decline, using health and contract revenue instead of request counts.
-It runs on synthetic data and claims no real-world result.
+The health score is meant for customer success managers and a Head of CS, and the ranked solution list for a product and CS meeting.
 
-## Status
+**Limits in short:** the data is synthetic on an invented company, the samples are small, and nothing is connected to a CRM. The full block follows the diagram.
 
-- The data is synthetic. A fictional company (Nethbrook, B2B SaaS, EUR) has 131 customers, 955 customer-months and 220 solution requests. Behaviours were planted in the data on purpose.
-- The analysis was written without consulting the answer key. This cannot be proven from the git history, because the key was already in the repository. `VALIDATION.md` compares the two and lists what was missed.
-- An independent review found problems after the first version. They were fixed one at a time. `CHANGELOG.md` has the before and after numbers for each.
-- Not connected to a CRM. Nothing writes stages back. Samples are small: 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
-
-## Workflow
+## The workflow on one page
 
 ```mermaid
 flowchart TD
@@ -38,6 +35,23 @@ flowchart TD
   O -.-> R
 ```
 
+## Limits
+
+- **Synthetic data on an invented company.** Nethbrook (B2B SaaS, EUR) has 131 customers, 955 customer-months and 220 solution requests. Behaviours were planted in the data on purpose. The build claims no real-world result.
+- **Not connected to a CRM.** Nothing writes stages back.
+- **Small samples.** 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
+- **The answer key.** How it was kept apart from the analysis, and what cannot be proven about that, is in [VALIDATION.md](VALIDATION.md) and in the top-level README under [What this is and is not](../README.md#what-this-is-and-is-not). An independent review found problems after the first version. They were fixed one at a time, and `CHANGELOG.md` has the before and after numbers for each.
+
+## What it found
+
+- **Red flagged every churn or downgrade event one month ahead, on a backtest that is easier than real life.** The signals are strong and clean by construction, so a real version should catch fewer and raise more false alarms.
+- **A simpler score does almost as well.** Usage and its trend alone match the full score at one and two months. The full score's edge is earlier warning at three months, on a very small sample.
+- **The at-risk list separates customers where action is still possible from history.** Of 16 at-risk customers, only 10 are open alerts with a renewal still ahead. The rest already renewed and are red again, or already downgraded.
+- **Only one of the three "build now" recommendations holds in every setting tested.** It is Shift swap marketplace, which stays "build now" in all 12 sensitivity settings.
+- **Demand for one solution comes mostly from customers lost or at risk.** For Offline mobile mode that share is 61%.
+
+The full numbers are in [reports/HEALTH_REPORT.md](reports/HEALTH_REPORT.md) and [reports/SOLUTION_PRIORITY.md](reports/SOLUTION_PRIORITY.md), and under "Results from this run" below.
+
 ## The health score
 
 | Component | Weight | Scores 0 at | Scores 100 at |
@@ -55,13 +69,15 @@ The band cut points were first 65/45 and were changed once, to 70/55, after the 
 
 Missing data is left out and the other weights are rescaled. A fill of 50 would pull good customers down and bad ones up. What is handled: a missing survey, no ticket baseline, a stale survey. What is not: a customer in its first 3 months, or with data for under 50% of the weight, is "too new to score". It gets no band, is left out of band counts and heatmap colours, and is listed on its own with what is known so far. A customer past that point with a thin history is still scored on fewer components, so its band is less certain.
 
-The "second opinion for large accounts" is a separate check, not part of the score. A large account is in the top quarter of customers under contract by current revenue (the same revenue the at-risk list and the lenses use), worked out from the data each month (EUR 40,128 or more in 2026-11). It is flagged when usage share over the last 3 months is at least 12% below its own earlier average, with 6 months of history. It does not change the band. It flags 4 customers now and one of them, C0052, is not already red. False alarms cannot be measured on this data. It will fire on rollouts that settle and on seasonal dips. Its definition was changed after the review, with knowledge of the answer key (see `CHANGELOG.md`, R9).
+The "second opinion for large accounts" is a separate check, not part of the score. A large account is in the top quarter of customers under contract by current revenue (the same revenue the at-risk list and the lenses use), worked out from the data each month (EUR 40,128 or more in 2026-11).
+
+It is flagged when usage share over the last 3 months is at least 12% below its own earlier average, with 6 months of history. It does not change the band. It flags 4 customers now and one of them, C0052, is not already red. False alarms cannot be measured on this data. It will fire on rollouts that settle and on seasonal dips. Its definition was changed after the review, with knowledge of the answer key (see `CHANGELOG.md`, R9).
 
 ## The priority rule
 
 | Lens | Question | Formula (divided by effort 1-5) |
 |---|---|---|
-| Retention | Which requests protect revenue at risk? | ARR x risk weight x value to customer / 5 |
+| Retention | Which requests protect revenue at risk? | ARR (annual recurring revenue) x risk weight x value to customer / 5 |
 | Expansion | Which requests grow healthy revenue? | ARR x healthy weight x sqrt(value to customer x value to us) / 5 |
 
 Risk weight: red 1.0, amber 0.4, green 0, second opinion at least 0.6. Healthy weight: green 1.0, amber 0.5, red 0. A too-new customer counts 0 on retention and 0.5 on expansion. The lenses use opposite weights, so an at-risk customer's request can matter more, not less.
@@ -87,7 +103,7 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 
 - Health as of 2026-11-30: 120 customers under contract. 74 green, 6 amber, 15 red, 25 too new to score. The at-risk list has 16 customers holding EUR 365,224 of EUR 5.66 million ARR. Only 10 are open alerts with a renewal still ahead (EUR 233,465). 2 renewed and are red again, 4 already downgraded. A watch list shows the 5 other amber customers (EUR 165,076) that are on no alert list.
 - Three-way comparison, red one, two and three months before an event, with baselines matched on alert volume and no lookahead: composite 15 of 15, 12 of 14, 9 of 13. Usage alone 14, 10, 3. Usage plus trend 15, 14, 6.
-- Usage plus trend ties or beats the composite at one and two months. The composite's edge at three months is 3 customers. AUC is 0.95 (0.93 to 0.98) for the composite and 0.94 (0.90 to 0.97) for usage plus trend. The difference, -0.001 to +0.036, includes zero. On this data the composite's value is earlier warning at three months from late invoices and executive silence, on a very small sample. A team short on time could start with usage plus trend.
+- Usage plus trend ties or beats the composite at one and two months. The composite's edge at three months is 3 customers. AUC (a score from 0.5, no better than chance, to 1, perfect separation of event customers from the rest) is 0.95 (0.93 to 0.98) for the composite and 0.94 (0.90 to 0.97) for usage plus trend. The difference, -0.001 to +0.036, includes zero. On this data the composite's value is earlier warning at three months from late invoices and executive silence, on a very small sample. A team short on time could start with usage plus trend.
 - Alert volume: 8.2 red customers a month and 2.6 new reds a month on average. 26 customers were ever red: 15 ended in a churn or downgrade, 2 renewed, 9 are still open. 36 of 99 red customer-months (36%) were followed by a churn or downgrade within three months.
 - False alarms: 1 of 15 renewed customers was red the month before renewal.
 - Why this is easier than real life: signals are strong and clean by construction. One month before an event, event scores are 9 to 37 and renewed scores 53 to 91, with no overlap. The renewed group is 16 customers and is a survivor group, because customers whose renewal falls after the window are not in it. A real version should catch fewer and raise more false alarms.
@@ -142,5 +158,3 @@ python -m pytest customer-health-and-solution-priority -q
 ```
 
 Every weight, threshold and hurdle is in `config.yaml`. Files: `health_priority/` (loader, health, backtest, atrisk, priority, charts, reports, validation, pipeline), `DESIGN.md` with its decisions for the owner, `CHANGELOG.md`, `VALIDATION.md`, `reports/`.
-
-Built with an AI coding assistant. The change log lists every change in order.

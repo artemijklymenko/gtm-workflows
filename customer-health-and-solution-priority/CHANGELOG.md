@@ -145,5 +145,11 @@ Numbers come from a run after the fixes.
 - "For Artem" phrasing replaced by "open decision" or "owner to confirm".
 - Tests: 101 passed.
 
+## R15. README restructured for a first-time reader (2026-12-06)
+- What moved: the README now opens with what the build does for a revenue team, then the workflow diagram, then a short "Limits" block, then five findings in plain words. A one-line limits summary sits above the diagram so the main limits are within the first 30 lines. The old "Status" section became the "Limits" block (data, no CRM, small samples, review history) and the answer-key sentence was replaced by a link to `VALIDATION.md` and to the top-level README. The closing line "Built with an AI coding assistant..." was removed, because it now appears once in the top-level README.
+- What was reworded: "AUC" and "ARR" are now explained in a few words where they first appear lower down, and the long paragraph on the second-opinion check was split in two. No text was dropped.
+- Doc tests: none pins the README, so none changed.
+- No number, result, rule, config value or generated file changed.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
