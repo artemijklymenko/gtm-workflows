@@ -222,5 +222,10 @@ Tests: 90 before, 104 after (14 new in `tests/test_consistency.py`: hand-compute
 - Doc test changed in `tests/test_regression.py`: the README rule now pins the order summary, Limits, diagram, What it found, Definitions, the glossary link above the diagram, the answer-key statement inside the first 30 lines, the sample sizes in "What it found", and the absence of "Limits in short".
 - Tests: counts unchanged. No number changed.
 
+## 18. Final accuracy pass (6 December 2026)
+- Reworded: the "no weighted method clearly beat raw Commit" sentence (opener and "What it found") now gives the reason from `reports/BACKTEST.md`: two weighted methods show lower average errors (18.9% and 16.1% against 22.7%), but the gaps between methods are smaller than the differences between the three quarters, so three quarters cannot rank them.
+- Corrected: the early-warning sentence said 143 of the 230 missed deals carried no deal-level flag. `reports/BACKTEST.md` shows deal-level flags on 60 of the 230 (170 carried none), and no flag of any kind (deal-level or owner-record) on 143 (230 minus 87). The sentence now says that. The error is not new today: the 143 wording is already in the README at e73e6e3. The README line is hand-written; the chart title made by `forecastlib/reports.py` ("most misses carry none (143 of 230)") is about any flag and is correct. `FINDINGS.md` and `VALIDATION.md` do not carry the sentence.
+- No test pinned either sentence. No number changed.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.

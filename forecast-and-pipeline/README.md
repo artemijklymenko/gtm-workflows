@@ -4,7 +4,7 @@
 
 A weekly snapshot of open deals goes in. A forecast call, a short list of Commit deals to inspect with the rep, and a review pack for a VP Sales come out. The forecast is replayed on three past quarters and the flags are scored on deals that later missed.
 
-The call stays the reps' own Commit, with a second figure next to it to challenge it, because no weighted method clearly beat raw Commit on three finished quarters. The early-warning flags rank which Commit deals are most at risk of being lost, on a small sample, and they do not predict which deals will slip.
+The call stays the reps' own Commit, with a second figure next to it to challenge it, because no weighted method clearly beat raw Commit on three finished quarters. Two of the weighted methods show lower average errors, but the gaps between methods are smaller than the differences between the three quarters, so three quarters cannot rank them. The early-warning flags rank which Commit deals are most at risk of being lost, on a small sample, and they do not predict which deals will slip.
 
 ## Limits
 
@@ -30,7 +30,7 @@ flowchart LR
 
 ## What it found
 
-- No weighted method clearly beat raw rep Commit on three finished quarters, so the call stays the reps' own number. Raw Commit's average error was 22.7%.
+- No weighted method clearly beat raw rep Commit on three finished quarters, so the call stays the reps' own number. Raw Commit's average error was 22.7%. Two weighted methods show lower averages (18.9% and 16.1%), but the gaps between methods are smaller than the differences between the three quarters, so three quarters cannot rank them.
 - The weighted methods run low mostly because some deals dated after the quarter end close inside it. A team-level correction for that helped in some quarters and made one worse.
 - The early-warning flags rank loss risk inside Commit, on 20 deals for the deal-level flags and 46 for all flags together. They do not separate deals that will slip from deals that will not, and most misses are losses, not delays.
 - An early-warning result that looked strong fell apart when it was measured by lead time and by kind of miss.
@@ -63,7 +63,7 @@ Pull-ins explain most of the low bias; a team-level pull-in term takes mean bias
 
 ![Bias by component](reports/charts/bias_by_component.png)
 
-Deal-level flags sit on a minority of deals and 143 of the 230 missed deals (those with 4 or more weeks of lead) carried none.
+Deal-level flags sat on 60 of the 230 missed deals (those with 4 or more weeks of lead). No flag of any kind sat on 143 of them.
 
 ![Early warning](reports/charts/early_warning.png)
 
