@@ -44,7 +44,7 @@ flowchart TD
 ## What it found
 
 - **Red flagged every churn or downgrade event one month ahead, on a backtest that is easier than real life.** The signals are strong and clean by construction, so a real version should catch fewer and raise more false alarms.
-- **On this data a simpler score (usage plus its trend) matched the full score at one month, caught more at two months, and fewer at three.** The counts are 15 against 15 of 15 at one month, 14 against 12 of 14 at two, and 6 against 9 of 13 at three. The samples are very small.
+- **On this data a simpler score (usage plus its trend) matched the full score at one month, caught more at two months, and fewer at three.** The counts are 15 against 15 of 15 at one month, 14 against 12 of 14 at two, and 6 against 9 of 13 at three. The samples are very small. The full score's two-month and three-month counts also move with where the red and amber cut points are set (from 8 to 14 of 14 at two months and from 2 to 10 of 13 at three, across the four settings tested), and those cut points were moved after the first results were seen.
 - **The at-risk list separates customers where action is still possible from history.** Of 16 at-risk customers, only 10 are open alerts with a renewal still ahead. The rest already renewed and are red again, or already downgraded.
 - **Only one of the three "build now" recommendations holds in every setting tested.** It is Shift swap marketplace, which stays "build now" in all 12 sensitivity settings.
 - **Demand for one solution comes mostly from customers lost or at risk.** For Offline mobile mode that share is 61%.

@@ -161,3 +161,6 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 - Doc tests: new file `tests/test_docs.py` (2 tests, so the suite is 103 and the README says so) pins the page pattern (no "Limits in short" line, "## Limits" with 3 to 5 bullets inside the first 30 lines and above the diagram, glossary link last, opener with no figures, at most 6 findings) and the three-horizon comparison. Entry R15 said no doc test pinned the README; that is still true of the older tests, and these are new.
 - No number, rule, config value or generated file changed.
 
+## R17. Final accuracy pass (2026-12-06)
+- Added to "What it found", after the simpler-score comparison: the full score's two-month and three-month counts move with where the red and amber cut points are set (8 to 14 of 14 and 2 to 10 of 13 across the four settings in `reports/HEALTH_REPORT.md`), and those cut points were moved after the first results were seen (entry R4).
+- No test changed. No number, rule, config value or generated file changed.
