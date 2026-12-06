@@ -2,7 +2,7 @@
 
 ## What this does for a revenue team
 
-At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Finance types an invoice by hand. This build replaces the typing with a pipeline of five parts. A check at close tests that the deal has what an invoice needs (the readiness gate). An invoice builder works out the invoices. A sender hands them to finance and retries after failures: each invoice carries a label (an idempotency key) that lets finance recognise a repeat of the same invoice, and invoices that could not be sent wait in a holding list for a person (the dead-letter queue). A daily comparison of what should have been invoiced with what finance has (the reconciliation) finds missing, duplicate and wrong invoices. A monitor raises an alert when invoices queue up or sends fail.
+At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Finance types an invoice by hand. This build replaces the typing with a pipeline of five parts. A check at close tests that the deal has what an invoice needs (the readiness gate). An invoice builder works out the invoices. A sender hands them to finance and retries after failures: each invoice carries a label (an idempotency key) that lets finance recognise a repeat of the same invoice, and invoices that could not be sent wait in a holding list for a person (the dead-letter queue). A daily comparison of what should have been invoiced with what finance has (the reconciliation) finds missing and duplicate invoices, and invoices that differ from what the builder expected. A monitor raises an alert when invoices queue up or sends fail.
 
 In the design, sales ops gets a list of what to fix before a deal can be billed, and finance gets invoices it did not have to type. The build is tested by breaking the link on purpose. What to do when the invoice sync stops: [`reports/RUNBOOK.md`](reports/RUNBOOK.md).
 
@@ -31,7 +31,7 @@ flowchart TD
     R --> X["Findings: missing, duplicate, amount, customer, no deal"]
     E --> M["Monitor: queue age and error rate"]
     R --> M2["Monitor: reconciliation gap"]
-    M --> AL["Same-day alert and runbook"]
+    M --> AL["Alert and runbook"]
     M2 --> AL
 ```
 

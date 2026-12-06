@@ -12,7 +12,7 @@ Business questions:
 
 1. How long from closed-won to issued invoice?
 2. Which deals are not ready to invoice at close, and why?
-3. When the hand-off breaks, what breaks first, and how is it found the same day?
+3. When the hand-off breaks, what breaks first, and how is it found? The design aims for the same day.
 
 ## 2. What this is and is not
 
@@ -38,7 +38,7 @@ flowchart TD
     R --> X["Findings: missing, duplicate, amount, customer, no deal"]
     E --> M["Monitor: queue age and error rate"]
     R --> M2["Monitor: reconciliation gap"]
-    M --> AL["Same-day alert and runbook"]
+    M --> AL["Alert and runbook"]
     M2 --> AL
 ```
 
@@ -220,7 +220,7 @@ The README lists the same 13 decisions. Items 1 to 7 are shorter here. Where the
 
 ### 2026-12-01: reconciliation reads finance through the API (found in the first full run)
 
-- Reconciliation lists finance invoices through the same stand-in API. If the read fails (timeout, outage), it retries at every tick until a read works. During an outage it therefore reports only after finance is back. The monitor signals are the same-day detection. A separate export path for reconciliation is not built.
+- Reconciliation lists finance invoices through the same stand-in API. If the read fails (timeout, outage), it retries at every tick until a read works. During an outage it therefore reports only after finance is back. The monitor signals aim at same-day detection. In the one outage tested, the first alert came 9.0 hours after the outage began (see `FINDINGS.md`). A separate export path for reconciliation is not built.
 
 ### 2026-12-01: inputs and scenarios added while building
 

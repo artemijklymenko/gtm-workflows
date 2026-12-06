@@ -188,5 +188,10 @@ A separate reviewer that had not seen the build being made found the evidence we
 - Doc test changed in `tests/test_docs.py`: it now pins the heading order (summary, Limits, diagram, What it found, How the parts work), that the glossary link sits in Limits above the diagram, that the injected-by-the-same-build limit is in the first 30 lines, that "Limits in short", "same-day alert" and "cannot make a second invoice" are absent, and that the honors-keys finding is in "What it found".
 - Tests: counts unchanged. No number changed.
 
+## 34. Final accuracy pass (6 December 2026)
+- Reworded: the diagram label "Same-day alert and runbook" is now "Alert and runbook" in `README.md` and `DESIGN.md`, because the one outage tested was first alerted 9.0 hours after it began and in 19 of 20 windows nothing could fire (`FINDINGS.md`). In `DESIGN.md`, the third business question and the monitor note now say the design aims for same-day detection and state what the one tested outage showed.
+- Reworded: the README opener says the reconciliation finds missing and duplicate invoices, and invoices that differ from what the builder expected, because it takes its expectation from the builder and cannot see a wrong invoice formula.
+- No test changed. No number changed.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
