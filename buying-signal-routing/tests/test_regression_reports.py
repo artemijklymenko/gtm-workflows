@@ -1,6 +1,7 @@
 """Headline numbers are pinned, and the text reports follow the house rules and regenerate identically."""
 import hashlib
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -50,13 +51,17 @@ def test_every_chart_is_referenced_and_every_reference_exists():
     assert charts == refs and len(charts) == 4
 
 
-def _hashes():
-    paths = [p for p in HERE.rglob("*") if p.is_file() and "__pycache__" not in p.parts and ".pytest_cache" not in p.parts and p.suffix != ".png"]
-    return {str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+def _hashes(root=HERE):
+    paths = [p for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts and ".pytest_cache" not in p.parts and p.suffix != ".png"]
+    return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
-def test_run_py_regenerates_every_text_file_identically():
-    before = _hashes()
-    subprocess.run([sys.executable, str(HERE / "run.py")], check=True, capture_output=True)
-    after = _hashes()
-    assert before == after
+def test_run_py_regenerates_every_text_file_identically(tmp_path):
+    """run.py runs on a copy of the build and the shared data in a temporary folder, so the tracked charts are not rewritten."""
+    ignore = shutil.ignore_patterns("__pycache__", ".pytest_cache")
+    shutil.copytree(HERE.parent / "data", tmp_path / "data", ignore=ignore)
+    copy = tmp_path / HERE.name
+    shutil.copytree(HERE, copy, ignore=ignore)
+    subprocess.run([sys.executable, str(copy / "run.py")], check=True, capture_output=True)
+    assert _hashes(HERE) == _hashes(copy)
+    assert len(list((copy / "reports" / "charts").glob("*.png"))) == 4

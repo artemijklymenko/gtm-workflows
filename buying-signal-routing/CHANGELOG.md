@@ -214,3 +214,8 @@ One entry per piece or fix, in the order the work was done. Numbers come from th
 
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
+
+## 36. The tests no longer rewrite the tracked charts (6 December 2026)
+- Found by a clean-clone run: running the test suite rewrote four tracked PNG files in `reports/charts/` (`backtest_by_type`, `cap_sensitivity`, `rep_day_distribution`, `volume_by_stage`). The cause was `test_run_py_regenerates_every_text_file_identically`, which ran `run.py` in the build folder.
+- Changed the test only. It now copies the build folder and the shared `data/` folder into a temporary folder, runs `run.py` there, and compares every text and CSV file with the tracked copy. It also checks that the four charts were written. `run.py` and the chart code are unchanged.
+- Tests: 197 passed. `git status` is clean after the suite.
