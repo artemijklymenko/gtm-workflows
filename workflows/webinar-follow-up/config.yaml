@@ -2,8 +2,9 @@
 # The generator's planted values are NOT here (see generator_config.yaml).
 # Items marked ASSUMPTION are design-time choices. None was tuned on the outcome backtest.
 
-seed: 14014
+seed: 20261211                # the generator's seed. The bootstrap seed is below. The pipeline itself uses no randomness.
 as_of: 2026-11-30
+window: {start: 2025-12-01, end: 2026-11-30}
 data_dir: data/out
 inputs_dir: workflows/webinar-follow-up/inputs
 out_dir: workflows/webinar-follow-up/out
@@ -82,8 +83,6 @@ clock:
   target_working_hours: 4       # for open-deal and engaged follow-ups
 
 outcomes:
-  meeting_window_days: 14
-  fast_effect_hours: 8          # not a rule: the backtest compares queued within the target against later
   min_cell: 30                  # below this many people a cell is flagged too small
   bootstrap_resamples: 400
   bootstrap_seed: 7

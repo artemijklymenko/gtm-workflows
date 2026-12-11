@@ -10,3 +10,4 @@
 - 2026-12-11: A recent touch by a team with nothing to send no longer shows as a suppression.
 - 2026-12-11: Validation against the answer key and the simulated-meeting backtest.
 - 2026-12-11: Event reports, outcomes report, validation report, three charts, key figures file and a worked example. Generated out/ and reports/ committed.
+- 2026-12-11: Seed moved into config.yaml, window and as-of date enforced on each webinar, unused outcome keys removed.

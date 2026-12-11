@@ -23,6 +23,7 @@ def load_config(path=None):
     with open(path or BUILD_DIR / "config.yaml", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     cfg["as_of"] = str(cfg["as_of"])
+    cfg["window"] = {k: str(v) for k, v in cfg["window"].items()}
     return cfg
 
 

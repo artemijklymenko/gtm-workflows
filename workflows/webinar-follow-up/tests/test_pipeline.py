@@ -281,3 +281,26 @@ def test_the_pipeline_runs_with_every_open_of_the_answer_folder_forbidden(cfg, m
     monkeypatch.setattr(io, "open", guard)
     r = run_all(cfg, only=["product-launch"])
     assert r["webinars"] and seen
+
+
+def test_a_webinar_outside_the_window_or_after_the_as_of_date_is_skipped_with_a_message(cfg, tmp_path):
+    d = copy_inputs(tmp_path)
+    rows = read_csv(d / "webinars.csv")
+    rows[0]["start"], rows[0]["end"] = "2027-01-10T10:00:00", "2027-01-10T11:00:00"
+    with open(d / "webinars.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    r = run_all(cfg, d, only=[rows[0]["webinar_id"]])
+    assert r["failed"] == [rows[0]["webinar_id"]] and any("outside the window" in m for _, m in r["messages"])
+
+
+def test_moving_the_answer_folder_away_changes_no_output_byte(cfg, tmp_path):
+    from webinarflow.writers import write_all
+    d = copy_inputs(tmp_path)               # inputs only: no answer folder anywhere near
+    assert not (tmp_path / "answer").exists()
+    r = run_all(cfg, d)
+    out = tmp_path / "out"
+    write_all(r, out)
+    for p in sorted((BUILD_DIR / "out").glob("*.csv")):
+        assert (out / p.name).read_bytes() == p.read_bytes(), p.name

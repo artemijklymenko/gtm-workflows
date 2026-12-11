@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 from . import names as N
-from .common import BUILD_DIR, REPO_ROOT, read_csv, write_csv
+from .common import BUILD_DIR, REPO_ROOT, load_config, read_csv, write_csv
 
 REG_FIELDS = ["reg_id", "webinar_id", "email", "name", "company", "job_title", "registered_at", "attended", "minutes_watched",
               "poll_current_tool", "poll_replacing", "poll_timeline", "question", "updated_at"]
@@ -45,9 +45,9 @@ def wchoice(rng, weights):
 
 
 class Gen:
-    def __init__(self, gcfg, repo=REPO_ROOT):
+    def __init__(self, gcfg, repo=REPO_ROOT, seed=None):
         self.g = gcfg
-        self.rng = random.Random(gcfg["seed"])
+        self.rng = random.Random(seed)
         d = Path(repo) / "data" / "out"
         self.accounts = {r["account_id"]: r for r in read_csv(d / "accounts.csv")}
         self.acc_ids = sorted(self.accounts)
@@ -563,7 +563,7 @@ def generate(out_inputs=None, out_answer=None, gcfg=None, repo=REPO_ROOT):
     gcfg = gcfg or load_generator_config()
     out_inputs = Path(out_inputs or BUILD_DIR / "inputs")
     out_answer = Path(out_answer or BUILD_DIR / "answer")
-    G = Gen(gcfg, repo)
+    G = Gen(gcfg, repo, load_config()["seed"])
     G.build_crm()
     web_rows, defects, wrows = [], [], {}
     for i, w in enumerate(gcfg["webinars"]):

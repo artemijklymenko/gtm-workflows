@@ -28,6 +28,11 @@ class Context:
         self.clock = Clock(cfg)
         ws = read_rows(self.inputs_dir / "webinars.csv", ["webinar_id", "title", "topic", "start", "end", "duration_minutes"])
         self.webinars = {w["webinar_id"]: w for w in sorted(ws, key=lambda w: w["start"])}
+        self.out_of_window = []
+        for wid in list(self.webinars):
+            end = self.webinars[wid]["end"][:10]
+            if not cfg["window"]["start"] <= end <= cfg["as_of"]:
+                self.out_of_window.append(wid)
 
 
 def build_records(ctx, webinar, rows):
@@ -168,6 +173,10 @@ def run_all(cfg, inputs_dir=None, out_dir=None, repo=REPO_ROOT, store=None, only
     result = {"ctx": ctx, "store": store, "webinars": {}, "run_log": [], "messages": messages, "failed": []}
     for wid, w in ctx.webinars.items():
         if only and wid not in only:
+            continue
+        if wid in ctx.out_of_window:
+            messages.append(("error", f"{wid}: the webinar ends outside the window or after the as-of date {cfg['as_of']}; this webinar was skipped"))
+            result["failed"].append(wid)
             continue
         E = parse_dt(w["end"])
         try:

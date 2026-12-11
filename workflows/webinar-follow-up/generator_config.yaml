@@ -1,5 +1,4 @@
 # Planted values for the test inputs. Read only by the generator and the validation step. The pipeline never reads this file.
-seed: 20261211
 webinars:
   - {id: logistics-overtime, title: "Cutting dispatch overtime in logistics fleets", topic: logistics, date: "2026-02-17", start: "10:00", end: "11:00", registrations: 352, fit_segments: [LOG_MM, LOG_ENT]}
   - {id: healthcare-compliance, title: "Shift rules and audit trails in healthcare rostering", topic: healthcare, date: "2026-06-10", start: "15:00", end: "16:00", registrations: 214, fit_segments: [HC_MM]}
