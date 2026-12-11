@@ -12,3 +12,8 @@ One dated line per change. Every number in the README comes from a file the run 
 - 2026-12-11: Second implementation written from the plan page and the validation page.
 - 2026-12-11: Plan cost curve, component value table and three charts.
 - 2026-12-11: README, documentation tests, order-independence tests and the final run.
+- 2026-12-11: Review: removed the list of real product names from the doc test, and added a first-person check on generated text.
+- 2026-12-11: Review: an amount correction after a clawback no longer pays a negative total.
+- 2026-12-11: Review: a re-assignment after a clawback credits nobody and is reported.
+- 2026-12-11: Review: step to cut ranks by plan parameters, not by a count of test names.
+- 2026-12-11: Review: tests for close-date order and the AE share moving attainment, and the limits of the second implementation written out.

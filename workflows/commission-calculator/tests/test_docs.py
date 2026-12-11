@@ -38,7 +38,7 @@ def test_readme_has_the_headings_in_order_and_the_right_length():
     assert found == HEADINGS
     assert README.startswith("# ")
     assert 120 <= len(README.splitlines()) <= 160
-    assert section("What broke while building it").strip() == "Filled in after the independent review."
+    assert "separate review" in section("What broke while building it")
 
 
 def test_what_it_does_is_short():

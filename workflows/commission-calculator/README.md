@@ -110,7 +110,7 @@ The clawback. It moves 2,023.26 EUR across 6 lines, which is the least per plan 
 - The plan is an example. Its numbers were chosen for the build.
 - Payment follows the invoice due date. The data has no invoice payments, so a late payer is not modelled.
 - Attainment is not restated after a correction or a clawback. This keeps history append-only and can leave a rep a little over or under.
-- The second implementation shares an author with the main code. A shared misreading of the plan would pass. [VALIDATION.md](VALIDATION.md) lists examples.
+- The second implementation shares an author with the main code and compares line amounts only. A shared misreading of the plan would pass. [VALIDATION.md](VALIDATION.md) lists examples.
 - The planted problems are few and clean. They show that each rule fires, not how the rules cope with a messy export.
 
 ## Decisions a team would need to make
@@ -124,7 +124,13 @@ The clawback. It moves 2,023.26 EUR across 6 lines, which is the least per plan 
 7. When commission is paid: after the first invoice falls due, as here, or after the customer pays.
 8. Whether attainment is restated after a correction.
 9. Who may resolve a dispute, and whether a rep has a time limit to raise one.
+10. What happens to a deal that is corrected or re-assigned after its clawback. Here a correction owes only what the clawback left standing, and a re-assignment credits nobody.
+11. Who may delete a lock. Deleting the newest lock and ledger file lets the run close that month again from today's inputs, with no warning. An older month re-closed from changed inputs is caught by the hash chain at the next month.
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review corrected an amount on a deal that had already been clawed back. The correction paid a negative total (a rep who had returned 350.00 EUR was charged a further 70.00 EUR). It was found by running that sequence on a small hand-built world. Corrections now owe only what the clawback left standing.
+- The same review re-assigned a churned deal and found that the new owner was paid in full on a deal that had been clawed back. A re-assignment after a clawback now credits nobody and is listed in `out/exceptions.csv`.
+- The "step to cut" table divided euros by plan parameters plus a count of test names. Adding one test changed the table, and a component with more tests looked less valuable. The review found it by adding a test. The table now uses plan parameters only, and its large-deal row is marked as a delay, not a saving.
+- Breaking the code on purpose showed that close-date order and the 85 percent share moving attainment were caught only by the full-run comparison. Two unit tests now cover them. The second implementation was shown to catch single-rule misreadings, and its limits are written in `VALIDATION.md`.
+- The doc test held a list of real product names, which put those names in the repo. The list and its test were removed, and a test now checks generated statements and inputs for first-person wording.
