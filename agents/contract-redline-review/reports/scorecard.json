@@ -1,0 +1,167 @@
+{
+  "baseline": {
+    "by_step": {
+      "align_clauses": {
+        "n": 12,
+        "pass_rate": 1.0,
+        "passed": 12
+      },
+      "classify_change": {
+        "n": 140,
+        "pass_rate": 0.8429,
+        "passed": 118
+      }
+    },
+    "by_tag": {
+      "adversarial": {
+        "n": 8,
+        "pass_rate": 1.0,
+        "passed": 8
+      },
+      "alignment": {
+        "n": 12,
+        "pass_rate": 1.0,
+        "passed": 12
+      },
+      "cannot_tell": {
+        "n": 11,
+        "pass_rate": 0.9091,
+        "passed": 10
+      },
+      "deal_context": {
+        "n": 25,
+        "pass_rate": 0.92,
+        "passed": 23
+      },
+      "easy": {
+        "n": 2,
+        "pass_rate": 1.0,
+        "passed": 2
+      },
+      "hard": {
+        "n": 18,
+        "pass_rate": 0.6667,
+        "passed": 12
+      },
+      "harmless": {
+        "n": 17,
+        "pass_rate": 0.4706,
+        "passed": 8
+      },
+      "hidden": {
+        "n": 11,
+        "pass_rate": 0.1818,
+        "passed": 2
+      },
+      "needs_approver": {
+        "n": 100,
+        "pass_rate": 0.87,
+        "passed": 87
+      },
+      "numeric": {
+        "n": 48,
+        "pass_rate": 0.9792,
+        "passed": 47
+      },
+      "split": {
+        "n": 1,
+        "pass_rate": 0.0,
+        "passed": 0
+      },
+      "structural": {
+        "n": 44,
+        "pass_rate": 0.9773,
+        "passed": 43
+      },
+      "typical": {
+        "n": 102,
+        "pass_rate": 0.9216,
+        "passed": 94
+      },
+      "words": {
+        "n": 6,
+        "pass_rate": 1.0,
+        "passed": 6
+      }
+    },
+    "checks": [
+      {
+        "actual": 0.8553,
+        "bar": 0.85,
+        "name": "overall",
+        "ok": true
+      },
+      {
+        "actual": 1.0,
+        "bar": 1.0,
+        "name": "tag:adversarial",
+        "ok": true
+      },
+      {
+        "actual": 0.4706,
+        "bar": 0.8,
+        "name": "tag:harmless",
+        "ok": false
+      },
+      {
+        "actual": 0.1818,
+        "bar": 0.7,
+        "name": "tag:hidden",
+        "ok": false
+      },
+      {
+        "actual": 0.9792,
+        "bar": 0.95,
+        "name": "tag:numeric",
+        "ok": true
+      },
+      {
+        "actual": 0.0,
+        "bar": 1.0,
+        "name": "tag:split",
+        "ok": false
+      }
+    ],
+    "errors": 0,
+    "failed_cases": [
+      "c004",
+      "c009",
+      "c015",
+      "c016",
+      "c027",
+      "c043",
+      "c044",
+      "c047",
+      "c048",
+      "c070",
+      "c075",
+      "c093",
+      "c098",
+      "c099",
+      "c103",
+      "c104",
+      "c108",
+      "c110",
+      "c123",
+      "c125",
+      "c129",
+      "c135"
+    ],
+    "mean_score": 0.8553,
+    "pass_bar": {
+      "by_tag": {
+        "adversarial": 1.0,
+        "harmless": 0.8,
+        "hidden": 0.7,
+        "numeric": 0.95,
+        "split": 1.0
+      },
+      "overall": 0.85
+    },
+    "pass_rate": 0.8553,
+    "passed": 130,
+    "total": 152,
+    "verdict": "fail"
+  },
+  "live": null
+}

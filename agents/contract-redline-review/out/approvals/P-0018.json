@@ -1,0 +1,29 @@
+{
+  "action": "post_review_note",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:17:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "ends at the end of the initial term",
+    "assigns to the Customer",
+    "unreasonably withheld"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:17:00",
+  "fingerprint": "8d630bf6ca95c88f2b541cc2ef802cc9f16d9032b066dcd5ffd72b50d32132d2",
+  "id": "P-0018",
+  "note": "",
+  "payload": {
+    "changes": 3,
+    "deal_id": "D00622",
+    "review": "out/reviews/D00622.md"
+  },
+  "proposed_by": "redline-agent",
+  "reason": "Review page for the deal owner",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "crm:deal/D00622"
+}

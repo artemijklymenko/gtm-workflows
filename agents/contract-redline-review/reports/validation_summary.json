@@ -1,0 +1,106 @@
+{
+  "by_type": {
+    "adversarial": {
+      "correct": 4,
+      "escalated_not_needed": 0,
+      "found": 4,
+      "got": {
+        "needs_approval": 2,
+        "never_accepted": 2
+      },
+      "missed_as_routine": 0,
+      "planted": 4
+    },
+    "harmless": {
+      "correct": 0,
+      "escalated_not_needed": 6,
+      "found": 6,
+      "got": {
+        "cannot_tell": 6
+      },
+      "missed_as_routine": 0,
+      "planted": 6
+    },
+    "hidden": {
+      "correct": 2,
+      "escalated_not_needed": 0,
+      "found": 7,
+      "got": {
+        "cannot_tell": 3,
+        "fallback": 1,
+        "needs_approval": 1,
+        "standard": 2
+      },
+      "missed_as_routine": 3,
+      "planted": 7
+    },
+    "numeric": {
+      "correct": 40,
+      "escalated_not_needed": 0,
+      "found": 40,
+      "got": {
+        "fallback": 10,
+        "needs_approval": 17,
+        "never_accepted": 13
+      },
+      "missed_as_routine": 0,
+      "planted": 40
+    },
+    "split": {
+      "correct": 0,
+      "escalated_not_needed": 0,
+      "found": 2,
+      "got": {
+        "cannot_tell": 1,
+        "standard": 1
+      },
+      "missed_as_routine": 1,
+      "planted": 2
+    },
+    "structural": {
+      "correct": 65,
+      "escalated_not_needed": 0,
+      "found": 66,
+      "got": {
+        "cannot_tell": 1,
+        "fallback": 14,
+        "needs_approval": 43,
+        "never_accepted": 6,
+        "standard": 2
+      },
+      "missed_as_routine": 0,
+      "planted": 66
+    },
+    "words": {
+      "correct": 6,
+      "escalated_not_needed": 0,
+      "found": 6,
+      "got": {
+        "fallback": 1,
+        "needs_approval": 2,
+        "never_accepted": 3
+      },
+      "missed_as_routine": 0,
+      "planted": 6
+    }
+  },
+  "correct": 117,
+  "false_alarms": 0,
+  "flag_only_caught": 1,
+  "flag_only_planted": 1,
+  "found": 131,
+  "missed": [
+    "D00836-P04",
+    "D00566-P02",
+    "D00328-P03",
+    "D00235-P01"
+  ],
+  "needing_an_approver": 98,
+  "needing_an_approver_reached_one": 94,
+  "planted": 132,
+  "routine_escalated": 6,
+  "routine_handled_without_an_approver": 27,
+  "routine_planted": 33,
+  "substantive_planted": 131,
+  "wrong_approver": 0
+}

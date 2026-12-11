@@ -1,0 +1,43 @@
+{
+  "approval_demo": [
+    "approved by the deal owner: executed",
+    "rejected by the named approver: rejected",
+    "edited by the approver, then approved: executed",
+    "changed after approval, refused: approved"
+  ],
+  "budget_stops": 0,
+  "by_approver": {
+    "Deal owner": 26,
+    "Finance": 22,
+    "Legal": 73,
+    "Security": 7,
+    "none": 5
+  },
+  "by_outcome": {
+    "cannot_tell": 11,
+    "fallback": 26,
+    "needs_approval": 67,
+    "never_accepted": 24,
+    "standard": 5
+  },
+  "changes": 133,
+  "changes_settled_by_numeric_rule_alone": 53,
+  "changes_with_a_numeric_rule": 53,
+  "contracts_quarantined": 0,
+  "contracts_reviewed": 36,
+  "contracts_with_instruction_like_text": 5,
+  "cosmetic_by_kind": {
+    "defined term rename": 14,
+    "moved clause": 19,
+    "moved sentence": 1,
+    "number style": 14,
+    "renumbering": 22,
+    "spelling": 15,
+    "typo": 21
+  },
+  "cosmetic_edits_set_aside": 106,
+  "model_calls": 129,
+  "model_failures": 0,
+  "output_tokens_estimated": 19350,
+  "ungrounded_quotes": 0
+}

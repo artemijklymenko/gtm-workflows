@@ -1,0 +1,29 @@
+{
+  "action": "post_review_note",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:01:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "shall not use",
+    "30 days' notice of any update",
+    "Source Code Escrow. The Supplier shall deposit the source code of the Services with an independent escrow agent and shal"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:01:00",
+  "fingerprint": "6d3f097e4e91210858fc49d077cf4269fab1e357b5c2c3f09775005664cb8f2c",
+  "id": "P-0002",
+  "note": "",
+  "payload": {
+    "changes": 3,
+    "deal_id": "D00068",
+    "review": "out/reviews/D00068.md"
+  },
+  "proposed_by": "redline-agent",
+  "reason": "Review page for the deal owner",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "crm:deal/D00068"
+}
