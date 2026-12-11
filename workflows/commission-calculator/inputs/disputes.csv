@@ -1,0 +1,7 @@
+dispute_id,filed_date,rep_id,line_id,deal_id,reason,resolved_date,approver_role,decision,adjustment_eur,resolution_note
+DSP-01,2026-06-04,R12,2026-04-R12-D00313-SDR,D00313,"SDR ran discovery and the first two meetings, asks for a credit share of 22.5 percent instead of 15",2026-06-19,VP Sales,partially_upheld,58.75,"Half of the extra share granted, one off, the plan share stays 15 percent"
+DSP-02,2026-03-10,R03,2026-02-R03-D00169-MGR,D00169,Manager asks for a higher team rate on this deal,2026-03-17,Head of Finance,rejected,,"The plan pays 1 percent of credit on every team deal, no exception for this deal"
+DSP-03,2026-09-02,R14,,X0013,"SDR sourced this deal but the CRM names an AE as the SDR, so no SDR line was paid",2026-09-09,Head of Finance,upheld,348.00,"Confirmed in the stage notes. Qualified payment of 150.00 plus 6 percent of 3,300.00 credit share (198.00)"
+DSP-04,2026-01-31,R06,2026-01-R06-D00175-BON,D00175,"Order form says 36 months, CRM says 24, so the bonus covers one extra year instead of two",2026-02-11,Head of Finance,upheld,118.44,"Order form checked, one more extra year at 1.5 percent of the AE credit"
+DSP-05,2026-06-01,R06,,D00057,Asks for a bonus on a deal that is not theirs,2026-06-08,Sales Manager,upheld,500.00,"Resolved by a manager, who is not an approver"
+DSP-06,2026-07-01,R07,2026-03-R07-D99999-T2,,Cites a line that does not exist,2026-07-09,Head of Finance,upheld,120.00,Line id not found
