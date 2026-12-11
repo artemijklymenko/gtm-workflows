@@ -22,11 +22,14 @@ def _optional(inputs_dir, name, exceptions, required=()):
     return rows
 
 
-def build_context(cfg):
+def build_context(cfg, plan_edit=None, deal_edit=None):
+    """plan_edit and deal_edit are hooks for what-if runs only: the pipeline never passes them."""
     build = cfg["_build"]
     data = cfg["_root"] / cfg["data_dir"]
     inputs = build / cfg["inputs_dir"]
     plan = load_plan(build)
+    if plan_edit:
+        plan_edit(plan)
     exceptions = []
     reps_rows = read_csv(data / "reps.csv", required=["rep_id", "role", "annual_quota_eur", "manager_id"])
     deal_rows = read_csv(data / "deals.csv", required=["deal_id", "owner_ae_id", "close_date", "amount_eur", "outcome", "source"])
@@ -46,6 +49,8 @@ def build_context(cfg):
         raw_first.setdefault((r.get("deal_id") or "").strip(), r)
     changes_same, changes_post, churn_extra = _validate_changes(change_rows, raw_first, reps, cfg, exceptions)
     deals = clean_deals(raw, plan, reps, cfg, exceptions, changes_same)
+    if deal_edit:
+        deals = [deal_edit(d) for d in deals]
     ids = {d.deal_id for d in deals}
     kept = []
     for ch in changes_post:
