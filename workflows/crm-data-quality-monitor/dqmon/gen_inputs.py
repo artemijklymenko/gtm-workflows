@@ -308,7 +308,7 @@ def make_industry_variant(g, canon, mapped=True):
     if not mapped:
         return r.choice(["Misc services", "Field operations", "Other"])
     vs = g.maps["industry"].get(canon, []) + [canon.lower(), canon.upper(), canon.replace(" and ", " & "), f"{canon} "]
-    return r.choice(vs)
+    return r.choice([v for v in vs if v != canon])
 
 
 def plant_field_problems(g):
@@ -485,6 +485,7 @@ def plant_field_problems(g):
             cons = sorted(c for c in g.contacts if g.contacts[c]["account_id"] == acc)
             dms = [c for c in cons if g.contacts[c]["is_decision_maker"] == "true"]
             for c in dms:
+                g.used.add(("contact", c))
                 g.set_at(when, "contact", c, is_decision_maker="false")
             fixer = dms[0]
             g.plant("DEAL-NO-DECISION-MAKER", "deal", d, when, "flag_removed", "owner",
