@@ -44,6 +44,8 @@ seat_of_leaver,T12,X03,user left before the as-of date
 admin_seat_not_unused,T12,R17,"admin seat, never called unused"
 seat_never_used,T13,M06,no key action in the whole window
 seat_of_leaver,T13,X03,user left before the as-of date
+seat_never_used,T14,C02,no key action in the whole window
+seat_lapsed,T14,C03,"used until month index 6, none in the last two months"
 seat_of_leaver,T14,X05,user left before the as-of date
 admin_seat_not_unused,T15,R17,"admin seat, never called unused"
 seat_never_used,T16,S04,no key action in the whole window

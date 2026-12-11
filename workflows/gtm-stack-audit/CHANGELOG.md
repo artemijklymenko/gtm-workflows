@@ -4,3 +4,7 @@
 - 2026-12-11 Config, build metadata and shared helpers added.
 - 2026-12-11 Input generator with its own seed: 22 tools, contracts, 54 users, seats, monthly usage, capability matrix, three tool requests, and the answer key.
 - 2026-12-11 Loader with quarantine: bad rows go to a list with a reason, missing or empty files stop with one line.
+- 2026-12-11 Cost and usage per tool: one definition of an active seat, seat classes, trend.
+- 2026-12-11 Renewal calendar: notice deadline, act-by date, four statuses, saving date that moves to the next renewal after a missed notice.
+- 2026-12-11 Seat right-sizing at renewal with headroom, seat floor and uplift, and the in-year share of a saving.
+- 2026-12-11 Capability overlap: weighted cover in both directions, plain-count comparator, retire rule, second implementation for checking.
