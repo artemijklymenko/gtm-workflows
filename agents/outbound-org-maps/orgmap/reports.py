@@ -130,7 +130,7 @@ def write_evals_report(build, card, cfg, live):
     if live is None:
         L += ["## Live model", "", "No live run has been recorded, so only the baseline is scored."]
     else:
-        L += ["## Live model", "", render_scorecard_md(live, "Recorded live scorecard").split("\n", 1)[1].strip()]
+        L += ["## Live model", "", "Recorded live scorecard, scored with the same cases and the same bar:", "", render_scorecard_md(live, "Live").split("\n", 1)[1].strip()]
     (build / "reports").mkdir(exist_ok=True)
     (build / "reports" / "EVALS.md").write_text("\n".join(L) + "\n")
 

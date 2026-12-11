@@ -1,7 +1,7 @@
 """The vocabulary: functions, seniority levels, purchase roles, the two model schemas and the role rule.
 
 The role table at the bottom is the written rule from DESIGN.md. The generator uses it for its truth. The hand labels
-in evals/cases.yaml follow the same table. The classifier baseline does not import it.
+of the eval set follow the same table. The classifier baseline does not import it.
 """
 FUNCTIONS = ("general_management", "operations", "finance", "hr", "it", "procurement", "legal", "commercial",
              "admin_support", "other", "unknown")

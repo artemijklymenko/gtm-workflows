@@ -71,10 +71,10 @@ def entry_plan(account, amap, cfg, use_inference=True):
             why += " Starts here to learn how rosters are built today."
             if n > 1 and via == "problem_owner":
                 why += f" Chosen from {n} owners as the one with the most people beneath in the map."
-        elif pos == 1:
+        elif len(steps) == 1:
             why += " Brought in second with what step 1 learned."
         else:
-            why += " Brought in third, once the problem and the budget are on the table."
+            why += " Brought in third, once the problem is on the table."
         if via_assistant:
             why += f" Reached through their assistant ({_title(amap, contact)})" + (", a link inferred from the title." if via_assistant_inferred else ".")
         if depends:

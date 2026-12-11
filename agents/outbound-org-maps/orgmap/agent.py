@@ -1,6 +1,6 @@
 """The pipeline: load, clean, classify, map, check coverage, plan, draft, propose, approve, write, log.
 
-Reads only inputs/ and config.yaml (and shared data/out/segments.csv for segment names). It never reads answer/ or evals/.
+Reads only the input files, the config and the shared segment names. It never reads the answer key or the eval cases.
 """
 import json
 import re
