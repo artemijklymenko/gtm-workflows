@@ -49,7 +49,7 @@ Each component was switched to a neutral setting and the whole run repeated. The
 
 | Component | Plan parameters | Tests naming it | Euros moved | Euros per parameter or test |
 |---|---:|---:|---:|---:|
-| clawback | 2 | 6 | 2,023.26 | 252.91 |
+| clawback | 2 | 7 | 2,023.26 | 224.81 |
 | sdr split and tail | 2 | 7 | 5,071.76 | 563.53 |
 | base and tiers | 8 | 16 | 23,102.05 | 962.59 |
 | short term factor | 2 | 1 | 4,732.91 | 1,577.64 |

@@ -1,5 +1,5 @@
 component,rules,tests,euros_moved,euros_per_rule_or_test
-clawback,2,6,2023.26,252.91
+clawback,2,7,2023.26,224.81
 sdr_split_and_tail,2,7,5071.76,563.53
 base_and_tiers,8,16,23102.05,962.59
 short_term_factor,2,1,4732.91,1577.64

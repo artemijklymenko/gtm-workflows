@@ -336,7 +336,8 @@ def compute(root, build):
                 have = {(r, t) for (p, r, dd, t, k) in out if dd == did and k != "clawback" and t not in ("QUAL", "RAMP")}
                 for key in sorted(set(want) | have):
                     paid = sum((v for (p, r, dd, t, k), v in out.items() if dd == did and (r, t) == key and k in ("earn", "adjustment")), F(0))
-                    diff = want.get(key, F(0)) - paid
+                    claw = sum((v for (p, r, dd, t, k), v in out.items() if dd == did and (r, t) == key and k == "clawback"), F(0))
+                    diff = (F(0) if claw != 0 else want.get(key, F(0))) - (paid + claw)
                     if diff != 0:
                         put(period, key[0], did, key[1], "adjustment", diff)
         for acct, cd, known in sorted(churn, key=lambda x: (x[2], x[0], x[1])):

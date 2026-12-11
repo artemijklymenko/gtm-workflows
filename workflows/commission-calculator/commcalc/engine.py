@@ -356,7 +356,13 @@ def _amount_adjustments(ctx, view, month):
                 continue
             net_paid = sum((dec(ln["amount_eur"]) for ln in view.deal_lines(deal.deal_id)
                             if (ln["rep_id"], ln["token"]) == key and ln["kind"] in ("earn", "adjustment")), Decimal(0))
-            diff = want.get(key, Decimal(0)) - net_paid
+            clawed = sum((dec(ln["amount_eur"]) for ln in view.deal_lines(deal.deal_id)
+                          if (ln["rep_id"], ln["token"]) == key and ln["kind"] == "clawback"), Decimal(0))
+            target = want.get(key, Decimal(0))
+            if clawed != 0:
+                # already clawed back: only the share the clawback left standing is still owed on the corrected amount
+                target = target * (1 - deal.plan["clawback"]["pct"])
+            diff = target - (net_paid + clawed)
             if diff == 0:
                 continue
             same = [ln for ln in orig if (ln["rep_id"], ln["token"]) == key]
@@ -367,7 +373,7 @@ def _amount_adjustments(ctx, view, month):
                     explanation=f"Deal {deal.deal_id} amount corrected from EUR {fmt(deal.amount)} to EUR {fmt(new_amount)} "
                                 f"(change {ch['change_id']}, recorded {ch['recorded']}). Recomputed at the attainment position of the original lines"
                                 f"{'' if position is None else f' ({pct1(position / quota)}% of {qtr} quota before the deal)'}. "
-                                f"Should be EUR {fmt(want.get(key, Decimal(0)))}, paid EUR {fmt(net_paid)}, difference EUR {fmt(diff)} for {rep_name}. Original line {ref}.")
+                                f"Should be EUR {fmt(target)}, paid EUR {fmt(net_paid + clawed)}, difference EUR {fmt(diff)} for {rep_name}. Original line {ref}.")
             out.append(ln)
     return out
 

@@ -183,3 +183,12 @@ def test_dispute_without_a_line_id_needs_a_known_deal():
     assert len(lines(led, kind="dispute")) == 1
     led = run(world([deal("D1", "2026-02-10", 40000)], disputes=[dispute(line_id="", deal_id="NOPE")]))
     assert not lines(led, kind="dispute")
+
+
+def test_a_correction_after_a_full_clawback_leaves_the_deal_at_zero_and_never_below():
+    ds = [deal("D1", "2026-02-10", 10000, account="A1")]
+    churn = [{"account_id": "A1", "churn_date": date(2026, 3, 1), "known_date": date(2026, 3, 5), "source": "t"}]
+    for value in ("8000", "12000"):
+        led = run(world(ds, churn=churn, changes=[change("C1", "2026-05-03", "D1", "amount_corrected", value)]))
+        assert total(led, rep_id="R04") == 0 and total(led, rep_id="R02") == 0
+        assert not lines(led, kind="adjustment")
