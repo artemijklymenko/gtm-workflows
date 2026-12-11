@@ -139,7 +139,7 @@ date.
 
 ## B. README and root index
 
-Documentation only. `quote-approval-routing/README.md` replaces the placeholder (status, workflow diagram,
+Documentation only. `workflows/quote-approval-routing/README.md` replaces the placeholder (status, workflow diagram,
 policy summary, design decisions, what breaks, what was cut, known gaps, how it is tested, how to run it). The
 root `README.md` now describes the repo and lists the one build on this branch with its real status. Every
 number in the README comes from the runs recorded above: 199 tests, 65,772 generated quotes, 0 mismatches,

@@ -8,8 +8,8 @@ It touches only objects it can prove are ours:
 Default is a dry run that only lists what it would remove. Pass --really to delete.
 It is not listed in run.py on purpose: someone must run it by hand, on purpose.
 
-    python quote-approval-routing/hubspot/teardown.py            # dry run
-    python quote-approval-routing/hubspot/teardown.py --really   # delete
+    python workflows/quote-approval-routing/hubspot/teardown.py            # dry run
+    python workflows/quote-approval-routing/hubspot/teardown.py --really   # delete
 """
 
 import sys

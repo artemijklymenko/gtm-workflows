@@ -10,7 +10,7 @@ def test_readme_follows_the_page_pattern():
     assert positions == sorted(positions)
     assert README.index("## Limits") < README.index("```mermaid")
     assert "Limits in short" not in README
-    assert "[glossary](../docs/GLOSSARY.md)" in README.split("```mermaid")[0]
+    assert "[glossary](../../docs/GLOSSARY.md)" in README.split("```mermaid")[0]
 
 
 def test_readme_limits_are_in_the_first_30_lines_and_the_opener_does_not_overclaim():

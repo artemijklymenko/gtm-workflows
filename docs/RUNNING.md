@@ -7,7 +7,7 @@ Python 3.12 or later. From the repo root:
 ```
 pip install "pyyaml>=6.0" "pytest>=8.0" "matplotlib>=3.8" "requests>=2.31"
 python -m pytest data/tests -q
-cd quote-approval-routing
+cd workflows/quote-approval-routing
 python -m pytest -q
 python scripts/route_example.py examples/quotes/02_sales_manager_discount.json
 ```
@@ -30,7 +30,7 @@ python -m pytest data/tests -q
 python data/generate.py
 
 # quote approvals (run inside its folder; these commands never contact HubSpot)
-cd quote-approval-routing
+cd workflows/quote-approval-routing
 python -m pytest -q
 python scripts/exhaustive_check.py
 python hubspot/render_formulas.py --check

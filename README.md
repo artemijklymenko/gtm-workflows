@@ -13,14 +13,14 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 ## Start here
 
 1. [deal-to-invoice](workflows/deal-to-invoice/): what happens when the link between a closed deal and finance breaks.
-2. [quote-approval-routing](quote-approval-routing/): who must approve a quote, and why.
+2. [quote-approval-routing](workflows/quote-approval-routing/): who must approve a quote, and why.
 3. [buying-signal-routing](workflows/buying-signal-routing/): which signals deserve a rep's time.
 
 ## The seven builds
 
 | Build | The question | What it found (synthetic data) |
 | --- | --- | --- |
-| [quote-approval-routing](quote-approval-routing/) | Who must approve a sales quote, and why? | The written policy became one tested decision. Its HubSpot formulas matched it on all 44 test quotes; 4 credit cases could not be tested there, and the approval workflow is not built. |
+| [quote-approval-routing](workflows/quote-approval-routing/) | Who must approve a sales quote, and why? | The written policy became one tested decision. Its HubSpot formulas matched it on all 44 test quotes; 4 credit cases could not be tested there, and the approval workflow is not built. |
 | [forecast-and-pipeline](workflows/forecast-and-pipeline/) | What should the quarter forecast say, and which deals need review? | No weighted method clearly beat the reps' own Commit on three finished quarters. The flags rank loss risk on a small sample and do not predict slips. |
 | [customer-health-and-solution-priority](workflows/customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions get built? | Red flagged all 15 churns or downgrades a month ahead, on an easy test. A simpler usage-and-trend score matched it at one month, did better at two and caught fewer at three (6 against 9 of 13). |
 | [segment-coverage](workflows/segment-coverage/) | Which segments earn their rep coverage, and who should cover what? | The model recommends no rep move and no segment cut. One segment is just under the evidence bar. |

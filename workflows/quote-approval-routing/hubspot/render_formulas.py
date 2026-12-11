@@ -5,8 +5,8 @@ limit, billing frequency, sanity limit and the rounding step is read from the YA
 To change a number, edit the YAML and run this script again. The structure of the
 formulas (which rules and checks exist) is in this script, so a new check is a code change:
 
-    python quote-approval-routing/hubspot/render_formulas.py            # rewrite the JSON
-    python quote-approval-routing/hubspot/render_formulas.py --check    # fail if the JSON is stale
+    python workflows/quote-approval-routing/hubspot/render_formulas.py            # rewrite the JSON
+    python workflows/quote-approval-routing/hubspot/render_formulas.py --check    # fail if the JSON is stale
 
 The output is a list of property definitions in the order they must be created
 (inputs, line calculations, rollups, quote calculations). It is written to
@@ -411,7 +411,7 @@ def main():
         return
     OUTPUT_PATH.parent.mkdir(exist_ok=True)
     OUTPUT_PATH.write_text(text, encoding="utf-8")
-    print(f"Wrote {OUTPUT_PATH.relative_to(HERE.parent.parent)}")
+    print(f"Wrote {OUTPUT_PATH.relative_to(HERE.parent.parent.parent)}")
 
 
 if __name__ == "__main__":

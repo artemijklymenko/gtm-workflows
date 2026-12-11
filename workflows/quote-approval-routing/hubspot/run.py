@@ -1,7 +1,7 @@
 """Run the HubSpot build steps listed in run_request.yaml, in order.
 
 Usage (from the repository root):
-    python quote-approval-routing/hubspot/run.py
+    python workflows/quote-approval-routing/hubspot/run.py
 
 run_request.yaml holds a short list of step names. Each push runs only what is
 listed there. Every step is create-or-update and only touches nb_ / NB-TEST objects.
