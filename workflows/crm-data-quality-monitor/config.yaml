@@ -1,0 +1,50 @@
+# Every rule, threshold, seed and the as-of date for the CRM data quality monitor.
+seed: 20261211
+as_of: "2026-11-30"          # last simulated day, from the shared data window
+days: 45                      # days simulated: as_of minus 44 days up to as_of
+contacts_target: 1800
+
+paths:
+  inputs: inputs
+  answer: answer
+  out: out
+  reports: reports
+
+# Ranking weights used in digests (not in the score).
+severity_weights: {critical: 4, high: 3, medium: 2, low: 1}
+
+stages: [Discovery, Qualified, Solution Fit, Proposal, Negotiation]
+stage_rules:
+  amount_required_from: Proposal
+  next_step_required_from: Solution Fit
+  decision_maker_required_at: Negotiation
+
+thresholds:
+  stale_days: 30
+  amount_min_eur: 100
+  amount_max_eur: 1000000
+
+duplicates:
+  accounts:
+    weights: {name: 0.40, domain: 0.25, city: 0.15, country: 0.10, phone: 0.10}
+    likely: 0.80
+    possible: 0.55
+  contacts:
+    weights: {email: 0.40, name: 0.25, account: 0.15, phone: 0.10, email_local: 0.10}
+    likely: 0.80
+    possible: 0.50
+  name_only_threshold: 0.90     # the naive matcher used for the comparison in VALIDATION.md
+  sweep: [0.30, 0.40, 0.50, 0.55, 0.60, 0.70, 0.80, 0.90]
+
+digest:
+  cap: 12
+
+score:
+  object_weights: {accounts: 0.3, contacts: 0.2, deals: 0.5}
+
+users:
+  deactivated_before_start: R09   # an account executive who left before day 1; a few records were never reassigned
+  leaver_event: {user: R05, day: 22}   # leaves on day 22; records stay with them until reassigned
+
+owner_edit_share: 0.70            # share of planted problems that an owner would eventually fix
+admin_confirm_share: 0.85         # share of true duplicate pairs the scripted admin confirms
