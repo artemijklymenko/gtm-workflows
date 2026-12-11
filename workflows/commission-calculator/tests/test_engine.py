@@ -186,3 +186,14 @@ def test_a_quarter_in_which_an_ae_has_credit_in_two_places_keeps_separate_ledger
     led = run(world([deal("D1", "2026-03-10", 40000, owner="R04"), deal("D2", "2026-03-10", 40000, owner="R05")]))
     assert lines(led, deal_id="D2", rep_id="R05")[0]["attainment_before_pct"] == "0.0"
     assert lines(led, deal_id="D2", rep_id="R05")[0]["quota_eur"] == "200000.00"
+
+
+def test_deals_are_taken_in_close_date_order_even_when_the_later_one_has_the_lower_id():
+    led = run(world([deal("D1", "2026-03-20", 30000), deal("D9", "2026-03-02", 30000)]))
+    assert lines(led, deal_id="D9", rep_id="R04")[0]["attainment_before_pct"] == "0.0"
+    assert lines(led, deal_id="D1", rep_id="R04")[0]["attainment_before_pct"] == "30.0"
+
+
+def test_only_the_ae_share_of_a_sourced_deal_moves_attainment():
+    led = run(world([deal("D1", "2026-03-02", 40000, source="outbound_sdr", sdr="R12"), deal("D2", "2026-03-20", 10000)]))
+    assert lines(led, deal_id="D2", rep_id="R04")[0]["attainment_before_pct"] == "34.0"
