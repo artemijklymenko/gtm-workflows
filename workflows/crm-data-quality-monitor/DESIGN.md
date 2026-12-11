@@ -144,3 +144,14 @@ A finding id is a hash of rule id and record key (a sorted pair for duplicates).
 ## 10. The step to cut
 
 To be measured on the run: the contribution of each similarity signal and of the "possible" tier. The answer goes in the README.
+
+## 11. Amendments
+
+Dated changes made while building. The sections above are left as first written.
+
+- 2026-12-11, digest: findings of one rule for one owner collapse into one line once there are 8 of them (`digest.group_min`). The first run showed a leaver with 108 accounts filling a 12-line digest alone and starving every other finding. The cap now counts lines, not findings.
+- 2026-12-11, merges: a failed post-merge check restores the records and marks the plan `blocked` in `out/merge_plans.csv` and `out/merges_applied.csv`. No separate finding is written. Section 5.4 said a finding would be written.
+- 2026-12-11, merged ids: a later arrival that names a merged-away account or contact is redirected to the survivor, as a CRM does. The first end-to-end run showed a new deal landing on a removed account id, which the orphan test caught.
+- 2026-12-11, owner edits: an edit applies only on a day after the finding appeared in that owner's digest, and not before its scripted day. The value `TODAY` means the day it is applied (used for logging activity on a stale deal).
+- 2026-12-11, scripted admin: four duplicate pairs that carry an opt-out are forced to reach a plan and a confirmed decision, so the opt-out check has something to check. The other pairs are confirmed at random with a probability of 0.85.
+- 2026-12-11, thresholds: unchanged from section 5 (likely 0.80, possible 0.55). They were not tuned after seeing results.
