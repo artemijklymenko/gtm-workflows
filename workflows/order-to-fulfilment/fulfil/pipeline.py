@@ -508,7 +508,9 @@ class Pipeline:
                 self._call("lookup", True)
             except (VendorUnavailable, VendorTimeout):
                 self._call("lookup", False, "unreachable")
-                self._fail_lines([l["key"] for l in unknown if l["status"] == "attempting"], "lookup failed")
+                for l in unknown:
+                    self.s.x("UPDATE lines SET status='attempting', attempts=attempts+1 WHERE key=?", (l["key"],))
+                self._fail_lines([l["key"] for l in unknown], "lookup failed")
                 self.s.commit()
                 return
             for l in unknown:
@@ -604,13 +606,13 @@ class Pipeline:
             o = self._order(oid)
         if o["state"] not in order:
             return
-        i, j = order.index(o["state"]), order.index(target)
-        for st in order[i + 1:j + 1]:
+        if order.index(o["state"]) >= order.index(target):
+            return
+        steps = (["submitted"] if o["state"] == "queued" else []) + ([target] if target != "submitted" else [])
+        for st in steps:
             self._move(oid, st, "vendor progress")
             if st == "submitted":
                 self.s.x("UPDATE orders SET first_submitted_at=COALESCE(first_submitted_at,?) WHERE order_id=?", (iso(self.now), oid))
-        if o["state"] == "queued" and target == "submitted":
-            pass
         cur = self._order(oid)["state"]
         if cur == "in_production":
             self._notify(oid, "in_production")
