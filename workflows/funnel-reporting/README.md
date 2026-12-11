@@ -123,4 +123,8 @@ Sales velocity. It rose 2.8-fold (EUR 22 to EUR 62 per day) between the two peri
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review broke the build on purpose. A deals file with a missing column ended in a raw traceback from the spend generator, a deal created after the as-of date stopped the whole pack with an unclear message, and an amount of 1e12 went through unchecked. Each is now quarantined or named in plain words, with a test.
+- The review found that the validation page said the leak finder was untouched by the planted-pattern notes, while the design page said the end-to-end table was added after reading them. The validation page now says the check is not blind.
+- The velocity sentence called untested inputs "no clear change", and the guard sentence counted three dependent source mix rows and two rows on the same won deals as separate alarms. Both were reworded, and a replay at earlier month ends now shows the guard does fire on volume rows.
+- The leak finder ranked a 2 point gap and a 1.9 point gap as leaks. A 5 point floor now removes them. "EUR at stake" at step level is now stated as open value that would move one step, not revenue.
+- The economics table now says spend is channel cost only and generated from deal volumes. The doc tests had a list of real product names spelled out, which was removed.

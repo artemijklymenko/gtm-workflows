@@ -9,3 +9,7 @@
 - 2026-12-11: Leak finder gained an end-to-end table after the thin-cell rule hid the weakest segment at step level (design amendment 1).
 - 2026-12-11: Pack states the sales velocity move next to its untested inputs, which is the step to cut.
 - 2026-12-11: README, documentation tests, design amendments.
+- 2026-12-11: Review: real product names and assistant words removed from the doc tests.
+- 2026-12-11: Review: amounts above a limit and deals created after the as-of date are quarantined, a missing deals column in the spend generator ends in a plain message.
+- 2026-12-11: Review: headline win rate rows name their creation months and say open deals count as not won, velocity inputs described as untested, channel-only spend stated, planted-segment check described as not blind, replay of the guard at earlier month ends.
+- 2026-12-11: Review: leak finder ignores gaps under 5 points.

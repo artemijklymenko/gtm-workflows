@@ -123,8 +123,11 @@ def test_build_yaml_schema():
     assert meta["test"] == "python -m pytest workflows/funnel-reporting -q"
 
 
-def test_what_broke_placeholder():
-    assert section(README, "What broke while building it").strip() == "Filled in after the independent review."
+def test_what_broke_section_is_filled_in():
+    body = section(README, "What broke while building it").strip()
+    bullets = [l for l in body.splitlines() if l.startswith("- ")]
+    assert 3 <= len(bullets) <= 6 and "Filled in after" not in body
+    assert "separate review" in body
 
 
 def test_limits_section_has_required_content():
