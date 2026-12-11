@@ -119,3 +119,15 @@ def test_garbage_in_a_valid_envelope_never_crashes_the_feed(tmp_path):
     assert store.one("SELECT COUNT(*) n FROM quarantine")["n"] >= 1
     assert store.one("SELECT state FROM orders WHERE order_id='EMPTY'")["state"] == "held"
     assert store.one("SELECT state FROM orders WHERE order_id='OK'")["state"] not in ("held", "awaiting_payment")
+
+
+def test_an_order_with_a_text_ship_to_is_held_with_a_reason_not_left_silent(tmp_path):
+    """A malformed order used to raise again inside the error handler: the order sat in awaiting_payment with a payment and no queue row."""
+    from helpers import drive, ev, make, paid, T0
+    pipe, store, _ = make(tmp_path)
+    bad = {"customer_ref": None, "ship_to": "somewhere", "lines": "none", "total_eur": "n/a", "rev": 1}
+    drive(pipe, [ev("O1", "order_created", T0, bad), paid("O1", T0, 5.0)], days=1)
+    assert store.one("SELECT state FROM orders")["state"] == "held"
+    row = store.one("SELECT code, owner, status FROM exceptions")
+    assert (row["code"], row["status"]) == ("VALIDATION_ERROR", "open")
+    assert store.one("SELECT COUNT(*) n FROM quarantine")["n"] == 0

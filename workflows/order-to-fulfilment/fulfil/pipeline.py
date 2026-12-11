@@ -84,11 +84,14 @@ class Pipeline:
         self.s.x("INSERT OR IGNORE INTO notifications(dedupe_key,order_id,account_id,kind,at,detail) VALUES(?,?,?,?,?,?)", (key, oid, o["account_id"] or "", kind, iso(self.now), detail))
 
     def _summary(self, doc):
+        """One line for the queue row. Must never raise: it runs while a malformed order is being reported."""
         parts = []
-        for l in doc.get("lines", []):
+        lines = doc.get("lines") if isinstance(doc, dict) else None
+        for l in lines if isinstance(lines, list) else []:
             if isinstance(l, dict):
                 parts.append(f"{l.get('qty')} x {l.get('sku')}")
-        ship = doc.get("ship_to") or {}
+        ship = doc.get("ship_to") if isinstance(doc, dict) else None
+        ship = ship if isinstance(ship, dict) else {}
         return "; ".join(parts) + f" to {ship.get('city', '?')}, {ship.get('country', '?')}"
 
     def _open_exc(self, oid, code, subject, params, detail=""):
