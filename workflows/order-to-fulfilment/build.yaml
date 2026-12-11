@@ -1,0 +1,11 @@
+name: order-to-fulfilment
+title: Order to fulfilment
+group: workflows
+theme: Quote to cash
+question: "Can paid shop orders reach the print vendor and ship with a person involved only when an order is wrong?"
+summary: "Takes paid shop orders for personalised badge kits and terminals to the print vendor and on to shipped, and sends only broken orders to an exceptions queue with an owner and a fix."
+headline_result: "PENDING"
+run: python workflows/order-to-fulfilment/run.py
+test: python -m pytest workflows/order-to-fulfilment -q
+teams: [Support, Finance, Operations]
+systems: [Web shop, Print vendor portal, Customer messaging]
