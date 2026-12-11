@@ -77,8 +77,13 @@ def card(prop):
     """The approval card as text: old value, new value and the evidence side by side."""
     p = prop["payload"]
     old, new = p.get("old", ""), p.get("new", p.get("text", p.get("category", "")))
-    return (f"Deal {p['deal_id']}  {prop['action']}  [{prop['id']}]\n  now:      {old}\n  proposed: {new}\n  basis:    {p.get('basis', 'stated')}\n"
-            f"  evidence: \"{p.get('quote', '')}\"")
+    lines = [f"Deal {p['deal_id']}  {prop['action']}  [{prop['id']}]", f"  now:      {old}", f"  proposed: {new}", f"  basis:    {p.get('basis', 'stated')}",
+             f"  evidence: \"{p.get('quote', '')}\" (note {p['note_id']}, meeting {p.get('meeting_date', '')})"]
+    if p.get("manager_notify"):
+        lines.append("  manager:  also told, the close date leaves the current quarter")
+    if p.get("flagged_note"):
+        lines.append("  warning:  the note contains instruction-like text")
+    return "\n".join(lines)
 
 
 class Run:

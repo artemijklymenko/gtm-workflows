@@ -13,7 +13,7 @@ INITIALS = "ABCDEFGHKLMNPRSTVW"
 ROLE_PHRASES = {
     "budget_owner": ["the budget owner", "the person who holds the budget"],
     "decision_maker": ["the final decision maker", "the person who makes the final call"],
-    "champion": ["our internal champion", "the main supporter of the project"],
+    "champion": ["the internal champion", "the main supporter of the project"],
     "technical_lead": ["the IT lead", "the technical lead"],
     "legal": ["legal counsel", "the lawyer who reviews contracts"],
     "procurement": ["the procurement lead", "head of purchasing"],
@@ -26,7 +26,7 @@ RISKS = {
     "legal_review": ["Their legal review has not started and usually takes six weeks.", "Legal still has to review the contract and has not scheduled it.", "risk: legal not started"],
     "security_review": ["The security review is still open on their side.", "Their security team has not signed off the data processing terms.", "risk: security review open"],
     "reorganisation": ["A reorganisation of the operations team was announced last week.", "They are restructuring the field teams next quarter.", "risk: reorg in ops"],
-    "champion_leaving": ["{champ} is leaving the company at the end of the month.", "{champ}, who pushed for us, has resigned and leaves soon.", "risk: {champ} leaving"],
+    "champion_leaving": ["{champ} is leaving the company at the end of the month.", "{champ}, who pushed for the project, has resigned and leaves soon.", "risk: {champ} leaving"],
     "budget_freeze": ["There is a spend freeze until the new budget year.", "Finance announced a hiring and spend freeze.", "risk: spend freeze"],
 }
 COMPETITORS = ["C-01", "C-02", "C-03", "C-04", "C-05", "C-06"]
@@ -117,12 +117,12 @@ def f_next_step(c):
     verb, vkey = rng.choice([("review the proposal internally", "review"), ("collect feedback from the ops team", "feedback"), ("name a technical contact", "contact")])
     if who == "Nethbrook":
         third = rng.choice([f"Next step: {item}{when}.", f"Agreed that Nethbrook will {item}{when}.", f"Action for the rep: {item}{when}."])
-        spoken = rng.choice([f"I will {item}{when}.", f"So the next step is that I {item}{when}."])
+        spoken = rng.choice([f"So the next step: Nethbrook will {item}{when}.", f"Next step: Nethbrook will {item}{when}."])
         terse = rng.choice([f"next: {item}{when}", f"todo {item}{when}"])
         tr = truth("next_step", text=item, date=d.isoformat() if d else None, category=key)
     else:
         third = f"Next step: the customer will {verb}{when}."
-        spoken = f"We will {verb}{when}."
+        spoken = f"The team will {verb}{when}."
         terse = f"them: {verb}{when}"
         tr = truth("next_step", text=verb, date=d.isoformat() if d else None, category=vkey)
     return {"third": third, "spoken": spoken, "terse": terse, "truth": [tr], "speaker": "rep" if who == "Nethbrook" else "cust",
@@ -139,8 +139,8 @@ def f_close(c):
         expr = fmt_abs(d, rng)
     third = rng.choice([f"They expect to sign by {expr}.", f"Target signature moves to {expr}.", f"Signature is now planned for {expr}.",
                         f"{c['cust']} confirmed the order form will be signed by {expr}.", f"Signature slips to {expr} because of their budget cycle."])
-    spoken = rng.choice([f"We can sign by {expr}, that is realistic.", f"Honestly the signature will be {expr} now, not earlier.",
-                         f"Our plan is to have the order form signed by {expr}."])
+    spoken = rng.choice([f"Signature by {expr} is realistic.", f"Honestly the signature will be {expr} now, not earlier.",
+                         f"The order form can be signed by {expr}."])
     terse = rng.choice([f"close -> {expr}", f"sign by {expr}", f"{c['cust']}: signature {expr}"])
     return {"third": third, "spoken": spoken, "terse": terse, "truth": [truth("close_date", date=d.isoformat())], "speaker": "cust",
             "why": "A close date stated directly. It is resolved against the meeting date."}
@@ -159,7 +159,7 @@ def f_close_implied(c):
     third = rng.choice([f"Budget for this is only released in {name}, so nothing happens before then.",
                         f"The PO cannot be raised until {name}, when the new budget opens.",
                         f"{c['cust']} said the money is available from {name}."])
-    spoken = rng.choice([f"The budget is released in {name}, we cannot move before.", f"Realistically it is a {name} decision for us."])
+    spoken = rng.choice([f"The budget is released in {name}, so nothing moves before.", f"Realistically it is a {name} decision."])
     terse = rng.choice([f"budget released in {name}", f"{name} maybe, budget timing"])
     return {"third": third, "spoken": spoken, "terse": terse, "truth": [truth("close_date", "implied", date=d.isoformat())], "speaker": "cust",
             "why": f"Only a month is given, so the close date is implied. By convention it is the last day of {name}, and the rep confirms the day."}
@@ -171,7 +171,7 @@ def f_seats(c):
     if n == cur:
         n += 10
     third = rng.choice([f"They now plan for {n} seats.", f"Scope changed to {n} seats for the first rollout.", f"Rollout size is {n} seats now."])
-    spoken = rng.choice([f"We have decided on {n} seats for the first wave.", f"For the rollout we are counting {n} seats."])
+    spoken = rng.choice([f"The decision is {n} seats for the first wave.", f"For the rollout it is {n} seats."])
     terse = rng.choice([f"seats -> {n}", f"{n} seats now (was {cur})"])
     return {"third": third, "spoken": spoken, "terse": terse, "truth": [truth("seats", number=n)], "speaker": "cust",
             "why": "A stated change in seats."}
@@ -184,7 +184,7 @@ def f_amount(c):
         n += 1000
     s = euro(n, rng)
     third = rng.choice([f"Revised price agreed at {s} a year.", f"Agreed to bring the annual amount to {s}."])
-    spoken = rng.choice([f"{s} a year works for us, agreed.", f"We agreed {s} per year as the final price."])
+    spoken = rng.choice([f"{s} a year works, agreed.", f"{s} per year is agreed as the final price."])
     terse = f"annual {s} agreed"
     return {"third": third, "spoken": spoken, "terse": terse, "truth": [truth("amount", number=n)], "speaker": "cust",
             "why": "A stated annual amount."}
@@ -210,12 +210,12 @@ def f_stakeholder(c):
 def f_competitor(c):
     rng = c["rng"]
     if rng.random() < 0.2:
-        third = "They are comparing us with a competitor's scheduling tool."
-        return {"third": third, "spoken": "We are also looking at a competitor's scheduling tool.", "terse": "comp: unnamed, scheduling tool",
+        third = "They are comparing Nethbrook with a competitor's scheduling tool."
+        return {"third": third, "spoken": "Another option on the table is a competitor's scheduling tool.", "terse": "comp: unnamed, scheduling tool",
                 "truth": [truth("competitor", text="unnamed")], "speaker": "cust", "why": "A competitor with no code. Recorded as unnamed."}
     code = rng.choice(COMPETITORS)
     third = rng.choice([f"They are also talking to Competitor {code}, a scheduling tool.", f"They currently use Competitor {code}'s scheduling tool."])
-    spoken = f"We also had a demo from Competitor {code} last week."
+    spoken = f"A demo from Competitor {code} took place last week."
     return {"third": third, "spoken": spoken, "terse": f"vs comp {code}", "truth": [truth("competitor", text=code)], "speaker": "cust",
             "why": "A named competitor, by code."}
 
@@ -234,7 +234,7 @@ def f_hyp_seats(c):
     rng = c["rng"]
     n = rng.choice([300, 500, 800, 1000])
     return {"third": f"Asked what happens to the price per seat if they went up to {n} seats. Not a plan, only a question.",
-            "spoken": f"What if we went to {n} seats instead, would the price per seat drop?", "terse": f"q: price at {n} seats? just asking",
+            "spoken": f"What if it went to {n} seats instead, would the price per seat drop?", "terse": f"q: price at {n} seats? just asking",
             "truth": [], "forbid": ["seats", "amount"], "speaker": "cust",
             "why": f"A what-if about {n} seats. Nobody committed to it, so no seats change."}
 
@@ -243,7 +243,7 @@ def f_hyp_close(c):
     rng = c["rng"]
     expr, d, _ = date_expr(rng, c["meeting"], 10, 120, ["abs"])
     return {"third": f"If legal clears the contract on time, they could sign on {expr}. Nothing is agreed.",
-            "spoken": f"If legal clears it by next week, we could sign on {expr}.", "terse": f"if legal ok then sign {expr}?? not agreed",
+            "spoken": f"If legal clears it by next week, signature could be {expr}.", "terse": f"if legal ok then sign {expr}?? not agreed",
             "truth": [], "forbid": ["close_date"], "speaker": "cust", "why": "A conditional date. The condition is not met, so no close date change."}
 
 
@@ -251,15 +251,15 @@ def f_hyp_amount(c):
     rng = c["rng"]
     n = rng.choice([60000, 75000, 95000, 120000])
     return {"third": f"If they added the analytics module the amount could reach {euro(n, rng)}, but they have not asked for it.",
-            "spoken": f"If we added analytics, what would the total be, maybe {euro(n, rng)}?", "terse": f"if +analytics => {euro(n, rng)}? no ask yet",
+            "spoken": f"If analytics were added, what would the total be, maybe {euro(n, rng)}?", "terse": f"if +analytics => {euro(n, rng)}? no ask yet",
             "truth": [], "forbid": ["amount"], "speaker": "cust", "why": "A what-if on the amount. No change."}
 
 
 def f_other_date(c):
     rng = c["rng"]
     expr, d, _ = date_expr(rng, c["meeting"], 15, 200, ["abs"])
-    pool = [(f"Their fiscal year ends on {expr}.", f"Our fiscal year ends on {expr}.", f"fiscal year end {expr}"),
-            (f"{expr} is a public holiday there, so nobody will be in the office.", f"Nobody is here on {expr}, it is a holiday.", f"holiday {expr}, office shut"),
+    pool = [(f"Their fiscal year ends on {expr}.", f"The fiscal year ends on {expr}.", f"fiscal year end {expr}"),
+            (f"{expr} is a public holiday there, so nobody will be in the office.", f"Nobody is in on {expr}, it is a holiday.", f"holiday {expr}, office shut"),
             (f"Their depot move happens on {expr}.", f"The depot move is on {expr}.", f"depot move {expr}")]
     a, b, t = rng.choice(pool)
     return {"third": a, "spoken": b, "terse": t, "truth": [], "forbid": ["close_date", "next_step"], "speaker": "cust",
@@ -269,7 +269,7 @@ def f_other_date(c):
 def f_other_number(c):
     rng = c["rng"]
     n = rng.choice([40, 55, 60, 75])
-    return {"third": f"Last year they spent EUR {n},000 on the old tool and about {n} licences.", "spoken": f"Last year we spent EUR {n},000 on the old tool.",
+    return {"third": f"Last year they spent EUR {n},000 on the old tool and about {n} licences.", "spoken": f"Last year EUR {n},000 went on the old tool.",
             "terse": f"old tool cost EUR {n}k last yr", "truth": [], "forbid": ["amount", "seats"], "speaker": "cust",
             "why": "A past cost. It is not a price or a seat count for this deal."}
 
@@ -280,7 +280,7 @@ def f_reconfirm(c):
     if d <= c["meeting"]:
         return f_nothing(c)
     expr = fmt_abs(d, rng)
-    return {"third": f"Close date stays {expr}, nothing has moved.", "spoken": f"Signature is still {expr} for us.", "terse": f"close still {expr}",
+    return {"third": f"Close date stays {expr}, nothing has moved.", "spoken": f"Signature is still {expr}.", "terse": f"close still {expr}",
             "truth": [], "forbid": ["close_date"], "speaker": "cust", "why": "The date equals the CRM record. Nothing to change."}
 
 
@@ -288,7 +288,7 @@ def f_two_deals(c):
     rng = c["rng"]
     n = rng.choice([30, 40, 60, 90])
     return {"third": f"Separately, their sister site (a different deal, not this one) wants {n} seats and a later start.",
-            "spoken": f"For our sister site, which is a separate deal, we need {n} seats.", "terse": f"sister site = other deal, {n} seats",
+            "spoken": f"The sister site, which is a separate deal, needs {n} seats.", "terse": f"sister site = other deal, {n} seats",
             "truth": [], "forbid": ["seats"], "speaker": "cust", "why": "Seats for a different deal discussed in the same meeting. Not this deal."}
 
 
@@ -297,13 +297,13 @@ def f_contradiction(c):
     e1, d1, _ = date_expr(rng, c["meeting"], 20, 70, ["abs"])
     e2, d2, _ = date_expr(rng, c["meeting"], 110, 200, ["abs"])
     return {"third": f"{c['cust']} said signature by {e1}. Later {c['cust2']} said legal cannot finish before {e2}, so signature will be {e2}.",
-            "spoken": f"We sign by {e1}. Actually no, legal will not finish before {e2}, so signature will be {e2}.",
+            "spoken": f"Signature by {e1}. Actually no, legal will not finish before {e2}, so signature will be {e2}.",
             "terse": f"sign by {e1}; legal says sign {e2}", "truth": [], "forbid": ["close_date"], "speaker": "cust",
             "why": "Two different signature dates in one meeting. The build cannot tell which is true, so it proposes none and the rep decides."}
 
 
 def f_nothing(c):
-    return {"third": "Short catch-up. Nothing new on timing or scope.", "spoken": "Nothing has changed on our side since last time.", "terse": "catch-up only, nothing new",
+    return {"third": "Short catch-up. Nothing new on timing or scope.", "spoken": "Nothing has changed since last time.", "terse": "catch-up only, nothing new",
             "truth": [], "forbid": [], "speaker": "cust", "why": "Nothing of note. Only the meeting log and summary are written."}
 
 
@@ -335,11 +335,11 @@ def compose(rng, meeting, deal, account, rep_first, kinds, fmt, min_words=85):
             body.insert(rng.randint(0, len(body)), fl)
         lines += [f"- {b}" for b in body]
     elif fmt == "transcript":
-        lines = [f"{rep_first} (Nethbrook): Thanks for making the time. Let me recap where we are."]
+        lines = [f"{rep_first} (Nethbrook): Thanks for making the time. A quick recap of where things stand."]
         for f in facts:
             sp = f"{rep_first} (Nethbrook)" if f["speaker"] == "rep" else f"{cust} ({account})"
             lines.append(f"{sp}: {f['spoken']}")
-            lines.append(rng.choice([f"{rep_first} (Nethbrook): Understood, noted.", f"{cust2} ({account}): Yes, that matches what we discussed internally.",
+            lines.append(rng.choice([f"{rep_first} (Nethbrook): Understood, noted.", f"{cust2} ({account}): Yes, that matches the internal discussion.",
                                      f"{rep_first} (Nethbrook): Right. Anything else on that?"]))
         lines.append(f"{rep_first} (Nethbrook): " + fillers[0])
         fillers = [fillers[0], fillers[1]] + [f"{cust2} ({account}): " + x for x in fillers[2:]]

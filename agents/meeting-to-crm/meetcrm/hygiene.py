@@ -22,7 +22,7 @@ def compute_flags(deals, as_of, cfg):
         since = (as_of - last).days if last else None
         if (since is None or since > stale) and not d["next_step"]:
             rows.append({**base, "flag": "quiet", "detail": f"last meeting {last or 'never'}", "days": since if since is not None else ""})
-        if nsd and nsd < as_of:
+        if nsd and nsd < as_of and not (last and last >= nsd):          # a meeting on or after the due date counts as the follow-up
             rows.append({**base, "flag": "next_step_overdue", "detail": f"{d['next_step']} was due {nsd}", "days": (as_of - nsd).days})
         if close and close < as_of:
             rows.append({**base, "flag": "close_date_past", "detail": f"close date {close}", "days": (as_of - close).days})

@@ -1,10 +1,10 @@
-Hugo (Nethbrook): Thanks for making the time. Let me recap where we are.
-Nuno R (Stonebrook Line Health Services): We have decided on 50 seats for the first wave.
-Zeno F (Stonebrook Line Health Services): Yes, that matches what we discussed internally.
-Nuno R (Stonebrook Line Health Services): We are also looking at a competitor's scheduling tool.
+Hugo (Nethbrook): Thanks for making the time. A quick recap of where things stand.
+Nuno R (Stonebrook Line Health Services): The decision is 50 seats for the first wave.
+Zeno F (Stonebrook Line Health Services): Yes, that matches the internal discussion.
+Nuno R (Stonebrook Line Health Services): Another option on the table is a competitor's scheduling tool.
 Hugo (Nethbrook): Understood, noted.
-Nuno R (Stonebrook Line Health Services): Nuno R, who pushed for us, has resigned and leaves soon.
+Nuno R (Stonebrook Line Health Services): Nuno R, who pushed for the project, has resigned and leaves soon.
 Hugo (Nethbrook): Right. Anything else on that?
-Hugo (Nethbrook): I will send the integration spec next Tuesday.
+Hugo (Nethbrook): So the next step: Nethbrook will send the integration spec next Tuesday.
 Hugo (Nethbrook): Right. Anything else on that?
 Hugo (Nethbrook): The call ran for about forty minutes and the tone was friendly.

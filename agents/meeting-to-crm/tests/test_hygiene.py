@@ -35,8 +35,13 @@ def test_old_meeting_with_a_future_next_step_is_not_quiet():
     assert flags(last_meeting_date="2026-10-01", next_step="Call", next_step_date="2026-12-05") == []
 
 
-def test_next_step_date_in_the_past_is_flagged_even_after_a_recent_meeting():
-    assert flags(next_step="Send quote", next_step_date="2026-11-10") == ["next_step_overdue"]
+def test_next_step_date_in_the_past_is_flagged_when_no_meeting_followed():
+    assert flags(last_meeting_date="2026-11-05", next_step="Send quote", next_step_date="2026-11-10") == ["next_step_overdue"]
+
+
+def test_a_meeting_on_or_after_the_due_date_clears_the_overdue_flag():
+    assert flags(last_meeting_date="2026-11-10", next_step="Send quote", next_step_date="2026-11-10") == []
+    assert flags(last_meeting_date="2026-11-20", next_step="Send quote", next_step_date="2026-11-10") == []
 
 
 def test_next_step_due_today_is_not_overdue():

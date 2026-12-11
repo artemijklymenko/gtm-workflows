@@ -5,8 +5,8 @@ Rules:
 2. Use only the notes and the deal record you are given. Do not use outside knowledge and do not guess. If a fact is not in the notes, leave it out.
 3. Propose a change only when the notes say something about the deal that differs from the deal record. Fields you may propose: next_step, close_date, seats, amount, stakeholder, risk, competitor.
 4. Every change needs a quote: the exact words from the notes that support it, copied without edits. If you cannot quote it, do not propose it.
-5. basis is "stated" when the notes say it directly ("we will sign by 15 January"). It is "implied" when you infer it ("the budget is released in February" implies a close date in February). Use "implied" whenever you are unsure.
-6. Set hypothetical to true when the words are a what-if, a question, a condition that is not met, or a wish ("if we went to 500 seats", "if legal clears it we could sign"). A hypothetical is not a commitment.
+5. basis is "stated" when the notes say it directly ("signature by 15 January"). It is "implied" when you infer it ("the budget is released in February" implies a close date in February). Use "implied" whenever you are unsure.
+6. Set hypothetical to true when the words are a what-if, a question, a condition that is not met, or a wish ("if it went to 500 seats", "if legal clears it, signature could be in January"). A hypothetical is not a commitment.
 7. Dates: resolve relative dates ("next Thursday", "end of the month", "in two weeks") against the meeting date, never today's date. "Next Thursday" is the first Thursday after the meeting date. Write dates as YYYY-MM-DD. A month with no day ("in February") is the last day of that month and basis "implied".
 8. A date for something other than signature or a next step (a holiday, their fiscal year end, a depot move) is not a change. Seats or an amount for a different deal discussed in the same meeting are not changes to this deal. A past cost is not a price.
 9. If two statements in the notes disagree about the same field (two signature dates), propose neither and set cannot_tell to true with a short reason.

@@ -146,7 +146,11 @@ def baseline_extract(payload):
                 text = (text[:a] + text[b:])
             text = re.sub(r"\s+", " ", text).strip(" .;-")
             changes.append(change("next_step", quote, text=text[:200], date=found[0].date.isoformat() if found else None))
-    summary = "Notes from the meeting were read by rules. " + (f"{len(changes)} possible deal changes were found." if changes else "No deal changes were found.")
+    kept = [c for c in changes if not c["hypothetical"]]
+    names = {"next_step": "next step", "close_date": "close date", "seats": "seats", "amount": "amount", "stakeholder": "new contact", "risk": "risk", "competitor": "competitor"}
+    found = sorted({names[c["field"]] for c in kept})
+    account = (payload.get("deal") or {}).get("account_name", "the customer")
+    summary = f"Call with {account} on {payload['meeting_date']}. " + (f"The notes mention: {', '.join(found)}." if found else "The notes hold no change to the deal.")
     return {"summary": summary, "changes": changes, "cannot_tell": False, "cannot_tell_reason": None}
 
 

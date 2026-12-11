@@ -22,7 +22,7 @@ def second_hygiene(final_csv, as_of, stale_days):
             age = (as_of - date.fromisoformat(r["last_meeting_date"])).days
             if age > stale_days and ns == "":
                 out.add((r["deal_id"], "quiet"))
-            if nsd is not None and nsd < as_of:
+            if nsd is not None and nsd < as_of and date.fromisoformat(r["last_meeting_date"]) < nsd:
                 out.add((r["deal_id"], "next_step_overdue"))
             if date.fromisoformat(r["close_date"]) < as_of:
                 out.add((r["deal_id"], "close_date_past"))

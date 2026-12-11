@@ -18,7 +18,7 @@ from .config import HERE, load_config
 from .controls import run_controls_demo
 from .extract import baseline_extract
 from .gen_inputs import generate
-from .pipeline import PipelineInputError, run_pipeline
+from .pipeline import PipelineInputError, card, run_pipeline
 from .simreview import load_truth, make_reviewer
 
 RESULTS_START, RESULTS_END = "<!-- results:start -->", "<!-- results:end -->"
@@ -51,11 +51,11 @@ def results_block(cfg, run, rows, n, ev, hy, v, live, build):
          f"A second implementation of the rules gives the same flags: {'yes' if v['hygiene']['agree'] else 'no'}.",
          f"- **Baseline on the evals.** {sc['passed']} of {sc['total']} cases pass ({reports.pct(sc['pass_rate'])}). Close date precision {reports.num(f['close_date']['precision'])}, recall {reports.num(f['close_date']['recall'])}. "
          f"Date exactness {reports.num(met['date_exactness'])}. Adversarial cases {sc['by_tag']['adversarial']['passed']} of {sc['by_tag']['adversarial']['n']}. Verdict against the declared bar: **{sc['verdict']}**.",
-         "", "The data is synthetic. The numbers describe this run on invented notes and nothing else.", ""]
+         ""]
     if live:
         L += [f"Recorded live run: {live['passed']} of {live['total']} cases pass ({reports.pct(live['pass_rate'])}), verdict {live['verdict']}. See `reports/EVALS.md` for the side-by-side table.", ""]
     L += ["![Baseline precision and recall by field](reports/charts/baseline_pr_by_field.png)", "",
-          "![Proposals by outcome](reports/charts/proposals_by_outcome.png)", "", "![Flags by rep](reports/charts/stale_by_rep.png)", RESULTS_END]
+          "![Proposals by outcome](reports/charts/proposals_by_outcome.png)", RESULTS_END]
     return "\n".join(L)
 
 
@@ -79,6 +79,8 @@ def main(build_dir=None, quiet=False, regenerate=True):
     write_rows(out / "manager_notifications.csv", ["proposal_id", "deal_id", "owner", "manager", "old", "new", "note_id"], run.notifications)
     rows = reports.proposal_rows(run)
     n = reports.summary_numbers(run, rows)
+    cards = [f"```\n{card(p)}\n```\nOutcome: {r['outcome']}\n" for r in rows if not r["auto"] for p in [run.queue.get(r["id"])]]
+    (out / "approval_cards.md").write_text("# Approval cards\n\nWhat the deal owner sees for each proposal, and what happened next.\n\n" + "\n".join(cards))
     demo = run_controls_demo(out / "demo", run.as_of)
     (rep / "CRM_UPDATES.md").write_text(reports.crm_updates_md(run, rows, demo))
     texts, top = reports.digests(run, flags, rows)
