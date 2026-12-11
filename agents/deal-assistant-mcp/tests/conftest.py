@@ -7,3 +7,20 @@ ROOT = BUILD.parents[1]
 for p in (str(ROOT), str(BUILD)):
     if p not in sys.path:
         sys.path.insert(0, p)
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(scope="session")
+def baseline_run():
+    """The whole eval suite with the rules baseline, run once per test session."""
+    from agentkit.manifest import load_manifest
+    from dealassist.config import BUILD, data_dir, load_config, notes_path
+    from dealassist.data import load_dataset
+    from dealassist.evalrun import run_suite
+    from dealassist.session import baseline_client
+    cfg = load_config()
+    ds = load_dataset(data_dir(cfg), notes_path(cfg))
+    pass_bar = load_manifest(BUILD / "agent.yaml")["evals"]["pass_bar"]
+    return run_suite(baseline_client(), cfg, ds, BUILD / "evals" / "cases.yaml", pass_bar)

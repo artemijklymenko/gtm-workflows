@@ -11,7 +11,7 @@ from .config import data_dir
 from .data import load_dataset
 from .demo import run_demo
 from .notes_gen import generate, write_notes
-from .permissions import MATRIX, ROLES, TOOLS, WRITE_TOOLS
+from .permissions import ROLES, TOOLS, WRITE_TOOLS, allowed
 from .server import build_server
 from .service import DealService
 from .toolbox import ProtocolToolbox, run_sync
@@ -35,7 +35,7 @@ def tool_catalogue_file(cfg, ds, out_path):
         ann = t.annotations
         rows.append({"name": t.name, "description": t.description, "input_schema": t.input_schema,
                      "read_only": bool(getattr(ann, "read_only_hint", False)) if ann else False,
-                     "writes": t.name in WRITE_TOOLS, "roles_allowed": sorted(r for r in ROLES if MATRIX[r].get(t.name))})
+                     "writes": t.name in WRITE_TOOLS, "roles_allowed": sorted(r for r in ROLES if allowed(r, t.name))})
     dump(out_path, rows)
     return rows
 

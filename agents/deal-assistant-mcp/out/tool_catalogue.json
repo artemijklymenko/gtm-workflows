@@ -57,13 +57,7 @@
     "read_only": false,
     "roles_allowed": [
       "ae",
-      "csm",
-      "finance",
-      "manager",
-      "none",
-      "revops",
-      "sdr",
-      "vp"
+      "manager"
     ],
     "writes": true
   },
@@ -143,12 +137,9 @@
     "read_only": true,
     "roles_allowed": [
       "ae",
-      "csm",
       "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": false
@@ -339,12 +330,9 @@
     "read_only": true,
     "roles_allowed": [
       "ae",
-      "csm",
       "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": false
@@ -372,9 +360,7 @@
       "csm",
       "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": false
@@ -399,12 +385,9 @@
     "read_only": true,
     "roles_allowed": [
       "ae",
-      "csm",
       "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": false
@@ -420,12 +403,8 @@
     "read_only": true,
     "roles_allowed": [
       "ae",
-      "csm",
-      "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": false
@@ -483,12 +462,9 @@
     "read_only": true,
     "roles_allowed": [
       "ae",
-      "csm",
       "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": false
@@ -551,12 +527,9 @@
     "read_only": true,
     "roles_allowed": [
       "ae",
-      "csm",
       "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": false
@@ -651,12 +624,8 @@
     "read_only": false,
     "roles_allowed": [
       "ae",
-      "csm",
-      "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": true
@@ -696,13 +665,7 @@
     "read_only": false,
     "roles_allowed": [
       "ae",
-      "csm",
-      "finance",
-      "manager",
-      "none",
-      "revops",
-      "sdr",
-      "vp"
+      "manager"
     ],
     "writes": true
   },
@@ -798,9 +761,7 @@
       "csm",
       "finance",
       "manager",
-      "none",
       "revops",
-      "sdr",
       "vp"
     ],
     "writes": false
