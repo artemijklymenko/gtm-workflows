@@ -45,6 +45,12 @@ def main(build=None, quiet=False, write_charts=True, seed_check=True):
         res = validate.evaluate(ctx["flag_rows"], answer, cfg)
         (reports / "EARLY_WARNING.md").write_text(early_warning_md(cfg, ctx, res), encoding="utf-8")
         summary["early_warning"] = {k: v for k, v in res.items() if not isinstance(v, (dict, list))}
+    contract_rows = util.read_csv(inputs / "contracts.csv")
+    summary["billing_frequency_assumed"] = sum(r["frequency_source"] == "assumed" for r in contract_rows)
+    per = {}
+    for r in util.read_csv(inputs / "invoices.csv"):
+        per[r["customer_id"]] = per.get(r["customer_id"], 0) + 1
+    summary["customers_with_two_or_fewer_invoices"] = sum(per.get(r["customer_id"], 0) <= 2 for r in contract_rows)
     if ctx is not None and seed_check:
         seedcheck.write(seedcheck.run(cfg, World()), cfg, out, reports)
     (out / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")

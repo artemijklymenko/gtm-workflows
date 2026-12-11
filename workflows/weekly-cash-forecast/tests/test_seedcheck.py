@@ -39,3 +39,14 @@ def test_committed_seed_check_matches_a_fresh_run(built):  # noqa: F811
     b, _ = built
     for o in ("out/seed_check.csv", "reports/SEED_CHECK.md"):
         assert (BUILD / o).read_bytes() == (b / o).read_bytes(), o
+
+
+def test_readme_seed_check_sentences_match_the_committed_file():
+    rows = list(csv.DictReader(open(BUILD / "out/seed_check.csv")))
+    words = {0: "never", 1: "once", 2: "twice", 3: "three times", 4: "four times", 5: "five times"}
+    n = {m: sum(r["winner_4wk"] == m for r in rows) for m in "ABC"}
+    text = (BUILD / "README.md").read_text()
+    assert f"the 4-week winner was A {words[n['A']]}, B {words[n['B']]} and C {words[n['C']]}" in text
+    early = [int(r["events_flagged_early"]) for r in rows]
+    assert f"ranged from {min(early)} to {max(early)} of {rows[0]['events']}" in text
+    assert len(rows) == 5 and n["A"] + n["B"] == 4 and "B or A lead in four of five draws" in text

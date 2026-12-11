@@ -56,12 +56,13 @@ Method A puts the cash in week 5. B expects it four days later and C twelve days
 
 The data is synthetic. The ledger holds 428 invoices and 396 payments for 131 customers, generated from the shared Nethbrook contracts with planted payer behaviour.
 
-- Over 4 weeks, method C was out by 25% and ran 20% high. Method A (due dates) was out by 29% and ran 26% high.
+- Over 4 weeks, method C was out by 25% and ran 20% high. Method B (own lateness without the trend) was also out by 25%, so C leads by 0.3 points, which is a tie. Method A (due dates) was out by 29% and ran 26% high.
 - Over 8 weeks, method A won with 13% error. Over 13 weeks, A won with 20% error and ran 20% low, because customers that sign later are not in an earlier Monday's forecast.
 - Over 1 week every method is poor (82% to 110%). One large invoice landing a week early or late moves the weekly figure.
-- 87% of the 4-week invoice-level error sits on invoices dated from the segment figure, because most customers have fewer than 3 settled invoices. The own-lateness methods only help where there is history.
-- The early warning flagged 4 of 6 planted deteriorating payers. 2 of the 15 customers that churned or downgraded were flagged at least 30 days ahead, and 6 of 10 flagged customers were false alarms.
-- The collections worklist has 10 customers. The bridge from last Monday adds up to the euro.
+- The winner is one draw of the data. Rebuilt with four other seeds, the 4-week winner was A once, B three times and C once (`reports/SEED_CHECK.md`).
+- Invoices dated from the segment figure carry 87% of the 4-week error and 80% of the forecast cash, so the error is close to proportional to the cash. Invoices with their own history carry 9% of the error on 18% of the cash.
+- The early warning flagged 4 of 6 planted deteriorating payers. 2 of the 15 customers that churned or downgraded were flagged at least 30 days ahead, and 6 of 10 flagged customers were false alarms. Across the five draws the early flags on churn ranged from 2 to 6 of 15.
+- The collections worklist has 10 customers. The bridge from last Monday adds up to the euro, and the report states the cash received that week next to what was expected.
 
 ![Four-week forecast against cash received](reports/charts/forecast_vs_actual.png)
 
@@ -81,6 +82,7 @@ The data is synthetic. The ledger holds 428 invoices and 396 payments for 131 cu
 | Backtest | Walks forward over every Monday and scores against payments received | `cashcast/backtest.py` |
 | Worklist and warning | Ranks whom to chase. Flags customers paying later each time | `cashcast/worklist.py`, `cashcast/warning.py` |
 | Check | Scores the early warning against the answer key and churn data | `cashcast/validate.py` |
+| Seed check | Repeats the backtest and the check on four other draws of the generated ledger | `cashcast/seedcheck.py` |
 
 ## Run it
 
@@ -107,16 +109,16 @@ The first rebuilds every file, byte for byte. The third writes the report for an
 
 ## The step to cut
 
-The renewal weighting. With renewals counted at 100% instead of at their likelihood, the 13-week error is 19% instead of 20% (1.5 points lower), and the 8-week error is 0.2 points lower. Summed over the four horizons the weighting costs 1.7 points of accuracy and gains none. Weighted renewals are 102,557 of the 1,807,542 euros in this week's 13-week figure, so the step also moves little money. The trend term does better: it lowers the 1-week error by 1.7 points and the 4-week error by 0.3, then raises the longer errors by 0.3 each. Both are small against the gap that matters, which is customers with no history of their own.
+The renewal weighting. With renewals counted at 100% instead of at their likelihood, the 13-week error is 19% instead of 20% (1.5 points lower), and the 8-week error is 0.2 points lower. Summed over the four horizons the weighting costs 1.7 points of accuracy and gains none. Part of that cost is the missing late signers: the 13-week figure already runs low, and weighting lowers it further. Weighted renewals are 102,557 of the 1,807,542 euros in this week's 13-week figure, so the step also moves little money. The trend term does better: it lowers the 1-week error by 1.7 points and the 4-week error by 0.3, then raises the longer errors by 0.3 each. This rests on one draw of the data. Both steps are small against the gap that matters, which is customers with no history of their own.
 
 ## Limits
 
 - The data is synthetic and the company is invented. Nothing here is a real-world result.
-- This is a collections forecast. It has no costs, payroll, tax or financing.
-- Customers that sign after a Monday are not in that Monday's forecast, so long horizons run low.
-- Most customers have one or two invoices, so most dates rest on the segment figure. A real ledger with more history would change which method wins.
-- The ledger is generated from contracts. Expansions are folded into the contract value and there are no credit notes.
-- One year of data cannot show seasonality, and the 13-week score rests on 32 Mondays.
+- This is a collections forecast. It has no costs, payroll, tax or financing. The ledger is generated from contracts, expansions are folded into the contract value and there are no credit notes.
+- Customers that sign after a Monday are not in that Monday's forecast, so long horizons run low. One year of data cannot show seasonality, and the 13-week score rests on 32 Mondays.
+- Billing frequency was drawn at random for 102 of 131 customers, those with no quote and a term over one month. Annual billing was set below its share in the quotes. 86 customers have two invoices or fewer, so most dates rest on the segment figure.
+- Each planted payer keeps one pattern all year, so a customer's own history helps by construction. Deterioration is planted at 70% for customers who churn or downgrade and 6% for the rest, so the check against churn is partly circular.
+- Which method wins, and the early-warning counts, move with the seed. The seed check shows the range. Read the 0.3 point lead of C as a tie.
 
 ## Decisions a team would need to make
 
@@ -126,7 +128,8 @@ The renewal weighting. With renewals counted at 100% instead of at their likelih
 4. The error that is good enough to trust: this build calls under 15% good.
 5. Who chases what: customer success for disputes and for lateness with declining health, finance otherwise.
 6. What counts as a flag: a slope of 2 days per invoice with a latest lateness of 7 days.
-7. Which method the report uses: the lowest four-week error in the backtest, which here is a 0.3 point margin.
+7. Which method the report uses: the lowest four-week error in the backtest, which here is a 0.3 point margin over B. In the seed check B or A lead in four of five draws.
+8. Where an invoice already past its expected date lands: 7 days after the Monday for B and C, week 1 for A. It is one reason the 1-week figures of B and C run about 20% low while A's runs 98% high.
 
 ## What broke while building it
 

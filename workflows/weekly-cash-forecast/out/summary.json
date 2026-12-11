@@ -23,8 +23,10 @@
     "run_rate_4": -0.0339,
     "run_rate_8": -0.0752
   },
+  "billing_frequency_assumed": 102,
   "bridge_closes": true,
   "customers": 131,
+  "customers_with_two_or_fewer_invoices": 86,
   "early_warning": {
     "chronic": 21,
     "det_with_event": 5,
