@@ -1,0 +1,11 @@
+name: weekly-cash-forecast
+title: Weekly cash forecast
+group: workflows
+theme: Quote to cash
+question: "How much cash will arrive over the next 13 weeks, what changed since last week, and whom should we chase?"
+summary: "Builds a 13-week collections forecast from contracts and each customer's own payment history, backtests it every Monday, and ranks whom to chase."
+headline_result: "PLACEHOLDER"
+teams: [Finance, Customer Success, RevOps]
+systems: [Billing system, CRM, Contract data]
+run: python workflows/weekly-cash-forecast/run.py
+test: python -m pytest workflows/weekly-cash-forecast -q
