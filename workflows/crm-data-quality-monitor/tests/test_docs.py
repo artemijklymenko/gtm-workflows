@@ -105,7 +105,7 @@ def test_results_numbers_match_the_summary():
 
 def test_validation_claims_in_the_readme_match_validation_md():
     v = (BUILD / "reports" / "VALIDATION.md").read_text()
-    assert "Field-rule problems planted: 516. Found: 516. Missed: 0." in v and "516 planted field problems were found" in README
+    assert "Field-rule problems planted: 516. Found: 516. Missed: 0." in v and "All 516 planted field problems were found" in README
     rows = {r.split("|")[1].strip(): [c.strip() for c in r.split("|")[2:-1]] for r in v.splitlines() if r.startswith("| all five") or r.startswith("| without city")}
     full, nocity = rows["all five signals"], rows["without city"]
     cut = section("The step to cut")
@@ -156,3 +156,15 @@ def test_committed_files_equal_a_fresh_run(built):
                 assert filecmp.cmp(p, other, shallow=False), p
                 checked += 1
     assert checked > 100
+
+
+def test_contact_and_name_signal_claims_match_the_files():
+    s = json.loads((BUILD / "reports" / "summary.json").read_text())
+    res, cut = section("Results on the test data"), section("The step to cut")
+    c = s["contact_dup"]
+    assert f"{c['likely']['tp']} of 42 at the likely line, {c['possible']['tp']} of 42 at the possible line" in res
+    v = (BUILD / "reports" / "VALIDATION.md").read_text()
+    assert "| two_emails | 21 | 0 | 7 | 14 |" in v and "14 of 21 same-person-two-emails" in res
+    row = next(r for r in v.splitlines() if r.startswith("| without name"))
+    cells = [x.strip() for x in row.split("|")[2:-1]]
+    assert f"({cells[2]} true, {cells[3]} false)" in cut

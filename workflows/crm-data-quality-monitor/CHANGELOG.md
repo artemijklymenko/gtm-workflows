@@ -13,3 +13,7 @@ One dated line per change. Date of this round: 2026-12-11.
 - 2026-12-11: Three-world simulation, merge approvals, redirect of merged ids.
 - 2026-12-11: Validation against the answer key, reports, prevention list and charts.
 - 2026-12-11: Bad-input tests and answer-key isolation tests.
+- 2026-12-11: Review: suite time cut by caching normalisation and pair scores and sharing one simulation run between the isolation and oracle tests.
+- 2026-12-11: Review: tests for a do-not-contact flag held only by the absorbed contact and for rejected or missing approvals.
+- 2026-12-11: Review: vendor-name list removed from the doc tests and a product name removed from build.yaml.
+- 2026-12-11: Review: results lead with the duplicate misses, the perfect found rate is labelled as true by construction, scripted people noted at the score chart.
