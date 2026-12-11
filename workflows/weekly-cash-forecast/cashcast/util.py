@@ -74,6 +74,3 @@ def write_csv(path, header, rows):
         for r in rows:
             w.writerow(r)
 
-
-def build_paths(cfg=None):
-    return {"inputs": BUILD / "inputs", "answer": BUILD / "answer", "out": BUILD / "out", "reports": BUILD / "reports"}
