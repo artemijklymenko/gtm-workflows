@@ -113,22 +113,27 @@ def diff_clause(tclause, cclause, rename=None, min_typo_ratio=0.8, clause_id="")
         t_idx, c_idx = list(range(i1, i2)), list(range(j1, j2))
         paired = set()
         if tag == "replace":
-            for i in t_idx:                                   # best partner above 0.5 similarity, in order
-                best, bj = 0.0, None
-                for j in c_idx:
-                    if j in paired:
-                        continue
-                    r = SequenceMatcher(None, kt[i], kc[j]).ratio()
-                    if r > best:
-                        best, bj = r, j
-                if bj is not None and best >= 0.5:
-                    paired.add(bj)
-                    if _is_typo(kt[i], kc[bj], min_typo_ratio):
-                        out.cosmetic["typo"] += 1
+            if len(t_idx) == len(c_idx):                            # same number each side: pair them in order
+                pairs = list(zip(t_idx, c_idx))
+            else:                                                  # otherwise pair by similarity, above 0.5 only
+                pairs = []
+                for i in t_idx:
+                    best, bj = 0.0, None
+                    for j in c_idx:
+                        r = SequenceMatcher(None, kt[i], kc[j]).ratio() if j not in paired else 0.0
+                        if r > best:
+                            best, bj = r, j
+                    if bj is not None and best >= 0.5:
+                        paired.add(bj)
+                        pairs.append((i, bj))
                     else:
-                        out.changes.append(Change("modified", ts[i], cs[bj], clause_id, tclause.heading))
+                        deleted.append(i)
+            for i, j in pairs:
+                paired.add(j)
+                if _is_typo(kt[i], kc[j], min_typo_ratio):
+                    out.cosmetic["typo"] += 1
                 else:
-                    deleted.append(i)
+                    out.changes.append(Change("modified", ts[i], cs[j], clause_id, tclause.heading))
             added.extend(j for j in c_idx if j not in paired)
         elif tag == "delete":
             deleted.extend(t_idx)

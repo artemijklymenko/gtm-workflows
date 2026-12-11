@@ -1,6 +1,6 @@
 """The review pipeline: returned contracts in, review pages, escalation rows and proposals out.
 
-It reads only `inputs/`, `playbook.yaml`, `config.yaml` and the shared deal data. It never reads `answer/` or `evals/`.
+It reads only `inputs/`, `playbook.yaml`, `config.yaml` and the shared deal data. It never reads the answer key or the eval set.
 
 Protects against: an unreadable, empty, duplicate or unknown contract (quarantined with a reason), a model that
 fails or runs out of budget (the change goes to Legal with the reason), a contract that talks to the model.
@@ -94,7 +94,7 @@ def review_contract(pb, template, text, deal, client, cfg, budget, counters):
         t, c = template.clauses[ti], ag.clauses[ci]
         cid = pb.clause_for_heading(t.heading)
         d = diff_clause(t, c, None, typo, cid or "")
-        cosmetic.update(d.cosmetic)
+        cosmetic.update({k.replace("_", " "): v for k, v in d.cosmetic.items()})
         for k, ch in enumerate(d.changes):
             change = {"kind": ch.kind, "before": ch.before, "after": ch.after}
             dec = _no_playbook_decision(t, change) if cid is None else decide_change(client, pb, cid, change, t.text, c.text, deal, cfg, budget, counters)
@@ -110,7 +110,7 @@ def review_contract(pb, template, text, deal, client, cfg, budget, counters):
         c = ag.clauses[ci]
         change = {"kind": "added", "before": "", "after": f"{c.heading}. {c.text}"}
         dec = decide_change(client, pb, "new_clause", change, "", c.text, deal, cfg, budget, counters)
-        dec["clause_heading"] = f"{c.heading} (new clause)"
+        dec["clause_heading"] = f"{c.heading.title() if c.heading.isupper() else c.heading} (new clause)"
         ordered.append(((1000 + ci, 0), dec))
     ordered.sort(key=lambda x: x[0])
     changes = []
@@ -184,7 +184,7 @@ def run_pipeline(build_dir, root, client=None, out_dir=None, contracts_dir=None,
             quarantine.append({"file": name, "deal_id": deal_id, "reason": f"the contract cannot be read: {e}"})
     if write:
         write_outputs(out_dir, reviews, quarantine)
-    return {"reviews": reviews, "quarantine": quarantine, "counters": counters, "budget": budget, "playbook": pb, "out_dir": out_dir}
+    return {"reviews": reviews, "quarantine": quarantine, "counters": counters, "budget": budget, "playbook": pb, "out_dir": out_dir, "template": template}
 
 
 def summarise(result):

@@ -17,28 +17,26 @@ from agentkit.approval import ApprovalError, ApprovalQueue
 from agentkit.audit import AuditLog, verify
 from agentkit.clock import FixedClock
 
-from .gen_template import CLAUSES
-
 ACTIONS = ("post_review_note", "send_customer_response")
 
 
-def allowed_wordings(pb, deal):
+def allowed_wordings(pb, deal, template):
     """Every sentence a reply may contain: playbook wording, and the template's own clause lines."""
     out = {pb.wording(p, deal) for _, p in pb.all_positions() if p["outcome"] == "fallback"}
-    out |= {line for _, _, lines in CLAUSES for line in lines}
+    out |= {line for clause in template.clauses for line in clause.lines}
     return {w for w in out if w}
 
 
 class ResponseWriter:
     """The simulated CRM. Appends one line per approved write. Refuses wording that is not playbook text."""
 
-    def __init__(self, path, pb, deals):
-        self.path, self.pb, self.deals = Path(path), pb, deals
+    def __init__(self, path, pb, deals, template):
+        self.path, self.pb, self.deals, self.template = Path(path), pb, deals, template
 
     def __call__(self, proposal):
         payload = proposal["payload"]
         if proposal["action"] == "send_customer_response":
-            allowed = allowed_wordings(self.pb, self.deals[payload["deal_id"]])
+            allowed = allowed_wordings(self.pb, self.deals[payload["deal_id"]], self.template)
             for item in payload["items"]:
                 if item["wording"] not in allowed:
                     raise ValueError(f"wording for {item['change_id']} is not playbook text")
@@ -57,7 +55,7 @@ def _counter_items(change):
     return [{"change_id": change["change_id"], "clause": change["clause_heading"], "response": "counter with a pre-approved position", "wording": change["counter_offers"][0][1]}]
 
 
-def run_approvals(out_dir, reviews, pb, deals, cfg):
+def run_approvals(out_dir, reviews, pb, deals, cfg, template):
     """Propose a review note for every contract, then walk four reply proposals through the gate. Returns the demo records."""
     out = Path(out_dir)
     for name in ("approvals",):
@@ -67,7 +65,7 @@ def run_approvals(out_dir, reviews, pb, deals, cfg):
     clock = FixedClock(cfg["as_of"])
     audit = AuditLog(out / "audit.jsonl", clock)
     queue = ApprovalQueue(out / "approvals", audit, clock, policy={"expiry_days": cfg["approvals"]["expiry_days"]})
-    writer = ResponseWriter(out / "crm_writes.jsonl", pb, deals)
+    writer = ResponseWriter(out / "crm_writes.jsonl", pb, deals, template)
     agent = cfg["approvals"]["proposed_by"]
     for rv in reviews:
         d = rv["deal"]
@@ -103,8 +101,8 @@ def run_approvals(out_dir, reviews, pb, deals, cfg):
     if len(with_counter) > 1:                                                    # 3. edited by the approver, then written
         rv, c = next(((r, x) for r, x in with_counter[1:] if r["deal"]["deal_id"] != with_counter[0][0]["deal"]["deal_id"]), with_counter[1])
         p = propose_reply(rv, _counter_items(c), c["approver"], "Counter-offer for a change that needs an approver")
-        restate = [{"change_id": c["change_id"], "clause": c["clause_heading"], "response": "restate the standard clause", "wording": next(
-            line for cid, _, lines in CLAUSES if cid == c["clause_id"] for line in lines if line)}]
+        standard = next(cl for cl in template.clauses if pb.clause_for_heading(cl.heading) == c["clause_id"])
+        restate = [{"change_id": c["change_id"], "clause": c["clause_heading"], "response": "restate the standard clause", "wording": standard.lines[0]}]
         queue.edit_and_approve(p["id"], by=role_name[c["approver"]], new_payload={**p["payload"], "items": restate}, note="Restate the standard clause instead")
         done = queue.execute(p["id"], writer)
         demo.append({"case": "edited by the approver, then approved", "proposal": done["id"], "deal_id": rv["deal"]["deal_id"], "approver": role_name[c["approver"]],

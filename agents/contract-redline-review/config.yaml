@@ -23,7 +23,7 @@ numbers:
 budget:
   max_calls_per_run: 400
   max_output_tokens_per_run: 60000
-  output_tokens_per_call: 400   # used to estimate spend for a back end that reports none
+  output_tokens_per_call: 150   # used to estimate spend for a back end that reports none
 
 guard:
   max_clause_chars: 4000
