@@ -24,10 +24,11 @@ COMMON = {"what", "which", "show", "tell", "give", "list", "how", "who", "where"
           "approve", "reject", "has", "have", "did", "will", "would", "could", "should", "and", "or", "a", "an", "it", "its", "that", "these", "those",
           "deal", "deals", "account", "renewals", "renewal", "customer", "customers"} | set(MONTHS)
 
-ATTENTION_RE = re.compile(r"\b(slip\w*|stuck|stall\w*|overdue|past (?:their |its |the )?close|need\w* attention|chase|pushed|pushing|no movement|not moved|gone quiet|at risk deals?|risky deals?|behind)\b")
+ATTENTION_RE = re.compile(r"\b(slip\w*|stuck|stall\w*|overdue|past (?:their |its |the )?close|need\w* attention|chase|pushed|pushing|no (?:stage )?movement|not moved|gone quiet|at risk deals?|risky deals?|behind)\b")
 CHANGES_RE = re.compile(r"\b(changed|what.s new|anything new|new this week|moved since|since last week|since monday|last week|movement)\b")
 RENEWAL_RE = re.compile(r"\b(renew\w*|churn\w*)\b")
-SUMMARY_RE = re.compile(r"\b(pipeline|pipe|forecast|quota|attainment|coverage|target|weighted|how (?:am i|are we|is \w+) doing|gap to)\b")
+SUMMARY_RE = re.compile(r"\b(pipeline|pipe|forecast|quota|attainment|coverage|target|weighted|quarter|how (?:am i|are we|is \w+) doing|gap to)\b")
+CHANGES_STRONG_RE = re.compile(r"\b(since last week|this week|what changed|what.s changed|has changed|have changed)\b")
 DEAL_WORD_RE = re.compile(r"\b(deals?|opportunit\w+|opps?)\b")
 LIST_RE = re.compile(r"\b(which|list|show|biggest|largest|top|name|closing|close|biggest|largest|name the)\b")
 ACCOUNT_RE = re.compile(r"\b(account|customer|company)\b")
@@ -196,7 +197,9 @@ def _owner(ql, p, plural_ok=True):
 def plan_handler(p):
     q, caller, as_of = p["question"], p["caller"], date.fromisoformat(p["as_of"])
     ql = re.sub(r"\s+", " ", q.lower().replace("’", "'")).strip()
-    reps = find_reps(ql, p["roster"])
+    named = find_reps(ql, p["roster"])
+    managers = [r for r in named if next((x for x in p["roster"] if x["id"] == r), {}).get("role") == "Sales Manager"]
+    reps = [r for r in named if r not in managers]
     ids = re.findall(r"\bD\d{5}\b", q, re.I)
     pids = re.findall(r"\bP-\d{4,}\b", q, re.I)
     aids = re.findall(r"\bA\d{4}\b", q, re.I)
@@ -234,18 +237,22 @@ def plan_handler(p):
     # 3. one deal
     if ids:
         return done([call("get_deal", deal_id=ids[0].upper())])
-    # 4. attention
+    # 4. attention (a plain "since last week" question is about changes, even when it says pushed)
+    if CHANGES_STRONG_RE.search(ql) and not re.search(r"\b(slip\w*|stuck|stall\w*|overdue|past (?:their |its |the )?close|need\w* attention|chase)\b", ql):
+        return done([call("pipeline_changes", owner=reps[0] if reps else None, limit=limit)])
     if ATTENTION_RE.search(ql):
         rules = []
         if re.search(r"\bpushed|pushing|slip\w*\b", ql) and re.search(r"\b(more than once|twice|repeatedly|again and again|multiple times)\b", ql):
             rules.append("pushed_repeatedly")
-        if re.search(r"\b(stuck|stall\w*|no movement|not moved|gone quiet)\b", ql):
+        if re.search(r"\b(stuck|stall\w*|no (?:stage )?movement|not moved|gone quiet)\b", ql):
             rules.append("stalled")
         if re.search(r"\b(overdue|past (?:their |its |the )?close)\b", ql):
             rules.append("past_close_date")
         days = re.search(r"\b(\d+) days\b", ql)
-        return done([call("deals_needing_attention", rules=rules or None, owner=reps[0] if reps else None,
-                          stalled_days=int(days.group(1)) if days and "stalled" in rules else None, limit=limit)])
+        sd = int(days.group(1)) if days and "stalled" in rules else None
+        if len(reps) >= 2:
+            return done([call("deals_needing_attention", rules=rules or None, owner=r, stalled_days=sd, limit=limit) for r in reps[:4]])
+        return done([call("deals_needing_attention", rules=rules or None, owner=reps[0] if reps else None, stalled_days=sd, limit=limit)])
     # 5. changes
     if CHANGES_RE.search(ql):
         return done([call("pipeline_changes", owner=reps[0] if reps else None, limit=limit)])
@@ -273,9 +280,9 @@ def plan_handler(p):
     # 9. pipeline summary
     filters = _find_filters(q, ql, p)
     deal_filters = {k: v for k, v in filters.items() if k in ("stage", "forecast_category", "min_amount_eur")}
-    if (SUMMARY_RE.search(ql) or (reps and re.search(r"\b(doing|performance|attainment|quota)\b", ql))) and not deal_filters and not (DEAL_WORD_RE.search(ql) and LIST_RE.search(ql)):
+    if (SUMMARY_RE.search(ql) or ((reps or managers) and re.search(r"\b(doing|performance|attainment|quota|compare|versus|vs)\b", ql))) and not deal_filters and not (DEAL_WORD_RE.search(ql) and LIST_RE.search(ql)):
         qtr = parse_quarter(ql, as_of)
-        group = "segment" if re.search(r"\bby segment\b|\bper segment\b", ql) else "team" if re.search(r"\bby team\b|\bper (?:team|manager)\b|\bteams\b", ql) \
+        group = "team" if managers and not reps else "segment" if re.search(r"\bby segment\b|\bper segment\b", ql) else "team" if re.search(r"\bby team\b|\bper (?:team|manager)\b|\bteams\b", ql) \
             else "owner" if re.search(r"\bby (?:rep|owner|ae)\b|\bper (?:rep|ae|owner)\b|\beach (?:rep|ae)\b|\bcompare\b|\bvs\.?\b|\bversus\b", ql) else "total"
         if len(reps) >= 2:
             return done([call("pipeline_summary", quarter=qtr, group_by="owner", owner=r) for r in reps[:4]])
@@ -380,7 +387,7 @@ def _r_get_deal(p, q):
         else:
             lines.append(f"Note {n['date']} ({n['author_id']}): {unfence(n['text'])}")
     if held:
-        lines.append(f"{held} note held back because it looks like an instruction.")
+        lines.append("A note was held back because it looks like an instruction.")
     if d.get("loss_reason"):
         lines.append(f"Loss reason: {unfence(d['loss_reason'])}.")
     return "\n".join(lines), facts

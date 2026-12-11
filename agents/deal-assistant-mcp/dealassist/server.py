@@ -32,7 +32,7 @@ Category = Literal[CATEGORIES]
 
 def build_server(service):
     """An MCPServer whose tools call `service`. One server, one caller."""
-    server = MCPServer("deal-assistant", title="Deal assistant", instructions=INSTRUCTIONS, version="1.0")
+    server = MCPServer("deal-assistant", title="Deal assistant", instructions=INSTRUCTIONS, version="1.0", log_level="WARNING")
     read = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 
     def run(tool, **args):
