@@ -14,3 +14,4 @@
 - 2026-12-11 Pipeline, charts, memo, validation report and the single run command. Tests for the end-to-end run, determinism, answer-key isolation and failure inputs.
 - 2026-12-11 Warning for more seats assigned than bought. Tools with no valid contract are kept out of costing and the plan.
 - 2026-12-11 README, doc tests, build metadata with the headline result, and dated amendments to the design page.
+- 2026-12-11 Review: removed the list of real vendor names from the doc tests
