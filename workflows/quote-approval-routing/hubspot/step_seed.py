@@ -13,9 +13,9 @@ A second run creates nothing. Writes state/seed.json (case id to record IDs) and
 import json
 from pathlib import Path
 
-from client import Abort, EXIT_API_ERROR, HubSpotError
+from client import EXIT_API_ERROR, Abort, HubSpotError
 from render_formulas import load_policy, render
-from seed_cases import PREFIX, build_cases, case_properties, quote_title
+from seed_cases import PREFIX, build_cases, case_properties
 
 HERE = Path(__file__).resolve().parent
 STATE = HERE / "state"

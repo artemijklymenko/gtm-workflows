@@ -9,16 +9,15 @@ The simulator proves the logic. It does not prove HubSpot accepts the syntax (se
 
 import copy
 import json
-import math
 from decimal import Decimal
 
 import pytest
-
 import render_formulas
 from formula_eval import simulate_quote
 from quote_grid import generate_quotes
 from quote_mapping import hubspot_to_quote, quote_to_hubspot, typed_values
-from seed_cases import representable      # one copy, shared with the seed step
+from seed_cases import representable  # one copy, shared with the seed step
+
 from routing import load_policy, route_quote
 
 
@@ -285,6 +284,7 @@ def test_a_blank_rollup_never_approves(policy, definitions):
     """One rollup at a time comes back blank (HubSpot may do this for a quote with no lines). The quote must
     not be approved or auto-approved. Found by this test: a blank nb_ru_missing_term_lines was not caught."""
     import glob
+
     from formula_eval import compute_properties, roll_up
     rollups = [d["name"] for d in definitions if d["kind"] == "rollup"]
     assert len(rollups) == 10

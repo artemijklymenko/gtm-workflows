@@ -8,7 +8,6 @@ import json
 import re
 
 import pytest
-
 import step_create_properties as step
 from render_formulas import load_policy, render
 

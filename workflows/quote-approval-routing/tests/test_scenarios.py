@@ -350,6 +350,7 @@ def test_values_exactly_on_the_sanity_limits_are_accepted(policy):
 
 def test_a_policy_with_no_band_for_big_deals_fails_closed_instead_of_using_the_last_band(policy):
     import copy
+
     from routing.engine import band_for
     broken = copy.deepcopy(policy)
     broken["discount_matrix"][2]["max_annual_list"] = 100000     # the open-ended last band now has a limit

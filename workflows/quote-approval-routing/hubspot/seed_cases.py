@@ -12,7 +12,6 @@ from decimal import Decimal
 from pathlib import Path
 
 import yaml
-
 from quote_mapping import quote_to_hubspot
 
 HERE = Path(__file__).resolve().parent

@@ -307,7 +307,6 @@ def quote_properties(policy):
     days, quote_discount, currency = q["payment_terms_days"], q["quote_level_discount_pct"], q["currency"]
     decimals = policy["rounding_decimals"]
     ladder = policy["approver_ladder"]
-    top = len(ladder) - 1
     longest = num(policy["payment_terms"]["extended_max_days"])
 
     readable = " and ".join([

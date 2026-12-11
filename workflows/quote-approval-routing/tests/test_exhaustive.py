@@ -6,9 +6,9 @@ This runs the quicker grid. `python scripts/exhaustive_check.py` runs the full o
 import copy
 
 import pytest
-
 from oracle import oracle_route
 from quote_grid import different_fields, find_mismatches, generate_quotes
+
 from routing import route_quote
 
 

@@ -18,8 +18,9 @@ from client import HubSpotError
 from formula_eval import compute_properties, simulate_quote
 from quote_mapping import typed_values
 from render_formulas import LINE_INPUTS, QUOTE_INPUTS, load_policy, render
-from routing import route_quote
 from seed_cases import build_cases, case_properties
+
+from routing import route_quote
 
 HERE = Path(__file__).resolve().parent
 STATE = HERE / "state"

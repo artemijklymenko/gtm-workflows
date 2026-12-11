@@ -6,10 +6,9 @@ Every abort path must stop before anything is written, and the missing-variable 
 import re
 from pathlib import Path
 
-import pytest
-
 import client
-from client import Abort, EXIT_NO_TOKEN, EXIT_WRONG_ACCOUNT
+import pytest
+from client import EXIT_NO_TOKEN, EXIT_WRONG_ACCOUNT, Abort
 
 EXPECTED_ID = "424242"                      # a made-up value for the tests only
 TOKEN = "test-token-value"

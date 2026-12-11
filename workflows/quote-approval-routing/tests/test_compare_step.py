@@ -4,7 +4,6 @@ import json
 from decimal import Decimal
 
 import pytest
-
 import step_compare
 import step_seed
 from client import HubSpotError

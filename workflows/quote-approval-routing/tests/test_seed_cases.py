@@ -1,17 +1,15 @@
 """Offline tests for the seed case list (hubspot/seed_cases.yaml and seed_cases.py). No HubSpot account is needed."""
 
 import copy
-import json
 import re
 from collections import Counter
 from decimal import Decimal
 
 import pytest
-
 import seed_cases
 from render_formulas import load_policy
-from routing import route_quote
 
+from routing import route_quote
 
 CREDIT_CASES = {"ex05-finance-hidden-discount-and-credit", "ex09-deal-desk-one-time-credit",
                 "dd-credit-only-zero-list", "one-time-credit"}

@@ -13,6 +13,7 @@ from decimal import Decimal
 from itertools import combinations, cycle, product
 
 from oracle import oracle_route
+
 from routing.engine import route_quote
 
 # Values sit on, just below and just above every edge in the policy.

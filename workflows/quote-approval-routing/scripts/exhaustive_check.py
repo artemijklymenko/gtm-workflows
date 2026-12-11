@@ -16,6 +16,7 @@ sys.path.insert(0, str(PROJECT))            # so "routing" can be imported
 sys.path.insert(0, str(PROJECT / "tests"))  # so the oracle and the grid can be imported
 
 from quote_grid import find_mismatches, generate_quotes
+
 from routing import load_policy
 
 MAX_MISMATCHES_SHOWN = 20

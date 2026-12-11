@@ -53,7 +53,7 @@ LINE_ITEM_PROPS = [
     calc("nb_probe_v4_li_s10", "number", "if string(recurringbillingfrequency) = 'monthly' then 1 else 0"),
     calc("nb_probe_v4_li_s12", "number", f"if not ({LI} > 5) then 1 else 0"),
     calc("nb_probe_v4_li_s15", "string", f"if {LI} > 0 and {L2} > 5 then 'T' else 'F'"),
-    calc("nb_probe_v4_li_s16", "number", f"if is_present(recurringbillingfrequency) then 1 else 0"),
+    calc("nb_probe_v4_li_s16", "number", "if is_present(recurringbillingfrequency) then 1 else 0"),
 ]
 QI = "nb_probe_v4_q_in"
 QUOTE_PROPS = [

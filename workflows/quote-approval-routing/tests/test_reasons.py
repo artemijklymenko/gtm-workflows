@@ -10,7 +10,6 @@ import pytest
 from helpers import make_line, make_quote, one_line_quote
 from routing import route_quote
 
-
 # --- One test per kind of reason ---------------------------------------------------------------
 
 def test_discount_reason_text(policy):
@@ -100,6 +99,7 @@ def test_the_discount_label_does_not_leak_into_the_payment_terms_reason(policy):
                                       "06_sales_manager_month_to_month.json"])
 def test_example_reasons_name_the_approver_that_is_routed_to(policy, filename):
     import json
+
     from test_scenarios import EXAMPLES
     labels = {"sales_manager": "Sales Manager", "vp_sales": "VP Sales", "finance": "Finance"}
     result = route_quote(json.loads((EXAMPLES / filename).read_text(encoding="utf-8")), policy)

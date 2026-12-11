@@ -3,7 +3,6 @@
 import json
 
 import pytest
-
 import step_seed
 from client import Abort, HubSpotError
 from fake_hubspot import FakeHubSpot
