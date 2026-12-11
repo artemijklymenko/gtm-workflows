@@ -7,7 +7,8 @@ from datetime import date
 import pytest
 import yaml
 from meetcrm.config import REPO_ROOT, load_config
-from meetcrm.gen_inputs import domain_of, generate, rep_email
+from meetcrm.gen_inputs import generate
+from meetcrm.names import domain_of, rep_email
 
 
 @pytest.fixture(scope="module")
