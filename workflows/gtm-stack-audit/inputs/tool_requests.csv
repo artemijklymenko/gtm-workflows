@@ -1,0 +1,4 @@
+request_id,title,capability_id,requested_by_team,annual_cost_eur,first_term_months,pilot_on_own_data,requirements_written,support_references_checked,api_access,crm_mapping
+RQ1,Call summary add-on,call_analysis,Sales,9000.00,12,planned,partial,1,limited,some
+RQ2,Partner portal,partner_portal,Sales,14000.00,12,yes,yes,2,open,all
+RQ3,Revenue forecasting add-on,forecasting,RevOps,16000.00,12,planned,partial,1,open,some
