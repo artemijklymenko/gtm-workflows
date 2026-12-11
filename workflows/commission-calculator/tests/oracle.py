@@ -278,6 +278,8 @@ def compute(root, build):
             pos = cum.get((owner, q), F(0)) if qq is not None else None
             kind = "earn" if ch is None else "adjustment"
             _, ae_c, sdr_c = credit(d)
+            if ch is not None and any(k == "clawback" and dd == did for (_, _, dd, _, k) in out):
+                continue
             if ch is not None and paying:
                 old = d["owner"]
                 oldm, newm = mgr_of(old), mgr_of(owner)

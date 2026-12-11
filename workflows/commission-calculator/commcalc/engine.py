@@ -239,6 +239,10 @@ def compute_month(ctx, month, state, ledger):
         if how == "reassign":
             if owner not in ctx.reps or ctx.reps[owner].role != "Account Executive":
                 continue
+            if view.deal_lines(deal.deal_id, "clawback"):
+                ctx.exceptions.append(exc("change", "quarantine", "post_close_changes.csv", ch["change_id"],
+                                          f"deal {deal.deal_id} was already clawed back: the new owner is not credited"))
+                continue
         qtr = quarter_of(credit_date)
         _, ae_credit, _ = _credit(deal)
         held = deal.ae_held and how == "regular"

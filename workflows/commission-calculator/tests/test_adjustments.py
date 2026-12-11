@@ -9,6 +9,7 @@ from commcalc.plan import load_plan
 
 D = Decimal
 R07 = {"rep_id": "R07", "name": "Ae Seven", "role": "Account Executive", "manager_id": "R02", "start_date": "2024-01-01", "annual_quota_eur": "400000"}
+REPS_PLUS = REPS + [R07]
 
 
 def change(cid, when, did, kind, value):
@@ -192,3 +193,13 @@ def test_a_correction_after_a_full_clawback_leaves_the_deal_at_zero_and_never_be
         led = run(world(ds, churn=churn, changes=[change("C1", "2026-05-03", "D1", "amount_corrected", value)]))
         assert total(led, rep_id="R04") == 0 and total(led, rep_id="R02") == 0
         assert not lines(led, kind="adjustment")
+
+
+def test_a_reassignment_after_a_clawback_credits_nobody_and_is_reported():
+    ds = [deal("D1", "2026-02-10", 10000, account="A1")]
+    churn = [{"account_id": "A1", "churn_date": date(2026, 3, 1), "known_date": date(2026, 3, 5), "source": "t"}]
+    ch = [change("C1", "2026-05-03", "D1", "reassigned", "R07")]
+    w = world(ds, reps=REPS_PLUS, churn=churn, changes=ch)
+    led = run(w)
+    assert total(led, rep_id="R07") == 0 and not lines(led, kind="adjustment")
+    assert any(e["key"] == "C1" and "clawed back" in e["reason"] for e in w.exceptions)

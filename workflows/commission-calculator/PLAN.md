@@ -78,6 +78,7 @@ A closed month is never rewritten. If a deal changes afterwards, the change appe
 
 - **Amount corrected.** The deal is recomputed at the attainment position its original lines had. For each person and line type, the adjustment is the corrected amount minus what was paid. Later deals in the quarter are not restated.
 - **Amount corrected after a clawback.** If the deal's commission was already clawed back, the corrected amount is owed only in the share the clawback left standing (nothing, at a 100 percent clawback). The correction never pays a negative total on the deal.
+- **Re-assigned after a clawback.** If the deal was already clawed back, nobody is credited and the change is reported.
 - **Re-assigned.** The old AE's lines are reversed in full. The old manager's line is reversed if the new owner has a different manager. The new AE is credited in the month the change is recorded, in that month's quarter, at the new AE's attainment then. SDR lines stay.
 - **Churn found late.** Handled by the clawback rule, in the month the churn is recorded.
 - **Dispute.** A rep disputes a line. A Head of Finance or a VP Sales resolves it with a note. If upheld in whole or part, the resolution carries an amount and creates an adjustment line in the month of resolution. A rejected dispute creates no line. A resolution by any other role is invalid.
