@@ -2,12 +2,29 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
 .venv/
 venv/
 *.egg-info/
+build/
+dist/
 
-# Local environment and editor files
-.env
+# Scratch databases and queues the builds create while they run
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.db
+*.db-journal
+
+# Notebooks, editors and operating system files
+.ipynb_checkpoints/
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/
+*.swp
+
+# Secrets stay in repository secrets or the environment, never in a file
+.env
+.env.*

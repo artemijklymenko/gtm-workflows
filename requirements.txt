@@ -1,0 +1,6 @@
+# Everything needed to run every build and the repo tools offline. Each build also has its own requirements.txt.
+pyyaml>=6.0
+pytest>=8.0
+matplotlib>=3.8
+requests>=2.31
+# Not here on purpose: ruff (lint only) and anthropic (agents/ai-account-scoring/requirements-live.txt, live run only).

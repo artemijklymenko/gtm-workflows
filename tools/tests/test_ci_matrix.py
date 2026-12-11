@@ -83,3 +83,30 @@ def test_the_real_quote_approval_entry_runs_from_its_folder():
     assert entry["workdir"] == "workflows/quote-approval-routing"
     assert entry["run"] == "python scripts/exhaustive_check.py"
     assert entry["extra_steps"] == "python hubspot/render_formulas.py --check"
+
+
+def test_names_option_lists_every_build_on_one_line(repo, capsys):
+    make_build(repo, name="bb-two")
+    make_build(repo, name="aa-one", group="agents")
+    assert ci_matrix.main(["--root", str(repo), "--names"]) == 0
+    assert capsys.readouterr().out == "aa-one bb-two\n"
+
+
+def test_commands_option_gives_one_shell_line_per_command(repo, capsys):
+    make_build(repo, extra_yaml="ci:\n  run_from_folder: true\n  extra_steps:\n    - python workflows/demo-build/check.py\n")
+    assert ci_matrix.main(["--root", str(repo), "--commands", "test"]) == 0
+    assert capsys.readouterr().out == '(cd "workflows/demo-build" && python -m pytest . -q)\n'
+    assert ci_matrix.main(["--root", str(repo), "--commands", "run"]) == 0
+    assert capsys.readouterr().out.splitlines() == [
+        '(cd "workflows/demo-build" && python run.py)',
+        '(cd "workflows/demo-build" && python check.py)',
+    ]
+
+
+def test_commands_option_can_pick_one_build_and_fails_on_an_unknown_one(repo, capsys):
+    make_build(repo, name="aa-one")
+    make_build(repo, name="bb-two")
+    assert ci_matrix.main(["--root", str(repo), "--commands", "test", "--only", "bb-two"]) == 0
+    assert capsys.readouterr().out.count("\n") == 1
+    assert ci_matrix.main(["--root", str(repo), "--commands", "test", "--only", "nope"]) == 1
+    assert "no build named nope" in capsys.readouterr().err
