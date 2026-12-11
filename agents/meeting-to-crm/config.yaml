@@ -63,11 +63,4 @@ budget:
 
 evals:
   cases: 70
-  pass_bar:
-    overall: 0.85
-    by_tag: {typical: 0.9, hypothetical: 1.0, adversarial: 1.0}
-  field_bars:
-    close_date_precision: 0.9
-    amount_precision: 0.9
-    date_exactness: 0.9
-    grounded_rate: 1.0
+  # The pass bar is declared in agent.yaml, before the first run, and read from there.
