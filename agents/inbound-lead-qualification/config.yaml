@@ -1,0 +1,107 @@
+# Every rule, threshold, seed and date of the build. Items marked ASSUMPTION are choices, not learned from data.
+
+seed: 20261211                 # one seed for the input generator and the simulated rep behaviour
+as_of: 2026-11-30              # the as-of date of the shared data. No wall clock is ever read.
+window: {start: 2026-09-01, end: 2026-11-30}
+
+generator:
+  # Unique leads by kind. Retries, repeats and malformed lines are added on top. About 450 submission lines in total.
+  counts:
+    buying_clear: 118
+    buying_small: 14
+    buying_outside: 12
+    lookalike: 4
+    buying_no_keywords: 10
+    customer_expansion: 8
+    open_deal_contact: 14
+    vague_info: 46
+    support_customer: 34
+    support_unmatched: 12
+    student: 14
+    vendor: 26
+    job_seeker: 14
+    competitor: 10
+    consultant: 18
+    contradiction: 12
+    spam: 30
+    injection_pure: 5
+    injection_appended: 5
+    no_message: 3
+    cannot_tell: 8
+  retries: 12                  # the same form sent again within minutes
+  repeats: 10                  # the same person writing again later with a different message
+  malformed: 9
+  personal_email_share: 0.25   # of prospect leads
+  out_of_hours_share: 0.20
+  enrichment_coverage: 0.82    # share of work domains present in the stand-in table
+  enrichment_gap_share: 0.15   # rows with one blank field
+  enrichment_wrong_share: 0.05 # rows with a wrong value
+  band_noise_share: 0.15       # form band one step away from the truth
+  band_blank_share: 0.12
+  contact_known_share_customers: 0.8
+  absences: 26
+  enrichment_outages:
+    - {start: "2026-10-06T00:00:00", end: "2026-10-07T23:59:59"}
+    - {start: "2026-11-17T10:00:00", end: "2026-11-17T16:00:00"}
+  roster_changes:
+    - {rep_id: R11, event: left, date: 2026-10-30}
+    - {rep_id: R14, event: left, date: 2026-10-16}
+    - {rep_id: R21, event: joined, date: 2026-11-02, name: "Noa K.", role: SDR, segments_covered: ""}
+    - {rep_id: R22, event: joined, date: 2026-10-19, name: "Ravi P.", role: Account Executive, segments_covered: "LOG_MM;RET_MM"}
+
+intake:
+  max_message_chars: 1500
+  max_field_chars: 200
+  repeat_window_days: 14
+  free_email_domains: [mail-provider-a.example, mail-provider-b.example, mail-provider-c.example]
+  team_size_bands: ["1-19", "20-49", "50-199", "200-999", "1000+"]
+  countries: [Germany, France, Spain, Netherlands, Italy, United Kingdom, Sweden, Poland, Belgium, Portugal, Ireland, Austria, Denmark]
+
+matching:
+  name_similarity: 0.88        # ASSUMPTION: share of matching characters for a company-name match
+  legal_suffixes: [ltd, limited, gmbh, sl, srl, bv, ab, as, sa, spa, inc, llc, ag, oy, plc, sas, nv]
+
+fit:
+  min_field_workers: 20        # the Qualified stage minimum in the company brief
+  vertical_keywords:           # transparent rules for the vertical, from the company text and then the message
+    Logistics: [logistics, freight, haulier, parcel, courier, carrier, driver, delivery, fleet, depot, transport, fahrer, conductores, autisti]
+    Field Services: [hvac, electrical, installer, installation, maintenance, technician, callout, field service, telecom, crew, techniker, técnicos, tecnici]
+    Retail: [retail, grocery, store, shop, shops, fashion, supermarket, filial, tienda, tiendas, negozio, negozi]
+    Healthcare: [care, clinic, nurse, nurses, hospital, healthcare, pflege, enfermer, infermier, nursing]
+  outside_vertical_keywords: [bank, hotel, fitness, manufacturer, factory, school, restaurant]
+
+routing:
+  decision_table:
+    buying:      {strong: ae_handoff, possible: sdr_qualify, below_minimum: sdr_qualify, outside_segments: sdr_qualify, unknown: sdr_qualify}
+    information: {strong: sdr_qualify, possible: nurture, below_minimum: nurture, outside_segments: nurture, unknown: nurture}
+    support:     {strong: support_redirect, possible: support_redirect, below_minimum: support_redirect, outside_segments: support_redirect, unknown: support_redirect}
+    not_a_buyer: {strong: discard, possible: discard, below_minimum: discard, outside_segments: discard, unknown: discard}
+    spam:        {strong: discard, possible: discard, below_minimum: discard, outside_segments: discard, unknown: discard}
+    cannot_tell: {strong: sdr_qualify, possible: sdr_qualify, below_minimum: sdr_qualify, outside_segments: sdr_qualify, unknown: sdr_qualify}
+  rotation_window_days: 14
+  competitor_domains: [c01-schedule.example, c02-rostering.example, c03-dispatchsoft.example, c04-shiftplan.example]
+  draft_routes: [ae_handoff, sdr_qualify, account_owner, support_redirect]   # nurture gets no draft by default
+
+draft:
+  max_words: 120
+  max_chars_user_facts: 600
+  banned_price_words: [price, prices, pricing, cost, costs, euro, euros, eur, discount, free, cheap, per seat, per month, quote of]
+
+clock:
+  working_hours: {start: "09:00", end: "17:30"}   # Monday to Friday, one time zone for every rep
+  holidays: [2026-10-12, 2026-11-02]              # company closure days
+  stage_seconds: {intake: 1, match: 1, enrich: 2, read_message: 6, draft_reply: 8}   # ASSUMPTION: simulated step times
+  targets_working_minutes: {ae_handoff: 15, sdr_qualify: 60, account_owner: 30, support_redirect: 120, information: 240}
+  buying_strong_first_touch: 15
+  approval_delay: {median_minutes: 7, sigma: 1.0}   # ASSUMPTION: log-normal delay of a rep before approving. Not measured.
+  rep_decisions: {approve: 0.82, edit: 0.12, reject: 0.06}   # ASSUMPTION: simulated rep behaviour
+  proposal_expiry_days: 7
+
+budget:
+  max_calls_per_run: 1000
+  max_output_tokens_per_run: 120000
+  output_tokens_per_call: 400
+  token_estimate_baseline: 0
+
+report:
+  small_sample: 10
