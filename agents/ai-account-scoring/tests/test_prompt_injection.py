@@ -1,10 +1,10 @@
 """Hostile field values: the facts block stays one line per fact, instructions stay data, and the output check flags echoes."""
 import copy
 import json
+
 from acctscore.checks import run_checks
 from acctscore.config import load_config
-from acctscore.model_interface import (MAX_VALUE_CHARS, build_facts, clean_value, facts_block, render_prompts,
-                                       retry_note, standin_writer)
+from acctscore.model_interface import MAX_VALUE_CHARS, build_facts, clean_value, facts_block, render_prompts, retry_note, standin_writer
 from acctscore.pipeline import generate_checked
 
 CFG = load_config()

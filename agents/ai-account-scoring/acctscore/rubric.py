@@ -1,5 +1,6 @@
 """Derive a points rubric from closed deals, within segment, with a small-sample guard."""
 import math
+
 import yaml
 
 

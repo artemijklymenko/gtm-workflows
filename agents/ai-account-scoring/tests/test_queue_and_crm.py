@@ -1,8 +1,10 @@
 import json
+
 import pytest
+
 from acctscore import queue as q
 from acctscore.config import load_config
-from acctscore.crm import write_approved, NotApproved
+from acctscore.crm import NotApproved, write_approved
 from acctscore.pipeline import make_proposal
 from acctscore.review_cli import main as cli
 

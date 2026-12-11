@@ -1,6 +1,18 @@
-from acctscore.evaluate import labels_for, paired_auc_difference, permutation_pvalue, within_segment_aucs, time_split, auc, tier_table, ac_gap, tier_for, run_evaluation, observed_vs_expected
 from acctscore.config import load_config
-from acctscore.features import segment_size_cuts, account_labels
+from acctscore.evaluate import (
+    ac_gap,
+    auc,
+    labels_for,
+    observed_vs_expected,
+    paired_auc_difference,
+    permutation_pvalue,
+    run_evaluation,
+    tier_for,
+    tier_table,
+    time_split,
+    within_segment_aucs,
+)
+from acctscore.features import account_labels, segment_size_cuts
 
 
 def test_auc_hand_computed():

@@ -5,7 +5,8 @@ Default uses only deals closed before evaluation.cutoff_date, so the shipped rub
 was tested. --through-latest uses all closed deals (what a real deployment would do after review).
 """
 import sys
-from acctscore.config import load_config, ROOT, REPO_ROOT
+
+from acctscore.config import REPO_ROOT, ROOT, load_config
 from acctscore.data import load_accounts, load_deals, training_deals
 from acctscore.evaluate import labels_for, time_split
 from acctscore.rubric import build_rubric, save_rubric

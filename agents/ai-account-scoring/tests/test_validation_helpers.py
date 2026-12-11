@@ -1,5 +1,6 @@
 import random
-from validation_power import multiplier, two_prop_z, simulate_outcomes
+
+from validation_power import multiplier, simulate_outcomes, two_prop_z
 
 
 def test_multiplier_hand_computed():

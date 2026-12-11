@@ -10,9 +10,10 @@ Usage: python validation_power.py
 """
 import math
 import random
-from acctscore.config import ROOT, load_config, REPO_ROOT
+
+from acctscore.config import REPO_ROOT, load_config
 from acctscore.data import load_accounts, load_deals, training_deals
-from acctscore.evaluate import auc, labels_for, time_split, tier_for
+from acctscore.evaluate import auc, labels_for, tier_for, time_split
 from acctscore.rubric import derive_points, segment_rates, tier_cutoffs
 
 TOOLING = {"spreadsheets": 1.2, "legacy_scheduling_software": 1.1, "none": 0.9, "in_house_tool": 0.85, "competitor_tool": 0.75}

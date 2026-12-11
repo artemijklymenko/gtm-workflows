@@ -1,6 +1,7 @@
 import copy
-from acctscore.config import load_config
+
 from acctscore.checks import run_checks
+from acctscore.config import load_config
 from acctscore.model_interface import build_facts, standin_writer
 from acctscore.pipeline import generate_checked
 

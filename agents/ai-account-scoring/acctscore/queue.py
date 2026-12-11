@@ -5,8 +5,9 @@ Edits change only the brief text. The rubric score runs in shadow mode and is no
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+
 from .checks import run_checks
 from .config import ROOT, load_config
 from .pipeline import fields_to_write
@@ -39,7 +40,7 @@ def default_dir(cfg):
 
 
 def _now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def _path(qdir, status, pid):

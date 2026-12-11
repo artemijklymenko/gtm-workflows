@@ -6,7 +6,7 @@ used only by live/run_live.py when asked for explicitly, and it has never run (n
 """
 import json
 import re
-from pathlib import Path
+
 from .config import ROOT
 
 BRIEF_SCHEMA = {

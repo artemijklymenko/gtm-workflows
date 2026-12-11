@@ -1,6 +1,7 @@
 """Pin headline numbers from the real data. If one changes, find out why before updating it."""
 import pytest
-from acctscore.config import ROOT, load_config, REPO_ROOT
+
+from acctscore.config import REPO_ROOT, ROOT, load_config
 from acctscore.data import load_accounts, load_deals, training_deals
 from acctscore.evaluate import labels_for, run_evaluation, time_split
 from acctscore.rubric import load_rubric

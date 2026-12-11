@@ -1,6 +1,6 @@
 """Score one account from the rubric file: score, tier, reasons in plain words."""
-from .features import account_labels
 from .evaluate import tier_for
+from .features import account_labels
 from .rubric import score_from_points
 
 PHRASES = {

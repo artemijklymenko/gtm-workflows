@@ -1,5 +1,5 @@
-from acctscore.scorer import score_account
 from acctscore.config import load_config
+from acctscore.scorer import score_account
 
 CFG = load_config()
 RUBRIC = {

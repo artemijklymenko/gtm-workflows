@@ -1,6 +1,6 @@
 """The promotion bar on tiny hand-made sets: one that passes every condition, one that fails each."""
 import random
-import pytest
+
 from acctscore.config import load_config
 from acctscore.promotion import bar_passed, estimate_new_deals_needed, evaluate_promotion
 

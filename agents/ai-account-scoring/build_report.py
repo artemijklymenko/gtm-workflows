@@ -4,15 +4,25 @@ Usage: python build_report.py
 Every number in the report is computed here, in this run. Nothing is typed in by hand.
 """
 import copy
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt                                   # noqa: E402
 
-from acctscore.config import ROOT, load_config, REPO_ROOT                    # noqa: E402
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+from acctscore.config import REPO_ROOT, ROOT, load_config  # noqa: E402
 from acctscore.data import load_accounts, load_deals, training_deals  # noqa: E402
-from acctscore.evaluate import (auc, labels_for, paired_auc_difference, permutation_pvalue, run_evaluation,   # noqa: E402
-                                time_split, tier_for, within_segment_aucs)
-from acctscore.rubric import score_from_points                    # noqa: E402
+from acctscore.evaluate import (  # noqa: E402
+    auc,
+    labels_for,
+    paired_auc_difference,
+    permutation_pvalue,
+    run_evaluation,
+    tier_for,
+    time_split,
+    within_segment_aucs,
+)
+from acctscore.rubric import score_from_points  # noqa: E402
 
 BLUE, ORANGE, GREY = "#0072B2", "#E69F00", "#767676"      # colourblind-safe (Okabe-Ito)
 SENSITIVITY_CUTOFFS = ["2026-05-01", "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01"]

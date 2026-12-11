@@ -10,7 +10,7 @@ tier visible needs a code change that is not built. Exit code 1 if the bar is no
 import argparse
 import sys
 
-from acctscore.config import ROOT, load_config, REPO_ROOT
+from acctscore.config import REPO_ROOT, ROOT, load_config
 from acctscore.data import load_accounts, load_deals, training_deals
 from acctscore.evaluate import tier_for
 from acctscore.features import account_labels

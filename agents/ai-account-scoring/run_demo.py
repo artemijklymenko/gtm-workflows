@@ -11,14 +11,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from acctscore import queue as q                                  # noqa: E402
-from acctscore.config import ROOT, load_config, REPO_ROOT                    # noqa: E402
-from acctscore.crm import NotApproved, write_approved             # noqa: E402
-from acctscore.data import load_accounts, read_csv                # noqa: E402
-from acctscore.model_interface import standin_writer              # noqa: E402
-from acctscore.pipeline import make_proposal                      # noqa: E402
-from acctscore.rubric import load_rubric                          # noqa: E402
-from acctscore.shadow import append_shadow, read_shadow           # noqa: E402
+from acctscore import queue as q  # noqa: E402
+from acctscore.config import REPO_ROOT, ROOT, load_config  # noqa: E402
+from acctscore.crm import NotApproved, write_approved  # noqa: E402
+from acctscore.data import load_accounts, read_csv  # noqa: E402
+from acctscore.model_interface import standin_writer  # noqa: E402
+from acctscore.pipeline import make_proposal  # noqa: E402
+from acctscore.rubric import load_rubric  # noqa: E402
+from acctscore.shadow import append_shadow, read_shadow  # noqa: E402
 
 DEMO_ACCOUNTS = ["A0166", "A0238", "A0106", "A0263", "A0026", "A0031", "A0163", "A0207"]
 REVIEWER = "mina.okafor"

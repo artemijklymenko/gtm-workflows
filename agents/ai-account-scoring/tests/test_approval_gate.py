@@ -1,10 +1,10 @@
 """Regression tests for the attacks found by the independent review. Each one reproduces the attack
 and shows it now fails. The last test states what is NOT prevented: this is a workflow control."""
-import copy
 import json
+
 import pytest
+
 from acctscore import queue as q
-from acctscore.checks import run_checks
 from acctscore.config import load_config
 from acctscore.crm import NotApproved, write_approved
 from acctscore.pipeline import fields_to_write, make_proposal

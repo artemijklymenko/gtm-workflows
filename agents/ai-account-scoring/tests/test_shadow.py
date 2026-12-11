@@ -1,12 +1,13 @@
 """Shadow mode: the score is computed and logged, and never reaches a reviewer, a brief or the CRM."""
 import json
 import re
+
 from acctscore import queue as q
 from acctscore.config import load_config
 from acctscore.crm import write_approved
-from acctscore.model_interface import build_facts, facts_block, render_prompts, standin_writer
+from acctscore.model_interface import facts_block, render_prompts
 from acctscore.pipeline import make_proposal
-from acctscore.review_cli import main as cli, render
+from acctscore.review_cli import render
 from acctscore.shadow import EXPERIMENTAL_LABEL, read_shadow, rubric_version
 
 CFG = load_config()

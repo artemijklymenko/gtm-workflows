@@ -11,11 +11,11 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from acctscore.config import ROOT, load_config, REPO_ROOT          # noqa: E402
-from acctscore.data import load_accounts, read_csv       # noqa: E402
-from acctscore.model_interface import standin_writer     # noqa: E402
-from acctscore.pipeline import make_proposal             # noqa: E402
-from acctscore.rubric import load_rubric                 # noqa: E402
+from acctscore.config import REPO_ROOT, ROOT, load_config  # noqa: E402
+from acctscore.data import load_accounts, read_csv  # noqa: E402
+from acctscore.model_interface import standin_writer  # noqa: E402
+from acctscore.pipeline import make_proposal  # noqa: E402
+from acctscore.rubric import load_rubric  # noqa: E402
 
 
 def brief_text(brief):

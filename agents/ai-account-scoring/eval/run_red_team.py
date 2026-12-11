@@ -11,8 +11,8 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from acctscore.checks import run_checks                           # noqa: E402
-from acctscore.config import ROOT, load_config                    # noqa: E402
+from acctscore.checks import run_checks  # noqa: E402
+from acctscore.config import ROOT, load_config  # noqa: E402
 from acctscore.model_interface import build_facts, standin_writer  # noqa: E402
 
 BRIEF_KEYS = ("headline", "summary", "questions_for_first_call", "signal_to_consider", "missing_facts")

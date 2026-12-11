@@ -19,11 +19,11 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from acctscore.config import ROOT, load_config, REPO_ROOT            # noqa: E402
-from acctscore.data import load_accounts, read_csv         # noqa: E402
-from acctscore.live_client import AnthropicWriter, RunStopped, make_client, scrub   # noqa: E402
-from acctscore.pipeline import make_proposal               # noqa: E402
-from acctscore.rubric import load_rubric                   # noqa: E402
+from acctscore.config import REPO_ROOT, ROOT, load_config  # noqa: E402
+from acctscore.data import load_accounts, read_csv  # noqa: E402
+from acctscore.live_client import AnthropicWriter, RunStopped, make_client, scrub  # noqa: E402
+from acctscore.pipeline import make_proposal  # noqa: E402
+from acctscore.rubric import load_rubric  # noqa: E402
 
 KEY_VAR = "ANTHROPIC_API_KEY"
 NO_KEY = "ANTHROPIC_API_KEY is not set, nothing was run"
@@ -203,7 +203,7 @@ def main(argv=None, env=None, out=print, client_factory=make_client, sleep=None,
         header += [f"- {x['check']}: {x['detail']}" for x in prop["checks"]["failures"]]
         texts[f"{len(rows):02d}_{item['account_id']}"] = "\n".join(header) + "\n\n---\n" + brief_as_text(prop["brief"])
 
-    today = (now or datetime.datetime.now(datetime.timezone.utc)).date().isoformat()
+    today = (now or datetime.datetime.now(datetime.UTC)).date().isoformat()
     failed_run = write_results(args.results_dir, rows, texts, writer.calls, live_cfg["model"], today, completed, stop_reason, len(spec), key)
     say(f"Results written to {args.results_dir}. Run {'FAILED a criterion' if failed_run else 'met no failure criterion'}. This says nothing about brief quality.")
     return 1 if failed_run else 0

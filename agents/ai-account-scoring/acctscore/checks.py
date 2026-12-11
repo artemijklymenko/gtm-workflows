@@ -9,6 +9,7 @@ approval step is the control.
 run_checks never raises: a bad or hostile output becomes a list of failures.
 """
 import re
+
 from .model_interface import facts_block
 
 REQUIRED = ["headline", "summary", "questions_for_first_call", "signal_to_consider", "missing_facts"]

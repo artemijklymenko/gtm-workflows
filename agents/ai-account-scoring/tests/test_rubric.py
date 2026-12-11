@@ -1,6 +1,5 @@
-import math
-from acctscore.rubric import derive_points, segment_rates, score_from_points, tier_cutoffs
-from acctscore.features import band_label, size_label, segment_size_cuts
+from acctscore.features import band_label, segment_size_cuts, size_label
+from acctscore.rubric import derive_points, score_from_points, segment_rates, tier_cutoffs
 
 RC = {"min_deals_per_value": 2, "prior_wins": 1.0, "points_scale": 20,
       "max_abs_points": 15, "min_abs_points": 0}

@@ -1,9 +1,7 @@
 """Live run tests. Offline only: a stub stands in for the Anthropic client, so nothing here touches the network
 and nothing here needs the `anthropic` package."""
-import copy
 import importlib.util
 import json
-import re
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,11 +11,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from acctscore import pipeline                                          # noqa: E402
-from acctscore.checks import run_checks                                  # noqa: E402
-from acctscore.config import load_config, REPO_ROOT                                 # noqa: E402
-from acctscore.live_client import AnthropicWriter, AuthStop, CallCapReached, RunStopped, classify, scrub   # noqa: E402
-from acctscore.model_interface import standin_writer                     # noqa: E402
+from acctscore import pipeline  # noqa: E402
+from acctscore.checks import run_checks  # noqa: E402
+from acctscore.config import REPO_ROOT, load_config  # noqa: E402
+from acctscore.live_client import AnthropicWriter, CallCapReached, classify, scrub  # noqa: E402
+from acctscore.model_interface import standin_writer  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("run_live", ROOT / "live" / "run_live.py")
 run_live = importlib.util.module_from_spec(_spec)
@@ -152,7 +150,6 @@ def test_call_cap_is_enforced(tmp_path):
 
 def test_cap_is_a_hard_limit_on_the_writer_itself():
     w = AnthropicWriter(Stub(standin_reply), live_cfg(max_calls=2), sleep=lambda s: None)
-    facts = {"account_id": "A1"}
     from acctscore.model_interface import build_facts
     f = build_facts({"account_id": "A1", "name": "X Co", "segment_id": "S"}, {"account_notes": []}, {"S": "Seg"}, "2026-11-30")
     w(f, CFG), w(f, CFG)
@@ -185,7 +182,6 @@ def test_permission_error_and_other_client_errors_stop_too(tmp_path):
 
 
 def test_transient_error_is_retried_once_and_the_retry_counts_against_the_cap(tmp_path):
-    waits = []
 
     def handler(n, kw):
         if n == 1:

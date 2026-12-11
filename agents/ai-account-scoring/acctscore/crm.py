@@ -12,8 +12,9 @@ history, with the approval recorded by the CRM itself, not by files.
 """
 import json
 from pathlib import Path
+
 from .pipeline import fields_to_write
-from .queue import audit_entries, _path, content_hash, valid_id, QueueError
+from .queue import _path, audit_entries, content_hash, valid_id
 
 
 class NotApproved(Exception):

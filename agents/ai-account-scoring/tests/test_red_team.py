@@ -1,6 +1,7 @@
 """The red team set pins exactly what the automatic checks catch and what they cannot."""
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "eval"))
 from run_red_team import run
 

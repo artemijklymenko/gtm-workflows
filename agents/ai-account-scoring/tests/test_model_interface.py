@@ -1,6 +1,7 @@
 import pytest
+
 from acctscore.config import load_config
-from acctscore.model_interface import build_facts, facts_block, render_prompts, standin_writer, get_writer
+from acctscore.model_interface import build_facts, get_writer, render_prompts, standin_writer
 
 CFG = load_config()
 ACCT = {"account_id": "A1", "name": "Testco Works", "segment_id": "S", "industry": "Courier Services",

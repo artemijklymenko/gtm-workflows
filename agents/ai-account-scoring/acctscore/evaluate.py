@@ -1,5 +1,6 @@
 """Honest evaluation: derive on earlier deals, test on later deals, compare with baselines."""
 import random
+
 from .features import account_labels, segment_size_cuts
 from .rubric import build_rubric, score_from_points, segment_rates, tier_cutoffs
 
