@@ -604,14 +604,16 @@ def plant_duplicates(g):
             dom = slug(o["name"]) + f"-{CC[ctry]}.example"
             clone(orig, nm, dom, r.choice(CITIES[ctry]), ctry, g.phone(ctry), "lookalike_different_company", when, True, False, is_dup=False,
                   hard="two different companies with the same name in different countries")
-    # do-not-contact on one side of three duplicate pairs
-    true_pairs = [p for p in pairs if p["is_duplicate"] == "true" and not p["kind"].startswith("little")]
-    for p in r.sample(true_pairs, 3):
+    # do-not-contact on one side of four duplicate pairs that are meant to reach a merge plan and be confirmed
+    cand = [p for p in pairs if p["is_duplicate"] == "true" and p["kind"] in ("suffix", "spacing") and p["object"] == "account"
+            and p["arrives"] == g.iso(g.start) and g.accounts[p["id_a"]]["domain"]]
+    forced = r.sample(cand, 4)
+    for p in forced:
+        g.accounts[p["id_b"]]["domain"] = g.accounts[p["id_a"]]["domain"]
         side = p["id_a"] if r.random() < 0.5 else p["id_b"]
-        if g.arrive.get(("account", side), g.export) > g.export:
-            side = p["id_a"]
         g.accounts[side]["do_not_contact"] = "true"
         p["hard_case"] = (p["hard_case"] + "; " if p["hard_case"] else "") + f"do-not-contact set on {side}"
+    forced_keys = {(p["id_a"], p["id_b"]) for p in forced}
     # natural lookalikes in the shared data (key only)
     names = [(a, g.accounts[a]["name"].casefold()) for a in sorted(g.accounts) if int(a[1:]) <= 600]
     for i in range(len(names)):
@@ -643,7 +645,7 @@ def plant_duplicates(g):
     g.pairs = pairs
     # scripted admin: confirms most true pairs, rejects the lookalikes, silent on the rest
     for p in pairs:
-        if p["is_duplicate"] == "true" and r.random() < g.cfg["admin_confirm_share"]:
+        if p["is_duplicate"] == "true" and ((p["id_a"], p["id_b"]) in forced_keys or r.random() < g.cfg["admin_confirm_share"]):
             g.decisions.append({"object": p["object"], "id_a": p["id_a"], "id_b": p["id_b"], "decision": "confirmed", "lag_days": r.randint(1, 6)})
         elif p["kind"] == "lookalike_different_company":
             g.decisions.append({"object": p["object"], "id_a": p["id_a"], "id_b": p["id_b"], "decision": "rejected", "lag_days": r.randint(1, 4)})
