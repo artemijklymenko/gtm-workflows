@@ -13,3 +13,4 @@
 - 2026-12-11: Seed moved into config.yaml, window and as-of date enforced on each webinar, unused outcome keys removed.
 - 2026-12-11: A best guess is shown in the review queue only from the queue floor, timing and enrichment reports, run.py handles an unusable webinar list.
 - 2026-12-11: README, design amendments, build.yaml, documentation tests and an independent routing and score check.
+- 2026-12-11: Review fixes: vendor-name lists removed from tests, faster test suite, disclosure of the raised meeting chances, clock-hour timing view, unknown group and restated classification figure in the reports, two added tests.

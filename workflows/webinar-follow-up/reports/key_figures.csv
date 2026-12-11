@@ -20,6 +20,8 @@ classified_right,695
 unknown,180
 target_tasks,177
 target_tasks_within,134
+target_tasks_within_clock_hours,115
+target_tasks_within_but_queued_in_last_hour,40
 median_working_hours,0.49
 simulated_meetings,66
 base_rate_percent,7.5

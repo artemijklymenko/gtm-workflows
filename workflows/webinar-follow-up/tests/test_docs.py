@@ -31,7 +31,9 @@ def test_readme_follows_the_pattern_in_order():
                      "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
     assert README.startswith("# ")
     assert 120 <= len(README.rstrip("\n").split("\n")) <= 160
-    assert section(README, "What broke while building it").strip() == "Filled in after the independent review."
+    broke = section(README, "What broke while building it")
+    assert "Filled in after" not in broke
+    assert 3 <= len([l for l in broke.split("\n") if l.startswith("- ")]) <= 6
 
 
 def test_opening_paragraph_is_short_and_names_no_tool():

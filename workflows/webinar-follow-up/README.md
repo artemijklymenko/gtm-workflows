@@ -48,11 +48,11 @@ healthcare-compliance,healthcare-compliance|timo.s@quillgateclinics.example,ae_t
 All results are on synthetic data for an invented company. Three webinars, files in `inputs/`, answer key in `answer/`.
 
 - **Clean-up.** 960 rows came in. 15 were rejected with a reason, 21 were internal staff and the rest merged to 875 people. 434 attended.
-- **Matching.** 384 people were attached to an account and 382 were right (99.5%). Name-only matches were 26 right of 28 (92.9%). The two wrong ones typed a look-alike company on an unknown domain. 156 people went to the review queue, and 10 of them really sit on an open deal.
-- **Classification.** 695 people got a category and all 695 were right. 180 stayed unknown and wait for a person. The rules and the generator share definitions, so the 100% mostly shows no coding slip.
+- **Matching.** 344 of the 384 attached people matched on a known email domain, which is a lookup and was always right. The informative figures are the name-only matches, 26 right of 28 (92.9%, a small sample), and the 156 people sent to the review queue (personal address, weak or shared name). 10 of them really sit on an open deal. The review queue showed a best guess for 34 people and was right for 29.
+- **Classification.** 180 of 875 people stayed unknown and wait for a person. 97 of them attended and 94 were engaged. They have no owner, no task and no clock. The other 695 all got the planted category, but the rules and the generator share their definitions, so that 100% checks for coding slips and says nothing about accuracy on real registrants.
 - **Routing.** 191 people reached a named person with a task: 37 AE tasks, 140 SDR tasks and 14 CSM tasks.
-- **Speed.** 134 of 177 AE and SDR tasks (75.7%) were visible within 4 working hours of the event end. The median was 0.49 hours. The 21 tasks created from the late attendance file all missed, and 22 of the 41 tasks pushed to a later day by the SDR cap missed.
-- **Meetings, simulated.** 66 meetings from 875 people (7.5%). High engagement 16.3% (22 of 135), no-shows 2.3% (10 of 441). Tasks queued fast: 26.1% (35 of 134). Queued later: 4.9% (2 of 41), too small to conclude.
+- **Speed.** 134 of 177 AE and SDR tasks (75.7%) were queued within 4 working hours of the event end, counting only office hours. In clock hours it was 115 (65.0%). 40 of the 134 were queued in the last hour of the working day. Nobody acts on a task here, so this measures queueing, not reaction. The 21 tasks created from the late attendance file all missed.
+- **Meetings, simulated.** 66 meetings from 875 people (7.5%). The rates by category and band come from planted settings, and those settings were raised after a first run gave 31 meetings, so they are not findings (see [OUTCOMES](reports/OUTCOMES.md)). The score comparison is in the step to cut.
 
 ![Registered, attended and engaged by category](reports/charts/funnel_by_category.png)
 
@@ -108,7 +108,7 @@ The engagement score. Over all 875 people it ranks simulated meetings at 0.709 a
 - Nothing is connected. The webinar platform, enrichment provider and CRM are files. The contact table is generated.
 - Deal stage, amount and customer status are read as at the event end. The deal owner and account owner are current-state fields with no history.
 - The clock stops overnight, so a task moved to the next morning costs about half an hour of working time.
-- Classification accuracy mostly confirms that the rules match the planted definitions.
+- The review queue has no owner or clock, so 180 unknown people, 94 of them engaged attendees, wait for a person.
 
 ## Decisions a team would need to make
 
@@ -120,8 +120,15 @@ The engagement score. Over all 875 people it ranks simulated meetings at 0.709 a
 6. What an open escalation blocks. Here it blocks sales and nurture and leaves the CSM note.
 7. How long a recent touch by the same team suppresses a task (5 days here).
 8. The speed target (4 working hours) and when the late attendance file should land.
-9. Whether unknown registrants are held or nurtured while a person decides. Here they are held.
+9. Who owns the review queue and how fast it must be cleared. Here nobody does, and unknown registrants get no nurture track while they wait.
 
 ## What broke while building it
 
-Filled in after the independent review.
+A separate review ran the build, broke it on purpose and read every figure against its file.
+
+- The meeting chances in the generator had been raised after a first run gave 31 meetings, and nothing on the outcomes page or in the README said so. Both now say it, and the page states that the rates by category and band are planted settings, not findings.
+- The 4-hour timing figure counted only office hours. 40 of the 134 tasks that met it were queued in the last hour of the working day, and in clock hours 115 of 177 (65.0%) met it. Both views are now in `reports/TIMING.md` and the README.
+- The 695 of 695 classification figure was presented as a result. It restates the generator's definitions, so the README and `reports/VALIDATION.md` now lead with the 180 unknown people (94 of them engaged) who have no owner and no clock.
+- Faults put into the code on purpose (suppression, escalation, name-match gap, freeze of queued tasks) were caught by unit tests, but suppression had no test on the full run and the name-match gap had none at all. Both tests were added.
+- The suite took about 95 seconds on a busy machine. One session run on isolated inputs now serves most tests, and name matching indexes each account once. About 22 seconds of CPU, same assertions.
+- A doc test held a list of real vendor names, spelled backwards. The list and the test were removed.

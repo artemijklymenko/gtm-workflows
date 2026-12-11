@@ -171,3 +171,44 @@ def test_a_second_complete_run_reproduces_every_text_file(tmp_path):
                 assert q.exists(), q
                 assert q.read_bytes() == p.read_bytes(), p
         assert sorted(x.name for x in (tmp_path / folder).rglob("*") if x.is_file() and x.suffix != ".png") == sorted(x.name for x in (BUILD_DIR / folder).rglob("*") if x.is_file() and x.suffix != ".png")
+
+
+def test_outcomes_page_discloses_the_raised_meeting_chances_and_that_the_rates_are_planted():
+    text = (BUILD_DIR / "reports" / "OUTCOMES.md").read_text(encoding="utf-8")
+    assert "## How the meeting rates were set" in text
+    assert "raised after the first run produced 31 meetings from 875 people" in text
+    assert "not independent of what this page shows" in text
+    assert "Nothing on this page is a finding" in text
+    cfg_text = (BUILD_DIR / "generator_config.yaml").read_text(encoding="utf-8")
+    assert "were not used to set them" not in cfg_text
+    assert "were not used" not in (BUILD_DIR / "DESIGN.md").read_text(encoding="utf-8").split("## Amendments")[1]
+
+
+def test_timing_page_gives_clock_hours_and_the_tasks_queued_in_the_last_hour(result, cfg):
+    from webinarflow.analysis import timing_summary
+    rows = pipeline_timing_rows(result)
+    T = timing_summary(rows, float(cfg["clock"]["target_working_hours"]), "16:30")
+    grp = [r for r in rows if r["target_group"] == "yes"]
+    assert T["clock_within"] == sum(1 for r in grp if float(r["clock_hours"]) <= 4)
+    assert T["clock_within"] < T["within"]            # the clock stops overnight, so the working-hours count is the kinder one
+    assert T["last_hour_within"] == sum(1 for r in grp if r["within_target"] == "yes" and r["queued_at"][11:16] >= "16:30") > 0
+    text = (BUILD_DIR / "reports" / "TIMING.md").read_text(encoding="utf-8")
+    assert f"{T['clock_within']} of {T['n']} tasks" in text and f"{T['last_hour_within']} of the {T['within']} tasks that met the target" in text
+    k = kf()
+    assert int(k["target_tasks_within_clock_hours"]) == T["clock_within"] and int(k["target_tasks_within_but_queued_in_last_hour"]) == T["last_hour_within"]
+
+
+def pipeline_timing_rows(result):
+    from webinarflow.pipeline import timing_rows
+    return timing_rows(result["ctx"], result["store"], result["webinars"])
+
+
+def test_validation_page_says_the_classification_figure_restates_the_generator_and_counts_the_unknown_people():
+    text = (BUILD_DIR / "reports" / "VALIDATION.md").read_text(encoding="utf-8")
+    assert "use the same definitions" in text and "not a measure of accuracy on real registrants" in text
+    regs = read_csv(BUILD_DIR / "out" / "registrants.csv")
+    unk = [r for r in regs if r["category"] == "unknown"]
+    att = [r for r in unk if r["attended"] == "yes"]
+    assert f"{len(unk)} of {len(regs)} people stayed unknown" in text
+    assert f"{len(att)} of them attended" in text
+    assert "no owner, no task and no clock" in text

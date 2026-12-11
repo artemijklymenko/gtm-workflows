@@ -94,6 +94,10 @@ def outcomes_report(R):
         return f"no clear difference from {other} (difference {pt:+.3f}, interval {lo:+.3f} to {hi:+.3f} includes zero)"
     L = ["# Outcomes: simulated meetings", "",
          f"{SYN} The meetings are simulated. The generator gave each person a hidden interest and a hidden chance of a meeting. It raised that chance a little for engaged attendees whose follow-up was queued fast and quoted something they said. The backtest below can only find what was planted, and it cannot say anything about real events.", "",
+         "## How the meeting rates were set", "",
+         "- The rates in the tables below follow from settings in the generator, not from observation. Each category has a planted base chance, people with no fit were given none, and no-shows were given a quarter of an attendee's chance. The table by category and the table by band therefore mostly read those settings back.",
+         "- The base chances were raised after the first run produced 31 meetings from 875 people, which was too few for any cell. The reason was sample size. The ranking results of that first run were visible when the settings were changed, so the settings are not independent of what this page shows.",
+         "- Nothing on this page is a finding about webinar follow-up. The page shows that the report and the interval arithmetic work, and which way the score comparison came out on this generated data.", "",
          "## Meetings against the base rate", "",
          f"Base rate: {A['base']['meetings']} simulated meetings from {A['base']['n']} people ({p1(A['base']['rate'])}, 95% interval {ci(A['base'])}). A cell with fewer than {mc} people is marked too small.", ""]
     rows = [[CAT_LABEL.get(r["label"], r["label"]), r["n"], r["meetings"], p1(r["rate"]), ci(r), "too small" if r["too_small"] else ""] for r in A["by_category"]]
@@ -157,8 +161,13 @@ def validation_report(R):
           f"- Lookups made: {en['lookups']}, one for each business-domain registrant with no account. Lookups avoided because the account was already known: {en['avoided']}.",
           f"- A build that looked up every business-domain registrant would make {en['lookups'] + en['avoided']} lookups. Not enriching known accounts avoids {pct(en['avoided'], en['lookups'] + en['avoided'])} of them.",
           f"- {gaps} registrants stayed unknown because the stand-in table had no row, or no industry, or no employee count. They are in the review queue with the gap named.", ""]
+    unk = [rec for b in R["result"]["webinars"].values() for rec in b["recs"] if rec["cls"]["category"] == "unknown"]
+    unk_att = [rec for rec in unk if rec["reg"]["attended"]]
+    unk_eng = [rec for rec in unk_att if rec["eng"]["band"] in ("high", "medium")]
+    unk_q = [rec for rec in unk_att if rec["reg"]["question"]]
     L += ["## Classification", "",
-          f"- {ca['classified']} people got a category and {ca['unknown']} stayed unknown. Of those with a category, {ca['right']} were right ({pct(ca['right'], ca['classified'])}).",
+          f"- {ca['unknown']} of {m['registrants']} people stayed unknown and wait for a person. {len(unk_att)} of them attended, {len(unk_eng)} were engaged (score 35 or more) and {len(unk_q)} asked a question. The review queue has no owner, no task and no clock in this build, so none of them gets a follow-up until a person works the queue.",
+          f"- {ca['classified']} people got a category and {ca['right']} of them were right ({pct(ca['right'], ca['classified'])}). The rules and the generator use the same definitions (open deal, customer, target, size band, competitor code, student keyword), so this figure checks for coding slips. It is not a measure of accuracy on real registrants.",
           f"- Competitors: {V['competitor'].get('competitors_found', 0)} of {V['competitor'].get('competitors', 0)} found. False competitor flags: {V['competitor'].get('false_competitor', 0)}.",
           f"- Question topic by keyword: {V['topic'].get('topic_right', 0)} of {V['topic'].get('with_question', 0)} right.", "", "Real category (rows) against the category assigned (columns):", ""]
     cols = CATS
@@ -189,7 +198,7 @@ def key_figures(R):
             ("enrichment_lookups_made", R["enrichment"]["lookups"]), ("enrichment_lookups_avoided", R["enrichment"]["avoided"]),
             ("matched", m["matched"]), ("matched_right", m["matched_right"]), ("matched_name_only", m.get("matched_name", 0)), ("matched_name_only_right", m.get("matched_name_right", 0)),
             ("queued_for_review", m["queued"]), ("classified", ca["classified"]), ("classified_right", ca["right"]), ("unknown", ca["unknown"]),
-            ("target_tasks", T["n"]), ("target_tasks_within", T["within"]), ("median_working_hours", f"{T['median_wh']:.2f}"),
+            ("target_tasks", T["n"]), ("target_tasks_within", T["within"]), ("target_tasks_within_clock_hours", T["clock_within"]), ("target_tasks_within_but_queued_in_last_hour", T["last_hour_within"]), ("median_working_hours", f"{T['median_wh']:.2f}"),
             ("simulated_meetings", A["base"]["meetings"]), ("base_rate_percent", f"{100 * A['base']['rate']:.1f}"),
             ("auc_score_all", f"{A['auc_all']['auc_score']:.3f}"), ("auc_attended_all", f"{A['auc_all']['auc_attended']:.3f}"),
             ("fast_n", e["fast"]["n"]), ("fast_meetings", e["fast"]["meetings"]), ("slow_n", e["slow"]["n"]), ("slow_meetings", e["slow"]["meetings"])]
@@ -232,7 +241,11 @@ def timing_report(R):
         trs.append([wid, len(g), len(ok), pct(len(ok), len(g)), f"{med:.2f}", f"{max(wh):.2f}" if wh else "0.00"])
     trs.append(["all three", T["n"], T["within"], pct(T["within"], T["n"]), f"{T['median_wh']:.2f}", f"{T['max_wh']:.2f}"])
     L.append(table(["Webinar", "AE and SDR tasks", "Within target", "Share", "Median working hours", "Slowest working hours"], trs))
-    L += ["", "## By task type", ""]
+    L += ["", "## Two plainer views of the same tasks", "",
+          f"- In clock hours, with no pause overnight, {T['clock_within']} of {T['n']} tasks ({pct(T['clock_within'], T['n'])}) were queued within {cfg['clock']['target_working_hours']} hours of the event end. The working-hours count above is higher because the clock stops overnight.",
+          f"- {T['last_hour_within']} of the {T['within']} tasks that met the target were queued after {T['last_hour_from']}, in the last hour of the working day. Their owner had at most an hour of the working day left to act on them. An event that ends near the close of the working day has all its first-run tasks queued in that last hour. They count as fast although they would be seen the next morning.",
+          "- Visible means queued where the owner can see it. It does not mean read or acted on. Nobody acts on a task in this build.", ""]
+    L += ["## By task type", ""]
     L.append(table(["Task type", "Tasks", "Within target", "Share"], [[k, v["n"], v["within"], pct(v["within"], v["n"])] for k, v in T["by_kind"].items()]))
     late_keys = {l["key"] for l in R["result"]["store"].log if l["run_id"].endswith("2_late") and l["action"] == "created"}
     late = [r for r in rows if r["target_group"] == "yes" and f"{r['person_key']}|{r['team']}" in late_keys]

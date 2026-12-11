@@ -2,6 +2,12 @@
 
 All data here is synthetic and the company is invented. Nothing here is a real-world result. The meetings are simulated. The generator gave each person a hidden interest and a hidden chance of a meeting. It raised that chance a little for engaged attendees whose follow-up was queued fast and quoted something they said. The backtest below can only find what was planted, and it cannot say anything about real events.
 
+## How the meeting rates were set
+
+- The rates in the tables below follow from settings in the generator, not from observation. Each category has a planted base chance, people with no fit were given none, and no-shows were given a quarter of an attendee's chance. The table by category and the table by band therefore mostly read those settings back.
+- The base chances were raised after the first run produced 31 meetings from 875 people, which was too few for any cell. The reason was sample size. The ranking results of that first run were visible when the settings were changed, so the settings are not independent of what this page shows.
+- Nothing on this page is a finding about webinar follow-up. The page shows that the report and the interval arithmetic work, and which way the score comparison came out on this generated data.
+
 ## Meetings against the base rate
 
 Base rate: 66 simulated meetings from 875 people (7.5%, 95% interval 6.0% to 9.5%). A cell with fewer than 30 people is marked too small.

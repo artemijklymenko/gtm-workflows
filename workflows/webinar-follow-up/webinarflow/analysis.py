@@ -79,16 +79,19 @@ def event_metrics(wid, result):
     return m
 
 
-def timing_summary(rows):
+def timing_summary(rows, target_hours=4.0, last_hour_from="16:30"):
+    """Besides the working-hours count, two plainer views: clock hours from the event end to the queue time, and tasks that count as fast although they were queued in the last hour of the working day."""
     grp = [r for r in rows if r["target_group"] == "yes"]
     ok = [r for r in grp if r["within_target"] == "yes"]
+    clock_ok = [r for r in grp if float(r["clock_hours"]) <= target_hours]
+    last_hour = [r for r in ok if r["queued_at"][11:16] >= last_hour_from]
     wh = [float(r["working_hours"]) for r in grp]
     by_kind = {}
     for k in ("ae_task", "sdr_task"):
         g = [r for r in grp if r["kind"] == k]
         by_kind[k] = {"n": len(g), "within": sum(1 for r in g if r["within_target"] == "yes")}
     nur = [r for r in rows if r["kind"].startswith("nurture")]
-    return {"n": len(grp), "within": len(ok), "median_wh": statistics.median(wh) if wh else 0.0, "max_wh": max(wh) if wh else 0.0, "by_kind": by_kind, "n_nurture": len(nur)}
+    return {"n": len(grp), "within": len(ok), "median_wh": statistics.median(wh) if wh else 0.0, "max_wh": max(wh) if wh else 0.0, "clock_within": len(clock_ok), "last_hour_within": len(last_hour), "last_hour_from": last_hour_from, "by_kind": by_kind, "n_nurture": len(nur)}
 
 
 def counterfactual(result, cfg, inputs_dir=None, only=None):
@@ -113,7 +116,9 @@ def build_all(result, answer_dir, cfg, with_counterfactual=True, inputs_dir=None
     R = {"cfg": cfg, "result": result}
     R["validation"] = validation.validate(result, answer_dir)
     R["timing_rows"] = timing_rows(result["ctx"], result["store"], result["webinars"])
-    R["timing"] = timing_summary(R["timing_rows"])
+    cl = cfg["clock"]
+    wend = int(cl["work_end"][:2]) * 60 + int(cl["work_end"][3:]) - 60
+    R["timing"] = timing_summary(R["timing_rows"], float(cl["target_working_hours"]), f"{wend // 60:02d}:{wend % 60:02d}")
     R["events"] = {wid: event_metrics(wid, result) for wid in result["webinars"]}
     R["sim_rows"] = outcomes.simulate(result, answer_dir, gcfg, cfg)
     R["outcomes"] = outcomes.analyse(R["sim_rows"], cfg)

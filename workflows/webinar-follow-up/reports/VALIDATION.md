@@ -32,7 +32,8 @@ Wrong attachments:
 
 ## Classification
 
-- 695 people got a category and 180 stayed unknown. Of those with a category, 695 were right (100.0%).
+- 180 of 875 people stayed unknown and wait for a person. 97 of them attended, 94 were engaged (score 35 or more) and 20 asked a question. The review queue has no owner, no task and no clock in this build, so none of them gets a follow-up until a person works the queue.
+- 695 people got a category and 695 of them were right (100.0%). The rules and the generator use the same definitions (open deal, customer, target, size band, competitor code, student keyword), so this figure checks for coding slips. It is not a measure of accuracy on real registrants.
 - Competitors: 39 of 43 found. False competitor flags: 0.
 - Question topic by keyword: 91 of 103 right.
 

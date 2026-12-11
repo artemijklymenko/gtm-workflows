@@ -4,7 +4,7 @@ group: workflows
 theme: Leads and pipeline
 question: "Who should follow up with each webinar registrant, how fast, and did it matter?"
 summary: "Matches webinar registrants to accounts, classifies and scores them, and queues the right follow-up for the right person on the day of the event."
-headline_result: "134 of 177 AE and SDR tasks (75.7%) were visible within 4 working hours of the event end, and 191 of 875 registrants reached a named person with a task."
+headline_result: "134 of 177 AE and SDR tasks (75.7%) were queued within 4 working hours of the event end (115 in clock hours or 65.0%) and 191 of 875 registrants reached a named person with a task."
 teams: [Marketing, Sales, Customer Success]
 systems: [Webinar platform, CRM, Enrichment provider]
 run: python workflows/webinar-follow-up/run.py

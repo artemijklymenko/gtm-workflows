@@ -11,6 +11,12 @@ Design target: AE and SDR tasks visible within 4 working hours of the event end.
 | product-launch | 55 | 49 | 89.1% | 0.49 | 5.66 |
 | all three | 177 | 134 | 75.7% | 0.49 | 23.50 |
 
+## Two plainer views of the same tasks
+
+- In clock hours, with no pause overnight, 115 of 177 tasks (65.0%) were queued within 4 hours of the event end. The working-hours count above is higher because the clock stops overnight.
+- 40 of the 134 tasks that met the target were queued after 16:30, in the last hour of the working day. Their owner had at most an hour of the working day left to act on them. An event that ends near the close of the working day has all its first-run tasks queued in that last hour. They count as fast although they would be seen the next morning.
+- Visible means queued where the owner can see it. It does not mean read or acted on. Nobody acts on a task in this build.
+
 ## By task type
 
 | Task type | Tasks | Within target | Share |
