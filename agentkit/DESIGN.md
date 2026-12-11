@@ -24,10 +24,10 @@ flowchart LR
   F -->|needs approval| G[Person approves, edits or rejects]
   G -->|approved| H
   G -->|rejected| Z[Stop]
-  H --> I[Audit log, hash chain]
-  E --> I
-  G --> I
-  I --> J[Eval harness and scorecard]
+  H --> L[Audit log, hash chain]
+  E --> L
+  G --> L
+  L --> J[Eval harness and scorecard]
 ```
 
 ## Inputs and outputs
@@ -36,7 +36,7 @@ Inputs: schemas (plain dicts), prompts, a handlers map for the baseline, a recor
 
 Outputs: `ModelResult` objects, proposal files (one JSON per proposal), an append-only audit log (JSONL), scorecards (markdown and JSON), live run files under `<build>/live/results/`.
 
-Modules: `schema`, `model`, `guard`, `approval`, `audit`, `evals`, `manifest`, `live`, `clock`, `paths`. Each does one job and reads in about two minutes. Only `pyyaml` is needed at run time. The `anthropic` package is imported lazily, only inside `LiveClient`, and only a live run needs it.
+Modules: `schema`, `model`, `guard`, `approval`, `audit`, `evals`, `manifest`, `live`, `clock`, `paths`. Each does one job and reads in about two minutes. Only `pyyaml` is needed at run time. The provider's SDK is imported lazily, only inside `LiveClient`, and only a live run needs it.
 
 ## Rules and defaults
 
@@ -50,7 +50,7 @@ Modules: `schema`, `model`, `guard`, `approval`, `audit`, `evals`, `manifest`, `
 | Auth error | stop the run at once | Retrying a bad key cannot work and may lock the key. |
 | Invalid output | one retry with the validation error appended, then a typed failure (`data` is `None`, `failure` is set) | The caller sends it to a person. The kit never guesses a value. |
 | Key handling | never stored in a file, log or exception text. Key-shaped text is scrubbed everywhere | A recording is committed to the repo. |
-| Model id | in config only, default `claude-sonnet-5-5` in the live config file | A model change must be a config change that shows in review. |
+| Model id | in each build's live config file only, never in code | A model change must be a config change that shows in review. |
 | Self approval | refused | The person who proposes must not be the person who approves. |
 | Proposal expiry | 7 days against the clock | An old approval is stale. The facts it relied on have moved. |
 | Fingerprint | sha256 of action, target, payload. Checked again at execute | A file edited after approval is refused. |
@@ -93,7 +93,7 @@ Choices made without anyone to ask (the brief left them open):
 18. `run_live` does nothing without `run: true`, and nothing without the key. It writes no file in those cases.
 19. The minimal example runs end to end and its output is identical on a second run.
 20. The README usage example runs as a test.
-21. No test makes a network call, and no module imports `anthropic` at import time.
+21. No test makes a network call, and no module imports the provider's SDK at import time.
 
 ## When an input is missing, late, duplicated or malformed
 
