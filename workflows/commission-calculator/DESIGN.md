@@ -81,8 +81,8 @@ All numbers live in `plan.yaml` (plan rules, by version) or `config.yaml` (every
 | When a deal counts | The month and quarter of `close_date` | A deal closed on the last day of a quarter belongs to that quarter. |
 | Plan version | The version in force on the deal's `close_date` | A deal created before a plan change and closed after it is paid under the new plan. A rule that depended on the creation date would pay on a plan nobody can remember. |
 | Short term | Terms under 12 months count at 50 percent | A month-to-month deal is not a year of revenue. |
-| AE rate | 8 percent of credit in v1, 9 percent from 2026-07-01 | The planted mid-year plan change. |
-| Marginal tiers | The slice of a deal below 50 percent of quarterly quota pays half the base rate. 50 to 100 percent pays the base rate. 100 to 125 pays 1.5 times. Above 125 pays 2 times | Marginal means one deal can straddle two tiers and each slice is its own line. A cliff would let one euro move a rep's pay by thousands. |
+| AE rate | 7 percent of credit in v1, 8 percent from 2026-07-01 | The planted mid-year plan change. |
+| Marginal tiers | The slice of a deal below 50 percent of quarterly quota pays half the base rate. 50 to 100 percent pays the base rate. 100 to 125 pays 1.25 times. Above 125 pays 1.5 times | Marginal means one deal can straddle two tiers and each slice is its own line. A cliff would let one euro move a rep's pay by thousands. |
 | Quarterly quota | Annual quota times the quarter weight (25 percent each by default) | Seasonality is a config list. |
 | Expansion deals | Flat 5 percent, no tiers. They still count toward attainment | They are cheaper to win. Counting them keeps attainment equal to bookings over quota. |
 | Multi-year bonus | 1.5 percent of credit per contract year beyond the first | A 36-month deal pays 3 percent. Not tied to attainment. |
@@ -149,3 +149,7 @@ Each becomes a test.
 - Overlay credit, split between two AEs, and mid-quarter quota changes: they need a rule from the business, not a default.
 - Restating attainment after a correction: an append-only ledger is easier to audit, and the cost is stated in the README.
 - Any real payroll integration. `payroll_export.csv` is a file.
+
+## Amendments
+
+- 2026-12-11: AE base rate set to 7 percent (8 percent from 2026-07-01) and the accelerator multipliers to 1.25 and 1.5. A first trial run on the data cost about 10.7 percent of bookings with accelerators larger than the base commission. The plan is an invented example, so the numbers were lowered before any code was committed.

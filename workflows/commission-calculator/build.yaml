@@ -1,0 +1,11 @@
+name: commission-calculator
+title: Commission calculator
+group: workflows
+theme: Planning and pay
+question: "What is each rep owed this month, and can they check it themselves?"
+summary: "Turns a written compensation plan into config, calculates monthly statements from closed deals, locks closed months, and gives finance payroll and accrual files that agree to the cent."
+headline_result: "PLACEHOLDER"
+run: python workflows/commission-calculator/run.py
+test: python -m pytest workflows/commission-calculator -q
+teams: [Sales, Finance]
+systems: [CRM, Payroll export]

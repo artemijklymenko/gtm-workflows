@@ -1,0 +1,60 @@
+# The compensation plan, as config. Invented example for Nethbrook. Not advice on how to pay a sales team.
+# Rates are written as strings so that they are read as exact decimals.
+# A version applies to a deal from its effective_from date, judged on the deal's close date.
+# PLAN.md states the same plan in plain words.
+
+quarter_weights: ["0.25", "0.25", "0.25", "0.25"]   # share of annual quota in Q1 to Q4
+
+versions:
+  - id: v1
+    effective_from: 2025-01-01
+    ae:
+      base_rate: "0.07"
+      low_below: "0.5"            # attainment below this: low multiplier
+      accel_above: "1.0"          # attainment above this: accelerator multiplier
+      super_above: "1.25"         # attainment above this: higher accelerator multiplier
+      low_multiplier: "0.5"
+      accel_multiplier: "1.25"
+      super_multiplier: "1.5"
+      expansion_rate: "0.05"      # flat, no tiers
+      multiyear_bonus_per_extra_year: "0.015"
+      short_term_months: 12       # terms below this count at the factor below
+      short_term_factor: "0.5"
+      large_deal_review_eur: "250000"
+      ramp_months: 3
+      ramp_guarantee_eur: "3000"
+    sdr:
+      qualified_fixed_eur: "150"
+      credit_share: "0.15"        # of the deal credit, when an SDR sourced it
+      sourced_rate: "0.06"        # on the SDR's credit share
+    manager:
+      team_rate: "0.01"
+    clawback:
+      months: 6
+      pct: "1.0"
+  - id: v2
+    effective_from: 2026-07-01    # the planted mid-year change: higher AE base rate, higher Qualified payment
+    ae:
+      base_rate: "0.08"
+      low_below: "0.5"
+      accel_above: "1.0"
+      super_above: "1.25"
+      low_multiplier: "0.5"
+      accel_multiplier: "1.25"
+      super_multiplier: "1.5"
+      expansion_rate: "0.05"
+      multiyear_bonus_per_extra_year: "0.015"
+      short_term_months: 12
+      short_term_factor: "0.5"
+      large_deal_review_eur: "250000"
+      ramp_months: 3
+      ramp_guarantee_eur: "3000"
+    sdr:
+      qualified_fixed_eur: "175"
+      credit_share: "0.15"
+      sourced_rate: "0.06"
+    manager:
+      team_rate: "0.01"
+    clawback:
+      months: 6
+      pct: "1.0"
