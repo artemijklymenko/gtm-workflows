@@ -17,10 +17,20 @@ def cfg():
 
 
 @pytest.fixture(scope="session")
-def result(cfg):
-    """One full run over the committed inputs. Nothing is written to the build folder."""
+def isolated_inputs(tmp_path_factory):
+    """A copy of the committed inputs and nothing else: no answer folder and no generator config anywhere near."""
+    import shutil
+    root = tmp_path_factory.mktemp("isolated")
+    shutil.copytree(HERE / "inputs", root / "inputs")
+    assert not (root / "answer").exists()
+    return root / "inputs"
+
+
+@pytest.fixture(scope="session")
+def result(cfg, isolated_inputs):
+    """One full run, made once for the whole session, over a copy of the committed inputs. Nothing is written to the build folder."""
     from webinarflow.pipeline import run_all
-    return run_all(cfg)
+    return run_all(cfg, isolated_inputs)
 
 
 @pytest.fixture(scope="session")

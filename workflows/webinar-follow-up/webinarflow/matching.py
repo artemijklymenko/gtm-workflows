@@ -26,6 +26,8 @@ class Matcher:
             self.domains.setdefault(r["domain"], []).append(r["account_id"])
         self.contacts = {r["email"]: r for r in read_csv(inputs_dir / "crm_contacts.csv")}
         self.norm_accounts = {a: norm_name(crm.accounts[a]["name"], cfg) for a in sorted(crm.accounts)}
+        # one matcher per account with the account name fixed as the second sequence: the typed name is swapped in, so the account side is indexed once
+        self._sm = {a: difflib.SequenceMatcher(None, "", n) for a, n in self.norm_accounts.items()}
         self._cache = {}
 
     def scores(self, typed, candidates=None):
@@ -38,8 +40,8 @@ class Matcher:
             return self._cache[key]
         out = []
         for a in (candidates or sorted(self.norm_accounts)):
-            n = self.norm_accounts[a]
-            sm = difflib.SequenceMatcher(None, t, n)
+            sm = self._sm[a]
+            sm.set_seq1(t)
             if not candidates and (sm.real_quick_ratio() < 0.5 or sm.quick_ratio() < 0.5):
                 continue
             out.append((round(sm.ratio(), 4), a))

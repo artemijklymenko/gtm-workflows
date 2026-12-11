@@ -295,15 +295,13 @@ def test_a_webinar_outside_the_window_or_after_the_as_of_date_is_skipped_with_a_
     assert r["failed"] == [rows[0]["webinar_id"]] and any("outside the window" in m for _, m in r["messages"])
 
 
-def test_moving_the_answer_folder_away_changes_no_output_byte(cfg, tmp_path):
-    from webinarflow.writers import write_all
-    d = copy_inputs(tmp_path)               # inputs only: no answer folder anywhere near
-    assert not (tmp_path / "answer").exists()
-    r = run_all(cfg, d)
-    out = tmp_path / "out"
-    write_all(r, out)
-    for p in sorted((BUILD_DIR / "out").glob("*.csv")):
-        assert (out / p.name).read_bytes() == p.read_bytes(), p.name
+def test_moving_the_answer_folder_away_changes_no_output_byte(written, isolated_inputs):
+    """The session run reads a copy of the inputs with no answer folder anywhere near. Its written files must equal the committed ones byte for byte."""
+    assert not (isolated_inputs.parent / "answer").exists() and not any("answer" in str(p) for p in isolated_inputs.parent.rglob("*"))
+    committed = sorted((BUILD_DIR / "out").glob("*.csv"))
+    assert committed
+    for p in committed:
+        assert (written / p.name).read_bytes() == p.read_bytes(), p.name
 
 
 def test_run_py_turns_an_unusable_webinar_list_into_a_message_and_exit_code_2(monkeypatch, tmp_path, capsys):
