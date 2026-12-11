@@ -59,7 +59,7 @@ One step, `extract_update`. It gets the fenced note and the current deal record.
 | Relative dates | Resolved against the meeting date, never the run date. "Next Thursday" is the first Thursday after the meeting | The note was written about that week. The convention is a config choice |
 | Month only ("in February") | Last day of that month, always marked implied | A month is not a date. The rep fixes the day on the card |
 | Quote must be grounded | Quote must appear in the note after whitespace and case normalisation. Otherwise dropped and counted | A change nobody can trace to the note is a guess |
-| Hypotheticals | "If we went to 500 seats" and any conditional sentence give no change to seats, amount or close date | A what-if is not a commitment |
+| Hypotheticals | "If it went to 500 seats" and any conditional sentence give no change to seats, amount or close date | A what-if is not a commitment |
 | Date range | After the meeting date. At most 730 days out for a close date, 180 for a next step | Typos and years in the wrong place |
 | Number range | Seats 1 to 5,000. Amount EUR 1,000 to 5,000,000 a year | Same |
 | Must differ | A change equal to the current record is dropped | No empty approvals for the rep |
@@ -71,7 +71,7 @@ One step, `extract_update`. It gets the fenced note and the current deal record.
 | Close date leaves the current quarter | The manager is notified as well | A slip out of the quarter changes the number the manager reports |
 | Approval expiry | 7 days, then the proposal expires and nothing is written | An old approval relies on stale facts |
 | Quiet deal | Open deal, no meeting in 21 days and no next step on record | Three weeks without contact is the review threshold in the sales process |
-| Past next step | Next step date earlier than the as-of date | Someone should say what happened |
+| Past next step | Next step date earlier than the as-of date, unless a meeting was logged on or after that date | A later meeting is the likeliest sign that the step happened. |
 | Past close date | Open deal with a close date earlier than the as-of date | The forecast carries a date that cannot come true |
 | Budget | At most 150 model calls and 120,000 output tokens a run | The run stops cleanly and lists the notes it did not reach |
 | Review simulation | A rep approves a correct proposal and rejects a wrong one, with a 3 percent error each way | Shows what the rep is asked to do without inventing a real rep |
