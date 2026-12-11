@@ -133,7 +133,6 @@ def chart_routes(st, path):
 def chart_response(st, path):
     plt = _plt()
     rows = [r for r in st["response"] if r["out_of_hours"] == "no"]
-    merged = defaultdict(list)
     fig, ax = plt.subplots(figsize=(8, 4.5), dpi=150, facecolor="white")
     labels = [r["label"] for r in rows]
     x = range(len(rows))
@@ -143,7 +142,8 @@ def chart_response(st, path):
         ax.plot([i - 0.4, i + 0.4], [r["target"], r["target"]], color=RED, linewidth=2.2, label="target" if i == 0 else None)
     ax.set_xticks(list(x))
     ax.set_xticklabels([l.replace(", ", "\n").replace(" (", "\n(") for l in labels], fontsize=7.5)
-    ax.set_yscale("symlog", linthresh=10)
+    ax.set_yscale("log")
+    ax.set_ylim(1, 400)
     ax.set_ylabel("Working minutes from form to first touch (log scale)")
     ax.set_title(f"{pct(st['in_hours_within'], st['in_hours_n'])} of in-hours leads reached a rep decision inside their target", loc="left", fontsize=10.5)
     ax.legend(frameon=False, fontsize=8)
