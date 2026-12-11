@@ -65,7 +65,12 @@ matching:
   legal_suffixes: [ltd, limited, gmbh, sl, srl, bv, ab, as, sa, spa, inc, llc, ag, oy, plc, sas, nv]
 
 fit:
-  min_field_workers: 20        # the Qualified stage minimum in the company brief
+  min_field_workers: 20
+  employees_per_field_worker: 1.5   # ASSUMPTION: employees estimated from field workers when only that is known. The shared accounts have a median near 1.6.
+  band_ranges: {"1-19": [1, 19], "20-49": [20, 49], "50-199": [50, 199], "200-999": [200, 999], "1000+": [1000, 1000000]}
+  segments: {Logistics: {Mid-Market: LOG_MM, Enterprise: LOG_ENT}, Field Services: {SMB: FS_SMB, Mid-Market: FS_MM}, Retail: {Mid-Market: RET_MM}, Healthcare: {Mid-Market: HC_MM}}
+  size_bands: {smb_max: 100, mid_max: 1000}
+  conflict_band_steps: 2          # a stated team size two or more bands away from the form band is a contradiction        # the Qualified stage minimum in the company brief
   vertical_keywords:           # transparent rules for the vertical, from the company text and then the message
     Logistics: [logistics, freight, haulier, parcel, courier, carrier, driver, delivery, fleet, depot, transport, fahrer, conductores, autisti]
     Field Services: [hvac, electrical, installer, installation, maintenance, technician, callout, field service, telecom, crew, techniker, técnicos, tecnici]
@@ -74,6 +79,7 @@ fit:
   outside_vertical_keywords: [bank, hotel, fitness, manufacturer, factory, school, restaurant]
 
 routing:
+  discard_guard: true            # a discard is blocked when fit is strong from evidence outside the message, when the message states a team size at or above the minimum, or when the intent rests on a form field alone
   decision_table:
     buying:      {strong: ae_handoff, possible: sdr_qualify, below_minimum: sdr_qualify, outside_segments: sdr_qualify, unknown: sdr_qualify}
     information: {strong: sdr_qualify, possible: nurture, below_minimum: nurture, outside_segments: nurture, unknown: nurture}

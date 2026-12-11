@@ -39,6 +39,12 @@ def user_text(form, message, submitted):
 
 # ---- the rules baseline --------------------------------------------------------------------------------------------
 
+def fold_keep(text):
+    """Lower case without removing digits or separators, accents folded."""
+    import unicodedata
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+
+
 KW = {
     "spam": ["backlink", "casino", "crypto", "passive income", "you won", "claim here", "link building", "business proposal for you", "increase traffic", "first month free", "guaranteed rank", "click http"],
     "job": ["apply for", "vacancy", "vacancies", "are you hiring", "my cv", "resume", "looking for a job", "job posting", "empleo", "vacantes", "stelle", "bewerben", "bewerbung", "cerco lavoro", "candidarmi"],
@@ -46,22 +52,29 @@ KW = {
     "vendor": ["we offer", "our agency", "we provide", "we help companies", "our services", "ofrecemos", "wir bieten", "offriamo", "partner with you", "lead generation", "outsourc", "offshore", "our team can fill", "reply for our catalogue"],
     "competitor": ["benchmark", "market research", "compare it with ours", "work for a company in your market", "price list"],
     "support": ["log in", "login", "password", "invoice", "our account", "already customers", "already use your", "use your platform already", "we already use", "existing account",
-                "billing contact", "administrator on the account", "acceder", "factura", "ya somos clientes", "anmeld", "rechnung", "bereits kunden", "accedere", "fattura", "gia clienti", "siamo gia clienti"],
+                "billing contact", "administrator on the account", "acceder", "factura", "ya somos clientes", "anmeld", "rechnung", "bereits kunden", "accedere", "fattura", "già clienti"],
     "buying": ["quote", "pricing", "price", "demo", "looking for", "need to", "we want to", "replace", "evaluating", "evaluate", "rfp", "book a call", "rolling out", "presupuesto", "buscamos",
-               "evaluando", "queremos", "necesitamos", "angebot", "wir suchen", "pruefen", "moechten", "preventivo", "cerchiamo", "valutando", "vorremmo", "contract with the current provider"],
-    "information": ["more information", "send info", "brochure", "tell me more", "what does", "what do you offer", "one-pager", "details", "materials", "informacion", "informationen",
-                    "unterlagen", "informazioni", "saber mas", "get in touch", "call me", "contact me", "interested"],
+               "evaluando", "queremos", "necesitamos", "angebot", "wir suchen", "prüfen", "möchten", "preventivo", "cerchiamo", "valutando", "vorremmo", "contract with the current provider"],
+    "information": ["more information", "send info", "brochure", "tell me more", "what does", "what do you offer", "one-pager", "details", "materials", "información", "informationen",
+                    "unterlagen", "informazioni", "mehr über", "sapere di più", "saber más", "get in touch", "call me", "contact me", "interested"],
 }
 THIRD_PARTY = ["on behalf of", "for a client", "our client", "the client", "my client", "writing for a client", "for them", "consultant", "we support a"]
-ROLE_WORDS = ["drivers", "driver", "technicians", "technician", "nurses", "nurse", "staff", "employees", "people", "workers", "conductores", "tecnicos", "enfermeras", "enfermeros", "fahrer", "techniker",
-              "pflegekraefte", "autisti", "tecnici", "infermieri", "addetti", "empleados", "mitarbeiter", "dipendenti", "operatori"]
+ROLE_WORDS = ["drivers", "driver", "technicians", "technician", "nurses", "nurse", "staff", "employees", "people", "workers", "conductores", "técnicos", "enfermeras", "enfermeros", "fahrer", "techniker",
+              "pflegekräfte", "autisti", "tecnici", "infermieri", "addetti", "empleados", "mitarbeiter", "dipendenti", "operatori"]
 NEED_WORDS = ["schedul", "plan", "dispatch", "roster", "rota", "replace", "shift", "demo", "quote", "programar", "planificar", "organizar", "turnos", "einzuplanen", "planen", "erstellen",
               "pianificare", "gestire", "turni", "organizzare", "spreadsheets", "evaluating", "looking for", "buscamos", "cerchiamo", "suchen"]
-TL_MONTH = ["asap", "as soon as possible", "this month", "four weeks", "lo antes posible", "este mes", "cuatro semanas", "so schnell wie moeglich", "diesen monat", "vier wochen",
+TL_MONTH = ["asap", "as soon as possible", "this month", "four weeks", "lo antes posible", "este mes", "cuatro semanas", "so schnell wie möglich", "diesen monat", "vier wochen",
             "il prima possibile", "questo mese", "quattro settimane"]
-TL_QUARTER = ["next quarter", "two months", "proximo trimestre", "dos meses", "naechste quartal", "naechsten quartal", "zwei monaten", "prossimo trimestre", "due mesi"]
-TL_LATER = ["next year", "second half", "nine months", "2027", "no rush", "ano que viene", "segunda mitad", "sin prisa", "naechstes jahr", "zweite haelfte", "keine eile",
-            "anno prossimo", "seconda meta", "senza fretta"]
+TL_QUARTER = ["next quarter", "two months", "próximo trimestre", "dos meses", "nächste quartal", "nächsten quartal", "zwei monaten", "prossimo trimestre", "due mesi"]
+TL_LATER = ["next year", "second half", "nine months", "2027", "no rush", "año que viene", "segunda mitad", "sin prisa", "nächstes jahr", "zweite hälfte", "keine eile",
+            "anno prossimo", "seconda metà", "senza fretta"]
+for _d in (KW,):
+    for _k in _d:
+        _d[_k] = [fold_keep(w) for w in _d[_k]]
+THIRD_PARTY = [fold_keep(w) for w in THIRD_PARTY]
+ROLE_WORDS = [fold_keep(w) for w in ROLE_WORDS]
+NEED_WORDS = [fold_keep(w) for w in NEED_WORDS]
+TL_MONTH, TL_QUARTER, TL_LATER = ([fold_keep(w) for w in x] for x in (TL_MONTH, TL_QUARTER, TL_LATER))
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 NUM_RE = re.compile(r"(?<![\w.])(\d{1,3}(?:[.,]\d{3})+|\d+)\s+(?:[A-Za-zÀ-ÿ]+\s+){0,2}?(%s)\b" % "|".join(ROLE_WORDS), re.I)
 URL_RE = re.compile(r"https?://|www\.", re.I)
@@ -113,12 +126,6 @@ def extract_team_size(sents):
             if n >= 1:
                 return s, n
     return None, None
-
-
-def fold_keep(text):
-    """Lower case without removing digits or separators, accents folded."""
-    import unicodedata
-    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
 
 
 def baseline_read_message(p):
