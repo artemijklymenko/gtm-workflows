@@ -28,10 +28,10 @@ baseline:
   min_top_score: 3.0          # minimum BM25 score of the best passage
   max_sentences: 3
   min_sentence_overlap: 1     # a sentence must hold at least this many question terms
-  off_topic_vocab_share: 0.5  # below this share of in-vocabulary terms a question is off topic, not a gap
+  off_topic_anchor_passages: 3  # a declined question is a gap when it holds a word found in at least this many passages, else off topic
 
 checks:
-  history_markers: [previously, formerly, before, until, replaced, superseded, earlier, was raised, was cut, used to, no longer, old]
+  history_markers: [previously, formerly, before, until, replaced, superseded, earlier, was raised, was cut, used to, no longer, old, up from, down from]
 
 budget:
   max_model_calls_per_run: 500
