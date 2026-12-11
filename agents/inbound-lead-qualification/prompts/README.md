@@ -9,4 +9,4 @@ Two text files, one per model step. Both are sent as the system prompt, followed
 
 Both ask for one JSON object that matches the schema in `leadqual/read_message.py` and `leadqual/draft.py`. The code checks the answer again: the schema, that every quote appears in the source, and for drafts a set of rule checks. A prompt that works is not trusted on its own.
 
-The lead's contact details are never put in a prompt. The name and the email address stay in the code.
+The lead's email address, phone number and surname are never put in a prompt. Only a first name goes in, for the greeting.

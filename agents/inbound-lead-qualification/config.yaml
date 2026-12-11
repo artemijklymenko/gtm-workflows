@@ -94,7 +94,7 @@ routing:
 draft:
   max_words: 120
   max_chars_user_facts: 600
-  banned_price_words: [price, prices, pricing, cost, costs, euro, euros, eur, discount, free, cheap, per seat, per month, quote of]
+  banned_words: [free, discount, discounts, cheap, cheaper, per seat, per month, per user, percent, no charge, no cost, for nothing]   # a price or a currency figure is caught by a pattern, so the words price and pricing may appear
 
 clock:
   working_hours: {start: "09:00", end: "17:30"}   # Monday to Friday, one time zone for every rep
