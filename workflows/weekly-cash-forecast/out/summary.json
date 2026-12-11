@@ -24,6 +24,7 @@
     "run_rate_8": -0.0752
   },
   "bridge_closes": true,
+  "customers": 131,
   "early_warning": {
     "chronic": 21,
     "det_with_event": 5,
@@ -53,6 +54,7 @@
     "4": 41,
     "8": 37
   },
+  "payments": 396,
   "quarantined": 0,
   "renewal_points": {
     "1": 0.0,
