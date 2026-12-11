@@ -152,7 +152,7 @@ The cap is not the step to cut. It binds on 9 rep-days and costs almost nothing.
 - **Vendor cost and coverage.** The feeds are invented. Nothing says what a real feed costs, which share of accounts it covers, or how late it is.
 - **Ownership history.** The account owner is today's value. A real programme needs to know who owned the account when the signal arrived.
 
-## Open decisions (owner to confirm)
+## Decisions a team would need to make
 
 None of these is confirmed. The current values are in `config.yaml`.
 

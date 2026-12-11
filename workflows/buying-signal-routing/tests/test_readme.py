@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent.parent
 
 def test_the_readme_has_its_sections_and_the_limits_on_the_first_screen():
     text = (HERE / "README.md").read_text(encoding="utf-8")
-    for h in ("## What breaks, and how it was found", "## What was cut", "## Open decisions (owner to confirm)"):
+    for h in ("## What breaks, and how it was found", "## What was cut", "## Decisions a team would need to make"):
         assert h in text
     assert "Built with an AI coding assistant" not in text   # said once, in the top-level README
     lines = text.split("\n")

@@ -126,7 +126,7 @@ Full numbers in [VALIDATION.md](VALIDATION.md); compared after the first build.
 - Partly found: the sandbagging rep (R07's wins mostly never pass through Commit), the weak segment, the stalled rule.
 - Missed: rep by segment fit; a real slip against a catch-up push.
 
-## Open decisions (owner to confirm)
+## Decisions a team would need to make
 
 1. The call is raw rep Commit and the challenge figure is team weights incl. Pipeline.
 2. Whether the pull-in term stays a disclosed note or becomes the call (helped two of three quarters).

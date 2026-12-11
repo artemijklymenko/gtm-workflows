@@ -11,7 +11,7 @@ In the design, sales ops gets a list of what to fix before a deal can be billed,
 - Synthetic data on an invented company. Nothing here is a real-world result, and nothing claims time saved.
 - The faults and gaps were injected by the same build that detects them, so catching them shows the code agrees with its own test data, not that it would catch real problems.
 - The finance system is a small stand-in file with a fault injector, not a model of any real product. No CRM is connected and nothing touches the network. Tax is simplified: one placeholder VAT rate per country. This is not tax advice and not a compliant invoicing system.
-- Draft for review. The open decisions below are not confirmed by the owner. How the checks were built, and what they cannot show, is in [`VALIDATION.md`](VALIDATION.md) and in the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not).
+- The thresholds and policy choices are defaults for an invented company. The decisions a real team would have to make are listed at the end. How the checks were built, and what they cannot show, is in [`VALIDATION.md`](VALIDATION.md) and in the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not).
 - Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
@@ -43,6 +43,8 @@ flowchart TD
 - The first chaos test passed even with the sender's safety check removed, because the finance stand-in did the work. A reviewer found this, and the suite now also runs against a stand-in that ignores the keys.
 - The daily reconciliation finds the injected finance errors, but it cannot see a wrong invoice formula, because it takes its expectation from the builder. Separate hand-checked tests cover the formula.
 - The step the build recommends cutting is calendar proration of the first period (billing a part month or quarter at the start). It is the source of one-day invoices. The default setting still keeps it on, so the build recommends a cut it does not make. Whether it stays is open decision 2.
+
+![Age of the oldest waiting invoice in the simulated outage: the monitor alerts about 9 hours after it starts and the daily reconciliation about 36 hours after](reports/charts/detection_outage.png)
 
 Full statistics, with every caveat: [`FINDINGS.md`](FINDINGS.md). Report files: [`reports/`](reports/).
 
@@ -138,7 +140,7 @@ The one step to cut first, if scope has to shrink: calendar proration of the fir
 - The generator: same seed, same bytes; the committed inputs equal a fresh generation; the pipeline never opens `answer/`.
 - Reports: regenerate byte for byte; no em dashes; every chart referenced; the numbers quoted in this README match the code.
 
-## Open decisions (owner to confirm)
+## Decisions a team would need to make
 
 1. Seller country and the VAT table. `company/` does not say where Nethbrook is based. Config assumes Germany.
 2. Whether first-period proration stays in. It is the step recommended to cut, but the default config leaves it on, and it is the source of the one-day stub invoice in decision 13. This is the owner's decision.

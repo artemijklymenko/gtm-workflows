@@ -27,7 +27,7 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
 
 def test_readme_has_the_required_parts():
     readme = (HERE / "README.md").read_text(encoding="utf-8")
-    for h in ("## What breaks, and how it was found", "## What was cut", "## Open decisions (owner to confirm)"):
+    for h in ("## What breaks, and how it was found", "## What was cut", "## Decisions a team would need to make"):
         assert h in readme
     head = "\n".join(readme.split("\n")[:30]).lower()
     assert "synthetic" in head and "stand-in" in head and "not tax advice" in head and "## limits" in head
