@@ -1,0 +1,4 @@
+scenario,description,target_eur,capacity_eur,shortfall_eur,shortfall_vs_base_eur,hires_the_gap_alone_calls_for
+Base,Plan as built.,5754096,4960335,793761,0,6
+Hiring slips one quarter,Every hire starts 3 months later than planned.,5754096,4459137,1294959,501198,6
+Win rate down two points,New-business win rate in every segment is 2 points lower. Expansion is unchanged.,5754096,4074766,1679330,885569,10

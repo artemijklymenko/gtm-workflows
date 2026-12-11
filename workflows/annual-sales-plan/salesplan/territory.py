@@ -146,7 +146,7 @@ def rebalance(data, cfg, scored, hires):
                 if acc in block or acc in moved or p <= 0 or moved_out[d] + p > cap_out[d] + 1e-9:
                     continue
                 for r in phase_slots:
-                    if r == d or seg[acc] not in slots[r]["segments"]:
+                    if r == d or seg[acc] not in slots[r]["segments"] or book[r] + p > fair[r] * (1 + t["tolerance"]):
                         continue
                     gain = 2 * p * (dev[d] - dev[r] - p)
                     if gain > min_gain and (best is None or gain > best[0] + 1e-9):

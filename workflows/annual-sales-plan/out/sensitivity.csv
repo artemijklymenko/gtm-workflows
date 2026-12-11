@@ -1,0 +1,10 @@
+rank,assumption,base_value,low_case,high_case,shortfall_low_case_eur,shortfall_high_case_eur,shortfall_base_eur,swing_eur
+1,New-business win rate,FY2026 rates,+2 points,-2 points,500747,1679330,793761,1178583
+2,Productivity per slot,FY2026 level,110%,90%,554701,1289794,793761,735093
+3,Hire start,March 2027,as planned,3 months later,793761,1294959,793761,501198
+4,Annual attrition,10%,5%,20%,660499,1083762,793761,423263
+5,Growth on baseline,25%,20%,30%,600942,1023925,793761,422983
+6,Ramp length,six months,one month faster,one month slower,676897,962753,793761,285857
+7,Logistics Enterprise share of target,50%,45%,55%,984487,871695,793761,112792
+8,Thin-segment blend,on,as built,off (use raw segment productivity),793761,696782,793761,96979
+9,Seasonality by quarter,on,on (as built),off (flat quarters),793761,834278,793761,40517
