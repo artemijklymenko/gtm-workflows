@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from forecastlib.forecast import forecast_at, deals_due_in_quarter, deal_probability
+from forecastlib.forecast import deal_probability, deals_due_in_quarter, forecast_at
 from helpers import deal, make_data, snap_row, ts
 
 CFG = {"forecast": {"horizon_buckets": [[13, 9], [8, 5], [4, 1]], "prior_strength": 10}}

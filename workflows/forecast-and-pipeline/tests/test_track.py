@@ -2,8 +2,7 @@ from datetime import date
 
 import pytest
 
-from forecastlib.track import (build_observations, team_rates, owner_records, shrink, commit_accuracy,
-                               finished_quarters, fit_weights)
+from forecastlib.track import build_observations, commit_accuracy, finished_quarters, fit_weights, owner_records, shrink, team_rates
 from helpers import deal, make_data, snap_row, ts
 
 CATS = ["Commit", "Best Case", "Pipeline"]

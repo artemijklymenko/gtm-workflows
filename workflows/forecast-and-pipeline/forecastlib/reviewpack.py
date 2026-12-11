@@ -1,22 +1,20 @@
 """Builds the content of the weekly review pack for one date. Returns plain dicts."""
 from datetime import timedelta
 
-from .backtest import snapshots_in_quarter
+from .backtest import context_sentence, horizon_context, snapshots_in_quarter
+from .coverage import coverage_at
 from .flags import DEAL_FLAGS, OWNER_FLAGS
 from .forecast import METHODS, deals_due_in_quarter
-from .backtest import context_sentence, horizon_context
-from .coverage import coverage_at
-from .pullin import bias_note, concentration, late_wins, pull_in_deals, decompose
-from .reps import push_rate_by_rep, rep_notes, wins_never_in_commit
-from .track import commit_accuracy
 from .loader import cutoff_ts
 from .outcomes import quarter_window, won_in_quarter
+from .pullin import bias_note, concentration, decompose, late_wins, pull_in_deals
 from .quarters import quarter_bounds, quarter_of, weeks_to_quarter_end
+from .reps import push_rate_by_rep, rep_notes, wins_never_in_commit
+from .track import commit_accuracy
 
 
 def flag_reason(flag, deal_id, item, engine, as_of, stalled_rows, weights):
     """One plain sentence saying why the deal carries the flag."""
-    cfg = engine.cfg
     if flag == "pushed":
         mine = [p for p in engine.pushes if p["deal_id"] == deal_id and p["snapshot_date"] <= as_of]
         last = mine[-1]
@@ -119,7 +117,7 @@ def build_review(engine, as_of, prev_date, backtest_rows=(), components=()):
     ctx = horizon_context(backtest_rows, weeks, as_of, ("raw_commit", "team_cb", "team_all"))
     note = bias_note(components, weeks, as_of)
     pi_deals = pull_in_deals(data, weights["pull_in"]["quarters"])
-    raw, chal = forecasts["raw_commit"], forecasts["team_all"]
+    raw = forecasts["raw_commit"]
     return {
         "bias_note": note, "pull_in_term": forecasts["team_all_pullin"]["pull_in_term"],
         "pull_in_basis": {**concentration(pi_deals), "quarters": weights["pull_in"]["quarters"]},

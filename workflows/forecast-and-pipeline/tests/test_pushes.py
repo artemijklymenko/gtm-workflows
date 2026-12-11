@@ -1,6 +1,6 @@
 from datetime import date
 
-from forecastlib.pushes import (detect_pushes, push_counts, push_rate_by_weeks, bulk_edit_snapshots)
+from forecastlib.pushes import bulk_edit_snapshots, detect_pushes, push_counts, push_rate_by_weeks
 from helpers import snap_row
 
 D1, D2, D3 = date(2026, 3, 2), date(2026, 3, 9), date(2026, 3, 16)

@@ -2,8 +2,8 @@
 from collections import Counter
 
 from . import charts
-from .pullin import bias_sentence, bias_title, cancel_sentence, concentration, late_wins_shares, mean_parts
 from .forecast import MAIN_METHODS, METHODS
+from .pullin import bias_sentence, bias_title, cancel_sentence, concentration, late_wins_shares, mean_parts
 from .quarters import bucket_name, quarter_label
 
 THRESHOLD_NOTE = ("Thresholds set after the answer key was read: the stalled multiplier (3.0, raised from 2.0 after the key showed stalls at 6 to 12 times the typical stage time, and chosen on closed deals), "
@@ -48,7 +48,7 @@ def qname(q):
 # ---------------------------------------------------------------- backtest
 def backtest_report(R, charts_dir):
     """BACKTEST.md text (and its charts)."""
-    bt, ew, cfg = R["backtest"], R["warning"], R["cfg"]
+    bt, cfg = R["backtest"], R["cfg"]
     main = MAIN_METHODS
     all_ = bt["all"]
     under = [w for w in range(1, 14) if all(all_[m]["by_week"][v]["mape"] < cfg["review"]["mape_target"] for m in main for v in range(1, w + 1))]
@@ -204,7 +204,7 @@ def backtest_appendix(R):
 
 def warning_sentence(R):
     """The one sentence used in the README, the backtest and the pack. Numbers come from the run."""
-    ew, cfg = R["warning"], R["cfg"]
+    ew = R["warning"]
     w, c = ew["warning"], ew["table"][("commit", "deal", "missed")]
     return (f"On synthetic data, flags raised {ew['lead']} or more weeks before quarter end covered {w['caught']} of {w['moved']} deals whose dates later moved out of the quarter "
             f"({p0(w['eur_share'])} of the euros; all forecast deals, whatever their lead). Within Commit, deal-level flags were right {p0(c['precision'])} of the time against a {p0(c['base_rate'])} base rate, "

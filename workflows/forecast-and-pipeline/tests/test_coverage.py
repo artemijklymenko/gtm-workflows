@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from forecastlib.coverage import quarterly_quota, coverage_at
+from forecastlib.coverage import coverage_at, quarterly_quota
 from helpers import deal, make_data, snap_row, ts
 
 REPS = {"R04": {"annual_quota_eur": 400000}, "R05": {"annual_quota_eur": 800000}, "R01": {"annual_quota_eur": None}}

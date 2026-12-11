@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 import run
-from forecastlib.pullin import bias_sentence, bias_split, bias_title, cancel_sentence, mean_parts
 from forecastlib.config import REPO_ROOT
+from forecastlib.pullin import bias_sentence, bias_split, bias_title, cancel_sentence, mean_parts
 from forecastlib.reports import M3_LABEL
 
 HERE = Path(run.__file__).parent

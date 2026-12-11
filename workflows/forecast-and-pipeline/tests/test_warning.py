@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from forecastlib.warning import (build_units, evaluate, miss_class, miss_class_table, weeks_of_warning)
+from forecastlib.warning import build_units, evaluate, miss_class, miss_class_table, weeks_of_warning
 from helpers import deal, make_data, snap_row, ts
 
 Q = (2026, 2)

@@ -76,7 +76,7 @@ def _first_screen(R, rv, warning_text, chart_name=None, charts_dir=None, current
            else "2. None of the flagged Commit deals is past its expected close date."),
           f"3. Ask the reps what sits in the {eur(gap)} between the call and the challenge figure. Deals the reps would drop from Commit are the ones to challenge.",
           "4. Do not treat the flags as a slip alarm. They rank loss risk within Commit and do not separate deals that will slip from deals that will not.", "",
-          f"## Commit deals to inspect (flagged, ranked by weighted euros)", "",
+          "## Commit deals to inspect (flagged, ranked by weighted euros)", "",
           f"Weighted EUR = amount times the team's Commit weight at {rv['weeks']} weeks to go (the ranking value). {DEF_DUE}", ""]
     if top:
         L += [table(["Deal", "Owner", "Stage", "Amount", "Weighted EUR (ranking value)", "Expected close", "Deal-level flags", "Owner record: Commit closed in a finished quarter"],

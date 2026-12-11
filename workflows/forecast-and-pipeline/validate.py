@@ -15,7 +15,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from forecastlib.backtest import snapshots_in_quarter  # noqa: E402
-from forecastlib.reps import push_rate_by_rep, wins_never_in_commit  # noqa: E402
 from forecastlib.config import REPO_ROOT, load_config  # noqa: E402
 from forecastlib.engine import Engine  # noqa: E402
 from forecastlib.forecast import deals_due_in_quarter  # noqa: E402
@@ -24,6 +23,7 @@ from forecastlib.outcomes import won_in_quarter  # noqa: E402
 from forecastlib.pushes import push_counts, push_rate_by_weeks  # noqa: E402
 from forecastlib.quarters import parse_quarter, quarter_bounds, quarter_of  # noqa: E402
 from forecastlib.reports import eur, p0, p1, table  # noqa: E402
+from forecastlib.reps import push_rate_by_rep, wins_never_in_commit  # noqa: E402
 from forecastlib.stages import completed_stays, lookup_typical, typical_table  # noqa: E402
 from forecastlib.warning import build_all_units, evaluate  # noqa: E402
 

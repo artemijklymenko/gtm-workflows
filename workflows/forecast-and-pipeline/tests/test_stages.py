@@ -1,7 +1,6 @@
 from datetime import date
 
-from forecastlib.stages import (completed_stays, typical_table, lookup_typical, stage_entered,
-                                stalled_deals, stage_summary)
+from forecastlib.stages import completed_stays, lookup_typical, stage_entered, stage_summary, stalled_deals, typical_table
 from helpers import deal, make_data, snap_row, ts
 
 OPEN = ["Discovery", "Qualified", "Proposal"]
