@@ -23,7 +23,12 @@ def load_config(path=None):
 
 
 def dt(s):
-    return s if isinstance(s, datetime) else datetime.strptime(str(s), FMT)
+    if isinstance(s, datetime):
+        return s
+    try:
+        return datetime.fromisoformat(str(s))
+    except ValueError:
+        return datetime.strptime(str(s), FMT)
 
 
 def iso(d):
