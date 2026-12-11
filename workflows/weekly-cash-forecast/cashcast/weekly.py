@@ -53,8 +53,26 @@ def _by_key(fcst, weeks):
     return out
 
 
-def bridge(prev, cur, world):
-    """From last Monday's 13-week total to this Monday's, key by key. Returns the walk and the detail lists."""
+def _collected_keys(ledger, prev_cut, cur_cut):
+    """Keys of invoices that received a payment between the two Mondays and are fully paid on the later one."""
+    out = set()
+    for iid, lst in ledger.payments.items():
+        if any(prev_cut <= d < cur_cut for d, _, _ in lst):
+            inv = ledger.invoices[iid]
+            if ledger.state(inv, cur_cut).settled_on is not None:
+                out.add(inv.key)
+    return out
+
+
+def received_between(ledger, prev_cut, cur_cut):
+    """Cash actually received on days prev_cut <= d < cur_cut."""
+    return sum((a for lst in ledger.payments.values() for d, a, _ in lst if prev_cut <= d < cur_cut), ZERO)
+
+
+def bridge(prev, cur, world, ledger=None):
+    """From last Monday's 13-week total to this Monday's, key by key. Returns the walk and the detail lists.
+    With the ledger, a line that left the forecast because the invoice was paid is called collected, not removed."""
+    collected = _collected_keys(ledger, prev.cut, cur.cut) if ledger is not None else set()
     hz = cur.horizon
     prev_lines = {ln.key: ln for ln in prev.lines}
     cur_lines = {ln.key: ln for ln in cur.lines}
@@ -72,7 +90,10 @@ def bridge(prev, cur, world):
         cust = key[0]
         if p > 0 and c == 0:
             now = cur_lines.get(key)
-            tag = "pushed_out" if now is not None and (now.week is None or now.week >= hz) else "gone"
+            if now is not None and (now.week is None or now.week >= hz):
+                tag = "pushed_out"
+            else:
+                tag = "collected" if key in collected else "gone"
         elif p == 0 and c > 0:
             if p1.get(key, ZERO) > 0:
                 tag = "slipped_in"
@@ -89,7 +110,7 @@ def bridge(prev, cur, world):
     p_total = prev.total()
     p_first = sum(p1.values(), ZERO)
     walk = [("Last Monday's 13-week forecast", p_total), ("Less week 1, now past", -p_first)]
-    order = [("slipped_in", "Slipped in from last week"), ("pushed_out", "Pushed later than the window"), ("gone", "Paid early, written off or removed"),
+    order = [("slipped_in", "Slipped in from last week"), ("pushed_out", "Pushed later than the window"), ("collected", "Collected ahead of its forecast week"), ("gone", "Written off or removed"),
              ("came_in", "Came into the window"), ("new", "New invoices and contracts"), ("re_estimated", "Re-estimated amounts")]
     for tag, label in order:
         walk.append((label, steps.get(tag, ZERO)))
@@ -97,7 +118,7 @@ def bridge(prev, cur, world):
     walk.append(("This Monday's 13-week forecast", cur.total()))
     check = p_total - p_first + sum(steps.values(), ZERO) + c_last
     return {"walk": walk, "closes": check == cur.total(), "who": {t: [(cust, world.name(cust), d) for _, cust, d, _ in v[:5]] for t, v in who.items()},
-            "week1": _week1(prev, cur, p1)}
+            "week1": _week1(prev, cur, p1), "received": received_between(ledger, prev.cut, cur.cut) if ledger is not None else None}
 
 
 def _week1(prev, cur, p1):

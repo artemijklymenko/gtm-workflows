@@ -77,10 +77,11 @@ def cash_report_md(ctx):
     L.append(f"The walk {'adds up' if br['closes'] else 'DOES NOT add up'} to this Monday's {hz}-week forecast.")
     w1 = br["week1"]
     L.append("")
-    L.append(f"Last Monday expected {e(w1['expected'])} for the week that just ended. {e(w1['still_open'])} of that is still open and has moved to a later week.")
-    labels = {"slipped_in": "Slipped in from last week", "pushed_out": "Pushed later than the window", "gone": "Paid early, written off or removed",
+    got = f" Cash actually received that week: {e(br['received'])}." if br.get("received") is not None else ""
+    L.append(f"Last Monday expected {e(w1['expected'])} for the week that just ended. {e(w1['still_open'])} of that is still open and has moved to a later week.{got}")
+    labels = {"slipped_in": "Slipped in from last week", "pushed_out": "Pushed later than the window", "collected": "Collected ahead of its forecast week", "gone": "Written off or removed",
               "came_in": "Came into the window", "new": "New", "re_estimated": "Re-estimated"}
-    for tag in ("slipped_in", "pushed_out", "gone", "new"):
+    for tag in ("slipped_in", "pushed_out", "collected", "gone", "new"):
         items = br["who"].get(tag, [])
         if items:
             L.append("")

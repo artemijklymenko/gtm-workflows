@@ -98,15 +98,30 @@ def test_bridge_names_who_slipped_in_a_hand_case(tmp_path):
     assert br["who"]["slipped_in"][0][0] == "C1"
 
 
-def test_bridge_marks_early_payment_as_gone(tmp_path):
+def test_bridge_calls_an_invoice_paid_since_last_monday_collected(tmp_path):
     invs = [inv_row(1, issue="2025-05-20", start="2025-05-20", due="2025-07-20", amount="800.00")]
     make_inputs(tmp_path, contracts=CONTRACTS[:1], invoices=invs, payments=[["P1", "INV-00001", "2025-06-10", "800.00"]])
     L = ledger.load_ledger(tmp_path)
     W = FakeWorld()
     prev = fc.build(L, W, CFG, d("2025-06-09"), "A")
     cur = fc.build(L, W, CFG, d("2025-06-16"), "A")
-    br = weekly.bridge(prev, cur, W)
-    assert br["closes"] and br["who"]["gone"][0][2] == Decimal("-800.00")
+    br = weekly.bridge(prev, cur, W, L)
+    assert br["closes"] and br["who"]["collected"][0][2] == Decimal("-800.00") and "gone" not in br["who"]
+    assert br["received"] == Decimal("800.00")
+    walk = dict(br["walk"])
+    assert walk["Collected ahead of its forecast week"] == Decimal("-800.00") and walk["Written off or removed"] == Decimal("0.00")
+
+
+def test_bridge_calls_a_written_off_invoice_removed_not_collected(tmp_path):
+    invs = [inv_row(1, issue="2025-05-20", start="2025-05-20", due="2025-07-20", amount="800.00")]
+    make_inputs(tmp_path, contracts=CONTRACTS[:1], invoices=invs, write_offs=[["INV-00001", "2025-06-10", "800.00"]])
+    L = ledger.load_ledger(tmp_path)
+    W = FakeWorld()
+    prev = fc.build(L, W, CFG, d("2025-06-09"), "A")
+    cur = fc.build(L, W, CFG, d("2025-06-16"), "A")
+    br = weekly.bridge(prev, cur, W, L)
+    assert br["closes"] and br["who"]["gone"][0][2] == Decimal("-800.00") and "collected" not in br["who"]
+    assert br["received"] == Decimal("0.00")
 
 
 # top late payers ----------------------------------------------------------------------------------------------

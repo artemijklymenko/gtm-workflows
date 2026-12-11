@@ -56,7 +56,7 @@ def run(cfg, inputs_dir, out_dir, reports_dir, world, write_charts=True):
     cur = fcs[method]
     prev_cut = as_of - timedelta(days=7)
     prev = fc.build(L, world, cfg, prev_cut, method)
-    br = weekly.bridge(prev, cur, world)
+    br = weekly.bridge(prev, cur, world, L)
     age = weekly.ageing(snap, as_of, cfg["ageing_buckets"])
     top = weekly.top_late_payers(snap, hist, world, as_of, cfg["report"]["top_late_payers"])
     wrows = wl.build(snap, hist, world, cfg, as_of)

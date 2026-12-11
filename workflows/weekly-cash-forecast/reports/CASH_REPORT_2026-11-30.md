@@ -38,7 +38,8 @@ Euro amounts. Invoiced cash expected after week 13: €0.
 | Less week 1, now past | -43,981 |
 | Slipped in from last week | 29,079 |
 | Pushed later than the window | -1,414 |
-| Paid early, written off or removed | -121,708 |
+| Collected ahead of its forecast week | -121,708 |
+| Written off or removed | 0 |
 | Came into the window | 0 |
 | New invoices and contracts | 7,216 |
 | Re-estimated amounts | -6,452 |
@@ -47,13 +48,13 @@ Euro amounts. Invoiced cash expected after week 13: €0.
 
 The walk adds up to this Monday's 13-week forecast.
 
-Last Monday expected €43,981 for the week that just ended. €29,079 of that is still open and has moved to a later week.
+Last Monday expected €43,981 for the week that just ended. €29,079 of that is still open and has moved to a later week. Cash actually received that week: €144,034.
 
 Slipped in from last week, largest first: Pendle Ridge Courier (C0102) €27,740; Ambergate Ridge Field Services (C0028) €778; Rowanbank Cross Home Care (C0079) €398.
 
 Pushed later than the window, largest first: Kestrel Maintenance (C0090) -€1,414.
 
-Paid early, written off or removed, largest first: Stonebrook Freight (C0115) -€72,835; Umber Cross Cargo (C0111) -€41,472; Drummond Maintenance (C0088) -€4,190.
+Collected ahead of its forecast week, largest first: Stonebrook Freight (C0115) -€72,835; Umber Cross Cargo (C0111) -€41,472; Drummond Maintenance (C0088) -€4,190.
 
 New, largest first: Fernhill Maintenance (C0129) €2,600; Fernhill Maintenance (C0129) €2,600; Cobalt Vale Maintenance (C0130) €2,016.
 
