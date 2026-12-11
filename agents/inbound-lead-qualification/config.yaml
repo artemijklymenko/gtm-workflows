@@ -57,6 +57,9 @@ intake:
   team_size_bands: ["1-19", "20-49", "50-199", "200-999", "1000+"]
   countries: [Germany, France, Spain, Netherlands, Italy, United Kingdom, Sweden, Poland, Belgium, Portugal, Ireland, Austria, Denmark]
 
+enrichment:
+  enrich_matched_accounts: true   # false skips the lookup for leads that match a CRM account (used to measure whether the lookup earns its place)
+
 matching:
   name_similarity: 0.88        # ASSUMPTION: share of matching characters for a company-name match
   legal_suffixes: [ltd, limited, gmbh, sl, srl, bv, ab, as, sa, spa, inc, llc, ag, oy, plc, sas, nv]
