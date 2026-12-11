@@ -19,5 +19,11 @@ def built(tmp_path_factory):
     from redline.context import load_deal_table
     b, cfg = fresh_build(tmp_path_factory.mktemp("build"))
     result = pipeline.run_pipeline(b, ROOT, cfg=cfg)
-    demo = approvals.run_approvals(result["out_dir"], result["reviews"], result["playbook"], load_deal_table(ROOT), cfg)
+    demo = approvals.run_approvals(result["out_dir"], result["reviews"], result["playbook"], load_deal_table(ROOT), cfg, result["template"])
     return {"build": b, "cfg": cfg, "result": result, "demo": demo}
+
+
+@pytest.fixture(scope="session")
+def cases():
+    import yaml
+    return yaml.safe_load((HERE / "evals" / "cases.yaml").read_text())

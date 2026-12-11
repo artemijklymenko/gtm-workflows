@@ -51,7 +51,7 @@ def test_every_wording_on_a_page_is_playbook_or_template_text(built):
     pb = built["result"]["playbook"]
     shown = 0
     for rv in built["result"]["reviews"]:
-        allowed = allowed_wordings(pb, rv["deal"])
+        allowed = allowed_wordings(pb, rv["deal"], built["result"]["template"])
         for c in rv["changes"]:
             if c["wording"]:
                 assert c["wording"] in allowed
@@ -120,7 +120,7 @@ def test_the_writer_refuses_wording_the_playbook_does_not_hold(built, tmp_path):
     deal = next(iter(built["result"]["reviews"]))["deal"]
     p = q.propose("send_customer_response", "crm:x", {"deal_id": deal["deal_id"], "items": [{"change_id": "C1", "wording": "The Supplier shall pay the Customer a bonus."}]}, "t", ["x"], "agent", "high")
     q.approve(p["id"], by="Legal reviewer L1")
-    w = ResponseWriter(tmp_path / "crm.jsonl", built["result"]["playbook"], load_deal_table(ROOT))
+    w = ResponseWriter(tmp_path / "crm.jsonl", built["result"]["playbook"], load_deal_table(ROOT), built["result"]["template"])
     with pytest.raises(ApprovalError, match="not playbook text"):
         q.execute(p["id"], w)
     assert not (tmp_path / "crm.jsonl").exists()
