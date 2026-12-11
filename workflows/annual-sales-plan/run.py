@@ -5,7 +5,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from salesplan import charts, checks, config, outputs, pipeline, report  # noqa: E402
+from salesplan import charts, checks, config, outputs, pipeline, readme, report  # noqa: E402
 
 
 def build_texts(cfg, data_dir=None):
@@ -14,6 +14,7 @@ def build_texts(cfg, data_dir=None):
     files = {"out/" + k: v for k, v in outputs.all_csv(res).items()}
     files["reports/PLAN_MEMO.md"] = report.memo_md(res)
     files["reports/ASSUMPTIONS.md"] = report.assumptions_md(res)
+    files["README.md"] = readme.readme_md(res, files)
     return res, files
 
 
@@ -30,22 +31,29 @@ def main(data_dir=None, config_path=None, write=True):
     results.append({"check": "The plan regenerates identically", "passed": same,
                     "detail": "two full runs, %d files compared" % len(files)})
     files["reports/CHECKS.md"] = report.checks_md(res, results)
+    failed = [r for r in results if not r["passed"]]
     if write:
+        if failed:
+            # a plan that fails its own checks is not written, only the checks page is
+            files = {"reports/CHECKS.md": files["reports/CHECKS.md"]}
         for rel, text in files.items():
             path = os.path.join(HERE, rel)
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", newline="") as f:
                 f.write(text)
-        charts.make_all(res, os.path.join(HERE, "reports", "charts"))
+        if not failed:
+            charts.make_all(res, os.path.join(HERE, "reports", "charts"))
+    for r in failed:
+        print("CHECK FAILED: %s (%s)" % (r["check"], r["detail"]))
     f = report.facts(res)
     print("baseline bookings EUR %d | target EUR %d | capacity with hires EUR %d | shortfall EUR %d"
           % (round(f["baseline"]), f["target"], round(f["cap_hires"]), round(f["shortfall"])))
     print("hires planned %d (gap alone calls for %d) | moves %d of %d accounts | quota total EUR %d"
           % (f["n_hires"], f["gap_hires"], f["moves"], f["accounts"], f["quota_total"]))
     print("checks passed: %d of %d" % (sum(1 for r in results if r["passed"]), len(results)))
-    if write:
-        print("wrote %d files under out/ and reports/" % len(files))
-    return 0 if all(r["passed"] for r in results) else 1
+    if write and not failed:
+        print("wrote %d files" % len(files))
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
