@@ -45,15 +45,15 @@ The difference between 3.6% and 3.8% is the denominator. The earlier rule counts
 
 The data notes name one weak segment (Healthcare Mid-Market, planted base win rate 3 percent against 12 to 19 percent elsewhere) and a source effect (inbound strong, cold outbound weak). The end-to-end table was added after the notes had been read (design amendment 1), because the step-level thin-cell rule hid the weak segment. So the end-to-end result below is not an untouched test. The table exists because of what the notes said. The thin-cell rule itself was not relaxed.
 
-- End to end, Healthcare Mid-Market is in the ranked list: 1 of 26 won (3.8%) against 11.8% for the rest, rank 2 of 3 segment cells by EUR at stake (EUR 622,369 open pipeline there). It is ranked behind LOG_ENT because they carry more open pipeline.
+- End to end, Healthcare Mid-Market is in the ranked list: 1 of 26 won (3.8%) against 11.8% for the rest, rank 2 of 2 segment cells by EUR at stake (EUR 622,369 open pipeline there). It is ranked behind LOG_ENT because they carry more open pipeline.
 
-- At step level it is ranked on 1 step(s): Discovery to Qualified (rank 27). The step where it fails is Negotiation to Closed Won (1 of 11), and fewer than 20 of its deals reach that step, so that cell is thin and excluded by design. 80 cells in all were too thin to rank.
+- At step level it is ranked on 0 step(s): none. The step where it fails is Negotiation to Closed Won (1 of 11), and fewer than 20 of its deals reach that step, so that cell is thin and excluded by design. 80 cells in all were too thin to rank.
 
-- The weak source is found. Cold outbound won 6 of 146 (4.1%) against 16.3% for the rest, rank 2 of 9 end-to-end cells, and it has 5 ranked step-level leaks. Inbound has 0 ranked leaks.
+- The weak source is found. Cold outbound won 6 of 146 (4.1%) against 16.3% for the rest, rank 2 of 7 end-to-end cells, and it has 5 ranked step-level leaks. Inbound has 0 ranked leaks.
 
 - Logistics Enterprise ranks first end to end. The data notes explain part of that (a weak rep pairing in that segment), so it reads as a coverage finding and not an error.
 
-Outcome: the planted weak segment is surfaced end to end (a segment-level leak, rank 2 of 3), and not at the step where it really fails. The leak finder ranks by money at stake, so a weak segment with little open pipeline sits below a large one, and a thin step is never ranked.
+Outcome: the planted weak segment is surfaced end to end (a segment-level leak, rank 2 of 2), and not at the step where it really fails. The leak finder ranks by money at stake, so a weak segment with little open pipeline sits below a large one, and a thin step is never ranked.
 
 ## 5. Does the change guard ever call a change
 

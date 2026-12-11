@@ -31,6 +31,7 @@ thin_cell_min_entered: 20        # a stage cell with fewer deals entering is thi
 
 leaks:
   min_entered: 20
+  min_gap: 0.05                  # a cell must sit at least this far below the rest (5 points), or it is noise on a small sample
   top_n: 5
 
 coverage:

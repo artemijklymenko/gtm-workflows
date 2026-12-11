@@ -30,7 +30,7 @@ def find_leaks(ctx, months=None):
             else:
                 tested += 1
                 gap = r_all.value - c_all.value
-                if gap > 0:
+                if gap >= cfg["min_gap"]:
                     opened = [d for d in open_now if _key(d, fam) == k]
                     value = sum(d.amount for d in opened)
                     e2e.append({"family": fam, "key": k, "stage_index": len(STAGES), "step": "Whole funnel, Discovery to Closed Won",
@@ -44,7 +44,7 @@ def find_leaks(ctx, months=None):
                     continue
                 tested += 1
                 gap = r.value - c.value
-                if gap <= 0:
+                if gap < cfg["min_gap"]:
                     continue
                 at_stage = [d for d in open_now if _key(d, fam) == k and d.stage == STAGES[i]]
                 value = sum(d.amount for d in at_stage)

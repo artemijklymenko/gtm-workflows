@@ -119,6 +119,7 @@ Sales velocity. It rose 2.8-fold (EUR 22 to EUR 62 per day) between the two peri
 4. The gross margin used for payback, and whether payback should use annual or monthly figures.
 5. Whether coverage looks at the next quarter or the current one.
 6. Who owns each definition. The dictionary names a role for each.
+7. The leak finder floors: at least 20 deals reaching a step and a gap of at least 5 points to the rest. Both are defaults, and a gap under 5 points on this sample size is noise.
 
 ## What broke while building it
 

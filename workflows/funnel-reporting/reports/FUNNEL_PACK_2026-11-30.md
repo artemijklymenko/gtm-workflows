@@ -123,7 +123,7 @@ The maturity age is read from the data (the 90th percentile of days to close ove
 
 ## 4. Leak finder
 
-Cells where conversion is furthest below the rest of the funnel, ranked by gap in points times the open pipeline now sitting there (EUR at stake). For a step, EUR at stake is the open value that would have moved one step further at the rate of the rest. It is not expected revenue. The end to end table is closer to revenue. A cell needs at least 20 deals reaching the step. 80 cells were too thin and are not ranked. 82 cells were tested.
+Cells where conversion is furthest below the rest of the funnel, ranked by gap in points times the open pipeline now sitting there (EUR at stake). For a step, EUR at stake is the open value that would have moved one step further at the rate of the rest. It is not expected revenue. The end to end table is closer to revenue. A cell needs at least 20 deals reaching the step and a gap of at least 5 points. 80 cells were too thin and are not ranked. 82 cells were tested.
 
 **By segment, step by step.**
 
@@ -132,8 +132,7 @@ Cells where conversion is furthest below the rest of the funnel, ranked by gap i
 | Logistics Enterprise | Qualified to Solution Fit | 33 of 45 | 73% | 87% | 13 | 14 | EUR 2,546,000 | EUR 342,669 |
 | Field Services Mid-Market | Proposal to Negotiation | 21 of 38 | 55% | 66% | 11 | 7 | EUR 375,094 | EUR 41,211 |
 | Field Services Mid-Market | Solution Fit to Proposal | 38 of 55 | 69% | 77% | 8 | 12 | EUR 366,700 | EUR 28,721 |
-| Logistics Mid-Market | Solution Fit to Proposal | 48 of 67 | 72% | 77% | 5 | 16 | EUR 574,300 | EUR 28,077 |
-| Logistics Enterprise | Discovery to Qualified | 45 of 53 | 85% | 90% | 5 | 3 | EUR 455,700 | EUR 22,443 |
+| Retail Mid-Market | Proposal to Negotiation | 21 of 36 | 58% | 65% | 7 | 10 | EUR 203,276 | EUR 14,430 |
 
 **By source, step by step.**
 
@@ -153,7 +152,7 @@ Cells where conversion is furthest below the rest of the funnel, ranked by gap i
 | Logistics Mid-Market and outbound_sdr | Solution Fit to Proposal | 13 of 24 | 54% | 77% | 23 | 9 | EUR 321,400 | EUR 74,691 |
 | Logistics Enterprise and outbound_sdr | Discovery to Qualified | 26 of 32 | 81% | 90% | 9 | 2 | EUR 240,100 | EUR 20,705 |
 | Retail Mid-Market and outbound_sdr | Discovery to Qualified | 23 of 29 | 79% | 90% | 11 | 3 | EUR 104,300 | EUR 11,117 |
-| Field Services Mid-Market and inbound | Solution Fit to Proposal | 22 of 30 | 73% | 76% | 2 | 6 | EUR 262,200 | EUR 5,777 |
+| Logistics Mid-Market and outbound_sdr | Discovery to Qualified | 27 of 32 | 84% | 90% | 5 | 2 | EUR 69,000 | EUR 3,576 |
 
 **End to end.** The same test on the whole funnel, Discovery to Closed Won.
 
@@ -162,7 +161,6 @@ Cells where conversion is furthest below the rest of the funnel, ranked by gap i
 | Logistics Enterprise | 2 of 53 | 3.8% | 12.5% | 8.8 | 48 | EUR 9,122,422 | EUR 799,926 |
 | outbound_sdr | 6 of 146 | 4.1% | 16.3% | 12.2 | 73 | EUR 4,799,803 | EUR 586,874 |
 | Logistics Enterprise and outbound_sdr | 2 of 32 | 6.2% | 11.7% | 5.5 | 17 | EUR 3,253,676 | EUR 177,614 |
-| partner | 6 of 62 | 9.7% | 11.5% | 1.9 | 66 | EUR 5,690,367 | EUR 105,900 |
 | Logistics Mid-Market and outbound_sdr | 1 of 32 | 3.1% | 12.0% | 8.9 | 16 | EUR 643,168 | EUR 57,244 |
 | Healthcare Mid-Market | 1 of 26 | 3.8% | 11.8% | 8.0 | 25 | EUR 622,369 | EUR 49,510 |
 | Retail Mid-Market and outbound_sdr | 0 of 29 | 0.0% | 12.2% | 12.2 | 13 | EUR 388,583 | EUR 47,507 |

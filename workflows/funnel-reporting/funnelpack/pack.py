@@ -258,8 +258,8 @@ class Pack:
         self.add("## 4. Leak finder", "")
         self.add("Cells where conversion is furthest below the rest of the funnel, ranked by gap in points times the open pipeline "
                  "now sitting there (EUR at stake). For a step, EUR at stake is the open value that would have moved one step further at the rate "
-                 "of the rest. It is not expected revenue. The end to end table is closer to revenue. A cell needs at least %d deals reaching the step. %s cells were too thin and are "
-                 "not ranked. %s cells were tested." % (ctx.cfg["leaks"]["min_entered"], self.fact("leak_thin", res["thin"], num, S),
+                 "of the rest. It is not expected revenue. The end to end table is closer to revenue. A cell needs at least %d deals reaching the step and a gap of at least %d points. %s cells were too thin and are "
+                 "not ranked. %s cells were tested." % (ctx.cfg["leaks"]["min_entered"], round(100 * ctx.cfg["leaks"]["min_gap"]), self.fact("leak_thin", res["thin"], num, S),
                                                        self.fact("leak_tested", res["tested"], num, S)), "")
         names = {"segment": "Segment", "source": "Source"}
 

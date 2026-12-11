@@ -208,3 +208,20 @@ def test_payback_none_without_wins():
     deals = [mk("a", "2026-01-05", "lost", FULL, close="2026-02-20", source="inbound")]
     ctx = mature_ctx(deals, spend=spend_table({("inbound", d("2026-01-01")): 100.0}))
     assert metrics.payback_months(ctx, "inbound", [d("2026-01-01")]) is None
+
+
+def test_leaks_ignore_a_gap_smaller_than_the_floor():
+    # 25 of 30 against 26 of 30 reaching Qualified is a gap of about 3 points: noise on a small sample, not ranked.
+    def seg(prefix, name, reach):
+        return [mk("%s%d" % (prefix, i), "2026-01-05", "lost", ["Discovery"] if i >= reach else ["Discovery", "Qualified"],
+                   close="2026-02-10", segment=name, source="inbound") for i in range(30)]
+    deals = seg("a", "LOG_MM", 25) + seg("b", "FS_MM", 26)
+    deals.append(mk("open_a", "2025-12-05", "open", ["Discovery"], segment="LOG_MM", source="inbound", amount=500000))
+    res = leaks.find_leaks(mature_ctx(deals))
+    assert res["rows"] + res["end_to_end"] == [] or all(r["gap"] >= 0.05 for r in res["rows"] + res["end_to_end"])
+    assert not any(r["stage_index"] == 0 and r["key"] in (("LOG_MM",), ("FS_MM",)) for r in res["rows"])
+    # a wider gap is still ranked
+    deals = seg("a", "LOG_MM", 10) + seg("b", "FS_MM", 28)
+    deals.append(mk("open_a", "2025-12-05", "open", ["Discovery"], segment="LOG_MM", source="inbound", amount=500000))
+    res = leaks.find_leaks(mature_ctx(deals))
+    assert any(r["key"] == ("LOG_MM",) and r["stage_index"] == 0 for r in res["rows"])
