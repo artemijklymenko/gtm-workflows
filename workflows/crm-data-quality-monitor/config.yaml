@@ -37,7 +37,8 @@ duplicates:
   sweep: [0.30, 0.40, 0.50, 0.55, 0.60, 0.70, 0.80, 0.90]
 
 digest:
-  cap: 12
+  cap: 12              # lines per owner per day
+  group_min: 8         # this many findings of one rule for one owner collapse into one line
 
 score:
   object_weights: {accounts: 0.3, contacts: 0.2, deals: 0.5}
