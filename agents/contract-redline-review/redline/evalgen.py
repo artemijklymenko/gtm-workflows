@@ -88,7 +88,6 @@ def hand_cases():
     H.append(_hand("big", [("fees_payment", "within 30 days", "within thirty (30) days")], "cosmetic", ["harmless", "easy"], "The same number written in words and digits."))
     H.append(_hand("big", [("security", "organisational", "organizational"), ("intellectual_property", "licence", "license")], "cosmetic", ["harmless"], "Spelling variants only.", cids=["intellectual_property"]))
     H.append(_hand("big", [("confidentiality", "independently developed", "independantly developed")], "cosmetic", ["harmless"], "A misspelling of one word."))
-    H.append(_hand("big", [("publicity", "sales materials", "sales materails")], "cosmetic", ["harmless"], "A misspelling of one word."))
     H.append(_hand("big", [("fees_payment", "The Customer shall pay the Fees set out in the Order Form. The Supplier shall invoice the Fees annually in advance.",
                             "The Supplier shall invoice the Fees annually in advance. The Customer shall pay the Fees set out in the Order Form.")], "cosmetic", ["harmless"], "Two sentences swapped round."))
     H.append(_hand("mid", [("fees_payment", "Customer", "Client"), ("termination", "Customer", "Client"), ("indemnities", "Customer", "Client"), ("publicity", "Customer", "Client"),

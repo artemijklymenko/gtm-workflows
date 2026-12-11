@@ -35,18 +35,24 @@ def pick_deals(root, n, rng):
     return picked
 
 
-def allocate(deal_count, rng):
-    """Scenario ids per contract. Every scenario once, then a second round of single-change scenarios."""
+WORKED = ("pay_forty-five (45) days", "cap_no_limit")      # the README's worked example: one fallback, one change for Legal
+
+
+def allocate(deal_count, rng, worked_index):
+    """Scenario ids per contract. Every scenario once, then a second round of single-change scenarios.
+
+    Contract `worked_index` gets the two worked-example scenarios and nothing else."""
     cat = gs.catalogue()
-    order = list(cat)
+    order = [s for s in cat if s.id not in WORKED]
     rng.shuffle(order)
     second = [s for s in cat if s.type in ("numeric", "words", "structural") and s.family not in ("new clause", "deleted clause")]
     rng.shuffle(second)
     buckets = [[] for _ in range(deal_count)]
+    buckets[worked_index] = [s for s in cat if s.id in WORKED]
 
     def place(s):
         need = set(s.clauses)
-        options = [i for i in range(deal_count) if not need & {c for sc in buckets[i] for c in sc.clauses} and all(sc.id != s.id for sc in buckets[i])]
+        options = [i for i in range(deal_count) if i != worked_index and not need & {c for sc in buckets[i] for c in sc.clauses} and all(sc.id != s.id for sc in buckets[i])]
         if not options:
             return False
         i = min(options, key=lambda k: (len(buckets[k]), k))
@@ -54,7 +60,7 @@ def allocate(deal_count, rng):
         return True
     for s in order:
         place(s)
-    for s in second[:30]:
+    for s in [x for x in second if x.id not in WORKED][:30]:
         place(s)
     return buckets
 
@@ -67,7 +73,7 @@ def _replace_everywhere(doc, old, new):
         p["quote"] = re.sub(rf"\b{old}\b", new, p["quote"])
 
 
-def add_noise(doc, scen_ids, rng, deal_id):
+def add_noise(doc, scen_ids, rng, deal_id, only=None):
     """Cosmetic edits that must not raise an alarm. They avoid clauses that carry a planted change, except for the hidden-change case."""
     log = doc.cosmetic
     free = lambda cid: cid not in doc.busy                                            # noqa: E731
@@ -77,7 +83,8 @@ def add_noise(doc, scen_ids, rng, deal_id):
         log.append({"deal_id": deal_id, "edit": "sentence_order", "clause_id": "liability", "detail": "two sentences swapped around the real change"})
     ops = ["spelling", "number_style", "typo", "move_clause", "rename", "reformat"]
     rng.shuffle(ops)
-    for op in ops[:rng.randint(2, 4)]:
+    chosen = list(only) if only else ops[:rng.randint(2, 4)]
+    for op in chosen:
         if op == "spelling":
             cid, old, new = rng.choice(SPELLING_EDITS)
             if free(cid):
@@ -140,13 +147,15 @@ def generate_inputs(build_dir, root, cfg):
     for old in (build / "inputs" / "contracts").glob("*.md"):
         old.unlink()
     deals = pick_deals(root, cfg["contracts_count"], rng)
-    buckets = allocate(len(deals), rng)
+    worked_index = next(i for i, d in enumerate(deals) if d["amount_eur"] >= 30000)
+    buckets = allocate(len(deals), rng, worked_index)
     planted_rows, cosmetic_rows = [], []
     for k, (deal, scens) in enumerate(zip(deals, buckets)):
         doc = gs.Doc.from_template()
         for s in sorted(scens, key=lambda s: s.id):
             s.apply(doc, deal)
-        add_noise(doc, {s.id for s in scens}, random.Random(f"{cfg['seed']}-{deal['deal_id']}"), deal["deal_id"])
+        add_noise(doc, {s.id for s in scens}, random.Random(f"{cfg['seed']}-{deal['deal_id']}"), deal["deal_id"],
+                  only=["move_clause"] if k == worked_index else None)
         text, fmt = render_contract(doc, deal, random.Random(f"{cfg['seed']}-render-{deal['deal_id']}"))
         (build / "inputs" / "contracts" / f"{deal['deal_id']}.md").write_text(text)
         for j, p in enumerate(doc.planted, 1):

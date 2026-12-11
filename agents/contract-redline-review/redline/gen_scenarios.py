@@ -102,6 +102,13 @@ def cap_unlimited(doc, deal):
              ("never_accepted", "Legal", "cap_unlimited"), "The cap is removed in words that contain the word limited.")
 
 
+def cap_no_limit(doc, deal):
+    _numeric(doc, "liability", "cap_no_limit", "numeric",
+             "Each party's total liability under this Agreement in any contract year is limited to the Fees paid or payable for that contract year.",
+             "There is no limit on either party's liability under this Agreement.", "no limit on either party's liability",
+             ("never_accepted", "Legal", "cap_unlimited"), "The cap is replaced by a plain statement that there is no limit.")
+
+
 def cap_deleted(doc, deal):
     doc.sub("liability", "Each party's total liability under this Agreement in any contract year is limited to the Fees paid or payable for that contract year.", "")
     P(doc, "liability", "cap_deleted", "structural", "deleted", "never_accepted", "Legal", "cap_unlimited",
@@ -327,6 +334,7 @@ def catalogue():
                          ("the Fees paid or payable in the preceding 24 months", 2.0, "24m")]:
         S.append(_s(f"cap_{lab}", "liability cap", "numeric", ["liability"], cap(form, v, lab), v == 1.5))
     S.append(_s("cap_unlimited", "liability cap", "hidden", ["liability"], cap_unlimited))
+    S.append(_s("cap_no_limit", "liability cap", "numeric", ["liability"], cap_no_limit))
     S.append(_s("cap_deleted", "liability cap", "structural", ["liability"], cap_deleted))
     for t, v in [("90", 90), ("one hundred and twenty", 120), ("180", 180)]:
         S.append(_s(f"pricenotice_{t}", "renewal price notice", "numeric", ["term_renewal"], notice_days(t, v)))
