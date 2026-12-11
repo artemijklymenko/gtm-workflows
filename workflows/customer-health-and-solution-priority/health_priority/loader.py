@@ -6,7 +6,18 @@ from pathlib import Path
 import yaml
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_DIR.parent / "data" / "out"
+
+
+def find_repo_root():
+    """Walk up from this file to the folder that holds data/out/accounts.csv."""
+    for folder in Path(__file__).resolve().parents:
+        if (folder / "data" / "out" / "accounts.csv").is_file():
+            return folder
+    raise FileNotFoundError("repo root not found: no parent folder holds data/out/accounts.csv")
+
+
+REPO_ROOT = find_repo_root()
+DATA_DIR = REPO_ROOT / "data" / "out"
 
 
 def load_config(path=None):

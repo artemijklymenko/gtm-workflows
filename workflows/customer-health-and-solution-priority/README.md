@@ -12,7 +12,7 @@ The health score is meant for customer success managers and a Head of CS, and th
 - **Not connected to a CRM.** Nothing writes stages back.
 - **Small samples.** 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
 - The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
-- Terms are explained in the [glossary](../docs/GLOSSARY.md).
+- Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -49,7 +49,7 @@ flowchart TD
 - **Only one of the three "build now" recommendations holds in every setting tested.** It is Shift swap marketplace, which stays "build now" in all 12 sensitivity settings.
 - **Demand for one solution comes mostly from customers lost or at risk.** For Offline mobile mode that share is 61%.
 
-An independent review found problems after the first version. They were fixed one at a time, and [CHANGELOG.md](CHANGELOG.md) has the before and after numbers for each. The answer-key comparison is in [VALIDATION.md](VALIDATION.md), with the top-level context under [What this is and is not](../README.md#what-this-is-and-is-not).
+An independent review found problems after the first version. They were fixed one at a time, and [CHANGELOG.md](CHANGELOG.md) has the before and after numbers for each. The answer-key comparison is in [VALIDATION.md](VALIDATION.md), with the top-level context under [What this is and is not](../../README.md#what-this-is-and-is-not).
 
 The full numbers are in [reports/HEALTH_REPORT.md](reports/HEALTH_REPORT.md) and [reports/SOLUTION_PRIORITY.md](reports/SOLUTION_PRIORITY.md), and under "Results from this run" below.
 
@@ -153,9 +153,9 @@ A custom object for solution requests linked to companies, with the three scores
 ## Run it yourself
 
 ```
-pip install -r customer-health-and-solution-priority/requirements.txt
-python customer-health-and-solution-priority/run.py
-python -m pytest customer-health-and-solution-priority -q
+pip install -r workflows/customer-health-and-solution-priority/requirements.txt
+python workflows/customer-health-and-solution-priority/run.py
+python -m pytest workflows/customer-health-and-solution-priority -q
 ```
 
 Every weight, threshold and hurdle is in `config.yaml`. Files: `health_priority/` (loader, health, backtest, atrisk, priority, charts, reports, validation, pipeline), `DESIGN.md` with its decisions for the owner, `CHANGELOG.md`, `VALIDATION.md`, `reports/`.

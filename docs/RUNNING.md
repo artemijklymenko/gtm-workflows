@@ -41,8 +41,8 @@ python -m pytest workflows/forecast-and-pipeline -q
 python workflows/forecast-and-pipeline/run.py
 
 # customer health and solution priority
-python -m pytest customer-health-and-solution-priority -q
-python customer-health-and-solution-priority/run.py
+python -m pytest workflows/customer-health-and-solution-priority -q
+python workflows/customer-health-and-solution-priority/run.py
 
 # segment coverage (run.py about 75 s, validate.py about 45 s)
 python -m pytest segment-coverage/tests -q

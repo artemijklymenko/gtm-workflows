@@ -1,4 +1,4 @@
-"""One command: python customer-health-and-solution-priority/run.py
+"""One command: python workflows/customer-health-and-solution-priority/run.py
 
 Rebuilds every chart and both reports from the CSV files in data/out and config.yaml.
 """

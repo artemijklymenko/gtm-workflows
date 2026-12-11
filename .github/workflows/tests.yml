@@ -55,9 +55,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r customer-health-and-solution-priority/requirements.txt
-      - run: python -m pytest customer-health-and-solution-priority -q
-      - run: python customer-health-and-solution-priority/run.py
+      - run: pip install -r workflows/customer-health-and-solution-priority/requirements.txt
+      - run: python -m pytest workflows/customer-health-and-solution-priority -q
+      - run: python workflows/customer-health-and-solution-priority/run.py
       - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
         run: git diff --exit-code -- . ':(exclude)*.png'
 
