@@ -41,20 +41,20 @@ QUESTIONS = {
     "pricing": [
         "How is pricing structured for about {n} field workers?", "Is there a per-seat price for a team of {n}?",
         "What does it cost to add {n} more users?", "Do you give a discount for annual billing?", "Can you share the licence cost for {n} people?",
-        "What would our budget need to be for {n} seats?",
+        "What would the budget need to be for {n} seats?",
     ],
     "overtime_and_rules": [
         "Does it flag overtime before it happens?", "How does it handle working-time rules across countries?",
-        "Can it enforce rest periods between shifts?", "Does the tool warn about labour law limits when we plan?",
+        "Can it enforce rest periods between shifts?", "Does the tool warn about labour law limits when planning?",
         "How do you cut overtime without leaving gaps in cover?",
     ],
     "compliance_and_audit": [
-        "Can we export an audit trail for an inspection?", "How do you keep evidence for compliance checks?",
-        "Does it record who changed a shift and when, for audit?", "Is there a report we can hand to a regulator?",
+        "Can an audit trail be exported for an inspection?", "How do you keep evidence for compliance checks?",
+        "Does it record who changed a shift and when, for audit?", "Is there a report to hand to a regulator?",
         "Which certifications does the platform hold?",
     ],
     "payroll_and_integrations": [
-        "Can it export approved hours to payroll?", "Does it integrate with our HR system?", "Is there an API for our own tools?",
+        "Can it export approved hours to payroll?", "Does it integrate with an HR system?", "Is there an API for other tools?",
         "How do you connect to payroll providers?", "Can hours flow to finance without retyping?",
     ],
     "routes_and_dispatch": [
@@ -63,8 +63,8 @@ QUESTIONS = {
         "Does it handle drivers who start at different depots?",
     ],
     "migration_and_pilot": [
-        "How long does migration from spreadsheets take?", "Can we run a pilot with one depot first?", "What does onboarding look like for {n} people?",
-        "Is there a trial we can try with our own rota?", "How hard is it to switch from our current tool?",
+        "How long does migration from spreadsheets take?", "Is a pilot with one depot first possible?", "What does onboarding look like for {n} people?",
+        "Is there a trial to try with a real rota?", "How hard is it to switch from the current tool?",
     ],
     "mobile_and_offline": [
         "Does the mobile app work offline?", "Can staff see shifts on their phone?", "What happens on the app when there is no signal?",
@@ -74,18 +74,18 @@ QUESTIONS = {
         "How do you plan a roster for night shifts?",
     ],
     "data_and_security": [
-        "Where is our data hosted?", "Is the platform GDPR compliant?", "Can data stay in the EU?", "How is access to personal data controlled?",
+        "Where is the data hosted?", "Is the platform GDPR compliant?", "Can data stay in the EU?", "How is access to personal data controlled?",
     ],
     "support_issue": [
-        "Our export failed last week, who should I contact?", "The mobile app is not working for two of our teams, is there a fix coming?",
-        "We saw an error on the shift planner, who should I contact?", "A report is broken for our depot, can someone look?",
+        "The export failed last week, who is the contact for that?", "The mobile app is not working for two teams, is there a fix coming?",
+        "An error showed on the shift planner, who is the contact for that?", "A report is broken for one depot, can someone look?",
     ],
     "other": [
         "Will the slides be shared?", "Is there a recording?", "Do you have a partner programme?", "Do you offer internships?", "Is there a student licence?",
     ],
 }
 QUESTION_PREFIX = ["", "", "", "Quick question: ", "Hi, ", "One more thing: ", "Sorry if covered already, "]
-QUESTION_SUFFIX = ["", "", "", " Thanks", " Thanks!", " (for our team)"]
+QUESTION_SUFFIX = ["", "", "", " Thanks", " Thanks!", " (for a team)"]
 
 TOPIC_WEIGHTS = {
     "logistics": {"overtime_and_rules": 3, "routes_and_dispatch": 3, "pricing": 3, "payroll_and_integrations": 2, "migration_and_pilot": 2, "mobile_and_offline": 1, "shift_swaps_and_planning": 1, "data_and_security": 1, "other": 1},

@@ -49,45 +49,45 @@ brightwellhomecare.example,Brightwell Home Care,private clinics,940,Portugal
 brightwellmarket.example,Brightwell Market,consumer electronics retail,137,Portugal
 brightwellquayengineeringservices.example,Brightwell Quay Engineering Services,telecom installation,94,Ireland
 brightwellworksinstallations.example,Brightwell Works Installations,utilities maintenance,775,Italy
-c0015.example,Firm C-0015 (staffing agency),staffing agency,195,Netherlands
+c0015.example,Firm C-0015 (staffing agency),staffing agency,,Portugal
 c0021.example,Firm C-0021 (management consultancy),management consultancy,241,Netherlands
 c0028.example,Firm C-0028 (management consultancy),management consultancy,38,Poland
-c0032.example,Firm C-0032 (systems integrator),systems integrator,194,Netherlands
-c0038.example,Firm C-0038 (management consultancy),management consultancy,389,Denmark
-c0048.example,Firm C-0048 (management consultancy),management consultancy,119,United Kingdom
-c0070.example,Firm C-0070 (staffing agency),staffing agency,150,Sweden
-c0072.example,Firm C-0072 (staffing agency),,336,Denmark
-c0079.example,Firm C-0079 (systems integrator),systems integrator,73,Spain
-c0082.example,Firm C-0082 (management consultancy),management consultancy,207,Sweden
-c0107.example,Firm C-0107 (systems integrator),systems integrator,44,Belgium
-c0125.example,Firm C-0125 (management consultancy),management consultancy,334,Denmark
-c0132.example,Firm C-0132 (systems integrator),systems integrator,218,Denmark
-c0143.example,Firm C-0143 (systems integrator),systems integrator,117,United Kingdom
+c0032.example,Firm C-0032 (systems integrator),systems integrator,383,Belgium
+c0038.example,Firm C-0038 (management consultancy),management consultancy,43,Poland
+c0048.example,Firm C-0048 (staffing agency),staffing agency,365,Spain
+c0070.example,Firm C-0070 (staffing agency),staffing agency,126,Netherlands
+c0072.example,Firm C-0072 (staffing agency),staffing agency,296,Italy
+c0079.example,Firm C-0079 (staffing agency),staffing agency,322,Netherlands
+c0082.example,Firm C-0082 (staffing agency),staffing agency,323,Spain
+c0107.example,Firm C-0107 (staffing agency),staffing agency,46,Netherlands
+c0125.example,Firm C-0125 (systems integrator),systems integrator,386,France
+c0132.example,Firm C-0132 (systems integrator),systems integrator,238,Sweden
+c0143.example,Firm C-0143 (staffing agency),staffing agency,128,Austria
 c0150.example,Firm C-0150 (systems integrator),systems integrator,382,Netherlands
 c0154.example,Firm C-0154 (management consultancy),management consultancy,56,Sweden
-c0164.example,Firm C-0164 (management consultancy),management consultancy,53,Austria
-c0175.example,Firm C-0175 (management consultancy),management consultancy,28,Germany
-c0186.example,Firm C-0186 (systems integrator),systems integrator,245,Austria
-c0191.example,Firm C-0191 (staffing agency),,366,Ireland
-c0203.example,Firm C-0203 (management consultancy),management consultancy,202,Sweden
-c0204.example,Firm C-0204 (management consultancy),management consultancy,147,Germany
-c0205.example,Firm C-0205 (systems integrator),systems integrator,226,Spain
-c0208.example,Firm C-0208 (staffing agency),staffing agency,131,Ireland
-c0211.example,Firm C-0211 (management consultancy),management consultancy,269,Austria
-c0216.example,Firm C-0216 (management consultancy),management consultancy,74,Ireland
-c0221.example,Firm C-0221 (systems integrator),systems integrator,54,Austria
-c0249.example,Firm C-0249 (staffing agency),staffing agency,240,Poland
-c0258.example,Firm C-0258 (staffing agency),,182,Germany
-c0260.example,Firm C-0260 (systems integrator),systems integrator,19,Netherlands
-c0264.example,Firm C-0264 (management consultancy),management consultancy,359,Poland
-c0278.example,Firm C-0278 (staffing agency),staffing agency,47,Italy
-c0286.example,Firm C-0286 (systems integrator),systems integrator,117,Belgium
-c0287.example,Firm C-0287 (systems integrator),systems integrator,252,Poland
-c0313.example,Firm C-0313 (management consultancy),management consultancy,360,Portugal
-c0317.example,Firm C-0317 (staffing agency),staffing agency,377,Sweden
-c0323.example,Firm C-0323 (systems integrator),systems integrator,90,United Kingdom
-c0346.example,Firm C-0346 (systems integrator),systems integrator,352,Portugal
-c0353.example,Firm C-0353 (staffing agency),staffing agency,302,France
+c0164.example,Firm C-0164 (systems integrator),systems integrator,266,Netherlands
+c0175.example,Firm C-0175 (systems integrator),systems integrator,237,Austria
+c0186.example,Firm C-0186 (systems integrator),systems integrator,391,Austria
+c0190.example,Firm C-0190 (systems integrator),,353,Spain
+c0202.example,Firm C-0202 (staffing agency),staffing agency,,France
+c0203.example,Firm C-0203 (management consultancy),management consultancy,168,Austria
+c0204.example,Firm C-0204 (systems integrator),systems integrator,352,Italy
+c0208.example,Firm C-0208 (systems integrator),systems integrator,106,Denmark
+c0211.example,Firm C-0211 (systems integrator),systems integrator,109,Sweden
+c0215.example,Firm C-0215 (systems integrator),systems integrator,88,Poland
+c0220.example,Firm C-0220 (management consultancy),management consultancy,50,Denmark
+c0264.example,Firm C-0264 (management consultancy),management consultancy,366,France
+c0269.example,Firm C-0269 (staffing agency),staffing agency,,Sweden
+c0273.example,Firm C-0273 (staffing agency),staffing agency,65,Netherlands
+c0278.example,Firm C-0278 (staffing agency),staffing agency,196,Italy
+c0280.example,Firm C-0280 (staffing agency),staffing agency,6,Ireland
+c0299.example,Firm C-0299 (staffing agency),staffing agency,354,Spain
+c0303.example,Firm C-0303 (staffing agency),staffing agency,251,France
+c0322.example,Firm C-0322 (systems integrator),systems integrator,,Italy
+c0343.example,Firm C-0343 (staffing agency),staffing agency,50,Portugal
+c0352.example,Firm C-0352 (staffing agency),staffing agency,115,Netherlands
+c0354.example,Firm C-0354 (systems integrator),systems integrator,345,France
+c0357.example,Firm C-0357 (systems integrator),systems integrator,314,Ireland
 cairnholtcargo.example,Cairnholt Cargo,courier services,466,Poland
 cairnholtfreight.example,Cairnholt Freight,freight and transport,1682,Italy
 cairnholthealthservices.example,Cairnholt Health Services,medical transport,101,Germany
@@ -233,11 +233,8 @@ juniperinstallations.example,Juniper Installations,electrical contracting,149,Sp
 juniperquaytechnicalservices.example,Juniper Quay Technical Services,telecom installation,25,Netherlands
 junipertechnicalservices.example,Juniper Technical Services,facilities maintenance,216,Spain
 juniperworkshomecare.example,Juniper Works Home Care,private clinics,623,Germany
-k01-labs.example,Competitor K-01 (scheduling software vendor),scheduling software vendor,900,Spain
-k02-labs.example,Competitor K-02 (scheduling software vendor),scheduling software vendor,80,Poland
-k03-labs.example,Competitor K-03 (scheduling software vendor),scheduling software vendor,300,Poland
-k04-labs.example,Competitor K-04 (scheduling software vendor),scheduling software vendor,900,United Kingdom
-k06-labs.example,Competitor K-06 (scheduling software vendor),scheduling software vendor,300,Poland
+k01-labs.example,Competitor K-01 (scheduling software vendor),scheduling software vendor,900,Germany
+k02-labs.example,Competitor K-02 (scheduling software vendor),scheduling software vendor,80,Netherlands
 kelderbybayinstallations.example,Kelderby Bay Installations,telecom installation,48,France
 kelderbybridgeengineeringservices.example,Kelderby Bridge Engineering Services,facilities maintenance,328,Spain
 kelderbybridgehaulage.example,Kelderby Bridge Haulage,freight and transport,459,Belgium
@@ -428,223 +425,223 @@ u0004.example,Company U-0004 (warehouse operator),warehouse operator,3884,United
 u0005.example,Company U-0005 (fashion retailer),fashion retailer,113,Sweden
 u0006.example,Company U-0006 (grocery chain),grocery chain,36,France
 u0008.example,Company U-0008 (grocery chain),grocery chain,21,Denmark
-u0010.example,Company U-0010 (facilities services),facilities services,192,Denmark
-u0011.example,Company U-0011 (warehouse operator),warehouse operator,3253,Denmark
-u0012.example,Company U-0012 (facilities services),facilities services,654,Germany
-u0013.example,Company U-0013 (diagnostic lab group),diagnostic lab group,33,United Kingdom
-u0014.example,Company U-0014 (public body),public body,1444,Poland
-u0016.example,Company U-0016 (grocery chain),grocery chain,286,Denmark
-u0018.example,Company U-0018 (last-mile carrier),last-mile carrier,,Austria
+u0010.example,Company U-0010 (freight forwarder),freight forwarder,3635,Poland
+u0011.example,Company U-0011 (courier operator),courier operator,1415,France
+u0012.example,Company U-0012 (warehouse operator),warehouse operator,1618,Austria
+u0013.example,Company U-0013 (software house),software house,2891,Spain
+u0014.example,Company U-0014 (education provider),education provider,242,Ireland
+u0016.example,Company U-0016 (technical installer),technical installer,653,Austria
+u0018.example,Company U-0018 (facilities services),facilities services,702,Poland
 u0019.example,Company U-0019 (fashion retailer),fashion retailer,591,Portugal
 u0020.example,Company U-0020 (field maintenance contractor),field maintenance contractor,831,Belgium
 u0022.example,Company U-0022 (technical installer),technical installer,357,Poland
 u0025.example,Company U-0025 (field maintenance contractor),field maintenance contractor,,Austria
-u0030.example,Company U-0030 (fashion retailer),fashion retailer,898,United Kingdom
-u0031.example,Company U-0031 (public body),public body,2480,Spain
-u0033.example,Company U-0033 (home care provider),home care provider,871,Belgium
-u0034.example,Company U-0034 (last-mile carrier),last-mile carrier,2635,Portugal
-u0035.example,Company U-0035 (retail bank),retail bank,4146,Spain
-u0036.example,Company U-0036 (warehouse operator),warehouse operator,3913,Denmark
-u0039.example,Company U-0039 (retail bank),retail bank,3087,Spain
-u0040.example,Company U-0040 (grocery chain),grocery chain,444,Germany
-u0041.example,Company U-0041 (diagnostic lab group),diagnostic lab group,49,Belgium
-u0042.example,Company U-0042 (grocery chain),grocery chain,605,Portugal
-u0043.example,Company U-0043 (field maintenance contractor),field maintenance contractor,422,Spain
-u0045.example,Company U-0045 (diagnostic lab group),diagnostic lab group,72,Belgium
-u0046.example,Company U-0046 (last-mile carrier),last-mile carrier,928,Denmark
-u0047.example,Company U-0047 (electronics retailer),electronics retailer,157,France
-u0050.example,Company U-0050 (technical installer),technical installer,,Portugal
-u0051.example,Company U-0051 (freight forwarder),freight forwarder,1876,Italy
-u0052.example,Company U-0052 (education provider),education provider,1266,Poland
-u0053.example,Company U-0053 (private clinic group),private clinic group,648,Italy
+u0030.example,Company U-0030 (courier operator),courier operator,1201,Denmark
+u0031.example,Company U-0031 (media agency),media agency,,Poland
+u0033.example,Company U-0033 (freight forwarder),freight forwarder,3241,Netherlands
+u0034.example,Company U-0034 (technical installer),technical installer,452,Germany
+u0035.example,Company U-0035 (public body),,3379,Belgium
+u0036.example,Company U-0036 (freight forwarder),freight forwarder,3939,Italy
+u0039.example,Company U-0039 (diagnostic lab group),diagnostic lab group,13,Italy
+u0040.example,Company U-0040 (freight forwarder),,3892,Sweden
+u0041.example,Company U-0041 (education provider),education provider,4904,Belgium
+u0042.example,Company U-0042 (electronics retailer),electronics retailer,994,Poland
+u0043.example,Company U-0043 (courier operator),courier operator,710,Netherlands
+u0045.example,Company U-0045 (home care provider),home care provider,61,Spain
+u0046.example,Company U-0046 (diagnostic lab group),diagnostic lab group,128,Austria
+u0047.example,Company U-0047 (private clinic group),private clinic group,267,Italy
+u0050.example,Company U-0050 (freight forwarder),freight forwarder,320,France
+u0051.example,Company U-0051 (electronics retailer),,575,United Kingdom
+u0052.example,Company U-0052 (media agency),media agency,148,Ireland
+u0053.example,Company U-0053 (warehouse operator),warehouse operator,1217,Spain
 u0054.example,Company U-0054 (facilities services),facilities services,426,Portugal
 u0055.example,Company U-0055 (courier operator),courier operator,174,Netherlands
 u0056.example,Company U-0056 (fashion retailer),,669,Germany
-u0058.example,Company U-0058 (facilities services),facilities services,47,Sweden
-u0062.example,Company U-0062 (fashion retailer),,10,Denmark
-u0063.example,Company U-0063 (diagnostic lab group),diagnostic lab group,581,Denmark
-u0065.example,Company U-0065 (diagnostic lab group),diagnostic lab group,72,France
-u0068.example,Company U-0068 (education provider),education provider,3029,Austria
-u0071.example,Company U-0071 (field maintenance contractor),field maintenance contractor,878,Ireland
-u0073.example,Company U-0073 (fashion retailer),fashion retailer,40,France
-u0074.example,Company U-0074 (freight forwarder),freight forwarder,1034,United Kingdom
-u0077.example,Company U-0077 (warehouse operator),,3444,United Kingdom
-u0078.example,Company U-0078 (private clinic group),private clinic group,180,Belgium
-u0080.example,Company U-0080 (last-mile carrier),last-mile carrier,745,Poland
-u0081.example,Company U-0081 (private clinic group),private clinic group,198,Germany
-u0083.example,Company U-0083 (last-mile carrier),last-mile carrier,1366,Poland
-u0084.example,Company U-0084 (private clinic group),private clinic group,369,Portugal
-u0085.example,Company U-0085 (private clinic group),private clinic group,633,Spain
-u0086.example,Company U-0086 (field maintenance contractor),field maintenance contractor,759,Portugal
-u0087.example,Company U-0087 (fashion retailer),fashion retailer,269,Poland
-u0088.example,Company U-0088 (facilities services),,537,Austria
-u0090.example,Company U-0090 (grocery chain),grocery chain,651,Belgium
-u0091.example,Company U-0091 (diagnostic lab group),diagnostic lab group,119,Poland
-u0093.example,Company U-0093 (facilities services),facilities services,732,Ireland
-u0095.example,Company U-0095 (freight forwarder),freight forwarder,2072,Italy
-u0097.example,Company U-0097 (fashion retailer),fashion retailer,,Sweden
-u0098.example,Company U-0098 (home care provider),home care provider,503,Netherlands
-u0099.example,Company U-0099 (last-mile carrier),last-mile carrier,2322,Ireland
-u0101.example,Company U-0101 (manufacturer),manufacturer,4335,Italy
-u0102.example,Company U-0102 (courier operator),courier operator,1487,France
-u0103.example,Company U-0103 (software house),software house,2734,Germany
-u0104.example,Company U-0104 (media agency),media agency,,Portugal
-u0105.example,Company U-0105 (education provider),education provider,3582,Netherlands
-u0106.example,Company U-0106 (home care provider),home care provider,204,United Kingdom
-u0108.example,Company U-0108 (warehouse operator),warehouse operator,712,Netherlands
-u0110.example,Company U-0110 (home care provider),home care provider,789,France
-u0111.example,Company U-0111 (diagnostic lab group),diagnostic lab group,223,United Kingdom
-u0112.example,Company U-0112 (retail bank),,4015,Portugal
-u0114.example,Company U-0114 (public body),public body,4470,Austria
-u0115.example,Company U-0115 (field maintenance contractor),field maintenance contractor,725,Germany
-u0116.example,Company U-0116 (manufacturer),manufacturer,4875,Italy
-u0117.example,Company U-0117 (technical installer),technical installer,,Italy
-u0118.example,Company U-0118 (facilities services),facilities services,250,Ireland
-u0120.example,Company U-0120 (electronics retailer),electronics retailer,38,France
-u0121.example,Company U-0121 (courier operator),courier operator,1764,Sweden
-u0122.example,Company U-0122 (fashion retailer),fashion retailer,726,United Kingdom
-u0123.example,Company U-0123 (technical installer),technical installer,230,Italy
-u0124.example,Company U-0124 (courier operator),courier operator,924,Austria
-u0126.example,Company U-0126 (fashion retailer),fashion retailer,895,Austria
-u0129.example,Company U-0129 (private clinic group),private clinic group,651,Sweden
-u0133.example,Company U-0133 (last-mile carrier),last-mile carrier,768,Sweden
-u0134.example,Company U-0134 (courier operator),courier operator,421,Netherlands
-u0136.example,Company U-0136 (software house),,4049,Poland
-u0137.example,Company U-0137 (freight forwarder),freight forwarder,945,Germany
+u0058.example,Company U-0058 (electronics retailer),electronics retailer,820,Sweden
+u0062.example,Company U-0062 (manufacturer),,1268,Belgium
+u0063.example,Company U-0063 (diagnostic lab group),diagnostic lab group,757,Germany
+u0065.example,Company U-0065 (grocery chain),grocery chain,19,Ireland
+u0068.example,Company U-0068 (public body),public body,308,Italy
+u0071.example,Company U-0071 (fashion retailer),fashion retailer,485,United Kingdom
+u0073.example,Company U-0073 (retail bank),retail bank,4155,France
+u0074.example,Company U-0074 (electronics retailer),electronics retailer,908,Germany
+u0077.example,Company U-0077 (field maintenance contractor),field maintenance contractor,604,Germany
+u0078.example,Company U-0078 (freight forwarder),freight forwarder,184,Denmark
+u0080.example,Company U-0080 (warehouse operator),warehouse operator,3649,Ireland
+u0081.example,Company U-0081 (diagnostic lab group),diagnostic lab group,647,Denmark
+u0083.example,Company U-0083 (electronics retailer),electronics retailer,221,Denmark
+u0084.example,Company U-0084 (electronics retailer),electronics retailer,594,Germany
+u0085.example,Company U-0085 (private clinic group),private clinic group,198,Germany
+u0086.example,Company U-0086 (last-mile carrier),last-mile carrier,1638,Spain
+u0087.example,Company U-0087 (private clinic group),private clinic group,111,Belgium
+u0088.example,Company U-0088 (fashion retailer),fashion retailer,133,Spain
+u0090.example,Company U-0090 (warehouse operator),warehouse operator,1598,Belgium
+u0091.example,Company U-0091 (home care provider),home care provider,698,France
+u0093.example,Company U-0093 (diagnostic lab group),diagnostic lab group,778,Belgium
+u0095.example,Company U-0095 (private clinic group),private clinic group,151,Portugal
+u0097.example,Company U-0097 (courier operator),courier operator,2178,Germany
+u0098.example,Company U-0098 (warehouse operator),warehouse operator,3825,Portugal
+u0099.example,Company U-0099 (grocery chain),grocery chain,921,Spain
+u0101.example,Company U-0101 (media agency),media agency,2681,Ireland
+u0102.example,Company U-0102 (technical installer),technical installer,317,Denmark
+u0103.example,Company U-0103 (public body),public body,4450,Poland
+u0104.example,Company U-0104 (diagnostic lab group),diagnostic lab group,63,Ireland
+u0105.example,Company U-0105 (manufacturer),manufacturer,927,United Kingdom
+u0106.example,Company U-0106 (last-mile carrier),last-mile carrier,3409,Spain
+u0108.example,Company U-0108 (courier operator),courier operator,994,Spain
+u0110.example,Company U-0110 (electronics retailer),electronics retailer,460,United Kingdom
+u0111.example,Company U-0111 (last-mile carrier),last-mile carrier,788,Belgium
+u0112.example,Company U-0112 (diagnostic lab group),diagnostic lab group,75,Netherlands
+u0114.example,Company U-0114 (grocery chain),grocery chain,,Denmark
+u0115.example,Company U-0115 (fashion retailer),fashion retailer,762,Denmark
+u0116.example,Company U-0116 (media agency),media agency,4880,Portugal
+u0117.example,Company U-0117 (last-mile carrier),last-mile carrier,1595,Austria
+u0118.example,Company U-0118 (diagnostic lab group),diagnostic lab group,112,United Kingdom
+u0120.example,Company U-0120 (public body),public body,4213,Portugal
+u0121.example,Company U-0121 (grocery chain),grocery chain,763,France
+u0122.example,Company U-0122 (diagnostic lab group),diagnostic lab group,446,Ireland
+u0123.example,Company U-0123 (courier operator),courier operator,2673,France
+u0124.example,Company U-0124 (private clinic group),private clinic group,285,France
+u0126.example,Company U-0126 (warehouse operator),warehouse operator,3081,Spain
+u0129.example,Company U-0129 (electronics retailer),,348,Germany
+u0133.example,Company U-0133 (diagnostic lab group),diagnostic lab group,502,Netherlands
+u0134.example,Company U-0134 (electronics retailer),electronics retailer,363,Austria
+u0136.example,Company U-0136 (media agency),media agency,,France
+u0137.example,Company U-0137 (freight forwarder),freight forwarder,3220,Austria
 u0138.example,Company U-0138 (private clinic group),private clinic group,902,Ireland
-u0139.example,Company U-0139 (education provider),education provider,1889,Belgium
-u0141.example,Company U-0141 (media agency),media agency,4804,Austria
-u0142.example,Company U-0142 (technical installer),technical installer,366,Sweden
-u0144.example,Company U-0144 (freight forwarder),freight forwarder,647,Germany
-u0145.example,Company U-0145 (education provider),education provider,4159,Poland
-u0147.example,Company U-0147 (software house),,4039,Austria
+u0139.example,Company U-0139 (public body),public body,2058,France
+u0141.example,Company U-0141 (home care provider),home care provider,59,Ireland
+u0142.example,Company U-0142 (last-mile carrier),last-mile carrier,281,France
+u0144.example,Company U-0144 (private clinic group),private clinic group,904,Spain
+u0145.example,Company U-0145 (public body),public body,776,Portugal
+u0147.example,Company U-0147 (software house),software house,344,Belgium
 u0152.example,Company U-0152 (private clinic group),private clinic group,429,United Kingdom
 u0157.example,Company U-0157 (freight forwarder),freight forwarder,902,France
 u0158.example,Company U-0158 (technical installer),technical installer,572,France
-u0161.example,Company U-0161 (home care provider),,812,Portugal
-u0162.example,Company U-0162 (education provider),,3195,Sweden
-u0163.example,Company U-0163 (software house),software house,4630,Ireland
-u0165.example,Company U-0165 (diagnostic lab group),diagnostic lab group,681,Spain
-u0166.example,Company U-0166 (diagnostic lab group),diagnostic lab group,533,Sweden
-u0167.example,Company U-0167 (courier operator),courier operator,3853,Portugal
-u0168.example,Company U-0168 (private clinic group),private clinic group,,Austria
-u0169.example,Company U-0169 (home care provider),home care provider,662,Sweden
-u0171.example,Company U-0171 (private clinic group),private clinic group,983,Italy
-u0172.example,Company U-0172 (field maintenance contractor),field maintenance contractor,92,Denmark
-u0173.example,Company U-0173 (education provider),,802,Sweden
-u0177.example,Company U-0177 (software house),software house,4891,Denmark
-u0178.example,Company U-0178 (warehouse operator),warehouse operator,1210,Denmark
-u0179.example,Company U-0179 (private clinic group),private clinic group,113,Portugal
-u0180.example,Company U-0180 (private clinic group),private clinic group,256,Italy
-u0181.example,Company U-0181 (technical installer),technical installer,,Ireland
+u0161.example,Company U-0161 (courier operator),courier operator,3338,Poland
+u0162.example,Company U-0162 (home care provider),home care provider,68,Austria
+u0163.example,Company U-0163 (media agency),media agency,1886,Portugal
+u0165.example,Company U-0165 (field maintenance contractor),field maintenance contractor,802,United Kingdom
+u0166.example,Company U-0166 (private clinic group),private clinic group,997,Germany
+u0167.example,Company U-0167 (warehouse operator),warehouse operator,2827,Poland
+u0168.example,Company U-0168 (home care provider),home care provider,,Austria
+u0169.example,Company U-0169 (courier operator),courier operator,3616,Belgium
+u0171.example,Company U-0171 (home care provider),home care provider,536,Italy
+u0172.example,Company U-0172 (home care provider),home care provider,402,Spain
+u0173.example,Company U-0173 (diagnostic lab group),diagnostic lab group,14,Denmark
+u0177.example,Company U-0177 (software house),software house,1553,Austria
+u0178.example,Company U-0178 (technical installer),,589,United Kingdom
+u0179.example,Company U-0179 (last-mile carrier),last-mile carrier,167,Spain
+u0180.example,Company U-0180 (private clinic group),private clinic group,,Netherlands
+u0181.example,Company U-0181 (warehouse operator),,1008,Netherlands
 u0182.example,Company U-0182 (technical installer),technical installer,729,Austria
-u0184.example,Company U-0184 (public body),,4500,Spain
-u0185.example,Company U-0185 (fashion retailer),fashion retailer,45,Portugal
-u0187.example,Company U-0187 (software house),software house,,Germany
-u0190.example,Company U-0190 (last-mile carrier),last-mile carrier,,Portugal
-u0192.example,Company U-0192 (courier operator),courier operator,1727,Denmark
-u0193.example,Company U-0193 (facilities services),facilities services,,Sweden
-u0194.example,Company U-0194 (home care provider),home care provider,791,Spain
-u0195.example,Company U-0195 (retail bank),,1483,Netherlands
-u0197.example,Company U-0197 (electronics retailer),electronics retailer,55,Italy
-u0198.example,Company U-0198 (field maintenance contractor),field maintenance contractor,343,Austria
-u0199.example,Company U-0199 (media agency),media agency,4600,Spain
-u0200.example,Company U-0200 (grocery chain),grocery chain,29,Poland
-u0201.example,Company U-0201 (private clinic group),private clinic group,385,Italy
-u0202.example,Company U-0202 (home care provider),home care provider,441,United Kingdom
-u0206.example,Company U-0206 (diagnostic lab group),diagnostic lab group,395,Ireland
-u0207.example,Company U-0207 (warehouse operator),warehouse operator,3295,France
-u0209.example,Company U-0209 (home care provider),home care provider,525,Belgium
-u0210.example,Company U-0210 (courier operator),courier operator,1785,Netherlands
-u0212.example,Company U-0212 (home care provider),home care provider,817,Belgium
-u0214.example,Company U-0214 (diagnostic lab group),diagnostic lab group,566,Netherlands
-u0219.example,Company U-0219 (software house),software house,3325,Ireland
-u0220.example,Company U-0220 (diagnostic lab group),diagnostic lab group,61,Portugal
-u0223.example,Company U-0223 (technical installer),technical installer,804,Portugal
-u0224.example,Company U-0224 (private clinic group),private clinic group,571,Portugal
-u0227.example,Company U-0227 (media agency),media agency,1688,United Kingdom
-u0228.example,Company U-0228 (last-mile carrier),last-mile carrier,1493,Ireland
-u0230.example,Company U-0230 (home care provider),home care provider,446,Italy
-u0231.example,Company U-0231 (last-mile carrier),last-mile carrier,450,Ireland
-u0232.example,Company U-0232 (warehouse operator),warehouse operator,2304,Austria
-u0233.example,Company U-0233 (warehouse operator),warehouse operator,3327,Austria
-u0234.example,Company U-0234 (diagnostic lab group),diagnostic lab group,638,Belgium
-u0236.example,Company U-0236 (facilities services),facilities services,847,Spain
-u0237.example,Company U-0237 (diagnostic lab group),diagnostic lab group,968,Spain
-u0238.example,Company U-0238 (diagnostic lab group),diagnostic lab group,991,Ireland
-u0240.example,Company U-0240 (electronics retailer),electronics retailer,923,Belgium
-u0241.example,Company U-0241 (grocery chain),grocery chain,579,France
-u0243.example,Company U-0243 (facilities services),facilities services,852,Italy
-u0244.example,Company U-0244 (freight forwarder),freight forwarder,3613,Portugal
-u0245.example,Company U-0245 (grocery chain),grocery chain,636,United Kingdom
-u0246.example,Company U-0246 (last-mile carrier),last-mile carrier,2400,Portugal
-u0247.example,Company U-0247 (last-mile carrier),last-mile carrier,943,Netherlands
-u0248.example,Company U-0248 (warehouse operator),warehouse operator,2701,United Kingdom
-u0250.example,Company U-0250 (last-mile carrier),last-mile carrier,1920,United Kingdom
-u0252.example,Company U-0252 (electronics retailer),electronics retailer,120,United Kingdom
-u0253.example,Company U-0253 (electronics retailer),electronics retailer,,Belgium
-u0256.example,Company U-0256 (warehouse operator),warehouse operator,2546,Belgium
-u0261.example,Company U-0261 (courier operator),courier operator,122,France
-u0262.example,Company U-0262 (fashion retailer),fashion retailer,818,Ireland
-u0267.example,Company U-0267 (electronics retailer),electronics retailer,639,Belgium
-u0270.example,Company U-0270 (fashion retailer),fashion retailer,873,Denmark
-u0272.example,Company U-0272 (field maintenance contractor),field maintenance contractor,323,Ireland
-u0274.example,Company U-0274 (technical installer),technical installer,318,Denmark
-u0275.example,Company U-0275 (field maintenance contractor),field maintenance contractor,399,United Kingdom
-u0276.example,Company U-0276 (last-mile carrier),last-mile carrier,765,Austria
-u0277.example,Company U-0277 (fashion retailer),fashion retailer,10,Germany
-u0280.example,Company U-0280 (diagnostic lab group),diagnostic lab group,857,Portugal
-u0281.example,Company U-0281 (private clinic group),private clinic group,756,United Kingdom
-u0282.example,Company U-0282 (public body),public body,4914,Austria
-u0284.example,Company U-0284 (fashion retailer),fashion retailer,900,Germany
-u0288.example,Company U-0288 (software house),software house,798,Austria
-u0289.example,Company U-0289 (courier operator),courier operator,1672,Italy
-u0291.example,Company U-0291 (home care provider),home care provider,21,Netherlands
-u0292.example,Company U-0292 (software house),software house,273,Austria
-u0293.example,Company U-0293 (technical installer),technical installer,278,Netherlands
-u0294.example,Company U-0294 (manufacturer),,3388,Belgium
-u0295.example,Company U-0295 (private clinic group),private clinic group,196,Belgium
-u0296.example,Company U-0296 (field maintenance contractor),field maintenance contractor,735,Poland
-u0300.example,Company U-0300 (last-mile carrier),last-mile carrier,3510,Ireland
-u0301.example,Company U-0301 (media agency),media agency,1247,Netherlands
-u0303.example,Company U-0303 (freight forwarder),freight forwarder,3162,France
-u0304.example,Company U-0304 (manufacturer),,3278,Austria
-u0305.example,Company U-0305 (fashion retailer),fashion retailer,401,United Kingdom
-u0306.example,Company U-0306 (retail bank),retail bank,1968,Netherlands
-u0307.example,Company U-0307 (media agency),media agency,1176,Austria
-u0308.example,Company U-0308 (private clinic group),private clinic group,366,Ireland
-u0310.example,Company U-0310 (freight forwarder),freight forwarder,,Poland
-u0311.example,Company U-0311 (software house),,1339,Spain
-u0314.example,Company U-0314 (fashion retailer),fashion retailer,757,Italy
-u0315.example,Company U-0315 (software house),software house,1372,Poland
-u0316.example,Company U-0316 (technical installer),technical installer,632,Germany
-u0318.example,Company U-0318 (electronics retailer),electronics retailer,717,Portugal
-u0319.example,Company U-0319 (warehouse operator),warehouse operator,443,Ireland
-u0320.example,Company U-0320 (warehouse operator),warehouse operator,1811,Poland
-u0321.example,Company U-0321 (warehouse operator),warehouse operator,2070,Poland
-u0322.example,Company U-0322 (private clinic group),private clinic group,19,United Kingdom
-u0327.example,Company U-0327 (media agency),,1925,Spain
-u0328.example,Company U-0328 (technical installer),technical installer,,Germany
-u0329.example,Company U-0329 (field maintenance contractor),,307,Ireland
-u0330.example,Company U-0330 (freight forwarder),freight forwarder,191,Denmark
-u0331.example,Company U-0331 (home care provider),home care provider,913,Ireland
-u0333.example,Company U-0333 (freight forwarder),freight forwarder,530,Poland
-u0336.example,Company U-0336 (fashion retailer),fashion retailer,80,Denmark
-u0337.example,Company U-0337 (courier operator),courier operator,811,Sweden
-u0339.example,Company U-0339 (home care provider),home care provider,52,Portugal
-u0340.example,Company U-0340 (diagnostic lab group),diagnostic lab group,383,France
-u0341.example,Company U-0341 (manufacturer),manufacturer,222,Belgium
-u0342.example,Company U-0342 (private clinic group),private clinic group,817,Germany
-u0343.example,Company U-0343 (warehouse operator),warehouse operator,3692,Portugal
-u0345.example,Company U-0345 (technical installer),technical installer,148,Spain
-u0347.example,Company U-0347 (private clinic group),private clinic group,931,Netherlands
-u0349.example,Company U-0349 (grocery chain),grocery chain,470,Portugal
-u0351.example,Company U-0351 (private clinic group),,597,Spain
-u0352.example,Company U-0352 (private clinic group),private clinic group,12,Belgium
-u0354.example,Company U-0354 (last-mile carrier),last-mile carrier,3446,Austria
-u0355.example,Company U-0355 (grocery chain),grocery chain,409,Italy
-u0356.example,Company U-0356 (fashion retailer),fashion retailer,525,Italy
-u0357.example,Company U-0357 (private clinic group),private clinic group,975,Italy
+u0184.example,Company U-0184 (software house),software house,4360,Ireland
+u0185.example,Company U-0185 (public body),,2148,Portugal
+u0187.example,Company U-0187 (manufacturer),manufacturer,3225,Austria
+u0189.example,Company U-0189 (diagnostic lab group),diagnostic lab group,,United Kingdom
+u0191.example,Company U-0191 (warehouse operator),warehouse operator,2758,Portugal
+u0192.example,Company U-0192 (diagnostic lab group),diagnostic lab group,901,Poland
+u0193.example,Company U-0193 (freight forwarder),freight forwarder,827,Spain
+u0194.example,Company U-0194 (media agency),media agency,3107,Italy
+u0196.example,Company U-0196 (manufacturer),manufacturer,129,Italy
+u0197.example,Company U-0197 (facilities services),facilities services,36,United Kingdom
+u0198.example,Company U-0198 (education provider),education provider,,United Kingdom
+u0199.example,Company U-0199 (grocery chain),grocery chain,24,Portugal
+u0200.example,Company U-0200 (freight forwarder),freight forwarder,1978,Germany
+u0201.example,Company U-0201 (courier operator),courier operator,1014,Spain
+u0205.example,Company U-0205 (warehouse operator),warehouse operator,1308,Denmark
+u0206.example,Company U-0206 (facilities services),facilities services,533,Belgium
+u0209.example,Company U-0209 (diagnostic lab group),,119,Belgium
+u0210.example,Company U-0210 (private clinic group),private clinic group,501,Italy
+u0212.example,Company U-0212 (private clinic group),private clinic group,169,Belgium
+u0218.example,Company U-0218 (manufacturer),manufacturer,3793,Italy
+u0219.example,Company U-0219 (media agency),media agency,2203,Germany
+u0221.example,Company U-0221 (technical installer),technical installer,853,Sweden
+u0222.example,Company U-0222 (diagnostic lab group),diagnostic lab group,618,Belgium
+u0225.example,Company U-0225 (software house),,906,Netherlands
+u0227.example,Company U-0227 (home care provider),home care provider,230,Austria
+u0229.example,Company U-0229 (home care provider),home care provider,701,Ireland
+u0230.example,Company U-0230 (freight forwarder),freight forwarder,146,Sweden
+u0231.example,Company U-0231 (freight forwarder),freight forwarder,2661,Belgium
+u0232.example,Company U-0232 (private clinic group),private clinic group,893,Poland
+u0233.example,Company U-0233 (home care provider),home care provider,869,Spain
+u0235.example,Company U-0235 (home care provider),home care provider,698,Austria
+u0236.example,Company U-0236 (freight forwarder),freight forwarder,610,Austria
+u0237.example,Company U-0237 (facilities services),facilities services,817,Ireland
+u0238.example,Company U-0238 (diagnostic lab group),diagnostic lab group,968,Spain
+u0239.example,Company U-0239 (diagnostic lab group),diagnostic lab group,991,Ireland
+u0240.example,Company U-0240 (courier operator),courier operator,321,Spain
+u0242.example,Company U-0242 (technical installer),technical installer,,Netherlands
+u0247.example,Company U-0247 (public body),public body,1261,Poland
+u0249.example,Company U-0249 (freight forwarder),freight forwarder,590,Denmark
+u0250.example,Company U-0250 (field maintenance contractor),field maintenance contractor,428,Poland
+u0251.example,Company U-0251 (electronics retailer),electronics retailer,707,Sweden
+u0252.example,Company U-0252 (courier operator),courier operator,2789,Netherlands
+u0253.example,Company U-0253 (public body),public body,194,Germany
+u0255.example,Company U-0255 (warehouse operator),warehouse operator,2772,Austria
+u0256.example,Company U-0256 (software house),software house,264,Spain
+u0258.example,Company U-0258 (private clinic group),private clinic group,62,Netherlands
+u0259.example,Company U-0259 (grocery chain),grocery chain,401,Poland
+u0260.example,Company U-0260 (private clinic group),private clinic group,417,Germany
+u0261.example,Company U-0261 (private clinic group),private clinic group,771,France
+u0262.example,Company U-0262 (diagnostic lab group),diagnostic lab group,77,Sweden
+u0263.example,Company U-0263 (electronics retailer),electronics retailer,399,Germany
+u0265.example,Company U-0265 (private clinic group),private clinic group,641,Belgium
+u0266.example,Company U-0266 (electronics retailer),electronics retailer,15,Ireland
+u0267.example,Company U-0267 (facilities services),facilities services,,Italy
+u0268.example,Company U-0268 (field maintenance contractor),,803,Spain
+u0270.example,Company U-0270 (grocery chain),grocery chain,987,Ireland
+u0272.example,Company U-0272 (diagnostic lab group),diagnostic lab group,25,Spain
+u0274.example,Company U-0274 (courier operator),courier operator,2832,Poland
+u0275.example,Company U-0275 (facilities services),,45,Netherlands
+u0276.example,Company U-0276 (facilities services),facilities services,532,Poland
+u0281.example,Company U-0281 (diagnostic lab group),diagnostic lab group,116,Poland
+u0283.example,Company U-0283 (media agency),media agency,4649,Germany
+u0284.example,Company U-0284 (technical installer),technical installer,246,Ireland
+u0285.example,Company U-0285 (freight forwarder),freight forwarder,3673,Austria
+u0286.example,Company U-0286 (education provider),education provider,1432,Germany
+u0287.example,Company U-0287 (public body),public body,,Belgium
+u0288.example,Company U-0288 (facilities services),facilities services,297,Ireland
+u0290.example,Company U-0290 (warehouse operator),,1864,Denmark
+u0291.example,Company U-0291 (freight forwarder),freight forwarder,984,Italy
+u0292.example,Company U-0292 (grocery chain),grocery chain,890,United Kingdom
+u0293.example,Company U-0293 (diagnostic lab group),diagnostic lab group,,Austria
+u0296.example,Company U-0296 (media agency),,4868,Portugal
+u0297.example,Company U-0297 (diagnostic lab group),diagnostic lab group,450,France
+u0300.example,Company U-0300 (fashion retailer),fashion retailer,430,Ireland
+u0302.example,Company U-0302 (home care provider),,280,Italy
+u0304.example,Company U-0304 (warehouse operator),warehouse operator,,Ireland
+u0305.example,Company U-0305 (last-mile carrier),last-mile carrier,2812,United Kingdom
+u0308.example,Company U-0308 (public body),public body,538,United Kingdom
+u0311.example,Company U-0311 (grocery chain),grocery chain,44,United Kingdom
+u0312.example,Company U-0312 (courier operator),courier operator,1021,Belgium
+u0313.example,Company U-0313 (facilities services),facilities services,182,Netherlands
+u0315.example,Company U-0315 (private clinic group),,849,Ireland
+u0316.example,Company U-0316 (field maintenance contractor),field maintenance contractor,,Italy
+u0318.example,Company U-0318 (software house),software house,,Poland
+u0319.example,Company U-0319 (retail bank),retail bank,3084,Germany
+u0320.example,Company U-0320 (grocery chain),grocery chain,940,Denmark
+u0323.example,Company U-0323 (field maintenance contractor),field maintenance contractor,80,United Kingdom
+u0324.example,Company U-0324 (warehouse operator),,2923,Spain
+u0326.example,Company U-0326 (retail bank),retail bank,4144,Italy
+u0327.example,Company U-0327 (warehouse operator),,1531,Italy
+u0328.example,Company U-0328 (grocery chain),grocery chain,256,Belgium
+u0329.example,Company U-0329 (last-mile carrier),last-mile carrier,3874,Portugal
+u0330.example,Company U-0330 (software house),software house,632,Ireland
+u0331.example,Company U-0331 (retail bank),retail bank,3005,Sweden
+u0333.example,Company U-0333 (field maintenance contractor),,307,Ireland
+u0334.example,Company U-0334 (freight forwarder),freight forwarder,191,Denmark
+u0339.example,Company U-0339 (diagnostic lab group),,691,Spain
+u0340.example,Company U-0340 (private clinic group),private clinic group,,Poland
+u0342.example,Company U-0342 (retail bank),retail bank,258,Sweden
+u0344.example,Company U-0344 (grocery chain),grocery chain,777,Sweden
+u0345.example,Company U-0345 (warehouse operator),warehouse operator,3441,Poland
+u0346.example,Company U-0346 (freight forwarder),freight forwarder,3609,Spain
+u0347.example,Company U-0347 (diagnostic lab group),diagnostic lab group,177,Portugal
+u0350.example,Company U-0350 (last-mile carrier),last-mile carrier,3516,Denmark
+u0351.example,Company U-0351 (grocery chain),grocery chain,962,Spain
+u0353.example,Company U-0353 (electronics retailer),electronics retailer,934,Sweden
+u0355.example,Company U-0355 (warehouse operator),warehouse operator,1671,Spain
 umbercrosscargo.example,Umber Cross Cargo,warehousing and distribution,4366,Netherlands
 umberhealthservices.example,Umber Health Services,diagnostic labs,152,United Kingdom
 umbervaledistribution.example,Umber Vale Distribution,courier services,112,Portugal

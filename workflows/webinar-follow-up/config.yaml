@@ -64,7 +64,9 @@ routing:
     R14: [RET_MM]
     R15: [HC_MM]
   sdr_daily_cap: 8              # ASSUMPTION
-  customer_question_due_days: 1
+  customer_question_due_days: 1   # working days after the queued day
+  sdr_due_days: 1
+  ae_due_days: 0                  # same working day
   suppression:
     recent_touch_days: 5
     escalation_open_statuses: [open, escalated]
@@ -96,4 +98,4 @@ question_topics:                # first match wins, in this order
   mobile_and_offline: [offline, mobile, app, phone]
   shift_swaps_and_planning: [swap, rota, roster, shift plan, availability, absence, sickness]
   data_and_security: [hosted, hosting, data residency, security, gdpr, privacy]
-  support_issue: [failed, error, broken, not working, who should i contact, bug, outage]
+  support_issue: [failed, error, broken, not working, who is the contact, bug, outage]

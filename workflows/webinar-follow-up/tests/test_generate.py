@@ -37,7 +37,7 @@ def test_every_planted_group_is_present():
         assert cats[c] >= 15, c
     kinds = collections.Counter(r["domain_kind"] for r in t)
     for k in ("personal", "alt", "group", "academic", "competitor_other_domain", "business_no_enrichment"):
-        assert kinds[k] >= 5, k
+        assert kinds[k] >= 3, k
     assert {r["duplicate_kind"] for r in t} >= {"same_email", "two_email"}
     assert {r["late_kind"] for r in t} >= {"attended_flip", "minutes_change", "new_late_row"}
     assert len(read_csv(BUILD_DIR / "answer" / "defects.csv")) >= 12

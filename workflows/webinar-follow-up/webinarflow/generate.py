@@ -59,6 +59,8 @@ class Gen:
         self.company_n = 0
         self.rows, self.truth, self.persons = [], [], []
         self.used_emails = set()
+        self.used_contacts = set()
+        self._near = {}
         self.contact_rows, self.domain_rows, self.enrich, self.touches, self.dnc, self.escal = [], [], {}, [], [], []
 
     # ---------- CRM stand-ins ----------
@@ -116,9 +118,18 @@ class Gen:
         for c in self.customers:
             if c["contract_start_date"] <= date and not (c["status"] == "churned" and c["churn_or_downgrade_date"] and c["churn_or_downgrade_date"] <= date):
                 cust.add(c["account_id"])
+        self.edge = {d["account_id"] for d in self.deals if d["created_date"] == date or d["close_date"] == date} | {c["account_id"] for c in self.customers if c["contract_start_date"] == date}
         return open_by_acc, cust
 
     # ---------- people ----------
+    def look_alike(self, a):
+        if a not in self._near:
+            import difflib
+            me = self.accounts[a]["name"].lower()
+            best = max((difflib.SequenceMatcher(None, me, self.accounts[b]["name"].lower()).ratio(), b) for b in self.acc_ids if b != a)
+            self._near[a] = best[1]
+        return self._near[a]
+
     def new_email(self, f, ini, domain):
         base = f"{f.lower()}.{ini.lower()}"
         email, k = f"{base}@{domain}", 1
@@ -219,11 +230,11 @@ class Gen:
                 a = account_id
             else:
                 if cat == "open_deal":
-                    pool = [a for a in sorted(open_by_acc)]
+                    pool = [a for a in sorted(open_by_acc) if a not in self.edge]
                 elif cat == "customer":
-                    pool = [a for a in sorted(cust) if a not in open_by_acc]
+                    pool = [a for a in sorted(cust) if a not in open_by_acc and a not in self.edge]
                 else:
-                    pool = [a for a in self.acc_ids if a not in open_by_acc and a not in cust and self.accounts[a]["created_date"] < wcfg["date"]]
+                    pool = [a for a in self.acc_ids if a not in open_by_acc and a not in cust and a not in self.edge and self.accounts[a]["created_date"] < wcfg["date"]]
                 fitpool = [a for a in pool if self.accounts[a]["segment_id"] in fit]
                 grp = [a for a in pool if a in self.group]
                 if grp and rng.random() < 0.12:
@@ -243,14 +254,17 @@ class Gen:
                 p["domain_kind"], domain = "alt", self.alt[a]
             else:
                 p["domain_kind"], domain = "primary", self.primary[a]
-            existing = self.contacts.get(a, [])
+            existing = [c for c in self.contacts.get(a, []) if (wcfg["id"], c["email"]) not in self.used_contacts]
             if p["domain_kind"] == "primary" and existing and rng.random() < g["existing_contact_share"] and not name:
                 c = rng.choice(existing)
+                self.used_contacts.add((wcfg["id"], c["email"]))
                 p["name"], p["email"], p["title"] = c["name"], c["email"], c["title"] if rng.random() < 0.7 else rng.choice(N.TITLES_BUSINESS)
             else:
                 p["email"] = self.new_email(f, ini, domain)
                 p["title"] = rng.choice(N.TITLES_HEALTHCARE if healthcare and acc["segment_id"] == "HC_MM" else N.TITLES_BUSINESS)
             p["company"] = self.typed_company(acc["name"])
+            if p["domain_kind"] in ("alt", "group") and rng.random() < g["typed_other_account"]:
+                p["company"] = self.accounts[self.look_alike(a)]["name"]
         elif cat in ("new_company_in_profile", "outside_profile", "unknown_gap", "unknown_personal", "consultant"):
             self.new_unknown(p, cat, f, ini, wcfg)
         elif cat == "competitor":
@@ -384,7 +398,7 @@ class Gen:
         n_pairs = g["same_name_different_people"]
         for k in range(n_pairs):   # two different people, one name, one company
             nm = (rng.choice(N.FIRST_NAMES), rng.choice("ABCDEFGHIJKLMNOPRSTVW"))
-            pool = [a for a in self.acc_ids if a not in open_by_acc and a not in cust and self.accounts[a]["created_date"] < wcfg["date"] and a not in self.alt and a not in self.group]
+            pool = [a for a in self.acc_ids if a not in open_by_acc and a not in cust and a not in self.edge and self.accounts[a]["created_date"] < wcfg["date"] and a not in self.alt and a not in self.group]
             acc = rng.choice(pool)
             both = k < 3
             p1 = self.person("target_account", wcfg, duration, state, force_attend=True, name=nm, account_id=acc, domain_choice=0.99)
