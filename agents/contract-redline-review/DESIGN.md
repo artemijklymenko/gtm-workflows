@@ -56,7 +56,7 @@ Outputs: `out/reviews/<deal_id>.md`, `out/escalations.csv`, `out/changes.csv` (e
 | Rule | Default | Reason |
 | --- | --- | --- |
 | Alignment score | 0.6 heading similarity plus 0.4 content similarity, one to one, minimum 0.45 | A renumbered or moved clause must still align. Number alone is not trusted. |
-| Cosmetic edit | Equal after whitespace, case, punctuation and quote normalisation. A defined-term rename counts only when applied everywhere. A spelling variant counts only from a short list. A one-word typo fix counts only when the two words look alike and neither is a number or a risk word | Cosmetic edits must not alarm Legal. A rule this narrow errs towards escalation. |
+| Cosmetic edit | Equal after whitespace, case, punctuation and quote normalisation. A defined-term rename counts only when at least 3 sentences support it, and the contract's term is then mapped back to the template's term before the diff. A spelling variant counts only from a short list. A one-word typo fix counts only when the two words look alike and neither is a number or a risk word | Cosmetic edits must not alarm Legal. A rule this narrow errs towards escalation. |
 | Numbers | Digits and words ("ninety", "forty-five", "one hundred and twenty", "twice") read from changed text only. Months become days at 30. | Numbers are the cheapest thing to check exactly. |
 | Numeric result | A floor. The model can make it stricter and never looser. | The brief says a numeric rule is never overridden. |
 | Combine | Severity order: standard, fallback, cannot tell and needs approval, never accepted. The stricter wins. A tie goes to the rules. | Asymmetric on purpose. |
@@ -72,7 +72,7 @@ Outputs: `out/reviews/<deal_id>.md`, `out/escalations.csv`, `out/changes.csv` (e
 1. The parser reads the template into 18 clauses and reads every generated contract, including reformatted headings, without error.
 2. Alignment pairs renumbered and moved clauses correctly and reports added, deleted and unmatched clauses. Accuracy on the 12 alignment cases is at least 95 percent.
 3. Whitespace, numbering, consistent defined-term renames, spelling variants and unchanged moves produce no change row. They are counted.
-4. A rename applied to some occurrences only is not cosmetic.
+4. A rename needs at least 3 supporting sentences to be cosmetic. Fewer than that stays a change.
 5. Digits and words are read as numbers. "forty-five (45) days", "ninety days", "one hundred and twenty days", "twice the annual fees" and "18 months" all parse.
 6. Each numeric band in the playbook yields the stated outcome. A second, separately written checker agrees with the rules on a sweep of values.
 7. A conditional fallback is offered only when the deal context meets its condition.
@@ -120,4 +120,6 @@ Outputs: `out/reviews/<deal_id>.md`, `out/escalations.csv`, `out/changes.csv` (e
 - The `classify_change` baseline takes the stricter of its numeric reading and its keyword reading, and escalates anything it cannot place. A change with one recognised part and one unrecognised part is therefore the baseline's blind spot. That is where the eval shows the baseline failing.
 - An outcome "cannot tell" is kept as its own label. It routes to Legal like a needs-approval change.
 - Cosmetic edits are not changes. A "routine" count on a review page means changes that match the standard position.
+- Where a replaced block holds the same number of sentences on both sides, sentences are paired in order. Unequal blocks are paired by similarity of at least 0.5, and the rest become a delete or an add.
+- The model step is marked assisted: a person approves every output.
 - Contracts are keyed by deal id in the file name. The first line of each contract also names the deal.
