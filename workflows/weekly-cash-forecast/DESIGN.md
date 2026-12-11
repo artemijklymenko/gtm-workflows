@@ -119,3 +119,14 @@ All values live in `config.yaml`.
 - One-time onboarding fees: not invoiced here.
 - Probability distributions for the forecast: point values only. The backtest gives the spread.
 - Tuning of any threshold on the answer key.
+
+## Changes made while building
+
+- The segment and company figures use a plain median of the last 60 settled invoices. A recency weight across customers made no sense.
+- A customer is known on a Monday only from its contract start date. A customer that signs later is not forecast.
+- Month-to-month customers are billed monthly, and each invoice is an instalment at full weight. There are four such customers.
+- The backtest also shows a trailing run-rate and method B with renewals at 100%. The first is a reference. The second measures what the renewal weighting buys.
+- The backtest report splits the 4-week error by whether the customer has history of its own.
+- A customer known to have churned is no longer flagged by the early warning, since the warning is for customers still under contract.
+- The generator draws billing frequency for customers without a quote with annual at 50%, quarterly at 32% and monthly at 18%. The quotes show annual billing at about 70%. A lower annual share gives more customers a payment history to learn from. This is a choice about the test data, and the README says so.
+- `run.py --as-of <Monday> --out <folder>` writes the report for any earlier Monday without touching the committed files.

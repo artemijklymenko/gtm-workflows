@@ -1,0 +1,12 @@
+# Changelog
+
+- 2026-12-11 Design page: problem, workflow, rules, acceptance checks, failure handling.
+- 2026-12-11 Ledger generator: contracts, invoices, payments, disputes and write-offs with planted payer behaviour and an answer key.
+- 2026-12-11 Ledger loader: row validation, quarantine, cut at a Monday, reconciliation.
+- 2026-12-11 Forecast: expected dates by methods A, B and C, scheduled instalments, renewal likelihood, four categories.
+- 2026-12-11 Backtest: walk-forward over every Monday, error and bias at 1, 4, 8 and 13 weeks, trailing run-rate as a reference.
+- 2026-12-11 No-look-ahead tests: altering rows dated on or after a Monday leaves that Monday's forecast unchanged.
+- 2026-12-11 Weekly pieces: ageing, top late payers, bridge from last Monday's forecast.
+- 2026-12-11 Collections worklist and early warning, with a check against the answer key and churn data.
+- 2026-12-11 Cash report, backtest report, three charts and the run command, with an option to report any earlier Monday.
+- 2026-12-11 README, build metadata and documentation tests.
