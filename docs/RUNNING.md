@@ -16,6 +16,8 @@ The first test run checks the shared data. The next two lines run the quote appr
 
 ## Run everything
 
+`make help` lists the shortcuts. `make test` and `make run` go through every build using the commands in each `build.yaml`, `make test-<name>` and `make run-<name>` do one build, and `make check` runs the repo checks, the catalogue check and lint. The commands below are the same ones written out.
+
 Python 3.12 or later. One install line, from the repo root:
 
 ```
