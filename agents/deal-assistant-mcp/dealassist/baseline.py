@@ -477,24 +477,29 @@ def _r_changes(p, q):
     return "\n".join(lines), facts
 
 
+def _was(v):
+    return "empty" if v is None else v
+
+
 def _r_propose(p, q):
-    ch = "; ".join(f"{c['field']} {c['from'] if c['from'] is not None else 'empty'} to {unfence(str(c['to']))}" for c in p["changes"])
+    ch = "; ".join(f"{c['field']} {_was(c['from'])} to {unfence(str(c['to']))}" for c in p["changes"])
     who = ", ".join(f"{a['name']} ({a['rep_id']})" for a in p["can_be_decided_by"])
     return (f"Proposal {p['proposal_id']} created for {p['deal_id']}: {ch}. Nothing has changed yet. It can be approved by {who}."), \
         [_fact("proposal_id", p, "proposal_id"), _fact("deal_id", p, "deal_id")]
 
 
 def _r_pending(p, q):
-    lines = [f"{len(p['to_decide'])} proposals wait for your decision and {len(p['proposed_by_me'])} of yours wait for someone else."]
+    a, b = p['to_decide_count'], p['proposed_by_me_count']
+    lines = [f"{a} {'proposal waits' if a == 1 else 'proposals wait'} for your decision and {b} of yours {'waits' if b == 1 else 'wait'} for someone else."]
     facts = []
     for x in p["to_decide"] + p["proposed_by_me"]:
-        lines.append(f"- {x['proposal_id']} on {x['deal_id']}: " + "; ".join(f"{c['field']} {c['from']} to {unfence(str(c['to']))}" for c in x["changes"]) + f" (by {x['proposed_by_name']}, risk {x['risk']})")
+        lines.append(f"- {x['proposal_id']} on {x['deal_id']}: " + "; ".join(f"{c['field']} {_was(c['from'])} to {unfence(str(c['to']))}" for c in x["changes"]) + f" (by {x['proposed_by_name']}, risk {x['risk']})")
         facts.append(_fact(f"{x['proposal_id']}_id", x, "proposal_id"))
     return "\n".join(lines), facts
 
 
 def _r_approve(p, q):
-    ch = "; ".join(f"{c['field']} {c['from']} to {unfence(str(c['to']))}" for c in p["applied"])
+    ch = "; ".join(f"{c['field']} {_was(c['from'])} to {unfence(str(c['to']))}" for c in p["applied"])
     return f"{p['proposal_id']} approved and applied to {p['deal_id']}: {ch}.", [_fact("proposal_id", p, "proposal_id"), _fact("deal_id", p, "deal_id")]
 
 

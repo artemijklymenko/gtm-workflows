@@ -645,7 +645,7 @@ class DealService:
 
     def _list_my_pending_approvals(self, scope, tg):
         to_decide, mine = self._my_proposals(scope)
-        return {"count_returned": len(to_decide), "to_decide": [self._proposal_view(scope, tg, p, d) for p, d in to_decide],
+        return {"count_returned": len(to_decide), "to_decide_count": len(to_decide), "proposed_by_me_count": len(mine), "to_decide": [self._proposal_view(scope, tg, p, d) for p, d in to_decide],
                 "proposed_by_me": [self._proposal_view(scope, tg, p, d) for p, d in mine]}
 
     def _find_decidable(self, scope, proposal_id, verb):
