@@ -9,3 +9,7 @@
 - 2026-12-11: Eval harness, graders and scorecards.
 - 2026-12-11: Manifest loader and validator.
 - 2026-12-11: Live run entry point (python -m agentkit.live).
+- 2026-12-11: Minimal example agent, used by the README and a test.
+- 2026-12-11: Tests grouped by behaviour, with helpers for fresh folders.
+- 2026-12-11: Requirements, build metadata and README.
+- 2026-12-11: Doc and hygiene tests.
