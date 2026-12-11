@@ -26,6 +26,8 @@ Date-anchored rows compare 2026-09-01 to 2026-11-30 with 2026-06-01 to 2026-08-3
 | Source mix: outbound_sdr | 38.7% | 30.0% | no clear change (move of +29.1% is inside the noise, z = 1.33) | 111 and 100 deals |
 | Source mix: partner | 19.8% | 16.0% | no clear change (move of +23.9% is inside the noise, z = 0.72) | 111 and 100 deals |
 
+Sales velocity rose 2.8-fold (EUR 22 per day to EUR 62 per day) while 4 of its 4 inputs show no clear change. It carries no test of its own, so on its own it would read as a large move. See the step to cut in the README.
+
 **Where the guard stopped a false alarm.** 8 of the 9 rows with a change test moved by 10% or more. None cleared the guard. A report without one would have raised 8 alarms this week. The three largest:
 
 | Metric | Apparent move | Figures | Deals | Why it is not a change |

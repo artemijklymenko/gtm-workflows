@@ -96,6 +96,15 @@ class Pack:
             out.append([r["label"], cur, pri, verdict, basis])
         self.add(*table(["Metric", "This period", "Prior period", "Change", "Basis"], out))
         self.add("")
+        vel = next(r for r in rows if r["key"] == "velocity")
+        inputs = [r for r in rows if r["key"] in ("opps", "win_rate_count", "avg_deal", "cycle")]
+        quiet = sum(1 for r in inputs if r["verdict"] and not r["verdict"].called)
+        if vel["current"] and vel["prior"]:
+            self.add("Sales velocity rose %s-fold (%s to %s) while %s of its %s inputs show no clear change. It carries no test of its own, "
+                     "so on its own it would read as a large move. See the step to cut in the README."
+                     % (self.fact("velocity_fold", round(vel["current"] / vel["prior"], 1), lambda x: "%.1f" % x, S),
+                        self.fact("h_velocity_prior", vel["prior"], eur_day, S), self.fact("h_velocity_cur", vel["current"], eur_day, S),
+                        self.fact("velocity_quiet_inputs", quiet, num, S), self.fact("velocity_inputs", len(inputs), num, S)), "")
         stopped = [r for r in rows if r["verdict"] is not None and r["verdict"].looked_big and not r["verdict"].called]
         stopped.sort(key=lambda r: (-abs(r["verdict"].relative), r["key"]))
         self.t["stopped"] = stopped
