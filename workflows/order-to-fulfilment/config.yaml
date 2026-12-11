@@ -98,6 +98,23 @@ validation:
   payment_wait_hours: 48
   ship_countries: [Austria, Belgium, Denmark, France, Germany, Ireland, Italy, Netherlands, Poland, Portugal, Spain, Sweden, United Kingdom, Switzerland, Norway]
   eu_countries: [Austria, Belgium, Denmark, France, Germany, Ireland, Italy, Netherlands, Poland, Portugal, Spain, Sweden]
+  # Shape of a postcode per destination. Shape only: a well-formed code that does not belong to the city still passes.
+  postcode_formats:
+    Austria: {pattern: '^\d{4}$', example: "8010"}
+    Belgium: {pattern: '^\d{4}$', example: "9000"}
+    Denmark: {pattern: '^\d{4}$', example: "8000"}
+    France: {pattern: '^\d{5}$', example: "69001"}
+    Germany: {pattern: '^\d{5}$', example: "20095"}
+    Ireland: {pattern: '^[A-Z]\d{2} ?[A-Z0-9]{4}$', example: "D02 X285"}
+    Italy: {pattern: '^\d{5}$', example: "10121"}
+    Netherlands: {pattern: '^\d{4} ?[A-Z]{2}$', example: "3511 AB"}
+    Norway: {pattern: '^\d{4}$', example: "0150"}
+    Poland: {pattern: '^\d{2}-\d{3}$', example: "80-001"}
+    Portugal: {pattern: '^\d{4}-\d{3}$', example: "4000-001"}
+    Spain: {pattern: '^\d{5}$', example: "46001"}
+    Sweden: {pattern: '^\d{3} ?\d{2}$', example: "211 20"}
+    Switzerland: {pattern: '^\d{4}$', example: "4001"}
+    United Kingdom: {pattern: '^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$', example: "LS1 4AP"}
   customs_fields: [declared_value_eur, tariff_code, contact_role]
   country_aliases:
     uk: United Kingdom
@@ -138,6 +155,10 @@ validation:
       owner: customer
       blocking: true
       fix: "Ask the buyer for the postcode of {country}, then edit the order address."
+    ADDR_POSTCODE_FORMAT:
+      owner: customer
+      blocking: true
+      fix: "Postcode {value!r} does not have the shape of a {country} postcode (for example {example}). Ask the buyer to check it."
     COUNTRY_NOT_SHIPPED:
       owner: support
       blocking: true

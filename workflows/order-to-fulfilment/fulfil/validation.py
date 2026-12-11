@@ -6,7 +6,7 @@ from datetime import timedelta
 from .config import dt, iso
 
 EXC_KINDS = {  # planted kind -> exception code expected
-    "postcode_missing": "ADDR_POSTCODE_MISSING", "postcode_placeholder": "ADDR_POSTCODE_MISSING", "country_not_shipped": "COUNTRY_NOT_SHIPPED", "name_too_long": "NAME_TOO_LONG",
+    "postcode_missing": "ADDR_POSTCODE_MISSING", "postcode_placeholder": "ADDR_POSTCODE_MISSING", "postcode_wrong_format": "ADDR_POSTCODE_FORMAT", "country_not_shipped": "COUNTRY_NOT_SHIPPED", "name_too_long": "NAME_TOO_LONG",
     "photo_ref_missing": "PHOTO_REF_MISSING", "personalisation_mismatch": "PERSONALISATION_COUNT", "duplicate_staff_no": "DUPLICATE_STAFF_NO", "staff_no_format": "STAFF_NO_FORMAT",
     "qty_out_of_range": "QTY_OUT_OF_RANGE", "customs_missing": "CUSTOMS_MISSING", "out_of_stock": "OUT_OF_STOCK", "payment_amount_mismatch": "PAYMENT_AMOUNT_MISMATCH",
     "paid_twice": "DOUBLE_PAYMENT", "payment_not_captured": "PAYMENT_NOT_CAPTURED", "account_not_found": "ACCOUNT_NOT_FOUND", "edit_after_submission": "EDIT_AFTER_SUBMISSION",
@@ -73,7 +73,6 @@ def compare(store, vendor, answer, cfg):
     res["events"].append(("stale edits planted (older revision arriving late)", len(kinds.get("stale_edit", set())), "ignored as stale", len(kinds.get("stale_edit", set()) & stale), "ignored but not planted", len(stale - kinds.get("stale_edit", set()))))
     # vendor and uncovered
     ship = {o: s for o, s in states.items()}
-    res["uncovered"].append(("postcode_wrong_format", len(kinds.get("postcode_wrong_format", set())), "no rule checks the format per country", sum(1 for o in kinds.get("postcode_wrong_format", set()) if not exc_for(store, o))))
     rec = defaultdict(set)
     for r in store.q("SELECT check_name, ref FROM recon"):
         rec[r["check_name"]].add(r["ref"].split(":")[0])
@@ -141,7 +140,9 @@ def markdown(res):
         L.append("| " + " | ".join(str(x) for x in v) + " |")
     L += ["", "## Planted problems no rule looks for", ""]
     for u in res["uncovered"]:
-        L.append(f"- {u[0]}: {u[1]} planted, {u[3]} passed with no exception. Reason: {u[2]}. The vendor or the carrier would find these. This is a known gap, not a miss of a rule that exists.")
+        L.append(f"- {u[0]}: {u[1]} planted, {u[3]} passed with no exception. Reason: {u[2]}.")
+    if not res["uncovered"]:
+        L.append("- None. Every planted kind has a rule. The postcode rule checks the shape for the country only, so a well-formed postcode that does not belong to the city would pass, and none was planted.")
     L += ["", "## What this comparison can and cannot say", "",
           "- The planted problems and the rules were written by the same author, so a high catch rate shows the rules do what they say. It says nothing about problems nobody thought to plant.",
           "- False alarms are listed with the reason found by looking at the planted kinds. Look-alike orders (a name of exactly 28 characters, a payment that arrived after 48 hours) are there to test the edges of a rule.", ""]

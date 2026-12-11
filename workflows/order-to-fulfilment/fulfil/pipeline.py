@@ -15,7 +15,7 @@ from .validate import Failure, apply_fixes, validate
 from .vendor import VendorTimeout, VendorUnavailable
 
 # Codes that validate() produces. Only these clear themselves when the condition goes away.
-VALIDATION_CODES = {"ADDR_POSTCODE_MISSING", "COUNTRY_NOT_SHIPPED", "NAME_TOO_LONG", "PHOTO_REF_MISSING", "PERSONALISATION_COUNT", "OUT_OF_STOCK", "CUSTOMS_MISSING",
+VALIDATION_CODES = {"ADDR_POSTCODE_MISSING", "ADDR_POSTCODE_FORMAT", "COUNTRY_NOT_SHIPPED", "NAME_TOO_LONG", "PHOTO_REF_MISSING", "PERSONALISATION_COUNT", "OUT_OF_STOCK", "CUSTOMS_MISSING",
                     "QTY_OUT_OF_RANGE", "STAFF_NO_FORMAT", "DUPLICATE_STAFF_NO", "PAYMENT_AMOUNT_MISMATCH", "DOUBLE_PAYMENT", "ACCOUNT_NOT_FOUND", "VALIDATION_ERROR"}
 CRASH_POINTS = ["after_cut", "after_file", "after_mark", "after_call", "after_record"]
 ACTIVE_LINE = ("pending", "batched", "attempting", "holding", "submitted", "in_production", "part_shipped", "shipped")

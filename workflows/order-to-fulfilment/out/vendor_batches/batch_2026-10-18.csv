@@ -7,11 +7,6 @@ batch_day,key,row_type,order_id,line_no,sku,qty,badge_no,template,name_line,role
 2026-10-18,SO-10080:1:r1,BADGE,SO-10080,1,BADGE-STD,6,4,STD-86x54,Emre Ostcalzar,Installer,58288,ph/0080/0104.jpg,,,,,,,,SO-10080 L1 badge 4/6: Emre Ostcalzar | Installer | no. 58288 | ph/0080/0104.jpg | STD-86x54
 2026-10-18,SO-10080:1:r1,BADGE,SO-10080,1,BADGE-STD,6,5,STD-86x54,Sven Tordun,Team leader,92202,ph/0080/0105.jpg,,,,,,,,SO-10080 L1 badge 5/6: Sven Tordun | Team leader | no. 92202 | ph/0080/0105.jpg | STD-86x54
 2026-10-18,SO-10080:1:r1,BADGE,SO-10080,1,BADGE-STD,6,6,STD-86x54,Anouk Zarmor,Team leader,11022,ph/0080/0106.jpg,,,,,,,,SO-10080 L1 badge 6/6: Anouk Zarmor | Team leader | no. 11022 | ph/0080/0106.jpg | STD-86x54
-2026-10-18,SO-10090:1:r1,LINE,SO-10090,1,BADGE-STD,4,,,,,,,Raventhorpe Stores,Station Road 118,Bilbao,12,Spain,,,
-2026-10-18,SO-10090:1:r1,BADGE,SO-10090,1,BADGE-STD,4,1,STD-86x54,Pia Juntornar,Site coordinator,55531,ph/0090/0101.jpg,,,,,,,,SO-10090 L1 badge 1/4: Pia Juntornar | Site coordinator | no. 55531 | ph/0090/0101.jpg | STD-86x54
-2026-10-18,SO-10090:1:r1,BADGE,SO-10090,1,BADGE-STD,4,2,STD-86x54,Kali Vekgar,Fleet mechanic,81757,ph/0090/0102.jpg,,,,,,,,SO-10090 L1 badge 2/4: Kali Vekgar | Fleet mechanic | no. 81757 | ph/0090/0102.jpg | STD-86x54
-2026-10-18,SO-10090:1:r1,BADGE,SO-10090,1,BADGE-STD,4,3,STD-86x54,Bram Ulzartor,Service engineer,01495,ph/0090/0103.jpg,,,,,,,,SO-10090 L1 badge 3/4: Bram Ulzartor | Service engineer | no. 01495 | ph/0090/0103.jpg | STD-86x54
-2026-10-18,SO-10090:1:r1,BADGE,SO-10090,1,BADGE-STD,4,4,STD-86x54,Quin Lunzarjun,Installer,20170,ph/0090/0104.jpg,,,,,,,,SO-10090 L1 badge 4/4: Quin Lunzarjun | Installer | no. 20170 | ph/0090/0104.jpg | STD-86x54
 2026-10-18,SO-10127:1:r1,LINE,SO-10127,1,BADGE-PLUS,37,,,,,,,Elmstead Home & Garden,Depot Lane 50,Bari,97665,Italy,,,
 2026-10-18,SO-10127:1:r1,BADGE,SO-10127,1,BADGE-PLUS,37,1,PLUS-86x54-LANYARD,Vik Dunsel,Fleet mechanic,18600,ph/0127/0101.jpg,,,,,,,,SO-10127 L1 badge 1/37: Vik Dunsel | Fleet mechanic | no. 18600 | ph/0127/0101.jpg | PLUS-86x54-LANYARD
 2026-10-18,SO-10127:1:r1,BADGE,SO-10127,1,BADGE-PLUS,37,2,PLUS-86x54-LANYARD,Emre Keshal,Night nurse,62284,ph/0127/0102.jpg,,,,,,,,SO-10127 L1 badge 2/37: Emre Keshal | Night nurse | no. 62284 | ph/0127/0102.jpg | PLUS-86x54-LANYARD

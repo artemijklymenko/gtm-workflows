@@ -202,9 +202,11 @@ class Gen:
         go("postcode_placeholder", "ADDR_POSTCODE_MISSING", free, pc_ph, lambda o: R(o, "ADDR_POSTCODE_MISSING", "patch", {"ship_to.postcode": postcode(rng, o["country"])}, owner="customer"))
 
         def pc_fmt(o):
-            o["ship_to"]["postcode"] = "12"
-            return "postcode '12' has the wrong length for " + o["country"]
-        go("postcode_wrong_format", "", free, pc_fmt)
+            good = o["ship_to"]["postcode"]
+            o["ship_to"]["postcode"] = good[:-1] if o["n"] % 2 else good + "0"
+            o["good_postcode"] = good
+            return f"postcode {o['ship_to']['postcode']!r} is not the shape of a {o['country']} postcode"
+        go("postcode_wrong_format", "ADDR_POSTCODE_FORMAT", free, pc_fmt, lambda o: R(o, "ADDR_POSTCODE_FORMAT", "patch", {"ship_to.postcode": o["good_postcode"]}, owner="customer"))
 
         def c_ns(o):
             o["country"] = rng.choice(UNSUPPORTED)

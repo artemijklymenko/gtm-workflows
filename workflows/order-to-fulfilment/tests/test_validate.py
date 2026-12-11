@@ -241,3 +241,57 @@ def test_print_spec_refuses_data_it_cannot_print():
     del d["lines"][0]["personalisation"][0]["name"]
     with pytest.raises(KeyError):
         build_payload("O1", d, d["lines"][0], 1, C)
+
+
+# ---- postcode shape
+def test_every_country_the_vendor_ships_to_has_a_postcode_shape():
+    c = cfg()["validation"]
+    assert set(c["ship_countries"]) == set(c["postcode_formats"])
+
+
+def test_the_example_in_each_postcode_shape_passes_its_own_shape():
+    import re
+    for country, f in cfg()["validation"]["postcode_formats"].items():
+        assert re.match(f["pattern"], f["example"]), country
+
+
+def test_postcodes_of_the_wrong_shape_are_caught_for_each_country():
+    import re
+    for country, f in cfg()["validation"]["postcode_formats"].items():
+        good = f["example"]
+        for bad in (good[:-1], good + "0", "12", "ABCDE"):
+            if re.match(f["pattern"], bad):
+                continue
+            doc = with_("ship_to.country", country)
+            doc = {**doc, "ship_to": {**doc["ship_to"], "country": country, "postcode": bad}}
+            doc["customs"] = {"declared_value_eur": 1, "tariff_code": "x", "contact_role": "y"}
+            assert "ADDR_POSTCODE_FORMAT" in codes(doc), (country, bad)
+            assert "ADDR_POSTCODE_MISSING" not in codes(doc)
+
+
+def test_the_postcodes_the_generator_makes_pass_the_shape_for_every_country():
+    import random
+    from fulfil.gen_inputs import postcode
+    rng = random.Random(7)
+    for country in cfg()["validation"]["ship_countries"]:
+        for _ in range(200):
+            doc = payload(country=country)
+            doc["ship_to"]["postcode"] = postcode(rng, country)
+            doc["customs"] = {"declared_value_eur": 1, "tariff_code": "x", "contact_role": "y"}
+            assert "ADDR_POSTCODE_FORMAT" not in codes(doc), (country, doc["ship_to"]["postcode"])
+
+
+def test_a_lower_case_postcode_is_fixed_before_the_shape_is_checked():
+    from fulfil.validate import apply_fixes
+    doc = payload(country="United Kingdom")
+    doc["ship_to"]["postcode"] = "ls1 4ap"
+    doc["customs"] = {"declared_value_eur": 1, "tariff_code": "x", "contact_role": "y"}
+    fixed, fixes = apply_fixes(doc, cfg())
+    assert fixes and "ADDR_POSTCODE_FORMAT" not in codes(fixed)
+
+
+def test_the_postcode_shape_failure_names_the_country_and_an_example():
+    doc = payload(country="Germany")
+    doc["ship_to"]["postcode"] = "2009"
+    f = [x for x in validate(doc, cfg()) if x.code == "ADDR_POSTCODE_FORMAT"][0]
+    assert f.params["country"] == "Germany" and f.params["example"] == "20095" and f.params["value"] == "2009"

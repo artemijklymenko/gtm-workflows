@@ -1,13 +1,11 @@
 check,ref,detail,first_day,last_day,open_now
-stuck_in_state,SO-10530,held for 2146 hours,2026-09-07,2026-11-30,yes
 stuck_in_state,SO-10582,awaiting_payment for 2098 hours,2026-09-11,2026-11-30,yes
-stuck_in_state,SO-10364,held for 1968 hours,2026-09-14,2026-11-30,yes
-shipped_more_than_ordered,SO-10144:1:r1,vendor shipped 19 of 18 ordered,2026-09-19,2026-11-30,yes
+shipped_more_than_ordered,SO-10144:1:r1,vendor shipped 19 of 18 ordered,2026-09-20,2026-11-30,yes
 stuck_in_state,SO-10193,awaiting_payment for 1853 hours,2026-09-21,2026-11-30,yes
 stuck_in_state,SO-10446,awaiting_payment for 1732 hours,2026-09-26,2026-11-30,yes
 stuck_in_state,SO-10404,awaiting_payment for 1576 hours,2026-10-03,2026-11-30,yes
-stuck_in_state,SO-10493,part_shipped for 1563 hours,2026-10-03,2026-11-30,yes
-shipped_more_than_ordered,SO-10044:1:r1,vendor shipped 30 of 29 ordered,2026-10-07,2026-11-30,yes
+stuck_in_state,SO-10493,part_shipped for 1580 hours,2026-10-03,2026-11-30,yes
+stuck_in_state,SO-10049,held for 1418 hours,2026-10-07,2026-11-30,yes
 stuck_in_state,SO-10402,held for 1423 hours,2026-10-07,2026-11-30,yes
 paid_not_submitted,SO-10313,"paid 33 hours ago, state queued, nothing at the vendor, no open exception",2026-10-08,2026-10-08,no
 paid_not_submitted,SO-10342,"paid 33 hours ago, state queued, nothing at the vendor, no open exception",2026-10-08,2026-10-08,no
@@ -18,57 +16,56 @@ submitted_not_acknowledged,SO-10086:2:r1,attempting for 10 hours since the cut-o
 submitted_not_acknowledged,SO-10277:1:r1,attempting for 10 hours since the cut-off,2026-10-08,2026-10-08,no
 submitted_not_acknowledged,SO-10313:1:r1,attempting for 10 hours since the cut-off,2026-10-08,2026-10-08,no
 submitted_not_acknowledged,SO-10342:1:r1,attempting for 10 hours since the cut-off,2026-10-08,2026-10-08,no
+submitted_not_acknowledged,SO-10369:1:r1,attempting for 10 hours since the cut-off,2026-10-08,2026-10-08,no
 submitted_not_acknowledged,SO-10500:1:r1,attempting for 10 hours since the cut-off,2026-10-08,2026-10-08,no
 vendor_unreadable,2026-10-08,"the vendor could not be read, vendor checks skipped",2026-10-08,2026-10-08,no
-stuck_in_state,SO-10151,held for 1354 hours,2026-10-10,2026-11-30,yes
+shipped_more_than_ordered,SO-10044:1:r1,vendor shipped 30 of 29 ordered,2026-10-09,2026-11-30,yes
 stuck_in_state,SO-10513,awaiting_payment for 1252 hours,2026-10-16,2026-11-30,yes
 stuck_in_state,SO-10496,held for 1191 hours,2026-10-17,2026-11-30,yes
 stuck_in_state,SO-10057,held for 268 hours,2026-10-18,2026-10-24,no
+stuck_in_state,SO-10434,held for 1113 hours,2026-10-20,2026-11-30,yes
 stuck_in_state,SO-10235,held for 295 hours,2026-10-24,2026-10-31,no
 stuck_in_state,SO-10487,held for 182 hours,2026-10-27,2026-10-29,no
 stuck_in_state,SO-10247,held for 202 hours,2026-10-28,2026-10-31,no
-shipped_with_no_order,SO-99001:1:r0,vendor job VJ-00395 has no order here and has shipped,2026-10-30,2026-11-30,yes
+shipped_with_no_order,SO-99001:1:r0,vendor job VJ-00396 has no order here and has shipped,2026-10-30,2026-11-30,yes
 stuck_in_state,SO-10034,held for 197 hours,2026-10-30,2026-11-02,no
 stuck_in_state,SO-10457,held for 253 hours,2026-10-31,2026-11-05,no
 paid_not_submitted,SO-10304,"paid 56 hours ago, state queued, nothing at the vendor, no open exception",2026-11-12,2026-11-13,no
 paid_not_submitted,SO-10468,"paid 55 hours ago, state queued, nothing at the vendor, no open exception",2026-11-12,2026-11-13,no
 stuck_in_state,SO-10304,queued for 56 hours,2026-11-12,2026-11-13,no
 stuck_in_state,SO-10468,queued for 55 hours,2026-11-12,2026-11-13,no
+submitted_not_acknowledged,SO-10015:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 submitted_not_acknowledged,SO-10242:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 submitted_not_acknowledged,SO-10244:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 submitted_not_acknowledged,SO-10244:2:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 submitted_not_acknowledged,SO-10304:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
-submitted_not_acknowledged,SO-10311:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 submitted_not_acknowledged,SO-10447:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 submitted_not_acknowledged,SO-10468:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 submitted_not_acknowledged,SO-10531:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 submitted_not_acknowledged,SO-10583:1:r1,attempting for 34 hours since the cut-off,2026-11-12,2026-11-13,no
 vendor_unreadable,2026-11-12,"the vendor could not be read, vendor checks skipped",2026-11-12,2026-11-12,no
+paid_not_submitted,SO-10015,"paid 40 hours ago, state queued, nothing at the vendor, no open exception",2026-11-13,2026-11-13,no
 paid_not_submitted,SO-10242,"paid 52 hours ago, state queued, nothing at the vendor, no open exception",2026-11-13,2026-11-13,no
 paid_not_submitted,SO-10244,"paid 38 hours ago, state queued, nothing at the vendor, no open exception",2026-11-13,2026-11-13,no
-paid_not_submitted,SO-10311,"paid 52 hours ago, state queued, nothing at the vendor, no open exception",2026-11-13,2026-11-13,no
 paid_not_submitted,SO-10420,"paid 31 hours ago, state queued, nothing at the vendor, no open exception",2026-11-13,2026-11-13,no
 paid_not_submitted,SO-10447,"paid 35 hours ago, state queued, nothing at the vendor, no open exception",2026-11-13,2026-11-13,no
 paid_not_submitted,SO-10531,"paid 34 hours ago, state queued, nothing at the vendor, no open exception",2026-11-13,2026-11-13,no
 paid_not_submitted,SO-10583,"paid 38 hours ago, state queued, nothing at the vendor, no open exception",2026-11-13,2026-11-13,no
+stuck_in_state,SO-10015,queued for 40 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10078,submitted for 58 hours,2026-11-13,2026-11-13,no
-stuck_in_state,SO-10119,submitted for 58 hours,2026-11-13,2026-11-13,no
-stuck_in_state,SO-10179,submitted for 58 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10242,queued for 52 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10244,queued for 38 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10259,submitted for 58 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10276,submitted for 58 hours,2026-11-13,2026-11-13,no
-stuck_in_state,SO-10311,queued for 52 hours,2026-11-13,2026-11-13,no
-stuck_in_state,SO-10398,submitted for 58 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10420,queued for 31 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10447,queued for 35 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10472,submitted for 58 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10531,queued for 34 hours,2026-11-13,2026-11-13,no
 stuck_in_state,SO-10583,queued for 38 hours,2026-11-13,2026-11-13,no
-submitted_not_acknowledged,SO-10015:1:r1,attempting for 10 hours since the cut-off,2026-11-13,2026-11-13,no
 submitted_not_acknowledged,SO-10124:1:r1,attempting for 10 hours since the cut-off,2026-11-13,2026-11-13,no
 submitted_not_acknowledged,SO-10420:1:r2,attempting for 10 hours since the cut-off,2026-11-13,2026-11-13,no
 submitted_not_acknowledged,SO-10475:1:r1,attempting for 10 hours since the cut-off,2026-11-13,2026-11-13,no
+submitted_not_acknowledged,SO-10561:1:r1,attempting for 10 hours since the cut-off,2026-11-13,2026-11-13,no
 vendor_unreadable,2026-11-13,"the vendor could not be read, vendor checks skipped",2026-11-13,2026-11-13,no
-stuck_in_state,SO-10451,part_shipped for 496 hours,2026-11-17,2026-11-30,yes
+stuck_in_state,SO-10451,part_shipped for 460 hours,2026-11-18,2026-11-30,yes
 stuck_in_state,SO-10195,held for 293 hours,2026-11-23,2026-11-30,yes

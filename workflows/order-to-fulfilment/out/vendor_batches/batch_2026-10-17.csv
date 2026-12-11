@@ -1,8 +1,4 @@
 batch_day,key,row_type,order_id,line_no,sku,qty,badge_no,template,name_line,role_line,staff_no,photo_ref,ship_company,ship_line1,ship_city,ship_postcode,ship_country,customs_value_eur,tariff_code,preview
-2026-10-17,SO-10005:1:r1,LINE,SO-10005,1,BADGE-STD,2,,,,,,,Tidewell Ridge Market,Depot Lane 82,Valencia,12,Spain,,,
-2026-10-17,SO-10005:1:r1,BADGE,SO-10005,1,BADGE-STD,2,1,STD-86x54,Joss Ravcalzar,Shift supervisor,39459,ph/0005/0101.jpg,,,,,,,,SO-10005 L1 badge 1/2: Joss Ravcalzar | Shift supervisor | no. 39459 | ph/0005/0101.jpg | STD-86x54
-2026-10-17,SO-10005:1:r1,BADGE,SO-10005,1,BADGE-STD,2,2,STD-86x54,Bram Narrav,Dispatcher,77642,ph/0005/0102.jpg,,,,,,,,SO-10005 L1 badge 2/2: Bram Narrav | Dispatcher | no. 77642 | ph/0005/0102.jpg | STD-86x54
-2026-10-17,SO-10005:2:r1,LINE,SO-10005,2,TERM-W1,2,,,,,,,Tidewell Ridge Market,Depot Lane 82,Valencia,12,Spain,,,
 2026-10-17,SO-10054:1:r1,LINE,SO-10054,1,BADGE-STD,28,,,,,,,Copperfield Cross Distribution,Industrial Way 37,Lodz,73-414,Poland,,,
 2026-10-17,SO-10054:1:r1,BADGE,SO-10054,1,BADGE-STD,28,1,STD-86x54,Xan Duncal,Shift supervisor,80277,ph/0054/0101.jpg,,,,,,,,SO-10054 L1 badge 1/28: Xan Duncal | Shift supervisor | no. 80277 | ph/0054/0101.jpg | STD-86x54
 2026-10-17,SO-10054:1:r1,BADGE,SO-10054,1,BADGE-STD,28,2,STD-86x54,Isko Torvek,Fleet mechanic,57830,ph/0054/0102.jpg,,,,,,,,SO-10054 L1 badge 2/28: Isko Torvek | Fleet mechanic | no. 57830 | ph/0054/0102.jpg | STD-86x54
@@ -57,20 +53,6 @@ batch_day,key,row_type,order_id,line_no,sku,qty,badge_no,template,name_line,role
 2026-10-17,SO-10161:1:r1,BADGE,SO-10161,1,BADGE-STD,8,7,STD-86x54,Bram Caldor,Service engineer,75931,ph/0161/0107.jpg,,,,,,,,SO-10161 L1 badge 7/8: Bram Caldor | Service engineer | no. 75931 | ph/0161/0107.jpg | STD-86x54
 2026-10-17,SO-10161:1:r1,BADGE,SO-10161,1,BADGE-STD,8,8,STD-86x54,Hana Ravlun,Fleet mechanic,79410,ph/0161/0108.jpg,,,,,,,,SO-10161 L1 badge 8/8: Hana Ravlun | Fleet mechanic | no. 79410 | ph/0161/0108.jpg | STD-86x54
 2026-10-17,SO-10316:1:r1,LINE,SO-10316,1,TERM-W1,5,,,,,,,Saltmarsh Cross Cargo,Industrial Way 124,Bilbao,83479,Spain,,,
-2026-10-17,SO-10434:1:r1,LINE,SO-10434,1,BADGE-PLUS,13,,,,,,,Umber Works Courier,Park Avenue 119,Nantes,54526,France,,,
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,1,PLUS-86x54-LANYARD,Mio Dorbry,Fleet mechanic,32677,ph/0434/0101.jpg,,,,,,,,SO-10434 L1 badge 1/13: Mio Dorbry | Fleet mechanic | no. 32677 | ph/0434/0101.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,2,PLUS-86x54-LANYARD,Bram Narkes,Warehouse operative,31731,ph/0434/0102.jpg,,,,,,,,SO-10434 L1 badge 2/13: Bram Narkes | Warehouse operative | no. 31731 | ph/0434/0102.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,3,PLUS-86x54-LANYARD,Kali Fendorhal,Cashier,26203,ph/0434/0103.jpg,,,,,,,,SO-10434 L1 badge 3/13: Kali Fendorhal | Cashier | no. 26203 | ph/0434/0103.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,4,PLUS-86x54-LANYARD,Sven Kestorkes,Fleet mechanic,23960,ph/0434/0104.jpg,,,,,,,,SO-10434 L1 badge 4/13: Sven Kestorkes | Fleet mechanic | no. 23960 | ph/0434/0104.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,5,PLUS-86x54-LANYARD,Zoe Mordunvek,Shift supervisor,31851,ph/0434/0105.jpg,,,,,,,,SO-10434 L1 badge 5/13: Zoe Mordunvek | Shift supervisor | no. 31851 | ph/0434/0105.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,6,PLUS-86x54-LANYARD,Bram Luntortor,Field technician,71512,ph/0434/0106.jpg,,,,,,,,SO-10434 L1 badge 6/13: Bram Luntortor | Field technician | no. 71512 | ph/0434/0106.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,7,PLUS-86x54-LANYARD,Yara Pelgar,Shift supervisor,93001,ph/0434/0107.jpg,,,,,,,,SO-10434 L1 badge 7/13: Yara Pelgar | Shift supervisor | no. 93001 | ph/0434/0107.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,8,PLUS-86x54-LANYARD,Xan Uldun,Dispatcher,80362,ph/0434/0108.jpg,,,,,,,,SO-10434 L1 badge 8/13: Xan Uldun | Dispatcher | no. 80362 | ph/0434/0108.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,9,PLUS-86x54-LANYARD,Jory Beltor,Cashier,35120,ph/0434/0109.jpg,,,,,,,,SO-10434 L1 badge 9/13: Jory Beltor | Cashier | no. 35120 | ph/0434/0109.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,10,PLUS-86x54-LANYARD,Gael Caltorwen,Team leader,59761,ph/0434/0110.jpg,,,,,,,,SO-10434 L1 badge 10/13: Gael Caltorwen | Team leader | no. 59761 | ph/0434/0110.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,11,PLUS-86x54-LANYARD,Remy Ostwensel,Field technician,11713,ph/0434/0111.jpg,,,,,,,,SO-10434 L1 badge 11/13: Remy Ostwensel | Field technician | no. 11713 | ph/0434/0111.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,12,PLUS-86x54-LANYARD,Lio Vekfenlun,Site coordinator,96713,ph/0434/0112.jpg,,,,,,,,SO-10434 L1 badge 12/13: Lio Vekfenlun | Site coordinator | no. 96713 | ph/0434/0112.jpg | PLUS-86x54-LANYARD
-2026-10-17,SO-10434:1:r1,BADGE,SO-10434,1,BADGE-PLUS,13,13,PLUS-86x54-LANYARD,Soren Halmorpel,Care assistant,02354,ph/0434/0113.jpg,,,,,,,,SO-10434 L1 badge 13/13: Soren Halmorpel | Care assistant | no. 02354 | ph/0434/0113.jpg | PLUS-86x54-LANYARD
 2026-10-17,SO-10471:1:r1,LINE,SO-10471,1,BADGE-STD,21,,,,,,,Marlow Stores,Mill Road 26,Sevilla,54303,Spain,,,
 2026-10-17,SO-10471:1:r1,BADGE,SO-10471,1,BADGE-STD,21,1,STD-86x54,Yara Wentor,Installer,83462,ph/0471/0101.jpg,,,,,,,,SO-10471 L1 badge 1/21: Yara Wentor | Installer | no. 83462 | ph/0471/0101.jpg | STD-86x54
 2026-10-17,SO-10471:1:r1,BADGE,SO-10471,1,BADGE-STD,21,2,STD-86x54,Isko Selfencal,Team leader,02074,ph/0471/0102.jpg,,,,,,,,SO-10471 L1 badge 2/21: Isko Selfencal | Team leader | no. 02074 | ph/0471/0102.jpg | STD-86x54

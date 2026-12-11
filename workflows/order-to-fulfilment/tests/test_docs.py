@@ -158,3 +158,10 @@ def test_design_page_has_its_sections_and_acceptance_checks():
 def test_the_code_uses_only_python_3_12_syntax():
     for p in BUILD.rglob("*.py"):
         ast.parse(p.read_text(encoding="utf-8"), feature_version=(3, 12))
+
+
+def test_no_test_file_hides_a_word_list_by_reversing_strings():
+    """A list of real vendor names, even stored reversed, puts the names in the repo. Checks of that kind belong outside the build."""
+    needle = "[::" + "-1]"
+    for p in (BUILD / "tests").glob("*.py"):
+        assert needle not in p.read_text(encoding="utf-8"), p.name

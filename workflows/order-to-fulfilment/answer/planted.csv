@@ -322,9 +322,9 @@ SO-10597,postcode_missing,ADDR_POSTCODE_MISSING,blank
 SO-10294,postcode_placeholder,ADDR_POSTCODE_MISSING,n/a
 SO-10402,postcode_placeholder,ADDR_POSTCODE_MISSING,TBC
 SO-10449,postcode_placeholder,ADDR_POSTCODE_MISSING,TBC
-SO-10005,postcode_wrong_format,,postcode '12' has the wrong length for Spain
-SO-10090,postcode_wrong_format,,postcode '12' has the wrong length for Spain
-SO-10094,postcode_wrong_format,,postcode '12' has the wrong length for Switzerland
+SO-10005,postcode_wrong_format,ADDR_POSTCODE_FORMAT,postcode '1360' is not the shape of a Spain postcode
+SO-10090,postcode_wrong_format,ADDR_POSTCODE_FORMAT,postcode '139460' is not the shape of a Spain postcode
+SO-10094,postcode_wrong_format,ADDR_POSTCODE_FORMAT,postcode '23570' is not the shape of a Switzerland postcode
 SO-10078,qty_out_of_range,QTY_OUT_OF_RANGE,0
 SO-10314,qty_out_of_range,QTY_OUT_OF_RANGE,0
 SO-10392,qty_out_of_range,QTY_OUT_OF_RANGE,0

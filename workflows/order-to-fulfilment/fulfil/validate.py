@@ -125,6 +125,8 @@ def validate(doc, cfg, payments=(), available=None, known_accounts=None, stock_o
     post = str(ship.get("postcode") or "").strip()
     if post.lower() in v["postcode_placeholders"]:
         out.append(Failure("ADDR_POSTCODE_MISSING", "address", {"country": country or "the destination"}, repr(ship.get("postcode"))))
+    elif country in v.get("postcode_formats", {}) and not re.match(v["postcode_formats"][country]["pattern"], post):
+        out.append(Failure("ADDR_POSTCODE_FORMAT", "address", {"country": country, "value": post, "example": v["postcode_formats"][country]["example"]}, repr(ship.get("postcode"))))
     if country not in v["ship_countries"]:
         out.append(Failure("COUNTRY_NOT_SHIPPED", "address", {"country": country or "(blank)"}, country))
     elif country not in v["eu_countries"]:

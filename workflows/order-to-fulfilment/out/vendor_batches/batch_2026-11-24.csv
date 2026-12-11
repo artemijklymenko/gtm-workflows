@@ -63,10 +63,6 @@ batch_day,key,row_type,order_id,line_no,sku,qty,badge_no,template,name_line,role
 2026-11-24,SO-10060:1:r1,BADGE,SO-10060,1,BADGE-PLUS,37,36,PLUS-86x54-LANYARD,Uma Kesravlun,Care assistant,31565,ph/0060/0136.jpg,,,,,,,,SO-10060 L1 badge 36/37: Uma Kesravlun | Care assistant | no. 31565 | ph/0060/0136.jpg | PLUS-86x54-LANYARD
 2026-11-24,SO-10060:1:r1,BADGE,SO-10060,1,BADGE-PLUS,37,37,PLUS-86x54-LANYARD,Ilan Ulnar,Installer,19098,ph/0060/0137.jpg,,,,,,,,SO-10060 L1 badge 37/37: Ilan Ulnar | Installer | no. 19098 | ph/0060/0137.jpg | PLUS-86x54-LANYARD
 2026-11-24,SO-10060:2:r1,LINE,SO-10060,2,TERM-W1,4,,,,,,,Orchard Haulage,Mill Road 45,Nantes,14985,France,,,
-2026-11-24,SO-10072:1:r1,LINE,SO-10072,1,BADGE-STD,3,,,,,,,Guest buyer G-0072,Park Avenue 90,Linz,4993,Austria,,,
-2026-11-24,SO-10072:1:r1,BADGE,SO-10072,1,BADGE-STD,3,1,STD-86x54,Vik Belvekwen,Installer,77001,ph/0072/0101.jpg,,,,,,,,SO-10072 L1 badge 1/3: Vik Belvekwen | Installer | no. 77001 | ph/0072/0101.jpg | STD-86x54
-2026-11-24,SO-10072:1:r1,BADGE,SO-10072,1,BADGE-STD,3,2,STD-86x54,Bram Halmor,Installer,32451,ph/0072/0102.jpg,,,,,,,,SO-10072 L1 badge 2/3: Bram Halmor | Installer | no. 32451 | ph/0072/0102.jpg | STD-86x54
-2026-11-24,SO-10072:1:r1,BADGE,SO-10072,1,BADGE-STD,3,3,STD-86x54,Lenz Ulmor,Delivery driver,51089,ph/0072/0103.jpg,,,,,,,,SO-10072 L1 badge 3/3: Lenz Ulmor | Delivery driver | no. 51089 | ph/0072/0103.jpg | STD-86x54
 2026-11-24,SO-10138:1:r1,LINE,SO-10138,1,BADGE-STD,14,,,,,,,Birchfield Stores,Station Road 138,Bremen,12455,Germany,,,
 2026-11-24,SO-10138:1:r1,BADGE,SO-10138,1,BADGE-STD,14,1,STD-86x54,Wren Calbel,Care assistant,19755,ph/0138/0101.jpg,,,,,,,,SO-10138 L1 badge 1/14: Wren Calbel | Care assistant | no. 19755 | ph/0138/0101.jpg | STD-86x54
 2026-11-24,SO-10138:1:r1,BADGE,SO-10138,1,BADGE-STD,14,2,STD-86x54,Lio Kesjuncal,Warehouse operative,61189,ph/0138/0102.jpg,,,,,,,,SO-10138 L1 badge 2/14: Lio Kesjuncal | Warehouse operative | no. 61189 | ph/0138/0102.jpg | STD-86x54

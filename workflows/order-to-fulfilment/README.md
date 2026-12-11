@@ -34,30 +34,30 @@ A clean order, SO-10428, two badges for a customer in Valencia. Paid at 17:45, v
 SO-10428,awaiting_payment,validated,2026-11-16T17:45:00,validation passed
 SO-10428,validated,queued,2026-11-16T17:45:00,lines queued for the vendor
 SO-10428,queued,submitted,2026-11-17T14:00:00,vendor progress
-SO-10428,in_production,shipped,2026-11-20T15:00:00,vendor progress
+SO-10428,in_production,shipped,2026-11-21T01:00:00,vendor progress
 2026-11-17,SO-10428:1:r1,BADGE,SO-10428,1,BADGE-STD,2,1,STD-86x54,Kaia Zarvek,Field technician,49838,ph/0428/0101.jpg,,,,,,,,SO-10428 L1 badge 1/2: Kaia Zarvek | Field technician | no. 49838 | ph/0428/0101.jpg | STD-86x54
-SO-10428,A0392,shipped,2026-11-20T15:00:00,TRK-1CBADBD3
+SO-10428,A0392,shipped,2026-11-21T01:00:00,TRK-1CBADBD3
 ```
 
 The key `SO-10428:1:r1` is an idempotency key: a label sent with every request so that the vendor can tell a repeat from a new request. A broken order, SO-10573, has a name of 31 characters on a 28 character template. It is held, and the queue row says what to ask for.
 
 ```
-X00001,SO-10573,A0200,NAME_TOO_LONG,customer,yes,2026-09-01T18:30:00,resolved,2026-09-04T16:30:00,70.0,"line 1 row 1 | Millbrook Yard Freight | 4 x BADGE-STD to Lille, France","Name is 31 characters, the template allows 28. Proposed name: ""Ilan L."". Ask the buyer to confirm it.",condition cleared: the data now passes
+X00001,SO-10573,A0200,NAME_TOO_LONG,customer,yes,2026-09-01T18:30:00,resolved,2026-09-05T22:30:00,100.0,"line 1 row 1 | Millbrook Yard Freight | 4 x BADGE-STD to Lille, France","Name is 31 characters, the template allows 28. Proposed name: ""Ilan L."". Ask the buyer to confirm it.",condition cleared: the data now passes
 SO-10573,awaiting_payment,held,2026-09-01T18:30:00,blocking exception open
-SO-10573,held,validated,2026-09-04T16:30:00,validation passed
-SO-10573,in_production,shipped,2026-09-09T19:00:00,vendor progress
+SO-10573,held,validated,2026-09-05T22:30:00,validation passed
+SO-10573,in_production,shipped,2026-09-08T21:00:00,vendor progress
 ```
 
 ## Results on the test data
 
 The data is synthetic. Nethbrook is invented, and the shop, the vendor and the people who answer exceptions are all stand-ins.
 
-- Of 600 orders, 364 went straight through, 104 were auto-fixed, 119 needed a person and 13 were cancelled by the buyer. That is 78.0% with nobody touching them.
-- For orders with no exception, the median time from payment to vendor submission was 16.8 hours and the 90th percentile 23.0. Most of that is the wait for the 14:00 cut-off. Median payment to shipped was 97.5 hours. These describe the simulated clock and the configured vendor delays.
-- 125 exceptions were raised. Three reasons make up 36.8% of them. 13 were still open at the end, because nobody in the simulation acted on them.
-- Of 122 planted problems that a rule exists for, 122 were caught, 0 missed and 6 false alarms (five late payments flagged at 48 hours, one stock flag). 3 planted postcodes of the wrong length passed, because no rule checks the format.
-- 94 of 2311 vendor calls failed. 23 lines passed through the holding list and 20 lines were recovered by looking their key up. The vendor held at most 1 job per key with a vendor that honours keys and 1 with one that ignores them.
-- Reconciliation raised 73 findings over the run and the monitor opened 5 alerts, including both vendor outages.
+- Of 600 orders, 361 went straight through, 104 were auto-fixed, 121 needed a person and 14 were cancelled by the buyer. That is 77.5% with nobody touching them.
+- For orders with no exception, the median time from payment to vendor submission was 16.5 hours and the 90th percentile 23.0. Most of that is the wait for the 14:00 cut-off. Median payment to shipped was 97.2 hours. These describe the simulated clock and the configured vendor delays.
+- 127 exceptions were raised. Three reasons make up 36.2% of them. 14 were still open at the end, because nobody in the simulation acted on them.
+- Of 125 planted problems, 125 were caught, 0 missed and 6 false alarms (five late payments flagged at 48 hours, one stock flag). The postcode rule checks the shape for the country only, so a well-formed postcode that does not belong to the city would pass.
+- 94 of 2311 vendor calls failed. 24 lines passed through the holding list and 18 lines were recovered by looking their key up. The vendor held at most 1 job per key with a vendor that honours keys and 1 with one that ignores them.
+- Reconciliation raised 70 findings over the run and the monitor opened 8 alerts, including both vendor outages.
 
 ![Orders by final path](reports/charts/orders_by_path.png)
 ![Exceptions by reason](reports/charts/exceptions_by_reason.png)
@@ -110,7 +110,7 @@ The payment amount check. It fired 3 times in 600 orders, and each time the buye
 - State lives in SQLite. If that file were lost while the vendor kept its jobs, a vendor that ignores keys would receive the lines again.
 - Reconciliation reads the vendor through the same connection, so it is blind during an outage. The monitor does not read the vendor and covers that gap.
 - There is no business calendar and one time zone. The cut-off runs seven days a week.
-- Address checks look at presence and country only. Format checks per country are not built.
+- Address checks look at presence, country and the shape of the postcode. No postcode database is checked.
 
 ## Decisions a team would need to make
 

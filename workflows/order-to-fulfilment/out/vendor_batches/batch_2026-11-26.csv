@@ -1,4 +1,8 @@
 batch_day,key,row_type,order_id,line_no,sku,qty,badge_no,template,name_line,role_line,staff_no,photo_ref,ship_company,ship_line1,ship_city,ship_postcode,ship_country,customs_value_eur,tariff_code,preview
+2026-11-26,SO-10072:1:r1,LINE,SO-10072,1,BADGE-STD,3,,,,,,,Guest buyer G-0072,Park Avenue 90,Linz,4993,Austria,,,
+2026-11-26,SO-10072:1:r1,BADGE,SO-10072,1,BADGE-STD,3,1,STD-86x54,Vik Belvekwen,Installer,77001,ph/0072/0101.jpg,,,,,,,,SO-10072 L1 badge 1/3: Vik Belvekwen | Installer | no. 77001 | ph/0072/0101.jpg | STD-86x54
+2026-11-26,SO-10072:1:r1,BADGE,SO-10072,1,BADGE-STD,3,2,STD-86x54,Bram Halmor,Installer,32451,ph/0072/0102.jpg,,,,,,,,SO-10072 L1 badge 2/3: Bram Halmor | Installer | no. 32451 | ph/0072/0102.jpg | STD-86x54
+2026-11-26,SO-10072:1:r1,BADGE,SO-10072,1,BADGE-STD,3,3,STD-86x54,Lenz Ulmor,Delivery driver,51089,ph/0072/0103.jpg,,,,,,,,SO-10072 L1 badge 3/3: Lenz Ulmor | Delivery driver | no. 51089 | ph/0072/0103.jpg | STD-86x54
 2026-11-26,SO-10084:1:r1,LINE,SO-10084,1,BADGE-STD,31,,,,,,,Garnet Line Engineering Services,Depot Lane 111,Nantes,40690,France,,,
 2026-11-26,SO-10084:1:r1,BADGE,SO-10084,1,BADGE-STD,31,1,STD-86x54,Teo Selhal,Service engineer,79992,ph/0084/0101.jpg,,,,,,,,SO-10084 L1 badge 1/31: Teo Selhal | Service engineer | no. 79992 | ph/0084/0101.jpg | STD-86x54
 2026-11-26,SO-10084:1:r1,BADGE,SO-10084,1,BADGE-STD,31,2,STD-86x54,Teo Beldun,Field technician,38451,ph/0084/0102.jpg,,,,,,,,SO-10084 L1 badge 2/31: Teo Beldun | Field technician | no. 38451 | ph/0084/0102.jpg | STD-86x54
