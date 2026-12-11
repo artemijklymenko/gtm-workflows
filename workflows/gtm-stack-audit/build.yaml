@@ -1,0 +1,11 @@
+name: gtm-stack-audit
+title: GTM stack audit
+group: workflows
+theme: Systems and governance
+question: "What do the revenue tools cost, who uses them, and what can be cut before each renewal?"
+summary: "Audits an invented 22-tool revenue stack for cost, seat use, overlap and renewal dates, then writes a consolidation plan and a renewal calendar with savings dated at renewal."
+headline_result: "PLACEHOLDER"
+teams: [RevOps, Finance, Sales, Marketing]
+systems: [CRM, Contract register, Usage exports]
+run: python workflows/gtm-stack-audit/run.py
+test: python -m pytest workflows/gtm-stack-audit -q
