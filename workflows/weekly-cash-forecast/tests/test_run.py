@@ -208,3 +208,18 @@ def test_python_312_compatible_syntax():
     import ast
     for p in list((BUILD / "cashcast").glob("*.py")) + [BUILD / "run.py"]:
         ast.parse(p.read_text(), feature_version=(3, 12))
+
+
+def test_report_for_any_earlier_monday(tmp_path):
+    before = {p: p.read_bytes() for p in (BUILD / "reports").glob("*.md")}
+    s = run_module.report_for_monday("2026-06-01", tmp_path)
+    assert s is not None
+    text = (tmp_path / "reports/CASH_REPORT_2026-06-01.md").read_text()
+    assert text.startswith("# Cash report for Monday 2026-06-01")
+    assert {p: p.read_bytes() for p in (BUILD / "reports").glob("*.md")} == before
+
+
+def test_report_for_a_bad_date_is_refused_with_a_message(tmp_path, capsys):
+    assert run_module.report_for_monday("2026-06-02", tmp_path) is None          # a Tuesday
+    assert run_module.report_for_monday("2027-01-04", tmp_path) is None          # after the as-of date
+    assert "must be a Monday" in capsys.readouterr().err

@@ -12,6 +12,25 @@ from cashcast.world import World  # noqa: E402
 from cashcast.render_validation import early_warning_md  # noqa: E402
 
 
+def report_for_monday(as_of, out_dir, quiet=False):
+    """Forecast and reports as of any earlier Monday, from the committed inputs, into another folder. Nothing in the build folder changes."""
+    cfg = util.load_config(HERE / "config.yaml")
+    day = util.parse_date(as_of)
+    if day.weekday() != 0 or day > cfg["as_of"] or day <= cfg["window_start"]:
+        print(f"Stopped: {as_of} must be a Monday after {cfg['window_start']} and not after {cfg['as_of']}.", file=sys.stderr)
+        return None
+    cfg["as_of"] = day
+    out_dir = Path(out_dir)
+    try:
+        summary, ctx = pipeline.run(cfg, HERE / "inputs", out_dir / "out", out_dir / "reports", World(), write_charts=False)
+    except ledger.InputError as e:
+        print(f"Stopped: {e}", file=sys.stderr)
+        return None
+    if not quiet:
+        print(f"Wrote {out_dir / 'reports' / ('CASH_REPORT_' + day.isoformat() + '.md')}")
+    return summary
+
+
 def main(build=None, quiet=False, write_charts=True):
     build = Path(build) if build else HERE
     cfg = util.load_config(build / "config.yaml")
@@ -33,4 +52,13 @@ def main(build=None, quiet=False, write_charts=True):
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Rebuild every input, output and report. With --as-of, write the report for an earlier Monday into --out and change nothing else.")
+    ap.add_argument("--as-of", help="a Monday, YYYY-MM-DD")
+    ap.add_argument("--out", help="folder for the report when --as-of is used")
+    a = ap.parse_args()
+    if a.as_of:
+        if not a.out:
+            ap.error("--as-of needs --out")
+        sys.exit(0 if report_for_monday(a.as_of, a.out) is not None else 1)
     sys.exit(0 if main() is not None else 1)

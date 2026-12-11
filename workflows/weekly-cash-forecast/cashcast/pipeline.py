@@ -34,7 +34,8 @@ def run(cfg, inputs_dir, out_dir, reports_dir, world, write_charts=True):
     as_of = cfg["as_of"]
     L = lg.load_ledger(inputs_dir)
     write_csv(out_dir / "quarantine.csv", QUARANTINE_HEADER, [list(q) for q in L.quarantine])
-    summary = {"as_of": as_of.isoformat(), "quarantined": len(L.quarantine), "invoices": len(L.invoices)}
+    summary = {"as_of": as_of.isoformat(), "quarantined": len(L.quarantine), "invoices": len(L.invoices), "payments": sum(len(v) for v in L.payments.values()),
+               "customers": len(L.contracts)}
     if not L.invoices:
         (reports_dir).mkdir(parents=True, exist_ok=True)
         (reports_dir / f"CASH_REPORT_{as_of.isoformat()}.md").write_text(
