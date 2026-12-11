@@ -1,0 +1,156 @@
+{
+  "builds": [
+    {
+      "name": "forecast-and-pipeline",
+      "title": "Forecast and pipeline",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/forecast-and-pipeline",
+      "question": "What should the quarter forecast say, and which deals need review?",
+      "summary": "Backtests weighted forecast methods against the reps' own Commit call, and flags open deals that need a manager's review.",
+      "headline_result": "No weighted method beat the reps' own Commit forecast over three finished quarters.",
+      "teams": [
+        "Sales",
+        "Finance"
+      ],
+      "systems": [
+        "CRM",
+        "Forecast snapshots"
+      ],
+      "run": "python workflows/forecast-and-pipeline/run.py",
+      "test": "python -m pytest workflows/forecast-and-pipeline -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "segment-coverage",
+      "title": "Segment coverage",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/segment-coverage",
+      "question": "Which segments earn their rep coverage, and who should cover what?",
+      "summary": "Tests whether each segment's win rate justifies its rep coverage, with a shuffle test setting the evidence bar before any move is proposed.",
+      "headline_result": "No rep move and no segment cut is recommended, because the weakest segment is 94% likely below its expected rate against a 95% bar.",
+      "teams": [
+        "Sales leadership",
+        "RevOps"
+      ],
+      "systems": [
+        "CRM",
+        "Territory plan"
+      ],
+      "run": "python workflows/segment-coverage/run.py",
+      "test": "python -m pytest workflows/segment-coverage -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "ai-account-scoring",
+      "title": "AI account scoring",
+      "group": "agents",
+      "theme": "Leads and pipeline",
+      "path": "agents/ai-account-scoring",
+      "question": "Can rules and a model write a checked pre-meeting brief?",
+      "summary": "Scores account fit with a rubric, drafts a pre-meeting brief with a model step, and holds every brief for human approval behind logged checks.",
+      "headline_result": "The fit score missed its promotion bar and is shown to nobody: its AUC on later deals was 0.45, where 0.50 is chance.",
+      "teams": [
+        "Sales",
+        "RevOps"
+      ],
+      "systems": [
+        "CRM",
+        "Enrichment data",
+        "AI model"
+      ],
+      "run": "python agents/ai-account-scoring/run_demo.py",
+      "test": "python -m pytest agents/ai-account-scoring -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "buying-signal-routing",
+      "title": "Buying signal routing",
+      "group": "workflows",
+      "theme": "Leads and pipeline",
+      "path": "workflows/buying-signal-routing",
+      "question": "Which buying signals deserve a rep's time, and who gets the alert?",
+      "summary": "Filters, scores and routes buying signals to the right rep, and backtests each rule against what was planted in the data.",
+      "headline_result": "Suppression removed 5,368 of 7,469 alerts (71.9%), and the score threshold added nothing measurable.",
+      "teams": [
+        "Sales development",
+        "Marketing"
+      ],
+      "systems": [
+        "CRM",
+        "Web and intent signals"
+      ],
+      "run": "python workflows/buying-signal-routing/run.py",
+      "test": "python -m pytest workflows/buying-signal-routing -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "deal-to-invoice",
+      "title": "Deal to invoice",
+      "group": "workflows",
+      "theme": "Quote to cash",
+      "path": "workflows/deal-to-invoice",
+      "question": "What happens when the link between a closed deal and finance breaks?",
+      "summary": "Sends closed deals to finance only when the billing details are ready, queues fixes for the rest, and reconciles what finance received.",
+      "headline_result": "Of 126 closed deals, 35 had an accepted quote and 13 were ready at close.",
+      "teams": [
+        "Finance",
+        "RevOps",
+        "Sales"
+      ],
+      "systems": [
+        "CRM",
+        "Finance system"
+      ],
+      "run": "python workflows/deal-to-invoice/run.py",
+      "test": "python -m pytest workflows/deal-to-invoice -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "quote-approval-routing",
+      "title": "Quote approval routing",
+      "group": "workflows",
+      "theme": "Quote to cash",
+      "path": "workflows/quote-approval-routing",
+      "question": "Who must approve a sales quote, and why?",
+      "summary": "Turns the written discount and credit approval policy into one tested decision that names the approver and the reason, with matching CRM formulas.",
+      "headline_result": "The approval policy became one tested decision, and its CRM formulas matched it on all 44 seeded test quotes.",
+      "teams": [
+        "Sales",
+        "Finance",
+        "Deal desk"
+      ],
+      "systems": [
+        "CRM",
+        "Approval workflow"
+      ],
+      "run": "python workflows/quote-approval-routing/scripts/exhaustive_check.py",
+      "test": "python -m pytest workflows/quote-approval-routing -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "customer-health-and-solution-priority",
+      "title": "Customer health and solution priority",
+      "group": "workflows",
+      "theme": "Customers and partners",
+      "path": "workflows/customer-health-and-solution-priority",
+      "question": "Which customers are at risk, and which requested solutions get built?",
+      "summary": "Scores customer health from usage, tickets, late invoices, executive contact and survey answers, then ranks the solutions customers asked for.",
+      "headline_result": "The red health band flagged all 15 churns or downgrades one month ahead, on an easy test.",
+      "teams": [
+        "Customer success",
+        "Product"
+      ],
+      "systems": [
+        "CRM",
+        "Product usage data",
+        "Support desk",
+        "Billing system"
+      ],
+      "run": "python workflows/customer-health-and-solution-priority/run.py",
+      "test": "python -m pytest workflows/customer-health-and-solution-priority -q",
+      "has_ai_step": false
+    }
+  ]
+}

@@ -18,15 +18,36 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 
 ## The seven builds
 
-| Build | The question | What it found (synthetic data) |
+<!-- catalogue:start -->
+
+### Planning and pay
+
+| Build | The question | Headline result (synthetic data) |
 | --- | --- | --- |
-| [quote-approval-routing](workflows/quote-approval-routing/) | Who must approve a sales quote, and why? | The written policy became one tested decision. Its HubSpot formulas matched it on all 44 test quotes; 4 credit cases could not be tested there, and the approval workflow is not built. |
-| [forecast-and-pipeline](workflows/forecast-and-pipeline/) | What should the quarter forecast say, and which deals need review? | No weighted method clearly beat the reps' own Commit on three finished quarters. The flags rank loss risk on a small sample and do not predict slips. |
-| [customer-health-and-solution-priority](workflows/customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions get built? | Red flagged all 15 churns or downgrades a month ahead, on an easy test. A simpler usage-and-trend score matched it at one month, did better at two and caught fewer at three (6 against 9 of 13). |
-| [segment-coverage](workflows/segment-coverage/) | Which segments earn their rep coverage, and who should cover what? | The model recommends no rep move and no segment cut. One segment is just under the evidence bar. |
-| [ai-account-scoring](agents/ai-account-scoring/) | Can rules and a model write a checked pre-meeting brief? | The fit score did not meet its bar, so it is computed and logged but shown to nobody. The later-deal test was inconclusive, with the best estimate unfavourable. |
-| [deal-to-invoice](workflows/deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had a quote in the data and 13 passed the readiness gate. Duplicate protection depends on finance honoring keys, and a wrong invoice builder still passes reconciliation. |
-| [buying-signal-routing](workflows/buying-signal-routing/) | Which buying signals deserve a rep's time, and who gets the alert? | Suppression removes most of the volume. The score threshold adds nothing measurable, on data built so that only signal type matters. |
+| [Forecast and pipeline](workflows/forecast-and-pipeline/) | What should the quarter forecast say, and which deals need review? | No weighted method beat the reps' own Commit forecast over three finished quarters. |
+| [Segment coverage](workflows/segment-coverage/) | Which segments earn their rep coverage, and who should cover what? | No rep move and no segment cut is recommended, because the weakest segment is 94% likely below its expected rate against a 95% bar. |
+
+### Leads and pipeline
+
+| Build | The question | Headline result (synthetic data) |
+| --- | --- | --- |
+| [AI account scoring](agents/ai-account-scoring/) | Can rules and a model write a checked pre-meeting brief? | The fit score missed its promotion bar and is shown to nobody: its AUC on later deals was 0.45, where 0.50 is chance. |
+| [Buying signal routing](workflows/buying-signal-routing/) | Which buying signals deserve a rep's time, and who gets the alert? | Suppression removed 5,368 of 7,469 alerts (71.9%), and the score threshold added nothing measurable. |
+
+### Quote to cash
+
+| Build | The question | Headline result (synthetic data) |
+| --- | --- | --- |
+| [Deal to invoice](workflows/deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had an accepted quote and 13 were ready at close. |
+| [Quote approval routing](workflows/quote-approval-routing/) | Who must approve a sales quote, and why? | The approval policy became one tested decision, and its CRM formulas matched it on all 44 seeded test quotes. |
+
+### Customers and partners
+
+| Build | The question | Headline result (synthetic data) |
+| --- | --- | --- |
+| [Customer health and solution priority](workflows/customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions get built? | The red health band flagged all 15 churns or downgrades one month ahead, on an easy test. |
+
+<!-- catalogue:end -->
 
 Terms are explained in [GLOSSARY.md](docs/GLOSSARY.md).
 

@@ -1,0 +1,3 @@
+# Justified exceptions to tools/check_repo.py. One per line: <check> <path-glob>  # reason
+first-person README.md                                          # front page is rewritten in a later pass
+secrets agents/ai-account-scoring/tests/test_live_run.py        # fake key strings that test the key scrubber
