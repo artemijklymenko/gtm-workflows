@@ -19,6 +19,7 @@ Return one JSON object with these fields:
   unclear: the title does not let you place the person. Use it for titles such as "Manager" or "Consultant" with no function.
 - confidence: a number from 0 to 1. Use below 0.6 when you are unsure.
 - reason: at most 12 words naming the words in the title that decided it.
+- quote: the exact words of the title or department that decided it, copied as they appear. Empty only when the role is unclear.
 
 A chief or vice-president title attached to one narrow task (dispatch, routing, planning) is inflated. Classify it as director.
 An executive assistant, a procurement person or a legal person is never a budget_owner. When you cannot tell, answer unclear. Do not invent a function the title does not show.

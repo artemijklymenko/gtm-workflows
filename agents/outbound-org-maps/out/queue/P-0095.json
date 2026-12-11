@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "e8e5c4ba16ab831a4ebd6bc41fd6c9f6ae66d9d6210bdc7e1e02f01011bedcb1",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "e8e5c4ba16ab831a4ebd6bc41fd6c9f6ae66d9d6210bdc7e1e02f01011bedcb1",
+  "id": "P-0095",
+  "note": "",
+  "payload": {
+    "account_id": "A0250",
+    "map_file": "out/maps/A0250.md",
+    "text": "Org map for Whitlock Gate Engineering Services: 10 contacts, 10 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0250.md."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0095"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0250/note"
+}

@@ -1,0 +1,32 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Direttore Logistica"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "497ed0eb05d75bde4be1d249cc4733f050a2e90a1f1196c62ed2c182e4773acf",
+  "id": "P-0179",
+  "note": "",
+  "payload": {
+    "account_id": "A0595",
+    "contact_id": "K0863",
+    "opener": "That is usually when technician rosters and job dispatch get hard to hold together by hand. Nethbrook builds scheduling software for field services teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "",
+    "target_role": "problem_owner",
+    "touch_id": "A0595-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (Direttore Logistica). Starts here to learn how rosters are built today. Chosen from 4 owners as the one with the most people beneath in the map.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0595/A0595-T1"
+}

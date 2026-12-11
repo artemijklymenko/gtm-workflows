@@ -1,0 +1,48 @@
+{
+  "action": "create_plan_task",
+  "approved_fingerprint": "aa0b64cf7b6b841e34e496a6110491a51ccbae2914e7514db184fb61ed9fc478",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "aa0b64cf7b6b841e34e496a6110491a51ccbae2914e7514db184fb61ed9fc478",
+  "id": "P-0117",
+  "note": "",
+  "payload": {
+    "account_id": "A0312",
+    "manual_drafts": [],
+    "signal_touches": [],
+    "skipped_roles": [
+      {
+        "reason": "no executive sponsor found in the directory",
+        "role": "executive_sponsor"
+      }
+    ],
+    "steps": [
+      {
+        "contact_id": "K0552",
+        "date": "2026-11-30",
+        "role": "problem_owner",
+        "seq": 1
+      },
+      {
+        "contact_id": "K0551",
+        "date": "2026-12-05",
+        "role": "executive_sponsor",
+        "seq": 2
+      }
+    ],
+    "title": "Outbound plan: 2 planned touches"
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "plan written for the account",
+  "result": {
+    "task": "P-0117"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0312/task"
+}

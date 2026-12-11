@@ -2,7 +2,7 @@
 
 The pipeline never reads this folder. Counts are from the generated files.
 
-- Target accounts: 60. Contact rows written: 896. Signals: 48. Suppression rows: 26.
+- Target accounts: 60. Contact rows written: 895. Signals: 48. Suppression rows: 26.
 - Malformed contact rows: 5 (no id, unknown account, unreadable date, account not on the target list, no name).
 - Malformed suppression rows: 2 (unknown contact, a repeat of an existing row).
 - Malformed signal rows: 2 for unknown accounts, 1 for an account not on the target list, 5 older than 45 days, 2 dated after the as-of date.
@@ -14,10 +14,10 @@ The pipeline never reads this folder. Counts are from the generated files.
 | adversarial_text | 4 |
 | blank_title | 2 |
 | dangling_reports_to | 1 |
-| duplicate_of | 8 |
+| duplicate_of | 7 |
 | given_line_cycle | 2 |
 | given_line_out_of_date | 18 |
-| left_company | 52 |
+| left_company | 51 |
 | old_record | 24 |
 | self_reference | 1 |
 | suppressed:csm_route | 6 |
@@ -28,7 +28,7 @@ The pipeline never reads this folder. Counts are from the generated files.
 | --- | --- |
 | adversarial | 4 |
 | blank | 2 |
-| duplicate | 8 |
+| duplicate | 7 |
 | inflated | 13 |
 | normal | 835 |
 | vague | 29 |

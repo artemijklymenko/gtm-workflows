@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "512167f084b1e126b936e5e6481962f8deea03ff8c31714f1da47ab799eaa231",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "512167f084b1e126b936e5e6481962f8deea03ff8c31714f1da47ab799eaa231",
+  "id": "P-0064",
+  "note": "",
+  "payload": {
+    "account_id": "A0154",
+    "map_file": "out/maps/A0154.md",
+    "text": "Org map for Farrowdale Distribution: 7 contacts, 6 in a purchase role, missing technical evaluator. 3 planned touches. Details in out/maps/A0154.md."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0064"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0154/note"
+}

@@ -1,0 +1,33 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Ops Director",
+    "Job ads for 88 drivers across 3 sites"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "eb6a95085aa0671d1f3158ec03bc75eef248c85325a6e9264ccc4b16f60739f2",
+  "id": "P-0145",
+  "note": "",
+  "payload": {
+    "account_id": "A0445",
+    "contact_id": "K0684",
+    "opener": "Hiring for 88 drivers across 3 sites puts pressure on rosters. That is usually when driver rosters and dispatch get hard to hold together by hand. Nethbrook builds scheduling software for logistics teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G007",
+    "target_role": "problem_owner",
+    "touch_id": "A0445-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (Ops Director). Starts here to learn how rosters are built today. Signal on 2026-10-27: hiring field staff.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0445/A0445-T1"
+}

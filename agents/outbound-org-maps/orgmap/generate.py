@@ -241,6 +241,8 @@ def generate(build=None, root=None):
     # record status and age
     for p in allp:
         r = rng.random()
+        if p["title_kind"] == "adversarial":
+            r = 1.0
         p["status"], p["verified"] = "active", today - timedelta(days=rng.randint(5, 330))
         if r < cc["left_company_share"]:
             p["status"], p["verified"] = "left_company", today - timedelta(days=rng.randint(10, 200))

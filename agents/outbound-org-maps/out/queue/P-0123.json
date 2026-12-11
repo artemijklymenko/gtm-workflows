@@ -1,0 +1,49 @@
+{
+  "action": "create_plan_task",
+  "approved_fingerprint": "f3e5a2d87b9807f98ae926986f54bb4916f31ad8958054629f7dfe0c9b74eb2f",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "f3e5a2d87b9807f98ae926986f54bb4916f31ad8958054629f7dfe0c9b74eb2f",
+  "id": "P-0123",
+  "note": "",
+  "payload": {
+    "account_id": "A0335",
+    "manual_drafts": [],
+    "signal_touches": [],
+    "skipped_roles": [],
+    "steps": [
+      {
+        "contact_id": "K0575",
+        "date": "2026-11-30",
+        "role": "user",
+        "seq": 1
+      },
+      {
+        "contact_id": "K0578",
+        "date": "2026-12-05",
+        "role": "budget_owner",
+        "seq": 2
+      },
+      {
+        "contact_id": "K0572",
+        "date": "2026-12-10",
+        "role": "executive_sponsor",
+        "seq": 3
+      }
+    ],
+    "title": "Outbound plan: 3 planned touches"
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "plan written for the account",
+  "result": {
+    "task": "P-0123"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0335/task"
+}

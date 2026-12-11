@@ -1,0 +1,33 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Responsable de Operaciones",
+    "New depot opened in Lyon"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "548416e5844bc03130d1047e504e0eea42a59aa8cf5cb9b88fc694b615c5ac69",
+  "id": "P-0075",
+  "note": "",
+  "payload": {
+    "account_id": "A0193",
+    "contact_id": "K0342",
+    "opener": "Hiring field staff puts pressure on rosters. That is usually when technician rosters and job dispatch get hard to hold together by hand. Nethbrook builds scheduling software for field services teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G036",
+    "target_role": "problem_owner",
+    "touch_id": "A0193-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (Responsable de Operaciones). Starts here to learn how rosters are built today. Chosen from 4 owners as the one with the most people beneath in the map. Signal on 2026-11-26: hiring field staff.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0193/A0193-T1"
+}

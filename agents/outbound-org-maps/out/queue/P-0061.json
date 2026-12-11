@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "f6792d2952543e28e363a7521ae2df23a7b2609578e39b6de689536900be1ec4",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "f6792d2952543e28e363a7521ae2df23a7b2609578e39b6de689536900be1ec4",
+  "id": "P-0061",
+  "note": "",
+  "payload": {
+    "account_id": "A0145",
+    "map_file": "out/maps/A0145.md",
+    "text": "Org map for Dunmore Cargo: 8 contacts, 6 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0145.md."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0061"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0145/note"
+}

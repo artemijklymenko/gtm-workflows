@@ -86,7 +86,7 @@ Seniority scale: c-level, VP, director (includes "Head of"), manager (includes t
 | Assistant | linked to the executive named in the title ("EA to COO"), else to the only executive of the account, else left unattached and flagged | An assistant guesses wrong more often than any other link |
 | Committee, mid-market | day-to-day owner, budget owner, executive sponsor, technical evaluator. The sponsor may stand in for a missing budget owner and is shown as a substitute | A mid-market chief executive often signs |
 | Committee, enterprise | the four above plus procurement or legal, and at least one user | Enterprise deals need procurement and an end-user voice |
-| Single-threaded | fewer than two relevant contacts | One thread is one resignation from no access |
+| Single-threaded | every contact in a purchase role sits in one function (a thread is a function) | Two contacts in the same team are one thread. One departure or one reorganisation ends access |
 | Entry plan, default | 1 day-to-day owner, 2 budget owner (or sponsor as substitute), 3 executive sponsor. Anyone with an assistant is reached through the assistant | Feeling the problem first gives something to bring to the budget owner |
 | Entry plan, enterprise | 1 day-to-day owner, 2 technical evaluator, 3 executive sponsor. Budget owner and procurement after the first meeting | Enterprise deals stall in security review. Budget is reached through the sponsor |
 | Choice among several owners | the one with the most people beneath them in the map. Marked when that count used an inferred line | Reporting lines are used only here and for assistants, so the dependence is visible |

@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "f43752ea7af5601288dd4063bbe3fa8ff4bf85237df409156e02732137092c3b",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "f43752ea7af5601288dd4063bbe3fa8ff4bf85237df409156e02732137092c3b",
+  "id": "P-0146",
+  "note": "",
+  "payload": {
+    "account_id": "A0445",
+    "map_file": "out/maps/A0445.md",
+    "text": "Org map for Farrowdale Yard Haulage: 8 contacts, 3 in a purchase role, missing budget owner, executive sponsor. 1 planned touches. Details in out/maps/A0445.md."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0146"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0445/note"
+}

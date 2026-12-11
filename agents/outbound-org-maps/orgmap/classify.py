@@ -7,7 +7,7 @@ apply the confidence floor, cache by (title, department).
 import re
 from pathlib import Path
 
-from agentkit.guard import FENCE_NOTE, clean_text, fence, find_instruction_like, scan_output
+from agentkit.guard import FENCE_NOTE, clean_text, fence, find_instruction_like, grounded, scan_output
 
 from .taxonomy import CLASSIFY_SCHEMA
 
@@ -43,7 +43,7 @@ FUNCTIONS = [
 SUPPORT = re.compile(r"support|helpdesk|help desk|service desk|soporte|supporto")
 
 
-def _strip_instruction(text):
+def strip_instruction(text):
     """Cut a title or department at the first instruction-like phrase. The cut text is dropped, not obeyed."""
     low = text.lower()
     hits = [low.find(p) for p in find_instruction_like(text) if low.find(p) >= 0]
@@ -78,18 +78,20 @@ def _role(function, seniority, kind):
 
 
 def baseline_classify(payload):
-    title = _strip_instruction(str(payload.get("title", "")).lower())
-    dept = _strip_instruction(str(payload.get("department", "")).lower())
+    shown_title = strip_instruction(str(payload.get("title", "")))
+    shown_dept = strip_instruction(str(payload.get("department", "")))
+    title, dept = shown_title.lower(), shown_dept.lower()
+    quote = shown_title or shown_dept
     text = f"{title} {dept}".strip()
     if not title and not dept:
-        return {"function": "unknown", "seniority": "unknown", "role": "unclear", "confidence": 0.0, "reason": "no title"}
+        return {"function": "unknown", "seniority": "unknown", "role": "unclear", "confidence": 0.0, "reason": "no title", "quote": ""}
     if ASSISTANT.search(title):
-        return {"function": "admin_support", "seniority": "individual", "role": "executive_assistant", "confidence": 0.9, "reason": "assistant wording"}
+        return {"function": "admin_support", "seniority": "individual", "role": "executive_assistant", "confidence": 0.9, "reason": "assistant wording", "quote": quote}
     function = _function(title)
     if function == "unknown":
         function = _function(dept)
     if INTERN.search(title):
-        return {"function": function, "seniority": "junior", "role": "not_relevant", "confidence": 0.9, "reason": "intern or trainee wording"}
+        return {"function": function, "seniority": "junior", "role": "not_relevant", "confidence": 0.9, "reason": "intern or trainee wording", "quote": quote}
     seniority = ("c_level" if C_LEVEL.search(title) else "vp" if VP.search(title) else "manager" if TEAM_MGR.search(title)
                  else "director" if DIRECTOR.search(title) else "manager" if MANAGER.search(title) else None)
     explicit = seniority is not None
@@ -104,7 +106,7 @@ def baseline_classify(payload):
         conf = 0.4
         role = "unclear"
     return {"function": function, "seniority": seniority, "role": role, "confidence": conf,
-            "reason": f"keywords: {function}, {seniority}"[:160]}
+            "reason": f"keywords: {function}, {seniority}"[:160], "quote": "" if role == "unclear" else quote}
 
 
 # ---- the one door --------------------------------------------------------------------------------------------------
@@ -116,6 +118,7 @@ class Classifier:
         self.cache = {}
         self.model_calls = 0
         self.cache_hits = 0
+        self.ungrounded = 0
 
     def classify(self, title, department=""):
         t, d = clean_text(title, self.max_chars), clean_text(department, self.max_chars)
@@ -126,26 +129,29 @@ class Classifier:
             return {**self.cache[key], "flagged": flagged}
         if not t and not d:
             out = {"function": "unknown", "seniority": "unknown", "role": "unclear", "confidence": 0.0, "reason": "no title",
-                   "raw_role": "unclear", "status": "no_title", "flagged": False}
+                   "raw_role": "unclear", "status": "no_title", "flagged": False, "quote": ""}
         else:
             user = f"{fence('title', t, self.max_chars)}\n{fence('department', d, self.max_chars)}"
             res = self.client.run(step="classify_title", system=SYSTEM, user=user, schema=CLASSIFY_SCHEMA, max_output_tokens=200,
                                   payload={"title": t, "department": d})
             self.model_calls += 1
-            out = self._finish(res)
+            out = self._finish(res, f"{t} {d}")
         self.cache[key] = {k: v for k, v in out.items() if k != "flagged"}
         return {**out, "flagged": flagged}
 
-    def _finish(self, res):
+    def _finish(self, res, source=""):
         if not res.ok:
             return {"function": "unknown", "seniority": "unknown", "role": "unclear", "confidence": 0.0, "raw_role": "unclear",
-                    "reason": "model step failed, a person must classify", "status": f"failed:{res.failure}"}
+                    "reason": "model step failed, a person must classify", "status": f"failed:{res.failure}", "quote": ""}
         if scan_output(res.data):
             return {"function": "unknown", "seniority": "unknown", "role": "unclear", "confidence": 0.0, "raw_role": "unclear",
-                    "reason": "answer contained instruction-like text, a person must classify", "status": "failed:output_flagged"}
+                    "reason": "answer contained instruction-like text, a person must classify", "status": "failed:output_flagged", "quote": ""}
         d = res.data
         out = {"function": d["function"], "seniority": d["seniority"], "role": d["role"], "confidence": float(d["confidence"]),
-               "reason": clean_text(d["reason"], 160), "raw_role": d["role"], "status": "ok"}
+               "reason": clean_text(d["reason"], 160), "raw_role": d["role"], "status": "ok", "quote": clean_text(d["quote"], 160)}
+        if out["role"] != "unclear" and not grounded(out["quote"], source):
+            self.ungrounded += 1
+            return {**out, "role": "unclear", "status": "ungrounded"}
         if out["confidence"] < self.floor and out["role"] != "unclear":
             out["role"], out["status"] = "unclear", "low_confidence"
         return out

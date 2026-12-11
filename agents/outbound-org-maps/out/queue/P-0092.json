@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "1be1169fedcccbed030c0217a617a9b7d606418532532c8ce8006551a43238a4",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "1be1169fedcccbed030c0217a617a9b7d606418532532c8ce8006551a43238a4",
+  "id": "P-0092",
+  "note": "",
+  "payload": {
+    "account_id": "A0241",
+    "map_file": "out/maps/A0241.md",
+    "text": "Org map for Tidewell Cargo: 22 contacts, 20 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0241.md."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0092"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0241/note"
+}

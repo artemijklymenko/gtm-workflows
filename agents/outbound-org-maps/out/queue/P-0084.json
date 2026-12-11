@@ -1,0 +1,54 @@
+{
+  "action": "create_plan_task",
+  "approved_fingerprint": "7b7a01d16998ded82bed96c54814c57d2b54be7c3d54b68f82b36a9860cfe9a9",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "7b7a01d16998ded82bed96c54814c57d2b54be7c3d54b68f82b36a9860cfe9a9",
+  "id": "P-0084",
+  "note": "",
+  "payload": {
+    "account_id": "A0221",
+    "manual_drafts": [],
+    "signal_touches": [
+      {
+        "contact_id": "K0385",
+        "date": "2026-11-30",
+        "signal_id": "G026"
+      }
+    ],
+    "skipped_roles": [
+      {
+        "reason": "no technical evaluator found in the directory",
+        "role": "technical_evaluator"
+      }
+    ],
+    "steps": [
+      {
+        "contact_id": "K0382",
+        "date": "2026-11-30",
+        "role": "problem_owner",
+        "seq": 1
+      },
+      {
+        "contact_id": "K0379",
+        "date": "2026-12-10",
+        "role": "executive_sponsor",
+        "seq": 2
+      }
+    ],
+    "title": "Outbound plan: 2 planned touches, 1 signal touches"
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "plan written for the account",
+  "result": {
+    "task": "P-0084"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0221/task"
+}

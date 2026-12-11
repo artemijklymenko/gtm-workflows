@@ -1,0 +1,52 @@
+{
+  "accounts": 60,
+  "as_of": "2026-11-30",
+  "audit_entries": 433,
+  "audit_ok": true,
+  "audit_reason": "ok",
+  "backend": "baseline",
+  "cache_hits": 290,
+  "classification_status": {
+    "ok": 785
+  },
+  "contact_rows": 895,
+  "contacts_mapped": 785,
+  "drafts": {
+    "drafted": 65
+  },
+  "flagged_contacts": 4,
+  "flagged_signals": 3,
+  "model_calls": 560,
+  "notes_written": 60,
+  "outbox_written": 2,
+  "output_tokens": 0,
+  "proposals": {
+    "approved": 1,
+    "executed": 122,
+    "pending": 61,
+    "rejected": 1
+  },
+  "quarantined": 9,
+  "removed": {
+    "duplicate": 6,
+    "stale_left_company": 51,
+    "stale_not_verified": 24,
+    "suppressed_csm_route": 6,
+    "suppressed_do_not_contact": 10,
+    "suppressed_open_conversation": 8
+  },
+  "signal_outcomes": {
+    "held": 12,
+    "merged_into_entry_step_1": 21,
+    "planned": 5
+  },
+  "signals": {
+    "accepted": 38,
+    "held": 2,
+    "ignored": 5,
+    "quarantined": 3
+  },
+  "stopped": "",
+  "tasks_written": 60,
+  "ungrounded_dropped": 0
+}

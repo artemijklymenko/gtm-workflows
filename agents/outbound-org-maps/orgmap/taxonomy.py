@@ -17,13 +17,14 @@ ROLE_LABELS = {"budget_owner": "Budget owner", "problem_owner": "Owns the proble
 
 CLASSIFY_SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["function", "seniority", "role", "confidence", "reason"],
+    "required": ["function", "seniority", "role", "confidence", "reason", "quote"],
     "properties": {
         "function": {"type": "string", "enum": list(FUNCTIONS)},
         "seniority": {"type": "string", "enum": list(SENIORITY)},
         "role": {"type": "string", "enum": list(ROLES)},
         "confidence": {"type": "number", "minimum": 0, "maximum": 1},
         "reason": {"type": "string", "maxLength": 160},
+        "quote": {"type": "string", "maxLength": 160},
     },
 }
 

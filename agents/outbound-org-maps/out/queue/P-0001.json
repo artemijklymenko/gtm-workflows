@@ -1,0 +1,34 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": "b7e55d7f15d5aa65e0e774dba05f87dfcdee7f433995faffb4e29f6062b1a9b0",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "sdr_lead",
+  "edits": [],
+  "evidence": [
+    "Regional Operations Director"
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "b7e55d7f15d5aa65e0e774dba05f87dfcdee7f433995faffb4e29f6062b1a9b0",
+  "id": "P-0001",
+  "note": "reads well, signal is real",
+  "payload": {
+    "account_id": "A0006",
+    "contact_id": "K0002",
+    "opener": "That is usually when shift rosters across sites get hard to hold together by hand. Nethbrook builds scheduling software for healthcare teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "",
+    "target_role": "problem_owner",
+    "touch_id": "A0006-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (Regional Operations Director). Starts here to learn how rosters are built today. Chosen from 3 owners as the one with the most people beneath in the map.",
+  "result": {
+    "outbox": "P-0001"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "outbox:A0006/A0006-T1"
+}

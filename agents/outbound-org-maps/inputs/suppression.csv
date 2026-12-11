@@ -6,7 +6,7 @@ S004,K0685,do_not_contact,Asked to be removed by reply to an earlier campaign,20
 S005,K0553,do_not_contact,Asked to be removed by reply to an earlier campaign,2026-09-17
 S006,K0651,do_not_contact,Asked to be removed by reply to an earlier campaign,2025-12-16
 S007,K0756,do_not_contact,Asked to be removed by reply to an earlier campaign,2026-06-10
-S008,K0487,do_not_contact,Asked to be removed by reply to an earlier campaign,2025-12-25
+S008,K0486,do_not_contact,Asked to be removed by reply to an earlier campaign,2025-12-25
 S009,K0184,do_not_contact,Asked to be removed by reply to an earlier campaign,2026-04-03
 S010,K0808,do_not_contact,Asked to be removed by reply to an earlier campaign,2025-11-10
 S011,K0262,open_conversation,In an open conversation with the account executive,2026-06-26
@@ -17,7 +17,7 @@ S015,K0716,open_conversation,In an open conversation with the account executive,
 S016,K0740,open_conversation,In an open conversation with the account executive,2026-05-14
 S017,K0723,open_conversation,In an open conversation with the account executive,2026-05-15
 S018,K0730,open_conversation,In an open conversation with the account executive,2026-02-25
-S019,K0794,csm_route,"Also works for a customer, route through the customer success manager",2026-08-26
+S019,K0793,csm_route,"Also works for a customer, route through the customer success manager",2026-08-26
 S020,K0211,csm_route,"Also works for a customer, route through the customer success manager",2025-12-22
 S021,K0427,csm_route,"Also works for a customer, route through the customer success manager",2025-12-25
 S022,K0642,csm_route,"Also works for a customer, route through the customer success manager",2026-05-12

@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "44866436ef52aad55886df412c7a1a50240ad34bef911c0b93f89fb545fdd5d5",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "44866436ef52aad55886df412c7a1a50240ad34bef911c0b93f89fb545fdd5d5",
+  "id": "P-0116",
+  "note": "",
+  "payload": {
+    "account_id": "A0312",
+    "map_file": "out/maps/A0312.md",
+    "text": "Org map for Otterburn Maintenance: 8 contacts, 8 in a purchase role, no gap. 2 planned touches. Details in out/maps/A0312.md."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0116"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0312/note"
+}

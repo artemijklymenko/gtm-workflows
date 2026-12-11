@@ -1,0 +1,33 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Dispatch Manager",
+    "Public post about shift planning during the peak season"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "1de8b869f9e5b6e23d8f9b8a0dc12052e7b9d9e82375eb2068867165b18e3ee8",
+  "id": "P-0180",
+  "note": "",
+  "payload": {
+    "account_id": "A0595",
+    "contact_id": "K0864",
+    "opener": "A public post about shift planning during the peak season caught the eye. That is usually when technician rosters and job dispatch get hard to hold together by hand. Nethbrook builds scheduling software for field services teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G034",
+    "target_role": "problem_owner",
+    "touch_id": "A0595-T4",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Signal on 2026-11-24: relevant post. Goes to problem owner (Dispatch Manager).",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0595/A0595-T4"
+}

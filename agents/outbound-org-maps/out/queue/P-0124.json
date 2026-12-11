@@ -1,0 +1,32 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Leiter Logistik"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "744e10d59e55cd67c1c573ddf2afa648ecd26eea3ac9a9f4e8eab4ddc731e4ef",
+  "id": "P-0124",
+  "note": "",
+  "payload": {
+    "account_id": "A0336",
+    "contact_id": "K0586",
+    "opener": "That is usually when driver rosters and dispatch get hard to hold together by hand. Nethbrook builds scheduling software for logistics teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "",
+    "target_role": "problem_owner",
+    "touch_id": "A0336-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (Leiter Logistik). Starts here to learn how rosters are built today. Chosen from 8 owners as the one with the most people beneath in the map. This step depends on an inferred line.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0336/A0336-T1"
+}

@@ -1,0 +1,33 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Head of Logistics",
+    "Public post about overtime and roster changes"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "5dcce60a2d7ddbaa69aac160dea5f290c7c8f6e945ae8695ea92218edd3a0cfc",
+  "id": "P-0048",
+  "note": "",
+  "payload": {
+    "account_id": "A0110",
+    "contact_id": "K0221",
+    "opener": "A public post about overtime and roster changes caught the eye. That is usually when store shift rosters get hard to hold together by hand. Nethbrook builds scheduling software for retail teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G042",
+    "target_role": "problem_owner",
+    "touch_id": "A0110-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (Head of Logistics). Starts here to learn how rosters are built today. Chosen from 2 owners as the one with the most people beneath in the map. Signal on 2026-11-28: relevant post.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0110/A0110-T1"
+}

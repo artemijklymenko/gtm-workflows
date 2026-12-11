@@ -1,0 +1,42 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": "4ef720f9108bc4cdf448ebb047a6c7546cb68d2765e1ab6c498a2712c417d771",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "sdr_lead",
+  "edits": [
+    {
+      "at": "2026-11-30T09:00:00",
+      "by": "sdr_lead",
+      "new_fingerprint": "4ef720f9108bc4cdf448ebb047a6c7546cb68d2765e1ab6c498a2712c417d771",
+      "old_fingerprint": "01c108fcd3bfc5ddb02ce9bed3942f0669a761ae36772e09c69e072a00be2d88"
+    }
+  ],
+  "evidence": [
+    "Head of Field Operations",
+    "New head of operations announced on the company site"
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "4ef720f9108bc4cdf448ebb047a6c7546cb68d2765e1ab6c498a2712c417d771",
+  "id": "P-0005",
+  "note": "softer close",
+  "payload": {
+    "account_id": "A0007",
+    "contact_id": "K0013",
+    "opener": "A new head of operations is a natural point to look again at how work is scheduled. That is usually when driver rosters and dispatch get hard to hold together by hand. Nethbrook builds scheduling software for logistics teams. Open to a short chat next week?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G024",
+    "target_role": "problem_owner",
+    "touch_id": "A0007-T4",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Signal on 2026-11-21: new operations leader. Goes to problem owner (Head of Field Operations).",
+  "result": {
+    "outbox": "P-0005"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "outbox:A0007/A0007-T4"
+}

@@ -1,0 +1,33 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Shift Planning Lead",
+    "Public post about overtime and roster changes"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "b1be4c11d3c6b0275f8c0fa5be81ca18e9a188a7a6e6c848fc3fcba63eb09413",
+  "id": "P-0082",
+  "note": "",
+  "payload": {
+    "account_id": "A0221",
+    "contact_id": "K0385",
+    "opener": "A public post about overtime and roster changes caught the eye. That is usually when driver rosters and dispatch get hard to hold together by hand. Nethbrook builds scheduling software for logistics teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G026",
+    "target_role": "problem_owner",
+    "touch_id": "A0221-T3",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Signal on 2026-11-22: relevant post. Goes to problem owner (Shift Planning Lead).",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0221/A0221-T3"
+}
