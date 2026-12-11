@@ -5,3 +5,4 @@
 - 2026-12-11 Date reading against the meeting date, with tests.
 - 2026-12-11 Generator for notes, meetings, starting CRM, answer key and 70 eval cases.
 - 2026-12-11 Note matching, the extract step with prompt and rules baseline, validation and policy, with tests.
+- 2026-12-11 CRM stand-in with field history, the pipeline with approval gate, simulated deal owner, hygiene flags and the controls demo, with tests.
