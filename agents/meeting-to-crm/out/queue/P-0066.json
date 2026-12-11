@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "43f56c663bb1b3e8c41f0ec179d3a8ecef66f89e388da41996eece1b0965ae2d",
+  "created_at": "2026-10-14T09:00:00",
+  "decided_at": "2026-10-14T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Next step: the customer will name a technical contact."
+  ],
+  "executed_at": "2026-10-14T09:00:00",
+  "expires_at": "2026-10-21T09:00:00",
+  "fingerprint": "43f56c663bb1b3e8c41f0ec179d3a8ecef66f89e388da41996eece1b0965ae2d",
+  "id": "P-0066",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": null,
+    "deal_id": "D00291",
+    "flagged_note": false,
+    "meeting_date": "2026-10-13",
+    "new": "the customer will name a technical contact",
+    "note_id": "N-030",
+    "old": "Follow-up call 2026-10-05",
+    "quote": "Next step: the customer will name a technical contact.",
+    "text": "the customer will name a technical contact"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00291",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00291"
+}

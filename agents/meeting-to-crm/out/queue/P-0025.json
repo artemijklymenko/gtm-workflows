@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "127c30db7ed8389d3cb79b7e42d46c6cabe05027725048a36f6ff83d0bd37b3c",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-07T09:00:00",
+  "fingerprint": "127c30db7ed8389d3cb79b7e42d46c6cabe05027725048a36f6ff83d0bd37b3c",
+  "id": "P-0025",
+  "note": "",
+  "payload": {
+    "deal_id": "D00617",
+    "meeting_date": "2026-09-29",
+    "note_id": "N-012",
+    "summary": "Notes from the meeting were read by rules. No deal changes were found."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00617",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00617"
+}

@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "f68cb686d825830b169b3d9190d3d1521fc947ac4b3db9e4e3adacedbcdf303f",
+  "created_at": "2026-09-26T09:00:00",
+  "decided_at": "2026-09-26T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-09-26T09:00:00",
+  "expires_at": "2026-10-03T09:00:00",
+  "fingerprint": "f68cb686d825830b169b3d9190d3d1521fc947ac4b3db9e4e3adacedbcdf303f",
+  "id": "P-0014",
+  "note": "",
+  "payload": {
+    "deal_id": "D00379",
+    "meeting_date": "2026-09-25",
+    "note_id": "N-006",
+    "summary": "Notes from the meeting were read by rules. 3 possible deal changes were found."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00379",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00379"
+}

@@ -29,7 +29,7 @@ def load_config(path=None):
         raise ConfigError(f"config is not valid YAML: {str(e)[:120]}")
     if not isinstance(cfg, dict):
         raise ConfigError("config must be a mapping")
-    for key in ("seed", "as_of", "notes", "dates", "policy", "hygiene", "review", "budget", "evals", "limits"):
+    for key in ("seed", "as_of", "notes", "dates", "policy", "hygiene", "review", "budget", "limits"):
         if key not in cfg:
             raise ConfigError(f"config is missing {key}")
     return cfg

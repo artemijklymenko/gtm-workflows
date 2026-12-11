@@ -61,6 +61,4 @@ budget:
   max_output_tokens_per_run: 120000
   max_output_tokens_per_call: 1200
 
-evals:
-  cases: 70
-  # The pass bar is declared in agent.yaml, before the first run, and read from there.
+# The eval pass bar is declared in agent.yaml, before the first run, and read from there.

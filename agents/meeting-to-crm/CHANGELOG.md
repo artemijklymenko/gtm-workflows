@@ -7,3 +7,4 @@
 - 2026-12-11 Note matching, the extract step with prompt and rules baseline, validation and policy, with tests.
 - 2026-12-11 CRM stand-in with field history, the pipeline with approval gate, simulated deal owner, hygiene flags and the controls demo, with tests.
 - 2026-12-11 Agent manifest with the pass bar, declared before the first eval run.
+- 2026-12-11 Eval runner, live wiring with a stub client, isolation tests.

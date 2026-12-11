@@ -1,0 +1,35 @@
+{
+  "action": "crm_update_seats",
+  "approved_fingerprint": "d96e4186b30de17487f4e9617153575899cccfce8a5b02f548cc0fe52706fe1f",
+  "created_at": "2026-11-12T09:00:00",
+  "decided_at": "2026-11-14T10:00:00",
+  "decided_by": "Lucia Ferrer",
+  "edits": [],
+  "evidence": [
+    "Rollout size is 35 seats now."
+  ],
+  "executed_at": "2026-11-14T10:00:00",
+  "expires_at": "2026-11-19T09:00:00",
+  "fingerprint": "d96e4186b30de17487f4e9617153575899cccfce8a5b02f548cc0fe52706fe1f",
+  "id": "P-0179",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00811",
+    "flagged_note": false,
+    "meeting_date": "2026-11-11",
+    "new": 35,
+    "note_id": "N-073",
+    "old": 23,
+    "quote": "Rollout size is 35 seats now."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "seats moves the forecast or the price",
+  "result": {
+    "deal_id": "D00811",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00811"
+}

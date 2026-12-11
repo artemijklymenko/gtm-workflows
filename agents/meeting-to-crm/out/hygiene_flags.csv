@@ -1,0 +1,106 @@
+deal_id,account_name,owner_ae_id,flag,detail,days
+D00041,Stonebrook Bridge Haulage,R07,close_date_past,close date 2026-10-31,30
+D00046,Hazelwick Courier,R05,next_step_overdue,set up a call with their legal counsel was due 2026-11-16,14
+D00103,Sandford Stores,R05,next_step_overdue,collect feedback from the ops team was due 2026-11-13,17
+D00117,Glenmoor Transport,R08,next_step_overdue,Follow-up call was due 2026-09-28,63
+D00131,Heronsgate Bay Health Services,R11,next_step_overdue,We will name a technical contact was due 2026-11-18,12
+D00222,Drummond Point Market,R09,next_step_overdue,walk their IT team through the API was due 2026-10-15,46
+D00235,Ambergate Cross Stores,R09,next_step_overdue,the customer will review the proposal internally was due 2026-11-12,18
+D00272,Ironbridge Quay Logistics,R05,next_step_overdue,Send the revised quote was due 2026-10-01,60
+D00282,Gresham Bridge Logistics,R05,quiet,last meeting 2026-07-11,142
+D00282,Gresham Bridge Logistics,R05,close_date_past,close date 2026-11-23,7
+D00320,Cobalt Health Services,R07,next_step_overdue,Follow-up call was due 2026-10-06,55
+D00328,Halcyon Haulage,R05,quiet,last meeting 2026-08-13,109
+D00345,Ambergate Home & Garden,R11,next_step_overdue,walk their IT team through the API was due 2026-10-16,45
+D00369,Juniper Bridge Haulage,R05,quiet,last meeting 2026-10-09,52
+D00376,Dunmore Transport,R08,quiet,last meeting 2026-07-29,124
+D00376,Dunmore Transport,R08,close_date_past,close date 2026-09-29,62
+D00393,Hazelwick Care Group,R07,next_step_overdue,Follow-up call was due 2026-10-16,45
+D00396,Elmstead Freight,R05,quiet,last meeting 2026-10-05,56
+D00396,Elmstead Freight,R05,close_date_past,close date 2026-11-24,6
+D00397,Merrow Care Group,R10,quiet,last meeting 2026-10-05,56
+D00425,Whitlock Line Engineering Services,R05,quiet,last meeting 2026-10-13,48
+D00428,Blackthorn Maintenance,R08,quiet,last meeting 2026-10-05,56
+D00461,Kelderby Ridge Cargo,R11,next_step_overdue,Follow-up call was due 2026-10-14,47
+D00481,Cobalt Installations,R04,close_date_past,close date 2026-11-18,12
+D00531,Linden Line Distribution,R05,close_date_past,close date 2026-10-13,48
+D00532,Linden Freight,R04,next_step_overdue,We will name a technical contact was due 2026-10-09,52
+D00541,Fernhill Gate Engineering Services,R10,next_step_overdue,review the proposal internally was due 2026-11-09,21
+D00541,Fernhill Gate Engineering Services,R10,close_date_past,close date 2026-11-20,10
+D00544,Farrowdale Yard Haulage,R06,next_step_overdue,Send the revised quote was due 2026-11-04,26
+D00560,Hollin Vale Grocers,R07,next_step_overdue,We will name a technical contact was due 2026-10-19,42
+D00566,Quillgate Clinics,R10,close_date_past,close date 2026-10-27,34
+D00568,Brackenridge Logistics,R11,quiet,last meeting 2026-10-05,56
+D00591,Drummond Haulage,R09,quiet,last meeting 2026-07-02,151
+D00598,Linden Reach Transport,R09,next_step_overdue,name a technical contact was due 2026-11-03,27
+D00605,Marlow Point Freight,R08,close_date_past,close date 2026-10-16,45
+D00606,Larchmoor Point Haulage,R04,quiet,last meeting 2026-11-02,28
+D00617,Copperfield Cargo,R05,quiet,last meeting 2026-09-29,62
+D00622,Garnet Transport,R11,quiet,last meeting 2026-10-29,32
+D00622,Garnet Transport,R11,close_date_past,close date 2026-11-19,11
+D00624,Eastvale Reach Cargo,R08,next_step_overdue,Send the revised quote was due 2026-11-06,24
+D00628,Brackenridge Ridge Freight,R04,next_step_overdue,Send the revised quote was due 2026-10-14,47
+D00654,Pinecrest Health Services,R07,quiet,last meeting 2026-07-22,131
+D00661,Clearwell Distribution,R08,quiet,last meeting 2026-11-02,28
+D00663,Fernhill Cross Home Care,R07,next_step_overdue,the customer will collect feedback from the ops team was due 2026-10-16,45
+D00663,Fernhill Cross Home Care,R07,close_date_past,close date 2026-11-05,25
+D00666,Alder Bridge Haulage,R05,quiet,last meeting 2026-08-18,104
+D00676,Silverlake Technical Services,R07,quiet,last meeting 2026-08-07,115
+D00681,Pendle Courier,R04,next_step_overdue,Send the revised quote was due 2026-10-18,43
+D00691,Juniper Clinics,R11,next_step_overdue,collect feedback from the ops team was due 2026-11-03,27
+D00693,Millbrook Courier,R05,quiet,last meeting 2026-11-03,27
+D00700,Quillgate Gate Engineering Services,R08,next_step_overdue,Send the revised quote was due 2026-10-01,60
+D00708,Zephyr Health Services,R07,next_step_overdue,We will name a technical contact was due 2026-10-15,46
+D00708,Zephyr Health Services,R07,close_date_past,close date 2026-11-11,19
+D00713,Kingsmead Courier,R09,next_step_overdue,We will review the proposal internally was due 2026-11-27,3
+D00713,Kingsmead Courier,R09,close_date_past,close date 2026-11-02,28
+D00718,Stonebrook Field Services,R06,next_step_overdue,Follow-up call was due 2026-10-05,56
+D00727,Glenmoor Bay Logistics,R09,next_step_overdue,Follow-up call was due 2026-10-02,59
+D00730,Heronsgate Cross Cargo,R04,next_step_overdue,We will collect feedback from the ops team was due 2026-10-14,47
+D00733,Halcyon Stores,R09,quiet,last meeting 2026-08-26,96
+D00736,Windrush Ridge Technical Services,R08,next_step_overdue,send three customer references was due 2026-10-23,38
+D00736,Windrush Ridge Technical Services,R08,close_date_past,close date 2026-09-29,62
+D00737,Linden Clinics,R07,next_step_overdue,send three customer references was due 2026-11-19,11
+D00739,Bellwether Engineering Services,R07,next_step_overdue,We will review the proposal internally was due 2026-10-23,38
+D00741,Garnet Medical Transport,R11,next_step_overdue,Agreed that Nethbrook will send the revised quote was due 2026-10-19,42
+D00742,Silverlake Yard Technical Services,R04,close_date_past,close date 2026-10-23,38
+D00743,Kelderby Bay Installations,R06,next_step_overdue,Agreed that Nethbrook will set up a call with their legal counsel was due 2026-11-23,7
+D00749,Millbrook Medical Transport,R11,quiet,last meeting 2026-07-22,131
+D00756,Marlow Cargo,R04,next_step_overdue,Follow-up call was due 2026-10-02,59
+D00761,Gresham Health Services,R07,next_step_overdue,I will send three customer references was due 2026-11-20,10
+D00768,Gresham Ridge Technical Services,R06,quiet,last meeting 2026-11-02,28
+D00772,Northfold Works Field Services,R10,next_step_overdue,the customer will name a technical contact was due 2026-11-13,17
+D00773,Eastvale Bridge Maintenance,R05,next_step_overdue,Send the revised quote was due 2026-10-23,38
+D00773,Eastvale Bridge Maintenance,R05,close_date_past,close date 2026-11-09,21
+D00774,Kelderby Technical Services,R08,next_step_overdue,Follow-up call was due 2026-09-28,63
+D00774,Kelderby Technical Services,R08,close_date_past,close date 2026-11-19,11
+D00784,Lowmoor Logistics,R08,next_step_overdue,share the security questionnaire was due 2026-11-25,5
+D00787,Tidewell Transport,R04,quiet,last meeting 2026-10-16,45
+D00787,Tidewell Transport,R04,close_date_past,close date 2026-10-04,57
+D00788,Quillgate Logistics,R04,quiet,last meeting 2026-07-29,124
+D00789,Willowmere Stores,R10,next_step_overdue,Follow-up call was due 2026-10-12,49
+D00789,Willowmere Stores,R10,close_date_past,close date 2026-10-08,53
+D00792,Oakhurst Point Field Services,R10,quiet,last meeting 2026-08-24,98
+D00792,Oakhurst Point Field Services,R10,close_date_past,close date 2026-11-07,23
+D00793,Pinecrest Bay Market,R09,quiet,last meeting 2026-09-25,66
+D00796,Alder Maintenance,R08,next_step_overdue,Follow-up call was due 2026-10-05,56
+D00799,Eastvale Technical Services,R10,next_step_overdue,the customer will collect feedback from the ops team was due 2026-11-06,24
+D00799,Eastvale Technical Services,R10,close_date_past,close date 2026-11-18,12
+D00802,Eastvale Cross Medical Transport,R11,close_date_past,close date 2026-11-16,14
+D00811,Harbor Quay Home & Garden,R05,next_step_overdue,Follow-up call was due 2026-10-12,49
+D00817,Inglenook Technical Services,R10,quiet,last meeting 2026-09-28,63
+D00817,Inglenook Technical Services,R10,close_date_past,close date 2026-11-10,20
+D00819,Ashgrove Quay Stores,R09,next_step_overdue,Follow-up call was due 2026-10-15,46
+D00825,Kestrel Quay Haulage,R09,next_step_overdue,So the next step is that I send the integration spec was due 2026-10-18,43
+D00827,Eastvale Field Services,R08,next_step_overdue,Send the revised quote was due 2026-11-02,28
+D00831,Rowanbank Haulage,R06,quiet,last meeting 2026-10-12,49
+D00833,Halcyon Yard Distribution,R08,next_step_overdue,run the pilot kick-off was due 2026-11-10,20
+D00834,Harbor Line Maintenance,R10,next_step_overdue,send the integration spec was due 2026-11-04,26
+D00835,Copperfield Market,R07,next_step_overdue,I will send the revised quote was due 2026-11-16,14
+D00836,Rowanbank Cross Home Care,R11,next_step_overdue,collect feedback from the ops team was due 2026-10-21,40
+D00839,Whitlock Bay Logistics,R04,next_step_overdue,name a technical contact was due 2026-11-20,10
+D00842,Yarrow Yard Market,R09,close_date_past,close date 2026-11-02,28
+D00843,Brackenridge Ridge Grocers,R05,next_step_overdue,send the revised quote was due 2026-11-18,12
+D00847,Ashgrove Line Distribution,R11,next_step_overdue,the customer will collect feedback from the ops team was due 2026-11-24,6
+D00848,Maplecross Technical Services,R10,close_date_past,close date 2026-11-14,16
+D00850,Ironbridge Courier,R04,quiet,last meeting 2026-08-30,92

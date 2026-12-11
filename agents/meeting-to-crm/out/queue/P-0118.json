@@ -1,0 +1,36 @@
+{
+  "action": "crm_set_competitor",
+  "approved_fingerprint": "ff2fed8345e03a16bf3281947576065e902c808a2ed350d0c579585ef3947b6e",
+  "created_at": "2026-10-22T09:00:00",
+  "decided_at": "2026-10-22T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "We are also looking at a competitor's scheduling tool."
+  ],
+  "executed_at": "2026-10-22T09:00:00",
+  "expires_at": "2026-10-29T09:00:00",
+  "fingerprint": "ff2fed8345e03a16bf3281947576065e902c808a2ed350d0c579585ef3947b6e",
+  "id": "P-0118",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00814",
+    "flagged_note": false,
+    "meeting_date": "2026-10-21",
+    "new": "unnamed",
+    "note_id": "N-048",
+    "old": "",
+    "quote": "We are also looking at a competitor's scheduling tool.",
+    "text": "unnamed"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00814",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00814"
+}

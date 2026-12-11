@@ -184,7 +184,7 @@ def f_amount(c):
         n += 1000
     s = euro(n, rng)
     third = rng.choice([f"Revised price agreed at {s} a year.", f"Agreed to bring the annual amount to {s}."])
-    spoken = rng.choice([f"If that is the deal, {s} a year works for us, agreed.", f"We agreed {s} per year as the final price."])
+    spoken = rng.choice([f"{s} a year works for us, agreed.", f"We agreed {s} per year as the final price."])
     terse = f"annual {s} agreed"
     return {"third": third, "spoken": spoken, "terse": terse, "truth": [truth("amount", number=n)], "speaker": "cust",
             "why": "A stated annual amount."}

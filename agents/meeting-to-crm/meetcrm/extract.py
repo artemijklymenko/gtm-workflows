@@ -119,9 +119,11 @@ def baseline_extract(payload):
             changes.append(change("competitor", quote, text=m.group(1).upper()))
         elif re.search(r"\ba competitor'?s?\b", s, re.I):
             changes.append(change("competitor", quote, text="unnamed"))
+        risk_here = False
         for cat, rx in RISK_KEYS:
             if re.search(rx, s, re.I):
                 changes.append(change("risk", quote, category=cat))
+                risk_here = True
                 break
         m = SEATS_RE.search(s)
         if m:
@@ -132,13 +134,17 @@ def baseline_extract(payload):
             changes.append(change("amount", quote, hyp=hyp, number=n))
         names = [n for n in NAME_RE.findall(s) if n.split(" ")[0] not in NAME_STOP]
         role = next((r for r, rx in ROLE_KEYS if re.search(rx, s, re.I)), None)
-        if names and role and not any(c["field"] == "risk" for c in changes[-1:]):
+        if names and role and not risk_here:
             changes.append(change("stakeholder", quote, text=names[0], role=role))
         if found and CLOSE_RE.search(s) and not re.search(r"\b(?:fiscal|holiday|vacation|renewal)\b", s, re.I) and not NEXT_RE.search(s):
             f = found[-1]
             changes.append(change("close_date", quote, basis="implied" if f.kind == "month_only" else "stated", hyp=hyp, date=f.date.isoformat()))
         elif NEXT_RE.search(s):
             text = re.sub(r"^(?:next(?: step)?s?:|next:|todo|them:|action for the rep:)\s*", "", s, flags=re.I)
+            if found and found[0].start >= len(s) - len(text):          # cut the date words out of the action text
+                a, b = found[0].start - (len(s) - len(text)), found[0].end - (len(s) - len(text))
+                text = (text[:a] + text[b:])
+            text = re.sub(r"\s+", " ", text).strip(" .;-")
             changes.append(change("next_step", quote, text=text[:200], date=found[0].date.isoformat() if found else None))
     summary = "Notes from the meeting were read by rules. " + (f"{len(changes)} possible deal changes were found." if changes else "No deal changes were found.")
     return {"summary": summary, "changes": changes, "cannot_tell": False, "cannot_tell_reason": None}

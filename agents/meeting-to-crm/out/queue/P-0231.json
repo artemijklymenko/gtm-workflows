@@ -1,0 +1,36 @@
+{
+  "action": "crm_set_competitor",
+  "approved_fingerprint": "88ee65b39344e595b14765667f541828fa7cf46f77cfd38f49a9329c1d4ffdcb",
+  "created_at": "2026-11-24T09:00:00",
+  "decided_at": "2026-11-24T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "We also had a demo from Competitor C-03 last week."
+  ],
+  "executed_at": "2026-11-24T09:00:00",
+  "expires_at": "2026-12-01T09:00:00",
+  "fingerprint": "88ee65b39344e595b14765667f541828fa7cf46f77cfd38f49a9329c1d4ffdcb",
+  "id": "P-0231",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00752",
+    "flagged_note": false,
+    "meeting_date": "2026-11-23",
+    "new": "C-03",
+    "note_id": "N-089",
+    "old": "",
+    "quote": "We also had a demo from Competitor C-03 last week.",
+    "text": "C-03"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00752",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00752"
+}

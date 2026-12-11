@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "5faa048fb4cbc152f2ce3053a5f5e55d521bb6b3c5fb8c12b317e423561d14dc",
+  "created_at": "2026-10-08T09:00:00",
+  "decided_at": "2026-10-08T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "them: review the proposal internally 9 Nov."
+  ],
+  "executed_at": "2026-10-08T09:00:00",
+  "expires_at": "2026-10-15T09:00:00",
+  "fingerprint": "5faa048fb4cbc152f2ce3053a5f5e55d521bb6b3c5fb8c12b317e423561d14dc",
+  "id": "P-0043",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-09",
+    "deal_id": "D00541",
+    "flagged_note": false,
+    "meeting_date": "2026-10-07",
+    "new": "review the proposal internally 2026-11-09",
+    "note_id": "N-022",
+    "old": "",
+    "quote": "them: review the proposal internally 9 Nov.",
+    "text": "review the proposal internally"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00541",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00541"
+}

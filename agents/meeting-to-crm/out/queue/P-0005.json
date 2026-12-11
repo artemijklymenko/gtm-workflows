@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "fb7fc59809a842d10e82f30ab0725d3f15fe51f9c8da32b1005977990898123a",
+  "created_at": "2026-09-22T09:00:00",
+  "decided_at": "2026-09-22T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "risk: spend freeze."
+  ],
+  "executed_at": "2026-09-22T09:00:00",
+  "expires_at": "2026-09-29T09:00:00",
+  "fingerprint": "fb7fc59809a842d10e82f30ab0725d3f15fe51f9c8da32b1005977990898123a",
+  "id": "P-0005",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "budget_freeze",
+    "deal_id": "D00691",
+    "flagged_note": false,
+    "meeting_date": "2026-09-21",
+    "new": "budget_freeze",
+    "note_id": "N-001",
+    "old": "",
+    "quote": "risk: spend freeze."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00691",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00691"
+}

@@ -1,0 +1,35 @@
+{
+  "action": "crm_update_amount",
+  "approved_fingerprint": "b3c7cbc98b61e6f6a40445154f5e1a89c26448a61bcbbc2fcd9c7a6c73da6f55",
+  "created_at": "2026-11-14T09:00:00",
+  "decided_at": "2026-11-17T10:00:00",
+  "decided_by": "Sofie Dahl",
+  "edits": [],
+  "evidence": [
+    "We agreed EUR 6,200 per year as the final price."
+  ],
+  "executed_at": "2026-11-17T10:00:00",
+  "expires_at": "2026-11-21T09:00:00",
+  "fingerprint": "b3c7cbc98b61e6f6a40445154f5e1a89c26448a61bcbbc2fcd9c7a6c73da6f55",
+  "id": "P-0200",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00835",
+    "flagged_note": false,
+    "meeting_date": "2026-11-13",
+    "new": 6200,
+    "note_id": "N-079",
+    "old": 5700,
+    "quote": "We agreed EUR 6,200 per year as the final price."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "amount moves the forecast or the price",
+  "result": {
+    "deal_id": "D00835",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00835"
+}

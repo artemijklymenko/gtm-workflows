@@ -1,0 +1,32 @@
+{
+  "action": "crm_update_seats",
+  "approved_fingerprint": null,
+  "created_at": "2026-10-30T09:00:00",
+  "decided_at": "2026-10-31T10:00:00",
+  "decided_by": "Hugo Lambert",
+  "edits": [],
+  "evidence": [
+    "For our sister site, which is a separate deal, we need 30 seats."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-11-06T09:00:00",
+  "fingerprint": "5b12b5c4539a29982454021842900a532a30197a24f63069849998ffd1c8fe16",
+  "id": "P-0140",
+  "note": "not what was said",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00622",
+    "flagged_note": false,
+    "meeting_date": "2026-10-29",
+    "new": 30,
+    "note_id": "N-056",
+    "old": 99,
+    "quote": "For our sister site, which is a separate deal, we need 30 seats."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "seats moves the forecast or the price",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "crm:deal/D00622"
+}

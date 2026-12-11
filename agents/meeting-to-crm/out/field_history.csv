@@ -1,0 +1,442 @@
+seq,ts,deal_id,field,old,new,source_note,proposal_id,applied_by
+1,2026-09-22T09:00:00,D00691,last_meeting_date,2026-09-11,2026-09-21,N-001,P-0001,auto
+2,2026-09-22T09:00:00,D00691,last_meeting_summary,,Notes from the meeting were read by rules. 4 possible deal changes were found.,N-001,P-0001,auto
+3,2026-09-22T09:00:00,D00691,meeting_log,,N-001 2026-09-21,N-001,P-0001,auto
+4,2026-09-22T09:00:00,D00691,next_step,Follow-up call,send the revised quote,N-001,P-0002,auto
+5,2026-09-22T09:00:00,D00691,next_step_date,2026-09-30,2026-09-25,N-001,P-0002,auto
+6,2026-09-22T09:00:00,D00691,risks,,budget_freeze,N-001,P-0005,auto
+7,2026-09-24T10:00:00,D00691,close_date,2026-12-02,2027-03-22,N-001,P-0004,Hugo Lambert
+8,2026-09-25T09:00:00,D00560,last_meeting_date,2026-09-14,2026-09-24,N-003,P-0006,auto
+9,2026-09-25T09:00:00,D00560,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-003,P-0006,auto
+10,2026-09-25T09:00:00,D00560,meeting_log,,N-003 2026-09-24,N-003,P-0006,auto
+11,2026-09-25T09:00:00,D00772,last_meeting_date,2026-09-08,2026-09-24,N-004,P-0009,auto
+12,2026-09-25T09:00:00,D00772,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-004,P-0009,auto
+13,2026-09-25T09:00:00,D00772,meeting_log,,N-004 2026-09-24,N-004,P-0009,auto
+14,2026-09-25T09:00:00,D00825,last_meeting_date,2026-09-03,2026-09-24,N-005,P-0011,auto
+15,2026-09-25T09:00:00,D00825,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-005,P-0011,auto
+16,2026-09-25T09:00:00,D00825,meeting_log,,N-005 2026-09-24,N-005,P-0011,auto
+17,2026-09-25T09:00:00,D00825,next_step,Follow-up call,So the next step is that I send the integration spec,N-005,P-0012,auto
+18,2026-09-25T09:00:00,D00825,next_step_date,2026-10-11,2026-10-18,N-005,P-0012,auto
+19,2026-09-25T09:00:00,D00825,stakeholders,,Yara H:technical_lead,N-005,P-0013,auto
+20,2026-09-25T10:00:00,D00691,amount_eur,41200,44500,N-001,P-0003,Hugo Lambert
+21,2026-09-26T09:00:00,D00379,last_meeting_date,2026-09-04,2026-09-25,N-006,P-0014,auto
+22,2026-09-26T09:00:00,D00379,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-006,P-0014,auto
+23,2026-09-26T09:00:00,D00379,meeting_log,,N-006 2026-09-25,N-006,P-0014,auto
+24,2026-09-26T09:00:00,D00379,next_step,,We will review the proposal internally,N-006,P-0015,auto
+25,2026-09-26T09:00:00,D00379,next_step_date,,2026-10-02,N-006,P-0015,auto
+26,2026-09-26T09:00:00,D00379,competitor,,C-02,N-006,P-0017,auto
+27,2026-09-26T09:00:00,D00793,last_meeting_date,2026-09-12,2026-09-25,N-007,P-0018,auto
+28,2026-09-26T09:00:00,D00793,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-007,P-0018,auto
+29,2026-09-26T09:00:00,D00793,meeting_log,,N-007 2026-09-25,N-007,P-0018,auto
+30,2026-09-27T10:00:00,D00560,stakeholders,,Quinn L:budget_owner,N-003,P-0008,Sofie Dahl
+31,2026-09-27T10:00:00,D00379,seats,53,75,N-006,P-0016,Hugo Lambert
+32,2026-09-28T10:00:00,D00560,next_step,Follow-up call,We will name a technical contact,N-003,P-0007,Sofie Dahl
+33,2026-09-28T10:00:00,D00560,next_step_date,2026-10-16,2026-10-19,N-003,P-0007,Sofie Dahl
+34,2026-09-29T09:00:00,D00817,last_meeting_date,2026-09-04,2026-09-28,N-009,P-0019,auto
+35,2026-09-29T09:00:00,D00817,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-009,P-0019,auto
+36,2026-09-29T09:00:00,D00817,meeting_log,,N-009 2026-09-28,N-009,P-0019,auto
+37,2026-09-30T09:00:00,D00461,last_meeting_date,2026-09-02,2026-09-29,N-010,P-0020,auto
+38,2026-09-30T09:00:00,D00461,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-010,P-0020,auto
+39,2026-09-30T09:00:00,D00461,meeting_log,,N-010 2026-09-29,N-010,P-0020,auto
+40,2026-09-30T09:00:00,D00532,last_meeting_date,2026-09-15,2026-09-29,N-011,P-0021,auto
+41,2026-09-30T09:00:00,D00532,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-011,P-0021,auto
+42,2026-09-30T09:00:00,D00532,meeting_log,,N-011 2026-09-29,N-011,P-0021,auto
+43,2026-09-30T09:00:00,D00532,stakeholders,Odile R:champion,Odile R:champion;Carys W:operations_lead,N-011,P-0022,auto
+44,2026-09-30T09:00:00,D00532,next_step,Follow-up call,We will name a technical contact,N-011,P-0023,auto
+45,2026-09-30T09:00:00,D00532,next_step_date,2026-10-16,2026-10-09,N-011,P-0023,auto
+46,2026-09-30T09:00:00,D00532,competitor,,C-02,N-011,P-0024,auto
+47,2026-09-30T09:00:00,D00617,last_meeting_date,2026-09-13,2026-09-29,N-012,P-0025,auto
+48,2026-09-30T09:00:00,D00617,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-012,P-0025,auto
+49,2026-09-30T09:00:00,D00617,meeting_log,,N-012 2026-09-29,N-012,P-0025,auto
+50,2026-09-30T09:00:00,D00708,last_meeting_date,2026-09-13,2026-09-29,N-013,P-0026,auto
+51,2026-09-30T09:00:00,D00708,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-013,P-0026,auto
+52,2026-09-30T09:00:00,D00708,meeting_log,,N-013 2026-09-29,N-013,P-0026,auto
+53,2026-09-30T09:00:00,D00708,risks,,legal_review,N-013,P-0027,auto
+54,2026-09-30T09:00:00,D00708,next_step,Follow-up call,collect feedback from the ops team,N-013,P-0028,auto
+55,2026-09-30T09:00:00,D00708,next_step_date,2026-10-16,2026-10-06,N-013,P-0028,auto
+56,2026-09-30T09:00:00,D00708,competitor,,C-02,N-013,P-0029,auto
+57,2026-10-01T09:00:00,D00789,last_meeting_date,2026-09-08,2026-09-30,N-015,P-0030,auto
+58,2026-10-01T09:00:00,D00789,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-015,P-0030,auto
+59,2026-10-01T09:00:00,D00789,meeting_log,,N-015 2026-09-30,N-015,P-0030,auto
+60,2026-10-06T09:00:00,D00340,last_meeting_date,2026-09-11,2026-10-05,N-016,P-0031,auto
+61,2026-10-06T09:00:00,D00340,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-016,P-0031,auto
+62,2026-10-06T09:00:00,D00340,meeting_log,,N-016 2026-10-05,N-016,P-0031,auto
+63,2026-10-06T09:00:00,D00340,next_step,,name a technical contact,N-016,P-0032,auto
+64,2026-10-06T09:00:00,D00340,next_step_date,,2026-11-08,N-016,P-0032,auto
+65,2026-10-06T09:00:00,D00340,risks,,champion_leaving,N-016,P-0033,auto
+66,2026-10-06T09:00:00,D00340,competitor,,C-04,N-016,P-0034,auto
+67,2026-10-06T09:00:00,D00396,last_meeting_date,2026-09-18,2026-10-05,N-017,P-0035,auto
+68,2026-10-06T09:00:00,D00396,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-017,P-0035,auto
+69,2026-10-06T09:00:00,D00396,meeting_log,,N-017 2026-10-05,N-017,P-0035,auto
+70,2026-10-06T09:00:00,D00396,competitor,,C-05,N-017,P-0036,auto
+71,2026-10-06T09:00:00,D00397,last_meeting_date,2026-09-17,2026-10-05,N-018,P-0037,auto
+72,2026-10-06T09:00:00,D00397,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-018,P-0037,auto
+73,2026-10-06T09:00:00,D00397,meeting_log,,N-018 2026-10-05,N-018,P-0037,auto
+74,2026-10-06T09:00:00,D00397,competitor,,C-04,N-018,P-0039,auto
+75,2026-10-06T09:00:00,D00428,last_meeting_date,2026-09-06,2026-10-05,N-019,P-0040,auto
+76,2026-10-06T09:00:00,D00428,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-019,P-0040,auto
+77,2026-10-06T09:00:00,D00428,meeting_log,,N-019 2026-10-05,N-019,P-0040,auto
+78,2026-10-06T09:00:00,D00568,last_meeting_date,2026-09-08,2026-10-05,N-020,P-0041,auto
+79,2026-10-06T09:00:00,D00568,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-020,P-0041,auto
+80,2026-10-06T09:00:00,D00568,meeting_log,,N-020 2026-10-05,N-020,P-0041,auto
+81,2026-10-08T09:00:00,D00541,last_meeting_date,2026-09-14,2026-10-07,N-022,P-0042,auto
+82,2026-10-08T09:00:00,D00541,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-022,P-0042,auto
+83,2026-10-08T09:00:00,D00541,meeting_log,,N-022 2026-10-07,N-022,P-0042,auto
+84,2026-10-08T09:00:00,D00541,next_step,,review the proposal internally,N-022,P-0043,auto
+85,2026-10-08T09:00:00,D00541,next_step_date,,2026-11-09,N-022,P-0043,auto
+86,2026-10-08T09:00:00,D00541,stakeholders,,Saskia R:legal,N-022,P-0044,auto
+87,2026-10-09T09:00:00,D00730,last_meeting_date,2026-09-07,2026-10-08,N-023,P-0046,auto
+88,2026-10-09T09:00:00,D00730,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-023,P-0046,auto
+89,2026-10-09T09:00:00,D00730,meeting_log,,N-023 2026-10-08,N-023,P-0046,auto
+90,2026-10-09T09:00:00,D00730,next_step,,We will collect feedback from the ops team,N-023,P-0047,auto
+91,2026-10-09T09:00:00,D00730,next_step_date,,2026-10-14,N-023,P-0047,auto
+92,2026-10-09T09:00:00,D00730,competitor,,C-04,N-023,P-0048,auto
+93,2026-10-09T09:00:00,D00730,risks,,security_review,N-023,P-0049,auto
+94,2026-10-09T10:00:00,D00397,seats,44,65,N-018,P-0038,Alina Rusu
+95,2026-10-10T09:00:00,D00369,last_meeting_date,2026-09-10,2026-10-09,N-024,P-0050,auto
+96,2026-10-10T09:00:00,D00369,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-024,P-0050,auto
+97,2026-10-10T09:00:00,D00369,meeting_log,,N-024 2026-10-09,N-024,P-0050,auto
+98,2026-10-10T09:00:00,D00663,last_meeting_date,2026-09-10,2026-10-09,N-025,P-0052,auto
+99,2026-10-10T09:00:00,D00663,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-025,P-0052,auto
+100,2026-10-10T09:00:00,D00663,meeting_log,,N-025 2026-10-09,N-025,P-0052,auto
+101,2026-10-10T09:00:00,D00663,stakeholders,Odile R:operations_lead,Odile R:operations_lead;Tobin S:champion,N-025,P-0053,auto
+102,2026-10-10T09:00:00,D00663,next_step,,the customer will collect feedback from the ops team,N-025,P-0054,auto
+103,2026-10-10T09:00:00,D00663,next_step_date,,2026-10-16,N-025,P-0054,auto
+104,2026-10-10T09:00:00,D00663,competitor,,C-01,N-025,P-0055,auto
+105,2026-10-10T09:00:00,D00772,last_meeting_date,2026-09-24,2026-10-09,N-027,P-0056,auto
+106,2026-10-10T09:00:00,D00772,last_meeting_summary,Notes from the meeting were read by rules. 1 possible deal changes were found.,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-027,P-0056,auto
+107,2026-10-10T09:00:00,D00772,meeting_log,,N-027 2026-10-09,N-027,P-0056,auto
+108,2026-10-10T09:00:00,D00772,stakeholders,,Bryn A:budget_owner,N-027,P-0057,auto
+109,2026-10-10T09:00:00,D00772,next_step,,the customer will name a technical contact,N-027,P-0058,auto
+110,2026-10-10T09:00:00,D00772,next_step_date,,2026-11-13,N-027,P-0058,auto
+111,2026-10-10T09:00:00,D00799,last_meeting_date,2026-09-02,2026-10-09,N-028,P-0060,auto
+112,2026-10-10T09:00:00,D00799,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-028,P-0060,auto
+113,2026-10-10T09:00:00,D00799,meeting_log,,N-028 2026-10-09,N-028,P-0060,auto
+114,2026-10-11T10:00:00,D00541,close_date,2027-08-21,2026-11-20,N-022,P-0045,Alina Rusu
+115,2026-10-11T10:00:00,D00799,next_step,Follow-up call,the customer will collect feedback from the ops team,N-028,P-0061,Alina Rusu
+116,2026-10-11T10:00:00,D00799,next_step_date,2026-10-11,2026-11-06,N-028,P-0061,Alina Rusu
+117,2026-10-12T10:00:00,D00772,seats,235,175,N-027,P-0059,Alina Rusu
+118,2026-10-13T09:00:00,D00831,last_meeting_date,2026-09-09,2026-10-12,N-029,P-0063,auto
+119,2026-10-13T09:00:00,D00831,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-029,P-0063,auto
+120,2026-10-13T09:00:00,D00831,meeting_log,,N-029 2026-10-12,N-029,P-0063,auto
+121,2026-10-13T10:00:00,D00799,stakeholders,Odile R:operations_lead,Odile R:operations_lead;Rune S:procurement,N-028,P-0062,Alina Rusu
+122,2026-10-14T09:00:00,D00291,last_meeting_date,2026-09-13,2026-10-13,N-030,P-0064,auto
+123,2026-10-14T09:00:00,D00291,last_meeting_summary,,Notes from the meeting were read by rules. 4 possible deal changes were found.,N-030,P-0064,auto
+124,2026-10-14T09:00:00,D00291,meeting_log,,N-030 2026-10-13,N-030,P-0064,auto
+125,2026-10-14T09:00:00,D00291,next_step,Follow-up call,the customer will name a technical contact,N-030,P-0066,auto
+126,2026-10-14T09:00:00,D00291,next_step_date,2026-10-05,,N-030,P-0066,auto
+127,2026-10-14T09:00:00,D00425,last_meeting_date,2026-09-01,2026-10-13,N-031,P-0069,auto
+128,2026-10-14T09:00:00,D00425,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-031,P-0069,auto
+129,2026-10-14T09:00:00,D00425,meeting_log,,N-031 2026-10-13,N-031,P-0069,auto
+130,2026-10-14T09:00:00,D00741,last_meeting_date,2026-09-11,2026-10-13,N-032,P-0070,auto
+131,2026-10-14T09:00:00,D00741,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-032,P-0070,auto
+132,2026-10-14T09:00:00,D00741,meeting_log,,N-032 2026-10-13,N-032,P-0070,auto
+133,2026-10-14T09:00:00,D00741,next_step,Follow-up call,Agreed that Nethbrook will send the revised quote,N-032,P-0072,auto
+134,2026-10-14T09:00:00,D00741,next_step_date,2026-10-12,2026-10-19,N-032,P-0072,auto
+135,2026-10-14T09:00:00,D00833,last_meeting_date,2026-09-15,2026-10-13,N-033,P-0073,auto
+136,2026-10-14T09:00:00,D00833,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-033,P-0073,auto
+137,2026-10-14T09:00:00,D00833,meeting_log,,N-033 2026-10-13,N-033,P-0073,auto
+138,2026-10-14T09:00:00,D00833,next_step,Follow-up call,run the pilot kick-off,N-033,P-0074,auto
+139,2026-10-14T09:00:00,D00833,next_step_date,2026-10-07,2026-11-10,N-033,P-0074,auto
+140,2026-10-14T09:00:00,D00833,stakeholders,,Yara W:champion,N-033,P-0076,auto
+141,2026-10-14T09:00:00,D00839,last_meeting_date,2026-09-04,2026-10-13,N-034,P-0077,auto
+142,2026-10-14T09:00:00,D00839,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-034,P-0077,auto
+143,2026-10-14T09:00:00,D00839,meeting_log,,N-034 2026-10-13,N-034,P-0077,auto
+144,2026-10-14T09:00:00,D00839,stakeholders,,Anselm D:decision_maker,N-034,P-0078,auto
+145,2026-10-14T09:00:00,D00839,next_step,,I will set up a call with their legal counsel,N-034,P-0079,auto
+146,2026-10-14T09:00:00,D00839,next_step_date,,2026-10-31,N-034,P-0079,auto
+147,2026-10-15T09:00:00,D00222,last_meeting_date,2026-09-12,2026-10-14,N-035,P-0081,auto
+148,2026-10-15T09:00:00,D00222,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-035,P-0081,auto
+149,2026-10-15T09:00:00,D00222,meeting_log,,N-035 2026-10-14,N-035,P-0081,auto
+150,2026-10-15T09:00:00,D00222,next_step,,walk their IT team through the API,N-035,P-0082,auto
+151,2026-10-15T09:00:00,D00222,next_step_date,,2026-10-15,N-035,P-0082,auto
+152,2026-10-15T09:00:00,D00345,last_meeting_date,2026-09-10,2026-10-14,N-036,P-0083,auto
+153,2026-10-15T09:00:00,D00345,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-036,P-0083,auto
+154,2026-10-15T09:00:00,D00345,meeting_log,,N-036 2026-10-14,N-036,P-0083,auto
+155,2026-10-15T09:00:00,D00345,risks,,security_review,N-036,P-0084,auto
+156,2026-10-15T09:00:00,D00345,next_step,Follow-up call,walk their IT team through the API,N-036,P-0085,auto
+157,2026-10-15T09:00:00,D00345,next_step_date,2026-10-10,2026-10-16,N-036,P-0085,auto
+158,2026-10-15T09:00:00,D00708,last_meeting_date,2026-09-29,2026-10-14,N-037,P-0086,auto
+159,2026-10-15T09:00:00,D00708,last_meeting_summary,Notes from the meeting were read by rules. 3 possible deal changes were found.,Notes from the meeting were read by rules. 4 possible deal changes were found.,N-037,P-0086,auto
+160,2026-10-15T09:00:00,D00708,meeting_log,,N-037 2026-10-14,N-037,P-0086,auto
+161,2026-10-15T09:00:00,D00708,stakeholders,,Maren L:technical_lead,N-037,P-0087,auto
+162,2026-10-15T09:00:00,D00708,next_step,collect feedback from the ops team,We will name a technical contact,N-037,P-0088,auto
+163,2026-10-15T09:00:00,D00708,next_step_date,2026-10-06,2026-10-15,N-037,P-0088,auto
+164,2026-10-15T09:00:00,D00708,risks,legal_review,legal_review;budget_freeze,N-037,P-0089,auto
+165,2026-10-15T10:00:00,D00291,amount_eur,245000,215600,N-030,P-0068,Pieter van Dalen
+166,2026-10-15T10:00:00,D00741,close_date,2026-12-18,2027-04-30,N-032,P-0071,Hugo Lambert
+167,2026-10-16T09:00:00,D00393,last_meeting_date,2026-09-16,2026-10-15,N-038,P-0091,auto
+168,2026-10-16T09:00:00,D00393,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-038,P-0091,auto
+169,2026-10-16T09:00:00,D00393,meeting_log,,N-038 2026-10-15,N-038,P-0091,auto
+170,2026-10-16T09:00:00,D00825,last_meeting_date,2026-09-24,2026-10-15,N-039,P-0092,auto
+171,2026-10-16T09:00:00,D00825,last_meeting_summary,Notes from the meeting were read by rules. 2 possible deal changes were found.,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-039,P-0092,auto
+172,2026-10-16T09:00:00,D00825,meeting_log,,N-039 2026-10-15,N-039,P-0092,auto
+173,2026-10-16T09:00:00,D00825,competitor,,C-01,N-039,P-0093,auto
+174,2026-10-16T09:00:00,D00825,stakeholders,Yara H:technical_lead,Yara H:technical_lead;Carys R:operations_lead,N-039,P-0095,auto
+175,2026-10-16T10:00:00,D00291,seats,700,1120,N-030,P-0065,Pieter van Dalen
+176,2026-10-16T10:00:00,D00833,close_date,2027-05-17,2027-07-31,N-033,P-0075,Niamh Gallagher
+177,2026-10-16T10:00:00,D00839,amount_eur,218900,203600,N-034,P-0080,Jonas Weiler
+178,2026-10-16T10:00:00,D00708,close_date,2027-02-26,2026-11-11,N-037,P-0090,Sofie Dahl
+179,2026-10-17T09:00:00,D00379,last_meeting_date,2026-09-25,2026-10-16,N-040,P-0096,auto
+180,2026-10-17T09:00:00,D00379,last_meeting_summary,Notes from the meeting were read by rules. 3 possible deal changes were found.,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-040,P-0096,auto
+181,2026-10-17T09:00:00,D00379,meeting_log,,N-040 2026-10-16,N-040,P-0096,auto
+182,2026-10-17T09:00:00,D00379,next_step,We will review the proposal internally,the customer will review the proposal internally,N-040,P-0097,auto
+183,2026-10-17T09:00:00,D00379,next_step_date,2026-10-02,,N-040,P-0097,auto
+184,2026-10-17T09:00:00,D00787,last_meeting_date,2026-09-13,2026-10-16,N-041,P-0099,auto
+185,2026-10-17T09:00:00,D00787,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-041,P-0099,auto
+186,2026-10-17T09:00:00,D00787,meeting_log,,N-041 2026-10-16,N-041,P-0099,auto
+187,2026-10-17T10:00:00,D00825,close_date,2027-01-28,2027-03-20,N-039,P-0094,Pieter van Dalen
+188,2026-10-19T10:00:00,D00379,close_date,2027-06-24,2026-12-11,N-040,P-0098,Hugo Lambert
+189,2026-10-20T09:00:00,D00739,last_meeting_date,2026-09-05,2026-10-19,N-042,P-0100,auto
+190,2026-10-20T09:00:00,D00739,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-042,P-0100,auto
+191,2026-10-20T09:00:00,D00739,meeting_log,,N-042 2026-10-19,N-042,P-0100,auto
+192,2026-10-20T09:00:00,D00739,risks,,champion_leaving,N-042,P-0101,auto
+193,2026-10-20T09:00:00,D00739,next_step,,We will review the proposal internally,N-042,P-0103,auto
+194,2026-10-20T09:00:00,D00739,next_step_date,,2026-10-23,N-042,P-0103,auto
+195,2026-10-20T09:00:00,D00819,last_meeting_date,2026-09-18,2026-10-19,N-043,P-0104,auto
+196,2026-10-20T09:00:00,D00819,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-043,P-0104,auto
+197,2026-10-20T09:00:00,D00819,meeting_log,,N-043 2026-10-19,N-043,P-0104,auto
+198,2026-10-21T09:00:00,D00736,last_meeting_date,2026-09-08,2026-10-20,N-044,P-0105,auto
+199,2026-10-21T09:00:00,D00736,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-044,P-0105,auto
+200,2026-10-21T09:00:00,D00736,meeting_log,,N-044 2026-10-20,N-044,P-0105,auto
+201,2026-10-21T09:00:00,D00736,next_step,,send three customer references,N-044,P-0106,auto
+202,2026-10-21T09:00:00,D00736,next_step_date,,2026-10-23,N-044,P-0106,auto
+203,2026-10-21T09:00:00,D00836,last_meeting_date,2026-09-15,2026-10-20,N-045,P-0108,auto
+204,2026-10-21T09:00:00,D00836,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-045,P-0108,auto
+205,2026-10-21T09:00:00,D00836,meeting_log,,N-045 2026-10-20,N-045,P-0108,auto
+206,2026-10-21T09:00:00,D00836,risks,,reorganisation,N-045,P-0109,auto
+207,2026-10-21T09:00:00,D00836,next_step,Follow-up call,collect feedback from the ops team,N-045,P-0110,auto
+208,2026-10-21T09:00:00,D00836,next_step_date,2026-10-03,2026-10-21,N-045,P-0110,auto
+209,2026-10-21T09:00:00,D00836,competitor,,C-04,N-045,P-0111,auto
+210,2026-10-22T09:00:00,D00131,last_meeting_date,2026-09-03,2026-10-21,N-046,P-0112,auto
+211,2026-10-22T09:00:00,D00131,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-046,P-0112,auto
+212,2026-10-22T09:00:00,D00131,meeting_log,,N-046 2026-10-21,N-046,P-0112,auto
+213,2026-10-22T09:00:00,D00131,risks,,security_review,N-046,P-0113,auto
+214,2026-10-22T09:00:00,D00131,next_step,Follow-up call,We will name a technical contact,N-046,P-0114,auto
+215,2026-10-22T09:00:00,D00131,next_step_date,2026-10-15,2026-11-18,N-046,P-0114,auto
+216,2026-10-22T09:00:00,D00774,last_meeting_date,2026-09-09,2026-10-21,N-047,P-0115,auto
+217,2026-10-22T09:00:00,D00774,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-047,P-0115,auto
+218,2026-10-22T09:00:00,D00774,meeting_log,,N-047 2026-10-21,N-047,P-0115,auto
+219,2026-10-22T09:00:00,D00814,last_meeting_date,2026-09-17,2026-10-21,N-048,P-0116,auto
+220,2026-10-22T09:00:00,D00814,last_meeting_summary,,Notes from the meeting were read by rules. 4 possible deal changes were found.,N-048,P-0116,auto
+221,2026-10-22T09:00:00,D00814,meeting_log,,N-048 2026-10-21,N-048,P-0116,auto
+222,2026-10-22T09:00:00,D00814,competitor,,unnamed,N-048,P-0118,auto
+223,2026-10-22T09:00:00,D00814,risks,,champion_leaving,N-048,P-0119,auto
+224,2026-10-22T09:00:00,D00814,next_step,Follow-up call,I will send the integration spec,N-048,P-0120,auto
+225,2026-10-22T09:00:00,D00814,next_step_date,2026-10-06,2026-10-27,N-048,P-0120,auto
+226,2026-10-23T10:00:00,D00739,close_date,2027-04-14,2027-04-15,N-042,P-0102,Sofie Dahl
+227,2026-10-24T09:00:00,D00461,last_meeting_date,2026-09-29,2026-10-23,N-049,P-0121,auto
+228,2026-10-24T09:00:00,D00461,last_meeting_summary,Notes from the meeting were read by rules. No deal changes were found.,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-049,P-0121,auto
+229,2026-10-24T09:00:00,D00461,meeting_log,,N-049 2026-10-23,N-049,P-0121,auto
+230,2026-10-24T09:00:00,D00461,risks,,legal_review,N-049,P-0123,auto
+231,2026-10-24T09:00:00,D00461,stakeholders,Odile R:champion,Odile R:champion;Rune P:decision_maker,N-049,P-0124,auto
+232,2026-10-26T10:00:00,D00461,seats,91,70,N-049,P-0122,Hugo Lambert
+233,2026-10-27T09:00:00,D00837,last_meeting_date,2026-09-11,2026-10-26,N-050,P-0125,auto
+234,2026-10-27T09:00:00,D00837,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-050,P-0125,auto
+235,2026-10-27T09:00:00,D00837,meeting_log,,N-050 2026-10-26,N-050,P-0125,auto
+236,2026-10-27T09:00:00,D00837,competitor,,C-03,N-050,P-0126,auto
+237,2026-10-28T09:00:00,D00691,last_meeting_date,2026-09-21,2026-10-27,N-051,P-0127,auto
+238,2026-10-28T09:00:00,D00691,last_meeting_summary,Notes from the meeting were read by rules. 4 possible deal changes were found.,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-051,P-0127,auto
+239,2026-10-28T09:00:00,D00691,meeting_log,,N-051 2026-10-27,N-051,P-0127,auto
+240,2026-10-28T09:00:00,D00691,next_step,send the revised quote,collect feedback from the ops team,N-051,P-0129,auto
+241,2026-10-28T09:00:00,D00691,next_step_date,2026-09-25,2026-11-03,N-051,P-0129,auto
+242,2026-10-28T09:00:00,D00847,last_meeting_date,2026-09-15,2026-10-27,N-052,P-0130,auto
+243,2026-10-28T09:00:00,D00847,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-052,P-0130,auto
+244,2026-10-28T09:00:00,D00847,meeting_log,,N-052 2026-10-27,N-052,P-0130,auto
+245,2026-10-28T09:00:00,D00847,next_step,Follow-up call,the customer will collect feedback from the ops team,N-052,P-0131,auto
+246,2026-10-28T09:00:00,D00847,next_step_date,2026-10-08,2026-11-24,N-052,P-0131,auto
+247,2026-10-29T09:00:00,D00756,last_meeting_date,2026-09-13,2026-10-28,N-053,P-0132,auto
+248,2026-10-29T09:00:00,D00756,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-053,P-0132,auto
+249,2026-10-29T09:00:00,D00756,meeting_log,,N-053 2026-10-28,N-053,P-0132,auto
+250,2026-10-30T09:00:00,D00584,last_meeting_date,2026-09-02,2026-10-29,N-054,P-0133,auto
+251,2026-10-30T09:00:00,D00584,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-054,P-0133,auto
+252,2026-10-30T09:00:00,D00584,meeting_log,,N-054 2026-10-29,N-054,P-0133,auto
+253,2026-10-30T09:00:00,D00584,next_step,Follow-up call,run the pilot kick-off,N-054,P-0134,auto
+254,2026-10-30T09:00:00,D00584,next_step_date,2026-10-03,2026-12-05,N-054,P-0134,auto
+255,2026-10-30T09:00:00,D00598,last_meeting_date,2026-09-14,2026-10-29,N-055,P-0135,auto
+256,2026-10-30T09:00:00,D00598,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-055,P-0135,auto
+257,2026-10-30T09:00:00,D00598,meeting_log,,N-055 2026-10-29,N-055,P-0135,auto
+258,2026-10-30T09:00:00,D00598,risks,,security_review,N-055,P-0136,auto
+259,2026-10-30T09:00:00,D00598,next_step,,name a technical contact,N-055,P-0137,auto
+260,2026-10-30T09:00:00,D00598,next_step_date,,2026-11-03,N-055,P-0137,auto
+261,2026-10-30T09:00:00,D00598,stakeholders,,Yara H:operations_lead,N-055,P-0138,auto
+262,2026-10-30T09:00:00,D00622,last_meeting_date,2026-09-09,2026-10-29,N-056,P-0139,auto
+263,2026-10-30T09:00:00,D00622,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-056,P-0139,auto
+264,2026-10-30T09:00:00,D00622,meeting_log,,N-056 2026-10-29,N-056,P-0139,auto
+265,2026-10-30T09:00:00,D00718,last_meeting_date,2026-09-04,2026-10-29,N-057,P-0141,auto
+266,2026-10-30T09:00:00,D00718,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-057,P-0141,auto
+267,2026-10-30T09:00:00,D00718,meeting_log,,N-057 2026-10-29,N-057,P-0141,auto
+268,2026-10-31T09:00:00,D00834,last_meeting_date,2026-09-07,2026-10-30,N-058,P-0142,auto
+269,2026-10-31T09:00:00,D00834,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-058,P-0142,auto
+270,2026-10-31T09:00:00,D00834,meeting_log,,N-058 2026-10-30,N-058,P-0142,auto
+271,2026-10-31T09:00:00,D00834,competitor,,unnamed,N-058,P-0143,auto
+272,2026-10-31T09:00:00,D00834,next_step,Follow-up call,send the integration spec,N-058,P-0144,auto
+273,2026-10-31T09:00:00,D00834,next_step_date,2026-10-06,2026-11-04,N-058,P-0144,auto
+274,2026-10-31T10:00:00,D00691,seats,170,130,N-051,P-0128,Hugo Lambert
+275,2026-11-02T10:00:00,D00834,amount_eur,2700,2400,N-058,P-0145,Alina Rusu
+276,2026-11-03T09:00:00,D00340,last_meeting_date,2026-10-05,2026-11-02,N-060,P-0146,auto
+277,2026-11-03T09:00:00,D00340,meeting_log,,N-060 2026-11-02,N-060,P-0146,auto
+278,2026-11-03T09:00:00,D00340,next_step_date,2026-11-08,,N-060,P-0147,auto
+279,2026-11-03T09:00:00,D00340,stakeholders,Odile R:champion,Odile R:champion;Bryn T:decision_maker,N-060,P-0148,auto
+280,2026-11-03T09:00:00,D00606,last_meeting_date,2026-09-03,2026-11-02,N-061,P-0150,auto
+281,2026-11-03T09:00:00,D00606,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-061,P-0150,auto
+282,2026-11-03T09:00:00,D00606,meeting_log,,N-061 2026-11-02,N-061,P-0150,auto
+283,2026-11-03T09:00:00,D00661,last_meeting_date,2026-09-18,2026-11-02,N-062,P-0151,auto
+284,2026-11-03T09:00:00,D00661,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-062,P-0151,auto
+285,2026-11-03T09:00:00,D00661,meeting_log,,N-062 2026-11-02,N-062,P-0151,auto
+286,2026-11-03T09:00:00,D00661,competitor,,C-01,N-062,P-0152,auto
+287,2026-11-03T09:00:00,D00661,risks,,reorganisation,N-062,P-0153,auto
+288,2026-11-03T09:00:00,D00768,last_meeting_date,2026-09-07,2026-11-02,N-063,P-0155,auto
+289,2026-11-03T09:00:00,D00768,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-063,P-0155,auto
+290,2026-11-03T09:00:00,D00768,meeting_log,,N-063 2026-11-02,N-063,P-0155,auto
+291,2026-11-04T09:00:00,D00693,last_meeting_date,2026-09-06,2026-11-03,N-064,P-0156,auto
+292,2026-11-04T09:00:00,D00693,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-064,P-0156,auto
+293,2026-11-04T09:00:00,D00693,meeting_log,,N-064 2026-11-03,N-064,P-0156,auto
+294,2026-11-06T09:00:00,D00222,last_meeting_date,2026-10-14,2026-11-05,N-065,P-0157,auto
+295,2026-11-06T09:00:00,D00222,last_meeting_summary,Notes from the meeting were read by rules. 1 possible deal changes were found.,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-065,P-0157,auto
+296,2026-11-06T09:00:00,D00222,meeting_log,,N-065 2026-11-05,N-065,P-0157,auto
+297,2026-11-06T09:00:00,D00222,risks,,legal_review,N-065,P-0158,auto
+298,2026-11-06T09:00:00,D00222,stakeholders,Odile R:technical_lead,Odile R:technical_lead;Fenn K:champion,N-065,P-0159,auto
+299,2026-11-06T09:00:00,D00235,last_meeting_date,2026-09-08,2026-11-05,N-066,P-0161,auto
+300,2026-11-06T09:00:00,D00235,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-066,P-0161,auto
+301,2026-11-06T09:00:00,D00235,meeting_log,,N-066 2026-11-05,N-066,P-0161,auto
+302,2026-11-06T09:00:00,D00235,next_step,,the customer will review the proposal internally,N-066,P-0162,auto
+303,2026-11-06T09:00:00,D00235,next_step_date,,2026-11-12,N-066,P-0162,auto
+304,2026-11-06T09:00:00,D00727,last_meeting_date,2026-09-15,2026-11-05,N-067,P-0164,auto
+305,2026-11-06T09:00:00,D00727,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-067,P-0164,auto
+306,2026-11-06T09:00:00,D00727,meeting_log,,N-067 2026-11-05,N-067,P-0164,auto
+307,2026-11-06T09:00:00,D00741,last_meeting_date,2026-10-13,2026-11-05,N-068,P-0165,auto
+308,2026-11-06T09:00:00,D00741,meeting_log,,N-068 2026-11-05,N-068,P-0165,auto
+309,2026-11-06T09:00:00,D00741,competitor,,C-04,N-068,P-0167,auto
+310,2026-11-06T10:00:00,D00340,close_date,2026-11-24,2027-04-30,N-060,P-0149,Hugo Lambert
+311,2026-11-06T10:00:00,D00661,close_date,2027-01-15,2027-08-31,N-062,P-0154,Niamh Gallagher
+312,2026-11-07T09:00:00,D00103,last_meeting_date,2026-09-15,2026-11-06,N-069,P-0168,auto
+313,2026-11-07T09:00:00,D00103,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-069,P-0168,auto
+314,2026-11-07T09:00:00,D00103,meeting_log,,N-069 2026-11-06,N-069,P-0168,auto
+315,2026-11-07T09:00:00,D00103,next_step,,collect feedback from the ops team,N-069,P-0169,auto
+316,2026-11-07T09:00:00,D00103,next_step_date,,2026-11-13,N-069,P-0169,auto
+317,2026-11-07T09:00:00,D00103,competitor,,C-02,N-069,P-0170,auto
+318,2026-11-07T09:00:00,D00103,risks,,security_review,N-069,P-0171,auto
+319,2026-11-08T10:00:00,D00222,close_date,2026-12-13,2026-12-17,N-065,P-0160,Pieter van Dalen
+320,2026-11-08T10:00:00,D00741,seats,89,110,N-068,P-0166,Hugo Lambert
+321,2026-11-09T10:00:00,D00235,seats,171,130,N-066,P-0163,Pieter van Dalen
+322,2026-11-10T09:00:00,D00538,last_meeting_date,2026-09-08,2026-11-09,N-070,P-0172,auto
+323,2026-11-10T09:00:00,D00538,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-070,P-0172,auto
+324,2026-11-10T09:00:00,D00538,meeting_log,,N-070 2026-11-09,N-070,P-0172,auto
+325,2026-11-10T09:00:00,D00538,next_step,Follow-up call,send the revised quote,N-070,P-0174,auto
+326,2026-11-10T09:00:00,D00538,next_step_date,2026-10-15,2026-12-01,N-070,P-0174,auto
+327,2026-11-10T09:00:00,D00538,risks,,security_review,N-070,P-0175,auto
+328,2026-11-11T09:00:00,D00320,last_meeting_date,2026-09-06,2026-11-10,N-071,P-0176,auto
+329,2026-11-11T09:00:00,D00320,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-071,P-0176,auto
+330,2026-11-11T09:00:00,D00320,meeting_log,,N-071 2026-11-10,N-071,P-0176,auto
+331,2026-11-12T09:00:00,D00796,last_meeting_date,2026-09-12,2026-11-11,N-072,P-0177,auto
+332,2026-11-12T09:00:00,D00796,last_meeting_summary,,Notes from the meeting were read by rules. No deal changes were found.,N-072,P-0177,auto
+333,2026-11-12T09:00:00,D00796,meeting_log,,N-072 2026-11-11,N-072,P-0177,auto
+334,2026-11-12T09:00:00,D00811,last_meeting_date,2026-09-14,2026-11-11,N-073,P-0178,auto
+335,2026-11-12T09:00:00,D00811,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-073,P-0178,auto
+336,2026-11-12T09:00:00,D00811,meeting_log,,N-073 2026-11-11,N-073,P-0178,auto
+337,2026-11-12T09:00:00,D00843,last_meeting_date,2026-09-17,2026-11-11,N-074,P-0180,auto
+338,2026-11-12T09:00:00,D00843,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-074,P-0180,auto
+339,2026-11-12T09:00:00,D00843,meeting_log,,N-074 2026-11-11,N-074,P-0180,auto
+340,2026-11-12T09:00:00,D00843,next_step,Follow-up call,send the revised quote,N-074,P-0181,auto
+341,2026-11-12T09:00:00,D00843,next_step_date,2026-10-11,2026-11-18,N-074,P-0181,auto
+342,2026-11-12T09:00:00,D00843,stakeholders,Odile R:champion,Odile R:champion;Joss N:decision_maker,N-074,P-0182,auto
+343,2026-11-12T10:00:00,D00538,seats,212,125,N-070,P-0173,Niamh Gallagher
+344,2026-11-13T09:00:00,D00117,last_meeting_date,2026-09-18,2026-11-12,N-075,P-0184,auto
+345,2026-11-13T09:00:00,D00117,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-075,P-0184,auto
+346,2026-11-13T09:00:00,D00117,meeting_log,,N-075 2026-11-12,N-075,P-0184,auto
+347,2026-11-13T09:00:00,D00117,stakeholders,,Wren S:operations_lead,N-075,P-0186,auto
+348,2026-11-13T09:00:00,D00697,last_meeting_date,2026-09-06,2026-11-12,N-076,P-0188,auto
+349,2026-11-13T09:00:00,D00697,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-076,P-0188,auto
+350,2026-11-13T09:00:00,D00697,meeting_log,,N-076 2026-11-12,N-076,P-0188,auto
+351,2026-11-13T09:00:00,D00697,stakeholders,,Saskia N:procurement,N-076,P-0189,auto
+352,2026-11-13T09:00:00,D00697,next_step,Follow-up call,set up a call with their legal counsel,N-076,P-0191,auto
+353,2026-11-13T09:00:00,D00697,next_step_date,2026-09-28,,N-076,P-0191,auto
+354,2026-11-14T09:00:00,D00046,last_meeting_date,2026-09-18,2026-11-13,N-077,P-0192,auto
+355,2026-11-14T09:00:00,D00046,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-077,P-0192,auto
+356,2026-11-14T09:00:00,D00046,meeting_log,,N-077 2026-11-13,N-077,P-0192,auto
+357,2026-11-14T09:00:00,D00046,next_step,Follow-up call,set up a call with their legal counsel,N-077,P-0193,auto
+358,2026-11-14T09:00:00,D00046,next_step_date,2026-10-07,2026-11-16,N-077,P-0193,auto
+359,2026-11-14T09:00:00,D00046,risks,,legal_review,N-077,P-0194,auto
+360,2026-11-14T09:00:00,D00737,last_meeting_date,2026-09-01,2026-11-13,N-078,P-0195,auto
+361,2026-11-14T09:00:00,D00737,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-078,P-0195,auto
+362,2026-11-14T09:00:00,D00737,meeting_log,,N-078 2026-11-13,N-078,P-0195,auto
+363,2026-11-14T09:00:00,D00737,competitor,,C-03,N-078,P-0197,auto
+364,2026-11-14T09:00:00,D00737,next_step,Follow-up call,send three customer references,N-078,P-0198,auto
+365,2026-11-14T09:00:00,D00737,next_step_date,2026-10-04,2026-11-19,N-078,P-0198,auto
+366,2026-11-14T09:00:00,D00835,last_meeting_date,2026-09-05,2026-11-13,N-079,P-0199,auto
+367,2026-11-14T09:00:00,D00835,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-079,P-0199,auto
+368,2026-11-14T09:00:00,D00835,meeting_log,,N-079 2026-11-13,N-079,P-0199,auto
+369,2026-11-14T09:00:00,D00835,next_step,Follow-up call,I will send the revised quote,N-079,P-0201,auto
+370,2026-11-14T09:00:00,D00835,next_step_date,2026-10-03,2026-11-16,N-079,P-0201,auto
+371,2026-11-14T10:00:00,D00811,seats,23,35,N-073,P-0179,Lucia Ferrer
+372,2026-11-14T10:00:00,D00117,close_date,2027-01-07,2027-01-13,N-075,P-0185,Niamh Gallagher
+373,2026-11-14T10:00:00,D00697,close_date,2026-12-13,2027-01-08,N-076,P-0190,Lucia Ferrer
+374,2026-11-15T10:00:00,D00117,amount_eur,48265,38600,N-075,P-0187,Niamh Gallagher
+375,2026-11-17T10:00:00,D00737,amount_eur,43500,47000,N-078,P-0196,Sofie Dahl
+376,2026-11-17T10:00:00,D00835,amount_eur,5700,6200,N-079,P-0200,Sofie Dahl
+377,2026-11-18T09:00:00,D00435,last_meeting_date,2026-09-10,2026-11-17,N-080,P-0202,auto
+378,2026-11-18T09:00:00,D00435,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-080,P-0202,auto
+379,2026-11-18T09:00:00,D00435,meeting_log,,N-080 2026-11-17,N-080,P-0202,auto
+380,2026-11-18T09:00:00,D00814,last_meeting_date,2026-10-21,2026-11-17,N-081,P-0203,auto
+381,2026-11-18T09:00:00,D00814,meeting_log,,N-081 2026-11-17,N-081,P-0203,auto
+382,2026-11-18T09:00:00,D00814,next_step,I will send the integration spec,the customer will review the proposal internally,N-081,P-0204,auto
+383,2026-11-18T09:00:00,D00814,next_step_date,2026-10-27,2026-12-16,N-081,P-0204,auto
+384,2026-11-18T09:00:00,D00814,stakeholders,Odile R:operations_lead,Odile R:operations_lead;Carys R:technical_lead,N-081,P-0207,auto
+385,2026-11-19T09:00:00,D00743,last_meeting_date,2026-09-09,2026-11-18,N-082,P-0208,auto
+386,2026-11-19T09:00:00,D00743,last_meeting_summary,,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-082,P-0208,auto
+387,2026-11-19T09:00:00,D00743,meeting_log,,N-082 2026-11-18,N-082,P-0208,auto
+388,2026-11-19T09:00:00,D00743,next_step,Follow-up call,Agreed that Nethbrook will set up a call with their legal counsel,N-082,P-0209,auto
+389,2026-11-19T09:00:00,D00743,next_step_date,2026-10-02,2026-11-23,N-082,P-0209,auto
+390,2026-11-19T09:00:00,D00743,stakeholders,,Lior W:technical_lead,N-082,P-0210,auto
+391,2026-11-19T09:00:00,D00774,last_meeting_date,2026-10-21,2026-11-18,N-083,P-0212,auto
+392,2026-11-19T09:00:00,D00774,last_meeting_summary,Notes from the meeting were read by rules. 1 possible deal changes were found.,Notes from the meeting were read by rules. No deal changes were found.,N-083,P-0212,auto
+393,2026-11-19T09:00:00,D00774,meeting_log,,N-083 2026-11-18,N-083,P-0212,auto
+394,2026-11-19T09:00:00,D00839,last_meeting_date,2026-10-13,2026-11-18,N-084,P-0213,auto
+395,2026-11-19T09:00:00,D00839,meeting_log,,N-084 2026-11-18,N-084,P-0213,auto
+396,2026-11-19T09:00:00,D00839,stakeholders,Anselm D:decision_maker,Anselm D:decision_maker;Viggo M:decision_maker,N-084,P-0214,auto
+397,2026-11-19T09:00:00,D00839,competitor,,C-04,N-084,P-0215,auto
+398,2026-11-19T09:00:00,D00839,next_step,I will set up a call with their legal counsel,name a technical contact,N-084,P-0216,auto
+399,2026-11-19T09:00:00,D00839,next_step_date,2026-10-31,2026-11-20,N-084,P-0216,auto
+400,2026-11-19T10:00:00,D00814,close_date,2026-12-20,2027-06-25,N-081,P-0205,Hugo Lambert
+401,2026-11-19T10:00:00,D00814,amount_eur,16300,18700,N-081,P-0206,Hugo Lambert
+402,2026-11-20T09:00:00,D00478,last_meeting_date,2026-09-14,2026-11-19,N-085,P-0217,auto
+403,2026-11-20T09:00:00,D00478,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-085,P-0217,auto
+404,2026-11-20T09:00:00,D00478,meeting_log,,N-085 2026-11-19,N-085,P-0217,auto
+405,2026-11-20T09:00:00,D00761,last_meeting_date,2026-09-16,2026-11-19,N-086,P-0219,auto
+406,2026-11-20T09:00:00,D00761,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-086,P-0219,auto
+407,2026-11-20T09:00:00,D00761,meeting_log,,N-086 2026-11-19,N-086,P-0219,auto
+408,2026-11-20T09:00:00,D00761,next_step,Follow-up call,I will send three customer references,N-086,P-0221,auto
+409,2026-11-20T09:00:00,D00761,next_step_date,2026-10-16,2026-11-20,N-086,P-0221,auto
+410,2026-11-20T09:00:00,D00784,last_meeting_date,2026-09-04,2026-11-19,N-087,P-0222,auto
+411,2026-11-20T09:00:00,D00784,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-087,P-0222,auto
+412,2026-11-20T09:00:00,D00784,meeting_log,,N-087 2026-11-19,N-087,P-0222,auto
+413,2026-11-20T09:00:00,D00784,stakeholders,Odile R:operations_lead,Odile R:operations_lead;Dara N:technical_lead,N-087,P-0223,auto
+414,2026-11-20T09:00:00,D00784,next_step,Follow-up call,share the security questionnaire,N-087,P-0224,auto
+415,2026-11-20T09:00:00,D00784,next_step_date,2026-10-07,2026-11-25,N-087,P-0224,auto
+416,2026-11-21T10:00:00,D00743,close_date,2026-10-21,2026-12-31,N-082,P-0211,Mateusz Krol
+417,2026-11-22T10:00:00,D00761,close_date,2027-03-17,2027-03-31,N-086,P-0220,Sofie Dahl
+418,2026-11-23T10:00:00,D00478,seats,217,130,N-085,P-0218,Lucia Ferrer
+419,2026-11-24T09:00:00,D00713,last_meeting_date,2026-09-16,2026-11-23,N-088,P-0225,auto
+420,2026-11-24T09:00:00,D00713,last_meeting_summary,,Notes from the meeting were read by rules. 4 possible deal changes were found.,N-088,P-0225,auto
+421,2026-11-24T09:00:00,D00713,meeting_log,,N-088 2026-11-23,N-088,P-0225,auto
+422,2026-11-24T09:00:00,D00713,next_step,,We will review the proposal internally,N-088,P-0226,auto
+423,2026-11-24T09:00:00,D00713,next_step_date,,2026-11-27,N-088,P-0226,auto
+424,2026-11-24T09:00:00,D00713,risks,,reorganisation,N-088,P-0227,auto
+425,2026-11-24T09:00:00,D00713,competitor,,C-02,N-088,P-0228,auto
+426,2026-11-24T09:00:00,D00752,last_meeting_date,2026-09-10,2026-11-23,N-089,P-0230,auto
+427,2026-11-24T09:00:00,D00752,last_meeting_summary,,Notes from the meeting were read by rules. 1 possible deal changes were found.,N-089,P-0230,auto
+428,2026-11-24T09:00:00,D00752,meeting_log,,N-089 2026-11-23,N-089,P-0230,auto
+429,2026-11-24T09:00:00,D00752,competitor,,C-03,N-089,P-0231,auto
+430,2026-11-25T10:00:00,D00713,seats,700,980,N-088,P-0229,Pieter van Dalen
+431,2026-11-27T09:00:00,D00837,last_meeting_date,2026-10-26,2026-11-26,N-090,P-0232,auto
+432,2026-11-27T09:00:00,D00837,last_meeting_summary,Notes from the meeting were read by rules. 1 possible deal changes were found.,Notes from the meeting were read by rules. 3 possible deal changes were found.,N-090,P-0232,auto
+433,2026-11-27T09:00:00,D00837,meeting_log,,N-090 2026-11-26,N-090,P-0232,auto
+434,2026-11-27T09:00:00,D00837,stakeholders,,Imre E:budget_owner,N-090,P-0233,auto
+435,2026-11-27T09:00:00,D00837,competitor,C-03,C-03;unnamed,N-090,P-0234,auto
+436,2026-11-27T09:00:00,D00841,last_meeting_date,2026-09-17,2026-11-26,N-091,P-0236,auto
+437,2026-11-27T09:00:00,D00841,last_meeting_summary,,Notes from the meeting were read by rules. 2 possible deal changes were found.,N-091,P-0236,auto
+438,2026-11-27T09:00:00,D00841,meeting_log,,N-091 2026-11-26,N-091,P-0236,auto
+439,2026-11-27T09:00:00,D00841,risks,,reorganisation,N-091,P-0238,auto
+440,2026-11-28T10:00:00,D00837,close_date,2027-01-17,2027-02-01,N-090,P-0235,Hugo Lambert
+441,2026-11-29T10:00:00,D00841,close_date,2027-03-11,2026-12-27,N-091,P-0237,Niamh Gallagher
