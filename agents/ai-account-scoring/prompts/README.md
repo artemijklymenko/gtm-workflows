@@ -18,7 +18,7 @@ These prompts are written for a live model. They have not been run against one y
 - questions_for_first_call "do not assume the answers": stops the model writing guesses as facts.
 - signal_to_consider as a question for a human: this is how the model contributes unstructured insight without changing the score.
 - Length range filled in from config.yaml: one source of truth for limits.
-- Missing facts rule: tells the model that saying "I do not know" is correct behaviour. Without it models tend to fill gaps.
+- Missing facts rule: tells the model that saying that a fact is unknown is correct behaviour. Without it models tend to fill gaps.
 - retry_note: empty on the first try. On the retry it lists exactly which checks failed, so the one retry has a chance of fixing the problem.
 
 ## Changes for prompt injection (one line each)

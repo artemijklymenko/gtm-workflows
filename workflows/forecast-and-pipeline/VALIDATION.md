@@ -24,7 +24,7 @@ Verdicts: **found** (the reports show it, with numbers close to the planted ones
 | Win rate, pushed deals | 5.4% (111 deals) | 5.4 percent (111 deals) |
 | Win rate, never-pushed deals | 18.6% (290 deals) | 18.9 percent (285 deals) |
 | Pushes that start from a date in the last 28 days of a quarter | 53.1% | 55 percent (32 percent if spread evenly) |
-| Push rate per deal-week, 13 to 6 weeks to go, against 4 to 1 | 3.8% against 38.0% | Base chance 4 percent; 85 percent inside the window. Not directly comparable: the planted chance is per deal, mine is per week. |
+| Push rate per deal-week, 13 to 6 weeks to go, against 4 to 1 | 3.8% against 38.0% | Base chance 4 percent; 85 percent inside the window. Not directly comparable: the planted chance is per deal, this build's is per week. |
 | Quarter-end pushes landing 7 to 35 days after the next quarter starts | 84% (median 23 days); the rest land outside that range, not investigated | The planted quarter-end shift is 7 to 35 days |
 | Most pushes on one deal | 3 | At most 4 |
 

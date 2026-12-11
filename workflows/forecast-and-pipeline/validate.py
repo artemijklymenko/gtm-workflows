@@ -203,7 +203,7 @@ def build():
                ["Win rate, pushed deals", f"{p1(S['win_pushed'])} ({S['pushed']} deals)", "5.4 percent (111 deals)"],
                ["Win rate, never-pushed deals", f"{p1(S['win_never'])} ({S['never']} deals)", "18.9 percent (285 deals)"],
                ["Pushes that start from a date in the last 28 days of a quarter", p1(S["last28"]), "55 percent (32 percent if spread evenly)"],
-               ["Push rate per deal-week, 13 to 6 weeks to go, against 4 to 1", f"{p1(S['rate_early'])} against {p1(S['rate_late'])}", "Base chance 4 percent; 85 percent inside the window. Not directly comparable: the planted chance is per deal, mine is per week."],
+               ["Push rate per deal-week, 13 to 6 weeks to go, against 4 to 1", f"{p1(S['rate_early'])} against {p1(S['rate_late'])}", "Base chance 4 percent; 85 percent inside the window. Not directly comparable: the planted chance is per deal, this build's is per week."],
                ["Quarter-end pushes landing 7 to 35 days after the next quarter starts", f"{p0(S['shift_in_range'])} (median {S['shift_median']:.0f} days); the rest land outside that range, not investigated", "The planted quarter-end shift is 7 to 35 days"],
                ["Most pushes on one deal", S["max_pushes"], "At most 4"]]), "",
         "What the reports show: the appendix of `BACKTEST.md` (section \"How dates move\") has the push counts and the clustering at quarter end. "
