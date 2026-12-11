@@ -33,23 +33,25 @@ plan:
   low_use_max_actions: 25       # key actions in the active window, all users; a tool kept alive by an integration seat is never low-use
   replace_min_cover: 0.50       # ASSUMPTION: large rung, best cover by one other tool from here
   replace_min_cost_eur: 10000   # ASSUMPTION: large rung, annual cost from here
+  replace_max_active_share: 0.65   # ASSUMPTION: large rung, a tool is a replace candidate only if fewer than this share of its standard seats are active
   uplift_flag_pct: 10           # negotiate contracts with an uplift of at least this
   uplift_negotiation_share: {low: 0.25, high: 0.75}   # ASSUMPTION: share of the uplift won back
   leave_alone: {min_active_share: 0.85, min_cost_share: 0.10}   # heavily used (active share of seats held) and at least this share of total spend
   effort:
-    base: {right_size: 1, auto_renew_off: 1, uplift_negotiation: 2, retire: 2, replace: 4}
+    base: {right_size: 1, auto_renew_off: 1, uplift_negotiation: 2, retire: 1, replace: 4}
     users_per_point: 5
-    writes_to_crm: 2
+    writes_to_crm: 1
     personal_data: 1
     uncovered_points: 2
     uncovered_share: 0.10
     low_max: 2
     medium_max: 5
-  risk:
-    high_uncovered: 0.25
+  risk:                         # users = active users who must move or lose a tool; uncovered = share of the tool's use the keeper does not carry
     high_users: 8
-    medium_uncovered: 0.10
+    high_uncovered: 0.25
+    high_uncovered_users: 4
     medium_users: 4
+    medium_uncovered: 0.10
   owner_roles:                  # tool owner team to the role that acts
     Sales: Head of Sales
     RevOps: RevOps Lead
