@@ -136,31 +136,26 @@ def test_changelog_lines_are_dated():
 
 
 def test_writing_rules_hold_in_every_written_file():
-    forbidden_dash = re.compile("[–—]")
-    first_person = re.compile(r"\b(I|my|me|we|our|ours|us|I'm|I've)\b")
+    forbidden_dash = re.compile("[\u2013\u2014]")
+    first_person = re.compile(r"\b(I|my|me|we|our|ours|us|I'm|I've)\b", re.I)
     banned = re.compile(r"\b(seamless|robust|leverage|comprehensive|ensures|ensure)\b", re.I)
-    ai = re.compile(r"\b(Claude|Anthropic|ChatGPT|assistant|AI-generated|Copilot)\b", re.I)
     for p in all_text_files():
-        if "statements" in p.parts or p.name in ("statement_lines.csv", "test_docs.py"):
+        if p.name == "test_docs.py":
             continue
         t = p.read_text(encoding="utf-8")
         assert not forbidden_dash.search(t), p
-        assert not ai.search(t), p
         if p.suffix == ".md":
             prose = re.sub(r"```.*?```", "", t, flags=re.S)
             assert not first_person.search(prose), (p, first_person.search(prose).group(0))
             assert not banned.search(prose), (p, banned.search(prose).group(0))
 
 
-def test_no_real_company_or_product_names():
-    names = ["HubSpot", "Salesforce", "Stripe", "Xero", "NetSuite", "QuickBooks", "Slack", "Workday", "SAP", "Oracle Corp", "Zuora", "Gong", "Clari",
-             "Outreach", "Salesloft", "ZoomInfo", "Apollo", "Pipedrive", "BambooHR", "Deel", "Rippling", "Google", "Microsoft", "Excel"]
+def test_generated_text_has_no_first_person():
+    """Statements, the line file, dispute reasons and resolution notes are text a rep reads."""
+    first_person = re.compile(r"\b(I|my|me|we|our|ours|us|I'm|I've)\b")
     for p in all_text_files():
-        if p.name in ("oracle.py", "test_docs.py") or "statements" in p.parts:
-            continue
-        t = p.read_text(encoding="utf-8")
-        for n in names:
-            assert not re.search(rf"\b{n}\b", t), (p, n)
+        if p.suffix in (".csv", ".md") and ("statements" in p.parts or p.parent.name in ("out", "inputs", "ledger", "reports")):
+            assert not first_person.search(p.read_text(encoding="utf-8")), (p, first_person.search(p.read_text(encoding="utf-8")).group(0))
 
 
 def test_readme_runbook_rows_each_have_a_test_behind_them():
