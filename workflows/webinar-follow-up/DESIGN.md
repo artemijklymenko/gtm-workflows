@@ -134,3 +134,14 @@ Meetings are simulated. Each person has a hidden interest. It drives, noisily, w
 - **Lead scoring beyond engagement.** Account fit is a category here, not a number.
 - **Human resolution of the review queue.** The queue is written. Its resolution time is not simulated.
 - **Time zones and public holidays.** One local time, no holidays.
+
+## Amendments
+
+- 2026-12-11: Accounts with a deal created or closed on the event date, or a contract starting that day, are left out of the planted people. The time of day cannot be settled from a date alone, and the borderline case is not the one this build is about.
+- 2026-12-11: A best guess is shown in the review queue only from the queue floor (0.70). A first look showed guesses at 0.58 that shared only generic words such as "Services", and one of them flagged a registrant as high priority.
+- 2026-12-11: Notes carry a status as tasks do, so a note written for a no-show is superseded when the later file shows the person attended.
+- 2026-12-11: A recent touch by a team with nothing to send (for example marketing touching a person who gets an AE task) is not recorded as a suppression, because nothing changed.
+- 2026-12-11: A task or note already queued at or before the end of a run keeps its queue time. Only an SDR task planned for a later day can move when the late file arrives, because new engaged people re-rank the overflow. This is a fifth case beside "only the changed people change", and the test names it.
+- 2026-12-11: The meeting chance in the generator was raised after the first run gave 31 meetings from 875 people. The reason was sample size. The ranking results were looked at on the same run, so the setting is not independent of them, and the outcomes page says so.
+- 2026-12-11: The seed and the window live in `config.yaml`. The generator's planted values live in `generator_config.yaml`, which the pipeline never opens.
+- 2026-12-11: Unknown registrants are held for a person and get no nurture track. Design table row "Personal domain" already said review queue. The consequence, that real open-deal contacts on personal email wait there, is measured in `reports/VALIDATION.md`.

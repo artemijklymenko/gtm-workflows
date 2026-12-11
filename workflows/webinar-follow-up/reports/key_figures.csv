@@ -5,6 +5,9 @@ attended,434
 rejected_rows,15
 internal_dropped,21
 tasks_for_a_named_person,191
+ae_tasks,37
+sdr_tasks,140
+csm_tasks,14
 enrichment_lookups_made,335
 enrichment_lookups_avoided,384
 matched,384

@@ -12,3 +12,4 @@
 - 2026-12-11: Event reports, outcomes report, validation report, three charts, key figures file and a worked example. Generated out/ and reports/ committed.
 - 2026-12-11: Seed moved into config.yaml, window and as-of date enforced on each webinar, unused outcome keys removed.
 - 2026-12-11: A best guess is shown in the review queue only from the queue floor, timing and enrichment reports, run.py handles an unusable webinar list.
+- 2026-12-11: README, design amendments, build.yaml, documentation tests and an independent routing and score check.

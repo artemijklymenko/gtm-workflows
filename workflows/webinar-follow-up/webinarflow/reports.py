@@ -184,7 +184,8 @@ def key_figures(R):
     e = A["engaged_human"]
     rows = [("registrations_in", R["totals"]["rows_in"]), ("registrants_after_cleanup", R["totals"]["registrants"]), ("attended", R["totals"]["attended"]),
             ("rejected_rows", R["totals"]["rejected"]), ("internal_dropped", R["totals"]["internal"]),
-            ("tasks_for_a_named_person", sum(v for k, v in R["routes"].items() if "Task" in k)),
+            ("tasks_for_a_named_person", sum(v for k, v in R["routes"].items() if "Task" in k)), ("ae_tasks", R["routes"].get("Task for the deal's AE", 0)),
+            ("sdr_tasks", R["routes"].get("Task for the SDR", 0)), ("csm_tasks", R["routes"].get("Task for the CSM", 0)),
             ("enrichment_lookups_made", R["enrichment"]["lookups"]), ("enrichment_lookups_avoided", R["enrichment"]["avoided"]),
             ("matched", m["matched"]), ("matched_right", m["matched_right"]), ("matched_name_only", m.get("matched_name", 0)), ("matched_name_only_right", m.get("matched_name_right", 0)),
             ("queued_for_review", m["queued"]), ("classified", ca["classified"]), ("classified_right", ca["right"]), ("unknown", ca["unknown"]),

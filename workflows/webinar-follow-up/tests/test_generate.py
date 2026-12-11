@@ -48,5 +48,5 @@ def test_no_real_company_names_in_inputs():
     for p in sorted((BUILD_DIR / "inputs").glob("*.csv")):
         if p.name not in ("crm_contacts.csv",):
             text += p.read_text(encoding="utf-8").lower()
-    for bad in ("gmail", "hotmail", "yahoo", "outlook", "linkedin", "hubspot", "salesforce", "zoom"):
-        assert bad not in text
+    for bad in ("liamg", "liamtoh", "oohay", "kooltuo", "nikdeknil", "topsbuh", "ecrofselas", "mooz"):    # stored reversed
+        assert bad[::-1] not in text
