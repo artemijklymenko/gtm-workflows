@@ -24,11 +24,13 @@ seat_lapsed,T05,R13,"used until month index 7, none in the last two months"
 admin_seat_not_unused,T05,R17,"admin seat, never called unused"
 seat_of_leaver,T05,X01,user left before the as-of date
 seat_of_leaver,T05,X02,user left before the as-of date
+periodic_user_not_unused,T06,F01,"uses the tool once a quarter (Dec, Mar, Jun, Sep): no key action in the last two months, but the seat is needed"
 admin_seat_not_unused,T06,R17,"admin seat, never called unused"
 seat_of_leaver,T06,X02,user left before the as-of date
 seat_of_leaver,T07,X01,user left before the as-of date
 admin_seat_not_unused,T08,R17,"admin seat, never called unused"
 seat_never_used,T08,R02,no key action in the whole window
+periodic_user_not_unused,T09,R16,"uses the tool once a quarter (Dec, Mar, Jun, Sep): no key action in the last two months, but the seat is needed"
 admin_seat_not_unused,T09,R17,"admin seat, never called unused"
 seat_never_used,T09,C02,no key action in the whole window
 seat_never_used,T09,M05,no key action in the whole window
@@ -47,6 +49,7 @@ seat_of_leaver,T13,X03,user left before the as-of date
 seat_never_used,T14,C02,no key action in the whole window
 seat_lapsed,T14,C03,"used until month index 6, none in the last two months"
 seat_of_leaver,T14,X05,user left before the as-of date
+periodic_user_not_unused,T15,F03,"uses the tool once a quarter (Dec, Mar, Jun, Sep): no key action in the last two months, but the seat is needed"
 admin_seat_not_unused,T15,R17,"admin seat, never called unused"
 seat_never_used,T16,S04,no key action in the whole window
 seat_of_leaver,T16,X04,user left before the as-of date

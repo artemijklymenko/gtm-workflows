@@ -70,7 +70,8 @@ def eur(v):
 
 
 def fmt_eur(v):
-    return f"{eur(v):,.2f}"
+    """Plain number with two decimals, for CSV files."""
+    return f"{eur(v):.2f}"
 
 
 def money_short(v):

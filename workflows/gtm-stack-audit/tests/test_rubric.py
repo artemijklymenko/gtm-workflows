@@ -19,7 +19,7 @@ def test_three_requests_three_outcomes(data, cfg, tc):
 
 def test_capability_already_in_the_stack_blocks_the_request(data, cfg, tc):
     r = rubric.score_request(data.requests[0], data, cfg, tc)
-    assert r["points"]["capability_exists"] == 0 and r["outcome"] == "decline" and "T05" in r["reason"]
+    assert r["points"]["capability_exists"] == 0 and r["outcome"] == "decline" and "Conversation recording" in r["reason"]
 
 
 def test_a_perfect_request_scores_fourteen(data, cfg, tc):

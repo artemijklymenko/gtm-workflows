@@ -74,6 +74,8 @@ def expected_class(b):
         return "protected"
     if b == "new":
         return "grace"
+    if b == "quarterly":
+        return "periodic"
     if b.startswith("late"):
         return "active"
     raise ValueError(b)
@@ -89,6 +91,8 @@ def month_actions(b, idx, m, left, rng, means):
         return rng.randint(7, 14), around(means["regular"])
     if b == "light":
         return rng.randint(1, 4), rng.randint(0, 2 * means["light"])
+    if b == "quarterly":
+        return (rng.randint(3, 6), around(means["regular"] * 0.7)) if idx % 3 == 0 else (0, 0)
     if b == "dormant":
         return (rng.randint(1, 2) if rng.random() < 0.4 else 0), 0
     if b.startswith("lapsed"):
@@ -178,6 +182,8 @@ def write_answer(cfg, answer_dir, behaviours, users, bad_usage):
             planted.append(("seat_never_used", tid, uid, "no key action in the whole window"))
         elif cls == "unused_lapsed":
             planted.append(("seat_lapsed", tid, uid, f"used until month index {beh.split(':')[1]}, none in the last two months"))
+        elif cls == "periodic":
+            planted.append(("periodic_user_not_unused", tid, uid, "uses the tool once a quarter (Dec, Mar, Jun, Sep): no key action in the last two months, but the seat is needed"))
         elif cls == "leaver":
             planted.append(("seat_of_leaver", tid, uid, "user left before the as-of date"))
         elif cls == "grace":

@@ -49,12 +49,13 @@ def score_request(req, data, cfg, tc):
         outcome = "decline"
         why = "Blocked: " + ", ".join(k.replace("_", " ") for k in blocking)
         if "capability_exists" in blocking:
-            why += " (" + ", ".join(h[0] for h in holders if h[1] == 2) + " already holds it)"
+            why += " (" + ", ".join(data.tools[h[0]]["name"] for h in holders if h[1] == 2) + " already holds it)"
     elif total >= r["approve_min"] and not zeros:
         outcome, why = "approve", "Every criterion scores at least 1 and the total reaches the approval mark"
     elif total >= r["pilot_min"]:
         outcome = "pilot first"
-        why = "Scores below the approval mark or has a zero" + (": " + ", ".join(k.replace("_", " ") for k in zeros) if zeros else "")
+        why = (f"Total {total} is under the approval mark of {r['approve_min']}" if total < r["approve_min"] else f"Total {total} reaches the approval mark") + (
+            ", and it scores zero on " + ", ".join(k.replace("_", " ") for k in zeros) if zeros else "")
     else:
         outcome, why = "decline", "Total is below the pilot mark"
     return {"request_id": req["request_id"], "title": req["title"], "capability": req["capability"], "annual_cost": eur(req["cost"]),

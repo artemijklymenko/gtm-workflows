@@ -76,7 +76,7 @@ def build_plan(data, cfg, tc_rows, seat_rows, pairs, cal_rows, rs_rows):
     keeps = set()
 
     # medium: retire the weaker tool of a flagged pair, strongest evidence first
-    for p in sorted([p for p in pairs if p["flag_weighted"] and p["retire_weighted"]], key=lambda p: (-p["weighted_score"], p["tool_a"], p["tool_b"])):
+    for p in sorted([p for p in pairs if p["flag_weighted"] and p["retire_weighted"] and p["tool_a"] in data.contracts and p["tool_b"] in data.contracts], key=lambda p: (-p["weighted_score"], p["tool_a"], p["tool_b"])):
         r, k = p["retire_weighted"], p["keep_weighted"]
         if r in la:
             notes.append((r, "leave_alone", la[r]))
@@ -101,7 +101,7 @@ def build_plan(data, cfg, tc_rows, seat_rows, pairs, cal_rows, rs_rows):
             continue
         best, bk = 0.0, None
         for o in sorted(data.caps):
-            if o == tid or o in retire:
+            if o == tid or o in retire or o not in data.contracts:
                 continue
             c = weighted_cover(data.caps[tid], data.caps[o])
             if c > best:
@@ -173,7 +173,8 @@ def build_plan(data, cfg, tc_rows, seat_rows, pairs, cal_rows, rs_rows):
         in_high = in_year(gross, eff, cfg) - in_year(dh, keff, cfg)
         in_low = in_year(gross, eff, cfg) - in_year(dl, keff, cfg)
         action = f"Retire {data.tools[tid]['name']}" + (f" and move its users to {data.tools[k]['name']}" if k else "")
-        detail = info["why"] + (f". {len(high_u)} to {len(low_u)} users need a seat on {data.tools[k]['name']}" if k else "")
+        need = str(len(high_u)) if len(high_u) == len(low_u) else f"{len(high_u)} to {len(low_u)}"
+        detail = info["why"] + (f". {need} {'user needs' if need == '1' else 'users need'} a seat on {data.tools[k]['name']}" if k else "")
         it = base_item("retire", "medium", tid, action, detail, net_low, net_high, in_low, in_high, eff, sorted(
             s["user_id"] for s in by_tool.get(tid, []) if s["class"] in ("active", "underused")), uncovered, lost_text)
         it["keeper"] = k or ""

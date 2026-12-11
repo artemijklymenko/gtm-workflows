@@ -199,7 +199,8 @@ def _load_usage(d, inputs_dir, cfg):
                 d.missing_usage_months += 1
                 slot[m] = (0, 0)
     if d.missing_usage_months:
-        d.warnings.append(f"{d.missing_usage_months} seat-months had no usage row and were counted as zero actions")
+        n = d.missing_usage_months
+        d.warnings.append(f"{n} seat-month{'s' if n != 1 else ''} had no usage row and {'were' if n != 1 else 'was'} counted as zero actions")
 
 
 def _load_caps(d, inputs_dir):
