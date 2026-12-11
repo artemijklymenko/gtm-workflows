@@ -139,21 +139,37 @@ def load_decisions(inputs_dir, quarantine):
     return good
 
 
+def resolve(state, rec_id):
+    """Follow merged-away ids to the survivor, as a CRM does when a merged record is referenced later."""
+    seen = 0
+    while rec_id in state.merged and seen < 20:
+        rec_id = state.merged[rec_id]
+        seen += 1
+    return rec_id
+
+
 def apply_arrival(state, ev, log):
-    """Apply one arrival. Returns True if applied. Unknown ids on `set` are logged and skipped."""
-    obj, p = ev["object"], ev["payload"]
+    """Apply one arrival. Returns True if applied. A reference to a merged-away account or contact is redirected to the survivor.
+    A set on an unknown id is logged and skipped."""
+    obj, p = ev["object"], dict(ev["payload"])
     tab = state.table(obj)
+    for k in ("account_id", "contact_id"):
+        if k in p and p[k] in state.merged:
+            log.append(f"arrival for {obj} {ev['id']}: {k} {p[k]} was merged, redirected to {resolve(state, p[k])}")
+            p[k] = resolve(state, p[k])
+    rid = resolve(state, ev["id"]) if ev["op"] == "set" else ev["id"]
     if ev["op"] == "create":
-        if ev["id"] in tab:
-            log.append(f"arrival create skipped, {obj} {ev['id']} already exists")
+        if rid in tab:
+            log.append(f"arrival create skipped, {obj} {rid} already exists")
             return False
         cols = TABLES[obj][1]
-        tab[ev["id"]] = {c: str(p.get(c, "")) for c in cols}
-        tab[ev["id"]][TABLES[obj][2]] = ev["id"]
+        tab[rid] = {c: str(p.get(c, "")) for c in cols}
+        tab[rid][TABLES[obj][2]] = rid
         return True
-    if ev["id"] not in tab:
-        log.append(f"arrival set skipped, {obj} {ev['id']} does not exist")
+    if rid not in tab:
+        log.append(f"arrival set skipped, {obj} {rid} does not exist")
         return False
     for k, v in p.items():
-        tab[ev["id"]][k] = str(v)
+        if k in tab[rid]:
+            tab[rid][k] = str(v)
     return True
