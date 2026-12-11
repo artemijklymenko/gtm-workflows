@@ -1,0 +1,11 @@
+name: webinar-follow-up
+title: Webinar follow-up
+group: workflows
+theme: Leads and pipeline
+question: "Who should follow up with each webinar registrant, how fast, and did it matter?"
+summary: "Matches webinar registrants to accounts, classifies and scores them, and queues the right follow-up for the right person on the day of the event."
+headline_result: "TBD"
+teams: [Marketing, Sales, Customer Success]
+systems: [Webinar platform, CRM, Enrichment provider]
+run: python workflows/webinar-follow-up/run.py
+test: python -m pytest workflows/webinar-follow-up -q
