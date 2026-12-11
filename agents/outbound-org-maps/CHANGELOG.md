@@ -11,3 +11,5 @@
 - 2026-12-11 Validation against the answer key, cut analysis, reports, charts, results file and run.py added.
 - 2026-12-11 Live run wired through the kit and switched off.
 - 2026-12-11 Baseline fix: operations keyword is now a stem, so Chief Operating Officer is read as operations.
+- 2026-12-11 Draft prompt reworded to avoid listing first-person words; step wording fix for skipped roles.
+- 2026-12-11 README, headline result and doc tests added.
