@@ -31,18 +31,22 @@ def clamp_scale(weights, last, band, total):
         if not free or wsum <= 0:
             break
         scale = rem / wsum
-        changed = False
+        hi_v, lo_v = {}, {}
         for k in free:
             v = weights[k] * scale
             ly = last.get(k)
             if ly:
                 hi, lo = ly * (1 + band), ly * (1 - band)
                 if v > hi:
-                    fixed[k], changed = hi, True
+                    hi_v[k] = (v - hi, hi)
                 elif v < lo:
-                    fixed[k], changed = lo, True
-        if not changed:
+                    lo_v[k] = (lo - v, lo)
+        if not hi_v and not lo_v:
             break
+        # fix only the side with the larger breach, so one clamp can relieve the other
+        side = hi_v if sum(x[0] for x in hi_v.values()) >= sum(x[0] for x in lo_v.values()) else lo_v
+        for k, (_, bound) in side.items():
+            fixed[k] = bound
     free = [k for k in keys if k not in fixed]
     rem = total - sum(fixed.values())
     wsum = sum(weights[k] for k in free)
@@ -51,6 +55,8 @@ def clamp_scale(weights, last, band, total):
         for k in free:
             vals[k] = weights[k] * rem / wsum
         vals.update(fixed)
+    elif not free and abs(rem) < 1e-6:
+        vals = dict(fixed)
     else:
         # the band cannot be kept together with the total: the total wins, everyone is scaled
         status = "band_infeasible"
