@@ -116,15 +116,19 @@ def plan(rec, lists, webinar, crm, cfg):
     elif sup["reason"] == "open_escalation":
         acts, status = [a for a in acts if a["team"] == "CSM"], "suppressed_open_escalation"
     elif sup["reason"] == "recent_touch":
-        out = []
+        out, affected = [], False
         for a in acts:
             if a["team"] in sup["teams"]:
+                affected = True
                 if a["team"] == "MKT":
                     continue
                 a = dict(a, kind=a["kind"].replace("_task", "_note_recent_touch"), pool="", title="No new outreach, recent contact: " + a["title"])
                 a.pop("rank", None)
             out.append(a)
-        acts, status = out, "recent_touch_" + "_".join(sorted(sup["teams"])).lower()
+        if affected:
+            acts, status = out, "recent_touch_" + "_".join(sorted(sup["teams"])).lower()
+        else:
+            rec["suppression"] = ""     # a touch by a team that had nothing to send changes nothing
     rec["actions"] = acts
     if status:
         rec["follow_up"] = status
