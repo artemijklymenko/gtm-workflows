@@ -6,10 +6,11 @@ import textwrap
 import matplotlib
 
 matplotlib.use("Agg")
-from . import stats  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
+
+from . import stats  # noqa: E402
 
 BLUE, ORANGE, VERMILLION, GREEN, GREY, DARK = "#0072B2", "#E69F00", "#D55E00", "#009E73", "#8A8A8A", "#222222"
 ORANGE_TEXT = "#9A6700"                      # darker orange for text on white

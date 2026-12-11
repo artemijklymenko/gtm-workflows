@@ -3,8 +3,8 @@ import math
 import os
 
 import pytest
-
 from fixtures import history_for, make_deal, rep
+
 from segcov import cells, checks, load, shrinkage
 
 CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))

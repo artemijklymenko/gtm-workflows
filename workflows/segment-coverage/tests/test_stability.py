@@ -1,6 +1,6 @@
-from segcov import cells, stability
 import os
-from segcov import load
+
+from segcov import cells, load, stability
 
 CFG = cells.with_overrides(load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml")),
                            evidence={"bar_probability": 0.90})       # fixed here so these tests do not move when the selection rule does

@@ -66,7 +66,9 @@ def test_both_sides_of_a_comparison_are_put_on_the_same_mix():
     """The rep is inbound-heavy, the other reps outbound-heavy. Both are scaled to the segment's average mix, so the ratio of
     their adjusted rates is the same as the ratio of their rates at a common mix, and without the adjustment neither side moves."""
     import os
+
     from fixtures import history_for, make_deal, rep
+
     from segcov import cells, load
     cfg = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
     ds = [make_deal(f"i{n}", "R1", "S", "won" if n < 4 else "lost", source="inbound") for n in range(10)]            # R1: inbound only, 4 of 10

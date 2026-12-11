@@ -2,7 +2,8 @@
 import random
 from collections import defaultdict
 
-from . import cells as cells_mod, scorecard
+from . import cells as cells_mod
+from . import scorecard
 from .stability import cell_call
 
 

@@ -7,7 +7,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from segcov import cells as cells_mod, pipeline, report, stability  # noqa: E402
+from segcov import cells as cells_mod  # noqa: E402
+from segcov import pipeline, report, stability
 from segcov.report import pct, ppct, table  # noqa: E402
 
 # (rep, segment, planted win multiplier, covered today)

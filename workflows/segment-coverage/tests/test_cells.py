@@ -1,8 +1,8 @@
 import os
 
 import pytest
-
 from fixtures import tiny_tables
+
 from segcov import cells, load
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,7 +62,7 @@ def test_ramping_flag():
 def test_mix_adjustment_moves_a_cell_that_had_an_easy_mix():
     t = tiny_tables()
     # Rep R3 works 4 inbound deals and wins 2; R4 works 4 outbound deals and wins 0.5 on average.
-    from fixtures import make_deal, history_for, rep
+    from fixtures import history_for, make_deal, rep
     ds = ([make_deal(f"i{i}", "R3", "S1", "won" if i < 2 else "lost") for i in range(4)]
           + [make_deal(f"p{i}", "R4", "S1", "won" if i < 1 else "lost", source="outbound_sdr") for i in range(4)])
     t["deals"] += ds
@@ -88,7 +88,7 @@ def test_regression_headline_numbers_on_committed_data():
 def _rep_index_fixture(spread):
     """One rep with 20 closed deals in two segments. All 9 wins in segment A when spread is False;
     5 in A and 4 in B when spread is True. The other rep wins 1 of 10 in A and 2 of 10 in B."""
-    from fixtures import make_deal, history_for, rep
+    from fixtures import history_for, make_deal, rep
     ds = []
     for i in range(10):
         ds.append(make_deal(f"A{i}", "R1", "A", "won" if i < (5 if spread else 9) else "lost"))
@@ -133,7 +133,7 @@ def test_a_rep_no_longer_sets_the_bar_they_are_judged_against():
     """R3 wins 0 of 20 and makes up most of the segment, so the whole-segment rate (5 of 30) is dragged down by R3's own deals.
     Against R4 alone (5 of 10) R3 looks worse. The other reps' rate rests on only 10 deals, so the two-sided probability
     is lower than the one that treats 50 percent as a known number."""
-    from fixtures import make_deal, history_for, rep
+    from fixtures import history_for, make_deal, rep
     ds = [make_deal(f"x{i}", "R3", "S", "lost") for i in range(20)]
     ds += [make_deal(f"y{i}", "R4", "S", "won" if i < 5 else "lost") for i in range(10)]
     t = {"deals": ds, "history": history_for(ds), "snapshots": [], "segments": [], "accounts": [],

@@ -1,7 +1,8 @@
 """Stability check: redo the analysis on the first three quarters and compare with the full year."""
 import datetime as dt
 
-from . import assign, cells as cells_mod, scorecard
+from . import assign, scorecard
+from . import cells as cells_mod
 
 
 def cell_call(cell, cfg):

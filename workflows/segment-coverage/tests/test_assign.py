@@ -1,8 +1,6 @@
 import copy
 import os
 
-import pytest
-
 from segcov import assign, cells, load
 
 CFG = cells.with_overrides(load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml")),
@@ -54,7 +52,6 @@ def test_constraint_not_all_largest_segments_on_one_ae():
 def test_constraint_team_balance():
     c = cov(R1="ABC", R2="ABC", R3="AB", R4="BC")     # team M1: 6 slots, team M2: 4 -> gap 2, allowed
     assert assign.check_constraints(c, MGR, set(), CFG) == []
-    c2 = cov(R1="ABC", R2="ABC", R3="AB", R4="AB")    # 6 versus 4 is fine; make 6 versus 3 impossible with min 2
     cfg = copy.deepcopy(CFG)
     cfg["constraints"]["max_team_slot_gap"] = 1
     assert any("team slot gap" in m for m in assign.check_constraints(c, MGR, set(), cfg))

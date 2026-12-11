@@ -3,7 +3,8 @@ Everything here is computed from the analysis. Nothing is written by hand."""
 import datetime as dt
 import math
 
-from . import impact, scorecard as scorecard_mod
+from . import impact
+from . import scorecard as scorecard_mod
 from .stability import cell_call
 
 

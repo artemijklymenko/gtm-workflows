@@ -3,7 +3,8 @@ import re
 
 import pytest
 
-from segcov import cells as cells_mod, charts, pipeline, report
+from segcov import cells as cells_mod
+from segcov import charts, pipeline, report
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 

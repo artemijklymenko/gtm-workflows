@@ -1,10 +1,10 @@
-import pytest
-
-from fixtures import history_for, make_deal, rep
-from segcov import cells, load, scorecard
 import os
 
+import pytest
+from fixtures import history_for, make_deal, rep
 from test_stats import _numeric_cdf
+
+from segcov import cells, load, scorecard
 
 CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
 CFG80 = cells.with_overrides(CFG, sunset={"win_rate_probability": 0.80})     # these fixtures pin the old 0.80 segment bar explicitly

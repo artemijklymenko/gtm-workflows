@@ -1,5 +1,6 @@
 """Run every piece in order and return one results dict."""
-from . import assign, capacity, cells as cells_mod, checks, decision, impact, load, nulltest, scorecard, sensitivity, shrinkage, stability
+from . import assign, capacity, checks, decision, load, nulltest, scorecard, sensitivity, shrinkage, stability
+from . import cells as cells_mod
 
 
 def mix_closed(tables, cfg):

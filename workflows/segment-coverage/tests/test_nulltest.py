@@ -1,6 +1,7 @@
 import random
 
 from fixtures import make_deal
+
 from segcov import nulltest
 
 
@@ -27,8 +28,8 @@ def test_shuffle_is_deterministic_for_a_seed():
 import os
 
 import pytest
-
 from fixtures import history_for, rep
+
 from segcov import cells, load
 
 CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))

@@ -2,7 +2,8 @@
 import math
 from collections import defaultdict
 
-from . import sensitivity as sensitivity_mod, stats
+from . import sensitivity as sensitivity_mod
+from . import stats
 from .decision import slot_sentence
 from .stability import cell_call
 
@@ -166,7 +167,7 @@ def tables_md(res):
     L.append("")
     moved, changes = mix_effect(res)
     L += ["## 2. What the mix adjustment changes", "",
-          f"Source factors (win rate of the source over the company rate): " +
+          "Source factors (win rate of the source over the company rate): " +
           ", ".join(f"{k} {v:.2f}" for k, v in sorted(a["source_factors"].items())) + ".",
           f"{len(moved)} of {len(a['cells'])} cells move by one percentage point or more in the shrunk rate. "
           f"{len(changes)} cells change their call (below, above, none) at the evidence bar.", ""]
@@ -287,7 +288,6 @@ def tables_md(res):
                f"The lowest candidate that meets the target is {bar_text(bc['bar'])}."), ""]
     sbc = res.get("segment_bar_choice")
     if sbc:
-        sbs = cfg["segment_bar_selection"]
         L += ["## 8c. How the segment bar was chosen", "",
               "The segment test has its own shuffle. Outcomes are permuted among closed deals of the same source, across segments. Each deal keeps its segment and its source, "
               "and each source keeps its number of wins, so every segment's expected rate stays the rate its source mix predicts and no segment effect is left. "
@@ -526,7 +526,6 @@ def memo_md(res):
     cfg, a, sc = res["cfg"], res["analysis"], res["scorecard"]
     ev, dec, nl, k = cfg["evidence"], res["decision"], res["null"], res["analysis"]["k"]
     lab = counts_by_label(res)
-    cand = [s for s, r in sc.items() if r["status"] == "sunset_candidate"]
     n_cells = sorted(c["closed"] for c in a["cells"].values())
     L = ["# Segment coverage: decision memo", "",
          "For the VP Sales and the CEO. Nethbrook (fictional, synthetic data), 12 months to 2026-11-30, new-business deals only. "

@@ -53,7 +53,7 @@ def segment_scorecard(analysis, tables, cfg, coverage):
     """One row per segment with the measures the sunset rule needs, and a status.
     The win-rate test compares the segment with the rate its own source mix predicts (company rate x source factors),
     so a segment heavy in cold outbound is not called weak for that reason alone."""
-    ev, sun = cfg["evidence"], cfg["sunset"]
+    sun = cfg["sunset"]
     k = analysis["k"]
     closed = analysis["closed"]
     company = analysis["company_rate"]

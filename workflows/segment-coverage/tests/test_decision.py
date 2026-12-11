@@ -1,9 +1,8 @@
-import copy
 import os
 
 import pytest
 
-from segcov import assign, decision, load
+from segcov import decision, load
 
 CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
 CUR = {"R1": {"A", "B"}, "R2": {"A", "B"}, "R3": {"A", "B"}}

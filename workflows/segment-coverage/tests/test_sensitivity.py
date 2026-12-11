@@ -1,9 +1,8 @@
 import os
 
-import pytest
+from test_nulltest import planted_tables
 
 from segcov import cells, load, sensitivity
-from test_nulltest import planted_tables
 
 CFG = load.load_config(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.yaml"))
 RULE_ARGS = ({"R1": {"A"}, "R2": {"A"}, "R3": {"A"}}, {"R1": "M", "R2": "M", "R3": "M"}, set(), None)

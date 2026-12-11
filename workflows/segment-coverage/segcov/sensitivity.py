@@ -4,7 +4,8 @@ and the comparator (other reps or the whole segment)."""
 import itertools
 from collections import defaultdict
 
-from . import assign, cells as cells_mod, nulltest
+from . import assign, nulltest
+from . import cells as cells_mod
 from .stability import cell_call
 
 
