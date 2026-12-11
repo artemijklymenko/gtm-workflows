@@ -1,6 +1,6 @@
 # Validation against the answer key
 
-The answer key (`data/PLANTED_PATTERNS.md`) was in the repository throughout. The first analysis (last commit before this file: `7fcd630`) was written without consulting it, which cannot be proven from git history. This page compares what the reports show with what was planted. Planted values are copied by hand from the answer key. 'This build' numbers are computed by `python forecast-and-pipeline/validate.py` with the same library code that produces the reports.
+The answer key (`data/PLANTED_PATTERNS.md`) was in the repository throughout. The first analysis (last commit before this file: `7fcd630`) was written without consulting it, which cannot be proven from git history. This page compares what the reports show with what was planted. Planted values are copied by hand from the answer key. 'This build' numbers are computed by `python workflows/forecast-and-pipeline/validate.py` with the same library code that produces the reports.
 
 Verdicts: **found** (the reports show it, with numbers close to the planted ones), **partly** (shown, but weakly, late, or only after a change) and **missed** (the reports did not show it).
 

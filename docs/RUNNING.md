@@ -37,8 +37,8 @@ python hubspot/render_formulas.py --check
 cd ..
 
 # forecast and pipeline
-python -m pytest forecast-and-pipeline -q
-python forecast-and-pipeline/run.py
+python -m pytest workflows/forecast-and-pipeline -q
+python workflows/forecast-and-pipeline/run.py
 
 # customer health and solution priority
 python -m pytest customer-health-and-solution-priority -q

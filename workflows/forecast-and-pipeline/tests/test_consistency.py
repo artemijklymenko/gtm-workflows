@@ -6,6 +6,7 @@ import pytest
 
 import run
 from forecastlib.pullin import bias_sentence, bias_split, bias_title, cancel_sentence, mean_parts
+from forecastlib.config import REPO_ROOT
 from forecastlib.reports import M3_LABEL
 
 HERE = Path(run.__file__).parent
@@ -135,7 +136,7 @@ def test_pull_in_windows_are_named(result):
 def test_no_dangling_report_names_and_no_named_person():
     """Every .md file named in backticks must exist; no decision wording names a person."""
     names = {p.name for p in HERE.rglob("*.md")} | {"deals.csv"}
-    names |= {p.name for p in (HERE.parent / "data").rglob("*.md")}
+    names |= {p.name for p in (REPO_ROOT / "data").rglob("*.md")}
     for doc in [HERE / n for n in DOCS if n != "CHANGELOG.md"] + sorted((HERE / "reports").glob("*.md")) + sorted((HERE / "forecastlib").glob("*.py")) + [HERE / "validate.py"]:
         text = doc.read_text(encoding="utf-8")
         for ref in re.findall(r"`([\w./-]+\.md)`", text):

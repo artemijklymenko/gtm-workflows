@@ -1,6 +1,6 @@
 """Compare the build's findings with the planted behaviours. Writes VALIDATION.md.
 
-Run: python forecast-and-pipeline/validate.py
+Run: python workflows/forecast-and-pipeline/validate.py
 The planted values below are copied by hand from data/PLANTED_PATTERNS.md (the answer key). The key was in the
 repository throughout; the analysis was written without consulting it, which cannot be proven from git history. Everything labelled "this build" is computed here with the library code.
 """
@@ -184,7 +184,7 @@ def build():
         "# Validation against the answer key", "",
         f"The answer key (`data/PLANTED_PATTERNS.md`) was in the repository throughout. The first analysis (last commit before this file: `{FIRST_BUILD_COMMIT}`) was written without consulting it, which cannot be proven from git history. "
         "This page compares what the reports show with what was planted. "
-        "Planted values are copied by hand from the answer key. 'This build' numbers are computed by `python forecast-and-pipeline/validate.py` "
+        "Planted values are copied by hand from the answer key. 'This build' numbers are computed by `python workflows/forecast-and-pipeline/validate.py` "
         "with the same library code that produces the reports.", "",
         "Verdicts: **found** (the reports show it, with numbers close to the planted ones), **partly** (shown, but weakly, late, or only after a change) "
         "and **missed** (the reports did not show it).", "",

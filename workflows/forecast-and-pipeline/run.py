@@ -1,4 +1,4 @@
-"""One command: python forecast-and-pipeline/run.py   (writes reports/ and reports/charts/)."""
+"""One command: python workflows/forecast-and-pipeline/run.py   (writes reports/ and reports/charts/)."""
 import sys
 from datetime import timedelta
 from pathlib import Path

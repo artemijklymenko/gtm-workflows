@@ -42,9 +42,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r forecast-and-pipeline/requirements.txt
-      - run: python -m pytest forecast-and-pipeline -q
-      - run: python forecast-and-pipeline/run.py
+      - run: pip install -r workflows/forecast-and-pipeline/requirements.txt
+      - run: python -m pytest workflows/forecast-and-pipeline -q
+      - run: python workflows/forecast-and-pipeline/run.py
       - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
         run: git diff --exit-code -- . ':(exclude)*.png'
 

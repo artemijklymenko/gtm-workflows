@@ -11,8 +11,8 @@ The call stays the reps' own Commit, with a second figure next to it to challeng
 - Synthetic data for an invented company (Nethbrook, EUR), with behaviours planted in it. Nothing here is a claim about a real company or a real result.
 - Not connected to a CRM. The write-back step in the diagram makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
 - Three finished quarters are too few for a probability range: a real range needs about eight.
-- The first analysis was written without consulting the answer file (the file that describes the planted behaviours), but that cannot be proven from the git history, because the file was in the repository throughout. Some thresholds were set after reading it and are footnoted where they matter. See [VALIDATION.md](VALIDATION.md) and the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not).
-- Terms are explained in the [glossary](../docs/GLOSSARY.md).
+- The first analysis was written without consulting the answer file (the file that describes the planted behaviours), but that cannot be proven from the git history, because the file was in the repository throughout. Some thresholds were set after reading it and are footnoted where they matter. See [VALIDATION.md](VALIDATION.md) and the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not).
+- Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -113,7 +113,7 @@ Of 303 forecast deals (in Commit or Best Case with a date inside a quarter, any 
 
 ## How it is tested
 
-- 104 tests: `python -m pytest forecast-and-pipeline`.
+- 104 tests: `python -m pytest workflows/forecast-and-pipeline`.
 - Hand-made fixtures with expected values worked out by hand: pushes, time in stage (median against mean), quarters and weeks-to-go buckets, category track record, forecast maths, pull-in rates from finished quarters only, flags, miss classes, precision, recall and lift, and the lead window.
 - No lookahead: everything after a cut-off is mutated or removed at five Mondays; forecasts, weights, typical stage times, stalled sets and flags must not change. Proven to fail with a leaked stage end.
 - Regression tests pin the headline numbers and check the reports (no em dashes, five charts, every chart referenced).
@@ -138,10 +138,10 @@ Full numbers in [VALIDATION.md](VALIDATION.md); compared after the first build.
 ## Run it
 
 ```
-pip install -r forecast-and-pipeline/requirements.txt
-python forecast-and-pipeline/run.py        # writes the reports and charts
-python forecast-and-pipeline/validate.py   # rewrites VALIDATION.md
-python -m pytest forecast-and-pipeline
+pip install -r workflows/forecast-and-pipeline/requirements.txt
+python workflows/forecast-and-pipeline/run.py        # writes the reports and charts
+python workflows/forecast-and-pipeline/validate.py   # rewrites VALIDATION.md
+python -m pytest workflows/forecast-and-pipeline
 ```
 
 Python 3.12 or later; standard library, PyYAML, matplotlib and pytest only. No network calls.
