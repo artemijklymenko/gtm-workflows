@@ -7,111 +7,103 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  discover:
+    name: discover builds
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "pyyaml>=6.0"
+      - name: Read every build.yaml
+        id: matrix
+        run: echo "matrix=$(python tools/ci_matrix.py)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ${{ matrix.name }}
+    needs: discover
+    if: ${{ needs.discover.outputs.matrix != '{"include":[]}' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeout_minutes }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ${{ matrix.path }}/requirements.txt
+      - name: Install
+        run: ${{ matrix.install }}
+      - name: Test
+        working-directory: ${{ matrix.workdir }}
+        run: ${{ matrix.test }}
+      - name: Run
+        working-directory: ${{ matrix.workdir }}
+        run: ${{ matrix.run }}
+      - name: Extra steps
+        if: ${{ matrix.extra_steps != '' }}
+        working-directory: ${{ matrix.workdir }}
+        run: ${{ matrix.extra_steps }}
+      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
+        if: ${{ !matrix.skip_diff_check }}
+        run: git diff --exit-code -- . ':(exclude)*.png'
+
   data:
+    name: shared data
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: data/requirements.txt
       - run: pip install -r data/requirements.txt
       - run: python -m pytest data/tests -q
 
-  quote-approval-routing:
+  tools:
+    name: tools
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: quote-approval-routing
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python -m pytest -q
-      - name: Run the full exhaustive check
-        run: python scripts/exhaustive_check.py
-      - name: Check the generated HubSpot formulas are up to date
-        run: python hubspot/render_formulas.py --check
+      - run: pip install "pyyaml>=6.0" "pytest>=8.0"
+      - run: python -m pytest tools -q
 
-  forecast-and-pipeline:
+  repo-checks:
+    name: repo checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r workflows/forecast-and-pipeline/requirements.txt
-      - run: python -m pytest workflows/forecast-and-pipeline -q
-      - run: python workflows/forecast-and-pipeline/run.py
-      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
-        run: git diff --exit-code -- . ':(exclude)*.png'
+      - run: pip install "pyyaml>=6.0"
+      - name: Links, wording, secrets, layout and file hygiene
+        run: python tools/check_repo.py
+      - name: The catalogue and the front page table match the build.yaml files
+        run: python tools/catalogue.py --check
 
-  customer-health-and-solution-priority:
+  lint:
+    name: lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r workflows/customer-health-and-solution-priority/requirements.txt
-      - run: python -m pytest workflows/customer-health-and-solution-priority -q
-      - run: python workflows/customer-health-and-solution-priority/run.py
-      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
-        run: git diff --exit-code -- . ':(exclude)*.png'
-
-  segment-coverage:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r workflows/segment-coverage/requirements.txt
-      - run: python -m pytest workflows/segment-coverage/tests -q
-      - run: python workflows/segment-coverage/run.py
-      - run: python workflows/segment-coverage/validate.py
-      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
-        run: git diff --exit-code -- . ':(exclude)*.png'
-
-  ai-account-scoring:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r agents/ai-account-scoring/requirements.txt
-      - run: python -m pytest agents/ai-account-scoring -q
-      - run: python agents/ai-account-scoring/run_demo.py
-      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
-        run: git diff --exit-code -- . ':(exclude)*.png'
-
-  deal-to-invoice:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r workflows/deal-to-invoice/requirements.txt
-      - run: python -m pytest workflows/deal-to-invoice -q
-      - run: python workflows/deal-to-invoice/run.py
-      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
-        run: git diff --exit-code -- . ':(exclude)*.png'
-
-  buying-signal-routing:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r workflows/buying-signal-routing/requirements.txt
-      - run: python -m pytest workflows/buying-signal-routing -q
-      - run: python workflows/buying-signal-routing/run.py
-      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
-        run: git diff --exit-code -- . ':(exclude)*.png'
+      - run: pip install "ruff>=0.6"
+      - run: ruff check .
