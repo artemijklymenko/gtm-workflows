@@ -1,6 +1,9 @@
 import pytest
-from health_priority import backtest as bt, health
-from tests.helpers import TEST_HEALTH_CFG as HCFG, row
+from tests.helpers import TEST_HEALTH_CFG as HCFG
+from tests.helpers import row
+
+from health_priority import backtest as bt
+from health_priority import health
 
 FLAG = ["amber", "red"]
 

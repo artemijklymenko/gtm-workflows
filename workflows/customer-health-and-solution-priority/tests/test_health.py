@@ -1,6 +1,8 @@
 import pytest
+from tests.helpers import TEST_HEALTH_CFG as CFG
+from tests.helpers import month, row
+
 from health_priority import health
-from tests.helpers import TEST_HEALTH_CFG as CFG, row, month
 
 
 def test_scale_midpoint_and_caps():

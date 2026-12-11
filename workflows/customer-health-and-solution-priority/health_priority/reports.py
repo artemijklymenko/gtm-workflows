@@ -1,6 +1,5 @@
 """Write the two markdown reports from the pipeline results. Every number comes from the run."""
 import statistics
-from collections import Counter
 
 from . import atrisk, backtest, health, priority
 
@@ -38,7 +37,6 @@ def band_arr(R):
 
 def survey_facts(R):
     """Survey answer rate in survey months and the usage gap between answered and unanswered months."""
-    cfg = R["cfg"]
     survey_months = sorted({r["month"] for rows in R["inputs"].values() for r in rows if r["survey_score"] is not None})
     ans, miss = [], []
     for rows in R["inputs"].values():
@@ -273,7 +271,7 @@ def health_report(R, chart_dir="charts"):
     L.append(f"- Stale inputs: {len(R['stale'])} customers under contract without a row for {cfg['as_of_month'][:7]}." if R["stale"] else f"- Stale inputs: none. Every customer that has not churned has a row for {cfg['as_of_month'][:7]}.")
     L.append(f"- Survey answer rate in survey months ({', '.join(m[5:7] for m in sv['months'])}): {sv['rate']:.0%} ({sv['answered']} answered, {sv['missing']} not). Average usage share where a survey was answered {sv['usage_answered']:.0%}, where it was not {sv['usage_missing']:.0%}. "
              + ("The gap is small." if abs(sv["usage_answered"] - sv["usage_missing"]) < 0.05 else "Non-response is not random: do not read a missing survey as neutral.") + " A missing survey is left out of the score, not scored.")
-    L.append(f"- Customers that left or downgraded and their usage in the last month before leaving are visible in the heatmap rows marked (churned) and (downgraded).\n")
+    L.append("- Customers that left or downgraded and their usage in the last month before leaving are visible in the heatmap rows marked (churned) and (downgraded).\n")
     return "\n".join(L)
 
 
@@ -293,7 +291,6 @@ def solution_report(R, chart_dir="charts"):
     """SOLUTION_PRIORITY.md for a product and CS leadership meeting."""
     cfg = R["cfg"]["priority"]
     rows = R["rollup"]
-    by_id = {r["solution_id"]: r for r in rows}
     elig = R["eligible"]
     L = []
     L.append("# Solution request priority\n")

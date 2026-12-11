@@ -1,5 +1,7 @@
 import math
+
 import pytest
+
 from health_priority import priority as pr
 
 CFG = {

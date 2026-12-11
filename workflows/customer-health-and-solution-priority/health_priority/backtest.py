@@ -5,7 +5,6 @@ Scores come from health.score_all, which only reads rows up to each month, so th
 import random
 import statistics
 from bisect import bisect_left, bisect_right
-from datetime import date
 
 
 def add_months(month, n):

@@ -61,14 +61,12 @@ def sol_by_name(R, name):
 def validation_md(R):
     cfg, bt = R["cfg"], R["backtest"]
     ev, rn = bt["events"], bt["renewals"]
-    comp = bt["methods"]["composite"]
     hits = {k: bt["by_lead"][k]["composite"]["events"] for k in (1, 2, 3)}
     use = {k: bt["by_lead"][k]["usage"]["events"] for k in (1, 2, 3)}
     ut = {k: bt["by_lead"][k]["usage_trend"]["events"] for k in (1, 2, 3)}
     fa = bt["by_lead"][1]["composite"]["renewed"]
     cc1, cc3 = component_counts(R, 1), component_counts(R, 3)
     cust = R["customers"]
-    names = lambda cid: R["accounts"][cust[cid]["account_id"]]["name"]
     anniv = [cid for cid, _, _ in ev if cust[cid]["churn_or_downgrade_date"][5:] == cust[cid]["contract_start_date"][5:]]
     off_anniv = [cid for cid, _, _ in ev if cid not in anniv]
     renewed_red = [r for r in R["at_risk"] if r["status"] == atrisk.RENEWED_RED]
@@ -160,7 +158,6 @@ def validation_md(R):
              + ("They are the four lowest on the mix. " if thin_ids == lowest else "They are not exactly the four lowest on the mix. ")
              + "Actions: " + "; ".join(f"{r['name']} is \"{r['action']}\"" for r in thin) + ". "
              "None is declined automatically. The key does not say whether to decline them, so this stays a decision for the account owners.")
-    ccount = sell["churned_requests"]
     L.append(f"- Offline mobile mode: {sell['all_requests']} requests in all; {sell['churned_requests']} came from {sell['churned_customers']} churned customers ({eur(sell['churned_booked_eur'])} booked ARR). "
              f"{pct(sell['lost_or_at_risk_share'])} of its requests come from customers lost or at risk (churned, downgraded, red now or flagged), against {pct(sum(r['lost_or_at_risk_share'] * r['all_requests'] for r in R['rollup']) / sum(r['all_requests'] for r in R['rollup']))} of all requests. "
              f"It is first on the retention lens ({max(R['rollup'], key=lambda r: r['retention_score'])['name']}) and its action is \"{sell['action']}\". "

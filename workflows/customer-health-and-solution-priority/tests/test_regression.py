@@ -1,5 +1,6 @@
 """Headline numbers from the committed data. If the data or config changes, these fail on purpose."""
 import pytest
+
 from health_priority import pipeline
 
 
@@ -88,6 +89,7 @@ def test_reports_keep_the_sections_the_review_asked_for(R):
 
 def test_left_out_breakdown_sums_to_all_requests(R):
     from collections import Counter
+
     from health_priority import reports
     ex = R["excluded"]
     assert sum(ex.values()) + len(R["eligible"]) == len(R["requests"]) == 220
@@ -98,7 +100,7 @@ def test_left_out_breakdown_sums_to_all_requests(R):
 
 
 def test_validation_file_is_generated_from_the_run_and_matches_the_reports(R):
-    from health_priority import validation, loader
+    from health_priority import loader, validation
     text = validation.validation_md(R)
     assert (loader.PROJECT_DIR / "VALIDATION.md").read_text(encoding="utf-8") == text   # committed file is not stale
     bt = R["backtest"]["by_lead"]
