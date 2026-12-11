@@ -21,12 +21,12 @@ SCORE_COLS = ["world", "day", "n", "overall", "accounts", "contacts", "deals", "
 PAIR_COLS = ["object", "id_a", "id_b", "score", "tier", "name", "domain", "city", "country", "phone", "email", "account", "email_local"]
 
 
-def run_monitor(cfg, inputs_dir, keep_digests=True):
+def run_monitor(cfg, inputs_dir, keep_digests=True, observer=None):
     """Reads inputs only. Returns (worlds, quarantine rows, rules)."""
     rules = load_rules()
     q = []
     base, arrivals, edits, decisions = sim.load_inputs(inputs_dir, q)
-    worlds = sim.run_worlds(cfg, rules, base, arrivals, edits, decisions, keep_digests=keep_digests)
+    worlds = sim.run_worlds(cfg, rules, base, arrivals, edits, decisions, keep_digests=keep_digests, observer=observer)
     return worlds, q, rules, base
 
 

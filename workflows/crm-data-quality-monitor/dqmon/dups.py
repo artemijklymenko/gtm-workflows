@@ -31,6 +31,12 @@ def combine(weights, comps):
     return round(sum(weights[k] * comps[k] for k in weights), 4)
 
 
+@lru_cache(maxsize=400000)
+def _scored(components_fn, wkey, sa, sb):
+    comps = components_fn(sa, sb)
+    return combine(dict(wkey), comps), comps
+
+
 def con_sig(c):
     e = tn.email_clean(c["email"]) if tn.email_ok(c["email"]) else ""
     local, _, dom = e.partition("@")
@@ -78,9 +84,9 @@ def account_pairs(state, cfg, floor=None):
         for k in keys:
             blocks.setdefault(k, []).append(i)
     out = []
+    wkey = tuple(sorted(c["weights"].items()))
     for a, b in sorted(_pairs_from_blocks(blocks, 60)):
-        comps = acct_components(sigs[a], sigs[b])
-        sc = combine(c["weights"], comps)
+        sc, comps = _scored(acct_components, wkey, sigs[a], sigs[b])
         if sc >= floor:
             out.append({"a": a, "b": b, "score": sc, "components": comps})
     return out
@@ -99,9 +105,9 @@ def contact_pairs(state, cfg, floor=None):
         if len(s[4]) >= 8:
             blocks.setdefault("h:" + s[4], []).append(i)
     out = []
+    wkey = tuple(sorted(c["weights"].items()))
     for a, b in sorted(_pairs_from_blocks(blocks, 60)):
-        comps = con_components(sigs[a], sigs[b])
-        sc = combine(c["weights"], comps)
+        sc, comps = _scored(con_components, wkey, sigs[a], sigs[b])
         if sc >= floor:
             out.append({"a": a, "b": b, "score": sc, "components": comps})
     return out

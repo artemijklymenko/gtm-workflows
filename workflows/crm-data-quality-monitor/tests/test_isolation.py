@@ -1,10 +1,7 @@
 """The monitor never reads answer/. Source scan, then a run with the folder absent that gives identical outputs."""
 import filecmp
 import re
-import shutil
 from pathlib import Path
-
-from dqmon import pipeline
 
 BUILD = Path(__file__).resolve().parent.parent
 ALLOWED = {"validate.py", "gen_inputs.py"}
@@ -23,14 +20,10 @@ def test_only_validation_reads_the_key():
     assert readers == ["gen_inputs.py", "validate.py"]
 
 
-def test_monitor_gives_identical_outputs_with_the_answer_folder_absent(built, tmp_path):
-    D = built["dirs"]
-    shutil.copytree(D["inputs"], tmp_path / "inputs")
-    assert not (tmp_path / "answer").exists()
-    worlds, q, rules, base = pipeline.run_monitor(built["cfg"], tmp_path / "inputs")
-    pipeline.write_outputs(built["cfg"], worlds, q, tmp_path / "out")
+def test_monitor_gives_identical_outputs_with_the_answer_folder_absent(built, isolated):
+    D, root = built["dirs"], isolated["root"]
     names = sorted(p.relative_to(D["out"]) for p in D["out"].rglob("*") if p.is_file())
     assert len(names) > 100
     for n in names:
-        assert (tmp_path / "out" / n).exists(), n
-        assert filecmp.cmp(D["out"] / n, tmp_path / "out" / n, shallow=False), n
+        assert (root / "out" / n).exists(), n
+        assert filecmp.cmp(D["out"] / n, root / "out" / n, shallow=False), n

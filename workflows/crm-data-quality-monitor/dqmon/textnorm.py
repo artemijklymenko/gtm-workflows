@@ -19,11 +19,13 @@ def maps(path=None):
     return _MAPS
 
 
+@lru_cache(maxsize=None)
 def fold(s):
     s = unicodedata.normalize("NFKD", s or "")
     return "".join(c for c in s if not unicodedata.combining(c))
 
 
+@lru_cache(maxsize=None)
 def key(s):
     """Lower case, accents folded, & read as and, everything but letters and digits becomes one space."""
     s = fold(s).casefold().replace("&", " and ")
@@ -100,6 +102,7 @@ def _lookup(kind):
     return _map_lookup(kind)
 
 
+@lru_cache(maxsize=None)
 def canonical(kind, value):
     """Canonical spelling for a country or industry, or None if the value is not in the map."""
     return _lookup(kind).get(key(value))

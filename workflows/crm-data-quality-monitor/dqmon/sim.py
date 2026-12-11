@@ -171,8 +171,12 @@ class World:
         return self
 
 
-def run_worlds(cfg, rules, base, arrivals, edits, decisions, keep_digests=True):
+def run_worlds(cfg, rules, base, arrivals, edits, decisions, keep_digests=True, observer=None):
+    """`observer` (tests only) is called after each day of world C as observer(day, state, findings)."""
     out = {}
     for k in ("A", "B", "C"):
-        out[k] = World(k, cfg, rules, base, arrivals, edits, decisions, keep_digests=(keep_digests and k == "C")).run()
+        w = World(k, cfg, rules, base, arrivals, edits, decisions, keep_digests=(keep_digests and k == "C"))
+        if k == "C":
+            w.observer = observer
+        out[k] = w.run()
     return out
