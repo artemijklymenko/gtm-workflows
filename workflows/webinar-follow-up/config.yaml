@@ -52,7 +52,7 @@ score:                          # 0 to 100
   attended: 30
   share_watched: 30             # points at 100 percent watched, linear
   asked_question: 15
-  replacing_tool: {yes: 12, evaluating: 6, no: 0, not_sure: 0}
+  replacing_tool: {"yes": 12, evaluating: 6, "no": 0, not_sure: 0}
   timeline: {within_3_months: 13, three_to_six_months: 8, six_to_twelve_months: 3, no_timeline: 0}
   bands: {high: 60, medium: 35}   # at or above: high. at or above: medium. below: low. no-show: none
   engaged_rule: score             # score | attended (the alternative is used only for the step-to-cut comparison)
