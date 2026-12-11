@@ -117,7 +117,7 @@ The renewal weighting. With renewals counted at 100% instead of at their likelih
 - This is a collections forecast. It has no costs, payroll, tax or financing. The ledger is generated from contracts, expansions are folded into the contract value and there are no credit notes.
 - Customers that sign after a Monday are not in that Monday's forecast, so long horizons run low. One year of data cannot show seasonality, and the 13-week score rests on 32 Mondays.
 - Billing frequency was drawn at random for 102 of 131 customers, those with no quote and a term over one month. Annual billing was set below its share in the quotes. 86 customers have two invoices or fewer, so most dates rest on the segment figure.
-- Each planted payer keeps one pattern all year, so a customer's own history helps by construction. Deterioration is planted at 70% for customers who churn or downgrade and 6% for the rest, so the check against churn is partly circular.
+- Each planted payer keeps one pattern all year, so a customer's own history helps by construction. Deterioration is planted at 70% for customers who churn, downgrade or show late invoices in their health data and 6% for the rest, so the check against churn is partly circular.
 - Which method wins, and the early-warning counts, move with the seed. The seed check shows the range. Read the 0.3 point lead of C as a tie.
 
 ## Decisions a team would need to make

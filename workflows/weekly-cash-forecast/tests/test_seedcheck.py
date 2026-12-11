@@ -50,3 +50,8 @@ def test_readme_seed_check_sentences_match_the_committed_file():
     early = [int(r["events_flagged_early"]) for r in rows]
     assert f"ranged from {min(early)} to {max(early)} of {rows[0]['events']}" in text
     assert len(rows) == 5 and n["A"] + n["B"] == 4 and "B or A lead in four of five draws" in text
+
+
+def test_early_warning_report_says_the_check_is_partly_circular():
+    text = (BUILD / "reports/EARLY_WARNING.md").read_text()
+    assert "partly circular" in text and "70%" in text and "6%" in text

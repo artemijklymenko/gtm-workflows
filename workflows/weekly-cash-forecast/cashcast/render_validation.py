@@ -35,6 +35,7 @@ def early_warning_md(cfg, ctx, r):
     if r["false_alarm_profiles"]:
         L.append("- False alarms by planted behaviour: " + ", ".join(f"{k} {v}" for k, v in r["false_alarm_profiles"].items()) + ".")
     L.append(f"- Steady late payers flagged: {r['steady_late_flagged']} of {r['chronic']} chronic late payers. A rule that flags a steady late payer is wrong, because their lateness is not rising.")
-    L.append("- Late payment warns of some churn and misses the rest. The planted behaviour ties deterioration to declining health loosely, so it is expected to miss customers who leave without paying later first.")
+    g = cfg["generator"]
+    L.append(f"- Late payment warns of some churn and misses the rest. The generator plants deterioration with {round(g['deteriorating_if_declining'] * 100)}% probability for customers who churn, downgrade or show late invoices in their health data and {round(g['deteriorating_otherwise'] * 100)}% for the rest, so this check is partly circular. It shows the rule can find planted deterioration, not how often real churners pay later first.")
     L.append("")
     return "\n".join(L)

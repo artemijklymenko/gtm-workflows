@@ -21,4 +21,4 @@ The early warning flags a customer whose lateness is rising: at least 4 settled 
 - Flags that came before a churn or downgrade: 2 of 10 flagged customers. False alarms: 6 of 10.
 - False alarms by planted behaviour: early 1, typical 4, typical, partial payer 1.
 - Steady late payers flagged: 0 of 21 chronic late payers. A rule that flags a steady late payer is wrong, because their lateness is not rising.
-- Late payment warns of some churn and misses the rest. The planted behaviour ties deterioration to declining health loosely, so it is expected to miss customers who leave without paying later first.
+- Late payment warns of some churn and misses the rest. The generator plants deterioration with 70% probability for customers who churn, downgrade or show late invoices in their health data and 6% for the rest, so this check is partly circular. It shows the rule can find planted deterioration, not how often real churners pay later first.
