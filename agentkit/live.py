@@ -54,6 +54,7 @@ def _entry(build, cfg):
     name, func = cfg.get("entry_module"), cfg.get("entry_function", "live_entry")
     if not isinstance(name, str) or not name.strip():
         raise LiveSetupError("live_config.yaml needs entry_module")
+    sys.modules.pop(name, None)                      # always load the module that belongs to this build folder
     sys.path.insert(0, str(build))
     try:
         try:

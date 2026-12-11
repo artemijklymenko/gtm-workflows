@@ -4,16 +4,21 @@ import pytest
 from agentkit.audit import GENESIS, AuditLog, entry_hash, read_entries, verify
 from agentkit.clock import FixedClock
 from agentkit.paths import repo_root
+from conftest import sub
 
 
-@pytest.fixture
-def log(tmp_path):
+def new_log(folder):
     clock = FixedClock("2026-11-30")
-    lg = AuditLog(tmp_path / "audit.jsonl", clock)
+    lg = AuditLog(folder / "audit.jsonl", clock)
     for i in range(5):
         lg.append("agent", "event_%d" % i, "S-1", {"n": i})
         clock.advance(minutes=1)
     return lg
+
+
+@pytest.fixture
+def log(tmp_path):
+    return new_log(tmp_path)
 
 
 def lines(lg):
@@ -24,19 +29,19 @@ def write(lg, ls):
     lg.path.write_text("\n".join(ls) + "\n")
 
 
-def test_entries_chain_from_genesis(log):
+def check_entries_chain_from_genesis(log):
     es = log.entries()
     assert es[0]["prev"] == GENESIS and all(es[i]["prev"] == es[i - 1]["hash"] for i in range(1, 5))
     assert [e["seq"] for e in es] == [1, 2, 3, 4, 5]
 
 
-def test_entry_fields_and_clock_time(log):
+def check_entry_fields_and_clock_time(log):
     e = log.entries()[0]
     assert e["ts"] == "2026-11-30T09:00:00" and e["actor"] == "agent" and e["subject"] == "S-1" and e["details"] == {"n": 0}
     assert log.entries()[1]["ts"] == "2026-11-30T09:01:00"
 
 
-def test_verify_ok_on_untouched_log(log):
+def check_verify_ok_on_untouched_log(log):
     v = log.verify()
     assert v.ok and v.entries == 5 and v.line is None and bool(v)
 
@@ -59,7 +64,7 @@ def test_verify_detects_deleted_middle_line(log):
     assert not v.ok and v.line == 2 and "deleted" in v.reason
 
 
-def test_verify_detects_deleted_first_line(log):
+def check_verify_detects_deleted_first_line(log):
     write(log, lines(log)[1:])
     assert verify(log.path).line == 1
 
@@ -72,14 +77,14 @@ def test_verify_detects_reorder(log):
     assert not v.ok and v.line == 2
 
 
-def test_verify_detects_inserted_line(log):
+def check_verify_detects_inserted_line(log):
     ls = lines(log)
     ls.insert(2, ls[0])
     write(log, ls)
     assert not verify(log.path).ok
 
 
-def test_verify_detects_edit_with_recomputed_hash_of_that_line_only(log):
+def check_verify_detects_edit_with_recomputed_hash_of_that_line_only(log):
     ls = lines(log)
     e = json.loads(ls[1])
     e["event"] = "forged"
@@ -90,7 +95,7 @@ def test_verify_detects_edit_with_recomputed_hash_of_that_line_only(log):
     assert not v.ok and v.line == 3                         # the next line no longer links to it
 
 
-def test_verify_malformed_and_blank_lines(log):
+def check_verify_malformed_and_blank_lines(log):
     ls = lines(log)
     ls[3] = "not json"
     write(log, ls)
@@ -100,19 +105,19 @@ def test_verify_malformed_and_blank_lines(log):
     assert "blank" in verify(log.path).reason
 
 
-def test_verify_missing_file_and_empty_file(tmp_path):
+def check_verify_missing_file_and_empty_file(tmp_path):
     assert not verify(tmp_path / "none.jsonl").ok
     p = tmp_path / "e.jsonl"
     p.write_text("")
     assert verify(p).ok and verify(p).entries == 0
 
 
-def test_verify_entry_missing_fields(log):
+def check_verify_entry_missing_fields(log):
     write(log, ['{"seq": 1}'])
     assert not verify(log.path).ok
 
 
-def test_truncated_tail_caught_only_with_expected_head(log):
+def check_truncated_tail_caught_only_with_expected_head(log):
     head = log.head()
     write(log, lines(log)[:-1])
     assert verify(log.path).ok
@@ -120,37 +125,37 @@ def test_truncated_tail_caught_only_with_expected_head(log):
     assert not v.ok and "end" in v.reason
 
 
-def test_expected_head_matches_when_intact(log):
+def check_expected_head_matches_when_intact(log):
     assert log.verify(expected_head=log.head()).ok
 
 
-def test_append_continues_chain_across_instances(log):
+def check_append_continues_chain_across_instances(log):
     other = AuditLog(log.path, FixedClock("2026-12-01"))
     other.append("b", "x", "S-2")
     assert verify(log.path).ok and verify(log.path).entries == 6
 
 
-def test_append_refuses_to_extend_a_corrupt_tail(log):
+def check_append_refuses_to_extend_a_corrupt_tail(log):
     with open(log.path, "a") as f:
         f.write("garbage\n")
     with pytest.raises(ValueError, match="verify"):
         log.append("a", "e", "s")
 
 
-def test_details_are_scrubbed_of_key_shaped_text(tmp_path):
+def check_details_are_scrubbed_of_key_shaped_text(tmp_path):
     lg = AuditLog(tmp_path / "a.jsonl", FixedClock("2026-11-30"))
     lg.append("a", "e", "s", {"msg": "error with sk-ant-abcdefgh12345678", "nested": ["sk-ant-abcdefgh12345678"]})
     assert "sk-ant" not in lg.path.read_text()
     assert verify(lg.path).ok
 
 
-def test_read_entries_skips_unreadable_lines(log):
+def check_read_entries_skips_unreadable_lines(log):
     with open(log.path, "a") as f:
         f.write("junk\n")
     assert len(read_entries(log.path)) == 5
 
 
-def test_log_is_deterministic(tmp_path):
+def check_log_is_deterministic(tmp_path):
     def build(name):
         lg = AuditLog(tmp_path / name, FixedClock("2026-11-30"))
         lg.append("a", "e", "s", {"k": [1, 2]})
@@ -159,7 +164,7 @@ def test_log_is_deterministic(tmp_path):
     assert build("1.jsonl") == build("2.jsonl")
 
 
-def test_creates_parent_folder(tmp_path):
+def check_creates_parent_folder(tmp_path):
     lg = AuditLog(tmp_path / "x" / "y" / "a.jsonl", FixedClock("2026-11-30"))
     lg.append("a", "e", "s")
     assert lg.path.is_file()
@@ -167,7 +172,7 @@ def test_creates_parent_folder(tmp_path):
 
 # ---- clock and paths ----------------------------------------------------------------------------------------------
 
-def test_clock_advance_and_no_backward():
+def check_clock_advance_and_no_backward():
     c = FixedClock("2026-11-30")
     assert c.iso() == "2026-11-30T09:00:00"
     c.advance(minutes=90)
@@ -178,14 +183,14 @@ def test_clock_advance_and_no_backward():
         c.advance(minutes=-1)
 
 
-def test_clock_accepts_datetime_and_full_string():
+def check_clock_accepts_datetime_and_full_string():
     from datetime import date, datetime
     assert FixedClock(datetime(2026, 1, 2, 3, 4)).iso() == "2026-01-02T03:04:00"
     assert FixedClock(date(2026, 1, 2)).iso() == "2026-01-02T09:00:00"
     assert FixedClock("2026-01-02T05:06:07").iso() == "2026-01-02T05:06:07"
 
 
-def test_repo_root_walks_up(tmp_path):
+def check_repo_root_walks_up(tmp_path):
     (tmp_path / "data" / "out").mkdir(parents=True)
     (tmp_path / "data" / "out" / "accounts.csv").write_text("id\n")
     deep = tmp_path / "agents" / "x" / "y"
@@ -195,10 +200,80 @@ def test_repo_root_walks_up(tmp_path):
     assert repo_root(f) == tmp_path and repo_root(deep) == tmp_path
 
 
-def test_repo_root_missing_raises(tmp_path):
+def check_repo_root_missing_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         repo_root(tmp_path)
 
 
 def test_repo_root_default_finds_this_repo():
     assert (repo_root() / "data" / "out" / "accounts.csv").is_file()
+
+
+def test_audit_chain_is_written_and_verifies(tmp_path):
+    """Audit chain is written and verifies."""
+    for check in (
+            check_entries_chain_from_genesis,
+            check_entry_fields_and_clock_time,
+            check_verify_ok_on_untouched_log,
+            check_append_continues_chain_across_instances,
+            check_expected_head_matches_when_intact,
+    ):
+        check(new_log(sub(tmp_path, check)))
+
+
+def test_audit_inserted_and_deleted_first_line_are_found(tmp_path):
+    """Audit inserted and deleted first line are found."""
+    for check in (
+            check_verify_detects_deleted_first_line,
+            check_verify_detects_inserted_line,
+    ):
+        check(new_log(sub(tmp_path, check)))
+
+
+def test_audit_forged_and_malformed_lines_are_found(tmp_path):
+    """Audit forged and malformed lines are found."""
+    for check in (
+            check_verify_detects_edit_with_recomputed_hash_of_that_line_only,
+            check_verify_malformed_and_blank_lines,
+            check_verify_entry_missing_fields,
+    ):
+        check(new_log(sub(tmp_path, check)))
+
+
+def test_audit_tail_and_corrupt_end(tmp_path):
+    """Audit tail and corrupt end."""
+    for check in (
+            check_truncated_tail_caught_only_with_expected_head,
+            check_append_refuses_to_extend_a_corrupt_tail,
+            check_read_entries_skips_unreadable_lines,
+    ):
+        check(new_log(sub(tmp_path, check)))
+
+
+def test_audit_files_scrubbing_and_determinism(tmp_path):
+    """Audit files scrubbing and determinism."""
+    for check in (
+            check_verify_missing_file_and_empty_file,
+            check_details_are_scrubbed_of_key_shaped_text,
+            check_log_is_deterministic,
+            check_creates_parent_folder,
+    ):
+        check(sub(tmp_path, check))
+
+
+def test_clock_moves_only_forward(tmp_path):
+    """Clock moves only forward."""
+    for check in (
+            check_clock_advance_and_no_backward,
+            check_clock_accepts_datetime_and_full_string,
+    ):
+        check()
+
+
+def test_repo_root_walks_up_and_fails_cleanly(tmp_path):
+    """Repo root walks up and fails cleanly."""
+    for check in (
+            check_repo_root_walks_up,
+            check_repo_root_missing_raises,
+    ):
+        check(sub(tmp_path, check))

@@ -4,16 +4,21 @@ import pytest
 from agentkit.approval import ApprovalError, ApprovalQueue, fingerprint, valid_id
 from agentkit.audit import AuditLog, verify
 from agentkit.clock import FixedClock
+from conftest import sub
 
 PAYLOAD = {"note": "Asked for a quote for 40 seats", "record": "A-0001"}
 
 
+def new_env(folder):
+    clock = FixedClock("2026-11-30")
+    audit = AuditLog(folder / "audit.jsonl", clock)
+    q = ApprovalQueue(folder / "queue", audit, clock, policy={"auto": ["add_tag"], "expiry_days": 7})
+    return q, audit, clock, folder / "queue"
+
+
 @pytest.fixture
 def env(tmp_path):
-    clock = FixedClock("2026-11-30")
-    audit = AuditLog(tmp_path / "audit.jsonl", clock)
-    q = ApprovalQueue(tmp_path / "queue", audit, clock, policy={"auto": ["add_tag"], "expiry_days": 7})
-    return q, audit, clock, tmp_path / "queue"
+    return new_env(tmp_path)
 
 
 def proposal(q, payload=None, by="agent", action="add_note"):
@@ -42,7 +47,7 @@ class Writer:
 
 # ---- happy path ---------------------------------------------------------------------------------------------------
 
-def test_propose_writes_pending_file_with_fingerprint(env):
+def check_propose_writes_pending_file_with_fingerprint(env):
     q, audit, clock, qdir = env
     p = proposal(q)
     assert p["id"] == "P-0001" and p["status"] == "pending" and (qdir / "P-0001.json").is_file()
@@ -60,12 +65,12 @@ def test_full_flow_propose_approve_execute(env):
     assert events(audit) == ["proposed", "approved", "executed"] and verify(audit.path).ok
 
 
-def test_ids_increase(env):
+def check_ids_increase(env):
     q, *_ = env
     assert [proposal(q, {"note": str(i)})["id"] for i in range(3)] == ["P-0001", "P-0002", "P-0003"]
 
 
-def test_writer_gets_a_copy(env):
+def check_writer_gets_a_copy(env):
     q, *_ = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -78,7 +83,7 @@ def test_writer_gets_a_copy(env):
 
 # ---- refused transitions ------------------------------------------------------------------------------------------
 
-def test_execute_pending_refused(env):
+def check_execute_pending_refused(env):
     q, audit, *_ = env
     p = proposal(q)
     with pytest.raises(ApprovalError, match="pending, not approved"):
@@ -86,7 +91,7 @@ def test_execute_pending_refused(env):
     assert "execute_refused" in events(audit)
 
 
-def test_execute_rejected_refused(env):
+def check_execute_rejected_refused(env):
     q, *_ = env
     p = proposal(q)
     q.reject(p["id"], "lead", "no")
@@ -94,7 +99,7 @@ def test_execute_rejected_refused(env):
         q.execute(p["id"], Writer())
 
 
-def test_execute_twice_refused(env):
+def check_execute_twice_refused(env):
     q, *_ = env
     w = Writer()
     p = proposal(q)
@@ -105,7 +110,7 @@ def test_execute_twice_refused(env):
     assert w.calls == ["P-0001"]
 
 
-def test_approve_twice_refused(env):
+def check_approve_twice_refused(env):
     q, *_ = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -113,7 +118,7 @@ def test_approve_twice_refused(env):
         q.approve(p["id"], "lead2")
 
 
-def test_reject_after_approve_refused(env):
+def check_reject_after_approve_refused(env):
     q, *_ = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -121,7 +126,7 @@ def test_reject_after_approve_refused(env):
         q.reject(p["id"], "lead")
 
 
-def test_approve_after_reject_refused(env):
+def check_approve_after_reject_refused(env):
     q, *_ = env
     p = proposal(q)
     q.reject(p["id"], "lead")
@@ -129,7 +134,7 @@ def test_approve_after_reject_refused(env):
         q.approve(p["id"], "lead")
 
 
-def test_edit_after_approve_refused(env):
+def check_edit_after_approve_refused(env):
     q, *_ = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -137,7 +142,7 @@ def test_edit_after_approve_refused(env):
         q.edit_and_approve(p["id"], "lead", {"note": "x"})
 
 
-def test_approve_after_execute_refused(env):
+def check_approve_after_execute_refused(env):
     q, *_ = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -146,7 +151,7 @@ def test_approve_after_execute_refused(env):
         q.approve(p["id"], "lead")
 
 
-def test_self_approval_refused_by_default(env):
+def check_self_approval_refused_by_default(env):
     q, *_ = env
     p = proposal(q, by="agent")
     for fn in (lambda: q.approve(p["id"], "agent"), lambda: q.edit_and_approve(p["id"], "agent", {"note": "x"})):
@@ -162,13 +167,13 @@ def test_self_approval_allowed_when_policy_says_so(env, tmp_path):
     assert q2.approve(p["id"], "agent")["status"] == "approved"
 
 
-def test_proposer_may_reject_own_proposal(env):
+def check_proposer_may_reject_own_proposal(env):
     q, *_ = env
     p = proposal(q, by="agent")
     assert q.reject(p["id"], "agent")["status"] == "rejected"
 
 
-def test_blank_approver_refused(env):
+def check_blank_approver_refused(env):
     q, *_ = env
     p = proposal(q)
     for bad in ("", "  ", None):
@@ -176,7 +181,7 @@ def test_blank_approver_refused(env):
             q.approve(p["id"], bad)
 
 
-def test_unknown_and_invalid_ids(env):
+def check_unknown_and_invalid_ids(env):
     q, *_ = env
     with pytest.raises(ApprovalError, match="no such proposal"):
         q.approve("P-0099", "lead")
@@ -191,7 +196,7 @@ def test_valid_id():
 
 # ---- expiry -------------------------------------------------------------------------------------------------------
 
-def test_pending_expires_and_cannot_be_approved(env):
+def check_pending_expires_and_cannot_be_approved(env):
     q, audit, clock, _ = env
     p = proposal(q)
     clock.advance(days=7)
@@ -200,7 +205,7 @@ def test_pending_expires_and_cannot_be_approved(env):
     assert q.get(p["id"])["status"] == "expired" and "expired" in events(audit)
 
 
-def test_approved_but_late_cannot_execute(env):
+def check_approved_but_late_cannot_execute(env):
     q, *_ = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -210,7 +215,7 @@ def test_approved_but_late_cannot_execute(env):
         q.execute(p["id"], Writer())
 
 
-def test_just_before_expiry_still_works(env):
+def check_just_before_expiry_still_works(env):
     q, _, clock, _ = env
     p = proposal(q)
     clock.advance(days=6, minutes=23 * 60)
@@ -218,7 +223,7 @@ def test_just_before_expiry_still_works(env):
     assert q.execute(p["id"], Writer())["status"] == "executed"
 
 
-def test_executed_proposal_does_not_expire(env):
+def check_executed_proposal_does_not_expire(env):
     q, _, clock, _ = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -229,7 +234,7 @@ def test_executed_proposal_does_not_expire(env):
 
 # ---- edit and approve ---------------------------------------------------------------------------------------------
 
-def test_edit_and_approve_new_fingerprint_old_recorded(env):
+def check_edit_and_approve_new_fingerprint_old_recorded(env):
     q, audit, *_ = env
     p = proposal(q)
     old = p["fingerprint"]
@@ -241,7 +246,7 @@ def test_edit_and_approve_new_fingerprint_old_recorded(env):
     assert events(audit) == ["proposed", "edited_and_approved", "executed"]
 
 
-def test_edit_with_bad_payload_refused(env):
+def check_edit_with_bad_payload_refused(env):
     q, *_ = env
     p = proposal(q)
     with pytest.raises(ApprovalError):
@@ -264,7 +269,7 @@ def test_payload_edited_after_approval_is_refused(env):
     assert w.calls == []
 
 
-def test_target_and_action_edited_after_approval_refused(env):
+def check_target_and_action_edited_after_approval_refused(env):
     q, _, _, qdir = env
     for field, value in (("target", "crm:account/A-9999"), ("action", "delete_record")):
         p = proposal(q, {"note": field})
@@ -274,7 +279,7 @@ def test_target_and_action_edited_after_approval_refused(env):
             q.execute(p["id"], Writer())
 
 
-def test_fingerprint_field_forged_to_match_edited_payload_still_refused(env):
+def check_fingerprint_field_forged_to_match_edited_payload_still_refused(env):
     q, _, _, qdir = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -284,7 +289,7 @@ def test_fingerprint_field_forged_to_match_edited_payload_still_refused(env):
         q.execute(p["id"], Writer())
 
 
-def test_status_hand_edited_to_approved_has_no_approval_on_record(env):
+def check_status_hand_edited_to_approved_has_no_approval_on_record(env):
     q, _, _, qdir = env
     p = proposal(q)
     fp = p["fingerprint"]
@@ -293,7 +298,7 @@ def test_status_hand_edited_to_approved_has_no_approval_on_record(env):
         q.execute(p["id"], Writer())
 
 
-def test_pending_file_edited_cannot_be_approved(env):
+def check_pending_file_edited_cannot_be_approved(env):
     q, _, _, qdir = env
     p = proposal(q)
     edit_file(qdir, p["id"], payload={"note": "other"})
@@ -301,7 +306,7 @@ def test_pending_file_edited_cannot_be_approved(env):
         q.approve(p["id"], "lead")
 
 
-def test_executed_status_reset_by_hand_still_needs_audit(env):
+def check_executed_status_reset_by_hand_still_needs_audit(env):
     q, _, _, qdir = env
     w = Writer()
     p = proposal(q)
@@ -326,7 +331,7 @@ def test_broken_audit_chain_blocks_execute(env):
         q.execute(p["id"], Writer())
 
 
-def test_missing_audit_log_blocks_execute(env):
+def check_missing_audit_log_blocks_execute(env):
     q, audit, *_ = env
     p = proposal(q)
     q.approve(p["id"], "lead")
@@ -335,7 +340,7 @@ def test_missing_audit_log_blocks_execute(env):
         q.execute(p["id"], Writer())
 
 
-def test_malformed_proposal_files_give_clear_errors(env):
+def check_malformed_proposal_files_give_clear_errors(env):
     q, _, _, qdir = env
     p = proposal(q)
     f = qdir / f"{p['id']}.json"
@@ -348,7 +353,7 @@ def test_malformed_proposal_files_give_clear_errors(env):
             q.execute(p["id"], Writer())
 
 
-def test_list_skips_unreadable_files(env):
+def check_list_skips_unreadable_files(env):
     q, _, _, qdir = env
     proposal(q, {"note": "1"})
     proposal(q, {"note": "2"})
@@ -358,7 +363,7 @@ def test_list_skips_unreadable_files(env):
 
 # ---- policy: auto, duplicates -------------------------------------------------------------------------------------
 
-def test_auto_action_applies_without_a_person_and_is_logged(env):
+def check_auto_action_applies_without_a_person_and_is_logged(env):
     q, audit, *_ = env
     w = Writer()
     p = q.propose("add_tag", "crm:account/A-0001", {"note": "tag"}, "routine", [], "agent", "low")
@@ -367,7 +372,7 @@ def test_auto_action_applies_without_a_person_and_is_logged(env):
     assert events(audit) == ["proposed", "auto_approved", "executed"]
 
 
-def test_auto_action_still_refuses_edited_file(env):
+def check_auto_action_still_refuses_edited_file(env):
     q, _, _, qdir = env
     p = q.propose("add_tag", "crm:account/A-0001", {"note": "tag"}, "routine", [], "agent", "low")
     edit_file(qdir, p["id"], payload={"note": "other"})
@@ -375,18 +380,18 @@ def test_auto_action_still_refuses_edited_file(env):
         q.execute(p["id"], Writer())
 
 
-def test_non_auto_action_is_not_auto(env):
+def check_non_auto_action_is_not_auto(env):
     q, *_ = env
     assert proposal(q)["status"] == "pending"
 
 
-def test_duplicate_pending_proposal_returns_existing(env):
+def check_duplicate_pending_proposal_returns_existing(env):
     q, audit, *_ = env
     a, b = proposal(q), proposal(q)
     assert a["id"] == b["id"] and len(q.list()) == 1 and "duplicate_proposal" in events(audit)
 
 
-def test_duplicate_after_execution_creates_new_proposal(env):
+def check_duplicate_after_execution_creates_new_proposal(env):
     q, *_ = env
     a = proposal(q)
     q.approve(a["id"], "lead")
@@ -394,14 +399,14 @@ def test_duplicate_after_execution_creates_new_proposal(env):
     assert proposal(q)["id"] == "P-0002"
 
 
-def test_duplicate_after_rejection_creates_new_proposal(env):
+def check_duplicate_after_rejection_creates_new_proposal(env):
     q, *_ = env
     a = proposal(q)
     q.reject(a["id"], "lead")
     assert proposal(q)["id"] != a["id"]
 
 
-def test_propose_input_validation(env):
+def check_propose_input_validation(env):
     q, *_ = env
     bad = [dict(action=""), dict(target=" "), dict(payload="x"), dict(proposed_by=""), dict(risk="extreme"),
            dict(payload={"x": {1, 2}})]
@@ -450,3 +455,116 @@ def test_queue_files_are_deterministic(tmp_path):
         q.approve(p["id"], "lead")
         return (tmp_path / name / "P-0001.json").read_bytes(), (tmp_path / f"{name}.jsonl").read_bytes()
     assert build("a") == build("b")
+
+
+def test_approval_happy_path_and_ids(tmp_path):
+    """Approval happy path and ids."""
+    for check in (
+            check_propose_writes_pending_file_with_fingerprint,
+            check_ids_increase,
+            check_writer_gets_a_copy,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_refuses_execute_out_of_order(tmp_path):
+    """Approval refuses execute out of order."""
+    for check in (
+            check_execute_pending_refused,
+            check_execute_rejected_refused,
+            check_execute_twice_refused,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_refuses_decisions_out_of_order(tmp_path):
+    """Approval refuses decisions out of order."""
+    for check in (
+            check_approve_twice_refused,
+            check_reject_after_approve_refused,
+            check_approve_after_reject_refused,
+            check_edit_after_approve_refused,
+            check_approve_after_execute_refused,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_who_may_decide(tmp_path):
+    """Approval who may decide."""
+    for check in (
+            check_self_approval_refused_by_default,
+            check_proposer_may_reject_own_proposal,
+            check_blank_approver_refused,
+            check_unknown_and_invalid_ids,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_expiry(tmp_path):
+    """Approval expiry."""
+    for check in (
+            check_pending_expires_and_cannot_be_approved,
+            check_approved_but_late_cannot_execute,
+            check_just_before_expiry_still_works,
+            check_executed_proposal_does_not_expire,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_edit_and_approve(tmp_path):
+    """Approval edit and approve."""
+    for check in (
+            check_edit_and_approve_new_fingerprint_old_recorded,
+            check_edit_with_bad_payload_refused,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_refuses_other_changed_files(tmp_path):
+    """Approval refuses other changed files."""
+    for check in (
+            check_target_and_action_edited_after_approval_refused,
+            check_fingerprint_field_forged_to_match_edited_payload_still_refused,
+            check_pending_file_edited_cannot_be_approved,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_needs_a_matching_audit_record(tmp_path):
+    """Approval needs a matching audit record."""
+    for check in (
+            check_status_hand_edited_to_approved_has_no_approval_on_record,
+            check_executed_status_reset_by_hand_still_needs_audit,
+            check_missing_audit_log_blocks_execute,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_malformed_files(tmp_path):
+    """Approval malformed files."""
+    for check in (
+            check_malformed_proposal_files_give_clear_errors,
+            check_list_skips_unreadable_files,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_auto_actions(tmp_path):
+    """Approval auto actions."""
+    for check in (
+            check_auto_action_applies_without_a_person_and_is_logged,
+            check_auto_action_still_refuses_edited_file,
+            check_non_auto_action_is_not_auto,
+    ):
+        check(new_env(sub(tmp_path, check)))
+
+
+def test_approval_duplicates_and_input_checks(tmp_path):
+    """Approval duplicates and input checks."""
+    for check in (
+            check_duplicate_pending_proposal_returns_existing,
+            check_duplicate_after_execution_creates_new_proposal,
+            check_duplicate_after_rejection_creates_new_proposal,
+            check_propose_input_validation,
+    ):
+        check(new_env(sub(tmp_path, check)))

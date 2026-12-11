@@ -5,7 +5,7 @@
 
 * BaselineClient: plain Python handlers, one per step. The default in tests and CI. Scored like the live model.
 * ReplayClient: replays recorded live answers keyed by request hash. No network.
-* LiveClient: calls the Anthropic Messages API. The SDK is imported lazily, inside the class.
+* LiveClient: calls the provider's Messages API. The SDK is imported lazily, inside the class.
 
 Protects against: an unbounded live run (call cap, token cap), a leaked key (scrubbed from every written file and
 every exception text), malformed output (validated, one retry, then a typed failure the caller routes to a person).
@@ -224,7 +224,7 @@ LIVE_KEYS = ("model", "max_calls", "max_output_tokens_per_run", "timeout_seconds
 
 
 class LiveClient(ModelClient):
-    """Calls the Anthropic Messages API.
+    """Calls the model provider's Messages API.
 
     `config` keys: model, max_calls, max_output_tokens_per_run, timeout_seconds, transient_retries,
     optional transient_wait_seconds (default 5), max_output_tokens_per_call, recording_path.
