@@ -1,0 +1,12 @@
+name: inbound-lead-qualification
+title: Inbound lead qualification
+group: agents
+theme: Leads and pipeline
+ai_step: true
+question: "Can every inbound lead be qualified, routed and answered inside the response target without a person reading it first?"
+summary: "Reads each form lead, matches it to the CRM, routes it by a written decision table and drafts a first reply that a rep approves."
+headline_result: "PENDING"
+teams: [Sales, Revenue Operations, Marketing]
+systems: [CRM, Web form, Enrichment provider, Email]
+run: python agents/inbound-lead-qualification/run.py
+test: python -m pytest agents/inbound-lead-qualification -q
