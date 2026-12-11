@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 
 import yaml
 
-from .common import HERE, REPO_ROOT, daterange, fmt_ts, parse_date, read_csv, write_csv
+from .common import HERE, REPO_ROOT, fmt_ts, parse_date, read_csv, write_csv
 
 SIGNAL_FIELDS = ["signal_id", "feed", "signal_type", "company_name", "domain", "event_at", "arrived_at", "detail"]
 TRUTH_FIELDS = ["row_number", "signal_id", "true_account_id", "event_id", "is_second_report", "is_copy", "burst_id",

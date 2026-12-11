@@ -1,6 +1,6 @@
 """Volume: alerts per rep per calendar day at each stage, and the cap at several values."""
 import copy
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timedelta
 
 from .common import daterange
@@ -77,7 +77,6 @@ def cap_sensitivity(ctx, raw_rows, cfg):
         c = copy.deepcopy(cfg)
         c["routing"]["daily_cap"] = cap
         r = run_pipeline(ctx, raw_rows, c, simulate=False)
-        load = Counter((a["receiver"], a["arrived_at"].date()) for a in r["alerts"] if a["delivery"] == "instant")
         over = {(a["receiver"], a["arrived_at"].date()) for a in r["alerts"] if a["delivery"] == "digest"}
         reps, days = len(ae_ids(ctx)), len(list(daterange(cfg["window"]["start"], cfg["window"]["end"])))
         out.append({"cap": cap, "alerts": len(r["alerts"]), "instant": r["stages"]["instant"], "digest": r["stages"]["digest"],

@@ -1,5 +1,4 @@
 """Stage 1: intake and validation. A bad row goes to the reject file with one reason."""
-from datetime import datetime
 
 from .common import parse_ts
 

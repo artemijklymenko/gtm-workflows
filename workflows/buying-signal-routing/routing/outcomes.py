@@ -6,7 +6,6 @@ config, seeded per alert, and does not look at anything else. It supports no con
 import random
 from datetime import datetime, timedelta
 
-
 # Final state of a digest item whose delivery falls after the end of the data. It has no history inside the window.
 NOT_DELIVERED = "not_delivered_in_window"
 

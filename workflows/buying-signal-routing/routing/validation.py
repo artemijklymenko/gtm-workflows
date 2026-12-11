@@ -6,7 +6,7 @@ from unittest import mock
 from . import experiments as exp_mod
 from . import lookahead, suppress
 from .backtest import HALF_SPLIT, evaluate_group, first_alert_per_account, hit, last_unit_date, new_business_dates
-from .common import REPO_ROOT, daterange, parse_ts, read_csv
+from .common import daterange, parse_ts, read_csv
 from .context import Context
 from .reports import SYNTH, num, pct, pfmt, reasons, table
 
@@ -176,7 +176,7 @@ def routing_section(result, T):
 
 
 def effect_section(R, T, gcfg):
-    cfg, bt, dec = R["cfg"], R["backtest"], {d["row"]: d for d in R["result"]["decisions"]}
+    cfg, dec = R["cfg"], {d["row"]: d for d in R["result"]["decisions"]}
     nb = new_business_dates(R["ctx"], cfg)
     last = last_unit_date(cfg)
     win = cfg["backtest"]["outcome_window_days"]
@@ -362,7 +362,6 @@ def experiments_md(R, answer_dir, gcfg):
     """reports/EXPERIMENTS.md: each experiment alone against the baseline. Needs the answer file, so it is written here."""
     cfg, base = R["cfg"], R["result"]
     T = load_truth(answer_dir)
-    P = cfg["backtest"]["permutations"]
     bv = exp_mod.volume_metrics(base, R["ctx"], cfg)
     bm = experiment_metrics(base, T)
     bw = R["backtest"]["alerts"]["all"]
@@ -556,7 +555,7 @@ def build(R, answer_dir, gcfg):
             table(["Type", "Planted tied share", "Cleared suppression", "Lift", "Chance gives this or more", "Alerts", "Lift", "Chance gives this or more", "Verdict"], rows), "",
             f"- Order of the planted types by tied share: {', '.join(planted_pos)}. Order by observed lift among them: {', '.join(obs_pos)}. Same order: {'yes' if obs_pos == planted_pos else 'no'}.",
             f"- Observed order of all five by lift: {', '.join(order_obs)}.",
-            f"- Noise types: " + "; ".join(f"{t} lift {bt['eligible'][t]['lift']:.2f}, shuffle result {bt['eligible'][t]['p_value']:.3f}" for t in noise) + f". {weakest} was planted with a tied share of {pct(gcfg['types'][weakest]['tied_fraction'], 0)}: lift {bt['eligible'][weakest]['lift']:.2f}, shuffle result {bt['eligible'][weakest]['p_value']:.3f}, which is {'separable' if found[weakest] == 'found' else 'not separable'} from the noise types on this data.",
+            "- Noise types: " + "; ".join(f"{t} lift {bt['eligible'][t]['lift']:.2f}, shuffle result {bt['eligible'][t]['p_value']:.3f}" for t in noise) + f". {weakest} was planted with a tied share of {pct(gcfg['types'][weakest]['tied_fraction'], 0)}: lift {bt['eligible'][weakest]['lift']:.2f}, shuffle result {bt['eligible'][weakest]['p_value']:.3f}, which is {'separable' if found[weakest] == 'found' else 'not separable'} from the noise types on this data.",
             f"- `web_visit` produces {pct(bt['alerts']['web_visit']['units'] / bt['alerts']['all']['units'], 0)} of the alerts, and its lift on alerts is {bt['alerts']['web_visit']['lift']:.2f} (shuffle result {pfmt(bt['alerts']['web_visit']['p_value'], P, 3)}).",
             "- No weight, threshold or rule was changed after these numbers were seen. Where a planted effect is not separable from chance, the rule is left as designed.", ""]
     acc, ov = bt["account_level"], account_level_overlap(R, T)

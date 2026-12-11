@@ -2,13 +2,10 @@
 import builtins
 import hashlib
 import io
-import re
 import shutil
 from collections import Counter
 from datetime import date
 from pathlib import Path
-
-import pytest
 
 from helpers import acct, deal, make_ctx, raw
 from routing import crm, outcomes

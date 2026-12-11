@@ -1,5 +1,4 @@
 """The two experiment switches: off by default, and each does exactly one thing when on."""
-from datetime import date
 
 import yaml
 
@@ -84,6 +83,7 @@ def test_each_hypothesis_has_checks_with_ordered_ranges():
 
 def test_the_experiment_numbers_are_consistent_and_the_verdicts_follow_the_ranges(cfg, full_run, generated):
     import re
+
     from routing import backtest, validation
     base = full_run["result"]
     bt = backtest.run_backtest(base, full_run["ctx"], cfg)

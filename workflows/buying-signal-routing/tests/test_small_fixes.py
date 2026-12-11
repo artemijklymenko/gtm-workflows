@@ -2,8 +2,6 @@
 import copy
 from datetime import date
 
-import pytest
-
 from routing import backtest, monitor, reports, volume, whatif
 from routing.common import REPO_ROOT
 from routing.pipeline import run_pipeline
@@ -129,8 +127,8 @@ def test_the_validation_page_has_the_bases_table_and_the_readme_points_to_it():
 # ---- fix 5: the experiments page says what its hypotheses were and were not
 
 def test_experiment_a_prose_matches_its_numbers_and_marks_the_circular_check():
-    import re
     from pathlib import Path
+
     from routing.experiments import EXPERIMENTS
     root = Path(__file__).resolve().parent.parent
     page = (root / "reports" / "EXPERIMENTS.md").read_text(encoding="utf-8")

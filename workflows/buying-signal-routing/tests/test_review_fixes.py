@@ -171,6 +171,7 @@ RESPONSE_COLUMNS = {"final_state", "state", "status", "dismiss_reason"}
 
 def test_every_file_with_a_simulated_response_says_so(cfg, full_run, tmp_path):
     import csv
+
     from routing import crm
     crm.write_outputs(full_run["result"], full_run["ctx"], cfg, tmp_path)
     seen = []

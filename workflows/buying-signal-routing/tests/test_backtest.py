@@ -1,8 +1,6 @@
 import random
 from datetime import date
 
-import pytest
-
 from helpers import acct, deal, make_ctx
 from routing import backtest as bt
 
