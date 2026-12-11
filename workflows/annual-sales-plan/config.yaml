@@ -1,0 +1,73 @@
+# Every rule, threshold, seed and date used by the plan. Change here, not in code.
+seed: 20261211                   # used only for the seasonality bootstrap interval
+as_of: 2026-11-30
+window_start: 2025-12-01
+plan_year: 2027
+
+baseline:
+  maturity_days: 183             # a deal counts toward win rates only if created this many days before as_of
+  new_business_sources: [inbound, outbound_sdr, partner]
+  expansion_source: expansion
+  shrinkage_k: 15                # pseudo closed deals at the company rate blended into each segment win rate
+  thin_rep_cell_deals: 12        # a rep or cell figure on fewer closed deals is labelled thin
+  thin_segment_won_deals: 15     # segment productivity on fewer won deals is blended toward the company figure
+  thin_segment_blend: 5          # pseudo won deals at the company productivity
+
+target:
+  growth_rate: 0.25              # bookings growth on the baseline year
+  segment_share:                 # second input: split of the target by segment, must sum to 1
+    LOG_MM: 0.17
+    LOG_ENT: 0.50
+    FS_SMB: 0.04
+    FS_MM: 0.17
+    RET_MM: 0.11
+    HC_MM: 0.01
+
+capacity:
+  ramp: [0.0, 0.0, 0.25, 0.50, 0.75, 1.0]   # share of full productivity in each month since start, then 100 percent
+  attrition_annual: 0.10
+  seasonality: true
+  seasonality_shrink: 0.5        # share of the way each quarter index is pulled back to 1 (flat)
+  seasonality_bootstrap: 300     # resamples used for the interval printed beside each quarter
+  productivity_multiplier: 1.0
+  win_rate_delta: 0.0            # percentage points added to every segment win rate, as a fraction (0.02 = 2 points)
+  hire_slip_months: 0
+
+hiring:
+  earliest_start_month: 3        # March of the plan year
+  rounding_tolerance: 0.25       # residual gap up to this share of one hire is left as stretch
+  max_hires_per_segment: 6
+  min_hire_contribution: 100000  # a hire is planned only if one hire adds at least this much bookings in the year at the earliest start
+  useful_contribution_floor: 0.15   # a hire adding less than this share of a full year is called late
+
+territory:
+  tolerance: 0.15                # stop when every slot is within this share of its fair share
+  move_cap_share: 0.25           # max share of a book's potential that may leave
+  recent_close_days: 183         # customer stays with the AE who closed it inside this many days
+  blocked_stages: [Proposal, Negotiation]
+  min_gain_share: 0.002          # a move must cut the squared distance from fair share by at least this share of the starting total
+  support_floor: 0.35            # hires are added to a segment only while its account potential per slot stays above this share of the company average
+  hire_weight: 0.4               # fair share of a new hire relative to a tenured AE
+  churned_factor: 0.5            # win-back potential as a share of the prospect score
+  expansion_score: true          # false: customers are scored like prospects
+  headroom_floor_share: 0.10     # a customer can always add at least this share of its seats
+  min_seats: 5
+  seat_ratio_blend_k: 8          # pseudo deals at the company figure for seats per field worker and price per seat
+
+quota:
+  over_assignment: 0.10
+  band: 0.50                     # max change from last year's quota before clamping with a note
+
+scenarios:
+  slip_months: 3
+  win_rate_drop: 0.02
+
+sensitivity:
+  growth_rate: [0.20, 0.30]
+  attrition_annual: [0.05, 0.20]
+  ramp_slower: [0.0, 0.0, 0.0, 0.25, 0.50, 0.75, 1.0]
+  ramp_faster: [0.0, 0.25, 0.50, 0.75, 1.0]
+  productivity_multiplier: [0.90, 1.10]
+  win_rate_delta: [-0.02, 0.02]
+  hire_slip_months: [3]
+  seasonality_off: true

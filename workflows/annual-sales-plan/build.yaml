@@ -1,0 +1,11 @@
+name: annual-sales-plan
+title: Annual sales plan
+group: workflows
+theme: Planning and pay
+question: "What is next year's bookings target, how many reps does it take and by when, what quota does each carry, and which accounts does each own?"
+summary: "Builds one FY2027 plan from the shared data: target, month by month capacity, hiring plan, territory rebalance and quotas, with scenarios and a sensitivity table."
+headline_result: "PLACEHOLDER"
+run: python workflows/annual-sales-plan/run.py
+test: python -m pytest workflows/annual-sales-plan -q
+teams: [Sales, RevOps, Finance]
+systems: [CRM, Planning spreadsheet]
