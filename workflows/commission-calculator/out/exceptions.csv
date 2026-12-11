@@ -1,0 +1,17 @@
+kind,severity,source,key,reason
+change,quarantine,post_close_changes.csv,C04,deal D99999 does not exist
+deal,quarantine,extra_deals.csv,X0003,amount is zero
+deal,quarantine,extra_deals.csv,X0004,amount is blank
+deal,quarantine,extra_deals.csv,X0005,deal has no owner
+deal,quarantine,extra_deals.csv,X0007,AE R92 has no quota: AE-side lines held (manager and SDR lines are still paid)
+deal,quarantine,extra_deals.csv,X0015,"conflicting duplicate: 2 different rows share this deal_id, none is paid"
+deal,quarantine,extra_deals.csv,X0016,amount is not a number (12k)
+deal,quarantine,extra_deals.csv,X0017,close date is not a valid date (2026-02-30)
+deal,quarantine,extra_deals.csv,X0022,closed 2026-06-15 before the owner R91 started on 2026-07-06
+deal,quarantine,extra_deals.csv,X0023,close date 2026-12-15 is after the as-of date 2026-11-30
+approval,warning,large_deal_approvals.csv,D00234,"approval by 'Sales Manager' is not an approver role, ignored"
+deal,warning,deal_stage_history.csv,X0006,reached Qualified but has no valid SDR: no Qualified payment
+deal,warning,deal_stage_history.csv,X0013,reached Qualified but has no valid SDR: no Qualified payment
+deal,warning,deals.csv,D00490,"exact duplicate row (2 copies), counted once"
+deal,warning,extra_deals.csv,X0006,"SDR-sourced deal with no SDR id: AE credited 100 percent, no SDR line"
+deal,warning,extra_deals.csv,X0013,"sourced_by_sdr_id R05 is not an SDR: AE credited 100 percent, no SDR line"
