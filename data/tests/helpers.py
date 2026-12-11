@@ -14,19 +14,19 @@ OUT_DIR = Path(os.environ.get("NETHBROOK_OUT", DATA_DIR / "out"))   # override i
 REPO_ROOT = DATA_DIR.parent
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def company():
     with open(REPO_ROOT / "company" / "company.yaml") as handle:
         return yaml.safe_load(handle)
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def config():
     with open(DATA_DIR / "generator_config.yaml") as handle:
         return yaml.safe_load(handle)
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def table(name):
     """Rows of a CSV file as a list of dicts of strings. Treat the result as read-only."""
     with open(OUT_DIR / f"{name}.csv", newline="") as handle:
@@ -74,7 +74,7 @@ def closed_in_window_deals():
             and d(x["created_date"]) >= start]
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def history_by_deal():
     grouped = {}
     for row in table("deal_stage_history"):

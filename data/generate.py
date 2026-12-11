@@ -10,11 +10,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from generator import accounts as accounts_mod          # noqa: E402
-from generator import customers as customers_mod        # noqa: E402
-from generator import deal_tables, deals as deals_mod   # noqa: E402
-from generator import health, quotes, reference, solutions  # noqa: E402
-from generator.common import load_context, write_csv    # noqa: E402
+from generator import accounts as accounts_mod  # noqa: E402
+from generator import customers as customers_mod  # noqa: E402
+from generator import deal_tables, health, quotes, reference, solutions  # noqa: E402  # noqa: E402
+from generator import deals as deals_mod
+from generator.common import load_context, write_csv  # noqa: E402
 
 DEFAULT_OUT = Path(__file__).resolve().parent / "out"
 

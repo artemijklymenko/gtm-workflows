@@ -4,8 +4,18 @@ The deal is simulated in full. Anything after the end of the window is then cut 
 deal that would close later simply stays open.
 """
 
-from .common import (SECONDS_PER_DAY, at_time, clamp, days, lognormal_around, next_quarter_start,
-                     odds_to_prob, prob_to_odds, quarter_end, weighted_choice)
+from .common import (
+    SECONDS_PER_DAY,
+    at_time,
+    clamp,
+    days,
+    lognormal_around,
+    next_quarter_start,
+    odds_to_prob,
+    prob_to_odds,
+    quarter_end,
+    weighted_choice,
+)
 
 
 def stage_names(ctx):

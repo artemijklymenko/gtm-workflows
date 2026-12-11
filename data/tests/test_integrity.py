@@ -11,8 +11,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from helpers import (DATA_DIR, by_key, company, config, d, dt, history_by_deal, monday_midnight, table,
-                     window)
+from helpers import DATA_DIR, by_key, company, config, d, dt, history_by_deal, monday_midnight, table, window
 
 STAGES = [s["name"] for s in company()["stages"]]
 OPEN_STAGES = STAGES[:-2]

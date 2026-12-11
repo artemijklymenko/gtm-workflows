@@ -7,8 +7,7 @@ The thresholds here are looser than the planted values on purpose, so normal noi
 from collections import defaultdict
 from datetime import timedelta
 
-from helpers import (by_key, closed_in_window_deals, company, config, d, dt, history_by_deal, median, rate,
-                     table, window)
+from helpers import by_key, closed_in_window_deals, company, config, d, dt, history_by_deal, median, rate, table, window
 
 START, END = window()
 NEW_STAGES = [s["name"] for s in company()["stages"]]

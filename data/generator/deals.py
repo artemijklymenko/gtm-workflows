@@ -3,8 +3,7 @@
 from datetime import datetime
 
 from .common import DAYS_PER_YEAR, PERCENT, WORKDAYS_PER_WEEK, add_months, at_time, days, poisson, weighted_choice
-from .deal_config import (annual_list_value, build_expansion_config, build_new_config, draw_discount,
-                          draw_terms)
+from .deal_config import annual_list_value, build_expansion_config, build_new_config, draw_discount, draw_terms
 from .lifecycle import simulate_deal
 
 COHORT_LEGACY = "legacy_customer"
