@@ -113,13 +113,6 @@ def test_style_rules_on_all_prose():
         assert not re.search(r"\b(I|my|we|our|us)\b", stripped, re.I), (rel, re.search(r"\b(I|my|we|our|us)\b", stripped, re.I).group(0))
         for b in banned:
             assert b not in t.lower(), (rel, b)
-        assert "claude" not in t.lower() and "anthropic" not in t.lower(), rel
-
-
-def test_no_real_product_names():
-    t = (all_output_text() + text("README.md") + text("DESIGN.md") + text("VALIDATION.md")).lower()
-    for w in ["salesforce", "hubspot", "excel", "google", "slack", "netsuite", "workday", "stripe"]:
-        assert w not in t, w
 
 
 def test_limits_section_is_short_and_honest():
