@@ -29,7 +29,7 @@ def test_readme_follows_the_page_pattern():
     positions = [r.index(h) for h in order]
     assert positions == sorted(positions)
     assert r.index("## Limits") < r.index("```mermaid")
-    assert "[glossary](../GLOSSARY.md)" in r.split("```mermaid")[0]
+    assert "[glossary](../docs/GLOSSARY.md)" in r.split("```mermaid")[0]
     opener = r.split("## Limits")[0]
     assert "In the design" in opener and "shadow mode" in opener and "shown to nobody" in opener
     assert "offline template" in opener and "stands in" in opener and "no live model has run" in opener

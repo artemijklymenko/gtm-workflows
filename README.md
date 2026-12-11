@@ -28,7 +28,7 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 | [deal-to-invoice](deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had a quote in the data and 13 passed the readiness gate. Duplicate protection depends on finance honoring keys, and a wrong invoice builder still passes reconciliation. |
 | [buying-signal-routing](buying-signal-routing/) | Which buying signals deserve a rep's time, and who gets the alert? | Suppression removes most of the volume. The score threshold adds nothing measurable, on data built so that only signal type matters. |
 
-Terms are explained in [GLOSSARY.md](GLOSSARY.md).
+Terms are explained in [GLOSSARY.md](docs/GLOSSARY.md).
 
 ## How each build is made
 
@@ -51,4 +51,4 @@ Built with an AI coding assistant. The change log in each build lists every chan
 
 ## Run it
 
-Python 3.12 or later: `pip install "pyyaml>=6.0" "pytest>=8.0" "matplotlib>=3.8" "requests>=2.31"`. There are 1,538 tests across eight test sets. [RUNNING.md](RUNNING.md) has a five-minute start, every run command and the shared data notes. The Nethbrook company brief is in [company/](company/README.md).
+Python 3.12 or later: `pip install "pyyaml>=6.0" "pytest>=8.0" "matplotlib>=3.8" "requests>=2.31"`. There are 1,538 tests across eight test sets. [RUNNING.md](docs/RUNNING.md) has a five-minute start, every run command and the shared data notes. The Nethbrook company brief is in [company/](company/README.md).

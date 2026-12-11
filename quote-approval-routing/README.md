@@ -9,7 +9,7 @@ Quotes wait for approval because reps do not know who must approve them, and a w
 - A reference build for review. It is not a finished CRM integration, and it is not a general pricing engine.
 - Every company, price and policy here is fictional.
 - The approval workflow in HubSpot is not built, and credit lines could not be tested there (see Status).
-- Terms are explained in the [glossary](../GLOSSARY.md).
+- Terms are explained in the [glossary](../docs/GLOSSARY.md).
 
 ## The workflow on one page
 

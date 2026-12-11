@@ -17,7 +17,7 @@ def test_the_readme_keeps_the_page_pattern_and_the_limits_on_the_first_screen():
     assert positions == sorted(positions)
     limits = text.split("## Limits\n")[1].split("\n## ")[0]
     bullets = [l for l in limits.split("\n") if l.startswith("- ")]
-    assert 3 <= len(bullets) <= 5 and bullets[-1] == "- Terms are explained in the [glossary](../GLOSSARY.md)."
+    assert 3 <= len(bullets) <= 5 and bullets[-1] == "- Terms are explained in the [glossary](../docs/GLOSSARY.md)."
     opener = text.split("## What this does for a revenue team")[1].split("\n## ")[0]
     assert not re.search(r"\d", opener.replace("B2B", ""))
     found = text.split("## What it found\n")[1].split("\n## ")[0]

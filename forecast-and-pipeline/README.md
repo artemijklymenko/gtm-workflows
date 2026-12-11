@@ -12,7 +12,7 @@ The call stays the reps' own Commit, with a second figure next to it to challeng
 - Not connected to a CRM. The write-back step in the diagram makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
 - Three finished quarters are too few for a probability range: a real range needs about eight.
 - The first analysis was written without consulting the answer file (the file that describes the planted behaviours), but that cannot be proven from the git history, because the file was in the repository throughout. Some thresholds were set after reading it and are footnoted where they matter. See [VALIDATION.md](VALIDATION.md) and the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not).
-- Terms are explained in the [glossary](../GLOSSARY.md).
+- Terms are explained in the [glossary](../docs/GLOSSARY.md).
 
 ## The workflow on one page
 

@@ -12,7 +12,7 @@ In the design, sales ops gets a list of what to fix before a deal can be billed,
 - The faults and gaps were injected by the same build that detects them, so catching them shows the code agrees with its own test data, not that it would catch real problems.
 - The finance system is a small stand-in file with a fault injector, not a model of any real product. No CRM is connected and nothing touches the network. Tax is simplified: one placeholder VAT rate per country. This is not tax advice and not a compliant invoicing system.
 - Draft for review. The open decisions below are not confirmed by the owner. How the checks were built, and what they cannot show, is in [`VALIDATION.md`](VALIDATION.md) and in the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not).
-- Terms are explained in the [glossary](../GLOSSARY.md).
+- Terms are explained in the [glossary](../docs/GLOSSARY.md).
 
 ## The workflow on one page
 

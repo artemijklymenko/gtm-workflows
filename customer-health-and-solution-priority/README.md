@@ -12,7 +12,7 @@ The health score is meant for customer success managers and a Head of CS, and th
 - **Not connected to a CRM.** Nothing writes stages back.
 - **Small samples.** 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
 - The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
-- Terms are explained in the [glossary](../GLOSSARY.md).
+- Terms are explained in the [glossary](../docs/GLOSSARY.md).
 
 ## The workflow on one page
 

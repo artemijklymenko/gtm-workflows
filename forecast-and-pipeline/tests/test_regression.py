@@ -156,7 +156,7 @@ def test_readme_carries_the_generated_early_warning_sentence_and_the_limits_bloc
     order = ["## What this does for a revenue team", "## Limits", "## The workflow on one page", "## What it found", "## Definitions"]
     positions = [readme.index(h) for h in order]
     assert positions == sorted(positions) and readme.index("## Limits") < readme.index("```mermaid") < readme.index("## What it found")
-    assert "Limits in short" not in readme and "[glossary](../GLOSSARY.md)" in readme.split("```mermaid")[0]
+    assert "Limits in short" not in readme and "[glossary](../docs/GLOSSARY.md)" in readme.split("```mermaid")[0]
     assert "cannot be proven from the git history" in first and "on 20 deals" in readme.split("## What it found")[1] and "46 for all flags" in readme
     assert "Decisions for" not in readme and "—" not in readme
     assert len(readme.splitlines()) <= 160

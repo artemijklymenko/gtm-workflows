@@ -12,7 +12,7 @@ The fit score runs in shadow mode: it is computed and logged, and shown to nobod
 - **No live model has been run.** There was no API key. Briefs come from an offline template stand-in, so brief quality is unknown. A live client is built and switched off (see "How to run it live").
 - Data is synthetic (a fictional company, Nethbrook). The build claims no real-world result. The approval gate is a workflow control, not a security boundary.
 - Two design changes made after an independent review wait for the owner to confirm: keeping the score hidden until it passes the bar, and where the approval boundary sits. Other open items are in DESIGN.md section 10.
-- Terms are explained in the [glossary](../GLOSSARY.md).
+- Terms are explained in the [glossary](../docs/GLOSSARY.md).
 
 ## The workflow on one page
 
