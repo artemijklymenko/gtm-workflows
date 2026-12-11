@@ -224,6 +224,8 @@ def run_pipeline(build=None, client=None, cfg=None, root=None, demo=True, use_in
         write_jsonl(out / "crm" / "outbox.jsonl", [outbox[k] for k in sorted(outbox)])
         write_json(out / "run_summary.json", summary)
         (out / "approval_demo.md").write_text("\n".join(demo_lines) + "\n" if demo_lines else "No drafts were proposed, so there is nothing to approve.\n")
+    if not write:
+        shutil.rmtree(work, ignore_errors=True)
     return result
 
 

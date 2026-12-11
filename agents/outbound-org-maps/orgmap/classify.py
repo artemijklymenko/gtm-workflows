@@ -33,7 +33,7 @@ FUNCTIONS = [
     ("finance", re.compile(r"\b(financ\w*|cfo|controller|controlling|accounting|accounts|buchhalt\w*|finanz\w*|contab\w*|contabilità|treasury|amministrativo|fp&a|tesorer\w*)\b")),
     ("it", re.compile(r"\bit\b|information tech\w*|information security|system\w*|security|software|\bdata\b|\bcio\b|\bcto\b|technology|sicherheit|sistemas|sistemi|"
                       r"informatic\w*|\bti\b|helpdesk|help desk|service desk|integration|architect\w*|applikation\w*")),
-    ("operations", re.compile(r"operation\w*|\bops\b|operaciones|operazioni|operativ\w*|fleet|flota|flotte|flotta|fuhrpark\w*|dispatch\w*|disposition|disponent\w*|despach\w*|"
+    ("operations", re.compile(r"operat\w*|\bops\b|operaciones|operazioni|operativ\w*|fleet|flota|flotte|flotta|fuhrpark\w*|dispatch\w*|disposition|disponent\w*|despach\w*|"
                               r"logist\w*|logística|transport\w*|workforce|planning|planner|planificad\w*|planificación|pianificat\w*|pianificazione|schedul\w*|\brota\b|"
                               r"shift\w*|schicht\w*|turno|turni|depot\w*|\bfield\b|campo|service delivery|einsatz\w*|tour\w*|tráfico|trafico|betrieb\w*|\bsite\b|branch|"
                               r"almac\w*|magazzino|route|rutas|reparto|fahrdienst|technician|tecnico|técnico|capoturno")),

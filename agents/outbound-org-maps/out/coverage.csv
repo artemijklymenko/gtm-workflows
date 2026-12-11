@@ -23,7 +23,7 @@ A0154,LOG_MM,7,6,2,problem_owner;executive_sponsor,technical_evaluator,budget_ow
 A0162,LOG_MM,11,9,2,problem_owner;executive_sponsor,technical_evaluator,budget_owner<-executive_sponsor,false,false,0,1
 A0178,FS_MM,9,9,4,problem_owner;budget_owner;executive_sponsor;technical_evaluator,,,true,false,0,0
 A0191,LOG_MM,9,9,4,problem_owner;budget_owner;executive_sponsor,technical_evaluator,,false,false,0,0
-A0193,FS_MM,12,7,2,problem_owner;technical_evaluator,budget_owner;executive_sponsor,,false,false,1,0
+A0193,FS_MM,12,8,2,problem_owner;executive_sponsor;technical_evaluator,,budget_owner<-executive_sponsor,false,false,0,0
 A0203,LOG_ENT,20,13,5,problem_owner;budget_owner;executive_sponsor;technical_evaluator;procurement_legal;user,,,true,false,2,2
 A0221,LOG_ENT,17,12,5,problem_owner;budget_owner;executive_sponsor;procurement_legal;user,technical_evaluator,,false,false,2,0
 A0230,FS_MM,9,7,2,problem_owner;budget_owner;executive_sponsor,technical_evaluator,,false,false,1,0
@@ -46,7 +46,7 @@ A0427,LOG_ENT,22,19,5,problem_owner;budget_owner;executive_sponsor;technical_eva
 A0430,LOG_MM,13,11,4,problem_owner;executive_sponsor,technical_evaluator,budget_owner<-executive_sponsor,false,false,1,0
 A0437,FS_MM,7,4,1,problem_owner;executive_sponsor,technical_evaluator,budget_owner<-executive_sponsor,false,true,2,0
 A0442,LOG_MM,4,3,2,problem_owner;executive_sponsor,technical_evaluator,budget_owner<-executive_sponsor,false,false,1,0
-A0445,LOG_MM,8,3,2,problem_owner;technical_evaluator,budget_owner;executive_sponsor,,false,false,2,1
+A0445,LOG_MM,8,4,2,problem_owner;executive_sponsor;technical_evaluator,,budget_owner<-executive_sponsor,false,false,1,1
 A0447,LOG_ENT,20,15,4,problem_owner;executive_sponsor;technical_evaluator;procurement_legal;user,budget_owner,,false,false,1,0
 A0448,LOG_ENT,22,17,4,problem_owner;budget_owner;executive_sponsor;technical_evaluator;user,procurement_legal,,false,false,2,0
 A0449,FS_MM,12,8,3,problem_owner;executive_sponsor,technical_evaluator,budget_owner<-executive_sponsor,false,false,2,1

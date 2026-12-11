@@ -8,3 +8,6 @@
 - 2026-12-11 Outreach drafter with the draft checks, 20 draft cases, eval runner and tests added.
 - 2026-12-11 Reporting-line map, coverage check, entry plan and signal touches with rate limits added, with tests.
 - 2026-12-11 Pipeline with approval queue, audit log, call budget, CRM stand-in writes and per-account maps added, with tests.
+- 2026-12-11 Validation against the answer key, cut analysis, reports, charts, results file and run.py added.
+- 2026-12-11 Live run wired through the kit and switched off.
+- 2026-12-11 Baseline fix: operations keyword is now a stem, so Chief Operating Officer is read as operations.
