@@ -165,3 +165,20 @@ The clock is simulated and ticks every 15 minutes. No wall clock is read. Vendor
 - Each order is validated on its own so one bad value cannot stop a batch.
 - The stand-in does not do the pipeline's work. It reports what happened and the pipeline's tests assert on the vendor's state, not on the pipeline's own log.
 - Detection by reconciliation reads the vendor through the same API, so during an outage it is blind. The monitor does not depend on that read.
+
+## 11. Decisions made while building
+
+Calls made without anyone to ask, each with its reason.
+
+- The vendor also stocks and ships terminals. The brief has terminals in the order but the print vendor prints only badges. One vendor for both keeps one submit path.
+- Names on the test data are a first name from a short list and a generated surname, so no staff member is a realistic full identity.
+- People are simulated. `inputs/resolutions.jsonl` says what a person does about an exception and after how many hours. A reason code with no entry stays open for ever, which is how a false alarm shows up.
+- `failed` is used when a person closes an order that cannot be fulfilled, for example a destination the vendor does not serve. `cancelled` is for a buyer or a person cancelling.
+- A cancel after the vendor has the lines asks the vendor. If the vendor is still before production it agrees and the order is cancelled. Otherwise a `CANCEL_TOO_LATE` exception goes to finance.
+- A failed lookup counts as an attempt. Without that the retry schedule never reached the holding list.
+- Any vendor call that fails leaves the lines marked `attempting`, because a failure does not prove the vendor did nothing. The next try starts with a lookup by key.
+- Queue age and the unacknowledged check count from the first cut-off a line was in, not from the latest redrive. A line stuck for 50 hours must look 50 hours old.
+- Reconciliation measures an order's wait from the later of payment and its last state change, so time spent with a person does not count against the pipeline.
+- Fixes run when an order is validated, after payment. An order that is cancelled or never paid is never fixed.
+- The step to cut is chosen by firing per line that mentions the rule. A guard that stops a value the batch builder cannot read is never offered as the cut.
+- A stock level is a count from a date. Reservations are made when an order is queued and returned when it is cancelled.

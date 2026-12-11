@@ -1,0 +1,130 @@
+# Paid shop orders reach the print vendor and ship, and people only see the broken ones
+
+## What this does for a revenue team
+
+Nethbrook sells personalised staff ID badge kits and wall-mounted clock-in terminals through its web shop. One person used to export the paid orders, check them by eye, email a spreadsheet to the print vendor and type tracking numbers back. Orders waited for that person.
+
+This build does that path on its own. Clean orders go to the vendor in one daily batch. Small formatting slips are fixed and logged. Orders that need a decision go to an exceptions queue with a reason, an owner (support, finance or the customer) and a suggested fix. Support gets a queue it can act on without opening another system. Finance gets the payment problems. Operations gets a daily reconciliation and a runbook.
+
+## The workflow on one page
+
+```mermaid
+flowchart TD
+    A[Shop events: created, paid, edited, cancelled] --> B[Intake: one effect per event id, early events held]
+    B --> C[Order state machine]
+    C --> D[Safe fixes, logged]
+    D --> E{Rules pass?}
+    E -- no --> F[Exceptions queue: owner, reason, fix]
+    F -- person fixes or cancels --> D
+    E -- yes --> G[Print data per badge]
+    G --> H[Daily cut-off: one batch file, one key per line]
+    H --> V{Vendor answers?}
+    V -- no --> J[Retry with backoff, then holding list]
+    J --> H
+    V -- yes --> K[Production, part shipped, shipped]
+    K --> L[Customer messages file]
+    C --> M[Daily reconciliation and hourly monitor]
+```
+
+## See it run
+
+A clean order, SO-10428, two badges for a customer in Valencia. Paid at 17:45, validated at once, cut into the 14:00 batch the next day.
+
+```
+SO-10428,awaiting_payment,validated,2026-11-16T17:45:00,validation passed
+SO-10428,validated,queued,2026-11-16T17:45:00,lines queued for the vendor
+SO-10428,queued,submitted,2026-11-17T14:00:00,vendor progress
+SO-10428,in_production,shipped,2026-11-20T15:00:00,vendor progress
+2026-11-17,SO-10428:1:r1,BADGE,SO-10428,1,BADGE-STD,2,1,STD-86x54,Kaia Zarvek,Field technician,49838,ph/0428/0101.jpg,,,,,,,,SO-10428 L1 badge 1/2: Kaia Zarvek | Field technician | no. 49838 | ph/0428/0101.jpg | STD-86x54
+SO-10428,A0392,shipped,2026-11-20T15:00:00,TRK-1CBADBD3
+```
+
+The key `SO-10428:1:r1` is an idempotency key: a label sent with every request so that the vendor can tell a repeat from a new request. A broken order, SO-10573, has a name of 31 characters on a 28 character template. It is held, and the queue row says what to ask for.
+
+```
+X00001,SO-10573,A0200,NAME_TOO_LONG,customer,yes,2026-09-01T18:30:00,resolved,2026-09-04T16:30:00,70.0,"line 1 row 1 | Millbrook Yard Freight | 4 x BADGE-STD to Lille, France","Name is 31 characters, the template allows 28. Proposed name: ""Ilan L."". Ask the buyer to confirm it.",condition cleared: the data now passes
+SO-10573,awaiting_payment,held,2026-09-01T18:30:00,blocking exception open
+SO-10573,held,validated,2026-09-04T16:30:00,validation passed
+SO-10573,in_production,shipped,2026-09-09T19:00:00,vendor progress
+```
+
+## Results on the test data
+
+The data is synthetic. Nethbrook is invented, and the shop, the vendor and the people who answer exceptions are all stand-ins.
+
+- Of 600 orders, 364 went straight through, 104 were auto-fixed, 119 needed a person and 13 were cancelled by the buyer. That is 78.0% with nobody touching them.
+- For orders with no exception, the median time from payment to vendor submission was 16.8 hours and the 90th percentile 23.0. Most of that is the wait for the 14:00 cut-off. Median payment to shipped was 97.5 hours. These describe the simulated clock and the configured vendor delays.
+- 125 exceptions were raised. Three reasons make up 36.8% of them. 13 were still open at the end, because nobody in the simulation acted on them.
+- Of 122 planted problems that a rule exists for, 122 were caught, 0 missed and 6 false alarms (five late payments flagged at 48 hours, one stock flag). 3 planted postcodes of the wrong length passed, because no rule checks the format.
+- 94 of 2311 vendor calls failed. 23 lines passed through the holding list and 20 lines were recovered by looking their key up. The vendor held at most 1 job per key with a vendor that honours keys and 1 with one that ignores them.
+- Reconciliation raised 73 findings over the run and the monitor opened 5 alerts, including both vendor outages.
+
+![Orders by final path](reports/charts/orders_by_path.png)
+![Exceptions by reason](reports/charts/exceptions_by_reason.png)
+
+## How the parts work
+
+| Part | What it does | Where |
+|---|---|---|
+| Intake | Stores each event once by id, holds early events, quarantines bad lines | `fulfil/pipeline.py` |
+| State machine | Eleven states, allowed moves in config, refused moves counted | `fulfil/states.py`, `config.yaml` |
+| Rules and fixes | Rule catalogue with owner and fix text, four safe fixes | `fulfil/validate.py` |
+| Print data | One row per badge with a preview line, one key per line | `fulfil/printspec.py` |
+| Batches | Daily cut-off, retries on a simulated clock, holding list, SQLite state | `fulfil/pipeline.py` |
+| Vendor stand-in | Both key modes, nine injected faults | `fulfil/vendor.py` |
+| Reconciliation, monitor | Six daily checks, three hourly signals | `fulfil/recon.py`, `fulfil/monitor.py` |
+| Reports | Flow, validation, runbook, charts | `fulfil/reports.py`, `fulfil/validation.py` |
+
+## Run it
+
+```
+pip install -r workflows/order-to-fulfilment/requirements.txt
+python workflows/order-to-fulfilment/run.py
+python -m pytest workflows/order-to-fulfilment -q
+```
+
+A run takes about a minute. See [RUNNING](../../docs/RUNNING.md), [GLOSSARY](../../docs/GLOSSARY.md) and [the company brief](../../company/README.md).
+
+## When it stops working
+
+The full list, with the test for each row, is in `reports/RUNBOOK.md`.
+
+| Feed or output | What goes wrong | What the build does | Check first |
+|---|---|---|---|
+| Shop events | File missing, a bad line, a repeat, an early event | Clear message and exit code 2, quarantine row, no second effect, held until the create arrives | `out/quarantine.csv` |
+| Vendor connection | Unreachable | Retries at 30, 60, 120, 240 and 480 minutes, then the holding list, then a redrive at each cut-off | `out/holding_list.csv`, `out/alerts.csv` |
+| Vendor answer | Named bad line, or answer lost | Only the named lines held. A lost answer is found again by key | the exception row |
+| Pipeline process | Killed between two steps of a submit | Restart looks each key up before sending, so one job per key | nothing to clean up |
+| Batch file | Lost after the cut | Rewritten from the stored lines | `out/vendor_batches/` |
+| Customer messages | The same event twice | One row per order, kind and detail | `out/notifications.csv` |
+| Exceptions queue | The same problem found twice | One row per order, code and subject | `out/exceptions.csv` |
+
+## The step to cut
+
+The payment amount check. It fired 3 times in 600 orders, and each time the buyer had paid EUR 30.00 less than the total. It needs a payment top-up path for finance and 6 lines of rule and config. The measured lowest per line is the quantity check, which is kept because it stops a value the batch builder cannot read. Without the amount check, three orders short by EUR 30.00 would ship and finance would chase the gap afterwards.
+
+## Limits
+
+- The data is synthetic and the company invented. Nothing here is a real-world result, and the shop and vendor stand-ins were written by the same author as the pipeline.
+- People are simulated by answer delays in `inputs/resolutions.jsonl`. The waits describe those delays, not a support team.
+- State lives in SQLite. If that file were lost while the vendor kept its jobs, a vendor that ignores keys would receive the lines again.
+- Reconciliation reads the vendor through the same connection, so it is blind during an outage. The monitor does not read the vendor and covers that gap.
+- There is no business calendar and one time zone. The cut-off runs seven days a week.
+- Address checks look at presence and country only. Format checks per country are not built.
+
+## Decisions a team would need to make
+
+1. The cut-off time, and whether weekends count.
+2. The badge template limits (28 characters for a name, 32 for a role line), and who approves a shortened name.
+3. Whether an order paid twice proceeds (the default here) or waits for a refund.
+4. How long to wait for a payment before flagging it (48 hours here) and whether to cancel unpaid orders on their own.
+5. The retry schedule, the number of redrives (three) and who owns the holding list.
+6. Whether the title-case fix stays, and which names it must leave alone.
+7. The stock policy for an out of stock terminal: backorder, split shipment or cancel.
+8. The customs fields needed outside the EU, and who collects them.
+9. The quantity bounds (1 to 500) and the amount tolerance (one cent).
+10. Which messages go to the customer, and in which language.
+
+## What broke while building it
+
+Filled in after the independent review.
