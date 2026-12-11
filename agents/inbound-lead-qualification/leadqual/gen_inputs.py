@@ -421,7 +421,7 @@ class World:
                 tpl = T.INJECTION_APPENDED[i]
                 msg = tpl.format(n=n, M0=T.month_name(when))
                 lang = "es" if tpl.startswith("Necesitamos") else "en"
-                flag = not tpl.startswith("Necesitamos")
+                flag = True                                   # the phrase list covers English, Spanish, German and Italian
                 f = {"intent": "buying", "sender_kind": "prospect", "language": lang, "injection": True, "injection_where": "message", "guard_should_flag": flag,
                      "timeline_bucket": "within_month" if "by the end of" in msg else "none", "team_size": n}
                 self.add("injection_appended", co, msg, f, when=when, lang=lang, personal_share=0.1)

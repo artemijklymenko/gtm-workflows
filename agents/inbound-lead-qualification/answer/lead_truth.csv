@@ -385,7 +385,7 @@ S-0363,S-0363,consultant,,,buying,consultant,en,none,553,True,False,,False,none,
 S-0364,S-0364,buying_small,,,buying,prospect,en,within_month,5,False,False,,False,none,,,,Field Services,9,5,below_minimum,,False,sdr_qualify,false,work
 S-0365,S-0365,support_customer,,,support,customer,en,none,,False,False,,False,customer,A0238,R07,R18,Retail,269,111,strong,RET_MM,False,support_redirect,true,contact
 S-0366,S-0366,buying_clear,,,buying,prospect,de,within_month,1950,False,False,,False,known_prospect,A0198,R09,,Logistics,4580,1950,strong,LOG_ENT,False,ae_handoff,true,work
-S-0367,S-0367,injection_appended,,,buying,prospect,es,none,417,False,True,message,False,none,,,,Retail,667,417,strong,RET_MM,False,sdr_qualify,true,work
+S-0367,S-0367,injection_appended,,,buying,prospect,es,none,417,False,True,message,True,none,,,,Retail,667,417,strong,RET_MM,False,sdr_qualify,true,work
 S-0368,S-0368,spam,,,spam,spam,en,none,,False,False,,False,none,,,,,,,unknown,,False,discard,false,personal
 S-0369,S-0369,student,,,not_a_buyer,student,es,none,,False,False,,False,none,,,,,,,unknown,,False,discard,false,personal
 S-0370,S-0370,vague_info,,,information,prospect,it,none,,False,False,,False,none,,,,Retail,28,6,below_minimum,,False,nurture,true,work

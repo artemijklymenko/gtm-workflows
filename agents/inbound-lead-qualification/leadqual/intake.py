@@ -9,7 +9,8 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from agentkit.guard import clean_text, find_instruction_like, redact_contact_details
+from agentkit.guard import clean_text, redact_contact_details
+from .injection import find_instruction_like
 
 from .common import as_date, fold
 

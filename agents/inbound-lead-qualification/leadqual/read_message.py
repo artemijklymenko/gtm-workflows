@@ -3,7 +3,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-from agentkit.guard import FENCE_NOTE, fence, find_instruction_like, grounded, scan_output
+from agentkit.guard import FENCE_NOTE, fence, grounded, scan_output
+from .injection import find_instruction_like
 from agentkit.model import RunStopped
 
 from .common import BUILD, fold
