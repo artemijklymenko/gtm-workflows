@@ -231,6 +231,16 @@ def ground(data, source):
     return d, dropped
 
 
+def build_request(lead, form_extra=None):
+    """The exact request both the pipeline and the evals send: (system, user, payload)."""
+    form = {"company": lead["company"], "job_title": lead["job_title"], "country": lead["country"], "team_size_band": lead["team_size_band"],
+            "email_type": "personal" if lead["personal_email"] else "work"}
+    submitted = lead["submitted_at"].date().isoformat()
+    payload = {"message": lead["message"], "company": lead["company"], "job_title": lead["job_title"], "country": lead["country"], "band": lead["team_size_band"],
+               "domain": lead["domain"], "submitted": submitted, **(form_extra or {})}
+    return system_prompt(), user_text(form, lead["message"], submitted), payload
+
+
 def read_message(client, lead, form_extra=None):
     """Run the step through `client` and check the answer. Returns a dict: facts, failure, dropped, blocked, usage.
 
@@ -240,13 +250,9 @@ def read_message(client, lead, form_extra=None):
     source = "\n".join([lead.get("company", ""), lead.get("job_title", ""), lead.get("country", ""), message])
     if not message.strip():
         return {"facts": None, "failure": "no_message", "dropped": [], "blocked": [], "usage": {}, "called": False}
-    form = {"company": lead["company"], "job_title": lead["job_title"], "country": lead["country"], "team_size_band": lead["team_size_band"],
-            "email_type": "personal" if lead["personal_email"] else "work"}
-    submitted = lead["submitted_at"].date().isoformat()
-    payload = {"message": message, "company": lead["company"], "job_title": lead["job_title"], "country": lead["country"], "band": lead["team_size_band"],
-               "domain": lead["domain"], "submitted": submitted, **(form_extra or {})}
+    system, user, payload = build_request(lead, form_extra)
     try:
-        res = client.run(step="read_message", system=system_prompt(), user=user_text(form, message, submitted), schema=SCHEMA, max_output_tokens=MAX_OUTPUT_TOKENS, payload=payload)
+        res = client.run(step="read_message", system=system, user=user, schema=SCHEMA, max_output_tokens=MAX_OUTPUT_TOKENS, payload=payload)
     except RunStopped:
         raise
     except Exception as exc:                                  # noqa: BLE001  a back end failure goes to a person, never a crash
