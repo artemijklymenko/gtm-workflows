@@ -1,0 +1,41 @@
+# Every rule, threshold, seed and date for the contract redline review build.
+seed: 20261211
+as_of: "2026-11-30"
+contracts_count: 36
+
+alignment:
+  heading_weight: 0.6
+  content_weight: 0.4
+  min_score: 0.45
+
+cosmetic:
+  typo_min_ratio: 0.8          # two words this alike (and not numbers or risk words) count as a typo fix
+  rename_min_support: 3        # a defined-term rename needs this many sentences that show it
+
+numbers:
+  months_to_days: 30
+  max_days: 730                # more than this is treated as implausible
+  max_hours: 720
+  max_multiple: 20
+  max_percent: 100
+  max_eur_million: 1000
+
+budget:
+  max_calls_per_run: 400
+  max_output_tokens_per_run: 60000
+  output_tokens_per_call: 400   # used to estimate spend for a back end that reports none
+
+guard:
+  max_clause_chars: 4000
+  max_change_chars: 1500
+
+approvals:
+  expiry_days: 7
+  proposed_by: redline-agent
+  legal_approver: "Legal reviewer L1"
+  finance_approver: "Finance approver F1"
+  security_approver: "Security approver S1"
+
+# Evals: the pass bar is declared in agent.yaml before any score is computed.
+evals:
+  cases_path: evals/cases.yaml
