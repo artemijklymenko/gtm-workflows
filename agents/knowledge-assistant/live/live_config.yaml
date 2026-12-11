@@ -1,0 +1,9 @@
+# The only file in this build that names a model provider. The model id is set here and never in code.
+model: claude-sonnet-5-5
+max_calls: 220
+max_output_tokens_per_run: 90000
+timeout_seconds: 60
+transient_retries: 1
+transient_wait_seconds: 5
+entry_module: knowassist.live_entry
+entry_function: live_entry
