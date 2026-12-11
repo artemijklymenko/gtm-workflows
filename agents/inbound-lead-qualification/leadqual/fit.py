@@ -39,8 +39,8 @@ def assess(lead, match, enrichment, facts, crm, cfg):
     """Returns {fit, segment_id, vertical, employees, field_workers, basis, conflict, notes}.
 
     fit: strong, possible, below_minimum, outside_segments, unknown.
-    strong needs the vertical and the worker count from the CRM or enrichment (the count may come from a number in the message).
-    possible means a segment is found but a part of it rests on a company name, the message or the form band alone.
+    strong needs the vertical from the CRM, enrichment or the company name, and the worker count from the CRM, enrichment or a number in the message.
+    possible means a segment is found but the vertical rests on words in the message, or the size on the form band alone.
     """
     fc = cfg["fit"]
     minimum = fc["min_field_workers"]
@@ -60,9 +60,13 @@ def assess(lead, match, enrichment, facts, crm, cfg):
         if d.get("field_workers"):
             fw, wbasis = d["field_workers"], "enrichment"
     if vertical is None:
-        v = vertical_from_text(lead["company"], cfg) or vertical_from_text(lead["message"], cfg)
+        v = vertical_from_text(lead["company"], cfg)
         if v:
-            vertical, vbasis = v, "text"
+            vertical, vbasis = v, "company"
+        else:
+            v = vertical_from_text(lead["message"], cfg)
+            if v:
+                vertical, vbasis = v, "message"
     if fw is None and team:
         fw, wbasis = team, "message"
         notes.append("workers from the message")
@@ -87,5 +91,5 @@ def assess(lead, match, enrichment, facts, crm, cfg):
     seg = fc["segments"].get(vertical, {}).get(size_band(employees, cfg))
     if not seg:
         return {**base, "fit": "outside_segments"}
-    strong = vbasis in ("crm", "enrichment") and wbasis in ("crm", "enrichment", "message")
+    strong = vbasis in ("crm", "enrichment", "company") and wbasis in ("crm", "enrichment", "message")
     return {**base, "fit": "strong" if strong else "possible", "segment_id": seg}

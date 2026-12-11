@@ -97,12 +97,22 @@ def test_a_contradicting_form_goes_to_an_sdr():
 
 def test_discard_is_blocked_when_company_data_says_strong_fit():
     r = decide(lead(), NONE, fit("strong", "enrichment", "enrichment"), facts("not_a_buyer"), None, CFG)
-    assert r["route"] == "sdr_qualify" and "discard_guard" in r["overrides"]
+    assert r["route"] == "sdr_qualify" and "dismiss_guard" in r["overrides"]
 
 
 def test_discard_is_blocked_when_the_message_states_a_real_team_size():
     r = decide(lead(), NONE, fit("unknown", None, None), facts("not_a_buyer", team_size=250), None, CFG)
     assert r["route"] == "sdr_qualify"
+
+
+def test_nurture_is_blocked_when_the_message_states_a_team_size_or_a_near_start():
+    assert decide(lead(), NONE, fit("unknown", None, None), facts("information", team_size=250), None, CFG)["route"] == "sdr_qualify"
+    assert decide(lead(), NONE, fit("unknown", None, None), facts("information", timeline_bucket="within_quarter"), None, CFG)["route"] == "sdr_qualify"
+    assert decide(lead(), NONE, fit("unknown", None, None), facts("information", timeline_bucket="later"), None, CFG)["route"] == "nurture"
+
+
+def test_a_consultant_asking_for_information_still_reaches_a_person():
+    assert decide(lead(), NONE, fit("unknown", None, None), facts("information", for_third_party=True), None, CFG)["route"] == "sdr_qualify"
 
 
 def test_discard_is_blocked_when_the_intent_rests_on_a_form_field():
@@ -115,8 +125,8 @@ def test_a_plain_vendor_is_discarded():
     assert r["route"] == "discard"
 
 
-def test_discard_guard_can_be_turned_off_in_config():
-    cfg = {**CFG, "routing": {**CFG["routing"], "discard_guard": False}}
+def test_dismiss_guard_can_be_turned_off_in_config():
+    cfg = {**CFG, "routing": {**CFG["routing"], "dismiss_guard": False}}
     r = decide(lead(), NONE, fit("strong", "enrichment", "enrichment"), facts("spam"), None, cfg)
     assert r["route"] == "discard"
 

@@ -192,7 +192,7 @@ def baseline_read_message(p):
         if ns:
             out["team_size"], out["team_size_quote"] = n, ns[:300]
         tp, _ = _find(sents, THIRD_PARTY)
-        if tp and kind == "buying":
+        if tp and kind in ("buying", "information"):
             out.update(for_third_party=True, third_party_quote=tp[:300], sender_kind="consultant")
     return out
 

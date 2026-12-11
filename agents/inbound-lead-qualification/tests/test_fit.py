@@ -61,9 +61,14 @@ def test_message_number_with_enrichment_vertical_is_strong():
     assert r["fit"] == "strong" and r["segment_id"] == "LOG_MM" and r["basis"]["workers"] == "message"
 
 
-def test_vertical_from_company_text_and_message_number_is_only_possible():
+def test_vertical_from_the_company_name_and_a_message_number_is_strong():
     r = fit(lead(company="Prospect P-1 (parcel carrier)"), facts={"team_size": 300})
-    assert r["fit"] == "possible" and r["basis"]["vertical"] == "text"
+    assert r["fit"] == "strong" and r["basis"]["vertical"] == "company"
+
+
+def test_vertical_from_words_in_the_message_only_is_possible():
+    r = fit(lead(company="Prospect P-1", message="We run a delivery fleet from three depots."), facts={"team_size": 300})
+    assert r["fit"] == "possible" and r["basis"]["vertical"] == "message"
 
 
 def test_form_band_alone_is_possible_when_vertical_is_known():
@@ -85,7 +90,7 @@ def test_vertical_known_but_no_size_is_unknown():
 
 def test_enrichment_gap_falls_back_to_the_message():
     r = fit(lead(company="Prospect P-6 (parcel carrier)"), enrichment=enr(employees=500), facts={"team_size": 250})
-    assert r["fit"] == "possible" and r["vertical"] == "Logistics"
+    assert r["fit"] == "strong" and r["vertical"] == "Logistics" and r["basis"] == {"vertical": "company", "workers": "message"}
 
 
 def test_outside_words_win_over_vertical_words():

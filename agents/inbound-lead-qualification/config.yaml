@@ -79,7 +79,7 @@ fit:
   outside_vertical_keywords: [bank, hotel, fitness, manufacturer, factory, school, restaurant]
 
 routing:
-  discard_guard: true            # a discard is blocked when fit is strong from evidence outside the message, when the message states a team size at or above the minimum, or when the intent rests on a form field alone
+  dismiss_guard: true            # a discard or a nurture is blocked and goes to an SDR when company data says strong fit, the message states a team size at or above the minimum, a start date inside a quarter is given (nurture), or the intent rests on a form field alone (discard)
   decision_table:
     buying:      {strong: ae_handoff, possible: sdr_qualify, below_minimum: sdr_qualify, outside_segments: sdr_qualify, unknown: sdr_qualify}
     information: {strong: sdr_qualify, possible: nurture, below_minimum: nurture, outside_segments: nurture, unknown: nurture}
@@ -100,8 +100,7 @@ clock:
   working_hours: {start: "09:00", end: "17:30"}   # Monday to Friday, one time zone for every rep
   holidays: [2026-10-12, 2026-11-02]              # company closure days
   stage_seconds: {intake: 1, match: 1, enrich: 2, read_message: 6, draft_reply: 8}   # ASSUMPTION: simulated step times
-  targets_working_minutes: {ae_handoff: 15, sdr_qualify: 60, account_owner: 30, support_redirect: 120, information: 240}
-  buying_strong_first_touch: 15
+  targets_working_minutes: {ae_handoff: 15, sdr_buying: 60, sdr_other: 240, account_owner: 30, support_redirect: 120}   # first touch, in the rep's working minutes. Design targets, not measurements.
   approval_delay: {median_minutes: 7, sigma: 1.0}   # ASSUMPTION: log-normal delay of a rep before approving. Not measured.
   rep_decisions: {approve: 0.82, edit: 0.12, reject: 0.06}   # ASSUMPTION: simulated rep behaviour
   proposal_expiry_days: 7
