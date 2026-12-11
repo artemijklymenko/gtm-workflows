@@ -1,0 +1,367 @@
+order_id,kind,expected_code,detail
+SO-10366,account_not_found,ACCOUNT_NOT_FOUND,A0000
+SO-10466,account_not_found,ACCOUNT_NOT_FOUND,A12345
+SO-10472,account_not_found,ACCOUNT_NOT_FOUND,A9999
+SO-10481,account_not_found,ACCOUNT_NOT_FOUND,A12345
+SO-10061,benign_edit,,address line edited before the cut-off
+SO-10076,benign_edit,,address line edited before the cut-off
+SO-10133,benign_edit,,address line edited before the cut-off
+SO-10283,benign_edit,,address line edited before the cut-off
+SO-10388,benign_edit,,address line edited before the cut-off
+SO-10405,benign_edit,,address line edited before the cut-off
+SO-10415,benign_edit,,address line edited before the cut-off
+SO-10420,benign_edit,,address line edited before the cut-off
+SO-10422,benign_edit,,address line edited before the cut-off
+SO-10477,benign_edit,,address line edited before the cut-off
+SO-10564,benign_edit,,address line edited before the cut-off
+SO-10586,benign_edit,,address line edited before the cut-off
+SO-10066,cancel_after_submission,CANCEL_TOO_LATE,"cancelled about 1 to 2 days after payment. The vendor decides, so either a refusal or an accepted cancel is correct"
+SO-10197,cancel_after_submission,CANCEL_TOO_LATE,"cancelled about 1 to 2 days after payment. The vendor decides, so either a refusal or an accepted cancel is correct"
+SO-10257,cancel_after_submission,CANCEL_TOO_LATE,"cancelled about 1 to 2 days after payment. The vendor decides, so either a refusal or an accepted cancel is correct"
+SO-10316,cancel_after_submission,CANCEL_TOO_LATE,"cancelled about 1 to 2 days after payment. The vendor decides, so either a refusal or an accepted cancel is correct"
+SO-10450,cancel_after_submission,CANCEL_TOO_LATE,"cancelled about 1 to 2 days after payment. The vendor decides, so either a refusal or an accepted cancel is correct"
+SO-10504,cancel_after_submission,CANCEL_TOO_LATE,"cancelled about 1 to 2 days after payment. The vendor decides, so either a refusal or an accepted cancel is correct"
+SO-10088,cancel_before_submission,,cancelled shortly after payment
+SO-10140,cancel_before_submission,,cancelled shortly after payment
+SO-10156,cancel_before_submission,,cancelled shortly after payment
+SO-10214,cancel_before_submission,,cancelled shortly after payment
+SO-10262,cancel_before_submission,,cancelled shortly after payment
+SO-10318,cancel_before_submission,,cancelled shortly after payment
+SO-10353,cancel_before_submission,,cancelled shortly after payment
+SO-10394,cancel_before_submission,,cancelled shortly after payment
+SO-10549,cancel_before_submission,,cancelled shortly after payment
+SO-10563,cancel_before_submission,,cancelled shortly after payment
+SO-10014,country_not_shipped,COUNTRY_NOT_SHIPPED,Turkey
+SO-10403,country_not_shipped,COUNTRY_NOT_SHIPPED,Turkey
+SO-10440,country_not_shipped,COUNTRY_NOT_SHIPPED,Turkey
+SO-10465,country_not_shipped,COUNTRY_NOT_SHIPPED,Japan
+SO-10507,country_not_shipped,COUNTRY_NOT_SHIPPED,Brazil
+SO-10589,country_not_shipped,COUNTRY_NOT_SHIPPED,Japan
+SO-10015,customs_missing,CUSTOMS_MISSING,tariff code blank
+SO-10225,customs_missing,CUSTOMS_MISSING,tariff code blank
+SO-10268,customs_missing,CUSTOMS_MISSING,tariff code blank
+SO-10274,customs_missing,CUSTOMS_MISSING,tariff code blank
+SO-10303,customs_missing,CUSTOMS_MISSING,no customs block
+SO-10417,customs_missing,CUSTOMS_MISSING,no customs block
+SO-10001,duplicate_event,,EV-000002
+SO-10035,duplicate_event,,EV-000076
+SO-10061,duplicate_event,,EV-000131
+SO-10069,duplicate_event,,EV-000147
+SO-10108,duplicate_event,,EV-000227
+SO-10120,duplicate_event,,EV-000253
+SO-10129,duplicate_event,,EV-000272
+SO-10133,duplicate_event,,EV-000279
+SO-10188,duplicate_event,,EV-000392
+SO-10250,duplicate_event,,EV-000516
+SO-10268,duplicate_event,,EV-000554
+SO-10274,duplicate_event,,EV-000566
+SO-10280,duplicate_event,,EV-000576
+SO-10298,duplicate_event,,EV-000614
+SO-10306,duplicate_event,,EV-000630
+SO-10326,duplicate_event,,EV-000672
+SO-10375,duplicate_event,,EV-000774
+SO-10380,duplicate_event,,EV-000784
+SO-10408,duplicate_event,,EV-000841
+SO-10425,duplicate_event,,EV-000878
+SO-10429,duplicate_event,,EV-000886
+SO-10430,duplicate_event,,EV-000889
+SO-10433,duplicate_event,,EV-000894
+SO-10435,duplicate_event,,EV-000899
+SO-10491,duplicate_event,,EV-001012
+SO-10504,duplicate_event,,EV-001039
+SO-10506,duplicate_event,,EV-001044
+SO-10563,duplicate_event,,EV-001158
+SO-10574,duplicate_event,,EV-001182
+SO-10596,duplicate_event,,EV-001226
+SO-10168,duplicate_staff_no,DUPLICATE_STAFF_NO,line 1 rows 1 and 2
+SO-10217,duplicate_staff_no,DUPLICATE_STAFF_NO,line 1 rows 1 and 2
+SO-10355,duplicate_staff_no,DUPLICATE_STAFF_NO,line 1 rows 1 and 2
+SO-10032,edit_after_submission,EDIT_AFTER_SUBMISSION,address edited days after paying
+SO-10053,edit_after_submission,EDIT_AFTER_SUBMISSION,address edited days after paying
+SO-10149,edit_after_submission,EDIT_AFTER_SUBMISSION,address edited days after paying
+SO-10179,edit_after_submission,EDIT_AFTER_SUBMISSION,address edited days after paying
+SO-10447,edit_after_submission,EDIT_AFTER_SUBMISSION,address edited days after paying
+SO-10460,edit_after_submission,EDIT_AFTER_SUBMISSION,address edited days after paying
+SO-10003,fix_country,autofix:normalise_country,Holland
+SO-10075,fix_country,autofix:normalise_country,Espana
+SO-10115,fix_country,autofix:normalise_country,Great Britain
+SO-10122,fix_country,autofix:normalise_country,Osterreich
+SO-10139,fix_country,autofix:normalise_country,Norge
+SO-10173,fix_country,autofix:normalise_country,Espana
+SO-10209,fix_country,autofix:normalise_country,Sverige
+SO-10210,fix_country,autofix:normalise_country,ES
+SO-10243,fix_country,autofix:normalise_country,DE
+SO-10254,fix_country,autofix:normalise_country,ES
+SO-10282,fix_country,autofix:normalise_country,Polska
+SO-10302,fix_country,autofix:normalise_country,Great Britain
+SO-10339,fix_country,autofix:normalise_country,Italia
+SO-10346,fix_country,autofix:normalise_country,Osterreich
+SO-10377,fix_country,autofix:normalise_country,ES
+SO-10388,fix_country,autofix:normalise_country,Italia
+SO-10399,fix_country,autofix:normalise_country,Great Britain
+SO-10442,fix_country,autofix:normalise_country,Osterreich
+SO-10458,fix_country,autofix:normalise_country,Deutschland
+SO-10477,fix_country,autofix:normalise_country,Espana
+SO-10524,fix_country,autofix:normalise_country,The Netherlands
+SO-10533,fix_country,autofix:normalise_country,NL
+SO-10537,fix_country,autofix:normalise_country,Italia
+SO-10569,fix_country,autofix:normalise_country,Deutschland
+SO-10575,fix_country,autofix:normalise_country,NL
+SO-10009,fix_name_case,autofix:title_case_name,anouk ravsel
+SO-10033,fix_name_case,autofix:title_case_name,uma junvekvek
+SO-10042,fix_name_case,autofix:title_case_name,hana wenjun
+SO-10047,fix_name_case,autofix:title_case_name,nida dorsel
+SO-10055,fix_name_case,autofix:title_case_name,ilan vekrav
+SO-10105,fix_name_case,autofix:title_case_name,YARA TORDUN
+SO-10108,fix_name_case,autofix:title_case_name,ILAN ZARCAL
+SO-10143,fix_name_case,autofix:title_case_name,xan junbrywen
+SO-10153,fix_name_case,autofix:title_case_name,jory kestor
+SO-10160,fix_name_case,autofix:title_case_name,ODILE RAVHAL
+SO-10220,fix_name_case,autofix:title_case_name,xan wensel
+SO-10222,fix_name_case,autofix:title_case_name,xan garpeltor
+SO-10257,fix_name_case,autofix:title_case_name,pia ulost
+SO-10279,fix_name_case,autofix:title_case_name,rika ravjungar
+SO-10290,fix_name_case,autofix:title_case_name,nell calul
+SO-10298,fix_name_case,autofix:title_case_name,lenz selwen
+SO-10350,fix_name_case,autofix:title_case_name,yuri morzar
+SO-10359,fix_name_case,autofix:title_case_name,gael jundun
+SO-10361,fix_name_case,autofix:title_case_name,gael garrav
+SO-10363,fix_name_case,autofix:title_case_name,MARA FENRAV
+SO-10365,fix_name_case,autofix:title_case_name,BRAM SELOST
+SO-10368,fix_name_case,autofix:title_case_name,zoe pelul
+SO-10379,fix_name_case,autofix:title_case_name,mara ostsel
+SO-10409,fix_name_case,autofix:title_case_name,KALI SELTOROST
+SO-10478,fix_name_case,autofix:title_case_name,hana kespel
+SO-10498,fix_name_case,autofix:title_case_name,gael ulul
+SO-10504,fix_name_case,autofix:title_case_name,MARA CALVEK
+SO-10506,fix_name_case,autofix:title_case_name,MARA LUNBRY
+SO-10518,fix_name_case,autofix:title_case_name,GAEL RAVUL
+SO-10582,fix_name_case,autofix:title_case_name,dara torravdun
+SO-10013,fix_postcode_case,autofix:upper_postcode,su9 4mu
+SO-10052,fix_postcode_case,autofix:upper_postcode,9471 dl
+SO-10149,fix_postcode_case,autofix:upper_postcode,xd9 2dv
+SO-10185,fix_postcode_case,autofix:upper_postcode,4416 jg
+SO-10213,fix_postcode_case,autofix:upper_postcode,bd8 2wg
+SO-10215,fix_postcode_case,autofix:upper_postcode,ca5 6fh
+SO-10226,fix_postcode_case,autofix:upper_postcode,1074 ha
+SO-10249,fix_postcode_case,autofix:upper_postcode,1739 ae
+SO-10251,fix_postcode_case,autofix:upper_postcode,tv9 6wy
+SO-10342,fix_postcode_case,autofix:upper_postcode,yn9 8yp
+SO-10357,fix_postcode_case,autofix:upper_postcode,ab7 4bs
+SO-10462,fix_postcode_case,autofix:upper_postcode,st3 6yx
+SO-10467,fix_postcode_case,autofix:upper_postcode,2983 un
+SO-10499,fix_postcode_case,autofix:upper_postcode,au5 3gp
+SO-10559,fix_postcode_case,autofix:upper_postcode,d09 h281
+SO-10018,fix_whitespace,autofix:trim_whitespace,
+SO-10021,fix_whitespace,autofix:trim_whitespace,
+SO-10023,fix_whitespace,autofix:trim_whitespace,
+SO-10037,fix_whitespace,autofix:trim_whitespace,
+SO-10068,fix_whitespace,autofix:trim_whitespace,
+SO-10097,fix_whitespace,autofix:trim_whitespace,
+SO-10098,fix_whitespace,autofix:trim_whitespace,
+SO-10100,fix_whitespace,autofix:trim_whitespace,
+SO-10120,fix_whitespace,autofix:trim_whitespace,
+SO-10128,fix_whitespace,autofix:trim_whitespace,
+SO-10136,fix_whitespace,autofix:trim_whitespace,
+SO-10161,fix_whitespace,autofix:trim_whitespace,
+SO-10183,fix_whitespace,autofix:trim_whitespace,
+SO-10184,fix_whitespace,autofix:trim_whitespace,
+SO-10201,fix_whitespace,autofix:trim_whitespace,
+SO-10205,fix_whitespace,autofix:trim_whitespace,
+SO-10238,fix_whitespace,autofix:trim_whitespace,
+SO-10280,fix_whitespace,autofix:trim_whitespace,
+SO-10335,fix_whitespace,autofix:trim_whitespace,
+SO-10352,fix_whitespace,autofix:trim_whitespace,
+SO-10353,fix_whitespace,autofix:trim_whitespace,
+SO-10382,fix_whitespace,autofix:trim_whitespace,
+SO-10383,fix_whitespace,autofix:trim_whitespace,
+SO-10384,fix_whitespace,autofix:trim_whitespace,
+SO-10408,fix_whitespace,autofix:trim_whitespace,
+SO-10411,fix_whitespace,autofix:trim_whitespace,
+SO-10431,fix_whitespace,autofix:trim_whitespace,
+SO-10444,fix_whitespace,autofix:trim_whitespace,
+SO-10448,fix_whitespace,autofix:trim_whitespace,
+SO-10475,fix_whitespace,autofix:trim_whitespace,
+SO-10482,fix_whitespace,autofix:trim_whitespace,
+SO-10493,fix_whitespace,autofix:trim_whitespace,
+SO-10508,fix_whitespace,autofix:trim_whitespace,
+SO-10511,fix_whitespace,autofix:trim_whitespace,
+SO-10512,fix_whitespace,autofix:trim_whitespace,
+SO-10525,fix_whitespace,autofix:trim_whitespace,
+SO-10534,fix_whitespace,autofix:trim_whitespace,
+SO-10548,fix_whitespace,autofix:trim_whitespace,
+SO-10550,fix_whitespace,autofix:trim_whitespace,
+SO-10566,fix_whitespace,autofix:trim_whitespace,
+SO-10141,late_payment,,"captured 50 to 70 hours after the order, so the 48 hour flag is a false alarm"
+SO-10295,late_payment,,"captured 50 to 70 hours after the order, so the 48 hour flag is a false alarm"
+SO-10319,late_payment,,"captured 50 to 70 hours after the order, so the 48 hour flag is a false alarm"
+SO-10475,late_payment,,"captured 50 to 70 hours after the order, so the 48 hour flag is a false alarm"
+SO-10555,late_payment,,"captured 50 to 70 hours after the order, so the 48 hour flag is a false alarm"
+SO-10061,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10093,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10161,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10197,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10331,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10367,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10474,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10493,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10522,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10547,name_at_limit,,"name of exactly 28 characters, valid"
+SO-10064,name_padded_ok,,"26 characters plus padding, valid after trim"
+SO-10067,name_padded_ok,,"26 characters plus padding, valid after trim"
+SO-10229,name_padded_ok,,"26 characters plus padding, valid after trim"
+SO-10244,name_padded_ok,,"26 characters plus padding, valid after trim"
+SO-10404,name_padded_ok,,"26 characters plus padding, valid after trim"
+SO-10486,name_padded_ok,,"26 characters plus padding, valid after trim"
+SO-10049,name_too_long,NAME_TOO_LONG,line 1 row 10
+SO-10151,name_too_long,NAME_TOO_LONG,line 1 row 17
+SO-10221,name_too_long,NAME_TOO_LONG,line 1 row 14
+SO-10258,name_too_long,NAME_TOO_LONG,line 1 row 13
+SO-10260,name_too_long,NAME_TOO_LONG,line 1 row 25
+SO-10277,name_too_long,NAME_TOO_LONG,line 1 row 16
+SO-10296,name_too_long,NAME_TOO_LONG,line 1 row 12
+SO-10488,name_too_long,NAME_TOO_LONG,line 1 row 11
+SO-10494,name_too_long,NAME_TOO_LONG,line 1 row 32
+SO-10496,name_too_long,NAME_TOO_LONG,line 1 row 25
+SO-10521,name_too_long,NAME_TOO_LONG,line 1 row 6
+SO-10558,name_too_long,NAME_TOO_LONG,line 1 row 11
+SO-10561,name_too_long,NAME_TOO_LONG,line 1 row 2
+SO-10573,name_too_long,NAME_TOO_LONG,line 1 row 1
+SO-10021,out_of_order,,payment_before_create
+SO-10061,out_of_order,,payment_before_create
+SO-10076,out_of_order,,edit_before_create
+SO-10094,out_of_order,,payment_before_create
+SO-10133,out_of_order,,edit_before_create
+SO-10231,out_of_order,,payment_before_create
+SO-10241,out_of_order,,payment_before_create
+SO-10257,out_of_order,,cancel_before_create
+SO-10264,out_of_order,,payment_before_create
+SO-10276,out_of_order,,payment_before_create
+SO-10283,out_of_order,,edit_before_create
+SO-10317,out_of_order,,payment_before_create
+SO-10318,out_of_order,,cancel_before_create
+SO-10343,out_of_order,,payment_before_create
+SO-10388,out_of_order,,edit_before_create
+SO-10420,out_of_order,,edit_before_create
+SO-10423,out_of_order,,payment_before_create
+SO-10432,out_of_order,,payment_before_create
+SO-10450,out_of_order,,cancel_before_create
+SO-10496,out_of_order,,payment_before_create
+SO-10527,out_of_order,,payment_before_create
+SO-10538,out_of_order,,payment_before_create
+SO-10549,out_of_order,,cancel_before_create
+SO-10586,out_of_order,,edit_before_create
+SO-10589,out_of_order,,payment_before_create
+SO-10034,out_of_stock,OUT_OF_STOCK,TERM-W1-POE
+SO-10057,out_of_stock,OUT_OF_STOCK,TERM-W1-POE
+SO-10235,out_of_stock,OUT_OF_STOCK,TERM-W1-POE
+SO-10247,out_of_stock,OUT_OF_STOCK,TERM-W1-POE
+SO-10333,out_of_stock,OUT_OF_STOCK,TERM-W1-POE
+SO-10457,out_of_stock,OUT_OF_STOCK,TERM-W1-POE
+SO-10487,out_of_stock,OUT_OF_STOCK,TERM-W1-POE
+SO-10545,out_of_stock,OUT_OF_STOCK,TERM-W1-POE
+SO-10013,paid_twice,DOUBLE_PAYMENT,"same amount captured twice, different payment ids"
+SO-10056,paid_twice,DOUBLE_PAYMENT,"same amount captured twice, different payment ids"
+SO-10323,paid_twice,DOUBLE_PAYMENT,"same amount captured twice, different payment ids"
+SO-10327,paid_twice,DOUBLE_PAYMENT,"same amount captured twice, different payment ids"
+SO-10348,paid_twice,DOUBLE_PAYMENT,"same amount captured twice, different payment ids"
+SO-10574,paid_twice,DOUBLE_PAYMENT,"same amount captured twice, different payment ids"
+SO-10075,payment_amount_mismatch,PAYMENT_AMOUNT_MISMATCH,"captured 243.6, total 273.6"
+SO-10312,payment_amount_mismatch,PAYMENT_AMOUNT_MISMATCH,"captured 2868.8, total 2898.8"
+SO-10435,payment_amount_mismatch,PAYMENT_AMOUNT_MISMATCH,"captured 281.5, total 311.5"
+SO-10143,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10187,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10193,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10207,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10226,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10275,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10404,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10437,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10446,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10513,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10582,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10587,payment_not_captured,PAYMENT_NOT_CAPTURED,no capture event
+SO-10142,personalisation_mismatch,PERSONALISATION_COUNT,one row short
+SO-10169,personalisation_mismatch,PERSONALISATION_COUNT,two rows too many
+SO-10172,personalisation_mismatch,PERSONALISATION_COUNT,two rows too many
+SO-10253,personalisation_mismatch,PERSONALISATION_COUNT,one row short
+SO-10305,personalisation_mismatch,PERSONALISATION_COUNT,two rows too many
+SO-10311,personalisation_mismatch,PERSONALISATION_COUNT,one row short
+SO-10364,personalisation_mismatch,PERSONALISATION_COUNT,one row short
+SO-10374,personalisation_mismatch,PERSONALISATION_COUNT,one row short
+SO-10434,personalisation_mismatch,PERSONALISATION_COUNT,two rows too many
+SO-10453,personalisation_mismatch,PERSONALISATION_COUNT,one row short
+SO-10491,personalisation_mismatch,PERSONALISATION_COUNT,two rows too many
+SO-10530,personalisation_mismatch,PERSONALISATION_COUNT,one row short
+SO-10045,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 21
+SO-10050,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 2
+SO-10195,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 7
+SO-10233,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 15
+SO-10315,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 18
+SO-10360,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 3
+SO-10386,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 25
+SO-10480,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 25
+SO-10510,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 22
+SO-10519,photo_ref_missing,PHOTO_REF_MISSING,line 1 row 2
+SO-10069,photo_unreadable,VENDOR_REJECTED_LINE,ph/0069/0101.jpg
+SO-10105,photo_unreadable,VENDOR_REJECTED_LINE,ph/0105/0101.jpg
+SO-10125,photo_unreadable,VENDOR_REJECTED_LINE,ph/0125/0110.jpg
+SO-10155,photo_unreadable,VENDOR_REJECTED_LINE,ph/0155/0103.jpg
+SO-10045,postcode_missing,ADDR_POSTCODE_MISSING,"blank, with a second problem on the order"
+SO-10050,postcode_missing,ADDR_POSTCODE_MISSING,"blank, with a second problem on the order"
+SO-10131,postcode_missing,ADDR_POSTCODE_MISSING,blank
+SO-10195,postcode_missing,ADDR_POSTCODE_MISSING,"blank, with a second problem on the order"
+SO-10202,postcode_missing,ADDR_POSTCODE_MISSING,blank
+SO-10211,postcode_missing,ADDR_POSTCODE_MISSING,blank
+SO-10233,postcode_missing,ADDR_POSTCODE_MISSING,"blank, with a second problem on the order"
+SO-10310,postcode_missing,ADDR_POSTCODE_MISSING,blank
+SO-10315,postcode_missing,ADDR_POSTCODE_MISSING,"blank, with a second problem on the order"
+SO-10332,postcode_missing,ADDR_POSTCODE_MISSING,blank
+SO-10516,postcode_missing,ADDR_POSTCODE_MISSING,blank
+SO-10597,postcode_missing,ADDR_POSTCODE_MISSING,blank
+SO-10294,postcode_placeholder,ADDR_POSTCODE_MISSING,n/a
+SO-10402,postcode_placeholder,ADDR_POSTCODE_MISSING,TBC
+SO-10449,postcode_placeholder,ADDR_POSTCODE_MISSING,TBC
+SO-10005,postcode_wrong_format,,postcode '12' has the wrong length for Spain
+SO-10090,postcode_wrong_format,,postcode '12' has the wrong length for Spain
+SO-10094,postcode_wrong_format,,postcode '12' has the wrong length for Switzerland
+SO-10078,qty_out_of_range,QTY_OUT_OF_RANGE,0
+SO-10314,qty_out_of_range,QTY_OUT_OF_RANGE,0
+SO-10392,qty_out_of_range,QTY_OUT_OF_RANGE,0
+SO-10338,skip_name_case,autofix_skipped:title_case_name,MAEVE O'KESTER
+SO-10345,skip_name_case,autofix_skipped:title_case_name,SEAN MCDORN
+SO-10358,skip_name_case,autofix_skipped:title_case_name,KIRSTEN MCVALE
+SO-10393,skip_name_case,autofix_skipped:title_case_name,ANNA MACLORE
+SO-10515,skip_name_case,autofix_skipped:title_case_name,SEAN MCDORN
+SO-10520,skip_name_case,autofix_skipped:title_case_name,SEAN MCDORN
+SO-10072,staff_no_format,STAFF_NO_FORMAT,line 1 row 1
+SO-10230,staff_no_format,STAFF_NO_FORMAT,line 1 row 1
+SO-10369,staff_no_format,STAFF_NO_FORMAT,line 1 row 1
+SO-10012,stale_edit,,edit rev 2 arrives after rev 3 and must be ignored
+SO-10026,stale_edit,,edit rev 2 arrives after rev 3 and must be ignored
+SO-10108,stale_edit,,edit rev 2 arrives after rev 3 and must be ignored
+SO-10576,vendor_dup_tracking,TRACKING_CONFLICT,vendor reuses a tracking number
+SO-10506,vendor_dup_tracking_first,,owner of the original tracking number
+SO-10018,vendor_dup_update,,vendor delivers one status update twice
+SO-10082,vendor_dup_update,,vendor delivers one status update twice
+SO-10114,vendor_dup_update,,vendor delivers one status update twice
+SO-10118,vendor_dup_update,,vendor delivers one status update twice
+SO-10121,vendor_dup_update,,vendor delivers one status update twice
+SO-10134,vendor_dup_update,,vendor delivers one status update twice
+SO-10344,vendor_dup_update,,vendor delivers one status update twice
+SO-10379,vendor_dup_update,,vendor delivers one status update twice
+,vendor_file_rejected,,"file truncated on 2026-10-20, first attempt"
+SO-99001,vendor_ghost_job,shipped_no_order,vendor ships a job for an order the shop never had
+,vendor_lost_response,,2026-10-11
+,vendor_lost_response,,2026-10-17
+,vendor_lost_response,,2026-10-18
+,vendor_outage,,2026-10-08T13:00:00 to 2026-10-09T06:00:00
+,vendor_outage,,2026-11-12T10:00:00 to 2026-11-14T12:00:00
+SO-10044,vendor_overship,shipped_more_than_ordered,vendor ships one more than ordered
+SO-10144,vendor_overship,shipped_more_than_ordered,vendor ships one more than ordered
+SO-10245,vendor_partial_complete,,"vendor ships 60 percent first, the rest follows"
+SO-10474,vendor_partial_complete,,"vendor ships 60 percent first, the rest follows"
+SO-10481,vendor_partial_complete,,"vendor ships 60 percent first, the rest follows"
+SO-10523,vendor_partial_complete,,"vendor ships 60 percent first, the rest follows"
+SO-10451,vendor_partial_never,stuck_in_state,"vendor ships 60 percent first, the rest never arrives"
+SO-10493,vendor_partial_never,stuck_in_state,"vendor ships 60 percent first, the rest never arrives"
