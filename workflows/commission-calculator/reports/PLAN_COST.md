@@ -4,7 +4,7 @@ The plan is an invented example, and the bookings are synthetic. The question is
 
 ## The curve
 
-Two ways of moving attainment. In the first, every deal in the twelve months is scaled by the same factor, so the gaps between reps stay as they were. In the second, every AE is placed exactly on the level in every quarter. Cost is all commission lines divided by the scaled bookings. Fixed pay (Qualified payments, ramp top-ups) does not scale, which is why the cost share rises when bookings fall.
+Two ways of moving attainment. In the first, every deal paid in the twelve months is scaled by the same factor, so the gaps between reps stay as they were. In the second, every AE is placed exactly on the level in every quarter. Cost is all commission lines divided by the scaled bookings. Fixed pay (Qualified payments, ramp top-ups) does not scale, which is why the cost share turns up again at the lowest levels.
 
 ![Cost as a share of bookings by team attainment](charts/cost_curve.png)
 
@@ -25,6 +25,8 @@ Two ways of moving attainment. In the first, every deal in the twelve months is 
 | 160% | 9.60% | 8.83% |
 
 ## What the twelve months actually cost
+
+The twelve months are the data window, December 2025 to November 2026. The company's fiscal year is the calendar year, so this is not a fiscal year.
 
 - Team attainment: 110.9% of quota on 4,990,277.00 EUR of bookings from 138 paid deals.
 - Commission, adjustments, disputes and clawbacks together: 446,547.38 EUR, which is 8.95% of bookings.
@@ -48,12 +50,12 @@ Each component was switched to a neutral setting and the whole run repeated. The
 | Component | Plan parameters | Tests naming it | Euros moved | Euros per parameter or test |
 |---|---:|---:|---:|---:|
 | clawback | 2 | 6 | 2,023.26 | 252.91 |
-| sdr split and tail | 2 | 6 | 5,071.76 | 633.97 |
+| sdr split and tail | 2 | 7 | 5,071.76 | 563.53 |
 | base and tiers | 8 | 16 | 23,102.05 | 962.59 |
 | short term factor | 2 | 1 | 4,732.91 | 1,577.64 |
 | expansion | 1 | 1 | 3,302.28 | 1,651.14 |
 | ramp guarantee | 2 | 5 | 14,100.00 | 2,014.29 |
 | multiyear bonus | 1 | 1 | 11,967.13 | 5,983.56 |
 | manager override | 1 | 6 | 49,341.10 | 7,048.73 |
-| large deal review | 1 | 3 | 58,620.02 | 14,655.00 |
+| large deal review | 1 | 4 | 58,620.02 | 11,724.00 |
 | sdr qualified | 1 | 1 | 31,425.00 | 15,712.50 |

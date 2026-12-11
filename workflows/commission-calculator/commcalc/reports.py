@@ -128,14 +128,15 @@ def plan_cost_md(s, rows, comps, groups):
            "The plan is an invented example, and the bookings are synthetic. The question is the one a finance leader asks before approving a plan: "
            "what share of bookings does it pay out, and how does that change if the team does better or worse?", "",
            "## The curve", "",
-           "Two ways of moving attainment. In the first, every deal in the twelve months is scaled by the same factor, so the gaps between reps stay as they were. "
+           "Two ways of moving attainment. In the first, every deal paid in the twelve months is scaled by the same factor, so the gaps between reps stay as they were. "
            "In the second, every AE is placed exactly on the level in every quarter. Cost is all commission lines divided by the scaled bookings. "
-           "Fixed pay (Qualified payments, ramp top-ups) does not scale, which is why the cost share rises when bookings fall.", "",
+           "Fixed pay (Qualified payments, ramp top-ups) does not scale, which is why the cost share turns up again at the lowest levels.", "",
            "![Cost as a share of bookings by team attainment](charts/cost_curve.png)", "",
            "| Team attainment | Cost, actual spread | Cost, every rep level |", "|---:|---:|---:|"]
     for r in rows:
         out.append(f"| {Decimal(r['team_attainment_pct']):.0f}% | {r['spread_cost_pct']}% | {r['even_cost_pct']}% |")
     out += ["", "## What the twelve months actually cost", "",
+            "The twelve months are the data window, December 2025 to November 2026. The company's fiscal year is the calendar year, so this is not a fiscal year.", "",
             f"- Team attainment: {s['team_attainment_pct']}% of quota on {fmt(s['bookings_eur'])} EUR of bookings from {s['paid_deals']} paid deals.",
             f"- Commission, adjustments, disputes and clawbacks together: {fmt(s['commission_total_eur'])} EUR, which is {s['cost_pct_of_bookings']}% of bookings.", "",
             "| Component | EUR |", "|---|---:|"]

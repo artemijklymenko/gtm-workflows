@@ -16,12 +16,13 @@ from commcalc.reports import write_reports  # noqa: E402
 from commcalc.validate import write_validation  # noqa: E402
 
 
-def main(rebuild_locks=False, quiet=False):
-    cfg = load_config(HERE)
-    generate(cfg, HERE / cfg["inputs_dir"], HERE / "answer")
-    res = run_pipeline(HERE, rebuild=rebuild_locks)
-    summary, _, _ = write_reports(res, HERE)
-    cmp, planted = write_validation(res, HERE, cfg["_root"])
+def main(rebuild_locks=False, quiet=False, build=HERE):
+    build = Path(build)
+    cfg = load_config(build)
+    generate(cfg, build / cfg["inputs_dir"], build / "answer")
+    res = run_pipeline(build, rebuild=rebuild_locks)
+    summary, _, _ = write_reports(res, build)
+    cmp, planted = write_validation(res, build, cfg["_root"])
     if not quiet:
         print(f"{len(res.ledger.lines)} lines, {len(res.exceptions)} exceptions, "
               f"{sum(1 for m in res.info.values() if m['locked'])} closed months")

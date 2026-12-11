@@ -1,4 +1,4 @@
-"""The pipeline: inputs in, ledger, statements and finance files out. It never reads the answer key."""
+"""The pipeline: inputs in, ledger, statements and finance files out. It reads no file that says what was planted."""
 import shutil
 from types import SimpleNamespace
 

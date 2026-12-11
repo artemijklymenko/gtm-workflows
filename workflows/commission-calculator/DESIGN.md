@@ -153,3 +153,10 @@ Each becomes a test.
 ## Amendments
 
 - 2026-12-11: AE base rate set to 7 percent (8 percent from 2026-07-01) and the accelerator multipliers to 1.25 and 1.5. A first trial run on the data cost about 10.7 percent of bookings with accelerators larger than the base commission. The plan is an invented example, so the numbers were lowered before any code was committed.
+- 2026-12-11: Decisions made while building, each with its reason.
+  - The ramp guarantee does not need a quota, so an AE with no quota still gets the floor. The guarantee is about the new hire, not the quota.
+  - A correction to a deal that was re-assigned earlier is not guessed. It goes to `exceptions.csv` for a person. Two changes on one deal need a rule from the business.
+  - Large-deal approvals are kept outside the locked lines. A line carries the review flag, and the payroll month is worked out from the approvals file when the finance files are built. An approval after close then changes when a line is paid, not what it says.
+  - The accrual shows two columns, timing and held for review, so the amount waiting on an approval is not mixed with the amount waiting on a payroll date.
+  - A closed month is recalculated in memory on every run and compared with its lock. The lock wins, and any difference is listed in `lock_check.csv`.
+  - The "step to cut" measure re-runs the plan with each component set to a neutral value and divides the euros moved by the plan parameters plus the tests whose names mention the component. Tests are counted by name keywords listed in `config.yaml`, so the table moves when tests are added.
