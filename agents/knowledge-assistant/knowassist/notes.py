@@ -47,23 +47,28 @@ def parse_tiers(available_on):
     return (found or list(TIERS)), req
 
 
+def release_change(index, p):
+    """The change record for one dated release item passage, or None when the heading has no date."""
+    m = ITEM_RE.match(p["heading"])
+    if p["type"] != "release-notes" or not m:
+        return None
+    meta = passage_meta(p)
+    guide = meta.get("Guide", "")
+    tiers, req = parse_tiers(meta.get("Available on"))
+    allowed = [p["id"]] + [q["id"] for q in index.passages if q["doc_id"] == guide and q["status"] == "current"][:4]
+    return {"id": p["id"], "kind": "release", "date": m.group(1), "title": m.group(2), "capability": meta.get("Capability", ""),
+            "tiers": tiers, "requirement": req, "segments": meta.get("Segments", "all"), "guide": guide, "allowed": allowed}
+
+
 def week_changes(index, monday):
     """Changes with a date in the week, in date order. Each is a dict with the passages a model may cite."""
     lo, hi = week_bounds(monday)
     changes, covered = [], set()
     for p in index.passages:
-        if p["type"] != "release-notes":
-            continue
-        m = ITEM_RE.match(p["heading"])
-        if not m or not (lo <= m.group(1) <= hi):
-            continue
-        meta = passage_meta(p)
-        guide = meta.get("Guide", "")
-        covered.add(guide)
-        tiers, req = parse_tiers(meta.get("Available on"))
-        allowed = [p["id"]] + [q["id"] for q in index.passages if q["doc_id"] == guide and q["status"] == "current"][:4]
-        changes.append({"id": p["id"], "kind": "release", "date": m.group(1), "title": m.group(2), "capability": meta.get("Capability", ""),
-                        "tiers": tiers, "requirement": req, "segments": meta.get("Segments", "all"), "guide": guide, "allowed": allowed})
+        ch = release_change(index, p)
+        if ch and lo <= ch["date"] <= hi:
+            covered.add(ch["guide"])
+            changes.append(ch)
     for d in index.docs.values():
         if d["type"] == "release-notes" or d["superseded_by"] or not (lo <= d["effective_date"] <= hi) or d["id"] in covered:
             continue

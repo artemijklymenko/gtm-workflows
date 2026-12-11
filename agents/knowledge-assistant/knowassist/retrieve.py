@@ -34,7 +34,7 @@ def retrieve(index, question, cfg, top_k=None):
         p = index.by_id[entry["id"]]
         if p["status"] != "superseded":
             continue
-        rep = replacement_for(index, p, sorted(set(terms)))
+        rep = replacement_for(index, p, sorted(set(terms))) if cfg["retrieval"].get("pull_replacement", True) else None
         if rep is None:
             continue
         pos = [c["id"] for c in chosen].index(entry["id"])

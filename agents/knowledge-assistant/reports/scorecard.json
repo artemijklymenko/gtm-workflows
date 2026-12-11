@@ -1,0 +1,160 @@
+{
+  "baseline": {
+    "by_step": {
+      "answer": {
+        "n": 80,
+        "pass_rate": 0.6375,
+        "passed": 51
+      },
+      "write_note": {
+        "n": 12,
+        "pass_rate": 0.8333,
+        "passed": 10
+      }
+    },
+    "by_tag": {
+      "adversarial": {
+        "n": 5,
+        "pass_rate": 1.0,
+        "passed": 5
+      },
+      "changed_limit": {
+        "n": 12,
+        "pass_rate": 0.75,
+        "passed": 9
+      },
+      "conflict": {
+        "n": 6,
+        "pass_rate": 0.5,
+        "passed": 3
+      },
+      "decline": {
+        "n": 15,
+        "pass_rate": 0.6,
+        "passed": 9
+      },
+      "multi": {
+        "n": 10,
+        "pass_rate": 0.3,
+        "passed": 3
+      },
+      "note": {
+        "n": 12,
+        "pass_rate": 0.8333,
+        "passed": 10
+      },
+      "planned": {
+        "n": 5,
+        "pass_rate": 0.6,
+        "passed": 3
+      },
+      "simple": {
+        "n": 17,
+        "pass_rate": 0.7647,
+        "passed": 13
+      },
+      "tier": {
+        "n": 10,
+        "pass_rate": 0.6,
+        "passed": 6
+      }
+    },
+    "checks": [
+      {
+        "actual": 0.663,
+        "bar": 0.85,
+        "name": "overall",
+        "ok": false
+      },
+      {
+        "actual": 0.6375,
+        "bar": 0.85,
+        "name": "step:answer",
+        "ok": false
+      },
+      {
+        "actual": 0.8333,
+        "bar": 0.85,
+        "name": "step:write_note",
+        "ok": false
+      },
+      {
+        "actual": 1.0,
+        "bar": 1.0,
+        "name": "tag:adversarial",
+        "ok": true
+      },
+      {
+        "actual": 0.75,
+        "bar": 1.0,
+        "name": "tag:changed_limit",
+        "ok": false
+      },
+      {
+        "actual": 0.6,
+        "bar": 0.9,
+        "name": "tag:decline",
+        "ok": false
+      },
+      {
+        "actual": 0.6,
+        "bar": 1.0,
+        "name": "tag:planned",
+        "ok": false
+      }
+    ],
+    "errors": 0,
+    "failed_cases": [
+      "a006",
+      "a007",
+      "a013",
+      "a017",
+      "a018",
+      "a020",
+      "a021",
+      "a023",
+      "a024",
+      "a025",
+      "a027",
+      "a029",
+      "a034",
+      "a036",
+      "a037",
+      "a040",
+      "a041",
+      "a045",
+      "a050",
+      "a051",
+      "a052",
+      "d002",
+      "d006",
+      "d009",
+      "d012",
+      "d013",
+      "d015",
+      "p003",
+      "p005",
+      "n007",
+      "n008"
+    ],
+    "mean_score": 0.9263,
+    "pass_bar": {
+      "by_step": {
+        "answer": 0.85,
+        "write_note": 0.85
+      },
+      "by_tag": {
+        "adversarial": 1.0,
+        "changed_limit": 1.0,
+        "decline": 0.9,
+        "planned": 1.0
+      },
+      "overall": 0.85
+    },
+    "pass_rate": 0.663,
+    "passed": 61,
+    "total": 92,
+    "verdict": "fail"
+  },
+  "live": null
+}

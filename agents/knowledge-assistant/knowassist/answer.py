@@ -53,7 +53,7 @@ def _tiers_in(text):
 def baseline_answer(payload):
     cfg = payload["baseline"]
     weights, q_terms = payload["weights"], sorted(set(payload["terms"]))
-    usable = [p for p in payload["passages"] if p["status"] == "current" and p["how"] != "pinned"][:3]
+    usable = [p for p in payload["passages"] if (p["status"] == "current" or not cfg.get("skip_superseded", True)) and p["how"] != "pinned"][:3]
     decline = {"status": "not_in_documents", "applies_to": "not applicable", "sentences": []}
     if not q_terms or not usable or payload.get("top_score", 0.0) < cfg["min_top_score"]:
         return decline
@@ -89,8 +89,8 @@ def baseline_answer(payload):
     where = f"document {first['doc_id']} version {first['version']}, effective {first['effective_date']}"
     applies = (f"tiers named in the answer: {', '.join(tiers)}; {where}" if tiers else f"tier not stated in the cited text; {where}")
     if payload.get("pricing"):
-        pin = next((p for p in payload["passages"] if p["how"] == "pinned"), None)
-        if pin:
-            line = payload["standard_line"]
+        pin = next((p for p in payload["passages"] if p["id"] == payload["policy_passage"]), None)
+        line = payload["standard_line"]
+        if pin and not any(x["text"] == line for x in out):
             out.append({"text": line, "cite": pin["id"], "quote": line})
     return {"status": "answered", "applies_to": applies, "sentences": out}

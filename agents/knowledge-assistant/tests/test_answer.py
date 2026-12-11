@@ -141,7 +141,7 @@ def test_baseline_output_always_matches_the_schema(index, cfg):
     for q in ["what is the API rate limit", "capital of France", "Team seat price", ""]:
         terms = __import__("knowassist.textutil", fromlist=["tokens"]).tokens(q)
         out = baseline_answer({"question": q, "terms": terms, "weights": {t: index.idf(t) for t in terms}, "passages": [], "pricing": False,
-                               "standard_line": LINE, "baseline": cfg["baseline"], "top_score": 0.0})
+                               "standard_line": LINE, "policy_passage": POLICY, "baseline": cfg["baseline"], "top_score": 0.0})
         assert validate(out, ANSWER_SCHEMA) == []
 
 
@@ -149,7 +149,7 @@ def test_a_pricing_question_gets_the_discount_line(index, cfg, tmp_path):
     bot, _ = make(index, cfg, tmp_path)
     r = bot.ask("Q1", "how much is the Team tier per seat")
     assert r["status"] == "answered" and r["pricing"]
-    assert r["sentences"][-1] == {"text": LINE, "cite": POLICY}
+    assert (r["sentences"][-1]["text"], r["sentences"][-1]["cite"]) == (LINE, POLICY)
 
 
 def test_a_general_question_is_declined_not_answered_from_outside_knowledge(index, cfg, tmp_path):
@@ -231,3 +231,9 @@ def test_the_audit_log_holds_question_passages_and_answer_and_verifies(index, cf
     assert d["question"] == "what is the API rate limit" and API in d["retrieved"] and d["answer"][0]["cite"]
     assert e[1]["event"] == "question_not_in_documents"
     assert verify(audit.path).ok
+
+
+def test_a_question_about_the_policy_itself_still_gets_exactly_one_discount_line(index, cfg, tmp_path):
+    bot, _ = make(index, cfg, tmp_path)
+    r = bot.ask("Q1", "discount")
+    assert r["status"] == "answered" and [s["text"] for s in r["sentences"]].count(LINE) == 1

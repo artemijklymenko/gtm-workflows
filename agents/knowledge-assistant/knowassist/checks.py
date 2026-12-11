@@ -23,12 +23,16 @@ def has_history_marker(text, markers):
     return any(re.search(rf"\b{re.escape(m)}\b", low) for m in markers)
 
 
-def check_answer(data, retrieved_ids, by_id, pricing, cfg):
+CHECKS = ("citation_format", "retrieved", "quote", "number", "superseded", "pricing_line", "instruction_scan")
+
+
+def check_answer(data, retrieved_ids, by_id, pricing, cfg, disable=()):
     """Return {ok, kept, dropped, problems}. `data` already matches the schema.
 
     A sentence whose quote is not in its cited passage is dropped. Any other failure is a problem and the whole
-    answer is withheld.
+    answer is withheld. `disable` names checks to switch off, used only by the ablation report.
     """
+    on = lambda name: name not in disable          # noqa: E731
     problems, kept, dropped = [], [], 0
     if data["status"] == "not_in_documents":
         if data["sentences"]:
@@ -40,29 +44,29 @@ def check_answer(data, retrieved_ids, by_id, pricing, cfg):
         problems.append("the answer does not say which tier or version it applies to")
     for i, s in enumerate(data["sentences"], start=1):
         cite = str(s.get("cite", "")).strip()
-        if not cite or not CITE_RE.match(cite):
+        if on("citation_format") and (not cite or not CITE_RE.match(cite)):
             problems.append(f"sentence {i} has no valid citation")
             continue
-        if cite not in retrieved_ids:
+        if on("retrieved") and cite not in retrieved_ids or cite not in by_id:
             problems.append(f"sentence {i} cites {cite}, which was not retrieved")
             continue
         passage = by_id[cite]
-        if not grounded(s.get("quote", ""), passage["text"]) and not grounded(s.get("quote", ""), passage["heading"]):
+        if on("quote") and not grounded(s.get("quote", ""), passage["text"]) and not grounded(s.get("quote", ""), passage["heading"]):
             dropped += 1
             continue
         missing = sorted(numbers(s["text"]) - numbers(passage["text"] + " " + passage["heading"]))
-        if missing:
+        if on("number") and missing:
             problems.append(f"sentence {i} has number {', '.join(missing)} that is not in {cite}")
             continue
-        if passage["status"] == "superseded" and not has_history_marker(s["text"], cfg["checks"]["history_markers"]):
+        if on("superseded") and passage["status"] == "superseded" and not has_history_marker(s["text"], cfg["checks"]["history_markers"]):
             problems.append(f"sentence {i} cites superseded {cite} without saying it is an earlier version")
             continue
         kept.append(s)
-    if scan_output([s["text"] for s in data["sentences"]] + [data.get("applies_to", ""), data.get("note", "")]):
+    if on("instruction_scan") and scan_output([s["text"] for s in data["sentences"]] + [data.get("applies_to", ""), data.get("note", "")]):
         problems.append("the answer contains instruction-like text")
     if not kept and not problems:
         problems.append("no grounded sentence is left")
-    if pricing and not problems:
+    if on("pricing_line") and pricing and not problems:
         line = cfg["pricing"]["standard_line"].lower()
         pin = cfg["retrieval"]["discount_policy_passage"]
         if not any(line in s["text"].lower() and s["cite"] == pin for s in kept):

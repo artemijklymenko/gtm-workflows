@@ -63,7 +63,7 @@ class Assistant:
         passages = [{**index.by_id[c["id"]], "how": c["how"]} for c in retrieved]
         terms = tokens(q["text"])
         payload = {"question": q["text"], "terms": terms, "weights": {t: index.idf(t) for t in terms}, "passages": passages,
-                   "pricing": pricing, "standard_line": cfg["pricing"]["standard_line"], "baseline": cfg["baseline"],
+                   "pricing": pricing, "standard_line": cfg["pricing"]["standard_line"], "policy_passage": cfg["retrieval"]["discount_policy_passage"], "baseline": cfg["baseline"],
                    "top_score": next((c["score"] for c in retrieved if c["how"] != "pinned"), 0.0)}
         result = self.client.run(step="answer", system=ans.system_prompt(), user=ans.build_user(q["text"], passages), schema=ans.ANSWER_SCHEMA,
                                  max_output_tokens=800, payload=payload)
@@ -80,12 +80,12 @@ class Assistant:
         if result.data["status"] == "not_in_documents":
             rec.update(status="not_in_documents", gap_kind=gap_kind(index, q["text"], cfg), reason="the passages do not support an answer")
         else:
-            rec.update(status="answered", sentences=[{"text": s["text"], "cite": s["cite"]} for s in verdict["kept"]])
+            rec.update(status="answered", sentences=[{"text": s["text"], "cite": s["cite"], "quote": s["quote"]} for s in verdict["kept"]])
         return self._log(rec)
 
     def _log(self, rec):
         self.audit.append("knowledge-assistant", f"question_{rec['status']}", rec["q_id"],
                           {"question": rec["question"], "flagged": rec["flagged"], "retrieved": [c["id"] for c in rec["retrieved"]],
-                           "status": rec["status"], "reason": rec["reason"], "answer": rec["sentences"], "applies_to": rec["applies_to"],
+                           "status": rec["status"], "reason": rec["reason"], "answer": [{"text": s["text"], "cite": s["cite"]} for s in rec["sentences"]], "applies_to": rec["applies_to"],
                            "problems": rec["problems"], "dropped": rec["dropped"]})
         return rec

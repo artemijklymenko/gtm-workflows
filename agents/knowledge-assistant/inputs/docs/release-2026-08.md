@@ -12,7 +12,7 @@ superseded_by: ''
 
 This note lists what was released in August 2026. Each entry has a date, the tiers it is on and a link to the guide.
 
-## 2026-08-11 Shift swap marketplace and a shorter notice period
+## 2026-08-11 Shift swap marketplace and shorter notice
 Capability: Shift swap marketplace
 Available on: Business, Enterprise (marketplace). The shorter notice applies to all tiers.
 Guide: guide-shift-swaps-v2

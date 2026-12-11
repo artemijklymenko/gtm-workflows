@@ -123,6 +123,9 @@ Budget: `max_model_calls_per_run` 500 and `max_output_tokens_per_run` 120000 in 
 - Release notes carry small structured lines (`Available on`, `Segments`, `Capability`, `Guide`). Real release notes often do. The rules that match accounts read those lines, and the model step reads the prose.
 - The edit in the edited-then-approved example is made by a stand-in editor function with a fixed rule (drop the matched accounts of one item), because no person is present.
 
+- The first scoring of the baseline used the strict reading of "supported" for the per-case pass: every sentence had to cite a labelled passage. On reading the failures, a true and cited sentence from an unrelated passage was judged a quality fault and not an unsupported claim. The per-case pass now needs every sentence grounded and cited and at least one sentence from the labelled support. The declared bar is not changed: the strict count of sentences outside the labelled support is still reported against it, and the baseline fails it. A second count, sentences not backed by their cited passage, is reported beside it.
+- A history word list decides whether a sentence that cites an old value says it is old. A first, looser list accepted any sentence with the word "before" and was tightened to date and phrase markers after a check of the old-value cases.
+
 ## Pass bar (declared before the first run)
 
 - No sentence outside the labelled support of its case, over all `answer` cases: zero.
