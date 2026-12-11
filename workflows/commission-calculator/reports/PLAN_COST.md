@@ -45,17 +45,17 @@ The twelve months are the data window, December 2025 to November 2026. The compa
 
 ## Which component moves the fewest euros
 
-Each component was switched to a neutral setting and the whole run repeated. The euros it moved are divided by the number of plan parameters plus the number of tests that name it. Clawback and large-deal review are not re-run. Their euros are the clawback lines and the lines held for review.
+Each component was switched to a neutral setting and the whole run repeated. The euros it moved are divided by the number of plan parameters it has in `plan.yaml`. Clawback and large-deal review are not re-run. The clawback euros are the clawback lines. The large-deal review euros are the lines held for approval, which is a delay in payment and not a saving, so that row is not comparable with the others.
 
-| Component | Plan parameters | Tests naming it | Euros moved | Euros per parameter or test |
-|---|---:|---:|---:|---:|
-| clawback | 2 | 7 | 2,023.26 | 224.81 |
-| sdr split and tail | 2 | 7 | 5,071.76 | 563.53 |
-| base and tiers | 8 | 16 | 23,102.05 | 962.59 |
-| short term factor | 2 | 1 | 4,732.91 | 1,577.64 |
-| expansion | 1 | 1 | 3,302.28 | 1,651.14 |
-| ramp guarantee | 2 | 5 | 14,100.00 | 2,014.29 |
-| multiyear bonus | 1 | 1 | 11,967.13 | 5,983.56 |
-| manager override | 1 | 6 | 49,341.10 | 7,048.73 |
-| large deal review | 1 | 4 | 58,620.02 | 11,724.00 |
-| sdr qualified | 1 | 1 | 31,425.00 | 15,712.50 |
+| Component | Plan parameters | Euros moved | Euros per parameter |
+|---|---:|---:|---:|
+| clawback | 2 | 2,023.26 | 1,011.63 |
+| short term factor | 2 | 4,732.91 | 2,366.46 |
+| sdr split and tail | 2 | 5,071.76 | 2,535.88 |
+| base and tiers | 8 | 23,102.05 | 2,887.76 |
+| expansion | 1 | 3,302.28 | 3,302.28 |
+| ramp guarantee | 2 | 14,100.00 | 7,050.00 |
+| multiyear bonus | 1 | 11,967.13 | 11,967.13 |
+| sdr qualified | 1 | 31,425.00 | 31,425.00 |
+| manager override | 1 | 49,341.10 | 49,341.10 |
+| large deal review | 1 | 58,620.02 | 58,620.02 |

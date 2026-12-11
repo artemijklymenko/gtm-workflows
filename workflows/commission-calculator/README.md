@@ -102,7 +102,7 @@ A normal run reads the closed months from their locks and recalculates only the 
 
 ## The step to cut
 
-The clawback. It moves 2,023.26 EUR across 6 lines, which is the least per rule and per test. It costs 2 plan parameters and 6 tests, or 252.91 EUR for each. Four of the six lines come from a customer churn in the shared data and two from a churn planted for this build. Most contracts in the data run 12 months and churned customers leave when the contract ends, which is after the 6-month window. A team with shorter terms would see more. [reports/PLAN_COST.md](reports/PLAN_COST.md) has the full table.
+The clawback. It moves 2,023.26 EUR across 6 lines, which is the least per plan rule. It has 2 plan parameters, or 1,011.63 EUR for each. The next lowest is the short-term factor at 2,366.46 EUR for each. In the full table the large-deal review row counts euros held for approval, a delay and not a saving. Four of the six lines come from a customer churn in the shared data and two from a churn planted for this build. Most contracts in the data run 12 months and churned customers leave when the contract ends, which is after the 6-month window. A team with shorter terms would see more. [reports/PLAN_COST.md](reports/PLAN_COST.md) has the full table.
 
 ## Limits
 

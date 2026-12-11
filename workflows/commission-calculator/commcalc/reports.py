@@ -83,7 +83,7 @@ def headline(res, cost_rows, actual_att, comps):
         "payroll_paid_eur": sum((dec(r["net_eur"]) for r in res.payroll), Decimal(0)),
         "reconciliation_months_agreeing": sum(1 for r in res.recon if r["status"] == "agrees"),
         "locked_months_differing_on_recompute": len(drift),
-        "step_to_cut": comps[0]["component"], "step_to_cut_euros": comps[0]["euros_moved"], "step_to_cut_rules": comps[0]["rules"], "step_to_cut_tests": comps[0]["tests"],
+        "step_to_cut": comps[0]["component"], "step_to_cut_euros": comps[0]["euros_moved"], "step_to_cut_rules": comps[0]["rules"],
         "lowest_cost_pct": min(Decimal(r["even_cost_pct"]) for r in cost_rows), "highest_cost_pct": max(Decimal(r["spread_cost_pct"]) for r in cost_rows),
     }
     return {k: str(v) for k, v in s.items()}
@@ -103,7 +103,7 @@ def write_reports(res, build):
     write_csv(rep_dir / "summary.csv", ["metric", "value"], [{"metric": k, "value": v} for k, v in s.items()])
     write_csv(rep_dir / "cost_curve.csv", list(cost_rows[0]), cost_rows)
     write_csv(rep_dir / "rep_summary.csv", list(reps[0]), reps)
-    write_csv(rep_dir / "component_value.csv", ["component", "rules", "tests", "euros_moved", "euros_per_rule_or_test"], comps)
+    write_csv(rep_dir / "component_value.csv", ["component", "rules", "euros_moved", "euros_per_parameter"], comps)
     write_csv(rep_dir / "payout_by_group.csv", ["group", "eur"], [{"group": k, "eur": str(v)} for k, v in sorted(groups.items())])
     ae = sorted((r for r in reps if r["attainment_pct"]), key=lambda r: dec(r["total_pay_eur"]))
     above = [r for r in ae if dec(r["attainment_pct"]) > 100]
@@ -144,10 +144,11 @@ def plan_cost_md(s, rows, comps, groups):
         out.append(f"| {GROUP_LABEL.get(g, g)} | {fmt(v)} |")
     out += ["", "![Payout by component](charts/payout_by_component.png)", "",
             "## Which component moves the fewest euros", "",
-            "Each component was switched to a neutral setting and the whole run repeated. The euros it moved are divided by the number of plan parameters plus the number of tests "
-            "that name it. Clawback and large-deal review are not re-run. Their euros are the clawback lines and the lines held for review.", "",
-            "| Component | Plan parameters | Tests naming it | Euros moved | Euros per parameter or test |", "|---|---:|---:|---:|---:|"]
+            "Each component was switched to a neutral setting and the whole run repeated. The euros it moved are divided by the number of plan parameters it has in `plan.yaml`. "
+            "Clawback and large-deal review are not re-run. The clawback euros are the clawback lines. The large-deal review euros are the lines held for approval, "
+            "which is a delay in payment and not a saving, so that row is not comparable with the others.", "",
+            "| Component | Plan parameters | Euros moved | Euros per parameter |", "|---|---:|---:|---:|"]
     for c in comps:
-        out.append(f"| {c['component'].replace('_', ' ')} | {c['rules']} | {c['tests']} | {fmt(c['euros_moved'])} | {fmt(c['euros_per_rule_or_test'])} |")
+        out.append(f"| {c['component'].replace('_', ' ')} | {c['rules']} | {fmt(c['euros_moved'])} | {fmt(c['euros_per_parameter'])} |")
     out += [""]
     return "\n".join(out)

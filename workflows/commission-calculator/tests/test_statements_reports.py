@@ -64,8 +64,16 @@ def test_cost_curve_rows_and_actual_point(built):
     assert abs(att * 100 - D("110.9")) < D("0.1")
 
 
-def test_component_value_names_the_lowest_euros_per_rule_or_test(built):
+def test_component_value_names_the_lowest_euros_per_parameter(built):
     comps = plancost.components(built.cfg, totals_by_group(built.ledger.lines), D(0))
-    vals = [c["euros_per_rule_or_test"] for c in comps]
+    vals = [c["euros_per_parameter"] for c in comps]
     assert vals == sorted(vals)
     assert {c["component"] for c in comps} == set(built.cfg["rule_components"])
+
+
+def test_the_step_to_cut_does_not_depend_on_test_names(built):
+    import csv
+    from commcalc.common import BUILD
+    head = next(csv.reader(open(BUILD / "reports" / "component_value.csv")))
+    assert head == ["component", "rules", "euros_moved", "euros_per_parameter"]
+    assert "component_test_keywords" not in (BUILD / "config.yaml").read_text()

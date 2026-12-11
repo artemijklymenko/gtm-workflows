@@ -26,6 +26,5 @@ locked_months_differing_on_recompute,0
 step_to_cut,clawback
 step_to_cut_euros,2023.26
 step_to_cut_rules,2
-step_to_cut_tests,7
 lowest_cost_pct,6.93
 highest_cost_pct,9.60

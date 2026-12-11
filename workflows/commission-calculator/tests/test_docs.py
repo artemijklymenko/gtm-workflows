@@ -103,9 +103,9 @@ def test_step_to_cut_matches_the_component_table():
     low = rows[0]
     sec = section("The step to cut")
     assert low["component"] == "clawback" and "clawback" in sec.lower()
-    assert fmt(low["euros_moved"]) in sec and fmt(low["euros_per_rule_or_test"]) in sec
-    assert f"{low['rules']} plan parameters and {low['tests']} tests" in sec
-    vals = [Decimal(r["euros_per_rule_or_test"]) for r in rows]
+    assert fmt(low["euros_moved"]) in sec and fmt(low["euros_per_parameter"]) in sec
+    assert f"{low['rules']} plan parameters" in sec
+    vals = [Decimal(r["euros_per_parameter"]) for r in rows]
     assert vals == sorted(vals)
     claw = [r for r in csv.DictReader(open(BUILD / "out" / "statement_lines.csv")) if r["kind"] == "clawback"]
     assert len(claw) == 6 and "6 lines" in sec

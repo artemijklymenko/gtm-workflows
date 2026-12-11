@@ -29,16 +29,3 @@ rule_components:
   sdr_split_and_tail: [sdr.credit_share, sdr.sourced_rate]
   manager_override: [manager.team_rate]
   clawback: [clawback.months, clawback.pct]
-
-# Words that tie a test name to a plan component. Used only by the "step to cut" measure, which counts the tests that name each component.
-component_test_keywords:
-  base_and_tiers: [tier, straddle, boundary, attainment, quota, weights]
-  expansion: [expansion]
-  multiyear_bonus: [multi_year]
-  short_term_factor: [short_term, month_to_month]
-  large_deal_review: [large_deal, review, approval]
-  ramp_guarantee: [ramp, new_hire]
-  sdr_qualified: [qualified]
-  sdr_split_and_tail: [split, sdr]
-  manager_override: [manager]
-  clawback: [clawback, churn]

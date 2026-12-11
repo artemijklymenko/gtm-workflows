@@ -97,18 +97,6 @@ def _count_rules(cfg, name):
     return len(cfg["rule_components"][name])
 
 
-def count_tests(cfg, name):
-    """How many tests name this component, by the keywords in config.yaml."""
-    import re
-    words = cfg["component_test_keywords"][name]
-    n = 0
-    for p in sorted((cfg["_build"] / "tests").glob("test_*.py")):
-        for t in re.findall(r"^def (test_\w+)", p.read_text(encoding="utf-8"), flags=re.M):
-            if any(w in t for w in words):
-                n += 1
-    return n
-
-
 def components(cfg, actual_total, held_euros):
     """What each plan component moves in euros, measured by switching it to a neutral setting and re-running."""
     zero = Decimal(0)
@@ -146,7 +134,6 @@ def components(cfg, actual_total, held_euros):
     rows.append({"component": "large_deal_review", "euros_moved": held_euros})
     for r in rows:
         r["rules"] = _count_rules(cfg, r["component"])
-        r["tests"] = count_tests(cfg, r["component"])
-        r["euros_per_rule_or_test"] = (r["euros_moved"] / (r["rules"] + r["tests"])).quantize(Decimal("0.01"))
+        r["euros_per_parameter"] = (r["euros_moved"] / r["rules"]).quantize(Decimal("0.01"))
         r["euros_moved"] = r["euros_moved"].quantize(Decimal("0.01"))
-    return sorted(rows, key=lambda r: (r["euros_per_rule_or_test"], r["component"]))
+    return sorted(rows, key=lambda r: (r["euros_per_parameter"], r["component"]))
