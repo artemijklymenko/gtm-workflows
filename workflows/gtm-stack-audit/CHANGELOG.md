@@ -8,3 +8,5 @@
 - 2026-12-11 Renewal calendar: notice deadline, act-by date, four statuses, saving date that moves to the next renewal after a missed notice.
 - 2026-12-11 Seat right-sizing at renewal with headroom, seat floor and uplift, and the in-year share of a saving.
 - 2026-12-11 Capability overlap: weighted cover in both directions, plain-count comparator, retire rule, second implementation for checking.
+- 2026-12-11 Data-flow risks and the consolidation plan: quick, medium and large rungs, savings as ranges dated at renewal, effort and risk rules.
+- 2026-12-11 Tool request rubric and scorer with three generated requests.
