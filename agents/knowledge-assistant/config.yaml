@@ -10,6 +10,7 @@ index:
   title_weight: 2             # title and heading tokens are counted this many times
   superseded_multiplier: 0.7  # a superseded passage scores 70 percent of its BM25 score
   max_question_chars: 400
+  chat_prefixes: ["quick q:", "hey,", "customer asking:", "pls help:", "for a call today:", "short one,", "ping:"]   # leading chat filler, removed before retrieval
 
 retrieval:
   top_k: 5
@@ -27,7 +28,7 @@ baseline:
   min_top_score: 3.0          # minimum BM25 score of the best passage
   max_sentences: 3
   min_sentence_overlap: 1     # a sentence must hold at least this many question terms
-  off_topic_vocab_share: 0.34 # below this share of in-vocabulary terms a question is off topic, not a gap
+  off_topic_vocab_share: 0.5  # below this share of in-vocabulary terms a question is off topic, not a gap
 
 checks:
   history_markers: [previously, formerly, before, until, replaced, superseded, earlier, was raised, was cut, used to, no longer, old]
