@@ -171,3 +171,21 @@ def test_data_flow_risks_find_the_planted_ones(data, cfg):
 def test_a_tool_that_writes_to_the_crm_is_not_a_data_flow_risk(data, cfg):
     got = {r[0] for r in risk.data_flow_risks(data, cfg) if r[2] == "personal_data_not_in_crm"}
     assert "T05" not in got and "T02" not in got and "T22" not in got
+
+
+def test_migration_counts_active_in_both_cases_and_underused_quiet_and_admins_in_the_low_case_only():
+    seat = lambda u, cls, typ="standard": {"tool_id": "T9", "user_id": u, "class": cls, "seat_type": typ}
+    by = {"T9": [seat("a", "active"), seat("b", "underused"), seat("c", "quiet"), seat("d", "protected", "admin"), seat("e", "protected", "integration"),
+                 seat("f", "leaver"), seat("g", "active")], "K": [seat("g", "active")]}
+    high, low = plan.migration_sets("T9", "K", by)
+    assert high == ["a"]
+    assert low == ["a", "b", "c", "d"]
+
+
+def test_a_flagged_pair_never_retires_a_protected_or_leave_alone_tool(data, cfg, built):
+    protected = {t for t, v in data.tools.items() if v["category"] in cfg["plan"]["protected_categories"]}
+    pairs = [dict(p, flag_weighted=True, retire_weighted=sorted(protected)[0], keep_weighted=p["tool_b"] if p["tool_a"] in protected else p["tool_a"])
+             for p in built["pairs"] if (p["tool_a"] in protected or p["tool_b"] in protected)]
+    items, notes = plan.build_plan(data, cfg, built["tc"], built["sr"], pairs, built["cal"], built["rs"])
+    assert not any(i["kind"] == "retire" and i["tool_id"] in protected for i in items)
+    assert any(n[0] in protected and n[1] == "leave_alone" for n in notes)

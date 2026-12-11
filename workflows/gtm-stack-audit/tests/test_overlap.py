@@ -112,3 +112,11 @@ def test_the_weights_move_the_score():
     only_a = {"a": (2, 1.0)}
     assert overlap.weighted_cover(heavy_a, only_a) > overlap.weighted_cover(heavy_b, only_a)
     assert overlap.plain_cover(heavy_a, only_a) == overlap.plain_cover(heavy_b, only_a) == 0.5
+
+
+def test_a_protected_tool_is_never_the_one_to_retire_even_when_fully_covered():
+    # a is fully covered by b and would be retired, but it is protected
+    r, k, how = overlap.pick_retire("a", "b", 1.0, 0.2, {"a": 1, "b": 9}, {}, {"a"}, 0.7)
+    assert r is None and how == "none can go"
+    r, k, _ = overlap.pick_retire("a", "b", 1.0, 1.0, {"a": 1, "b": 9}, {}, {"a"}, 0.7)
+    assert (r, k) == ("b", "a")
