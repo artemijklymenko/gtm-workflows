@@ -58,6 +58,9 @@ early_warning:
   breach_lookback: 3
   lead_days_min: 30             # a flag counts as early if it came this long before the churn or downgrade date
 
+seed_check:
+  seeds: [11, 22, 33, 44]    # other draws of the generator, used only for the seed check
+
 report:
   top_late_payers: 8
   method: auto                  # auto = the method with the lowest 4-week error in the backtest

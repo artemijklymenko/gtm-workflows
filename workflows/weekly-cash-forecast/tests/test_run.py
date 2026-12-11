@@ -46,7 +46,7 @@ def test_every_output_is_written(built):
 def test_run_twice_gives_identical_files(built, tmp_path):
     b, _ = built
     b2 = fresh_build(tmp_path)
-    run_module.main(b2, quiet=True, write_charts=False)
+    run_module.main(b2, quiet=True, write_charts=False, seed_check=False)
     for o in OUTPUTS + ["inputs/invoices.csv", "inputs/payments.csv", "answer/payer_profiles.csv"]:
         assert (b / o).read_bytes() == (b2 / o).read_bytes(), o
 
@@ -150,7 +150,7 @@ def test_main_prints_a_message_and_returns_none_not_a_traceback(tmp_path, monkey
     monkeypatch.setitem(run_module.gen.__dict__, "_real", run_module.gen.generate)
     monkeypatch.setattr(run_module.gen, "generate", gen_then_break)
     b = fresh_build(tmp_path)
-    assert run_module.main(b, quiet=True, write_charts=False) is None
+    assert run_module.main(b, quiet=True, write_charts=False, seed_check=False) is None
     assert "invoices.csv" in capsys.readouterr().err
 
 

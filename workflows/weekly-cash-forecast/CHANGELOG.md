@@ -11,3 +11,4 @@
 - 2026-12-11 Cash report, backtest report, three charts and the run command, with an option to report any earlier Monday.
 - 2026-12-11 README, build metadata and documentation tests.
 - 2026-12-11 Review: invoices above the whole contract value are quarantined.
+- 2026-12-11 Review: seed check rebuilds the ledger with four other seeds and tabulates the winners and early-warning counts.
