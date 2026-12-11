@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from routing import backtest
+from routing.common import REPO_ROOT
 
 HERE = Path(__file__).resolve().parent.parent
 
@@ -59,8 +60,8 @@ def _hashes(root=HERE):
 def test_run_py_regenerates_every_text_file_identically(tmp_path):
     """run.py runs on a copy of the build and the shared data in a temporary folder, so the tracked charts are not rewritten."""
     ignore = shutil.ignore_patterns("__pycache__", ".pytest_cache")
-    shutil.copytree(HERE.parent / "data", tmp_path / "data", ignore=ignore)
-    copy = tmp_path / HERE.name
+    shutil.copytree(REPO_ROOT / "data", tmp_path / "data", ignore=ignore)
+    copy = tmp_path / HERE.relative_to(REPO_ROOT)
     shutil.copytree(HERE, copy, ignore=ignore)
     subprocess.run([sys.executable, str(copy / "run.py")], check=True, capture_output=True)
     assert _hashes(HERE) == _hashes(copy)

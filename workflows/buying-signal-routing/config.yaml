@@ -2,8 +2,8 @@
 # Items marked ASSUMPTION are design-time choices, not learned from data. None was tuned on the backtest.
 
 data_dir: data/out                          # shared tables, relative to the repo root
-inputs_dir: buying-signal-routing/inputs    # files the pipeline reads
-out_dir: buying-signal-routing/out
+inputs_dir: workflows/buying-signal-routing/inputs    # files the pipeline reads
+out_dir: workflows/buying-signal-routing/out
 window: {start: 2025-12-01, end: 2026-11-30}
 
 # Which feed may carry which signal type. A row outside this map is rejected at intake.

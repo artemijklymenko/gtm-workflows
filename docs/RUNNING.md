@@ -59,8 +59,8 @@ python -m pytest workflows/deal-to-invoice -q
 python workflows/deal-to-invoice/run.py
 
 # buying signal routing (the tests take about 100 to 205 s, run.py about 38 to 58 s)
-python -m pytest buying-signal-routing -q
-python buying-signal-routing/run.py
+python -m pytest workflows/buying-signal-routing -q
+python workflows/buying-signal-routing/run.py
 ```
 
 Text and CSV outputs are identical on every run. PNG charts can differ byte for byte between machines, and the CI check ignores PNG files for that reason. After a full run, `git status` can therefore list changed PNG files. Restore them with `git checkout -- '*.png'`. Each build has its own `requirements.txt`. The GitHub Actions workflow runs one job per build on Python 3.12.
@@ -89,7 +89,7 @@ Behaviours were planted in the data on purpose and are listed in `data/PLANTED_P
 
 - For the reasoning behind a build, read its `DESIGN.md`. For what went wrong, read the "What breaks" section and the `CHANGELOG.md`.
 - For a negative result written up in full, read `agents/ai-account-scoring/VALIDATION.md`.
-- For a build tested by breaking its own integration on purpose, read `workflows/deal-to-invoice/README.md`. For a backtest that recovers what was planted and little else, read `buying-signal-routing/README.md`.
+- For a build tested by breaking its own integration on purpose, read `workflows/deal-to-invoice/README.md`. For a backtest that recovers what was planted and little else, read `workflows/buying-signal-routing/README.md`.
 - For the data and what was hidden in it, read `data/README.md` and `data/PLANTED_PATTERNS.md`.
 
 ### What the repo does not show

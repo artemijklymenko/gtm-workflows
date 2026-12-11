@@ -367,7 +367,7 @@ def experiments_md(R, answer_dir, gcfg):
     bm = experiment_metrics(base, T)
     bw = R["backtest"]["alerts"]["all"]
     out = ["# Experiments: one rule changed at a time", "", SYNTH, "",
-           "Rebuilt by `python buying-signal-routing/run.py`.", "",
+           "Rebuilt by `python workflows/buying-signal-routing/run.py`.", "",
            "Each experiment changes one switch in a copy of the config, runs the pipeline again on the same signals, and compares with the unchanged baseline. Each hypothesis, with the ranges that would make it hold, was written and committed before the experiment was run (`CHANGELOG.md` entry 26, `routing/experiments.py`). Every result is in-sample, on synthetic data. Neither change is applied to `config.yaml`. Both are for the owner to decide. The planted-signal counts need the answer file, so this page is written by the validation step.", "",
            "A measure counts as worse when volume, digest items, repeat alerts or wrong-account alerts rise, or when fewer planted signals reach an alert or fewer alerts open a deal. The volume measures assume that fewer alerts are better, which this data cannot say. A hit rate that rises because the removed alerts were the noise type is circular.", ""]
     rows_by = [("Alerts", bv["alerts"], lambda e: e["volume"]["alerts"]),
@@ -472,7 +472,7 @@ def build(R, answer_dir, gcfg):
             pass
     out = ["# Validation against the answer file", "", SYNTH, "",
            "The answer file is `answer/signals_truth.csv`, written by the generator. The pipeline never reads it: a test fails if any pipeline code opens it. This page compares the two, with exact counts. "
-           "Rebuilt by `python buying-signal-routing/run.py`.", "",
+           "Rebuilt by `python workflows/buying-signal-routing/run.py`.", "",
            "The suppression truth is computed by the generator with plain scans over the shared tables, written separately from the pipeline's rules, but from the same definitions. So the suppression check finds implementation errors, not wrong definitions.", ""]
     # 1 intake
     rows, unplanted = intake_section(dec, T)

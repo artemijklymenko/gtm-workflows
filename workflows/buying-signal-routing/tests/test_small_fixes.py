@@ -5,6 +5,7 @@ from datetime import date
 import pytest
 
 from routing import backtest, monitor, reports, volume, whatif
+from routing.common import REPO_ROOT
 from routing.pipeline import run_pipeline
 
 
@@ -161,5 +162,5 @@ def test_the_readme_describes_the_reviewer_as_the_root_readme_does():
     root = Path(__file__).resolve().parent.parent
     text = (root / "README.md").read_text(encoding="utf-8")
     assert "A separate reviewer that had not seen the build being made" in text
-    assert "A separate reviewer that had not seen the build being made" in (root.parent / "README.md").read_text(encoding="utf-8")
+    assert "A separate reviewer that had not seen the build being made" in (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "independent review of the finished build" not in text

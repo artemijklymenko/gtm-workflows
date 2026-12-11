@@ -4,7 +4,17 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-REPO_ROOT = HERE.parent
+
+
+def find_repo_root():
+    """Walk up from this file to the folder that holds data/out/accounts.csv."""
+    for folder in Path(__file__).resolve().parents:
+        if (folder / "data" / "out" / "accounts.csv").is_file():
+            return folder
+    raise FileNotFoundError("repo root not found: no parent folder holds data/out/accounts.csv")
+
+
+REPO_ROOT = find_repo_root()
 TS_FORMAT = "%Y-%m-%dT%H:%M:%S"
 
 

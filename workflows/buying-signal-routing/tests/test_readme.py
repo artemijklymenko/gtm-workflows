@@ -17,10 +17,10 @@ def test_the_readme_has_its_sections_and_the_limits_on_the_first_screen():
     assert "cannot be proven from the git history" in first30 and "3 to 40 days" in first30
     limits = text.split("## Limits\n")[1].split("\n## ")[0]
     bullets = [l for l in limits.split("\n") if l.startswith("- ")]
-    assert 3 <= len(bullets) <= 5 and bullets[-1] == "- Terms are explained in the [glossary](../docs/GLOSSARY.md)."
+    assert 3 <= len(bullets) <= 5 and bullets[-1] == "- Terms are explained in the [glossary](../../docs/GLOSSARY.md)."
     assert text.index("## What this does for a revenue team") < text.index("## Limits") < text.index("## The workflow on one page") < text.index("```mermaid") < text.index("## What it found") < text.index("## What breaks, and how it was found")
     opener = text.split("## What this does for a revenue team")[1].split("\n## ")[0]
-    assert not re.search(r"\d", opener.replace("`../company/`", "").replace("B2B", ""))
+    assert not re.search(r"\d", opener.replace("`../../company/`", "").replace("B2B", ""))
     found = text.split("## What it found\n")[1].split("\n## ")[0]
     assert len([l for l in found.split("\n") if l.startswith("- ")]) <= 6
     assert "## The one step to cut" in text and (HERE / "FINDINGS.md").exists() and "FINDINGS.md" in text

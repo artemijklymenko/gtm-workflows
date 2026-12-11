@@ -35,7 +35,7 @@ def reasons(d):
 def pipeline_report(R):
     cfg, res, ctx = R["cfg"], R["result"], R["ctx"]
     st = res["stages"]
-    out = ["# Pipeline report", "", SYNTH, "", "Rebuilt by `python buying-signal-routing/run.py`.", "",
+    out = ["# Pipeline report", "", SYNTH, "", "Rebuilt by `python workflows/buying-signal-routing/run.py`.", "",
            "## What each stage removed", "",
            f"{num(st['total_in'])} signal rows came in. Every row ends in exactly one place, with a reason code.", ""]
     labels = {"intake": "Intake and validation (reject file)", "matching": "Entity matching (queue or unmatched file)", "dedupe": "Dedupe across sources",
@@ -145,7 +145,7 @@ HEAD = ["Group", "Alerted account-days", "Opened a deal", "Rate", "95% interval"
 def backtest_report(R):
     cfg, bt = R["cfg"], R["backtest"]
     b = cfg["backtest"]
-    out = ["# Backtest", "", SYNTH, "", "Rebuilt by `python buying-signal-routing/run.py`.", "",
+    out = ["# Backtest", "", SYNTH, "", "Rebuilt by `python workflows/buying-signal-routing/run.py`.", "",
            "## What was measured", "",
            f"The pipeline runs over the year in arrival order and may use only what was known at each arrival. This was checked by a mutation test (see `VALIDATION.md`). The evaluation then looks forward from each decision: did the account open a new-business deal (not an expansion deal) in the {b['outcome_window_days']} days after the arrival date?", "",
            f"Alerts arriving after {bt['last_date'].isoformat()} are left out, because the data ends on {cfg['window']['end'].isoformat()} and their window would be cut off. {num(bt['alerts_in_window'])} of {num(bt['alerts_total'])} alerts are in the evaluation.", "",
@@ -222,7 +222,7 @@ def volume_report(R):
     cfg, t = R["cfg"], R["volume"]
     cap = t["cap"]
     cur = next(r for r in R["cap_rows"] if r["cap"] == cap)
-    out = ["# Volume", "", SYNTH, "", "Rebuilt by `python buying-signal-routing/run.py`.", "",
+    out = ["# Volume", "", SYNTH, "", "Rebuilt by `python workflows/buying-signal-routing/run.py`.", "",
            "## Alerts per rep per day, before and after each stage", "",
            f"A day is a calendar day. {t['reps']} account executives and {t['days']} days make {num(t['rep_days'])} rep-days. Zeros are counted. Before routing, an item belongs to the account owner on record. After the cap, it belongs to the rep who received it. The cap is {cap} individual alerts per rep per day, an assumption.", "",
            table(["Stage", "Items", "Mean per rep-day", "95th percentile", "Maximum", f"Rep-days above {cap}", "Rep-days with at least 1"],

@@ -1,4 +1,4 @@
-"""One command: python buying-signal-routing/run.py
+"""One command: python workflows/buying-signal-routing/run.py
 
 Generates the signals (fixed seed), runs the pipeline, writes the CRM-shaped files in out/, the reports (and the experiments page) and charts in
 reports/, and VALIDATION.md. Text outputs are identical on every run. PNG bytes can differ between matplotlib versions.

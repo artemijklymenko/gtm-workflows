@@ -4,7 +4,7 @@
 
 Sales reps get more buying signals than they can read: a new hire at a target account, a job advert, a website visit. This build decides which signals deserve a person's attention. For each one it writes an alert to the account owner, or a reason for dropping it, and it writes a CRM update. Alerts and CRM updates are written to files that stand in for the CRM, and RevOps can see why every signal was kept or dropped.
 
-The filtering rules are called suppression: the account is already a customer, already has an open deal, is on a do-not-contact list, or was alerted recently. A scoring step then decides which of the rest alert. The company is Nethbrook, a fictional B2B SaaS business (see `../company/`).
+The filtering rules are called suppression: the account is already a customer, already has an open deal, is on a do-not-contact list, or was alerted recently. A scoring step then decides which of the rest alert. The company is Nethbrook, a fictional B2B SaaS business (see `../../company/`).
 
 ## Limits
 
@@ -12,7 +12,7 @@ The filtering rules are called suppression: the account is already a customer, a
 - **No real rep saw an alert.** Rep responses are simulated and marked `simulated` in every output file that carries one. They support no conclusion about rep behaviour.
 - **Nothing is connected.** No CRM, chat tool, email or AI model is called. The alert text is a template and the CRM output is a set of CSV files.
 - The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
-- Terms are explained in the [glossary](../docs/GLOSSARY.md).
+- Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -169,7 +169,7 @@ None of these is confirmed. The current values are in `config.yaml`.
 
 ## How it is tested
 
-- The full suite: `python -m pytest buying-signal-routing -q` (100 to 205 seconds on a shared machine).
+- The full suite: `python -m pytest workflows/buying-signal-routing -q` (100 to 205 seconds on a shared machine).
 - Hand-made fixtures with answers worked out by hand: reject reasons, matching cases, dedupe window edges, each suppression edge, score arithmetic, stacking, routing and cap, digest dates, backtest counts, monitor rules.
 - Generator: deterministic, leaves the shared tables byte-identical, plants what it says, and the signal file has no answer columns.
 - No look-ahead: the mutation test and three leaky variants that must fail.
@@ -181,9 +181,9 @@ None of these is confirmed. The current values are in `config.yaml`.
 ## Run it
 
 ```
-pip install -r buying-signal-routing/requirements.txt
-python buying-signal-routing/run.py                 # 38 to 58 seconds on a shared machine; rewrites out/, reports/ and VALIDATION.md
-python -m pytest buying-signal-routing -q
+pip install -r workflows/buying-signal-routing/requirements.txt
+python workflows/buying-signal-routing/run.py                 # 38 to 58 seconds on a shared machine; rewrites out/, reports/ and VALIDATION.md
+python -m pytest workflows/buying-signal-routing -q
 python -m pytest data/tests -q                       # the shared data is untouched
 ```
 
