@@ -67,6 +67,7 @@ def validate(cfg):
     _need(cfg["quota"]["over_assignment"] >= 0, "quota.over_assignment must not be negative.")
     _need(0 < cfg["quota"]["band"] < 1, "quota.band must be between 0 and 1.")
     _need(cfg["baseline"]["maturity_days"] > 0, "baseline.maturity_days must be above 0.")
+    _need(cfg["baseline"].get("max_deal_amount", 0) > 0, "baseline.max_deal_amount must be above 0.")
     return cfg
 
 

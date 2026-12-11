@@ -11,6 +11,7 @@ baseline:
   shrinkage_k: 15                # pseudo closed deals at the company rate blended into each segment win rate
   thin_rep_cell_deals: 12        # a rep or cell figure on fewer closed deals is labelled thin
   thin_segment_won_deals: 15     # segment productivity on fewer won deals is blended toward the company figure
+  max_deal_amount: 5000000       # a deal above this is treated as a data error and quarantined (largest real row: 381000)
   thin_segment_blend: 5          # pseudo won deals at the company productivity
 
 target:

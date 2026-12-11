@@ -3,6 +3,8 @@ import datetime as dt
 import random
 import statistics
 
+from .config import PlanError
+
 SEG_ORDER = ["LOG_MM", "LOG_ENT", "FS_SMB", "FS_MM", "RET_MM", "HC_MM"]
 
 
@@ -41,7 +43,10 @@ def build(data, cfg):
     nb_closed = [d for d in mat_closed if d["source"] in nb_src]
     ex_closed = [d for d in mat_closed if d["source"] == b["expansion_source"]]
     nb_w = sum(1 for d in nb_closed if d["outcome"] == "won")
-    co_rate = nb_w / len(nb_closed) if nb_closed else 0.0
+    if not nb_closed:
+        raise PlanError("No closed new-business deal created before %s remains, so no win rate can be measured. "
+                        "Check the source, outcome and created date columns of deals.csv." % cutoff.isoformat())
+    co_rate = nb_w / len(nb_closed)
     ex_w = sum(1 for d in ex_closed if d["outcome"] == "won")
     ex_rate = ex_w / len(ex_closed) if ex_closed else 0.0
     nb_won_all = [d for d in won if d["source"] in nb_src]

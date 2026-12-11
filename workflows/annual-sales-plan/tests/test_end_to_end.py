@@ -145,3 +145,73 @@ def test_empty_deals_after_validation_is_a_clear_error(tmp_path, cfg, capsys):
     edit(p, "deals.csv", lambda rows: [dict(r, amount_eur="-1") for r in rows])
     assert run.main(data_dir=p, write=False) == 2
     assert "No usable deal rows" in capsys.readouterr().out
+
+
+def _run_bad(tmp_path, capsys, name, fn):
+    from helpers import edit
+    p = copy_data(tmp_path / "d")
+    edit(p, name, fn)
+    rc = run.main(data_dir=p, write=False)
+    return rc, capsys.readouterr().out
+
+
+def test_no_won_deals_is_a_clear_error(tmp_path, capsys):
+    rc, out = _run_bad(tmp_path, capsys, "deals.csv", lambda rows: [dict(r, outcome="lost") for r in rows])
+    assert rc == 2 and "no baseline" in out
+
+
+def test_all_deals_open_is_a_clear_error(tmp_path, capsys):
+    def f(rows):
+        return [dict(r, outcome="open", close_date="") for r in rows]
+    rc, out = _run_bad(tmp_path, capsys, "deals.csv", f)
+    assert rc == 2 and "Plan not built" in out
+
+
+def test_a_missing_segment_does_not_crash(tmp_path, capsys):
+    rc, out = _run_bad(tmp_path, capsys, "deals.csv", lambda rows: [r for r in rows if r["segment_id"] != "LOG_ENT"])
+    assert rc in (0, 1) and "Traceback" not in out
+
+
+def test_ae_without_last_year_quota_does_not_crash(tmp_path, capsys):
+    def f(rows):
+        rows[3]["annual_quota_eur"] = ""
+    rc, out = _run_bad(tmp_path, capsys, "reps.csv", f)
+    assert rc == 0 and "checks passed" in out
+
+
+def test_unusable_ae_row_stops_the_plan(tmp_path, capsys):
+    def f(rows):
+        rows[9]["start_date"] = "garbage"
+    rc, out = _run_bad(tmp_path, capsys, "reps.csv", f)
+    assert rc == 2 and "Account Executive" in out and "R10" in out
+
+
+def test_absurd_won_amount_is_quarantined(tmp_path, cfg):
+    from helpers import edit
+    from salesplan import dataio
+    p = copy_data(tmp_path / "d")
+
+    def f(rows):
+        next(r for r in rows if r["outcome"] == "won")["amount_eur"] = "1e12"
+    edit(p, "deals.csv", f)
+    q = dataio.load(p, cfg)["quarantine"]
+    assert len(q) == 1 and "ceiling" in q[0]["reason"]
+
+
+def test_run_reports_the_quarantine_count(tmp_path, capsys):
+    def f(rows):
+        rows[0]["amount_eur"] = "x"
+    rc, out = _run_bad(tmp_path, capsys, "deals.csv", f)
+    assert rc == 0 and "rows quarantined: 1 (see out/quarantine.csv)" in out
+
+
+def test_readme_builds_when_no_account_moves(cfg, res):
+    from salesplan import readme
+    import copy
+    r = dict(res)
+    t = dict(res["territory"])
+    t["moves"] = []
+    r["territory"] = t
+    files = {k: "" for k in ("out/account_potential.csv", "out/territory_moves.csv", "out/hiring_plan.csv", "out/quota_sheet.csv")}
+    text = readme.readme_md(r, files)
+    assert "No account moves in this run" in text

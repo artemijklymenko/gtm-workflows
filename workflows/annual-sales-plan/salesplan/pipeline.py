@@ -18,6 +18,9 @@ def run(cfg, data_dir=None):
     """Build the plan from cfg and the shared data. Pure: no files are written here."""
     data_dir = data_dir or os.path.join(K.find_root(), "data", "out")
     data = dataio.load(data_dir, cfg)
+    if not B.booked(data, cfg):
+        raise K.PlanError("No won deal closed inside the window remains after validation, so there is no baseline to plan from. "
+                          "Check the outcome and close date columns of deals.csv.")
     base = B.build(data, cfg)
     season = B.seasonality(data, cfg)
     existing = C.existing_slots(data, cfg)

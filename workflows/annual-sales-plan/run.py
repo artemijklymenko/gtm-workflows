@@ -46,6 +46,8 @@ def main(data_dir=None, config_path=None, write=True):
     for r in failed:
         print("CHECK FAILED: %s (%s)" % (r["check"], r["detail"]))
     f = report.facts(res)
+    nq = len(res["data"]["quarantine"])
+    print("rows quarantined: %d%s" % (nq, " (see out/quarantine.csv)" if nq else ""))
     print("baseline bookings EUR %d | target EUR %d | capacity with hires EUR %d | shortfall EUR %d"
           % (round(f["baseline"]), f["target"], round(f["cap_hires"]), round(f["shortfall"])))
     print("hires planned %d (gap alone calls for %d) | moves %d of %d accounts | quota total EUR %d"

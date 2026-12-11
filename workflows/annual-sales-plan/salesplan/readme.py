@@ -6,8 +6,14 @@ def _line(text, header=False):
     return text
 
 
+def jun_share(f):
+    return pct(f["jun"] / f["jan"]) if f["jan"] else "n/a"
+
+
 def worked_example(res, files):
     """Pick one account that moves and follow it to the hiring plan and quota sheet. Lines are copied from the CSV text."""
+    if not res["territory"]["moves"]:
+        return None
     mv = res["territory"]["moves"][0]
     pot = files["out/account_potential.csv"].splitlines()
     moves = files["out/territory_moves.csv"].splitlines()
@@ -26,7 +32,7 @@ def readme_md(res, files):
     cfg, base, tgt, t, q = res["cfg"], res["base"], res["target"], res["territory"], res["quotas"]
     f = facts(res)
     ex = worked_example(res, files)
-    mv = ex["mv"]
+    mv = ex["mv"] if ex else None
     y = cfg["plan_year"]
     ae = [r for r in f["sheet"] if r["role"] == "Account Executive"]
     clamped = sum(1 for r in ae if "clamped" in r["note"])
@@ -67,36 +73,40 @@ def readme_md(res, files):
     a("")
     a("## See it run")
     a("")
-    a("One account, followed through. Account %s (%s) is held by %s, who holds %s of a fair share of potential. Its potential is scored from the segment win rate, its field workers and the price per seat."
-      % (mv["account_id"], base["segments"][mv["segment"]]["name"], name(mv["from"]), pct(mv["from_pct_of_fair"])))
-    a("")
-    a("```csv")
-    a(ex["pot_header"])
-    a(ex["pot"])
-    a("```")
-    a("")
-    a("The rebalance moves it, with the reason written next to the move. No open Proposal or Negotiation deal sits on it and no recent close ties it to its owner.")
-    a("")
-    a("```csv")
-    a(ex["mv_header"])
-    a(ex["mv_line"])
-    a("```")
-    a("")
-    if ex["hp_line"]:
-        a("%s is a planned hire. The hiring plan gives the planned start and the latest start month that still closes the segment gap. A June start is worth %s of a January start in the first year, because of the ramp." % (mv["to"], pct(f["jun"] / f["jan"])))
+    if ex is None:
+        a("No account moves in this run, so there is no single move to follow. The territory rebalance found nothing that passes the rules.")
+        a("")
+    else:
+        a("One account, followed through. Account %s (%s) is held by %s, who holds %s of a fair share of potential. Its potential is scored from the segment win rate, its field workers and the price per seat."
+          % (mv["account_id"], base["segments"][mv["segment"]]["name"], name(mv["from"]), pct(mv["from_pct_of_fair"])))
         a("")
         a("```csv")
-        a(ex["hp_header"])
-        a(ex["hp_line"])
+        a(ex["pot_header"])
+        a(ex["pot"])
         a("```")
         a("")
-    a("The receiving slot's quota follows from the potential it now holds, ramped for the part of the year it is productive.")
-    a("")
-    a("```csv")
-    a(ex["qs_header"])
-    a(ex["q_line"])
-    a("```")
-    a("")
+        a("The rebalance moves it, with the reason written next to the move. No open Proposal or Negotiation deal sits on it and no recent close ties it to its owner.")
+        a("")
+        a("```csv")
+        a(ex["mv_header"])
+        a(ex["mv_line"])
+        a("```")
+        a("")
+        if ex["hp_line"]:
+            a("%s is a planned hire. The hiring plan gives the planned start and the latest start month that still closes the segment gap. A June start is worth %s of a January start in the first year, because of the ramp." % (mv["to"], jun_share(f)))
+            a("")
+            a("```csv")
+            a(ex["hp_header"])
+            a(ex["hp_line"])
+            a("```")
+            a("")
+        a("The receiving slot's quota follows from the potential it now holds, ramped for the part of the year it is productive.")
+        a("")
+        a("```csv")
+        a(ex["qs_header"])
+        a(ex["q_line"])
+        a("```")
+        a("")
     a("## Results on the test data")
     a("")
     a("The data is synthetic and the company is invented, so these are results on made-up numbers.")
@@ -105,7 +115,7 @@ def readme_md(res, files):
     a("- The current %d AEs have capacity for %s after attrition, %s short. Two planned hires bring it to %s, still **%s short**, %s of target." % (
         len(res["data"]["aes"]), eur(f["cap_no_hires"]), eur(f["target"] - f["cap_no_hires"]), eur(f["cap_hires"]), eur(f["shortfall"]), pct(f["shortfall_pct"], 1)))
     a("- The gap alone calls for %d hires. Account potential supports %d. The rest of the gap sits in Field Services and Retail, and the plan says so." % (f["gap_hires"], f["n_hires"]))
-    a("- A hire in %s starting in June adds %s in the year, %s of what a January start adds." % (base["segments"][f["curve_segment"]]["name"], eur(f["jun"]), pct(f["jun"] / f["jan"])))
+    a("- A hire in %s starting in June adds %s in the year, %s of what a January start adds." % (base["segments"][f["curve_segment"]]["name"], eur(f["jun"]), jun_share(f)))
     a("- Territories: the biggest book held %.1f times the potential of the smallest. After %d moves of %d accounts it is %.1f times, and the Gini figure falls from %.2f to %.2f." % (
         f["ratio_before"], f["moves"], f["accounts"], f["ratio_after"], f["gini_before"], f["gini_after"]))
     a("- Quotas sum to %s, target plus %s. %d of %d current AEs sit at the edge of the band around last year's quota." % (eur(f["quota_total"]), pct(cfg["quota"]["over_assignment"]), clamped, len(ae)))

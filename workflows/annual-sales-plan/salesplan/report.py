@@ -85,7 +85,7 @@ def memo_md(res):
     a("")
     a("Timing matters more than count. With the ramp of %s, a hire in %s who starts in January adds %s in the year and one who starts in June adds %s, %s of the January figure."
       % (", ".join(pct(x) for x in cfg["capacity"]["ramp"]), base["segments"][f["curve_segment"]]["name"], eur(f["jan"]),
-         eur(f["jun"]), pct(f["jun"] / f["jan"])))
+         eur(f["jun"]), pct(f["jun"] / f["jan"]) if f["jan"] else "n/a"))
     a("")
     a("## Territories")
     a("")
@@ -117,9 +117,9 @@ def memo_md(res):
     a("")
     ae = [r for r in f["sheet"] if r["role"] == "Account Executive"]
     clamped = [r for r in ae if "clamped" in r["note"]]
-    ly_total = sum(r["last_year_quota"] for r in ae)
+    ly_total = sum(r["last_year_quota"] or 0 for r in ae)
     a("%d of the %d current AEs sit at the edge of the band. The reason is the total: quotas add up to %s, which is %s above the %s that last year's quotas summed to, so the band binds before the potential shares can show. The column `unclamped_quota_eur` in `out/quota_sheet.csv` shows each quota before the band."
-      % (len(clamped), len(ae), eur(f["quota_total"]), pct(f["quota_total"] / ly_total - 1), eur(ly_total)))
+      % (len(clamped), len(ae), eur(f["quota_total"]), pct(f["quota_total"] / ly_total - 1) if ly_total else "n/a", eur(ly_total)))
     below = [r for r in ae if r["quota"] < r["fy2026_bookings"]]
     if below:
         a("")

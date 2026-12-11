@@ -64,6 +64,7 @@ def load(data_dir, cfg):
 
     reps = []
     seen = set()
+    lost_aes = []
     for i, r in enumerate(raw["reps.csv"], start=2):
         try:
             if r["rep_id"] in seen:
@@ -80,6 +81,11 @@ def load(data_dir, cfg):
             seen.add(r["rep_id"])
         except ValueError as e:
             bad("reps.csv", i, r.get("rep_id", ""), str(e))
+            if r.get("role") == "Account Executive":
+                lost_aes.append("%s (row %d: %s)" % (r.get("rep_id", ""), i, e))
+    if lost_aes:
+        raise PlanError("reps.csv: an Account Executive row cannot be used, so the plan would leave that AE out: %s. "
+                        "Fix the row and run again." % "; ".join(lost_aes))
     aes = {r["rep_id"]: r for r in reps if r["role"] == "Account Executive"}
     if not aes:
         raise PlanError("reps.csv holds no usable Account Executive rows.")
@@ -134,6 +140,8 @@ def load(data_dir, cfg):
             amount = _num(r["amount_eur"])
             if amount <= 0:
                 raise ValueError("amount must be above 0")
+            if amount > cfg["baseline"]["max_deal_amount"]:
+                raise ValueError("amount above the ceiling of %d in config.yaml" % cfg["baseline"]["max_deal_amount"])
             seats = _num(r["seats"], 0)
             created = _d(r["created_date"])
             closed = _d(r["close_date"]) if r["close_date"] else None
