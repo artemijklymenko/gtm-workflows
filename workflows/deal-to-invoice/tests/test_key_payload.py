@@ -6,10 +6,10 @@ from datetime import datetime, timedelta
 import pytest
 
 from d2ilib.config import fault_profile, load_config
-from d2ilib.crm import invoiceable_deals, load_crm
+from d2ilib.crm import invoiceable_deals
 from d2ilib.finance_stub import FinanceStub, Rejected, payload_hash
 from d2ilib.gate import check_deal
-from d2ilib.inputs import RecordStore, load_inputs
+from d2ilib.inputs import RecordStore
 from d2ilib.sender import Sender
 from d2ilib.simulate import check_invariants, deal_state, load_env, run_pipeline
 

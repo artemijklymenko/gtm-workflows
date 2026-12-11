@@ -1,9 +1,9 @@
 from datetime import date
 from decimal import Decimal
 
+import oracle
 import pytest
 
-import oracle
 from d2ilib.builder import add_months, build_invoices, make_periods, totals, vat_for
 from d2ilib.config import load_config
 from d2ilib.crm import invoiceable_deals, load_crm

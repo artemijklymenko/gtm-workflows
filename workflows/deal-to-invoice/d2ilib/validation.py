@@ -14,7 +14,6 @@ from .sender import PERSON
 from .simulate import deal_state, run_pipeline
 
 
-
 def read_answer(answer_dir):
     with open(Path(answer_dir) / ANSWER_FILE, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -56,7 +55,6 @@ def validate_recon(cfg, crm, inputs, store_factory, workdir, seeds, primary_seed
     primary_rows = []
     for seed in seeds:
         res = run_pipeline(cfg, crm, inputs, store_factory, workdir, seed=seed, name="recon")
-        before = {k for k, i in res.sender.items.items() if i.state == "dead"}
         errors = inject(res, cfg, seed)
         qs = res.sender.queue_states()
         findings = reconcile(res.expected, res.finance.snapshot(), res.t_end, cfg, qs)

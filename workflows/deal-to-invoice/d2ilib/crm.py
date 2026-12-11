@@ -62,8 +62,6 @@ def invoiceable_deals(crm, cfg):
 
 def scope_counts(crm, cfg):
     """How many closed-won deals there are, and how many of those in the window have an accepted quote."""
-    s = cfg["scope"]
-    lo, hi = str(s["window_start"]), str(s["window_end"])
     won = [d for d in crm.deals.values() if d["outcome"] == "won"]
     in_window = scope_deals(crm, cfg)
     ok = invoiceable_deals(crm, cfg)

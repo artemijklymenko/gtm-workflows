@@ -239,7 +239,7 @@ def runbook_md(cfg):
         "3. Amount mismatch or wrong customer: someone edited the invoice in finance. Compare with the deal's quote. Do not overwrite; raise a credit note by hand (not built).",
         "4. Invoice without a deal: created by hand, or for a deal that is not closed won. Ask Finance ops.", "",
         "## Always", "",
-        f"- Rejected items and fix-queue rows have an owner role. The runbook does not clear them.",
+        "- Rejected items and fix-queue rows have an owner role. The runbook does not clear them.",
         "- Never create an invoice by hand for a deal that has a queue item. It will show as an orphan or a duplicate.", ""])
 
 

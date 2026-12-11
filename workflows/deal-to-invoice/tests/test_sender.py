@@ -1,7 +1,5 @@
 from datetime import datetime, timedelta
 
-import pytest
-
 from d2ilib.config import fault_profile, load_config
 from d2ilib.finance_stub import FinanceStub
 from d2ilib.sender import Sender

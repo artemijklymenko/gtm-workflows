@@ -13,9 +13,9 @@ Only the second run (keys ignored) exercises the sender's own duplicate defense.
 from collections import Counter
 from decimal import Decimal
 
+import oracle
 import pytest
 
-import oracle
 from d2ilib.config import FAULT_NAMES, fault_profile, load_config
 from d2ilib.money import D
 from d2ilib.reconcile import reconcile

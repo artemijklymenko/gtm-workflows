@@ -107,8 +107,10 @@ def test_several_problems_on_one_invoice_are_all_reported():
 
 def test_a_wrong_builder_passes_reconciliation_and_only_the_oracle_catches_it(tmp_path, monkeypatch):
     """Reconciliation takes its expectation from the builder. If the builder is wrong, finance and the expectation agree. The oracle does not."""
-    import oracle
     from decimal import Decimal
+
+    import oracle
+
     from d2ilib import simulate as sim
     from d2ilib.config import fault_profile
     from d2ilib.money import D

@@ -31,7 +31,6 @@ def test_scope_is_every_closed_won_deal_in_the_window_and_35_of_them_have_an_acc
 
 
 def test_close_times_cover_every_scope_deal_and_match_the_committed_file(tmp_path):
-    cfg = load_config()
     a = make(tmp_path)
     times = {r["deal_id"]: r["closed_at"] for r in rows(a / "inputs" / FILES["close_times"])}
     assert len(times) == 126

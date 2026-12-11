@@ -14,7 +14,7 @@ from d2ilib import charts, reports, validation, vtext  # noqa: E402
 from d2ilib.config import REPO_ROOT, fault_profile, load_config  # noqa: E402
 from d2ilib.crm import invoiceable_deals, scope_counts  # noqa: E402
 from d2ilib.generate_inputs import generate  # noqa: E402
-from d2ilib.simulate import deal_state, load_env, run_pipeline  # noqa: E402
+from d2ilib.simulate import load_env, run_pipeline  # noqa: E402
 
 
 def main(out_dir=None, quiet=False):

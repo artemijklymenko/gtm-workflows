@@ -2,7 +2,6 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from d2ilib.builder import build_invoices
 from d2ilib.config import fault_profile, load_config
 from d2ilib.finance_stub import FinanceStub, Rejected, Timeout, Unavailable
 
@@ -49,7 +48,6 @@ def test_same_key_with_a_different_payload_is_rejected(tmp_path):
 
 
 def test_outage_blocks_every_call_and_creates_nothing(tmp_path):
-    cfg = load_config()
     s, _ = stub(tmp_path, outage={"start": NOW, "end": NOW + timedelta(hours=2)})
     with pytest.raises(Unavailable):
         s.create_invoice(payload(), "D1:Q1:1", NOW + timedelta(minutes=5))

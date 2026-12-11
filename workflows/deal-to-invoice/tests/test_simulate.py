@@ -7,7 +7,6 @@ from pathlib import Path
 
 import pytest
 
-from d2ilib import simulate as sim
 from d2ilib.config import fault_profile, load_config
 from d2ilib.simulate import check_invariants, deal_state, issued_at, load_env, run_pipeline
 

@@ -1,7 +1,7 @@
 """Numbers for the reports. Everything is computed from simulation results; nothing is typed in."""
 import math
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 
 from .config import FAULT_NAMES, fault_profile
 from .money import D
@@ -107,6 +107,7 @@ def period_facts(res, crm, cfg):
     """Facts about billed periods in the primary run: the shortest ones, how many invoices are created in finance at close for a future date, and a
     worked one-day stub (a deal in this data, billed from the last day of March: the first invoice covers one day)."""
     from datetime import timedelta as _td
+
     from .builder import build_invoices
     items = []
     for k, i in sorted(res.sender.items.items()):

@@ -5,13 +5,12 @@ Not covered, and not claimed: a kill of the gate, the fix queue or reconciliatio
 power loss during a SQLite commit (SQLite's own guarantee is relied on, not tested), and a finance system that loses invoices.
 """
 from datetime import datetime, timedelta
-from pathlib import Path
 
 import pytest
 
 from d2ilib.config import fault_profile, load_config
 from d2ilib.finance_stub import FinanceStub
-from d2ilib.sender import KILL_POINTS, ProcessKilled, SendItem, Sender
+from d2ilib.sender import KILL_POINTS, ProcessKilled, Sender, SendItem
 from d2ilib.simulate import KillPlan, check_invariants, deal_state, load_env, run_pipeline
 
 T0 = datetime(2026, 6, 1, 12, 0)

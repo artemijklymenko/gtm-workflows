@@ -5,14 +5,14 @@ Nothing sleeps. One tick is `sim.tick_minutes`. Everything the run reads comes f
 import json
 import random
 import tempfile
-from collections import Counter, defaultdict
+from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .builder import build_invoices, totals
+from .builder import build_invoices
 from .crm import load_crm, scope_deals
-from .finance_stub import FinanceStub, FinanceError, payload_hash
+from .finance_stub import FinanceError, FinanceStub, payload_hash
 from .gate import Failure, check_deal, warnings_for
 from .inputs import RecordStore, load_inputs
 from .money import D
