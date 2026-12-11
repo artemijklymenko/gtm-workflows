@@ -46,9 +46,26 @@ def test_underused_boundary_is_five_actions():
     assert c == {"a": "underused", "b": "active"}
 
 
-def test_used_before_the_window_but_not_in_it_is_lapsed():
-    c = cls([("a", "standard", OLD)], [("a", "active", None)], {("a", SEP): (5, 50)})
+def test_used_long_before_the_window_but_not_in_it_is_lapsed():
+    c = cls([("a", "standard", OLD)], [("a", "active", None)], {("a", date(2026, 7, 1)): (5, 50)})
     assert c["a"] == "unused_lapsed"
+
+
+def test_a_quarterly_user_is_quiet_not_unused_and_is_not_removable():
+    # one key action in September, none in October or November
+    c = cls([("a", "standard", OLD)], [("a", "active", None)], {("a", SEP): (5, 50), ("a", date(2026, 6, 1)): (5, 50)})
+    assert c["a"] == "quiet"
+    from stackaudit.rightsize import rightsize
+    cnt = {k: 0 for k in usage.CLASSES}
+    cnt["quiet"] = 3
+    r = rightsize({"seats_bought": 3, "unit_price": usage.dec("10"), "uplift_pct": 0, "floor_pct": None, "price_model": "per_seat_month"}, cnt, load_config())
+    assert r["removed_base"] == 0 and r["removed_high"] == 0
+
+
+def test_the_quiet_lookback_boundary():
+    # the lookback is four months: Aug is inside, Jul is outside
+    assert cls([("a", "standard", OLD)], [("a", "active", None)], {("a", date(2026, 8, 1)): (1, 3)})["a"] == "quiet"
+    assert cls([("a", "standard", OLD)], [("a", "active", None)], {("a", date(2026, 7, 1)): (1, 3)})["a"] == "unused_lapsed"
 
 
 def test_admin_and_integration_seats_are_never_unused():
@@ -99,7 +116,7 @@ def test_renewal_cost_applies_the_uplift(data):
 def test_seat_classes_add_up_to_assigned(data, cfg):
     for r in usage.tool_costs(data, cfg, classify_seats(data, cfg)):
         # seats_active already includes the under-used seats
-        total = r["seats_active"] + r["seats_unused_never"] + r["seats_unused_lapsed"] + r["seats_leaver"] + r["seats_protected"] + r["seats_grace"]
+        total = r["seats_active"] + r["seats_unused_never"] + r["seats_unused_lapsed"] + r["seats_quiet"] + r["seats_leaver"] + r["seats_protected"] + r["seats_grace"]
         assert total == r["seats_assigned"], r["tool_id"]
 
 

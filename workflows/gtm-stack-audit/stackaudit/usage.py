@@ -4,7 +4,7 @@ from decimal import Decimal
 
 from .config import dec, eur, months_of_window
 
-CLASSES = ["leaver", "protected", "grace", "unused_never", "unused_lapsed", "underused", "active"]
+CLASSES = ["leaver", "protected", "grace", "unused_never", "unused_lapsed", "quiet", "underused", "active"]
 
 
 def annual_cost(c):
@@ -32,8 +32,9 @@ def active_window(cfg):
 
 
 def classify_seats(data, cfg):
-    """One row per seat with its class. Order of tests: leaver, protected type, grace, unused, under-used, active."""
+    """One row per seat with its class. Order of tests: leaver, protected type, grace, unused, quiet, under-used, active."""
     win = active_window(cfg)
+    months = months_of_window(cfg)
     u = cfg["usage"]
     out = []
     for s in sorted(data.seats, key=lambda x: (x["tool_id"], x["user_id"])):
@@ -50,7 +51,8 @@ def classify_seats(data, cfg):
         elif (cfg["as_of"] - s["assigned"]) <= timedelta(days=u["grace_days"]):
             cls = "grace"
         elif in_win < u["active_min_actions"]:
-            cls = "unused_never" if total == 0 else "unused_lapsed"
+            recent = sum(v[1] for m, v in usage.items() if m in months[-u["quiet_lookback_months"]:])
+            cls = "unused_never" if total == 0 else "quiet" if recent >= u["active_min_actions"] else "unused_lapsed"
         elif in_win < u["underused_below"]:
             cls = "underused"
         else:
@@ -108,7 +110,7 @@ def tool_costs(data, cfg, seat_rows):
             "seats_bought": bought, "seats_assigned": assigned,
             "seats_unassigned": (max(0, bought - assigned) if bought else None),
             "seats_active": active, "seats_underused": cnt["underused"], "seats_unused_never": cnt["unused_never"],
-            "seats_unused_lapsed": cnt["unused_lapsed"], "seats_leaver": cnt["leaver"], "seats_protected": cnt["protected"], "seats_grace": cnt["grace"],
+            "seats_unused_lapsed": cnt["unused_lapsed"], "seats_quiet": cnt["quiet"], "seats_leaver": cnt["leaver"], "seats_protected": cnt["protected"], "seats_grace": cnt["grace"],
             "active_share": (active / standard_base) if standard_base else 0.0,
             "cost_per_active_user": (eur(cost / active) if (cost is not None and active) else None),
             "trend_first": first, "trend_last": last, "trend_pct": pct, "trend_label": label, "monthly_active": ser,

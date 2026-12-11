@@ -3,7 +3,8 @@ tools,22,22
 total_annual_spend_eur,222720.00,"€222,720"
 seats_assigned,253,253
 seats_unused_never,16,16
-seats_unused_lapsed,10,10
+seats_unused_lapsed,7,7
+seats_quiet,3,3
 seats_leaver,21,21
 seats_underused,14,14
 seats_protected,19,19
@@ -21,10 +22,10 @@ renewals_upcoming,12,12
 renewals_later,8,8
 data_flow_risks,8,8
 plan_items,22,22
-saving_quick_low_eur,19824.00,"€19,824"
-saving_quick_high_eur,24660.00,"€24,660"
-saving_quick_in_year_low_eur,12424.74,"€12,425"
-saving_quick_in_year_high_eur,15630.04,"€15,630"
+saving_quick_low_eur,19584.00,"€19,584"
+saving_quick_high_eur,24420.00,"€24,420"
+saving_quick_in_year_low_eur,12304.42,"€12,304"
+saving_quick_in_year_high_eur,15509.71,"€15,510"
 items_quick,18,18
 saving_medium_low_eur,12144.00,"€12,144"
 saving_medium_high_eur,12144.00,"€12,144"
@@ -36,14 +37,14 @@ saving_large_high_eur,10080.00,"€10,080"
 saving_large_in_year_low_eur,0.00,€0
 saving_large_in_year_high_eur,5882.30,"€5,882"
 items_large,1,1
-saving_all_low_eur,31968.00,"€31,968"
-saving_all_high_eur,46884.00,"€46,884"
-saving_all_in_year_low_eur,22015.53,"€22,016"
-saving_all_in_year_high_eur,31103.13,"€31,103"
+saving_all_low_eur,31728.00,"€31,728"
+saving_all_high_eur,46644.00,"€46,644"
+saving_all_in_year_low_eur,21895.21,"€21,895"
+saving_all_in_year_high_eur,30982.80,"€30,983"
 items_all,22,22
 quarantined_rows,3,3
-saving_share_of_spend_low_pct,14.4,14.4%
-saving_share_of_spend_high_pct,21.1,21.1%
+saving_share_of_spend_low_pct,14.2,14.2%
+saving_share_of_spend_high_pct,20.9,20.9%
 rubric_RQ1,7,7 of 14: decline
 rubric_RQ2,14,14 of 14: approve
 rubric_RQ3,10,10 of 14: pilot first

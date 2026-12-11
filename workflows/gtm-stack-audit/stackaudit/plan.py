@@ -59,7 +59,7 @@ def migration_sets(retire_id, keep_id, by_tool):
         if s["class"] == "active":
             high.append(s["user_id"])
             low.append(s["user_id"])
-        elif s["class"] == "underused" or (s["class"] == "protected" and s["seat_type"] == "admin"):
+        elif s["class"] in ("underused", "quiet") or (s["class"] == "protected" and s["seat_type"] == "admin"):
             low.append(s["user_id"])
     return high, low
 
@@ -90,7 +90,7 @@ def build_plan(data, cfg, tc_rows, seat_rows, pairs, cal_rows, rs_rows):
         if tid in retire or tid in keeps or tid in la or data.tools[tid]["category"] in cfg["plan"]["protected_categories"] or tid not in data.contracts:
             continue
         r = tc[tid]
-        window_actions = sum(s["actions_window"] for s in by_tool.get(tid, []) if s["class"] in ("active", "underused", "unused_lapsed"))
+        window_actions = sum(s["actions_window"] for s in by_tool.get(tid, []) if s["class"] in ("active", "underused", "quiet", "unused_lapsed"))
         integration_live = any(s["class"] == "protected" and s["seat_type"] == "integration" and s["actions_window"] > 0 for s in by_tool.get(tid, []))
         if r["seats_active"] <= cfg["plan"]["low_use_max_active"] and window_actions <= cfg["plan"]["low_use_max_actions"] and not integration_live:
             retire[tid] = {"keep": None, "why": f"Low use: {r['seats_active']} active user and {window_actions} key actions in the last two months", "pair": None}
@@ -176,7 +176,7 @@ def build_plan(data, cfg, tc_rows, seat_rows, pairs, cal_rows, rs_rows):
         need = str(len(high_u)) if len(high_u) == len(low_u) else f"{len(high_u)} to {len(low_u)}"
         detail = info["why"] + (f". {need} {'user needs' if need == '1' else 'users need'} a seat on {data.tools[k]['name']}" if k else "")
         it = base_item("retire", "medium", tid, action, detail, net_low, net_high, in_low, in_high, eff, sorted(
-            s["user_id"] for s in by_tool.get(tid, []) if s["class"] in ("active", "underused")), uncovered, lost_text)
+            s["user_id"] for s in by_tool.get(tid, []) if s["class"] in ("active", "underused", "quiet")), uncovered, lost_text)
         it["keeper"] = k or ""
         it["users_low"] = len(low_u)
         items.append(it)
@@ -199,7 +199,7 @@ def build_plan(data, cfg, tc_rows, seat_rows, pairs, cal_rows, rs_rows):
                        f"{info['cover']:.2f} of its use is covered by {data.tools[k]['name']}. The low case books nothing until a pilot shows the rest can be dropped or rebuilt. "
                        f"The saving is counted after the seat right-sizing item for the same tool",
                        0, hi, 0, in_year(after_rs, eff, cfg) - in_year(dh, keff or eff, cfg), eff,
-                       [s["user_id"] for s in by_tool.get(tid, []) if s["class"] in ("active", "underused")], uncovered, lost_text)
+                       [s["user_id"] for s in by_tool.get(tid, []) if s["class"] in ("active", "underused", "quiet")], uncovered, lost_text)
         it["keeper"] = k
         it["users_low"] = len(low_u)
         items.append(it)

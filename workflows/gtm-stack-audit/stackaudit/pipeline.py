@@ -44,6 +44,7 @@ def summary_rows(res, cfg):
         ("seats_assigned", len(seats), f"{len(seats):,}"),
         ("seats_unused_never", n("unused_never"), str(n("unused_never"))),
         ("seats_unused_lapsed", n("unused_lapsed"), str(n("unused_lapsed"))),
+        ("seats_quiet", n("quiet"), str(n("quiet"))),
         ("seats_leaver", n("leaver"), str(n("leaver"))),
         ("seats_underused", n("underused"), str(n("underused"))),
         ("seats_protected", n("protected"), str(n("protected"))),
@@ -79,21 +80,21 @@ def write_outputs(res, cfg, out_dir):
     d = res["data"]
     write_csv(out / "tool_costs.csv",
               ["tool_id", "name", "category", "owner_team", "price_model", "annual_cost_eur", "cost_after_uplift_eur", "seats_bought", "seats_assigned", "seats_unassigned",
-               "seats_active", "seats_underused", "seats_unused_never", "seats_unused_lapsed", "seats_leaver", "seats_protected", "seats_grace", "active_share",
+               "seats_active", "seats_underused", "seats_unused_never", "seats_unused_lapsed", "seats_quiet", "seats_leaver", "seats_protected", "seats_grace", "active_share",
                "cost_per_active_user_eur", "trend_first3_avg", "trend_last3_avg", "trend_pct", "trend"],
               [(r["tool_id"], r["name"], r["category"], r["owner_team"], r["price_model"], fmt_eur(r["annual_cost"]) if r["annual_cost"] is not None else "",
                 fmt_eur(usage.renewal_cost(d.contracts[r["tool_id"]])),
-                r["seats_bought"], r["seats_assigned"], r["seats_unassigned"], r["seats_active"], r["seats_underused"], r["seats_unused_never"], r["seats_unused_lapsed"],
+                r["seats_bought"], r["seats_assigned"], r["seats_unassigned"], r["seats_active"], r["seats_underused"], r["seats_unused_never"], r["seats_unused_lapsed"], r["seats_quiet"],
                 r["seats_leaver"], r["seats_protected"], r["seats_grace"], f4(r["active_share"]),
                 fmt_eur(r["cost_per_active_user"]) if r["cost_per_active_user"] is not None else "", f"{r['trend_first']:.2f}", f"{r['trend_last']:.2f}",
                 "" if r["trend_pct"] is None else f"{r['trend_pct']:.1f}", r["trend_label"]) for r in res["tc_rows"]])
     write_csv(out / "seat_review.csv", ["tool_id", "user_id", "seat_type", "user_status", "assigned_date", "key_actions_last_2_months", "key_actions_12_months", "class"],
               [(s["tool_id"], s["user_id"], s["seat_type"], s["user_status"], s["assigned"], s["actions_window"], s["actions_total"], s["class"]) for s in res["seats"]])
     write_csv(out / "seat_rightsizing.csv",
-              ["tool_id", "seats_bought", "seats_assigned", "seats_unassigned", "seats_over_assigned", "leaver", "unused_never", "unused_lapsed", "underused", "protected", "grace",
+              ["tool_id", "seats_bought", "seats_assigned", "seats_unassigned", "seats_over_assigned", "leaver", "unused_never", "unused_lapsed", "quiet", "underused", "protected", "grace",
                "seats_kept_base", "target_seats_base", "target_seats_with_underused", "seat_floor", "seats_removed_base", "seats_removed_high", "unit_price_after_renewal_eur",
                "saving_base_eur", "saving_high_eur", "saving_starts", "notice_by"],
-              [(r["tool_id"], r["seats_bought"], r["assigned"], r["unassigned"], r["over_assigned"], r["counts"]["leaver"], r["counts"]["unused_never"], r["counts"]["unused_lapsed"],
+              [(r["tool_id"], r["seats_bought"], r["assigned"], r["unassigned"], r["over_assigned"], r["counts"]["leaver"], r["counts"]["unused_never"], r["counts"]["unused_lapsed"], r["counts"]["quiet"],
                 r["counts"]["underused"], r["counts"]["protected"], r["counts"]["grace"], r["keep_low"], r["target_base"], r["target_high"], r["floor_seats"], r["removed_base"],
                 r["removed_high"], fmt_eur(r["unit_price_after_renewal"]), fmt_eur(r["saving_base"]), fmt_eur(r["saving_high"]), r["effective"], r["notice_by"]) for r in res["rs"]])
     write_csv(out / "overlap_pairs.csv",

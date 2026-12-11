@@ -107,7 +107,7 @@ def test_validation_report_misses_only_the_planted_false_alarm(built):
     table = [l for l in text.split("\n") if l.startswith("| ") and l.count("|") == 8 and "Planted" not in l]
     assert len(table) >= 20
     missed = [l.split("|")[1].strip() for l in table if l.split("|")[4].strip() != "0"]
-    assert missed == ["Quarterly user, wrongly called unused"]
+    assert missed == []
 
 
 # the pipeline must never read answer/

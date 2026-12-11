@@ -102,8 +102,8 @@ def write(res, cfg, answer_dir, path):
              "That boundary case is noise on purpose.")
     L.append("")
     exp = sorted({k[0] for k in v["confusion"]})
-    got = ["active", "underused", "unused_never", "unused_lapsed", "leaver", "protected", "grace"]
-    L.append("Quarterly users are the planted false alarm: the two-month definition of active cannot tell them from people who stopped.")
+    got = ["active", "underused", "quiet", "unused_never", "unused_lapsed", "leaver", "protected", "grace"]
+    L.append("Quarterly users are the planted false alarm. The two-month window alone cannot tell them from people who stopped, so a seat idle for two months but used within four is called quiet and is never cut. A user who comes back less often than every four months would still look unused.")
     L.append("")
     L.append(table(["Intended"] + got, [(e,) + tuple(v["confusion"].get((e, g), 0) for g in got) for e in exp]))
     L.append("")

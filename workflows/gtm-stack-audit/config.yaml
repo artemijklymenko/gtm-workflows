@@ -9,6 +9,7 @@ usage:
   active_months: 2              # the last 2 calendar months stand for "the last 60 days" (usage is monthly)
   active_min_actions: 1         # a key action, not a login
   underused_below: 5            # key actions in the active window; below this an active seat is under-used
+  quiet_lookback_months: 4      # a seat with no key action in the active window but one inside this many months is "quiet": kept and listed, never cut (covers a quarterly user)
   grace_days: 30                # a seat assigned this recently is not called unused
   trend_months: 3               # trend: average monthly active users, last 3 months against first 3
   trend_flat_pct: 10            # inside plus or minus this many percent the trend is "flat"

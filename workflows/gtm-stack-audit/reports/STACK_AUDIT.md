@@ -5,8 +5,8 @@ As of 2026-11-30. Company: Nethbrook, invented, with all figures in EUR. The dat
 ## In short
 
 - The stack of 22 tools costs €222,720 a year. The CRM is 16% of that.
-- Of 253 assigned seats, 26 are unused (no key action in the last two months), 21 belong to people who have left and 14 are under-used. 25 more seats are bought and assigned to nobody.
-- The plan has 22 items. Run-rate saving once every item has taken effect: €31,968 to €46,884 a year, or 14.4% to 21.1% of spend. Inside the next 12 months only €22,016 to €31,103 lands.
+- Of 253 assigned seats, 23 are unused (no key action in the last two months), 21 belong to people who have left, 14 are under-used and 3 are quiet (idle for two months, used within four, never cut). 25 more seats are bought and assigned to nobody.
+- The plan has 22 items. Run-rate saving once every item has taken effect: €31,728 to €46,644 a year, or 14.2% to 20.9% of spend. Inside the next 12 months only €21,895 to €30,983 lands.
 - Missed: Intent data renews on 2027-01-09 and its notice deadline was 2026-11-10. Nothing is booked before 2028-01-09.
 - Act now: Conversation recording renews on 2027-01-24. Notice must reach the vendor by 2026-12-25, 25 days from the as-of date.
 - Left alone: CRM, Sales engagement A. The reasons are in section 4.
@@ -62,7 +62,7 @@ Act-by is the notice deadline minus 30 days, which leaves time to decide. A cont
 | upcoming | 2027-02-13 | none needed | 2027-03-15 | CPQ add-on | No change planned |  |
 | later | 2027-03-02 | 2027-04-01 | 2027-06-30 | CRM | Q14 Cut 40 seats to 35 at renewal | Head of Sales |
 | later | 2027-03-31 | none needed | 2027-04-30 | Lead routing add-on | No change planned |  |
-| later | 2027-04-01 | 2027-05-01 | 2027-05-31 | BI dashboards | Q15 Cut 15 seats to 10 at renewal | RevOps Lead |
+| later | 2027-04-01 | 2027-05-01 | 2027-05-31 | BI dashboards | Q15 Cut 15 seats to 11 at renewal | RevOps Lead |
 | later | 2027-04-16 | 2027-05-16 | 2027-06-15 | Prospect video | Q16 Cut 10 seats to 9 at renewal | Head of Sales |
 | later | 2027-06-01 | 2027-07-01 | 2027-07-31 | Data warehouse sync | No change planned |  |
 | later | 2027-06-02 | 2027-07-02 | 2027-08-01 | Scheduling links | Q17 Cut 22 seats to 19 at renewal | Head of Sales |
@@ -75,10 +75,10 @@ Each amount is a saving a year once the item has taken effect, priced at the ren
 
 | Rung | Items | Saving a year | Inside the next 12 months |
 |---|---|---|---|
-| Quick | 18 | €19,824 to €24,660 | €12,425 to €15,630 |
+| Quick | 18 | €19,584 to €24,420 | €12,304 to €15,510 |
 | Medium | 3 | €12,144 | €9,591 |
 | Large | 1 | €0 to €10,080 | €0 to €5,882 |
-| Total | 22 | €31,968 to €46,884 | €22,016 to €31,103 |
+| Total | 22 | €31,728 to €46,644 | €21,895 to €30,983 |
 
 Effort is scored in points: 5 users to move is one point, plus points for CRM integration, personal data and capability that is not covered. Low is up to 2 points, medium up to 5, high above that.
 
@@ -102,7 +102,7 @@ No active user loses access. Seats go at renewal, and notice protects the saving
 | Q12 | Customer success platform | Turn off auto-renew, or send notice in writing | €0 | €0 | 2027-05-01 | low (1) | low | 2027-03-02 | Head of Customer Success |
 | Q13 | Customer success platform | Cut 8 seats to 6 at renewal | €3,360 | €1,961 | 2027-05-01 | low (1) | low | 2027-03-02 | Head of Customer Success |
 | Q14 | CRM | Cut 40 seats to 35 at renewal | €4,725 | €1,981 | 2027-06-30 | low (1) | low | 2027-04-01 | Head of Sales |
-| Q15 | BI dashboards | Cut 15 seats to 10 at renewal | €1,200 to €1,920 | €602 to €963 | 2027-05-31 | low (1) | low | 2027-05-01 | RevOps Lead |
+| Q15 | BI dashboards | Cut 15 seats to 11 at renewal | €960 to €1,680 | €481 to €842 | 2027-05-31 | low (1) | low | 2027-05-01 | RevOps Lead |
 | Q16 | Prospect video | Cut 10 seats to 9 at renewal | €360 to €1,080 | €166 to €497 | 2027-06-15 | low (1) | low | 2027-05-16 | Head of Sales |
 | Q17 | Scheduling links | Cut 22 seats to 19 at renewal | €360 | €119 | 2027-08-01 | low (1) | low | 2027-07-02 | Head of Sales |
 | Q18 | Intent data | Diarise the next notice date and ask the vendor for a mid-term reduction | €0 | €0 | 2028-01-09 | low (1) | low | 2027-11-10 | Head of Marketing |
@@ -117,7 +117,7 @@ A tool is retired and its users move. The saving is net of the seats the kept to
 | M02 | Data enrichment B | Retire Data enrichment B and move its users to Data enrichment A | €5,904 | €4,677 | 2027-02-20 | medium (4) | medium | 2027-01-21 | Head of Marketing |
 | M03 | Survey tool | Retire Survey tool | €1,200 | €799 | 2027-04-01 | medium (4) | medium | 2027-03-02 | Head of Customer Success |
 
-- M01, E-signature: Overlap with Contract storage: 1.00 of its use is covered. 2 users need a seat on Contract storage. 8 active users are affected. Lost: Nothing that is used. Held but unused: none.
+- M01, E-signature: Overlap with Contract storage: 1.00 of its use is covered. 2 users need a seat on Contract storage. 9 active users are affected. Lost: Nothing that is used. Held but unused: none.
 - M02, Data enrichment B: Overlap with Data enrichment A: 1.00 of its use is covered. 2 users need a seat on Data enrichment A. 4 active users are affected. Lost: Nothing that is used. Held but unused: none.
 - M03, Survey tool: Low use: 1 active user and 6 key actions in the last two months. 1 active user is affected. Lost: forms landing pages (none, 10% of its use); surveys (none, 90% of its use).
 
@@ -177,16 +177,16 @@ Seats can be cut only at renewal, and a contract floor or headroom of 10 percent
 | Data enrichment A | 16 | 14 | 2 | 0 | 1 | 1 | 2 | 15 to 14 | 1 to 2 | 1,008 to 2,016 | 2027-03-10 |
 | Data enrichment B | 12 | 10 | 2 | 1 | 3 | 0 | 2 | 7 | 5 | retired in M02 | 2027-02-20 |
 | Conversation recording | 20 | 18 | 2 | 2 | 3 | 0 | 1 | 15 | 5 | 3,600 | 2027-01-24 |
-| E-signature | 14 | 12 | 2 | 1 | 2 | 0 | 1 | 10 | 4 | retired in M01 | 2027-02-05 |
+| E-signature | 14 | 12 | 2 | 1 | 1 | 0 | 1 | 11 | 3 | retired in M01 | 2027-02-05 |
 | Scheduling links | 22 | 18 | 4 | 1 | 0 | 0 | 0 | 19 | 3 | 360 | 2027-08-01 |
-| BI dashboards | 15 | 13 | 2 | 1 | 3 | 3 | 1 | 10 to 7 | 5 to 8 | 1,200 to 1,920 | 2027-05-31 |
+| BI dashboards | 15 | 13 | 2 | 1 | 2 | 3 | 1 | 11 to 8 | 4 to 7 | 960 to 1,680 | 2027-05-31 |
 | Dialler | 12 | 11 | 1 | 1 | 2 | 1 | 1 | 9 to 8 | 3 to 4 | 2,520 to 3,360 | 2027-02-14 |
 | Customer success platform | 8 | 8 | 0 | 1 | 2 | 0 | 0 | 6 | 2 | 3,360 | 2027-05-01 |
 | Sales content library | 20 | 16 | 4 | 2 | 2 | 4 | 0 | 14 to 12 | 6 to 8 | 864 to 1,152 | 2027-03-20 |
 | Prospect video | 10 | 9 | 1 | 1 | 0 | 2 | 0 | 9 to 7 | 1 to 3 | 360 to 1,080 | 2027-06-15 |
 | List cleaning | 3 | 3 | 0 | 0 | 1 | 0 | 1 | 3 | 0 | 0 | 2027-02-01 |
 
-A seat unused for two months is not always surplus. Someone who uses a tool once a quarter looks the same as someone who stopped. Each tool owner should confirm the seats in `out/seat_review.csv` before notice goes out.
+A seat unused for two months is not always surplus. A seat used within the last four months is called quiet and is not cut, which protects a quarterly user. Someone who comes back less often than that still looks like someone who stopped. Each tool owner should confirm the seats in `out/seat_review.csv` before notice goes out.
 
 Admin and integration seats (19) are never called unused. They are listed in `out/seat_review.csv` for the owner to confirm. 3 seats were assigned inside the last 30 days and are not judged yet.
 

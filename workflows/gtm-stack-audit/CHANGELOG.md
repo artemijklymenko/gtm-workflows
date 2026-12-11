@@ -15,3 +15,4 @@
 - 2026-12-11 Warning for more seats assigned than bought. Tools with no valid contract are kept out of costing and the plan.
 - 2026-12-11 README, doc tests, build metadata with the headline result, and dated amendments to the design page.
 - 2026-12-11 Review: removed the list of real vendor names from the doc tests
+- 2026-12-11 Review: seats idle for two months but used within four are called quiet and are no longer cut. Numbers, memo, validation and README regenerated

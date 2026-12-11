@@ -40,8 +40,8 @@ def memo(res, cfg):
     missed = [r for r in res["cal"] if r["status"] == "missed"]
     now = [r for r in res["cal"] if r["status"] == "act now"]
     L.append(f"- The stack of {len(d.tools)} tools costs {money_short(total)} a year. The CRM is {pct(tc[crm]['annual_cost'] / total)} of that.")
-    L.append(f"- Of {len(seats)} assigned seats, {cnt('unused_never') + cnt('unused_lapsed')} are unused (no key action in the last two months), {cnt('leaver')} belong to people who have left "
-             f"and {cnt('underused')} are under-used. {sum(r['seats_unassigned'] or 0 for r in res['tc_rows'])} more seats are bought and assigned to nobody.")
+    L.append(f"- Of {len(seats)} assigned seats, {cnt('unused_never') + cnt('unused_lapsed')} are unused (no key action in the last two months), {cnt('leaver')} belong to people who have left, "
+             f"{cnt('underused')} are under-used and {cnt('quiet')} are quiet (idle for two months, used within four, never cut). {sum(r['seats_unassigned'] or 0 for r in res['tc_rows'])} more seats are bought and assigned to nobody.")
     L.append(f"- The plan has {t['all']['items']} items. Run-rate saving once every item has taken effect: {rng(t['all']['low'], t['all']['high'])} a year, "
              f"or {t['all']['low'] / total * 100:.1f}% to {t['all']['high'] / total * 100:.1f}% of spend. Inside the next 12 months only {rng(t['all']['in_year_low'], t['all']['in_year_high'])} lands.")
     for r in missed:
@@ -136,7 +136,7 @@ def memo(res, cfg):
              f"retired in {retired[r['tool_id']]}" if r["tool_id"] in retired else two(r["saving_base"], r["saving_high"], "{:,.0f}"), r["effective"]) for r in res["rs"]]
     L.append(table(["Tool", "Bought", "Assigned", "Unassigned", "Leavers", "Unused", "Under-used", "Admin or integration", "Seats after", "Removed", "Saving EUR", "Starts"], rows))
     L.append("")
-    L.append("A seat unused for two months is not always surplus. Someone who uses a tool once a quarter looks the same as someone who stopped. "
+    L.append("A seat unused for two months is not always surplus. A seat used within the last four months is called quiet and is not cut, which protects a quarterly user. Someone who comes back less often than that still looks like someone who stopped. "
              "Each tool owner should confirm the seats in `out/seat_review.csv` before notice goes out.")
     L.append("")
     L.append(f"Admin and integration seats ({cnt('protected')}) are never called unused. They are listed in `out/seat_review.csv` for the owner to confirm. "

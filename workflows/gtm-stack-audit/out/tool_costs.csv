@@ -1,23 +1,23 @@
-tool_id,name,category,owner_team,price_model,annual_cost_eur,cost_after_uplift_eur,seats_bought,seats_assigned,seats_unassigned,seats_active,seats_underused,seats_unused_never,seats_unused_lapsed,seats_leaver,seats_protected,seats_grace,active_share,cost_per_active_user_eur,trend_first3_avg,trend_last3_avg,trend_pct,trend
-T01,CRM,CRM,Sales,per_seat_month,36000.00,37800.00,40,36,4,29,0,1,0,4,1,1,0.8529,1241.38,32.33,29.67,-8.2,flat
-T02,Sales engagement A,Sales engagement,Sales,per_seat_month,25080.00,26334.00,22,21,1,17,0,0,0,2,2,0,0.8947,1475.29,19.00,17.00,-10.5,falling
-T03,Data enrichment A,Data enrichment,RevOps,per_seat_month,13440.00,16128.00,16,14,2,11,1,1,0,0,2,0,0.9167,1221.82,10.33,11.00,6.5,flat
-T04,Data enrichment B,Data enrichment,Marketing,per_seat_month,7920.00,7920.00,12,10,2,4,0,2,1,1,2,0,0.5000,1980.00,5.67,4.00,-29.4,falling
-T05,Conversation recording,Conversation recording,Sales,per_seat_month,14400.00,14400.00,20,18,2,11,0,0,3,2,1,1,0.6875,1309.09,16.00,11.00,-31.2,falling
-T06,E-signature,E-signature,Sales,per_seat_month,5040.00,5040.00,14,12,2,8,0,0,2,1,1,0,0.7273,630.00,10.33,8.33,-19.4,falling
-T07,Scheduling links,Scheduling links,Sales,per_seat_month,2640.00,2640.00,22,18,4,17,0,0,0,1,0,0,0.9444,155.29,18.00,16.67,-7.4,flat
-T08,Intent data,Intent data,Marketing,flat_year,24000.00,24000.00,,7,,5,1,1,0,0,1,0,0.8333,4800.00,4.33,5.00,15.4,rising
-T09,BI dashboards,BI dashboards,RevOps,per_seat_month,3600.00,3600.00,15,13,2,8,3,2,1,1,1,0,0.6667,450.00,8.00,7.67,-4.2,flat
-T10,CPQ add-on,CPQ add-on,Sales,flat_year,9600.00,9600.00,,13,,11,0,0,0,1,1,0,0.9167,872.73,11.67,11.00,-5.7,flat
-T11,Dialler,Dialler,Sales,per_seat_month,10080.00,10080.00,12,11,1,7,1,1,1,1,1,0,0.7000,1440.00,9.00,7.00,-22.2,falling
-T12,Marketing automation,Marketing automation,Marketing,flat_year,18000.00,18720.00,,11,,8,0,0,0,1,1,1,0.8889,2250.00,9.00,8.00,-11.1,falling
-T13,Webinar platform,Webinar platform,Marketing,flat_year,6000.00,6000.00,,5,,3,0,1,0,1,0,0,0.6000,2000.00,3.67,3.00,-18.2,falling
-T14,Customer success platform,Customer success platform,Customer Success,per_seat_month,13440.00,13440.00,8,8,0,5,0,1,1,1,0,0,0.6250,2688.00,5.67,5.67,0.0,flat
-T15,Contract storage,Contract storage,Finance,flat_year,7200.00,7200.00,,11,,9,1,0,1,0,1,0,0.9000,800.00,9.33,9.00,-3.6,flat
-T16,Chat widget,Chat widget,Marketing,flat_year,3600.00,3600.00,,7,,5,0,1,0,1,0,0,0.7143,720.00,6.00,5.33,-11.1,falling
-T17,Lead routing add-on,Lead routing add-on,,flat_year,4800.00,4800.00,,4,,3,1,0,0,0,1,0,1.0000,1600.00,2.67,2.67,0.0,flat
-T18,Sales content library,Sales content library,Sales,per_seat_month,2880.00,2880.00,20,16,4,12,4,2,0,2,0,0,0.7500,240.00,11.67,11.00,-5.7,flat
-T19,Prospect video,Prospect video,Sales,per_seat_month,3600.00,3600.00,10,9,1,8,2,0,0,1,0,0,0.8889,450.00,9.00,7.67,-14.8,falling
-T20,Survey tool,Survey tool,Customer Success,flat_year,1200.00,1200.00,,3,,1,0,2,0,0,0,0,0.3333,1200.00,1.00,1.00,0.0,flat
-T21,Data warehouse sync,Data warehouse sync,RevOps,flat_year,8400.00,8400.00,,3,,1,0,0,0,0,2,0,1.0000,8400.00,1.00,1.00,0.0,flat
-T22,List cleaning,List cleaning,Marketing,per_seat_month,1800.00,1800.00,3,3,0,1,0,1,0,0,1,0,0.5000,1800.00,1.00,1.00,0.0,flat
+tool_id,name,category,owner_team,price_model,annual_cost_eur,cost_after_uplift_eur,seats_bought,seats_assigned,seats_unassigned,seats_active,seats_underused,seats_unused_never,seats_unused_lapsed,seats_quiet,seats_leaver,seats_protected,seats_grace,active_share,cost_per_active_user_eur,trend_first3_avg,trend_last3_avg,trend_pct,trend
+T01,CRM,CRM,Sales,per_seat_month,36000.00,37800.00,40,36,4,29,0,1,0,0,4,1,1,0.8529,1241.38,32.33,29.67,-8.2,flat
+T02,Sales engagement A,Sales engagement,Sales,per_seat_month,25080.00,26334.00,22,21,1,17,0,0,0,0,2,2,0,0.8947,1475.29,19.00,17.00,-10.5,falling
+T03,Data enrichment A,Data enrichment,RevOps,per_seat_month,13440.00,16128.00,16,14,2,11,1,1,0,0,0,2,0,0.9167,1221.82,10.33,11.00,6.5,flat
+T04,Data enrichment B,Data enrichment,Marketing,per_seat_month,7920.00,7920.00,12,10,2,4,0,2,1,0,1,2,0,0.5000,1980.00,5.67,4.00,-29.4,falling
+T05,Conversation recording,Conversation recording,Sales,per_seat_month,14400.00,14400.00,20,18,2,11,0,0,3,0,2,1,1,0.6875,1309.09,16.00,11.00,-31.2,falling
+T06,E-signature,E-signature,Sales,per_seat_month,5040.00,5040.00,14,12,2,8,0,0,1,1,1,1,0,0.7273,630.00,10.33,8.33,-19.4,falling
+T07,Scheduling links,Scheduling links,Sales,per_seat_month,2640.00,2640.00,22,18,4,17,0,0,0,0,1,0,0,0.9444,155.29,18.00,16.67,-7.4,flat
+T08,Intent data,Intent data,Marketing,flat_year,24000.00,24000.00,,7,,5,1,1,0,0,0,1,0,0.8333,4800.00,4.33,5.00,15.4,rising
+T09,BI dashboards,BI dashboards,RevOps,per_seat_month,3600.00,3600.00,15,13,2,8,3,2,0,1,1,1,0,0.6667,450.00,8.00,7.67,-4.2,flat
+T10,CPQ add-on,CPQ add-on,Sales,flat_year,9600.00,9600.00,,13,,11,0,0,0,0,1,1,0,0.9167,872.73,11.67,11.00,-5.7,flat
+T11,Dialler,Dialler,Sales,per_seat_month,10080.00,10080.00,12,11,1,7,1,1,1,0,1,1,0,0.7000,1440.00,9.00,7.00,-22.2,falling
+T12,Marketing automation,Marketing automation,Marketing,flat_year,18000.00,18720.00,,11,,8,0,0,0,0,1,1,1,0.8889,2250.00,9.00,8.00,-11.1,falling
+T13,Webinar platform,Webinar platform,Marketing,flat_year,6000.00,6000.00,,5,,3,0,1,0,0,1,0,0,0.6000,2000.00,3.67,3.00,-18.2,falling
+T14,Customer success platform,Customer success platform,Customer Success,per_seat_month,13440.00,13440.00,8,8,0,5,0,1,1,0,1,0,0,0.6250,2688.00,5.67,5.67,0.0,flat
+T15,Contract storage,Contract storage,Finance,flat_year,7200.00,7200.00,,11,,9,1,0,0,1,0,1,0,0.9000,800.00,9.33,9.00,-3.6,flat
+T16,Chat widget,Chat widget,Marketing,flat_year,3600.00,3600.00,,7,,5,0,1,0,0,1,0,0,0.7143,720.00,6.00,5.33,-11.1,falling
+T17,Lead routing add-on,Lead routing add-on,,flat_year,4800.00,4800.00,,4,,3,1,0,0,0,0,1,0,1.0000,1600.00,2.67,2.67,0.0,flat
+T18,Sales content library,Sales content library,Sales,per_seat_month,2880.00,2880.00,20,16,4,12,4,2,0,0,2,0,0,0.7500,240.00,11.67,11.00,-5.7,flat
+T19,Prospect video,Prospect video,Sales,per_seat_month,3600.00,3600.00,10,9,1,8,2,0,0,0,1,0,0,0.8889,450.00,9.00,7.67,-14.8,falling
+T20,Survey tool,Survey tool,Customer Success,flat_year,1200.00,1200.00,,3,,1,0,2,0,0,0,0,0,0.3333,1200.00,1.00,1.00,0.0,flat
+T21,Data warehouse sync,Data warehouse sync,RevOps,flat_year,8400.00,8400.00,,3,,1,0,0,0,0,0,2,0,1.0000,8400.00,1.00,1.00,0.0,flat
+T22,List cleaning,List cleaning,Marketing,per_seat_month,1800.00,1800.00,3,3,0,1,0,1,0,0,0,1,0,0.5000,1800.00,1.00,1.00,0.0,flat

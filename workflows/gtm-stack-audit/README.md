@@ -31,7 +31,7 @@ One tool followed from input to plan: Data enrichment B, a second enrichment too
 
 ```
 K04,T04,12,per_seat_month,55.00,annual,12,2026-02-20,2027-02-20,30,true,,
-T04,Data enrichment B,Data enrichment,Marketing,per_seat_month,7920.00,7920.00,12,10,2,4,0,2,1,1,2,0,0.5000,1980.00,5.67,4.00,-29.4,falling
+T04,Data enrichment B,Data enrichment,Marketing,per_seat_month,7920.00,7920.00,12,10,2,4,0,2,1,0,1,2,0,0.5000,1980.00,5.67,4.00,-29.4,falling
 T03,T04,3,0.8800,1.0000,1.0000,0.6000,1.0000,1.0000,true,true,T04,T03,T04,T03,"both directions covered, fewer active users goes",11,4,false,,
 T04,Data enrichment B,K04,2027-02-20,12,true,30,2027-01-21,2026-12-22,82,52,upcoming,7920.00,7920.00,0,2027-02-20,2027-01-21,Renews automatically unless notice is given by the deadline
 | M02 | Data enrichment B | Retire Data enrichment B and move its users to Data enrichment A | €5,904 | €4,677 | 2027-02-20 | medium (4) | medium | 2027-01-21 | Head of Marketing |
@@ -43,9 +43,9 @@ The contract line says 12 seats at 55.00 a month, renewing on 2027-02-20 with 30
 
 The data is synthetic and the company invented, so these are results on made-up inputs, not on a real stack.
 
-- The 22 tools cost €222,720 a year. Of 253 assigned seats, 26 are unused, 21 belong to leavers and 25 more are bought and assigned to nobody.
-- The plan has 22 items. Run-rate saving is €31,968 to €46,884 a year (14.4% to 21.1% of spend). Only €22,016 to €31,103 of it lands in the next 12 months.
-- Quick wins are €19,824 to €24,660, medium €12,144 and large €0 to €10,080. The large rung is a range from zero because it rests on a pilot.
+- The 22 tools cost €222,720 a year. Of 253 assigned seats, 23 are unused, 21 belong to leavers and 25 more are bought and assigned to nobody. Three more sit idle for two months but were used within four, so they are called quiet and kept.
+- The plan has 22 items. Run-rate saving is €31,728 to €46,644 a year (14.2% to 20.9% of spend). Only €21,895 to €30,983 of it lands in the next 12 months.
+- Quick wins are €19,584 to €24,420, medium €12,144 and large €0 to €10,080. The large rung is a range from zero because it rests on a pilot.
 - One notice deadline has already passed (Intent data, renews 2027-01-09, so nothing is booked before 2028-01-09). One more is open now (Conversation recording, notice by 2026-12-25).
 - The CRM and Sales engagement A are left alone. The second is heavily used and 11% of spend.
 - Weighted by real use, 2 of 231 tool pairs overlap. A plain count of shared capabilities flags 16 and would retire 12 tools against 2.
@@ -57,7 +57,7 @@ The data is synthetic and the company invented, so these are results on made-up 
 
 ![Savings by rung](reports/charts/savings_by_rung.png)
 
-[`reports/STACK_AUDIT.md`](reports/STACK_AUDIT.md) is the memo. [`reports/VALIDATION.md`](reports/VALIDATION.md) compares what was found with what was planted, including three misses: users who use a tool once a quarter look unused.
+[`reports/STACK_AUDIT.md`](reports/STACK_AUDIT.md) is the memo. [`reports/VALIDATION.md`](reports/VALIDATION.md) compares what was found with what was planted, including the three quarterly users the first version cut.
 
 ## How the parts work
 
@@ -100,14 +100,14 @@ The run rebuilds the inputs, the answer key, `out/` and `reports/` from one seed
 
 ## The step to cut
 
-The large rung. It has one item, books nothing in its low case, and its high case is €10,080 of the €46,884 total. Effort is high. The saving depends on a pilot the data cannot run, and the same tool already gets a seat cut in the quick rung. The weighted overlap score stays: it flags 2 pairs where the plain count flags 16, and a plain count would retire the webinar platform because other tools list its side features, while webinar hosting, most of its use, is covered by nothing else.
+The large rung. It has one item, books nothing in its low case, and its high case is €10,080 of the €46,644 total. Effort is high. The saving depends on a pilot the data cannot run, and the same tool already gets a seat cut in the quick rung. The weighted overlap score stays: it flags 2 pairs where the plain count flags 16, and a plain count would retire the webinar platform because other tools list its side features, while webinar hosting, most of its use, is covered by nothing else.
 
 ## Limits
 
 - The data is synthetic and the company invented. Nothing here is a real-world result.
 - Planted problems were written by the same build that finds them. Finding them shows the code agrees with its own test data.
 - The large-rung thresholds were set after seeing which tool they picked. The overlap gap against a plain count also depends on how many capabilities the generated tools list but never use.
-- Usage is monthly, so "the last 60 days" is two whole months. A quarterly user looks unused.
+- Usage is monthly, so "the last 60 days" is two whole months. A seat used within four months is called quiet and kept. That fixes quarterly users, and a user who returns less often than that still looks unused. The four-month rule was added after the first run cut three quarterly users, so the validation no longer tests it independently.
 - No termination fees, early-exit rights or vendor negotiation history are in the data. Prices are invented.
 - The uplift range (a quarter to three quarters won back) is a typed assumption.
 

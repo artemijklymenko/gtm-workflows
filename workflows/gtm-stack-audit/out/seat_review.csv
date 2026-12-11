@@ -98,7 +98,7 @@ T05,R19,standard,active,2024-05-14,0,308,unused_lapsed
 T05,R20,standard,active,2026-11-12,0,0,grace
 T05,X01,standard,left,2024-02-22,0,147,leaver
 T05,X02,standard,left,2024-01-07,0,241,leaver
-T06,F01,standard,active,2024-02-02,0,127,unused_lapsed
+T06,F01,standard,active,2024-02-02,0,127,quiet
 T06,F02,standard,active,2024-04-04,0,39,unused_lapsed
 T06,R02,standard,active,2024-03-19,104,548,active
 T06,R03,standard,active,2024-01-09,96,558,active
@@ -145,7 +145,7 @@ T09,M05,standard,active,2024-05-02,0,0,unused_never
 T09,R01,standard,active,2024-07-06,86,551,active
 T09,R02,standard,active,2024-04-28,106,519,active
 T09,R03,standard,active,2024-02-19,84,521,active
-T09,R16,standard,active,2024-02-19,0,109,unused_lapsed
+T09,R16,standard,active,2024-02-19,0,109,quiet
 T09,R17,admin,active,2024-03-21,7,21,protected
 T09,X03,standard,left,2024-03-13,0,343,leaver
 T10,R02,standard,active,2024-05-17,99,553,active
@@ -198,7 +198,7 @@ T14,R20,standard,active,2024-09-24,7,26,active
 T14,X05,standard,left,2024-04-30,25,510,leaver
 T15,F01,standard,active,2024-01-15,90,546,active
 T15,F02,standard,active,2024-06-02,99,588,active
-T15,F03,standard,active,2024-03-28,0,135,unused_lapsed
+T15,F03,standard,active,2024-03-28,0,135,quiet
 T15,R01,standard,active,2024-05-04,4,28,underused
 T15,R02,standard,active,2024-03-28,8,42,active
 T15,R03,standard,active,2024-05-09,12,42,active

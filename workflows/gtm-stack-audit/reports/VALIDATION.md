@@ -7,12 +7,12 @@ The generator planted these problems on purpose and wrote them to `answer/`. The
 | Problem | Planted | Found | Missed | Extra | Missed items | Note |
 |---|---|---|---|---|---|---|
 | Seats never used | 16 | 16 | 0 | 0 | none |  |
-| Seats that lapsed | 6 | 6 | 0 | 4 | none |  |
+| Seats that lapsed | 6 | 6 | 0 | 1 | none |  |
 | Seats of leavers | 21 | 21 | 0 | 0 | none |  |
 | New joiner inside grace, wrongly called unused | 3 | 3 | 0 | 0 | none | found means not flagged |
 | Idle integration seat, wrongly called unused | 1 | 1 | 0 | 0 | none | found means not flagged |
 | Admin seat, wrongly called unused | 15 | 15 | 0 | 0 | none | found means not flagged |
-| Quarterly user, wrongly called unused | 3 | 0 | 3 | 0 | ('T06', 'F01'), ('T09', 'R16'), ('T15', 'F03') | found means not flagged |
+| Quarterly user, wrongly called unused | 3 | 3 | 0 | 0 | none | found means not flagged |
 | Overlap pairs flagged | 2 | 2 | 0 | 0 | none |  |
 | Retire direction of those pairs | 2 | 2 | 0 | 0 | none |  |
 | Near-threshold decoy left unflagged | 1 | 1 | 0 | 0 | none | found means not flagged |
@@ -30,7 +30,7 @@ The generator planted these problems on purpose and wrote them to `answer/`. The
 
 Extra means flagged by the pipeline and not planted. Each one is checked here.
 
-- Seats that lapsed: T06 F01 (generated as quarterly), T06 F02 (generated as light), T09 R16 (generated as quarterly), T15 F03 (generated as quarterly)
+- Seats that lapsed: T06 F02 (generated as light)
 
 - Heavily used expensive tool left alone: T01
 
@@ -38,18 +38,18 @@ Extra means flagged by the pipeline and not planted. Each one is checked here.
 
 Each seat was generated with a behaviour. Light users are generated to make a few key actions a month, so some land under the under-used line and some above it. That boundary case is noise on purpose.
 
-Quarterly users are the planted false alarm: the two-month definition of active cannot tell them from people who stopped.
+Quarterly users are the planted false alarm. The two-month window alone cannot tell them from people who stopped, so a seat idle for two months but used within four is called quiet and is never cut. A user who comes back less often than every four months would still look unused.
 
-| Intended | active | underused | unused_never | unused_lapsed | leaver | protected | grace |
-|---|---|---|---|---|---|---|---|
-| active | 141 | 0 | 0 | 0 | 0 | 0 | 0 |
-| active_or_underused | 29 | 14 | 0 | 1 | 0 | 0 | 0 |
-| grace | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
-| leaver | 0 | 0 | 0 | 0 | 21 | 0 | 0 |
-| periodic | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
-| protected | 0 | 0 | 0 | 0 | 0 | 19 | 0 |
-| unused_lapsed | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
-| unused_never | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
+| Intended | active | underused | quiet | unused_never | unused_lapsed | leaver | protected | grace |
+|---|---|---|---|---|---|---|---|---|
+| active | 141 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| active_or_underused | 29 | 14 | 0 | 0 | 1 | 0 | 0 | 0 |
+| grace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| leaver | 0 | 0 | 0 | 0 | 0 | 21 | 0 | 0 |
+| periodic | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| protected | 0 | 0 | 0 | 0 | 0 | 0 | 19 | 0 |
+| unused_lapsed | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 |
+| unused_never | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
 
 ## What this does not show
 
