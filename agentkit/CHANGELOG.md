@@ -1,0 +1,5 @@
+# Changelog
+
+- 2026-12-11: Design page.
+- 2026-12-11: Schema validator, clock and repo root helper.
+- 2026-12-11: Model contract with baseline, replay and live back ends.

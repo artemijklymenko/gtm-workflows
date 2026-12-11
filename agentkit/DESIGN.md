@@ -61,6 +61,7 @@ Modules: `schema`, `model`, `guard`, `approval`, `audit`, `evals`, `manifest`, `
 Choices made without anyone to ask (the brief left them open):
 
 - Result shape: a failed model step returns `ModelResult(data=None, failure=<code>, errors=[...])`. It does not raise, so one bad record does not stop a batch. Cap, auth and fatal errors do raise, because the whole run must stop.
+- A transient error that is still there after the one retry fails that step (`failure` is `unavailable`) and the run goes on, because the call cap bounds the cost. Auth errors and other non-transient errors stop the run.
 - A proposal with the same fingerprint as one still pending or approved returns that proposal. No duplicate is created.
 - `execute` also looks for an approval event for that proposal and fingerprint in the audit log. A status edited by hand to `approved` is refused.
 - The writer given to `execute` receives the proposal dict and should be safe to run twice, keyed on the proposal id. A crash between the write and the status change cannot be undone by the kit.
