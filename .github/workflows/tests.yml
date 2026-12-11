@@ -68,10 +68,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r segment-coverage/requirements.txt
-      - run: python -m pytest segment-coverage/tests -q
-      - run: python segment-coverage/run.py
-      - run: python segment-coverage/validate.py
+      - run: pip install -r workflows/segment-coverage/requirements.txt
+      - run: python -m pytest workflows/segment-coverage/tests -q
+      - run: python workflows/segment-coverage/run.py
+      - run: python workflows/segment-coverage/validate.py
       - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
         run: git diff --exit-code -- . ':(exclude)*.png'
 

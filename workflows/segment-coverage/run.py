@@ -1,4 +1,4 @@
-"""One command regenerates everything: python segment-coverage/run.py"""
+"""One command regenerates everything: python workflows/segment-coverage/run.py"""
 import os
 import sys
 

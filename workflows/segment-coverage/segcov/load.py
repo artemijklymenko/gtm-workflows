@@ -6,12 +6,23 @@ import os
 import yaml
 
 
+def find_repo_root():
+    """Walk up from this file to the folder that holds data/out/accounts.csv."""
+    folder = os.path.dirname(os.path.abspath(__file__))
+    while True:
+        if os.path.isfile(os.path.join(folder, "data", "out", "accounts.csv")):
+            return folder
+        parent = os.path.dirname(folder)
+        if parent == folder:
+            raise FileNotFoundError("repo root not found: no parent folder holds data/out/accounts.csv")
+        folder = parent
+
+
 def load_config(path):
-    """Read config.yaml and attach the absolute data directory."""
+    """Read config.yaml and attach the absolute data directory (data_dir is relative to the repo root)."""
     with open(path) as f:
         cfg = yaml.safe_load(f)
-    base = os.path.dirname(os.path.abspath(path))
-    cfg["data_dir_abs"] = os.path.normpath(os.path.join(base, cfg["data_dir"]))
+    cfg["data_dir_abs"] = os.path.normpath(os.path.join(find_repo_root(), cfg["data_dir"]))
     return cfg
 
 

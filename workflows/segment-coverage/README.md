@@ -12,7 +12,7 @@ It pulls each rep's win rate toward the rate of the other reps in the same segme
 - **A planning model, not a live system.** It runs once on a CSV export. Nothing is connected to a CRM.
 - **One year of data is thin.** It points to one segment. One rep-by-segment cell is on a watch list and cannot be told apart from chance. Even the segment evidence stops just short of the bar. The rule that sets the bar was written after the answer key was read, so the bar was not fixed in advance of the key (see [VALIDATION.md](VALIDATION.md)).
 - The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
-- Terms are explained in the [glossary](../docs/GLOSSARY.md).
+- Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -156,10 +156,10 @@ The bar rule that moved both bars stricter was introduced after the key had been
 ## Run it yourself
 
 ```
-pip install -r segment-coverage/requirements.txt
-python segment-coverage/run.py
-python -m pytest segment-coverage/tests -q
-python segment-coverage/validate.py
+pip install -r workflows/segment-coverage/requirements.txt
+python workflows/segment-coverage/run.py
+python -m pytest workflows/segment-coverage/tests -q
+python workflows/segment-coverage/validate.py
 ```
 
 `run.py` rewrites `reports/` from `data/out/*.csv` and takes about 75 seconds (the shuffle tests). `validate.py` rewrites `VALIDATION.md`. The data files and `company/` are not modified.

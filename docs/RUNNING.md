@@ -45,9 +45,9 @@ python -m pytest workflows/customer-health-and-solution-priority -q
 python workflows/customer-health-and-solution-priority/run.py
 
 # segment coverage (run.py about 75 s, validate.py about 45 s)
-python -m pytest segment-coverage/tests -q
-python segment-coverage/run.py
-python segment-coverage/validate.py
+python -m pytest workflows/segment-coverage/tests -q
+python workflows/segment-coverage/run.py
+python workflows/segment-coverage/validate.py
 
 # AI account scoring
 python -m pytest ai-account-scoring -q
