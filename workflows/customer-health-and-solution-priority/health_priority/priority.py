@@ -2,7 +2,7 @@
 
 Two lenses, kept apart:
   retention = ARR x risk weight x (value to customer / 5) / effort
-  expansion = ARR x healthy weight x sqrt(value to customer x value to us) / 5 / effort
+  expansion = ARR x healthy weight x sqrt(value to customer x value to the company) / 5 / effort
 Health is never one multiplier on a single score: the retention lens rises with risk, the expansion lens falls.
 """
 import math
@@ -76,7 +76,7 @@ def release_status(requests_for_solution, cfg):
 
 
 def dedupe_customer_solution(reqs):
-    """Keep one request per customer: highest value to customer, then value to us, then latest date."""
+    """Keep one request per customer: highest value to customer, then value to the company, then latest date."""
     best = {}
     for r in reqs:
         key = r["customer_id"]
@@ -89,7 +89,7 @@ def dedupe_customer_solution(reqs):
 def lost_demand(requests_for_solution, customers, health_now):
     """Requests and booked revenue from customers that already left (churned), for one solution.
 
-    This is win-back and "we lost them waiting for this" evidence. It is shown beside the ranking and is not
+    This is win-back and "lost while waiting for this" evidence. It is shown beside the ranking and is not
     part of the scores. Booked ARR (what they paid before leaving) is counted once per customer.
     lost_or_at_risk_share is the share of all requests for the solution that came from customers that churned
     or downgraded, or that are red or flagged now.

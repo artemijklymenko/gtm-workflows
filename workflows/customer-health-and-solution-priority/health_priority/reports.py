@@ -344,10 +344,10 @@ def solution_report(R, chart_dir="charts"):
              + ("Depends on a choice: " + "; ".join(f"{n} (build now in {c} of {summ['n']})" for n, c in sorted(some, key=lambda x: -x[1])) + ". " if some else "")
              + "Sell, verify and validate labels come from the release rule and the decline guards, so these choices do not change them.\n")
     L.append("Two modelling limits. Effort is an ordinal 1 to 5 scale used here as if it were a ratio, so effort 4 is treated as twice effort 2. "
-             "\"Value to us\" may already reflect customer size, so revenue can count twice in the expansion lens: once as ARR and once inside the value score.\n")
+             "\"Value to the company\" may already reflect customer size, so revenue can count twice in the expansion lens: once as ARR and once inside the value score.\n")
     L.append("## Two questions, two lists\n")
     for lens, title, note in (("retention", "Retention: which requests protect revenue that is at risk?", "ARR x risk weight (red 1.0, amber 0.4, green 0, silent decline at least 0.6) x value to customer / 5, divided by effort."),
-                              ("expansion", "Expansion: which requests grow revenue that is healthy?", "ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x value to us) / 5, divided by effort.")):
+                              ("expansion", "Expansion: which requests grow revenue that is healthy?", "ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x value to the company) / 5, divided by effort.")):
         L.append(f"### {title}\n")
         L.append(note + "\n")
         rk = priority.ranked(rows, lens)[:8]
@@ -356,7 +356,7 @@ def solution_report(R, chart_dir="charts"):
         L.append(NOT_ADDITIVE + "\n")
     L.append("### Retention evidence from customers that already left\n")
     L.append("The ranking leaves out churned customers, and \"revenue at risk\" counts current customers only. That understates demand that came from customers who have already gone. "
-             "This table shows it beside the ranking. It is win-back and \"we lost them waiting for this\" evidence and is not part of any score. "
+             "This table shows it beside the ranking. It is win-back and \"lost while waiting for this\" evidence and is not part of any score. "
              "Booked ARR is what the customer paid before it left, counted once per customer per solution.\n")
     lost_rows = sorted(rows, key=lambda r: (-r["churned_requests"], -r["lost_or_at_risk_share"]))
     lost_rows = [r for r in lost_rows if r["churned_requests"]]
@@ -402,7 +402,7 @@ def solution_report(R, chart_dir="charts"):
         by_csm.setdefault(R["customers"][r["customer_id"]]["csm_name"], []).append(r)
     rows_csm = [(n, len(v), f"{statistics.mean(x['value_to_customer'] for x in v):.2f}", f"{statistics.mean(x['value_to_us'] for x in v):.2f}") for n, v in sorted(by_csm.items())]
     L.append("Scores entered by different people can mean different things. Average scores by the CSM who owns the customer:\n")
-    L.append(table(["CSM", "Requests", "Avg value to customer", "Avg value to us"], rows_csm) + "\n")
+    L.append(table(["CSM", "Requests", "Avg value to customer", "Avg value to the company"], rows_csm) + "\n")
     L.append("Popular against valuable: the count of requests is not in the formula. Highest request count against rank on the mix:\n")
     popular = sorted(rows, key=lambda r: -r["requests"])[:4]
     mix_rank = {r["solution_id"]: i + 1 for i, r in enumerate(sorted(rows, key=lambda r: -r["mix"]))}

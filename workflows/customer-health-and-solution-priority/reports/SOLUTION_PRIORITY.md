@@ -61,7 +61,7 @@ One choice changes at a time; everything else stays as in the config. Effort exp
 
 Holds in every setting (12 of 12): Shift swap marketplace. Depends on a choice: Offline mobile mode (build now in 11 of 12); Route optimisation (build now in 11 of 12); Overtime and labour-law alerts (build now in 3 of 12). Sell, verify and validate labels come from the release rule and the decline guards, so these choices do not change them.
 
-Two modelling limits. Effort is an ordinal 1 to 5 scale used here as if it were a ratio, so effort 4 is treated as twice effort 2. "Value to us" may already reflect customer size, so revenue can count twice in the expansion lens: once as ARR and once inside the value score.
+Two modelling limits. Effort is an ordinal 1 to 5 scale used here as if it were a ratio, so effort 4 is treated as twice effort 2. "Value to the company" may already reflect customer size, so revenue can count twice in the expansion lens: once as ARR and once inside the value score.
 
 ## Two questions, two lists
 
@@ -84,7 +84,7 @@ Revenue is the current ARR of the customers behind each solution, counted once p
 
 ### Expansion: which requests grow revenue that is healthy?
 
-ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x value to us) / 5, divided by effort.
+ARR x healthy weight (green 1.0, amber 0.5, red 0) x sqrt(value to customer x value to the company) / 5, divided by effort.
 
 | Rank | Solution | Score | Customers | Revenue behind it | At risk | Effort |
 |---|---|---|---|---|---|---|
@@ -101,7 +101,7 @@ Revenue is the current ARR of the customers behind each solution, counted once p
 
 ### Retention evidence from customers that already left
 
-The ranking leaves out churned customers, and "revenue at risk" counts current customers only. That understates demand that came from customers who have already gone. This table shows it beside the ranking. It is win-back and "we lost them waiting for this" evidence and is not part of any score. Booked ARR is what the customer paid before it left, counted once per customer per solution.
+The ranking leaves out churned customers, and "revenue at risk" counts current customers only. That understates demand that came from customers who have already gone. This table shows it beside the ranking. It is win-back and "lost while waiting for this" evidence and is not part of any score. Booked ARR is what the customer paid before it left, counted once per customer per solution.
 
 | Solution | Requests from churned customers | Still open when they left | Churned customers | Booked ARR of churned customers | Share of all requests from customers lost or at risk |
 |---|---|---|---|---|---|
@@ -163,7 +163,7 @@ Revenue behind a solution is the current ARR of each customer that asked for it,
 
 Scores entered by different people can mean different things. Average scores by the CSM who owns the customer:
 
-| CSM | Requests | Avg value to customer | Avg value to us |
+| CSM | Requests | Avg value to customer | Avg value to the company |
 |---|---|---|---|
 | Greta Lindholm | 71 | 3.77 | 4.20 |
 | Rafael Costa | 77 | 3.81 | 3.96 |

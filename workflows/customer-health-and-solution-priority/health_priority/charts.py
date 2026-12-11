@@ -270,7 +270,7 @@ def bubble_chart(rows, path, min_built_requests=2):
     cb.set_label("Share of the revenue behind the solution that is at risk")
     cb.ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     fig.text(0.01, 0.012, "Revenue is the ARR of customers still waiting, counted once per solution; customers overlap across solutions, so sizes do not add up. "
-             "Value score = average of value to customer and value to us.", fontsize=7.5, color=style.GREY)
+             "Value score = average of value to customer and value to the company.", fontsize=7.5, color=style.GREY)
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
 

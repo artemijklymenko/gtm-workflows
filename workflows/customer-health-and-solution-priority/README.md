@@ -79,7 +79,7 @@ It is flagged when usage share over the last 3 months is at least 12% below its 
 | Lens | Question | Formula (divided by effort 1-5) |
 |---|---|---|
 | Retention | Which requests protect revenue at risk? | ARR (annual recurring revenue) x risk weight x value to customer / 5 |
-| Expansion | Which requests grow healthy revenue? | ARR x healthy weight x sqrt(value to customer x value to us) / 5 |
+| Expansion | Which requests grow healthy revenue? | ARR x healthy weight x sqrt(value to customer x value to the company) / 5 |
 
 Risk weight: red 1.0, amber 0.4, green 0, second opinion at least 0.6. Healthy weight: green 1.0, amber 0.5, red 0. A too-new customer counts 0 on retention and 0.5 on expansion. The lenses use opposite weights, so an at-risk customer's request can matter more, not less.
 

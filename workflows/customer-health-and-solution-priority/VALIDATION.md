@@ -64,13 +64,13 @@ Limits:
 
 ## Solution demand (key section 9)
 
-Planted: Payroll export most popular (37 requests from 31 customers, 2.7 million EUR booked ARR), Route optimisation next (29). Four solutions with 3 or 4 customers. Offline mobile mode skewed to at-risk customers (61% of its requests against 20% overall). Custom branding themes cheap (effort 1), low value (average value to us 1.4), 16 requests.
+Planted: Payroll export most popular (37 requests from 31 customers, 2.7 million EUR booked ARR), Route optimisation next (29). Four solutions with 3 or 4 customers. Offline mobile mode skewed to at-risk customers (61% of its requests against 20% overall). Custom branding themes cheap (effort 1), low value (average value to the company 1.4), 16 requests.
 
 What the reports show:
 - Request counts in the data: Payroll export 37 requests from 31 customers (EUR 2,710,872 booked ARR), Route optimisation 29 from 27. The report ranks 32 live requests from 26 customers for Payroll export, because it leaves out churned customers, Declined and Sold requests, and customers that already have it. The expansion lens is led by Payroll export, and Payroll export ranks 1 of 15 on the mix.
 - The four thin solutions (Customer self-service booking portal, Time-off calendar sync, Fleet telematics integration, ERP connector) have 4, 2, 2, 3 waiting customers. They are the four lowest on the mix. Actions: Customer self-service booking portal is "Validate with the account owner"; Time-off calendar sync is "Validate with the account owner"; Fleet telematics integration is "Validate with the account owner"; ERP connector is "Backlog". None is declined automatically. The key does not say whether to decline them, so this stays a decision for the account owners.
 - Offline mobile mode: 18 requests in all; 6 came from 5 churned customers (EUR 224,575 booked ARR). 61% of its requests come from customers lost or at risk (churned, downgraded, red now or flagged), against 20% of all requests. It is first on the retention lens (Offline mobile mode) and its action is "Build now". Revenue at risk counts current customers only, so its at-risk revenue share is 18%, which understates how lopsided the demand is; the churned-customer columns in SOLUTION_PRIORITY.md show the rest.
-- Custom branding themes: 16 requests in the data, average value to us 1.4, effort 1. The report scores its value at 2.0 (ARR-weighted, waiting customers), below the hurdle of 2.5, and marks it Backlog. The value floor was added during the build, before the key was read.
+- Custom branding themes: 16 requests in the data, average value to the company 1.4, effort 1. The report scores its value at 2.0 (ARR-weighted, waiting customers), below the hurdle of 2.5, and marks it Backlog. The value floor was added during the build, before the key was read.
 
 ## Changes made after the answer key was read
 

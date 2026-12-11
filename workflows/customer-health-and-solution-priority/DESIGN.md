@@ -15,7 +15,7 @@ flowchart TD
   A --> D["Second opinion check for large accounts (usage fall)"]
   C --> E["At-risk list for CSMs: open alerts first"]
   D --> E
-  F["Requests logged with value to customer, value to us, effort, stage"] --> G["Join customer health and contract revenue"]
+  F["Requests logged with value to customer, value to the company, effort, stage"] --> G["Join customer health and contract revenue"]
   C --> W["Watch list: amber customers on no alert list"]
   C --> G
   D --> G
@@ -68,7 +68,7 @@ Amber customers are not alerts and would appear only in the heatmap, so the heal
 Per request, per lens. Value on a 1-5 scale is divided by 5. Revenue is the customer's current ARR.
 
 - Retention lens: ARR x risk weight x (value to customer / 5). Risk weight: red 1.0, amber 0.4, green 0.0, silent decline at least 0.6.
-- Expansion lens: ARR x healthy weight x sqrt(value to customer x value to us) / 5. Healthy weight: green 1.0, amber 0.5, red 0.0.
+- Expansion lens: ARR x healthy weight x sqrt(value to customer x value to the company) / 5. Healthy weight: green 1.0, amber 0.5, red 0.0.
 - Both are divided by effort (1-5). Requests at a stage that is not live (Declined, Sold), requests from churned customers and requests from customers that already have the solution (their own request is Built or Sold) are out of the ranking. Each left-out request is counted once, under the first reason that applies, in that order, so the counts add up to all requests and match the stage chart. Requests from churned customers are shown beside it as win-back evidence.
 
 Health does not multiply the score as one number, because an at-risk customer's request can matter more, not less. That is why the two lenses use opposite weights: the retention lens grows with risk, the expansion lens shrinks with it. Keeping them apart stops a red customer's request from being ranked down as "low health".
@@ -80,7 +80,7 @@ Roll-up per solution: customers asking, requests, revenue behind it, revenue at 
 A solution counts as released only if at least 2 requests for it are at stage Built (`min_built_requests`). Sold (a signed order) never counts, because an order does not mean it shipped. Exactly one Built request means "verify release status". Customers whose own request is already Built or Sold are not still waiting: they are removed from the demand scores and shown as "already have it". Rule: released means "sell what is already built"; an unbuilt solution is "build now" only if it clears a priority hurdle on the mix (0.15), clears a value hurdle (value score 2.5, a deliberate second gate) and fits an effort budget (12 effort points, taken in mix order and stopping at the first that does not fit); those that clear both hurdles but not the budget are "next"; scaled mix under 0.10 means "decline", except that a solution is never declined automatically when a request for it is Committed, when a requesting customer holds 100,000 EUR or more, or when its mix is within 0.05 of the decline line; those are labelled "validate with the account owner"; the rest is "backlog".
 
 ## 6. The chart problem and the fix
-Scores are whole numbers 1-5 and effort is one value per solution, so request-level points sit on a grid and hide how many requests are behind each one. Fix: one bubble per solution. x = effort (1-5, with a small fixed offset per solution so equal efforts do not overlap), y = ARR-weighted value score (average of value to customer and value to us, 1-5), size = revenue behind the solution, colour = share of that revenue at risk, plus a label and a marker shape for the top share group. Request-level view: a grid showing the count of requests per cell instead of points.
+Scores are whole numbers 1-5 and effort is one value per solution, so request-level points sit on a grid and hide how many requests are behind each one. Fix: one bubble per solution. x = effort (1-5, with a small fixed offset per solution so equal efforts do not overlap), y = ARR-weighted value score (average of value to customer and value to the company, 1-5), size = revenue behind the solution, colour = share of that revenue at risk, plus a label and a marker shape for the top share group. Request-level view: a grid showing the count of requests per cell instead of points.
 
 ## 7. What breaks first and how it would be found
 - Scores entered by different people mean different things: compare average scores per CSM; a CSM whose average is far from the rest is a calibration issue.

@@ -147,7 +147,7 @@ def validation_md(R):
     pn, pc, pb = all_req(pe["solution_id"])
     rnn, rc, _ = all_req(ro["solution_id"])
     L.append(f"Planted: Payroll export most popular ({KEY['payroll'][0]} requests from {KEY['payroll'][1]} customers, {KEY['payroll'][2]} booked ARR), Route optimisation next ({KEY['route'][0]}). Four solutions with 3 or 4 customers. "
-             f"Offline mobile mode skewed to at-risk customers ({KEY['offline_share']:.0%} of its requests against {KEY['all_share']:.0%} overall). Custom branding themes cheap (effort {KEY['branding'][2]}), low value (average value to us {KEY['branding'][1]}), {KEY['branding'][0]} requests.\n")
+             f"Offline mobile mode skewed to at-risk customers ({KEY['offline_share']:.0%} of its requests against {KEY['all_share']:.0%} overall). Custom branding themes cheap (effort {KEY['branding'][2]}), low value (average value to the company {KEY['branding'][1]}), {KEY['branding'][0]} requests.\n")
     L.append("What the reports show:")
     L.append(f"- Request counts in the data: Payroll export {pn} requests from {pc} customers ({eur(pb)} booked ARR), Route optimisation {rnn} from {rc}. "
              f"The report ranks {pe['requests']} live requests from {pe['customers']} customers for Payroll export, because it leaves out churned customers, Declined and Sold requests, and customers that already have it. "
@@ -167,7 +167,7 @@ def validation_md(R):
              f"Revenue at risk counts current customers only, so its at-risk revenue share is {pct(sell['risk_share'])}, which understates how lopsided the demand is; the churned-customer columns in SOLUTION_PRIORITY.md show the rest.")
     cb = sol_by_name(R, "Custom branding themes")
     cb_all = [r for r in R["requests"] if r["solution_id"] == cb["solution_id"]]
-    L.append(f"- Custom branding themes: {len(cb_all)} requests in the data, average value to us {sum(r['value_to_us'] for r in cb_all) / len(cb_all):.1f}, effort {cb['effort']}. "
+    L.append(f"- Custom branding themes: {len(cb_all)} requests in the data, average value to the company {sum(r['value_to_us'] for r in cb_all) / len(cb_all):.1f}, effort {cb['effort']}. "
              f"The report scores its value at {cb['value_score']:.1f} (ARR-weighted, waiting customers), below the hurdle of {cfg['priority']['recommend']['min_value_score']}, and marks it {cb['action']}. "
              "The value floor was added during the build, before the key was read.\n")
 

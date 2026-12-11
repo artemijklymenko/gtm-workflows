@@ -56,7 +56,7 @@ priority:
     decline_below_mix: 0.10
     decline_large_customer_arr_eur: 100000   # a requesting customer at or above this: never auto-decline
     decline_margin: 0.05         # mix within this of the decline line: never auto-decline
-    min_value_score: 2.5         # value hurdle, a deliberate second gate: ARR-weighted average of value to customer and value to us
+    min_value_score: 2.5         # value hurdle, a deliberate second gate: ARR-weighted average of value to customer and value to the company
 
 heatmap:
   top_by_arr: 20
