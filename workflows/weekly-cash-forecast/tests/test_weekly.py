@@ -253,3 +253,9 @@ def test_early_warning_skips_known_churned_customers(tmp_path):
     snap = L.snapshot(cut)
     h = lateness.History(snap, lambda c: "LOG_MM", CFG)
     assert warning.flags(snap, h, CFG, cut, WL(churned=["C1"])) == {}
+
+
+def test_early_warning_needs_a_late_latest_payment_not_only_a_rising_slope(tmp_path):
+    # Rising by 2 days an invoice, but still paying early: nothing for customer success to act on.
+    assert warn(tmp_path, [-10, -8, -6, -4, -2]) == {}
+    assert "C1" in warn(tmp_path / "b", [3, 5, 7, 9, 11])

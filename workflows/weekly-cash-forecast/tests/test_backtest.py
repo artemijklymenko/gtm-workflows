@@ -87,3 +87,9 @@ def test_error_attribution_shares_add_to_one(env):
     s = bt.error_by_basis(L, W, CFG, "B", 4)
     assert sum(v["error_share"] for v in s.values()) == pytest.approx(1.0)
     assert sum(v["forecast_share"] for v in s.values()) == pytest.approx(1.0)
+
+
+def test_actuals_window_includes_the_start_day_and_excludes_the_end_day():
+    daily = {d("2026-03-02"): Decimal("1"), d("2026-03-09"): Decimal("10")}
+    assert bt.actual_between(daily, d("2026-03-02"), d("2026-03-09")) == Decimal("1")
+    assert bt.actual_between(daily, d("2026-03-02"), d("2026-03-10")) == Decimal("11")

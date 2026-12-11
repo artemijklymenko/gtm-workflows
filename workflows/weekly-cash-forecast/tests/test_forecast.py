@@ -281,3 +281,21 @@ def test_real_data_forecast_runs_for_all_methods():
     for cut in cuts:
         totals = {m: fc.build(L, W, CFG, cut, m).total() for m in fc.METHODS}
         assert all(t > 0 for t in totals.values())
+
+
+def typical_for(tmp_path, lates, **lateness_cfg):
+    L = history_ledger(tmp_path, lates)
+    cfg = {**CFG, "lateness": {**CFG["lateness"], **lateness_cfg}}
+    cut = d("2026-01-01")
+    return lateness.History(L.snapshot(cut), FakeWorld().segment, cfg).typical("C1")
+
+
+def test_typical_lateness_weights_recent_invoices_more(tmp_path):
+    assert typical_for(tmp_path / "a", [50, 50, 50, 0, 0], decay=0.5, history_invoices=5, min_history=3) == (0.0, "customer")
+    assert typical_for(tmp_path / "b", [0, 0, 0, 50, 50], decay=0.5, history_invoices=5, min_history=3) == (50.0, "customer")
+
+
+def test_typical_lateness_uses_only_the_configured_number_of_recent_invoices(tmp_path):
+    lates = [0, 0, 0, 0, 50, 50, 50]
+    assert typical_for(tmp_path / "a", lates, decay=1.0, history_invoices=3)[0] == 50.0
+    assert typical_for(tmp_path / "b", lates, decay=1.0, history_invoices=7)[0] == 0.0
