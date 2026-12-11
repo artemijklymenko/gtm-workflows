@@ -59,10 +59,11 @@ class Playbook:
 
     # ---- deal context ------------------------------------------------------------------------------------------
     def named_country(self, text):
+        """The listed country whose law or courts the text names, or None."""
         low = (text or "").lower()
         for country, v in self.eu_law.items():
-            if re.search(rf"laws? of (?:the )?{re.escape(v['law'].replace('the ', '').lower())}\b", low) or \
-                    re.search(rf"\b{re.escape(country.lower())}\b", low):
+            law = v["law"].replace("the ", "").lower()
+            if re.search(rf"laws? of (?:the )?{re.escape(law)}\b", low) or re.search(rf"courts? of {re.escape(v['courts'].lower())}\b", low):
                 return country
         return None
 

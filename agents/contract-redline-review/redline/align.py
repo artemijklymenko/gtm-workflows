@@ -9,6 +9,7 @@ clauses and go to a person.
 import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
+from functools import lru_cache
 
 from .text import normal_form, tokens
 
@@ -26,6 +27,7 @@ def _head_key(h):
     return re.sub(r"[^a-z ]", "", h.lower()).strip()
 
 
+@lru_cache(maxsize=None)
 def heading_similarity(a, b):
     a, b = _head_key(a), _head_key(b)
     if not a or not b:
@@ -42,8 +44,19 @@ def content_similarity(a, b):
     return len(ta & tb) / len(ta | tb) if ta | tb else 0.0
 
 
-def score(tc, cc, w_head=0.6, w_body=0.4):
-    return w_head * heading_similarity(tc.heading, cc.heading) + w_body * content_similarity(tc.text, cc.text)
+def _tokset(clause):
+    return set(tokens(normal_form(clause.text)))
+
+
+def _jac(ta, tb):
+    if not ta and not tb:
+        return 1.0
+    return len(ta & tb) / len(ta | tb) if ta | tb else 0.0
+
+
+def score(tc, cc, w_head=0.6, w_body=0.4, ttok=None, ctok=None):
+    body = _jac(ttok if ttok is not None else _tokset(tc), ctok if ctok is not None else _tokset(cc))
+    return w_head * heading_similarity(tc.heading, cc.heading) + w_body * body
 
 
 def _longest_increasing(seq):
@@ -68,7 +81,8 @@ def align_clauses(template, contract, cfg=None):
     """Greedy one-to-one pairing by descending score. Returns an Alignment."""
     cfg = cfg or {}
     wh, wb, floor = cfg.get("heading_weight", 0.6), cfg.get("content_weight", 0.4), cfg.get("min_score", 0.45)
-    scored = sorted(((score(t, c, wh, wb), ti, ci) for ti, t in enumerate(template) for ci, c in enumerate(contract)),
+    tt, ct = [_tokset(t) for t in template], [_tokset(c) for c in contract]
+    scored = sorted(((score(t, c, wh, wb, tt[ti], ct[ci]), ti, ci) for ti, t in enumerate(template) for ci, c in enumerate(contract)),
                     key=lambda x: (-x[0], x[1], x[2]))
     used_t, used_c, pairs = set(), set(), []
     for s, ti, ci in scored:

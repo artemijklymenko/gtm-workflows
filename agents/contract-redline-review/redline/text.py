@@ -7,6 +7,7 @@ not read as numbers, and the change falls through to the other rules.
 import re
 import unicodedata
 from dataclasses import dataclass
+from functools import lru_cache
 
 UNITS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
@@ -26,13 +27,20 @@ _NUMBERING = re.compile(r"^\s*(?:\d+(?:\.\d+)*[.)]?|\([a-z0-9]{1,3}\)|[-*•])\s
 _WORD_OR_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?|[A-Za-z]+(?:'[A-Za-z]+)?|[%€]")
 
 
-def fold(text):
-    """NFKC, straight quotes and dashes, no zero-width characters, single spaces."""
-    t = unicodedata.normalize("NFKC", str(text))
-    t = "".join(c for c in t if unicodedata.category(c) != "Cf")
+@lru_cache(maxsize=None)
+def _fold(text):
+    t = str(text)
+    if not t.isascii():
+        t = unicodedata.normalize("NFKC", t)
+        t = "".join(c for c in t if unicodedata.category(c) != "Cf")
     t = t.replace("‘", "'").replace("’", "'").replace("“", '"').replace("”", '"')
     t = t.replace("–", "-").replace("—", "-")
     return re.sub(r"\s+", " ", t).strip()
+
+
+def fold(text):
+    """NFKC, straight quotes and dashes, no zero-width characters, single spaces."""
+    return _fold(str(text))
 
 
 def strip_numbering(line):
@@ -172,9 +180,16 @@ def _digits_for_words(text):
 
 
 def normal_form(sentence, rename=None):
+    if not rename:
+        return _normal_form(sentence)
+    return _normal_form(sentence, tuple(sorted(rename.items())))
+
+
+@lru_cache(maxsize=None)
+def _normal_form(sentence, rename=None):
     """A sentence reduced to what carries meaning: case, spacing, punctuation, numbering, spelling and number style removed."""
     t = fold(strip_numbering(sentence))
-    for old, new in (rename or {}).items():
+    for old, new in (rename or ()):
         t = re.sub(rf"\b{re.escape(old)}\b", new, t)
     t = t.lower()
     t = re.sub(r"\b(clause|section|article)\s+\d+(?:\.\d+)*", r"\1 #", t)

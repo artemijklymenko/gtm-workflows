@@ -111,6 +111,8 @@ def decide_change(client, pb, clause_id, change, template_text, contract_text, d
     floor = None                                         # (outcome, approver, position id, reason)
     if rule is not None:
         floor = (rule.outcome, rule.approver, rule.position_id, rule.reason)
+    if clause_id == "new_clause":
+        floor = ("needs_approval", LEGAL, None, "A clause that is not in the standard agreement always goes to Legal.")
     if find_instruction_like(before) or find_instruction_like(after):
         flagged = True
         counters.instruction_flags += 1
@@ -210,7 +212,8 @@ def decide_change(client, pb, clause_id, change, template_text, contract_text, d
             counters_offered = pb.counter_offers(clause_id, pos, deal) if outcome != "standard" else []
     return {"clause_id": clause_id, "kind": kind, "before": before, "after": after, "outcome": outcome, "position_id": pid,
             "approver": approver, "description": description, "quote": quote, "source": who, "reasons": _dedupe(reasons),
-            "wording": wording, "counter_offers": counters_offered, "flagged": flagged, "model_ok": model_out is not None and not model_why}
+            "wording": wording, "counter_offers": counters_offered, "flagged": flagged, "model_ok": model_out is not None and not model_why,
+            "numeric_outcome": rule.outcome if rule is not None else "", "numeric_approver": rule.approver if rule is not None else None}
 
 
 def _dedupe(items):
