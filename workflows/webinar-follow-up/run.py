@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 from webinarflow import analysis, charts, outcomes, reports  # noqa: E402
 from webinarflow.common import load_config, write_csv, write_text  # noqa: E402
 from webinarflow.generate import generate  # noqa: E402
+from webinarflow.intake import InputError  # noqa: E402
 from webinarflow.pipeline import run_all  # noqa: E402
 from webinarflow.writers import write_all  # noqa: E402
 
@@ -22,7 +23,11 @@ def main(quiet=False, root=None):
     log = (lambda *a: None) if quiet else print
     cfg = load_config()
     generate(root / "inputs", root / "answer")
-    result = run_all(cfg, inputs_dir=root / "inputs")
+    try:
+        result = run_all(cfg, inputs_dir=root / "inputs")
+    except InputError as e:
+        print(f"[error] {e}")
+        return 2
     out, rep = root / "out", root / "reports"
     write_all(result, out)
     for level, msg in result["messages"]:
@@ -35,6 +40,7 @@ def main(quiet=False, root=None):
         write_text(rep / f"EVENT_REPORT_{wid}.md", reports.event_report(wid, R))
     write_text(rep / "OUTCOMES.md", reports.outcomes_report(R))
     write_text(rep / "VALIDATION.md", reports.validation_report(R))
+    write_text(rep / "TIMING.md", reports.timing_report(R))
     write_csv(rep / "key_figures.csv", [{"key": k, "value": v} for k, v in reports.key_figures(R)], ["key", "value"])
     write_csv(rep / "outcomes_simulated.csv", R["sim_rows"], list(R["sim_rows"][0].keys()))
     ex = reports.worked_example(R, root / "inputs", out)

@@ -64,4 +64,4 @@ Where several deals are open at one account, the largest is counted.
 
 ## What needs a person
 
-- 73 registrants are held in the review queue (personal email, weak company match, shared domain or a gap in the enrichment table). 7 of them have a best guess with an open deal and engaged attendance.
+- 73 registrants are held in the review queue (personal email, weak company match, shared domain or a gap in the enrichment table). 5 of them have a best guess with an open deal and engaged attendance.

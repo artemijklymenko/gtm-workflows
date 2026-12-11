@@ -149,8 +149,14 @@ def validation_report(R):
     if V["match_wrong_examples"]:
         L.append("Wrong attachments:")
         L.append("")
-        L.append(table(["Person", "Method", "Attached to", "Real account"], [[a, b, c, d] for a, b, c, d in V["match_wrong_examples"]]))
+        L.append(table(["Person", "Method", "Attached to", "Real account"], [[a.replace("|", " / "), b, c, d] for a, b, c, d in V["match_wrong_examples"]]))
         L.append("")
+    en = R["enrichment"]
+    gaps = sum(1 for e in R["events"].values() for r in e["review"] if r["cls"]["reason"].startswith("unknown_enrichment_gap"))
+    L += ["## Enrichment", "",
+          f"- Lookups made: {en['lookups']}, one for each business-domain registrant with no account. Lookups avoided because the account was already known: {en['avoided']}.",
+          f"- A build that looked up every business-domain registrant would make {en['lookups'] + en['avoided']} lookups. Not enriching known accounts avoids {pct(en['avoided'], en['lookups'] + en['avoided'])} of them.",
+          f"- {gaps} registrants stayed unknown because the stand-in table had no row, or no industry, or no employee count. They are in the review queue with the gap named.", ""]
     L += ["## Classification", "",
           f"- {ca['classified']} people got a category and {ca['unknown']} stayed unknown. Of those with a category, {ca['right']} were right ({pct(ca['right'], ca['classified'])}).",
           f"- Competitors: {V['competitor'].get('competitors_found', 0)} of {V['competitor'].get('competitors', 0)} found. False competitor flags: {V['competitor'].get('false_competitor', 0)}.",
@@ -197,7 +203,7 @@ def worked_example(R, inputs_dir, out_dir):
     tasks = [t for t in csv.DictReader(open(out_dir / "crm_tasks.csv", encoding="utf-8")) if t["kind"] == "ae_task" and t["status"] == "open"]
     cands = [(float(regs[t["person_key"]]["score"]), t["task_key"], t) for t in tasks
              if regs[t["person_key"]]["question"] and regs[t["person_key"]]["match_method"] == "domain" and not regs[t["person_key"]]["suppression"]
-             and t["queued_at"] == t["updated_at"]]
+             and any(x["person_key"] == t["person_key"] and x["kind"] == "ae_task" and x["within_target"] == "yes" for x in R["timing_rows"])]
     cands.sort(key=lambda x: (-x[0], x[1]))
     t = cands[0][2] if cands else sorted(tasks, key=lambda t: t["task_key"])[0]
     pick = (t, regs[t["person_key"]])
@@ -206,3 +212,34 @@ def worked_example(R, inputs_dir, out_dir):
     timing = [x for x in open(out_dir / "timing.csv", encoding="utf-8").read().split("\n") if x.startswith(f"{r['webinar_id']},{r['person_key']},ae_task")]
     return {"export_line": export[0] if export else "", "registrant_line": [x for x in open(out_dir / "registrants.csv", encoding="utf-8").read().split("\n") if x.startswith(f"{r['webinar_id']},{r['person_key']},")][0],
             "task_line": [x for x in open(out_dir / "crm_tasks.csv", encoding="utf-8").read().split("\n") if x.startswith(t["task_key"] + ",")][0], "timing_line": timing[0] if timing else "", "task": t, "reg": r}
+
+
+def timing_report(R):
+    cfg = R["cfg"]
+    T = R["timing"]
+    rows = R["timing_rows"]
+    L = ["# Timing: event end to follow-up queued", "",
+         f"{SYN} The clock is simulated. Working hours are Monday to Friday, {cfg['clock']['work_start']} to {cfg['clock']['work_end']}. The export lands {cfg['clock']['export_lag_minutes']} minutes after the event ends and the pipeline runs on arrival. "
+         f"The later attendance reconciliation lands at {cfg['clock']['late_arrival_time']} on the next working day. Working hours are counted until the task is visible to its owner, so a task queued overnight counts from the next opening.", "",
+         f"Design target: AE and SDR tasks visible within {cfg['clock']['target_working_hours']} working hours of the event end. This is a target, not a measured result.", ""]
+    trs = []
+    for wid in R["result"]["webinars"]:
+        g = [r for r in rows if r["webinar_id"] == wid and r["target_group"] == "yes"]
+        ok = [r for r in g if r["within_target"] == "yes"]
+        wh = sorted(float(r["working_hours"]) for r in g)
+        med = wh[len(wh) // 2] if wh else 0
+        trs.append([wid, len(g), len(ok), pct(len(ok), len(g)), f"{med:.2f}", f"{max(wh):.2f}" if wh else "0.00"])
+    trs.append(["all three", T["n"], T["within"], pct(T["within"], T["n"]), f"{T['median_wh']:.2f}", f"{T['max_wh']:.2f}"])
+    L.append(table(["Webinar", "AE and SDR tasks", "Within target", "Share", "Median working hours", "Slowest working hours"], trs))
+    L += ["", "## By task type", ""]
+    L.append(table(["Task type", "Tasks", "Within target", "Share"], [[k, v["n"], v["within"], pct(v["within"], v["n"])] for k, v in T["by_kind"].items()]))
+    late_keys = {l["key"] for l in R["result"]["store"].log if l["run_id"].endswith("2_late") and l["action"] == "created"}
+    late = [r for r in rows if r["target_group"] == "yes" and f"{r['person_key']}|{r['team']}" in late_keys]
+    cap_moved = [r for r in rows if r["kind"] == "sdr_task" and r["queued_at"][:10] > r["event_end"][:10] and f"{r['person_key']}|{r['team']}" not in late_keys]
+    late_miss = sum(1 for r in late if r["within_target"] == "no")
+    cap_miss = sum(1 for r in cap_moved if r["within_target"] == "no")
+    L += ["", "## Why tasks miss the target", "",
+          f"- {len(late)} AE and SDR tasks were first created from the later attendance file, because the first export showed the person as a no-show or had not yet listed them. {late_miss} of them missed the target.",
+          f"- {len(cap_moved)} SDR tasks were moved to a later working day by the daily cap of {cfg['routing']['sdr_daily_cap']} tasks per SDR. {cap_miss} of them missed the target. The clock stops overnight, so a move to the next morning costs about half an hour of working time and only longer moves miss. Overflow is ranked by engagement score.",
+          f"- Nurture tracks are queued in a batch at {cfg['clock']['nurture_batch_time']} on the next working day. {T['n_nurture']} nurture items were queued this way.", ""]
+    return "\n".join(L) + "\n"

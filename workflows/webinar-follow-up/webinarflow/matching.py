@@ -62,7 +62,7 @@ class Matcher:
             return "attach", best[1], best[0], None, second
         if best[0] >= m["queue_floor"]:
             return "queue", None, best[0], best[1], second
-        return "none", None, best[0], best[1] if best[0] >= 0.5 else None, second
+        return "none", None, best[0], None, second
 
     def match(self, reg, as_of=None):
         """as_of: accounts created after this date did not exist for the event and are ignored. Returns a dict: status (matched | queue | unmatched), method, account_id, contact_id, guess_account_id, guess_score, reason."""
@@ -96,11 +96,11 @@ class Matcher:
                 elif kind == "queue":
                     res.update(status="queue", method="name", reason="weak_name_match", guess_account_id=guess, guess_score=sc)
                 else:
-                    res.update(status="unmatched", reason="no_account", guess_account_id=guess or "", guess_score=sc)
+                    res.update(status="unmatched", reason="no_account", guess_score=sc)
             return res
         # personal or academic domain: never attached
         ranked = self._known(self.scores(reg["company"]), as_of)
         g = ranked[0] if ranked else (0.0, "")
         res.update(status="queue", method="personal_domain", reason="personal_domain" if res["domain_kind"] == "personal" else "academic_domain",
-                   guess_account_id=g[1] if g[0] >= 0.5 else "", guess_score=g[0] if g[0] >= 0.5 else 0.0)
+                   guess_account_id=g[1] if g[0] >= self.cfg["matching"]["queue_floor"] else "", guess_score=g[0] if g[0] >= self.cfg["matching"]["queue_floor"] else 0.0)
         return res

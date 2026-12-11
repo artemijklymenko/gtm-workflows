@@ -5,23 +5,23 @@ One attendee on an open deal, followed from the export to the task. Synthetic da
 Export row:
 
 ```
-W3-0628,product-launch,nina.f@thornburyquaycargo.example,Nina F.,Thornbury,Planning Manager,2026-10-11T17:29:32,no,0,,,,,
+W2-0577,healthcare-compliance,timo.s@quillgateclinics.example,Timo S.,Quillgate Clinics.,Operations Director,2026-06-08T16:19:46,yes,11,legacy_scheduling_software,yes,within_3_months,"Hi, How does it handle sickness and absence at short notice? Thanks!",
 ```
 
 Registrant row after matching, classification and scoring:
 
 ```
-product-launch,product-launch|nina.f@thornburyquaycargo.example,W3-0628,Nina F.,nina.f@thornburyquaycargo.example,Thornbury,Planning Manager,yes,60,1.00,One more thing: Can it plan routes and shifts together? (for a team),routes_and_dispatch,matched,domain,A0357,,,,no,open_deal,open_deal_negotiation,LOG_MM,78.0,high,,ae_task,
+healthcare-compliance,healthcare-compliance|timo.s@quillgateclinics.example,W2-0577,Timo S.,timo.s@quillgateclinics.example,Quillgate Clinics.,Operations Director,yes,11,0.18,"Hi, How does it handle sickness and absence at short notice? Thanks!",shift_swaps_and_planning,matched,domain,A0337,K00604,,,no,open_deal,open_deal_qualified,HC_MM,75.5,high,,ae_task,
 ```
 
 Task written to the CRM stand-in:
 
 ```
-product-launch|nina.f@thornburyquaycargo.example|AE,product-launch,product-launch|nina.f@thornburyquaycargo.example,AE,ae_task,R11,Hugo Lambert,A0357,D00757,Buyer attended the webinar: Nina F. at Thornbury Quay Cargo,"Nina F. (Planning Manager) at Thornbury Quay Cargo. Deal D00757, stage Negotiation, EUR 14,669. Attended 60 of 60 minutes (100%). Asked: ""One more thing: Can it plan routes and shifts together? (for a team)"" Poll, replacing the current tool: no. Poll, decision timeline: six_to_twelve_months. Poll, tool today: in_house_tool.",high,2026-10-15T14:09:31,2026-10-15T17:30:00,open,2026-10-15T14:09:31
+healthcare-compliance|timo.s@quillgateclinics.example|AE,healthcare-compliance,healthcare-compliance|timo.s@quillgateclinics.example,AE,ae_task,R10,Alina Rusu,A0337,D00566,Buyer attended the webinar: Timo S. at Quillgate Clinics,"Timo S. (Operations Director) at Quillgate Clinics. Deal D00566, stage Qualified, EUR 30,000. Attended 11 of 60 minutes (18%). Asked: ""Hi, How does it handle sickness and absence at short notice? Thanks!"" Poll, replacing the current tool: yes. Poll, decision timeline: within_3_months. Poll, tool today: legacy_scheduling_software.",high,2026-06-10T16:28:19,2026-06-10T17:30:00,open,2026-06-10T16:28:19
 ```
 
 Timing row:
 
 ```
-product-launch,product-launch|nina.f@thornburyquaycargo.example,ae_task,AE,open_deal,high,2026-10-14T17:00:00,2026-10-15T14:09:31,2026-10-15T14:09:31,21.16,5.66,yes,no
+healthcare-compliance,healthcare-compliance|timo.s@quillgateclinics.example,ae_task,AE,open_deal,high,2026-06-10T16:00:00,2026-06-10T16:28:19,2026-06-10T16:28:19,0.47,0.47,yes,yes
 ```

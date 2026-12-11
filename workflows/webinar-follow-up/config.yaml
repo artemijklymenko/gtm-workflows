@@ -23,7 +23,7 @@ matching:
   abbreviations: {svcs: services, svc: services, tech: technical, dist: distribution, intl: international, "&": and, mgmt: management, hc: healthcare}
   auto_threshold: 0.90          # best name score at or above this, with the gap below, attaches
   min_gap: 0.08
-  queue_floor: 0.70             # from here to the auto threshold: review queue with the guess shown
+  queue_floor: 0.70             # from here to the auto threshold: review queue. A best guess is shown only from this score up
   name_only_on_business_domain: true   # a business domain unknown to the CRM may attach by name alone
 
 enrichment:

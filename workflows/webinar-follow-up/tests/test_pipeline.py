@@ -304,3 +304,24 @@ def test_moving_the_answer_folder_away_changes_no_output_byte(cfg, tmp_path):
     write_all(r, out)
     for p in sorted((BUILD_DIR / "out").glob("*.csv")):
         assert (out / p.name).read_bytes() == p.read_bytes(), p.name
+
+
+def test_run_py_turns_an_unusable_webinar_list_into_a_message_and_exit_code_2(monkeypatch, tmp_path, capsys):
+    import run
+    monkeypatch.setattr(run, "generate", lambda *a, **k: None)
+
+    def boom(*a, **k):
+        raise pipeline.InputError("input file missing: webinars.csv")
+    monkeypatch.setattr(run, "run_all", boom)
+    assert run.main(root=tmp_path) == 2
+    assert "[error] input file missing: webinars.csv" in capsys.readouterr().out
+
+
+def test_run_py_exits_2_and_skips_reports_when_a_webinar_fails(monkeypatch, tmp_path, capsys):
+    import run
+    monkeypatch.setattr(run, "generate", lambda *a, **k: None)
+    real = run.run_all
+    monkeypatch.setattr(run, "run_all", lambda cfg, inputs_dir=None: real(cfg, only=["product-launch"]) | {"failed": ["x"]})
+    monkeypatch.setattr(run, "write_all", lambda result, out: None)
+    assert run.main(root=tmp_path) == 2
+    assert not (tmp_path / "reports").exists()

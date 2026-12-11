@@ -14,15 +14,21 @@ All data here is synthetic and the company is invented. Nothing here is a real-w
 - Attached correctly: 382 of 384 (99.5%).
 - By method: domain 344 of 344, domain then name 12 of 12, name only 26 of 28 (92.9%).
 - Of the 398 people who really belong to an account and used a business address, 382 were attached to it (96.0%).
-- The review queue showed a best guess for 48 people. The guess was the right account for 29 (60.4%).
+- The review queue showed a best guess for 34 people. The guess was the right account for 29 (85.3%).
 - 10 people who really sit on an open deal were held in the review queue instead of reaching the AE. That is the cost of never attaching a weak match.
 
 Wrong attachments:
 
 | Person | Method | Attached to | Real account |
 |---|---|---|---|
-| product-launch|mika.a@bellwethertransport-co.example | name | A0496 | A0430 |
-| product-launch|nina.o@dunmorepointinstallations-co.example | name | A0437 | A0554 |
+| product-launch / mika.a@bellwethertransport-co.example | name | A0496 | A0430 |
+| product-launch / nina.o@dunmorepointinstallations-co.example | name | A0437 | A0554 |
+
+## Enrichment
+
+- Lookups made: 335, one for each business-domain registrant with no account. Lookups avoided because the account was already known: 384.
+- A build that looked up every business-domain registrant would make 719 lookups. Not enriching known accounts avoids 53.4% of them.
+- 77 registrants stayed unknown because the stand-in table had no row, or no industry, or no employee count. They are in the review queue with the gap named.
 
 ## Classification
 
