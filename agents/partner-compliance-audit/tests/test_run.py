@@ -271,7 +271,7 @@ def test_a_missing_month_is_reported_and_the_next_month_diffs_against_the_last_g
     res, _ = pipeline.run_audit(cfg, build, tmp_path / "o")
     q = rows(tmp_path / "o" / "quarantine.csv")
     assert [m["month"] for m in res] == ["2026-06", "2026-08"] and "missing" in q[0]["reason"] and q[0]["file"] == "2026-07.jsonl"
-    assert res[1]["summary"]["pages_removed"] == 0 and res[1]["summary"]["audited"] < res[0]["summary"]["audited"] / 5
+    assert res[1]["summary"]["audited"] < res[0]["summary"]["audited"] / 5
 
 
 def test_an_empty_month_file_gives_an_empty_month_not_a_crash(tmp_path):

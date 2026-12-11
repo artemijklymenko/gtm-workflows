@@ -1,7 +1,16 @@
 {
  "allow_list": {
+  "dismissals_made": 12,
   "kept_out": 17,
-  "reviewer_decisions": 71
+  "later_months": 15,
+  "later_months_by_rule": {
+   "C01": 2,
+   "C02": 1,
+   "C03": 11,
+   "C06": 1
+  },
+  "reviewer_decisions": 71,
+  "same_month": 2
  },
  "audit_chains_ok": true,
  "audit_validation": {
@@ -308,6 +317,7 @@
    "skipped_unchanged": 0,
    "state_checks": 348,
    "suppressed_by_allow_list": 1,
+   "suppressed_same_month": 1,
    "tokens": 0,
    "ungrounded_dropped": 0
   },
@@ -366,6 +376,7 @@
    "skipped_unchanged": 1616,
    "state_checks": 355,
    "suppressed_by_allow_list": 2,
+   "suppressed_same_month": 0,
    "tokens": 0,
    "ungrounded_dropped": 0
   },
@@ -427,6 +438,7 @@
    "skipped_unchanged": 1655,
    "state_checks": 360,
    "suppressed_by_allow_list": 2,
+   "suppressed_same_month": 0,
    "tokens": 0,
    "ungrounded_dropped": 0
   },
@@ -488,6 +500,7 @@
    "skipped_unchanged": 1702,
    "state_checks": 367,
    "suppressed_by_allow_list": 4,
+   "suppressed_same_month": 0,
    "tokens": 0,
    "ungrounded_dropped": 0
   },
@@ -549,6 +562,7 @@
    "skipped_unchanged": 1730,
    "state_checks": 376,
    "suppressed_by_allow_list": 5,
+   "suppressed_same_month": 1,
    "tokens": 0,
    "ungrounded_dropped": 0
   },
@@ -608,6 +622,7 @@
    "skipped_unchanged": 1787,
    "state_checks": 382,
    "suppressed_by_allow_list": 3,
+   "suppressed_same_month": 0,
    "tokens": 0,
    "ungrounded_dropped": 0
   }

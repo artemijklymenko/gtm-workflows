@@ -34,6 +34,7 @@ FINDING_FIELDS = ["id", "month", "partner_id", "page", "rule_id", "severity", "s
 COUNT_KEYS = ("pages", "pages_new", "pages_changed", "pages_trivial_only", "pages_unchanged", "pages_removed", "passages", "skipped_unchanged", "skipped_trivial", "audited",
               "cue_passed", "cue_skipped", "calls", "tokens", "model_failures", "ungrounded_dropped", "output_flagged", "cannot_tell", "model_violations", "not_judged_budget",
               "instruction_like", "state_checks", "carried", "notice_drafted", "notice_sent", "notice_held", "notice_edited")
+PAGE_FIELDS = ["partner_id", "page", "change", "passages", "skipped_unchanged", "skipped_trivial", "audited"]
 QUESTION_FIELDS = ["month", "partner_id", "page", "rule_id", "kind", "reason", "excerpt"]
 
 
@@ -105,6 +106,7 @@ class Auditor:
     def detect(self, month, snapshot):
         a, st = self.cfg["audit"], Counter()
         cur, questions, page_fps = {}, [], {}
+        self.page_rows = []
         day = month_end(month)
         first_run = self.prev_snapshot is None
         if not first_run:
@@ -118,6 +120,10 @@ class Auditor:
             st["pages"] += 1
             st[f"pages_{change}"] += 1
             page_fps[key] = {fp for _, _, fp in passages}
+            self.page_rows.append({"partner_id": partner, "page": page, "change": change, "passages": len(passages),
+                                   "skipped_unchanged": sum(1 for _, x, _ in passages if x == "unchanged"),
+                                   "skipped_trivial": sum(1 for _, x, _ in passages if x == "trivial"),
+                                   "audited": sum(1 for _, x, _ in passages if x == "audit")})
             found = []
             for text, status, fp in passages:
                 st["passages"] += 1
@@ -205,7 +211,7 @@ class Auditor:
         chain = verify(audit.path)
         st.update(new=sum(f["status"] == "new" for f in open_list), persisting=sum(f["status"] == "persisting" for f in open_list), resolved=len(resolved),
                   escalated=sum(f["escalated"] == "yes" for f in open_list), confirmed=reviews["confirmed"], dismissed=reviews["dismissed"],
-                  questions=len(questions), audit_ok=chain.ok, audit_entries=chain.entries, **{f"notice_{k}": v for k, v in notices.items()})
+                  suppressed_same_month=reviews["suppressed_same_month"], questions=len(questions), audit_ok=chain.ok, audit_entries=chain.entries, **{f"notice_{k}": v for k, v in notices.items()})
         by_rule, by_sev = Counter(), Counter()
         for f in open_list:
             by_rule[f["rule_id"]] += 1
@@ -262,6 +268,9 @@ class Auditor:
         d = self.out / "findings"
         d.mkdir(parents=True, exist_ok=True)
         _csv(d / f"{month}.csv", rows, FINDING_FIELDS)
+        pg = self.out / "pages"
+        pg.mkdir(parents=True, exist_ok=True)
+        _csv(pg / f"{month}.csv", self.page_rows, PAGE_FIELDS)
         _csv(d / f"{month}_suppressed.csv", [dict(f, month=month) for f in sorted(suppressed.values(), key=lambda x: x["id"])], FINDING_FIELDS)
         _csv(d / f"{month}_questions.csv", [dict(q, month=month) for q in sorted(questions, key=lambda q: (q["partner_id"], q["page"], q["kind"], q["excerpt"]))], QUESTION_FIELDS)
 
