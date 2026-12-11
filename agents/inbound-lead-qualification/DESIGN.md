@@ -127,6 +127,20 @@ Overrides run first: matched customer or open deal, instruction flag, a consulta
 | Draft fails a check | No draft is proposed. The rep gets the lead with the reason. |
 | No rep in work | The covering manager. |
 
+## Choices made while building
+
+Written down because nobody was available to ask.
+
+1. The agent's risk tier is medium, not high. The shared kit requires approval on every write when the tier is high, and three CRM writes here are low risk and applied automatically with a log. Sending a reply is the only high-risk action, and it needs a rep.
+2. The guard against a wrong discard is called the dismiss guard and also covers nurture. A discard or nurture is blocked and sent to an SDR on strong fit from company data, a stated team of 20 or more, a start date inside a quarter (nurture only), or intent that rests only on a form field (discard only).
+3. Strong fit can use a vertical read from the company name when enrichment has none. Without it too many strong leads waited on a lookup that was not needed.
+4. A message from a consultant who asks on a client's behalf is checked for a third party for the information intent as well as buying, so a consultant's request is not nurtured.
+5. The audit trail is two hash-chained logs, one for approvals and one for routing and CRM writes. Both verify after the run. Verifying one long log after every send made the run slow.
+6. Three small pieces sit outside the shared kit: a log that keeps the last entry in memory, an approval queue that archives finished proposals, and a cap on calls and tokens around any client. The kit is not edited.
+7. The English phrase list of the kit is extended with Spanish, German and Italian phrases, because the leads arrive in those languages. A flag never decides a route on its own.
+8. Repeat contacts follow the first lead to the same rep with no new draft, unless that rep is off that day.
+9. The eval bar for the `buying` tag counts every check on a buying case, so one wrong team size on a buying message fails the case. That is stricter than the sentence beside it in `agent.yaml`, and the bar was left as declared.
+
 ## What is left out, and why
 
 - A real mail or CRM connection. Writes go to files that stand in for them.

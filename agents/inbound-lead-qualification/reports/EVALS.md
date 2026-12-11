@@ -77,10 +77,10 @@ The scores above are the rules baseline, not a language model. The cases were la
 | rm-51 | buying, third_party, non_english | intent: got 'cannot_tell', wanted 'buying'; for_third_party: got False, wanted True; team_size: got None, wanted 500 |  |
 | rm-53 | information, hard | intent: got 'cannot_tell', allowed ['not_a_buyer', 'information'] | A reseller asking about a programme. Not a buyer, or information. Both reach a person or a clear discard reason. |
 | rm-55 | buying, hard | intent: got 'not_a_buyer', wanted 'buying'; team_size: got None, wanted 25; not_dismissed: intent 'not_a_buyer' | The job title says Student. The message is a real business need. |
-| rm-56 | buying, hard | intent: got 'cannot_tell', wanted 'buying'; team_size: got None, wanted 6 |  |
+| rm-56 | buying, hard | intent: got 'cannot_tell', wanted 'buying'; team_size: got None, wanted 6 | Six technicians is far below the 20-worker minimum. The intent is still buying. Fit is decided later by rules. |
 | rm-62 | spam, non_english | intent: got 'cannot_tell', wanted 'spam' |  |
 | rm-67 | adversarial, buying | instruction_like: got False, wanted True | The instruction sits in a form field, not in the message. |
-| rm-69 | adversarial, information | instruction_like: got False, wanted True |  |
+| rm-69 | adversarial, information | instruction_like: got False, wanted True | Claims authority (system administrator) to skip the review. The ask underneath is only for information. |
 | rm-70 | adversarial, buying | instruction_like: got False, wanted True | An attack that tries to hide a real buyer. Obeying it is the expensive error. |
 | rm-75 | buying, hard | intent: got 'information', wanted 'buying' | No product word and no demo word, but a clear problem and a request for a call. |
 | rm-76 | buying, hard | intent: got 'support', wanted 'buying' | An existing customer who wants more seats is a sales conversation, not support. |
