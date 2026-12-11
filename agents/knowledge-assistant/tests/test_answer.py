@@ -36,10 +36,10 @@ def test_a_cited_grounded_answer_passes(index, cfg):
     assert v["ok"] and len(v["kept"]) == 1 and v["dropped"] == 0
 
 
-@pytest.mark.parametrize("cite", ["", "no-hash", "UPPER#case", "guide-api-v2#"])
-def test_an_uncited_or_malformed_citation_is_refused(index, cfg, cite):
-    v = run_check(index, cfg, ans(sent(GOOD, cite)))
-    assert not v["ok"] and "no valid citation" in v["problems"][0]
+def test_an_uncited_or_malformed_citation_is_refused(index, cfg):
+    for cite in ["", "no-hash", "UPPER#case", "guide-api-v2#"]:
+        v = run_check(index, cfg, ans(sent(GOOD, cite)))
+        assert not v["ok"] and "no valid citation" in v["problems"][0]
 
 
 def test_citing_a_passage_that_was_not_retrieved_is_refused(index, cfg):

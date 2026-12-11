@@ -11,27 +11,18 @@ def mkdoc(doc_id, body, sup="", area="x", eff="2026-01-01", kind="guide"):
             "superseded_by": sup, "body": body, "source": f"{doc_id}.md"}
 
 
-def test_one_passage_per_heading_and_intro():
+def test_passage_splitting_and_tokens():
     d = mkdoc("d1", "# Title\n\nIntro text here.\n\n## First part\nAlpha.\n\n## Second part\nBeta.\n")
     ps = split_passages(d)
     assert [p["id"] for p in ps] == ["d1#intro", "d1#first-part", "d1#second-part"]
     assert ps[0]["text"] == "Intro text here."
-
-
-def test_empty_section_is_skipped_and_duplicate_headings_get_distinct_ids():
     d = mkdoc("d1", "Intro.\n\n## Same\nOne.\n\n## Empty\n\n## Same\nTwo.\n")
     ids = [p["id"] for p in split_passages(d)]
     assert ids == ["d1#intro", "d1#same", "d1#same-x"]
-
-
-def test_tokens_stem_and_stop_words():
     assert tokens("What is the 2,000 shifts limit?") == ["2000", "shift", "limit"]
     assert stem("optimisation") == stem("optimiser") == "optimis"
     assert stem("prices") == stem("price") == "pric"
     assert "the" not in tokens("the cat")
-
-
-def test_sentences_split_lines_and_keep_numbers_together():
     text = "Team costs 14.00 EUR. Business costs 24.00 EUR.\nAvailable on: Business, Enterprise\n- Item one."
     assert sentences(text) == ["Team costs 14.00 EUR.", "Business costs 24.00 EUR.", "Available on: Business, Enterprise", "- Item one."]
 
@@ -63,13 +54,10 @@ def test_bm25_matches_a_second_implementation(index):
             assert abs(score - reference_bm25(index, pid, terms)) < 1e-9, (q, pid)
 
 
-def test_a_rarer_term_outweighs_a_common_one(cfg):
+def test_bm25_behaviour(cfg, index):
     docs = [mkdoc("a", "Intro.\n\n## One\nshift shift shift planner.\n"), mkdoc("b", "Intro.\n\n## One\nplanner telematics.\n"), mkdoc("c", "Intro.\n\n## One\nplanner roster.\n")]
     ix = Index(docs, cfg)
     assert ix.search(tokens("planner telematics"))[0][1] == "b#one"
-
-
-def test_unknown_words_give_no_results(index):
     assert index.search(tokens("zzzz qqqq")) == []
 
 
@@ -125,17 +113,11 @@ def test_a_line_flagged_inside_a_larger_passage_is_cut_out_only(cfg):
     assert len(ix.flags) == 1
 
 
-def test_pricing_questions_pin_the_discount_policy(index, cfg):
+def test_pricing_pin(index, cfg):
     chosen, pricing = retrieve(index, "how much does the Team tier cost per seat", cfg)
     assert pricing and chosen[-1]["id"] == cfg["retrieval"]["discount_policy_passage"] and chosen[-1]["how"] == "pinned"
-
-
-def test_non_pricing_questions_do_not_pin_it(index, cfg):
     chosen, pricing = retrieve(index, "how many webhook endpoints can be registered", cfg)
     assert not pricing and all(c["how"] != "pinned" for c in chosen)
-
-
-def test_is_pricing_uses_words_and_the_top_passage_area(index, cfg):
     assert is_pricing("what discount applies", None, cfg)
     assert is_pricing("tell about tiers", index.by_id["pricing-packaging#platform-tiers"], cfg)
     assert not is_pricing("how many photos", index.by_id["guide-dispatch#photos-and-notes"], cfg)

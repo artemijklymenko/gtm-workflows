@@ -123,44 +123,32 @@ def test_a_broken_document_is_quarantined_and_the_run_goes_on(cfg, tmp_path):
     assert "no front matter" in (tmp_path / "out" / "quarantine.csv").read_text()
 
 
-def test_a_missing_document_folder_is_a_clear_message(cfg, tmp_path):
-    b = copy_inputs(tmp_path)
+def test_missing_or_empty_inputs_give_clear_messages(cfg, tmp_path):
+    b = copy_inputs(tmp_path / "w1")
     shutil.rmtree(b / "inputs" / "docs")
     with pytest.raises(DocError, match="document folder not found"):
         run_pipeline(cfg, b, tmp_path / "out", say=quiet)
-
-
-def test_an_empty_document_folder_is_a_clear_message(cfg, tmp_path):
-    b = copy_inputs(tmp_path)
+    b = copy_inputs(tmp_path / "w2")
     for f in (b / "inputs" / "docs").glob("*.md"):
         f.unlink()
     with pytest.raises(DocError, match="no documents"):
         run_pipeline(cfg, b, tmp_path / "out", say=quiet)
-
-
-def test_a_missing_question_log_is_a_clear_message(cfg, tmp_path):
-    b = copy_inputs(tmp_path)
+    b = copy_inputs(tmp_path / "w3")
     (b / "inputs" / "questions_log.csv").unlink()
     with pytest.raises(DocError, match="question log not found"):
         run_pipeline(cfg, b, tmp_path / "out", say=quiet)
 
 
-def test_malformed_and_duplicate_question_rows_are_skipped_with_a_reason(tmp_path):
+def test_question_log_problems(tmp_path, cfg):
     p = tmp_path / "q.csv"
     p.write_text("q_id,asked_on,question\nQ1,2026-01-01,what is the API rate limit\n,2026-01-02,no id\nQ1,2026-01-03,duplicate\nQ2,2026-01-04\n")
     rows, skipped = read_questions(p)
     assert [r["q_id"] for r in rows] == ["Q1"] and [s[0] for s in skipped] == [3, 4, 5]
     assert "duplicate q_id Q1" in skipped[1][1]
-
-
-def test_a_question_log_without_the_columns_is_refused(tmp_path):
     p = tmp_path / "q.csv"
     p.write_text("id,text\n1,hello\n")
     with pytest.raises(DocError, match="needs the columns"):
         read_questions(p)
-
-
-def test_an_empty_question_log_gives_an_empty_run(cfg, tmp_path):
     b = copy_inputs(tmp_path)
     (b / "inputs" / "questions_log.csv").write_text("q_id,asked_on,question\n")
     s = run_pipeline(cfg, b, tmp_path / "out", say=quiet)
