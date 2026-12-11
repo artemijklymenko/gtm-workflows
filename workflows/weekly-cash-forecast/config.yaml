@@ -62,6 +62,7 @@ report:
   top_late_payers: 8
   method: auto                  # auto = the method with the lowest 4-week error in the backtest
   run_rate_weeks: 8
+  good_wape: 0.15               # a method is called good at a horizon only below this error
 
 # Generator only: planted payment behaviour. The forecast code never reads these.
 generator:
