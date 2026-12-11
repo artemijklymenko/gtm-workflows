@@ -8,3 +8,4 @@
 - 2026-12-11: File-based approval queue with fingerprint and audit checks.
 - 2026-12-11: Eval harness, graders and scorecards.
 - 2026-12-11: Manifest loader and validator.
+- 2026-12-11: Live run entry point (python -m agentkit.live).
