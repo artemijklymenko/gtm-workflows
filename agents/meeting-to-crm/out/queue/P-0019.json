@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "a0e1fa1ae92f92b44b8eb7feef8389eb8e4f6d33419f72f18e3c7aba44424fb6",
+  "approved_fingerprint": "d34a2228b7d54a2e839f405112b481afc287bda5b0d1873f335a63873190a5f6",
   "created_at": "2026-09-29T09:00:00",
   "decided_at": "2026-09-29T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-09-29T09:00:00",
   "expires_at": "2026-10-06T09:00:00",
-  "fingerprint": "a0e1fa1ae92f92b44b8eb7feef8389eb8e4f6d33419f72f18e3c7aba44424fb6",
+  "fingerprint": "d34a2228b7d54a2e839f405112b481afc287bda5b0d1873f335a63873190a5f6",
   "id": "P-0019",
   "note": "",
   "payload": {
     "deal_id": "D00817",
     "meeting_date": "2026-09-28",
     "note_id": "N-009",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Inglenook Technical Services on 2026-09-28. The notes mention: close date."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

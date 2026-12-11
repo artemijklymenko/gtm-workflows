@@ -1,6 +1,6 @@
 # Deal hygiene digest: Lucia Ferrer
 
-As of 2026-11-30. 15 of your open deals need a look.
+As of 2026-11-30. 14 of your open deals need a look.
 
 ## Waiting for your approval
 
@@ -19,12 +19,11 @@ Nothing is waiting.
 | D00425 | Whitlock Line Engineering Services | last meeting 2026-10-13 | 48 |
 | D00693 | Millbrook Courier | last meeting 2026-11-03 | 27 |
 
-## Next step date has passed (6)
+## Next step date has passed (5)
 
 | Deal | Account | Detail | Days |
 | --- | --- | --- | --- |
 | D00272 | Ironbridge Quay Logistics | Send the revised quote was due 2026-10-01 | 60 |
-| D00811 | Harbor Quay Home & Garden | Follow-up call was due 2026-10-12 | 49 |
 | D00773 | Eastvale Bridge Maintenance | Send the revised quote was due 2026-10-23 | 38 |
 | D00103 | Sandford Stores | collect feedback from the ops team was due 2026-11-13 | 17 |
 | D00046 | Hazelwick Courier | set up a call with their legal counsel was due 2026-11-16 | 14 |

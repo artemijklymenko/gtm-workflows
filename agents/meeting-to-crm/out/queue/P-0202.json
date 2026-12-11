@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "938d2e6c6940ea6f558ea12a3300b83fd57f23ce507a777f9ab94db62f272caf",
+  "approved_fingerprint": "0889fa506e9528a46259a5320e685a8038296e6e65b6bc90387a3ed306d01128",
   "created_at": "2026-11-18T09:00:00",
   "decided_at": "2026-11-18T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-18T09:00:00",
   "expires_at": "2026-11-25T09:00:00",
-  "fingerprint": "938d2e6c6940ea6f558ea12a3300b83fd57f23ce507a777f9ab94db62f272caf",
+  "fingerprint": "0889fa506e9528a46259a5320e685a8038296e6e65b6bc90387a3ed306d01128",
   "id": "P-0202",
   "note": "",
   "payload": {
     "deal_id": "D00435",
     "meeting_date": "2026-11-17",
     "note_id": "N-080",
-    "summary": "Notes from the meeting were read by rules. 1 possible deal changes were found."
+    "summary": "Call with Brackenridge Cross Transport on 2026-11-17. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

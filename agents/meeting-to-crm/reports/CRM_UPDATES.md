@@ -72,9 +72,9 @@ Changes the model step proposed that never reached a rep. Each has a reason.
 
 Examples:
 
-- hypothetical, note N-007, seats: "What if we went to 800 seats instead, would the price per seat drop?"
+- hypothetical, note N-007, seats: "What if it went to 800 seats instead, would the price per seat drop?"
 - contradiction, note N-009, close_date: "Carys R said signature by 4 November."
-- no_change, note N-020, close_date: "Signature is still 28 Sep for us."
+- no_change, note N-020, close_date: "Signature is still 28 Sep."
 
 ## Notes with instruction-like text
 

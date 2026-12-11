@@ -1,16 +1,16 @@
 {
   "action": "crm_update_amount",
-  "approved_fingerprint": "ac80bcf457f5684a8b92a88c29d25050f9e1092587e030d1afe6519c87afc88c",
+  "approved_fingerprint": "2c6a6148498ab24d2d7873d5ee82912a77889341d7036428c5fab664ccf6713a",
   "created_at": "2026-11-13T09:00:00",
   "decided_at": "2026-11-15T10:00:00",
   "decided_by": "Niamh Gallagher",
   "edits": [],
   "evidence": [
-    "EUR 38,600 a year works for us, agreed."
+    "EUR 38,600 a year works, agreed."
   ],
   "executed_at": "2026-11-15T10:00:00",
   "expires_at": "2026-11-20T09:00:00",
-  "fingerprint": "ac80bcf457f5684a8b92a88c29d25050f9e1092587e030d1afe6519c87afc88c",
+  "fingerprint": "2c6a6148498ab24d2d7873d5ee82912a77889341d7036428c5fab664ccf6713a",
   "id": "P-0187",
   "note": "checked against the note",
   "payload": {
@@ -21,7 +21,7 @@
     "new": 38600,
     "note_id": "N-075",
     "old": 48265,
-    "quote": "EUR 38,600 a year works for us, agreed."
+    "quote": "EUR 38,600 a year works, agreed."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "amount moves the forecast or the price",

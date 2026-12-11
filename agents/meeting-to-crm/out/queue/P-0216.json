@@ -1,6 +1,6 @@
 {
   "action": "crm_set_next_step",
-  "approved_fingerprint": "7a5efce205bc0ddd7e53883ec32dda104d08364ffd6efcdf2d605b6145f5e78f",
+  "approved_fingerprint": "2119d18ca3c6f57a03600313eaf77382518d573ab8c8835c74dbce34112b09d7",
   "created_at": "2026-11-19T09:00:00",
   "decided_at": "2026-11-19T09:00:00",
   "decided_by": "auto",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-11-19T09:00:00",
   "expires_at": "2026-11-26T09:00:00",
-  "fingerprint": "7a5efce205bc0ddd7e53883ec32dda104d08364ffd6efcdf2d605b6145f5e78f",
+  "fingerprint": "2119d18ca3c6f57a03600313eaf77382518d573ab8c8835c74dbce34112b09d7",
   "id": "P-0216",
   "note": "",
   "payload": {
@@ -21,7 +21,7 @@
     "meeting_date": "2026-11-18",
     "new": "name a technical contact 2026-11-20",
     "note_id": "N-084",
-    "old": "I will set up a call with their legal counsel 2026-10-31",
+    "old": "So the next step: Nethbrook will set up a call with their legal counsel 2026-10-31",
     "quote": "them: name a technical contact next Friday.",
     "text": "name a technical contact"
   },

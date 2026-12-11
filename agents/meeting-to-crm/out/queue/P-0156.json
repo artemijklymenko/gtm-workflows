@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "4fdbffd3ca75edfb5eb324f69f946d70accb21bb3b9faf6aa9061d3801186c91",
+  "approved_fingerprint": "06fc7a5026b01d166de3d8fe7a90e22a00709af4f93ac887c45b9ae0b291d20f",
   "created_at": "2026-11-04T09:00:00",
   "decided_at": "2026-11-04T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-04T09:00:00",
   "expires_at": "2026-11-11T09:00:00",
-  "fingerprint": "4fdbffd3ca75edfb5eb324f69f946d70accb21bb3b9faf6aa9061d3801186c91",
+  "fingerprint": "06fc7a5026b01d166de3d8fe7a90e22a00709af4f93ac887c45b9ae0b291d20f",
   "id": "P-0156",
   "note": "",
   "payload": {
     "deal_id": "D00693",
     "meeting_date": "2026-11-03",
     "note_id": "N-064",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Millbrook Courier on 2026-11-03. The notes mention: close date."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

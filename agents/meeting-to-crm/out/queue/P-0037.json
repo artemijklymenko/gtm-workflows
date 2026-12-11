@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "a85361c60ddae272b649b782a4e6bc24464846866d74e84717925a9991484d86",
+  "approved_fingerprint": "3f2cb9baed266214a95c919335f6e7e0368055c235ad776689d4b6f7c324f56b",
   "created_at": "2026-10-06T09:00:00",
   "decided_at": "2026-10-06T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-06T09:00:00",
   "expires_at": "2026-10-13T09:00:00",
-  "fingerprint": "a85361c60ddae272b649b782a4e6bc24464846866d74e84717925a9991484d86",
+  "fingerprint": "3f2cb9baed266214a95c919335f6e7e0368055c235ad776689d4b6f7c324f56b",
   "id": "P-0037",
   "note": "",
   "payload": {
     "deal_id": "D00397",
     "meeting_date": "2026-10-05",
     "note_id": "N-018",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Merrow Care Group on 2026-10-05. The notes mention: competitor, seats."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

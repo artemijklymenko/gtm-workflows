@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "1fb39ad60442aba4b26395d088737c3c08553679c4334df39b74298ef0f0449b",
+  "approved_fingerprint": "c18e8f6fc27c26422a4440326971230c028f72514b9752fbe9ff367eaa73df19",
   "created_at": "2026-11-13T09:00:00",
   "decided_at": "2026-11-13T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-13T09:00:00",
   "expires_at": "2026-11-20T09:00:00",
-  "fingerprint": "1fb39ad60442aba4b26395d088737c3c08553679c4334df39b74298ef0f0449b",
+  "fingerprint": "c18e8f6fc27c26422a4440326971230c028f72514b9752fbe9ff367eaa73df19",
   "id": "P-0188",
   "note": "",
   "payload": {
     "deal_id": "D00697",
     "meeting_date": "2026-11-12",
     "note_id": "N-076",
-    "summary": "Notes from the meeting were read by rules. 3 possible deal changes were found."
+    "summary": "Call with Copperfield Grocers on 2026-11-12. The notes mention: close date, new contact, next step."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

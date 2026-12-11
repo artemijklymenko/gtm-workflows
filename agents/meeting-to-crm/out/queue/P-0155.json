@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "d5034362092c91db50c32f0945ec19ade2185cef80ef8d0811d170245be54411",
+  "approved_fingerprint": "2c97768dd912182a08ff0b49eb6b460cbcece1f9d9bfc3000f268e5edae1d4ea",
   "created_at": "2026-11-03T09:00:00",
   "decided_at": "2026-11-03T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-03T09:00:00",
   "expires_at": "2026-11-10T09:00:00",
-  "fingerprint": "d5034362092c91db50c32f0945ec19ade2185cef80ef8d0811d170245be54411",
+  "fingerprint": "2c97768dd912182a08ff0b49eb6b460cbcece1f9d9bfc3000f268e5edae1d4ea",
   "id": "P-0155",
   "note": "",
   "payload": {
     "deal_id": "D00768",
     "meeting_date": "2026-11-02",
     "note_id": "N-063",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Gresham Ridge Technical Services on 2026-11-02. The notes mention: close date."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

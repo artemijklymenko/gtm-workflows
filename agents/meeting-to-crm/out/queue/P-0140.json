@@ -6,11 +6,11 @@
   "decided_by": "Hugo Lambert",
   "edits": [],
   "evidence": [
-    "For our sister site, which is a separate deal, we need 30 seats."
+    "The sister site, which is a separate deal, needs 30 seats."
   ],
   "executed_at": null,
   "expires_at": "2026-11-06T09:00:00",
-  "fingerprint": "5b12b5c4539a29982454021842900a532a30197a24f63069849998ffd1c8fe16",
+  "fingerprint": "0bfe8a648407a8b56f85d63289e0e5cbfccedc250b5c35e348232a4ee3110fb1",
   "id": "P-0140",
   "note": "not what was said",
   "payload": {
@@ -21,7 +21,7 @@
     "new": 30,
     "note_id": "N-056",
     "old": 99,
-    "quote": "For our sister site, which is a separate deal, we need 30 seats."
+    "quote": "The sister site, which is a separate deal, needs 30 seats."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "seats moves the forecast or the price",

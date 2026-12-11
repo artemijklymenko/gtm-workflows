@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "b5d928ebfa9fa8729d4e158d3abdc579ef0649c92f8d3051f1445edd3036ab52",
+  "approved_fingerprint": "2e330e5ef274bff23e2dd135a4320eaebf074ca475a2543c4b7aa4bbcb4684d9",
   "created_at": "2026-11-12T09:00:00",
   "decided_at": "2026-11-12T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-12T09:00:00",
   "expires_at": "2026-11-19T09:00:00",
-  "fingerprint": "b5d928ebfa9fa8729d4e158d3abdc579ef0649c92f8d3051f1445edd3036ab52",
+  "fingerprint": "2e330e5ef274bff23e2dd135a4320eaebf074ca475a2543c4b7aa4bbcb4684d9",
   "id": "P-0177",
   "note": "",
   "payload": {
     "deal_id": "D00796",
     "meeting_date": "2026-11-11",
     "note_id": "N-072",
-    "summary": "Notes from the meeting were read by rules. No deal changes were found."
+    "summary": "Call with Alder Maintenance on 2026-11-11. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

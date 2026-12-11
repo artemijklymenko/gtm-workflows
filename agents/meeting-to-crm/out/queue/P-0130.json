@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "dd83757cb57045a5241909109c25142e3b59ab56e7ce31eabdce7ff0f73b9039",
+  "approved_fingerprint": "23636db7d0f151d9d9285ccbba9a46ccffb0417c7a5a697c769175a2dbda747f",
   "created_at": "2026-10-28T09:00:00",
   "decided_at": "2026-10-28T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-28T09:00:00",
   "expires_at": "2026-11-04T09:00:00",
-  "fingerprint": "dd83757cb57045a5241909109c25142e3b59ab56e7ce31eabdce7ff0f73b9039",
+  "fingerprint": "23636db7d0f151d9d9285ccbba9a46ccffb0417c7a5a697c769175a2dbda747f",
   "id": "P-0130",
   "note": "",
   "payload": {
     "deal_id": "D00847",
     "meeting_date": "2026-10-27",
     "note_id": "N-052",
-    "summary": "Notes from the meeting were read by rules. 1 possible deal changes were found."
+    "summary": "Call with Ashgrove Line Distribution on 2026-10-27. The notes mention: next step."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

@@ -1,16 +1,16 @@
 {
   "action": "crm_set_competitor",
-  "approved_fingerprint": "b5c53f5672415a58934c49bfa6edf01cbc0a65a70a8e250d703d52e3475e2be4",
+  "approved_fingerprint": "bff30bfd2c08ef8d6c8ec31fc98c42334cc0b95d95dfeb74d1921199e6cdfde2",
   "created_at": "2026-11-24T09:00:00",
   "decided_at": "2026-11-24T09:00:00",
   "decided_by": "auto",
   "edits": [],
   "evidence": [
-    "We also had a demo from Competitor C-02 last week."
+    "A demo from Competitor C-02 took place last week."
   ],
   "executed_at": "2026-11-24T09:00:00",
   "expires_at": "2026-12-01T09:00:00",
-  "fingerprint": "b5c53f5672415a58934c49bfa6edf01cbc0a65a70a8e250d703d52e3475e2be4",
+  "fingerprint": "bff30bfd2c08ef8d6c8ec31fc98c42334cc0b95d95dfeb74d1921199e6cdfde2",
   "id": "P-0228",
   "note": "",
   "payload": {
@@ -21,7 +21,7 @@
     "new": "C-02",
     "note_id": "N-088",
     "old": "",
-    "quote": "We also had a demo from Competitor C-02 last week.",
+    "quote": "A demo from Competitor C-02 took place last week.",
     "text": "C-02"
   },
   "proposed_by": "agent:meeting-to-crm",

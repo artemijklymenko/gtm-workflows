@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "0b666677f59578f100d3f512f45a9b9fd19ef92512ae50bf96d46d701f3e7d6d",
+  "approved_fingerprint": "ce37f7ff4aa6a26ac16627c7aff3e7ea333a217b921a8ee7390f2b98032c28a6",
   "created_at": "2026-11-11T09:00:00",
   "decided_at": "2026-11-11T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-11T09:00:00",
   "expires_at": "2026-11-18T09:00:00",
-  "fingerprint": "0b666677f59578f100d3f512f45a9b9fd19ef92512ae50bf96d46d701f3e7d6d",
+  "fingerprint": "ce37f7ff4aa6a26ac16627c7aff3e7ea333a217b921a8ee7390f2b98032c28a6",
   "id": "P-0176",
   "note": "",
   "payload": {
     "deal_id": "D00320",
     "meeting_date": "2026-11-10",
     "note_id": "N-071",
-    "summary": "Notes from the meeting were read by rules. 1 possible deal changes were found."
+    "summary": "Call with Cobalt Health Services on 2026-11-10. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

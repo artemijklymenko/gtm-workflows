@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "71f54a85c38b5312c5ad07b67a514bc4564e586dedf919586698df7c52686251",
+  "approved_fingerprint": "9b0230db649e44fc2bb846077786782d96605334447f582262fbd3df92f69fd3",
   "created_at": "2026-10-10T09:00:00",
   "decided_at": "2026-10-10T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-10T09:00:00",
   "expires_at": "2026-10-17T09:00:00",
-  "fingerprint": "71f54a85c38b5312c5ad07b67a514bc4564e586dedf919586698df7c52686251",
+  "fingerprint": "9b0230db649e44fc2bb846077786782d96605334447f582262fbd3df92f69fd3",
   "id": "P-0052",
   "note": "",
   "payload": {
     "deal_id": "D00663",
     "meeting_date": "2026-10-09",
     "note_id": "N-025",
-    "summary": "Notes from the meeting were read by rules. 3 possible deal changes were found."
+    "summary": "Call with Fernhill Cross Home Care on 2026-10-09. The notes mention: competitor, new contact, next step."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

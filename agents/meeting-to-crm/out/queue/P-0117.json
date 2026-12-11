@@ -6,11 +6,11 @@
   "decided_by": null,
   "edits": [],
   "evidence": [
-    "We have decided on 50 seats for the first wave."
+    "The decision is 50 seats for the first wave."
   ],
   "executed_at": null,
   "expires_at": "2026-10-29T09:00:00",
-  "fingerprint": "a79f1891a6d1e365678ec34a49dfb309d565e1e9af15ee0821a1ef2de07ff000",
+  "fingerprint": "9fab468a8cc39c1d70fb5e94a2387ab9983c9e08f2fc402a220f888ea5a6bdf9",
   "id": "P-0117",
   "note": "",
   "payload": {
@@ -21,7 +21,7 @@
     "new": 50,
     "note_id": "N-048",
     "old": 34,
-    "quote": "We have decided on 50 seats for the first wave."
+    "quote": "The decision is 50 seats for the first wave."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "seats moves the forecast or the price",

@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "104ce2e3984023211b8f239073dd0e286fdeba9935eddf81ae31297d2062bb1c",
+  "approved_fingerprint": "57bb8fd2a388f0dad62fbcfab7750ef75c9cb39ab7c7ee89067bd2ce4111622a",
   "created_at": "2026-10-30T09:00:00",
   "decided_at": "2026-10-30T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-30T09:00:00",
   "expires_at": "2026-11-06T09:00:00",
-  "fingerprint": "104ce2e3984023211b8f239073dd0e286fdeba9935eddf81ae31297d2062bb1c",
+  "fingerprint": "57bb8fd2a388f0dad62fbcfab7750ef75c9cb39ab7c7ee89067bd2ce4111622a",
   "id": "P-0135",
   "note": "",
   "payload": {
     "deal_id": "D00598",
     "meeting_date": "2026-10-29",
     "note_id": "N-055",
-    "summary": "Notes from the meeting were read by rules. 3 possible deal changes were found."
+    "summary": "Call with Linden Reach Transport on 2026-10-29. The notes mention: new contact, next step, risk."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

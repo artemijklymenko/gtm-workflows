@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "db3b80430b746388902f0d4f4022ee8b4e9eff7099246884791fe5b368b3d3e2",
+  "approved_fingerprint": "6efd5987550753a56ede973ea33da0ce108379db3cc0772e675978379b2c76c2",
   "created_at": "2026-10-01T09:00:00",
   "decided_at": "2026-10-01T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-01T09:00:00",
   "expires_at": "2026-10-08T09:00:00",
-  "fingerprint": "db3b80430b746388902f0d4f4022ee8b4e9eff7099246884791fe5b368b3d3e2",
+  "fingerprint": "6efd5987550753a56ede973ea33da0ce108379db3cc0772e675978379b2c76c2",
   "id": "P-0030",
   "note": "",
   "payload": {
     "deal_id": "D00789",
     "meeting_date": "2026-09-30",
     "note_id": "N-015",
-    "summary": "Notes from the meeting were read by rules. No deal changes were found."
+    "summary": "Call with Willowmere Stores on 2026-09-30. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

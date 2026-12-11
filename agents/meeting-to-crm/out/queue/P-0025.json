@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "127c30db7ed8389d3cb79b7e42d46c6cabe05027725048a36f6ff83d0bd37b3c",
+  "approved_fingerprint": "df8fab0a32bccd271a64e5f9e67f945d17ac68e05d29fa82953b0e9729f9a49d",
   "created_at": "2026-09-30T09:00:00",
   "decided_at": "2026-09-30T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-09-30T09:00:00",
   "expires_at": "2026-10-07T09:00:00",
-  "fingerprint": "127c30db7ed8389d3cb79b7e42d46c6cabe05027725048a36f6ff83d0bd37b3c",
+  "fingerprint": "df8fab0a32bccd271a64e5f9e67f945d17ac68e05d29fa82953b0e9729f9a49d",
   "id": "P-0025",
   "note": "",
   "payload": {
     "deal_id": "D00617",
     "meeting_date": "2026-09-29",
     "note_id": "N-012",
-    "summary": "Notes from the meeting were read by rules. No deal changes were found."
+    "summary": "Call with Copperfield Cargo on 2026-09-29. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

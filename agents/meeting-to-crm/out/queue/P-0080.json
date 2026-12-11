@@ -1,16 +1,16 @@
 {
   "action": "crm_update_amount",
-  "approved_fingerprint": "756bfb13bfe951da0af9f5aea535cce17ce8384148bb348e9cd303bf2632b476",
+  "approved_fingerprint": "9d862f62c50150d40c23091a7f502a3c91523fa5430a18c7880baabf6edc379e",
   "created_at": "2026-10-14T09:00:00",
   "decided_at": "2026-10-16T10:00:00",
   "decided_by": "Jonas Weiler",
   "edits": [],
   "evidence": [
-    "We agreed EUR 203,600 per year as the final price."
+    "EUR 203,600 per year is agreed as the final price."
   ],
   "executed_at": "2026-10-16T10:00:00",
   "expires_at": "2026-10-21T09:00:00",
-  "fingerprint": "756bfb13bfe951da0af9f5aea535cce17ce8384148bb348e9cd303bf2632b476",
+  "fingerprint": "9d862f62c50150d40c23091a7f502a3c91523fa5430a18c7880baabf6edc379e",
   "id": "P-0080",
   "note": "checked against the note",
   "payload": {
@@ -21,7 +21,7 @@
     "new": 203600,
     "note_id": "N-034",
     "old": 218900,
-    "quote": "We agreed EUR 203,600 per year as the final price."
+    "quote": "EUR 203,600 per year is agreed as the final price."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "amount moves the forecast or the price",

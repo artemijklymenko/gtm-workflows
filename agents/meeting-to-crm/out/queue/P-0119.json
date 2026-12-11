@@ -1,16 +1,16 @@
 {
   "action": "crm_add_risk",
-  "approved_fingerprint": "060e2a89749c666e2459d5a0ce4336a542245fccf4c134b8dcebd24bed1c351d",
+  "approved_fingerprint": "ff33316c5a753e35c6ea5c47474435750ada82e789a38f8d17a4a875b949203d",
   "created_at": "2026-10-22T09:00:00",
   "decided_at": "2026-10-22T09:00:00",
   "decided_by": "auto",
   "edits": [],
   "evidence": [
-    "Nuno R, who pushed for us, has resigned and leaves soon."
+    "Nuno R, who pushed for the project, has resigned and leaves soon."
   ],
   "executed_at": "2026-10-22T09:00:00",
   "expires_at": "2026-10-29T09:00:00",
-  "fingerprint": "060e2a89749c666e2459d5a0ce4336a542245fccf4c134b8dcebd24bed1c351d",
+  "fingerprint": "ff33316c5a753e35c6ea5c47474435750ada82e789a38f8d17a4a875b949203d",
   "id": "P-0119",
   "note": "",
   "payload": {
@@ -22,7 +22,7 @@
     "new": "champion_leaving",
     "note_id": "N-048",
     "old": "",
-    "quote": "Nuno R, who pushed for us, has resigned and leaves soon."
+    "quote": "Nuno R, who pushed for the project, has resigned and leaves soon."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "low risk, stated, reversible",

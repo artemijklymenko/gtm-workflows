@@ -1,16 +1,16 @@
 {
   "action": "crm_set_next_step",
-  "approved_fingerprint": "bf8c502773f1f354807db0168db14972ba0c9780fe994194dda197c0081428a3",
+  "approved_fingerprint": "fbd6661bf0813627b74e19238f709a1eec3c13116ba42fea7079d9b296eb691c",
   "created_at": "2026-09-30T09:00:00",
   "decided_at": "2026-09-30T09:00:00",
   "decided_by": "auto",
   "edits": [],
   "evidence": [
-    "We will name a technical contact 9 October."
+    "The team will name a technical contact 9 October."
   ],
   "executed_at": "2026-09-30T09:00:00",
   "expires_at": "2026-10-07T09:00:00",
-  "fingerprint": "bf8c502773f1f354807db0168db14972ba0c9780fe994194dda197c0081428a3",
+  "fingerprint": "fbd6661bf0813627b74e19238f709a1eec3c13116ba42fea7079d9b296eb691c",
   "id": "P-0023",
   "note": "",
   "payload": {
@@ -19,11 +19,11 @@
     "deal_id": "D00532",
     "flagged_note": false,
     "meeting_date": "2026-09-29",
-    "new": "We will name a technical contact 2026-10-09",
+    "new": "The team will name a technical contact 2026-10-09",
     "note_id": "N-011",
     "old": "Follow-up call 2026-10-16",
-    "quote": "We will name a technical contact 9 October.",
-    "text": "We will name a technical contact"
+    "quote": "The team will name a technical contact 9 October.",
+    "text": "The team will name a technical contact"
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "low risk, stated, reversible",

@@ -1,16 +1,16 @@
 {
   "action": "crm_set_next_step",
-  "approved_fingerprint": "54795bb36b22f28bf07340594e8ac85bb54ab19b50e13676c44a11ce04435c03",
+  "approved_fingerprint": "376386036e85be9693303a1bdf617d074423b0bc454633048a86feb7cf5dba57",
   "created_at": "2026-10-09T09:00:00",
   "decided_at": "2026-10-09T09:00:00",
   "decided_by": "auto",
   "edits": [],
   "evidence": [
-    "We will collect feedback from the ops team October 14."
+    "The team will collect feedback from the ops team October 14."
   ],
   "executed_at": "2026-10-09T09:00:00",
   "expires_at": "2026-10-16T09:00:00",
-  "fingerprint": "54795bb36b22f28bf07340594e8ac85bb54ab19b50e13676c44a11ce04435c03",
+  "fingerprint": "376386036e85be9693303a1bdf617d074423b0bc454633048a86feb7cf5dba57",
   "id": "P-0047",
   "note": "",
   "payload": {
@@ -19,11 +19,11 @@
     "deal_id": "D00730",
     "flagged_note": false,
     "meeting_date": "2026-10-08",
-    "new": "We will collect feedback from the ops team 2026-10-14",
+    "new": "The team will collect feedback from the ops team 2026-10-14",
     "note_id": "N-023",
     "old": "",
-    "quote": "We will collect feedback from the ops team October 14.",
-    "text": "We will collect feedback from the ops team"
+    "quote": "The team will collect feedback from the ops team October 14.",
+    "text": "The team will collect feedback from the ops team"
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "low risk, stated, reversible",

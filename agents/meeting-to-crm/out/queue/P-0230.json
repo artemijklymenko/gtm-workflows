@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "f69f68fd2736923f476b56650f5786df7575d800b69380122620d7d4809bf095",
+  "approved_fingerprint": "c0d0fd6284674b52ea20bd06a2810829b8d31a9fede32b18320d036cf33ad1eb",
   "created_at": "2026-11-24T09:00:00",
   "decided_at": "2026-11-24T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-24T09:00:00",
   "expires_at": "2026-12-01T09:00:00",
-  "fingerprint": "f69f68fd2736923f476b56650f5786df7575d800b69380122620d7d4809bf095",
+  "fingerprint": "c0d0fd6284674b52ea20bd06a2810829b8d31a9fede32b18320d036cf33ad1eb",
   "id": "P-0230",
   "note": "",
   "payload": {
     "deal_id": "D00752",
     "meeting_date": "2026-11-23",
     "note_id": "N-089",
-    "summary": "Notes from the meeting were read by rules. 1 possible deal changes were found."
+    "summary": "Call with Cairnholt Cargo on 2026-11-23. The notes mention: competitor."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

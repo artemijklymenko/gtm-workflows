@@ -6,10 +6,10 @@ As of 2026-11-30. Flags are computed on the CRM stand-in after all writes.
 
 | Rep | Open deals | Quiet | Next step passed | Close date passed | Proposals pending |
 | --- | --- | --- | --- | --- | --- |
-| Jonas Weiler | 15 | 4 | 6 | 3 | 0 |
-| Lucia Ferrer | 18 | 8 | 6 | 4 | 0 |
-| Mateusz Krol | 7 | 2 | 3 | 0 | 0 |
-| Sofie Dahl | 14 | 2 | 9 | 3 | 0 |
+| Jonas Weiler | 15 | 4 | 5 | 3 | 0 |
+| Lucia Ferrer | 18 | 8 | 5 | 4 | 0 |
+| Mateusz Krol | 7 | 2 | 2 | 0 | 0 |
+| Sofie Dahl | 14 | 2 | 8 | 3 | 0 |
 
 Close dates leaving the quarter on this team:
 
@@ -21,10 +21,10 @@ Close dates leaving the quarter on this team:
 
 | Rep | Open deals | Quiet | Next step passed | Close date passed | Proposals pending |
 | --- | --- | --- | --- | --- | --- |
-| Niamh Gallagher | 16 | 3 | 9 | 4 | 0 |
-| Pieter van Dalen | 13 | 3 | 7 | 2 | 0 |
+| Niamh Gallagher | 16 | 3 | 6 | 4 | 0 |
+| Pieter van Dalen | 13 | 3 | 4 | 2 | 0 |
 | Alina Rusu | 10 | 3 | 5 | 7 | 0 |
-| Hugo Lambert | 17 | 3 | 7 | 2 | 0 |
+| Hugo Lambert | 17 | 3 | 5 | 2 | 0 |
 
 Close dates leaving the quarter on this team:
 

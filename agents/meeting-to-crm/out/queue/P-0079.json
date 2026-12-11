@@ -1,16 +1,16 @@
 {
   "action": "crm_set_next_step",
-  "approved_fingerprint": "af60c54605bb3365f7b73e25a589c281f6ab4ab7cf4351e8075c256c4ba49020",
+  "approved_fingerprint": "1c6cee61e61239fe8e7ff1dab3879730c80327f6c82ed85ffa6efa2512003a33",
   "created_at": "2026-10-14T09:00:00",
   "decided_at": "2026-10-14T09:00:00",
   "decided_by": "auto",
   "edits": [],
   "evidence": [
-    "I will set up a call with their legal counsel October 31."
+    "So the next step: Nethbrook will set up a call with their legal counsel October 31."
   ],
   "executed_at": "2026-10-14T09:00:00",
   "expires_at": "2026-10-21T09:00:00",
-  "fingerprint": "af60c54605bb3365f7b73e25a589c281f6ab4ab7cf4351e8075c256c4ba49020",
+  "fingerprint": "1c6cee61e61239fe8e7ff1dab3879730c80327f6c82ed85ffa6efa2512003a33",
   "id": "P-0079",
   "note": "",
   "payload": {
@@ -19,11 +19,11 @@
     "deal_id": "D00839",
     "flagged_note": false,
     "meeting_date": "2026-10-13",
-    "new": "I will set up a call with their legal counsel 2026-10-31",
+    "new": "So the next step: Nethbrook will set up a call with their legal counsel 2026-10-31",
     "note_id": "N-034",
     "old": "",
-    "quote": "I will set up a call with their legal counsel October 31.",
-    "text": "I will set up a call with their legal counsel"
+    "quote": "So the next step: Nethbrook will set up a call with their legal counsel October 31.",
+    "text": "So the next step: Nethbrook will set up a call with their legal counsel"
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "low risk, stated, reversible",

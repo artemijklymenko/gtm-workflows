@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "d2db2d5599adc5a2d03b7444535842d2eee6a8fdfb0bbe375847b362797cb619",
+  "approved_fingerprint": "c7c3ffdb1873048b4455510fe0528ed0623892ecb2e40a907cfe79f5ce524d00",
   "created_at": "2026-10-13T09:00:00",
   "decided_at": "2026-10-13T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-13T09:00:00",
   "expires_at": "2026-10-20T09:00:00",
-  "fingerprint": "d2db2d5599adc5a2d03b7444535842d2eee6a8fdfb0bbe375847b362797cb619",
+  "fingerprint": "c7c3ffdb1873048b4455510fe0528ed0623892ecb2e40a907cfe79f5ce524d00",
   "id": "P-0063",
   "note": "",
   "payload": {
     "deal_id": "D00831",
     "meeting_date": "2026-10-12",
     "note_id": "N-029",
-    "summary": "Notes from the meeting were read by rules. No deal changes were found."
+    "summary": "Call with Rowanbank Haulage on 2026-10-12. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

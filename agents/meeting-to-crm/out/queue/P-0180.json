@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "526f558753b51ff41416e2b65d19c5bcd46b930260f8a4a20931986bb9e35893",
+  "approved_fingerprint": "60c1af018f164f5368b93c3ac7ecba4d58ef5db5d216292722c147170841dd55",
   "created_at": "2026-11-12T09:00:00",
   "decided_at": "2026-11-12T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-12T09:00:00",
   "expires_at": "2026-11-19T09:00:00",
-  "fingerprint": "526f558753b51ff41416e2b65d19c5bcd46b930260f8a4a20931986bb9e35893",
+  "fingerprint": "60c1af018f164f5368b93c3ac7ecba4d58ef5db5d216292722c147170841dd55",
   "id": "P-0180",
   "note": "",
   "payload": {
     "deal_id": "D00843",
     "meeting_date": "2026-11-11",
     "note_id": "N-074",
-    "summary": "Notes from the meeting were read by rules. 3 possible deal changes were found."
+    "summary": "Call with Brackenridge Ridge Grocers on 2026-11-11. The notes mention: close date, new contact, next step."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "fb4f3474c81e401c6dab6e0ea83c0df4dc1fdc1e167e420f64cfb6d0eaa4a083",
+  "approved_fingerprint": "c32d92ba7ab003f388dd88d58f7624003c629a06e7e2843ca4717b4b33e4104d",
   "created_at": "2026-10-06T09:00:00",
   "decided_at": "2026-10-06T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-06T09:00:00",
   "expires_at": "2026-10-13T09:00:00",
-  "fingerprint": "fb4f3474c81e401c6dab6e0ea83c0df4dc1fdc1e167e420f64cfb6d0eaa4a083",
+  "fingerprint": "c32d92ba7ab003f388dd88d58f7624003c629a06e7e2843ca4717b4b33e4104d",
   "id": "P-0040",
   "note": "",
   "payload": {
     "deal_id": "D00428",
     "meeting_date": "2026-10-05",
     "note_id": "N-019",
-    "summary": "Notes from the meeting were read by rules. 1 possible deal changes were found."
+    "summary": "Call with Blackthorn Maintenance on 2026-10-05. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

@@ -1,16 +1,16 @@
 {
   "action": "crm_set_next_step",
-  "approved_fingerprint": "260b98bf67ef75c93afcf30e75f1d5993d79c5432f0edd6c20dfe265a5d76a2c",
+  "approved_fingerprint": "46147cf21249eb0bba27d6aa8ed3566fb1223e5f1a2211c930e5257a0b17bcd5",
   "created_at": "2026-11-14T09:00:00",
   "decided_at": "2026-11-14T09:00:00",
   "decided_by": "auto",
   "edits": [],
   "evidence": [
-    "I will send the revised quote next Monday."
+    "So the next step: Nethbrook will send the revised quote next Monday."
   ],
   "executed_at": "2026-11-14T09:00:00",
   "expires_at": "2026-11-21T09:00:00",
-  "fingerprint": "260b98bf67ef75c93afcf30e75f1d5993d79c5432f0edd6c20dfe265a5d76a2c",
+  "fingerprint": "46147cf21249eb0bba27d6aa8ed3566fb1223e5f1a2211c930e5257a0b17bcd5",
   "id": "P-0201",
   "note": "",
   "payload": {
@@ -19,11 +19,11 @@
     "deal_id": "D00835",
     "flagged_note": false,
     "meeting_date": "2026-11-13",
-    "new": "I will send the revised quote 2026-11-16",
+    "new": "So the next step: Nethbrook will send the revised quote 2026-11-16",
     "note_id": "N-079",
     "old": "Follow-up call 2026-10-03",
-    "quote": "I will send the revised quote next Monday.",
-    "text": "I will send the revised quote"
+    "quote": "So the next step: Nethbrook will send the revised quote next Monday.",
+    "text": "So the next step: Nethbrook will send the revised quote"
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "low risk, stated, reversible",

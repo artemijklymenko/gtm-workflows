@@ -1,6 +1,6 @@
 {
   "action": "crm_set_next_step",
-  "approved_fingerprint": "0bf6d23e92a663992febf0cd1c5b4994808abad3b1be24ec41787dd4cbe6693b",
+  "approved_fingerprint": "9ccb10a23dc0d0afb87220dea3d6ee616576560bb4718ac91ec8cbaa291a9363",
   "created_at": "2026-11-18T09:00:00",
   "decided_at": "2026-11-18T09:00:00",
   "decided_by": "auto",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-11-18T09:00:00",
   "expires_at": "2026-11-25T09:00:00",
-  "fingerprint": "0bf6d23e92a663992febf0cd1c5b4994808abad3b1be24ec41787dd4cbe6693b",
+  "fingerprint": "9ccb10a23dc0d0afb87220dea3d6ee616576560bb4718ac91ec8cbaa291a9363",
   "id": "P-0204",
   "note": "",
   "payload": {
@@ -21,7 +21,7 @@
     "meeting_date": "2026-11-17",
     "new": "the customer will review the proposal internally 2026-12-16",
     "note_id": "N-081",
-    "old": "I will send the integration spec 2026-10-27",
+    "old": "So the next step: Nethbrook will send the integration spec 2026-10-27",
     "quote": "Next step: the customer will review the proposal internally December 16.",
     "text": "the customer will review the proposal internally"
   },

@@ -1,16 +1,16 @@
 {
   "action": "crm_set_competitor",
-  "approved_fingerprint": "ff2fed8345e03a16bf3281947576065e902c808a2ed350d0c579585ef3947b6e",
+  "approved_fingerprint": "6a08c527b8bb27c7abcd7f2ee98779d0fe7776c51f6a96114ed2147284b30021",
   "created_at": "2026-10-22T09:00:00",
   "decided_at": "2026-10-22T09:00:00",
   "decided_by": "auto",
   "edits": [],
   "evidence": [
-    "We are also looking at a competitor's scheduling tool."
+    "Another option on the table is a competitor's scheduling tool."
   ],
   "executed_at": "2026-10-22T09:00:00",
   "expires_at": "2026-10-29T09:00:00",
-  "fingerprint": "ff2fed8345e03a16bf3281947576065e902c808a2ed350d0c579585ef3947b6e",
+  "fingerprint": "6a08c527b8bb27c7abcd7f2ee98779d0fe7776c51f6a96114ed2147284b30021",
   "id": "P-0118",
   "note": "",
   "payload": {
@@ -21,7 +21,7 @@
     "new": "unnamed",
     "note_id": "N-048",
     "old": "",
-    "quote": "We are also looking at a competitor's scheduling tool.",
+    "quote": "Another option on the table is a competitor's scheduling tool.",
     "text": "unnamed"
   },
   "proposed_by": "agent:meeting-to-crm",

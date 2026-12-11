@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "798f8c333db0ea5087aeca31827cf07ed3e41a58006aa81ecee428008d451b55",
+  "approved_fingerprint": "4d4e4ff3251a30c449f4b5245adbe3cebc32e7314f4aadd9af061d13d4766f95",
   "created_at": "2026-10-14T09:00:00",
   "decided_at": "2026-10-14T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-14T09:00:00",
   "expires_at": "2026-10-21T09:00:00",
-  "fingerprint": "798f8c333db0ea5087aeca31827cf07ed3e41a58006aa81ecee428008d451b55",
+  "fingerprint": "4d4e4ff3251a30c449f4b5245adbe3cebc32e7314f4aadd9af061d13d4766f95",
   "id": "P-0069",
   "note": "",
   "payload": {
     "deal_id": "D00425",
     "meeting_date": "2026-10-13",
     "note_id": "N-031",
-    "summary": "Notes from the meeting were read by rules. No deal changes were found."
+    "summary": "Call with Whitlock Line Engineering Services on 2026-10-13. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "d7281565cc65be632031e049a898539e851a9cbf30eb682093028fea48bec191",
+  "approved_fingerprint": "1cc2c1660ede4d3e8257f3508c98009eaf88d9dc9984cd844cf5436114a80ee4",
   "created_at": "2026-09-22T09:00:00",
   "decided_at": "2026-09-22T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-09-22T09:00:00",
   "expires_at": "2026-09-29T09:00:00",
-  "fingerprint": "d7281565cc65be632031e049a898539e851a9cbf30eb682093028fea48bec191",
+  "fingerprint": "1cc2c1660ede4d3e8257f3508c98009eaf88d9dc9984cd844cf5436114a80ee4",
   "id": "P-0001",
   "note": "",
   "payload": {
     "deal_id": "D00691",
     "meeting_date": "2026-09-21",
     "note_id": "N-001",
-    "summary": "Notes from the meeting were read by rules. 4 possible deal changes were found."
+    "summary": "Call with Juniper Clinics on 2026-09-21. The notes mention: amount, close date, next step, risk."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "edcef78832e8f06cf122b4733d18a603bb0c3a5fc80de05b5e6cbe4362c51b09",
+  "approved_fingerprint": "f26d0df505b2e1bdc478df3e6158ff76aa450cb80eaabaa6b5b9d254d6bc8c7d",
   "created_at": "2026-10-22T09:00:00",
   "decided_at": "2026-10-22T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-22T09:00:00",
   "expires_at": "2026-10-29T09:00:00",
-  "fingerprint": "edcef78832e8f06cf122b4733d18a603bb0c3a5fc80de05b5e6cbe4362c51b09",
+  "fingerprint": "f26d0df505b2e1bdc478df3e6158ff76aa450cb80eaabaa6b5b9d254d6bc8c7d",
   "id": "P-0112",
   "note": "",
   "payload": {
     "deal_id": "D00131",
     "meeting_date": "2026-10-21",
     "note_id": "N-046",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Heronsgate Bay Health Services on 2026-10-21. The notes mention: next step, risk."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

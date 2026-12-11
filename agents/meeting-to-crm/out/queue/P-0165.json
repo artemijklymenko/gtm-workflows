@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "5bd1a325f5320b7289ebe140a8fc4fd4fb40367ba4d83d482148a22f94af12f1",
+  "approved_fingerprint": "261d2c9ee18544acb0eac265ceac3cea851b4c640d54b14fb90e78392ba76854",
   "created_at": "2026-11-06T09:00:00",
   "decided_at": "2026-11-06T09:00:00",
   "decided_by": "auto",
@@ -8,20 +8,20 @@
   "evidence": [],
   "executed_at": "2026-11-06T09:00:00",
   "expires_at": "2026-11-13T09:00:00",
-  "fingerprint": "5bd1a325f5320b7289ebe140a8fc4fd4fb40367ba4d83d482148a22f94af12f1",
+  "fingerprint": "261d2c9ee18544acb0eac265ceac3cea851b4c640d54b14fb90e78392ba76854",
   "id": "P-0165",
   "note": "",
   "payload": {
     "deal_id": "D00741",
     "meeting_date": "2026-11-05",
     "note_id": "N-068",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Garnet Medical Transport on 2026-11-05. The notes mention: competitor, seats."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",
   "result": {
     "deal_id": "D00741",
-    "fields_written": 2
+    "fields_written": 3
   },
   "risk": "low",
   "status": "executed",

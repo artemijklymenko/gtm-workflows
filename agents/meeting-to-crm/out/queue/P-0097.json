@@ -1,6 +1,6 @@
 {
   "action": "crm_set_next_step",
-  "approved_fingerprint": "ee29db1c7c2685ca4378ddb99f151249b2c69053209d6398b8f3333430f46187",
+  "approved_fingerprint": "14924c089b776942c51a1547e44cf6829c1d4474bb3498cc58eafc6934e0cd47",
   "created_at": "2026-10-17T09:00:00",
   "decided_at": "2026-10-17T09:00:00",
   "decided_by": "auto",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-10-17T09:00:00",
   "expires_at": "2026-10-24T09:00:00",
-  "fingerprint": "ee29db1c7c2685ca4378ddb99f151249b2c69053209d6398b8f3333430f46187",
+  "fingerprint": "14924c089b776942c51a1547e44cf6829c1d4474bb3498cc58eafc6934e0cd47",
   "id": "P-0097",
   "note": "",
   "payload": {
@@ -21,7 +21,7 @@
     "meeting_date": "2026-10-16",
     "new": "the customer will review the proposal internally",
     "note_id": "N-040",
-    "old": "We will review the proposal internally 2026-10-02",
+    "old": "The team will review the proposal internally 2026-10-02",
     "quote": "Next step: the customer will review the proposal internally.",
     "text": "the customer will review the proposal internally"
   },

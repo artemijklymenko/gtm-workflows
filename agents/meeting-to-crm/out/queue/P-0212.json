@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "7ceef05e776a37c05abbad9ceacd1a6a752a791585c6e7dc31a80051181b287b",
+  "approved_fingerprint": "c12d2c11a383a87e910057b74ba94e4488cf20ded0cf71618a03fbad8ac6c5d5",
   "created_at": "2026-11-19T09:00:00",
   "decided_at": "2026-11-19T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-19T09:00:00",
   "expires_at": "2026-11-26T09:00:00",
-  "fingerprint": "7ceef05e776a37c05abbad9ceacd1a6a752a791585c6e7dc31a80051181b287b",
+  "fingerprint": "c12d2c11a383a87e910057b74ba94e4488cf20ded0cf71618a03fbad8ac6c5d5",
   "id": "P-0212",
   "note": "",
   "payload": {
     "deal_id": "D00774",
     "meeting_date": "2026-11-18",
     "note_id": "N-083",
-    "summary": "Notes from the meeting were read by rules. No deal changes were found."
+    "summary": "Call with Kelderby Technical Services on 2026-11-18. The notes hold no change to the deal."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

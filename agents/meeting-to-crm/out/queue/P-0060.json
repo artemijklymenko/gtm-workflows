@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "76d6a44fbc9e03e31b628f31dcc15e65b2c0717f286a11c4df0faf5db92b9361",
+  "approved_fingerprint": "a9b0b83e340e428ef329edaec2ad0dac4c5dcf9f4df29a5a59a64da55a0b627d",
   "created_at": "2026-10-10T09:00:00",
   "decided_at": "2026-10-10T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-10T09:00:00",
   "expires_at": "2026-10-17T09:00:00",
-  "fingerprint": "76d6a44fbc9e03e31b628f31dcc15e65b2c0717f286a11c4df0faf5db92b9361",
+  "fingerprint": "a9b0b83e340e428ef329edaec2ad0dac4c5dcf9f4df29a5a59a64da55a0b627d",
   "id": "P-0060",
   "note": "",
   "payload": {
     "deal_id": "D00799",
     "meeting_date": "2026-10-09",
     "note_id": "N-028",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Eastvale Technical Services on 2026-10-09. The notes mention: new contact, next step."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "9cbe33af514a2d901d21f0ac0b26d1bf05c09c25d07f38d1016cf7ae976612d5",
+  "approved_fingerprint": "9ee04e93e97585e82555cfe2abbeb4a3705c4efed82d4f645d38cb1d0834785d",
   "created_at": "2026-09-30T09:00:00",
   "decided_at": "2026-09-30T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-09-30T09:00:00",
   "expires_at": "2026-10-07T09:00:00",
-  "fingerprint": "9cbe33af514a2d901d21f0ac0b26d1bf05c09c25d07f38d1016cf7ae976612d5",
+  "fingerprint": "9ee04e93e97585e82555cfe2abbeb4a3705c4efed82d4f645d38cb1d0834785d",
   "id": "P-0026",
   "note": "",
   "payload": {
     "deal_id": "D00708",
     "meeting_date": "2026-09-29",
     "note_id": "N-013",
-    "summary": "Notes from the meeting were read by rules. 3 possible deal changes were found."
+    "summary": "Call with Zephyr Health Services on 2026-09-29. The notes mention: competitor, next step, risk."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

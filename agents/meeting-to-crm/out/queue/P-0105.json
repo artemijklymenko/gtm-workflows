@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "094b052906a8d5d30e2b153a8796f70edc578c4d85cfc1b27a5a595e5dad5521",
+  "approved_fingerprint": "1ad0da220e20f1046a769fd42717a496904c672b62881939fb26de0f6be22372",
   "created_at": "2026-10-21T09:00:00",
   "decided_at": "2026-10-21T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-21T09:00:00",
   "expires_at": "2026-10-28T09:00:00",
-  "fingerprint": "094b052906a8d5d30e2b153a8796f70edc578c4d85cfc1b27a5a595e5dad5521",
+  "fingerprint": "1ad0da220e20f1046a769fd42717a496904c672b62881939fb26de0f6be22372",
   "id": "P-0105",
   "note": "",
   "payload": {
     "deal_id": "D00736",
     "meeting_date": "2026-10-20",
     "note_id": "N-044",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Windrush Ridge Technical Services on 2026-10-20. The notes mention: close date, next step."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

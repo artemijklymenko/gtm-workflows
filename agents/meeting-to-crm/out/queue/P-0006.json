@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "e111ad551fe83285555ecf29538806f51db094b0239a3fc4474c91a5269bfeca",
+  "approved_fingerprint": "2dd9198e2095a8458e72a05508eeb68d84bd987c903e7714a32ee14b5a1c8aad",
   "created_at": "2026-09-25T09:00:00",
   "decided_at": "2026-09-25T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-09-25T09:00:00",
   "expires_at": "2026-10-02T09:00:00",
-  "fingerprint": "e111ad551fe83285555ecf29538806f51db094b0239a3fc4474c91a5269bfeca",
+  "fingerprint": "2dd9198e2095a8458e72a05508eeb68d84bd987c903e7714a32ee14b5a1c8aad",
   "id": "P-0006",
   "note": "",
   "payload": {
     "deal_id": "D00560",
     "meeting_date": "2026-09-24",
     "note_id": "N-003",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Hollin Vale Grocers on 2026-09-24. The notes mention: new contact, next step."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

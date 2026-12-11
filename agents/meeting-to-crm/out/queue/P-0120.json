@@ -1,16 +1,16 @@
 {
   "action": "crm_set_next_step",
-  "approved_fingerprint": "55346abe8bdd36097af80f8d7743794e03ebc50bcf78289d610a0603dfb46b6f",
+  "approved_fingerprint": "b0d91464c6e800bfcf09d17c06337af393dc73da73b3c46104999a2f27f61f40",
   "created_at": "2026-10-22T09:00:00",
   "decided_at": "2026-10-22T09:00:00",
   "decided_by": "auto",
   "edits": [],
   "evidence": [
-    "I will send the integration spec next Tuesday."
+    "So the next step: Nethbrook will send the integration spec next Tuesday."
   ],
   "executed_at": "2026-10-22T09:00:00",
   "expires_at": "2026-10-29T09:00:00",
-  "fingerprint": "55346abe8bdd36097af80f8d7743794e03ebc50bcf78289d610a0603dfb46b6f",
+  "fingerprint": "b0d91464c6e800bfcf09d17c06337af393dc73da73b3c46104999a2f27f61f40",
   "id": "P-0120",
   "note": "",
   "payload": {
@@ -19,11 +19,11 @@
     "deal_id": "D00814",
     "flagged_note": false,
     "meeting_date": "2026-10-21",
-    "new": "I will send the integration spec 2026-10-27",
+    "new": "So the next step: Nethbrook will send the integration spec 2026-10-27",
     "note_id": "N-048",
     "old": "Follow-up call 2026-10-06",
-    "quote": "I will send the integration spec next Tuesday.",
-    "text": "I will send the integration spec"
+    "quote": "So the next step: Nethbrook will send the integration spec next Tuesday.",
+    "text": "So the next step: Nethbrook will send the integration spec"
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "low risk, stated, reversible",

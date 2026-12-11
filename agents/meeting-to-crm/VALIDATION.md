@@ -40,7 +40,7 @@ Deals that are wrong here are ones where the rep rejected or did not answer a co
 
 ## Hygiene flags
 
-The pipeline raised 105 flags. A second implementation, written separately and working on the final CSV, raised 105. They agree: yes.
+The pipeline raised 93 flags. A second implementation, written separately and working on the final CSV, raised 93. They agree: yes.
 All 12 deals made quiet on purpose were flagged quiet: yes. Other flagged quiet deals came from notes that never added a next step: 16.
 
 ## Controls

@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "fd0b73a31bba42012e2f10bb493181b45183440cded71873186a7ebc2dad3b40",
+  "approved_fingerprint": "afe73d135f0de8cc63188eec0ddf3500da8f551682e6195a3a05e6c61d6e79c4",
   "created_at": "2026-10-14T09:00:00",
   "decided_at": "2026-10-14T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-10-14T09:00:00",
   "expires_at": "2026-10-21T09:00:00",
-  "fingerprint": "fd0b73a31bba42012e2f10bb493181b45183440cded71873186a7ebc2dad3b40",
+  "fingerprint": "afe73d135f0de8cc63188eec0ddf3500da8f551682e6195a3a05e6c61d6e79c4",
   "id": "P-0064",
   "note": "",
   "payload": {
     "deal_id": "D00291",
     "meeting_date": "2026-10-13",
     "note_id": "N-030",
-    "summary": "Notes from the meeting were read by rules. 4 possible deal changes were found."
+    "summary": "Call with Tidewell Cargo on 2026-10-13. The notes mention: amount, close date, next step, seats."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",

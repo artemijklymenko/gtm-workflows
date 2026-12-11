@@ -1,6 +1,6 @@
 {
   "action": "crm_log_meeting",
-  "approved_fingerprint": "8f5fede6d53bbf14508b44543a8cf4fc86a2dabf8190ea94dbbed8042e3411c9",
+  "approved_fingerprint": "790abb4458f167dfe33d5818187f9d7e57e06ac46eff206abfc42bccc5005e2f",
   "created_at": "2026-11-20T09:00:00",
   "decided_at": "2026-11-20T09:00:00",
   "decided_by": "auto",
@@ -8,14 +8,14 @@
   "evidence": [],
   "executed_at": "2026-11-20T09:00:00",
   "expires_at": "2026-11-27T09:00:00",
-  "fingerprint": "8f5fede6d53bbf14508b44543a8cf4fc86a2dabf8190ea94dbbed8042e3411c9",
+  "fingerprint": "790abb4458f167dfe33d5818187f9d7e57e06ac46eff206abfc42bccc5005e2f",
   "id": "P-0222",
   "note": "",
   "payload": {
     "deal_id": "D00784",
     "meeting_date": "2026-11-19",
     "note_id": "N-087",
-    "summary": "Notes from the meeting were read by rules. 2 possible deal changes were found."
+    "summary": "Call with Lowmoor Logistics on 2026-11-19. The notes mention: new contact, next step."
   },
   "proposed_by": "agent:meeting-to-crm",
   "reason": "a meeting happened",
