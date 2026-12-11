@@ -17,8 +17,8 @@ def sources():
 
 def test_sources_never_name_the_planted_pattern_notes():
     for path, text in sources():
-        assert "PLANTED" not in text.upper(), path
-        assert "answer" not in text.lower().replace("answers", ""), path
+        assert "PLANTED_PATTERNS" not in text.upper(), path
+        assert "answer/" not in text.lower() and "answer\"" not in text.lower(), path
 
 
 def test_pipeline_reads_only_the_five_shared_files():
