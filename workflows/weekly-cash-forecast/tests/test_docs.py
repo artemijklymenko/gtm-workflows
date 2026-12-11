@@ -46,7 +46,9 @@ def test_readme_length_and_heading_order():
     assert 120 <= lines <= 160, lines
     found = re.findall(r"^## (.*)$", README, re.M)
     assert found == HEADINGS
-    assert README.startswith("# ") and "What broke while building it\n\nFilled in after the independent review." in README
+    assert README.startswith("# ")
+    bullets = [x for x in section("What broke while building it").splitlines() if x.startswith("- ")]
+    assert 3 <= len(bullets) <= 6 and "Filled in after" not in README
 
 
 def test_what_this_does_is_at_most_120_words():

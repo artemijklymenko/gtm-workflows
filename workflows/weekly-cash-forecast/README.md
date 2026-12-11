@@ -133,4 +133,10 @@ The renewal weighting. With renewals counted at 100% instead of at their likelih
 
 ## What broke while building it
 
-Filled in after the independent review.
+A separate review attacked the build and changed it in these ways.
+
+- The 4-week winner was a tie. B and C were 0.3 points apart, and rebuilding the ledger with four other seeds gave A, B or C as the winner. A seed check now sits beside the backtest, and the README calls the lead a tie.
+- Breaking rules on purpose showed four untested behaviours: recency weighting, the six-invoice window, the latest-lateness condition of the flag and the day boundary of the backtest. Each has a test now.
+- The bridge called every invoice that left the forecast "paid early", including one paid 11 days late, and never stated the cash received. It now separates collected from written off and states the week's receipts.
+- An invoice of 99,999,999,999.99 was accepted without comment. An invoice above its whole contract value is now quarantined.
+- The early-warning check against churn was partly circular, since deterioration is planted more often for churners, and billing frequency was random for 102 of 131 customers. Both are now in the Limits and the report.
