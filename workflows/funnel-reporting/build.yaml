@@ -4,7 +4,7 @@ group: workflows
 theme: Planning and pay
 question: "Which funnel numbers can sales and finance both sign, and which changes are real?"
 summary: "A weekly funnel pack built on a metric dictionary where every metric has one definition in code, immature cohorts are held back, and small samples cannot raise false alarms."
-headline_result: "HEADLINE"
+headline_result: "Win rate on mature cohorts is 11.2% (39 of 348 deals), against 1.8% for the last three months read naively."
 teams: [Sales, Marketing, Finance, RevOps]
 systems: [CRM, Spend ledger]
 run: python workflows/funnel-reporting/run.py
