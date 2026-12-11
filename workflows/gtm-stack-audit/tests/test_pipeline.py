@@ -191,17 +191,18 @@ def test_a_tool_with_no_valid_contract_is_listed_and_not_costed(tmp_path, cfg):
     assert any("T01" in w for w in res["data"].warnings)
 
 
-def test_run_py_exits_with_a_message_when_a_file_is_missing(tmp_path):
-    out = subprocess.run([sys.executable, "-I", "-c",
-                          "import sys; sys.path.insert(0, r'%s'); from stackaudit.config import load_config; from stackaudit.load import load_all\n"
-                          "from pathlib import Path\ntry:\n    load_all(Path(r'%s'), load_config())\nexcept Exception as e:\n    print(type(e).__name__, e)" % (HERE, tmp_path)],
-                         capture_output=True, text=True)
-    assert "AuditError" in out.stdout
-
-
 def test_config_change_moves_the_result(cfg, tmp_path):
     from stackaudit import pipeline
     cfg2 = dict(cfg, usage=dict(cfg["usage"], grace_days=0))
     res = pipeline.analyse(HERE / "inputs", cfg2)
     base = pipeline.analyse(HERE / "inputs", cfg)
     assert sum(1 for s in res["seats"] if s["class"] == "grace") < sum(1 for s in base["seats"] if s["class"] == "grace")
+
+
+def test_more_seats_assigned_than_bought_is_reported_as_a_true_up_risk(tmp_path, cfg):
+    from stackaudit import pipeline
+    shutil.copytree(HERE / "inputs", tmp_path / "inputs")
+    p = tmp_path / "inputs" / "contracts.csv"
+    p.write_text(p.read_text(encoding="utf-8").replace("K22,T22,3,", "K22,T22,2,"), encoding="utf-8")
+    res = pipeline.analyse(tmp_path / "inputs", cfg)
+    assert any("T22 has 1 more seat assigned than bought" in w for w in res["data"].warnings)

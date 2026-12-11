@@ -22,6 +22,9 @@ def analyse(inputs_dir, cfg, repo=None):
     pairs = overlap.pair_table(data, cfg, act, cpa)
     cal = renewals.calendar(data, cfg)
     rs = rightsize.rightsizing_table(data, cfg, seat_rows)
+    for r in rs:
+        if r["over_assigned"]:
+            data.warnings.append(f"Tool {r['tool_id']} has {r['over_assigned']} more seat{'s' if r['over_assigned'] != 1 else ''} assigned than bought: a true-up charge is possible")
     items, notes = plan.build_plan(data, cfg, tc_rows, seat_rows, pairs, cal, rs)
     return {"data": data, "seats": seat_rows, "tc_rows": tc_rows, "tc": tc, "pairs": pairs, "cal": cal, "rs": rs, "items": items, "notes": notes,
             "risks": risk.data_flow_risks(data, cfg), "totals": plan.totals_by_rung(items), "methods": overlap.compare_methods(pairs),
