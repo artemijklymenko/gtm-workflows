@@ -66,6 +66,7 @@ Outputs in `out/`: `quota_sheet.csv`, `territory_moves.csv`, `hiring_plan.csv`, 
 | Hard constraints | No account with an open deal in Proposal or Negotiation moves. No customer moves away from the AE who closed a deal on it in the last 183 days. Recipient covers the segment. | Brief. |
 | Hire territory weight | 0.4 of an average book | A new hire cannot be given a full book and a full quota. |
 | Hire floor | A segment gets a hire only if one hire adds at least EUR 100,000 in the year | Below that the gap is stretch for existing AEs. |
+| Deal amount ceiling | A deal above EUR 5,000,000 is quarantined | A data error guard. The largest row in the shared data is EUR 381,000. |
 | Territory support floor | A segment gets a hire only while its account potential per slot stays above 35 percent of the company average | A plan that adds an AE to a segment with no accounts to give contradicts itself. |
 | Recipient limit | A move may not push the receiving slot past its fair share plus the tolerance | Otherwise one new hire ends with more than twice a fair book. |
 | Churned customers | Win-back potential at 50 percent of the prospect score | They have bought before and left. |
@@ -128,3 +129,4 @@ Performance is not used to move accounts. The segment-coverage build found that 
 - Tolerance, move cap and hire weight were moved to 15 percent, 25 percent and 0.4 so that new hires receive a book at all.
 - The hire count therefore follows account potential, and the capacity gap that remains is reported, not hidden.
 - A plan that fails its own checks writes only the checks page.
+- Added after a separate review: an unusable AE row stops the run, a deal above `baseline.max_deal_amount` is quarantined, a run with no won deals stops with a message, and the hire count is shown against the support floor in `out/support_floor.csv`.

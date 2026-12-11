@@ -13,3 +13,7 @@
 - 2026-12-11: Tests for config, input handling, baseline, capacity, territories, quotas, scenarios, end to end and answer isolation.
 - 2026-12-11: README generated from the run so its numbers match the files. A plan that fails its own checks is not written.
 - 2026-12-11: VALIDATION.md written after the planted-pattern notes were read once.
+- 2026-12-11: Separate review. Bad input no longer ends in a traceback, an unusable AE row stops the run, absurd deal amounts are quarantined and the run prints the quarantine count.
+- 2026-12-11: Separate review. Hires and shortfall shown for six support floors in the memo, the assumptions page and `out/support_floor.csv`.
+- 2026-12-11: Separate review. Sensitivity table gains a column with the unclipped change in capacity.
+- 2026-12-11: Separate review. Memo and README state potential against target, quota against capacity, the cap that was never reached, and the credit a dedicated hire receives.

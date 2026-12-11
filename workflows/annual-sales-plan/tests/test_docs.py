@@ -130,9 +130,10 @@ def test_limits_section_is_short_and_honest():
     assert "synthetic" in lim and "invented" in lim and "real-world" in lim
 
 
-def test_last_heading_is_left_for_reviewer():
-    t = text("README.md").strip().splitlines()
-    assert t[-1] == "Filled in after the independent review."
+def test_last_heading_is_the_review_record():
+    t = text("README.md")
+    assert "A separate review of the build found these" in t.split("## What broke while building it")[1]
+    assert t.index("## What broke while building it") > t.index("## Decisions a team would need to make")
 
 
 def test_charts_exist_and_are_embedded():
@@ -207,3 +208,10 @@ def test_memo_states_potential_against_target_and_quota_against_capacity():
     memo = text("reports/PLAN_MEMO.md")
     assert "do not reach the target on their own" in memo
     assert "do not match" in memo
+
+
+def test_review_section_replaced_the_placeholder():
+    t = text("README.md")
+    assert "Filled in after the independent review" not in t
+    tail = t.split("## What broke while building it")[1]
+    assert 3 <= tail.count("\n- ") <= 6

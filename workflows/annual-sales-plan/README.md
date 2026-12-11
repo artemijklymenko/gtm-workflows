@@ -120,7 +120,7 @@ Seasonality by quarter. It changes annual capacity by EUR 40,517 (0.7% of target
 - Capacity uses segment averages and does not model a rep's own skill. A hire in Logistics Enterprise is credited with EUR 1,547,229 a year when fully ramped, more than any current AE booked last year (the highest is EUR 1,415,988). Accounts move to balance potential, not to reward performance. The segment coverage build found no rep move that the data supports.
 - Potential counts only the 600 accounts that exist today, and adds up to EUR 4,060,251, 71% of the target. New accounts created next year are not scored.
 - No cost data, so the hiring plan states count and timing and not return.
-- Quotas and capacity are built separately and do not agree: the quota total is above modelled capacity, and the 50%% band decides most current AE quotas.
+- Quotas and capacity are built separately and do not agree: the quota total is above modelled capacity, and the 50% band decides most current AE quotas.
 
 ## Decisions a team would need to make
 
@@ -134,4 +134,10 @@ Seasonality by quarter. It changes annual capacity by EUR 40,517 (0.7% of target
 
 ## What broke while building it
 
-Filled in after the independent review.
+A separate review of the build found these, and each is fixed or written into the page above.
+
+- Bad input crashed the run. Feeding it a file with no won deals, a file with no deals in one segment and an AE with a blank quota each ended in a traceback. Found by editing copies of the shared files. Each now ends in a one-sentence message or a clean run, and a test covers each.
+- A bad AE row was dropped without a word, leaving the plan one AE short. Found the same way. An unusable AE row now stops the run, the run prints how many rows were quarantined, and a deal above EUR 5,000,000 is quarantined as a data error.
+- The hire count rested on a knife edge. The support floor of 35% sat one point above the floor at which a third hire appears, and it was missing from the sensitivity table. Found by re-running with other floors. The memo and assumptions page now show hires and shortfall for six floors, and the decision list says the count moves from 1 to 6.
+- The sensitivity table understated some effects. Switching the thin-segment blend off raised capacity by about EUR 727,000 but showed a shortfall change of EUR 97,000, because surplus in one segment is not counted against the gap in another. A column with the plain capacity change was added.
+- The memo did not say that today's accounts hold only 71% of the target in potential, that the current AEs' quotas sit well above their modelled capacity, or that the 25% cap on a book leaving was never reached. All three are now stated, and the wording of the step to cut no longer ranks two changes of different kinds in one unit.
