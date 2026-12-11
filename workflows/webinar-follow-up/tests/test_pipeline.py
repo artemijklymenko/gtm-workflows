@@ -64,7 +64,7 @@ def test_a_registrant_who_turns_out_to_have_attended_gets_the_right_follow_up_an
     for t in sup:
         later = [x for x in st.data["task"].values() if x["person_key"] == t["person_key"] and x["status"] == "open"] + \
                 [x for x in st.data["note"].values() if x["person_key"] == t["person_key"] and x["status"] == "open"]
-        assert later or True
+        assert later, t["person_key"]
     mem = st.data["member"]
     assert all(mem[t["person_key"]]["member_status"] == "attended" for t in sup)
 
