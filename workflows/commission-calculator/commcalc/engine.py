@@ -211,7 +211,7 @@ def _events(ctx, month, first_statement):
         items.append((d.close_date.isoformat(), d.deal_id, 0, "regular", d, None))
     if month >= first_statement:
         for ch in ctx.changes:
-            if ch["change_type"] == "reassigned" and month_of(ch["recorded"]) == month:
+            if ch["change_type"] == "reassigned" and month_of(ch["recorded"]) == month and ch["deal_id"] in ctx.deals:
                 items.append((ch["recorded"].isoformat(), ch["deal_id"], 1, "reassign", ctx.deals[ch["deal_id"]], ch))
     items.sort(key=lambda t: t[:3])
     return items
@@ -323,7 +323,9 @@ def _amount_adjustments(ctx, view, month):
     for ch in sorted(ctx.changes, key=lambda c: c["change_id"]):
         if ch["change_type"] != "amount_corrected" or month_of(ch["recorded"]) != month:
             continue
-        deal = ctx.deals[ch["deal_id"]]
+        deal = ctx.deals.get(ch["deal_id"])
+        if deal is None:
+            continue
         orig = view.deal_lines(deal.deal_id, "earn")
         if not orig:
             ctx.exceptions.append(exc("change", "quarantine", "post_close_changes.csv", ch["change_id"],

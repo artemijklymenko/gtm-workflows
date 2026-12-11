@@ -128,7 +128,10 @@ def load_config(build=None):
     build = Path(build) if build else BUILD
     cfg = load_yaml(build / "config.yaml")
     cfg["_build"] = build
-    cfg["_root"] = repo_root(build)
+    try:
+        cfg["_root"] = repo_root(build)
+    except InputError:          # a copy of the build outside the repo, as the tests make
+        cfg["_root"] = repo_root()
     cfg["as_of"] = parse_date(cfg["as_of"])
     cfg["window_start"] = parse_date(cfg["window_start"])
     cfg["first_statement_month"] = month_of(cfg["window_start"])
