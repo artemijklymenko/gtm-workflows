@@ -48,7 +48,7 @@ Everything else is the same in both versions.
 
 **Ramp guarantee.** For the first three full calendar months in the role, the AE is paid at least 3,000.00 EUR a month. If the commission lines earned in the month (new business, expansion and multi-year bonus) are less, a top-up line pays the difference.
 
-**No quota.** An AE with no quota cannot be placed on the slices. The deal's AE lines are held and reported. The manager and SDR lines on the deal are still paid.
+**No quota.** The ramp guarantee does not need a quota. An AE with no quota cannot be placed on the slices. The deal's AE lines are held and reported. The manager and SDR lines on the deal are still paid.
 
 ## SDRs
 
