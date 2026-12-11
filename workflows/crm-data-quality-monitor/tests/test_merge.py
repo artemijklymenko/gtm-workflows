@@ -137,3 +137,29 @@ def test_contact_merge_does_not_enrol_twice_in_one_sequence():
 def test_plan_id_is_stable_and_order_free():
     assert merge.plan_id("account", "A1", "A2") == merge.plan_id("account", "A1", "A2")
     assert merge.make_account_plan(base(), "A2", "A1", 0.9)["plan_id"] == merge.make_account_plan(base(), "A1", "A2", 0.9)["plan_id"]
+
+
+@pytest.mark.parametrize("flagged", ["K1", "K2"])
+def test_contact_opt_out_survives_whichever_record_is_absorbed(flagged):
+    """The flag must live on the survivor even when only the record that is absorbed carries it."""
+    st = state([account()], [contact("K1", last_activity_date="2026-11-10"), contact("K2", email="MIRA.K@NORTHFOLD.EXAMPLE", last_activity_date="2026-11-01")])
+    st.contacts[flagged]["do_not_contact"] = "true"
+    plan = merge.make_contact_plan(st, "K1", "K2", 0.95)
+    assert plan["survivor"] == "K1"                      # the more recent record survives, so K2 is absorbed
+    assert plan["field_winners"]["do_not_contact"]["value"] == "true"
+    assert "do-not-contact survives" in plan["flags"]
+    dnc = merge.dnc_before(st, plan)
+    merge.apply_plan(st, plan)
+    assert dnc and st.contacts["K1"]["do_not_contact"] == "true"
+    assert merge.check_merge(st, plan, dnc) == []
+
+
+@pytest.mark.parametrize("flagged", ["A1", "A2"])
+def test_account_opt_out_survives_whichever_record_is_absorbed(flagged):
+    st = base()
+    st.accounts[flagged]["do_not_contact"] = "true"
+    plan = merge.make_account_plan(st, "A1", "A2", 0.9)
+    dnc = merge.dnc_before(st, plan)
+    merge.apply_plan(st, plan)
+    assert st.accounts[plan["survivor"]]["do_not_contact"] == "true"
+    assert merge.check_merge(st, plan, dnc) == []
