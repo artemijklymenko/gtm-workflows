@@ -19,7 +19,9 @@ def test_readme_follows_the_pattern_and_the_length():
     assert heads == ["## What this does for a revenue team", "## The workflow on one page", "## See it run", "## Results on the test data", "## How the parts work", "## Run it",
                      "## When it stops working", "## The step to cut", "## Limits", "## Decisions a team would need to make", "## What broke while building it"]
     assert lines[0].startswith("# ")
-    assert README.rstrip().endswith("Filled in after the independent review.")
+    broke = README.split("## What broke while building it")[1]
+    assert "Filled in after" not in broke
+    assert 3 <= len([l for l in broke.split("\n") if l.startswith("- ")]) <= 6
 
 
 def test_what_this_does_is_at_most_120_words():

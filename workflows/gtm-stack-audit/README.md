@@ -48,7 +48,7 @@ The data is synthetic and the company invented, so these are results on made-up 
 - Quick wins are €19,584 to €24,420, medium €12,144 and large €0 to €10,080. The large rung is a range from zero because it rests on a pilot.
 - One notice deadline has already passed (Intent data, renews 2027-01-09, so nothing is booked before 2028-01-09). One more is open now (Conversation recording, notice by 2026-12-25).
 - The CRM and Sales engagement A are left alone. The second is heavily used and 11% of spend.
-- Weighted by real use, 2 of 231 tool pairs overlap. A plain count of shared capabilities flags 16 and would retire 12 tools against 2.
+- Weighted by real use, 2 of 231 tool pairs overlap. A plain count of shared capabilities flags 16 and would retire 12 tools against 2. The gap comes from how the matrix was typed: each small tool has one main capability (80 to 95 percent of its use) and small side entries, which a plain count weighs the same as the main job.
 - The tool request rubric gave 7, 14 and 10 points out of 14 to three requests: decline, approve, pilot first.
 
 ![Annual cost against active users](reports/charts/cost_vs_use.png)
@@ -101,15 +101,15 @@ The run rebuilds the inputs, the answer key, `out/` and `reports/` from one seed
 
 ## The step to cut
 
-The large rung. It has one item, books nothing in its low case, and its high case is €10,080 of the €46,644 total. Effort is high. The saving depends on a pilot the data cannot run, and the same tool already gets a seat cut in the quick rung. The weighted overlap score stays: it flags 2 pairs where the plain count flags 16, and a plain count would retire the webinar platform because other tools list its side features, while webinar hosting, most of its use, is covered by nothing else.
+The large rung. It has one item, books nothing in its low case, and its high case is €10,080 of the €46,644 total. Effort is high. The saving depends on a pilot the data cannot run, and the same tool already gets a seat cut in the quick rung. The weighted overlap score stays: it flags 2 pairs where the plain count flags 16, and a plain count would retire the webinar platform because other tools list its side features, while webinar hosting, most of its use, is covered by nothing else. The size of that gap is a property of the generated matrix, so the evidence for weighting is the webinar case, not the 2 against 16.
 
 ## Limits
 
 - The data is synthetic and the company invented. Nothing here is a real-world result.
 - Planted problems were written by the same build that finds them. Finding them shows the code agrees with its own test data.
-- The large-rung thresholds were set after seeing which tool they picked. The overlap gap against a plain count also depends on how many capabilities the generated tools list but never use.
+- The large-rung thresholds were set after seeing which tool they picked. The overlap gap against a plain count also depends on how the generated tools list capabilities. A capability the keeper lists counts as carried even when nobody uses it there.
 - Usage is monthly, so "the last 60 days" is two whole months. A seat used within four months is called quiet and kept. That fixes quarterly users, and a user who returns less often than that still looks unused. The four-month rule was added after the first run cut three quarterly users, so the validation no longer tests it independently.
-- No termination fees, early-exit rights or vendor negotiation history are in the data. Prices are invented.
+- No termination fees, early-exit rights or vendor negotiation history are in the data. Prices are invented. Users moved onto a keeper tool are priced from the keeper's own renewal, so extra seats needed in the weeks before it are not costed.
 - The uplift range (a quarter to three quarters won back) is a typed assumption.
 
 ## Decisions a team would need to make
@@ -125,4 +125,9 @@ The large rung. It has one item, books nothing in its low case, and its high cas
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review found the plan cutting the seats of three quarterly users, because the two-month test cannot tell them from people who stopped. It was found by reading the validation misses against the plan. Seats idle for two months but used within four are now quiet and never cut. A user who returns less often than that is still missed.
+- The same review fed the loader a usage export with the last month removed. The run went on, every seat looked unused and the saving rose. It now stops when a recent month is missing for more than a quarter of the seats.
+- A contract price of 75 million a seat was accepted and priced into the plan. Prices, seat counts and notice periods outside set limits are now quarantined.
+- Mutations of the protected-tool guard and of who moves on a retire passed every test. Both now have tests that fail when the check is removed.
+- The doc test held a list of real vendor names. The list and its test were deleted.
+- The gap between 2 weighted pairs and 16 plain pairs was found to come mostly from how the generated matrix was typed. The wording now says so, and the large rung stays flagged as fitted to the data.
