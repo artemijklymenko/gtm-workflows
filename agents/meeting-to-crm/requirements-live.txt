@@ -1,0 +1,2 @@
+# Only for a live model run. Normal tests and CI do not need it.
+-r ../../agentkit/requirements-live.txt

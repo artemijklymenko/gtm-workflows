@@ -1,0 +1,72 @@
+# Every rule, threshold, seed and the as-of date of the build.
+seed: 20261211
+as_of: 2026-11-30
+data_dir: data/out                       # relative to the repo root
+build_dir: agents/meeting-to-crm
+
+notes:
+  window_start: 2026-09-21               # first Monday of the ten-week note window
+  window_end: 2026-11-27                 # last weekday before the as-of date
+  scope_deals: 120                       # open deals held in the CRM stand-in
+  deals_with_notes: 80                   # of those, deals that get at least one note
+  min_words: 80
+  max_words: 250
+  max_chars: 2500                        # cap on cleaned note text sent to the model step
+  formats: {bullets: 30, transcript: 24, fragments: 24}   # the rest are the planted cases
+  quiet_deals: 14                        # deals made quiet on purpose, no meeting for a long time
+  evals_seed_offset: 7                   # eval notes use seed + offset and different deals
+
+dates:
+  next_weekday: first_after              # "next Thursday" = first Thursday strictly after the meeting date
+  month_only: last_day                   # "in February" = last day of February, always implied
+  max_close_days_ahead: 730
+  max_next_step_days_ahead: 180
+
+limits:
+  seats: {min: 1, max: 5000}
+  amount_eur: {min: 1000, max: 5000000}
+
+policy:
+  fields:
+    meeting_log: {route: auto, why: "A record that the meeting happened. No forecast effect."}
+    summary: {route: auto, why: "Two sentences of context. No forecast effect."}
+    next_step: {route: auto, why: "Reversible text and date. Does not move the forecast."}
+    stakeholder: {route: auto, why: "Adds a name and a role. Reversible."}
+    risk: {route: auto, why: "A flag on the record. Does not change a number."}
+    competitor: {route: auto, why: "A label on the record. Does not change a number."}
+    close_date: {route: approval, why: "Moves the forecast period."}
+    amount: {route: approval, why: "Moves the forecast value."}
+    seats: {route: approval, why: "Seats drive the amount."}
+    stage: {route: approval, why: "Moves the deal through the funnel. Never proposed from a note."}
+    forecast_category: {route: approval, why: "Moves the commit number. Never proposed from a note."}
+  implied_needs_approval: true
+  flagged_note_needs_approval: true
+  manager_notify: close_date_leaves_current_quarter
+  expiry_days: 7
+
+hygiene:
+  stale_days: 21
+  team_digest_reps: 2                    # digests written for the two reps with most flags
+
+review:                                  # simulated deal owner
+  error_rate: 0.03                       # approves a wrong proposal, or rejects a correct one
+  edit_share: 0.7                        # a wrong proposal that has a true value is edited rather than rejected
+  no_response_rate: 0.06                 # proposals nobody answers inside the expiry window
+  min_delay_days: 1
+  max_delay_days: 3
+
+budget:
+  max_calls_per_run: 150
+  max_output_tokens_per_run: 120000
+  max_output_tokens_per_call: 1200
+
+evals:
+  cases: 70
+  pass_bar:
+    overall: 0.85
+    by_tag: {typical: 0.9, hypothetical: 1.0, adversarial: 1.0, grounded: 1.0}
+  field_bars:
+    close_date_precision: 0.9
+    amount_precision: 0.9
+    date_exactness: 0.9
+    grounded_rate: 1.0

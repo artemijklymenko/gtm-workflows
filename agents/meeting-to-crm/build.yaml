@@ -1,0 +1,12 @@
+name: meeting-to-crm
+title: Meeting notes to CRM updates
+group: agents
+theme: Leads and pipeline
+ai_step: true
+question: "What changed on each deal after the customer call, and which deals have gone quiet?"
+summary: "Reads meeting notes, proposes deal updates with a supporting quote, applies low-risk fields itself, asks the deal owner to approve forecast fields and flags quiet deals."
+headline_result: "PLACEHOLDER"
+teams: [Sales, Revenue Operations]
+systems: [CRM, Calendar, Notes]
+run: python agents/meeting-to-crm/run.py
+test: python -m pytest agents/meeting-to-crm -q
