@@ -39,6 +39,7 @@ def run(cfg, data_dir=None):
     quotas = Q.build(data, cfg, terr, hires, tgt, p["ramp"])
     scen = S.scenario_table(cfg, base, season, existing, hires, tgt)
     sens, sens_base = S.sensitivity(cfg, data, base, season, existing, hires)
+    floors = S.support_floor_table(cfg, base, season, existing, tgt, scored, p)
     refine, least = S.refinements(cfg, data, base, season, existing, hires, tgt, scored, terr, quotas, factors)
     # hire value by start month, for the first planned hire's segment (or the largest gap)
     seg_for_curve = max(hire_summary, key=lambda r: r["gap"])["segment"]
@@ -47,7 +48,7 @@ def run(cfg, data_dir=None):
             "target": tgt, "factors": factors, "scored": scored, "support": support, "seg_potential": seg_pot,
             "avg_potential_per_slot": avg_pot, "hires": hires, "hire_summary": hire_summary, "eval": ev,
             "eval_no_hires": ev0, "territory": terr, "quotas": quotas, "scenarios": scen, "sensitivity": sens,
-            "sensitivity_base": sens_base, "refinements": refine, "least_refinement": least,
+            "sensitivity_base": sens_base, "support_floors": floors, "refinements": refine, "least_refinement": least,
             "curve": curve, "curve_segment": seg_for_curve,
             "monthly": C.monthly_table(base, season, tgt, ev["detail"], p)}
     res["quota_sheet"] = quota_sheet(res)

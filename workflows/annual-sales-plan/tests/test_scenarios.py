@@ -79,3 +79,25 @@ def test_seasonality_off_leaves_annual_existing_capacity_close(res, cfg):
     a = C.evaluate(res["base"], res["season"], res["existing"], [], res["target"], res["params"])
     b = C.evaluate(res["base"], res["season"], res["existing"], [], res["target"], dict(res["params"], seasonal=False))
     assert abs(a["capacity"] - b["capacity"]) / a["capacity"] < 0.02
+
+
+def test_support_floor_table_is_monotonic_and_matches_the_plan(res, cfg):
+    rows = res["support_floors"]
+    hires = [r["hires"] for r in sorted(rows, key=lambda r: r["floor"])]
+    assert hires == sorted(hires, reverse=True)
+    used = next(r for r in rows if abs(r["floor"] - cfg["territory"]["support_floor"]) < 1e-9)
+    assert used["hires"] == len(res["hires"])
+    assert abs(used["shortfall"] - res["eval"]["shortfall"]) < 1e-6
+
+
+def test_no_floor_row_equals_the_gap_alone(res):
+    none = next(r for r in res["support_floors"] if r["floor"] == 0)
+    gap = sum(r["gap_hires"] for r in res["hire_summary"])
+    assert none["hires"] == gap
+
+
+def test_capacity_swing_is_not_hidden_by_segment_surplus(res):
+    blend = next(s for s in res["sensitivity"] if s["assumption"] == "Thin-segment blend")
+    assert blend["capacity_swing"] > 2 * blend["swing"]
+    for s in res["sensitivity"]:
+        assert s["capacity_swing"] >= 0

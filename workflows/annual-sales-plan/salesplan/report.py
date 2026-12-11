@@ -43,7 +43,30 @@ def facts(res):
         "least": res["least_refinement"],
         "slip_short": res["scenarios"][1]["shortfall"], "wr_short": res["scenarios"][2]["shortfall"],
         "sheet": sheet, "seg": seg,
+        "potential_total": t["total"],
+        "max_given": max((t["moved_out"][k] / t["before"][k] for k in t["before"] if t["before"][k] > 0), default=0.0),
+        "ae_quota_sum": sum(r["quota"] for r in sheet if r["role"] == "Account Executive"),
+        "hire_quota_sum": sum(r["quota"] for r in sheet if r["role"] == "Account Executive (new hire)"),
+        "hire_capacity": ev["capacity"] - ev0["capacity"],
+        "floors": res["support_floors"],
     }
+
+
+def floor_sentence(f, cfg):
+    """No floor, the next floor below the one used, and the one used, each with hires and shortfall."""
+    rows = {round(r["floor"], 4): r for r in f["floors"]}
+    used = round(cfg["territory"]["support_floor"], 4)
+    below = [k for k in sorted(rows) if 0 < k < used]
+    parts = []
+    if 0.0 in rows:
+        parts.append("with no floor the plan hires %d and is %s short" % (rows[0.0]["hires"], eur(rows[0.0]["shortfall"])))
+    if below:
+        r = rows[below[-1]]
+        parts.append("at a floor of %s it hires %d and is %s short" % (pct(below[-1]), r["hires"], eur(r["shortfall"])))
+    if used in rows:
+        r = rows[used]
+        parts.append("at the %s used here it hires %d and is %s short" % (pct(used), r["hires"], eur(r["shortfall"])))
+    return "The number of hires is a policy choice more than a result, because it moves with the territory support floor: %s. The full table is in [ASSUMPTIONS.md](ASSUMPTIONS.md)." % "; ".join(parts)
 
 
 def memo_md(res):
@@ -83,15 +106,19 @@ def memo_md(res):
     a("The capacity gap alone calls for %d hires. Only %d are planned, because the account potential in Field Services Mid-Market and Retail Mid-Market does not carry another AE (the floor is %s of the company average potential per slot). Those two segments keep a gap that needs either more new accounts or a lower target. %s"
       % (f["gap_hires"], f["n_hires"], pct(cfg["territory"]["support_floor"]), hire_txt))
     a("")
+    a(floor_sentence(f, cfg))
+    a("")
     a("Timing matters more than count. With the ramp of %s, a hire in %s who starts in January adds %s in the year and one who starts in June adds %s, %s of the January figure."
       % (", ".join(pct(x) for x in cfg["capacity"]["ramp"]), base["segments"][f["curve_segment"]]["name"], eur(f["jan"]),
          eur(f["jun"]), pct(f["jun"] / f["jan"]) if f["jan"] else "n/a"))
     a("")
     a("## Territories")
     a("")
-    a("Account potential (segment win rate times expected seats times price per seat, with customers scored on expansion headroom) was summed per AE. Today the biggest book holds %.1f times the potential of the smallest, with a Gini figure of %.2f (0 is perfectly even). The rebalance moves %d of %d accounts (%s) and brings the ratio to %.1f and the Gini figure to %.2f across the current AEs. It stops there because no further move passes the rules: nothing with an open Proposal or Negotiation deal moves, no customer leaves the AE who closed it in the last %d days, every recipient covers the segment, and no AE gives up more than %s of their book. Most of the remaining imbalance is structural. The potential sits in the logistics segments, which only five AEs cover. Moves balance potential. They are not a judgement on any rep's performance, and the data supports no rep move on performance grounds."
+    a("Account potential (segment win rate times expected seats times price per seat, with customers scored on expansion headroom) was summed per AE. Today the biggest book holds %.1f times the potential of the smallest, with a Gini figure of %.2f (0 is perfectly even). The rebalance moves %d of %d accounts (%s) and brings the ratio to %.1f and the Gini figure to %.2f across the current AEs. It stops there because no further move passes the rules: nothing with an open Proposal or Negotiation deal moves, no customer leaves the AE who closed it in the last %d days, every recipient covers the segment, and no recipient is pushed past its fair share plus the tolerance. The cap of %s of a book leaving one AE was not reached (the largest share given up is %s). What stops the rebalance is that every AE who covers the logistics segments, where the potential sits, already holds a full share or more. Moves balance potential. They are not a judgement on any rep's performance, and the data supports no rep move on performance grounds."
       % (f["ratio_before"], f["gini_before"], f["moves"], f["accounts"], pct(f["moves"] / f["accounts"], 1), f["ratio_after"],
-         f["gini_after"], cfg["territory"]["recent_close_days"], pct(cfg["territory"]["move_cap_share"])))
+         f["gini_after"], cfg["territory"]["recent_close_days"], pct(cfg["territory"]["move_cap_share"]), pct(f["max_given"])))
+    a("")
+    a("The potential of all %d accounts adds up to %s, %s of the target. Today's accounts, worked at last year's win rates, do not reach the target on their own, so closing the gap also needs accounts that do not exist yet. New accounts are not scored here." % (f["accounts"], eur(f["potential_total"]), pct(f["potential_total"] / f["target"])))
     a("")
     a("## Quotas")
     a("")
@@ -120,6 +147,10 @@ def memo_md(res):
     ly_total = sum(r["last_year_quota"] or 0 for r in ae)
     a("%d of the %d current AEs sit at the edge of the band. The reason is the total: quotas add up to %s, which is %s above the %s that last year's quotas summed to, so the band binds before the potential shares can show. The column `unclamped_quota_eur` in `out/quota_sheet.csv` shows each quota before the band."
       % (len(clamped), len(ae), eur(f["quota_total"]), pct(f["quota_total"] / ly_total - 1) if ly_total else "n/a", eur(ly_total)))
+    cap_ae = f["cap_no_hires"]
+    a("")
+    a("Quotas and capacity are built differently and do not match. The current AEs carry %s of quota against %s of modelled capacity (%s above). The planned hires carry %s of quota against %s of modelled capacity, because their quota follows the potential of the book they are given and their capacity follows the segment's productivity per slot. A VP should read the quota table as a distribution of the target, not as a forecast of what each AE will book."
+      % (eur(f["ae_quota_sum"]), eur(cap_ae), pct(f["ae_quota_sum"] / cap_ae - 1) if cap_ae else "n/a", eur(f["hire_quota_sum"]), eur(f["hire_capacity"])))
     below = [r for r in ae if r["quota"] < r["fy2026_bookings"]]
     if below:
         a("")
@@ -160,7 +191,7 @@ ASSUMPTION_ROWS = [
     ("Over-assignment", "quota.over_assignment", "Policy input.", None, "Moves the quota total one for one. Does not touch capacity."),
     ("Quota band", "quota.band", "Policy input.", None, "Decides which quotas are clamped. Does not touch capacity."),
     ("Territory tolerance, move cap, hire weight", "territory.*", "Policy inputs.", None, "Change the moves and each AE's quota, not capacity."),
-    ("Hire floor and territory support floor", "hiring.min_hire_contribution, territory.support_floor", "Assumptions.", None, "Decide whether a segment gets a hire. Tested as a design choice, not in the sensitivity table."),
+    ("Hire floor and territory support floor", "hiring.min_hire_contribution, territory.support_floor", "Assumptions.", None, "Decide whether a segment gets a hire. The hire count moves with the floor: see the table below."),
 ]
 
 
@@ -193,10 +224,17 @@ def assumptions_md(res):
         else:
             sw, rng = note or "not measured", "not tested"
         L.append("| %s | %s | `%s` | %s | %s | %s |" % (name, vals[name], key, src, sw, rng))
-    L += ["", "## Sensitivity, largest first", "", "| Rank | Assumption | Low case | High case | Shortfall, low | Shortfall, high | Swing |", "|---|---|---|---|---|---|---|"]
+    L += ["", "## Sensitivity, largest first", "", "| Rank | Assumption | Low case | High case | Shortfall, low | Shortfall, high | Swing | Swing in total capacity |", "|---|---|---|---|---|---|---|---|"]
     for i, s in enumerate(res["sensitivity"], 1):
-        L.append("| %d | %s | %s | %s | %s | %s | %s |" % (i, s["assumption"], s["low_case"], s["high_case"], eur(s["shortfall_low"]), eur(s["shortfall_high"]), eur(s["swing"])))
-    L += ["", "![Sensitivity](charts/sensitivity.png)", "", "## Seasonality rests on one year", "",
+        L.append("| %d | %s | %s | %s | %s | %s | %s | %s |" % (i, s["assumption"], s["low_case"], s["high_case"], eur(s["shortfall_low"]), eur(s["shortfall_high"]), eur(s["swing"]), eur(s["capacity_swing"])))
+    L += ["", "The shortfall is counted per segment and never below zero, so a segment that moves into surplus hides part of the change. The last column is the plain change in total capacity and is not clipped. It is the fairer size for the thin-segment blend and for productivity.", "",
+          "![Sensitivity](charts/sensitivity.png)", "", "## Territory support floor and the hire count", "",
+          "The hiring plan is capped by how much account potential a segment holds per slot. The table re-plans the hires at other floors, with the same targets and the same capacity rules.", "",
+          "| Floor | Hires planned | Segments hired into | Capacity with hires | Shortfall |", "|---|---|---|---|---|"]
+    for r in res["support_floors"]:
+        L.append("| %s | %d | %s | %s | %s |" % ("none" if r["floor"] == 0 else pct(r["floor"]), r["hires"], r["segments"].replace(";", ", ") or "none", eur(r["capacity"]), eur(r["shortfall"])))
+    L += ["", "The floor used in the plan is %s. Hires added at lower floors go to segments whose accounts already hold less potential per AE than the company average, so a new hire there would start with a thin book." % pct(cfg["territory"]["support_floor"]),
+          "", "## Seasonality rests on one year", "",
           "Raw quarter shares of baseline bookings, with a 90 percent bootstrap interval from %d resamples of the %d won deals (seed %d):" % (cfg["capacity"]["seasonality_bootstrap"], res["season"]["deals"], cfg["seed"]), "",
           "| Quarter | Raw share | Interval | Index used |", "|---|---|---|---|"]
     for q in range(4):

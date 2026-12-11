@@ -139,9 +139,16 @@ def scenarios_csv(res):
 
 def sensitivity_csv(res):
     h = ["rank", "assumption", "base_value", "low_case", "high_case", "shortfall_low_case_eur", "shortfall_high_case_eur",
-         "shortfall_base_eur", "swing_eur"]
+         "shortfall_base_eur", "swing_eur", "capacity_swing_eur"]
     return _csv(h, [[i, r["assumption"], r["base_value"], r["low_case"], r["high_case"], f0(r["shortfall_low"]),
-                     f0(r["shortfall_high"]), f0(r["shortfall_base"]), f0(r["swing"])] for i, r in enumerate(res["sensitivity"], 1)])
+                     f0(r["shortfall_high"]), f0(r["shortfall_base"]), f0(r["swing"]), f0(r["capacity_swing"])]
+                    for i, r in enumerate(res["sensitivity"], 1)])
+
+
+def support_floor_csv(res):
+    h = ["support_floor", "hires_planned", "hire_segments", "capacity_with_hires_eur", "shortfall_eur"]
+    return _csv(h, [["%.2f" % r["floor"], r["hires"], r["segments"], f0(r["capacity"]), f0(r["shortfall"])]
+                    for r in res["support_floors"]])
 
 
 def refinements_csv(res):
@@ -181,7 +188,7 @@ def all_csv(res):
         "hiring_plan.csv": hiring_plan_csv(res), "hiring_by_segment.csv": hiring_by_segment_csv(res),
         "capacity_by_month.csv": capacity_csv(res), "account_potential.csv": potential_csv(res),
         "account_owner_after.csv": owner_after_csv(res), "territory_summary.csv": territory_summary_csv(res),
-        "scenarios.csv": scenarios_csv(res), "sensitivity.csv": sensitivity_csv(res),
+        "scenarios.csv": scenarios_csv(res), "sensitivity.csv": sensitivity_csv(res), "support_floor.csv": support_floor_csv(res),
         "refinements.csv": refinements_csv(res), "baseline_segments.csv": baseline_segments_csv(res),
         "baseline_reps.csv": baseline_reps_csv(res), "quarantine.csv": quarantine_csv(res),
     }

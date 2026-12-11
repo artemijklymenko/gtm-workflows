@@ -16,4 +16,4 @@ Run by `python workflows/annual-sales-plan/run.py` and by the test suite.
 | Every quota outside the band against last year carries a note | pass | 0 without a note |
 | Every move has a reason | pass | 54 moves |
 | The rebalance brings slots closer to their fair share | pass | squared distance EUR2 1.34e+12 before, 6.84e+11 after |
-| The plan regenerates identically | pass | two full runs, 17 files compared |
+| The plan regenerates identically | pass | two full runs, 18 files compared |

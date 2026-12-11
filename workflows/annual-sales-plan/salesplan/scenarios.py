@@ -39,53 +39,70 @@ def sensitivity(cfg, data, base, season, existing, hires):
     sen = cfg["sensitivity"]
     base_p = C.params(cfg)
 
-    def metric(c=None, p=None, b=None, s=None):
+    def ev_of(c=None, p=None, b=None, s=None):
         c = c or cfg
         b = b or base
         s = s or season
         t = C.targets(c, b)
-        ev = C.evaluate(b, s, existing, hires, t, p or base_p)
-        return ev["shortfall"]
+        return C.evaluate(b, s, existing, hires, t, p or base_p)
 
-    base_m = metric()
+    base_ev = ev_of()
+    base_m = base_ev["shortfall"]
     items = []
 
-    def add(name, low_label, high_label, lo, hi, basev):
+    def add(name, low_label, high_label, lo_ev, hi_ev, basev):
+        lo, hi = lo_ev["shortfall"], hi_ev["shortfall"]
         items.append({"assumption": name, "low_case": low_label, "high_case": high_label, "base_value": basev,
                       "shortfall_low": lo, "shortfall_high": hi, "shortfall_base": base_m,
-                      "swing": abs(hi - lo) if lo is not None and hi is not None else 0.0})
+                      "swing": abs(hi - lo),
+                      "capacity_low": lo_ev["capacity"], "capacity_high": hi_ev["capacity"],
+                      "capacity_swing": abs(hi_ev["capacity"] - lo_ev["capacity"])})
 
     g = sen["growth_rate"]
     add("Growth on baseline", "%d%%" % round(100 * g[0]), "%d%%" % round(100 * g[1]),
-        metric(with_overrides(cfg, target={"growth_rate": g[0]})), metric(with_overrides(cfg, target={"growth_rate": g[1]})),
+        ev_of(with_overrides(cfg, target={"growth_rate": g[0]})), ev_of(with_overrides(cfg, target={"growth_rate": g[1]})),
         "%d%%" % round(100 * cfg["target"]["growth_rate"]))
     a = sen["attrition_annual"]
     add("Annual attrition", "%d%%" % round(100 * a[0]), "%d%%" % round(100 * a[1]),
-        metric(p=dict(base_p, attrition=a[0])), metric(p=dict(base_p, attrition=a[1])),
+        ev_of(p=dict(base_p, attrition=a[0])), ev_of(p=dict(base_p, attrition=a[1])),
         "%d%%" % round(100 * cfg["capacity"]["attrition_annual"]))
     add("Ramp length", "one month faster", "one month slower",
-        metric(p=dict(base_p, ramp=sen["ramp_faster"])), metric(p=dict(base_p, ramp=sen["ramp_slower"])), "six months")
+        ev_of(p=dict(base_p, ramp=sen["ramp_faster"])), ev_of(p=dict(base_p, ramp=sen["ramp_slower"])), "six months")
     pm = sen["productivity_multiplier"]
     add("Productivity per slot", "%d%%" % round(100 * pm[1]), "%d%%" % round(100 * pm[0]),
-        metric(p=dict(base_p, prod_mult=pm[1])), metric(p=dict(base_p, prod_mult=pm[0])), "FY2026 level")
+        ev_of(p=dict(base_p, prod_mult=pm[1])), ev_of(p=dict(base_p, prod_mult=pm[0])), "FY2026 level")
     w = sen["win_rate_delta"]
     add("New-business win rate", "+%d points" % round(100 * w[1]), "%d points" % round(100 * w[0]),
-        metric(p=dict(base_p, win_delta=w[1])), metric(p=dict(base_p, win_delta=w[0])), "FY2026 rates")
+        ev_of(p=dict(base_p, win_delta=w[1])), ev_of(p=dict(base_p, win_delta=w[0])), "FY2026 rates")
     add("Hire start", "as planned", "%d months later" % sen["hire_slip_months"][0],
-        base_m, metric(p=dict(base_p, slip=base_p["slip"] + sen["hire_slip_months"][0])), "March 2027")
+        base_ev, ev_of(p=dict(base_p, slip=base_p["slip"] + sen["hire_slip_months"][0])), "March 2027")
     if cfg["capacity"]["seasonality"]:
         add("Seasonality by quarter", "on (as built)", "off (flat quarters)",
-            base_m, metric(p=dict(base_p, seasonal=False)), "on")
+            base_ev, ev_of(p=dict(base_p, seasonal=False)), "on")
     c_thin = with_overrides(cfg, baseline={"thin_segment_won_deals": 0})
     b_thin = B.build(data, c_thin)
     add("Thin-segment blend", "as built", "off (use raw segment productivity)",
-        base_m, metric(c=c_thin, b=b_thin), "on")
+        base_ev, ev_of(c=c_thin, b=b_thin), "on")
     ls = cfg["target"]["segment_share"].get("LOG_ENT", 0.0)
     add("Logistics Enterprise share of target", "%d%%" % round(100 * (ls - 0.05)), "%d%%" % round(100 * (ls + 0.05)),
-        metric(with_overrides(cfg, target={"segment_share": _shares(cfg, "LOG_ENT", ls - 0.05)})),
-        metric(with_overrides(cfg, target={"segment_share": _shares(cfg, "LOG_ENT", ls + 0.05)})), "%d%%" % round(100 * ls))
+        ev_of(with_overrides(cfg, target={"segment_share": _shares(cfg, "LOG_ENT", ls - 0.05)})),
+        ev_of(with_overrides(cfg, target={"segment_share": _shares(cfg, "LOG_ENT", ls + 0.05)})), "%d%%" % round(100 * ls))
     items.sort(key=lambda r: (-r["swing"], r["assumption"]))
     return items, base_m
+
+
+def support_floor_table(cfg, base, season, existing, tgt, scored, p):
+    """Hire count and shortfall at several territory support floors. Floor 0 means no territory limit."""
+    rows = []
+    for fl in cfg["sensitivity"]["support_floor"]:
+        c = with_overrides(cfg, territory={"support_floor": fl})
+        support = T.hire_support(base, scored, c, base["slots"])[0] if fl > 0 else None
+        hires, summ = C.plan_hires(c, base, season, existing, tgt, p, support)
+        ev = C.evaluate(base, season, existing, hires, tgt, p)
+        names = sorted({h["segment"] for h in hires})
+        rows.append({"floor": fl, "hires": len(hires), "segments": ";".join(names),
+                     "shortfall": ev["shortfall"], "capacity": ev["capacity"]})
+    return rows
 
 
 def refinements(cfg, data, base, season, existing, hires, tgt, scored_on, terr_on, quota_on, factors):

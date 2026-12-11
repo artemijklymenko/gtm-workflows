@@ -191,3 +191,19 @@ def test_failed_check_writes_only_the_checks_page(tmp_path, monkeypatch, capsys)
     out = capsys.readouterr().out
     assert "CHECK FAILED: Planted failure" in out
     assert "FAIL" in (tmp_path / "reports" / "CHECKS.md").read_text()
+
+
+def test_floor_table_in_assumptions_and_memo_match_csv():
+    rows = list(csv.DictReader(open(os.path.join(BUILD, "out", "support_floor.csv"))))
+    ass, memo = text("reports/ASSUMPTIONS.md"), text("reports/PLAN_MEMO.md")
+    for r in rows:
+        assert "{:,}".format(int(r["shortfall_eur"])) in ass
+    none = next(r for r in rows if float(r["support_floor"]) == 0)
+    assert "{:,}".format(int(none["shortfall_eur"])) in memo
+    assert "with no floor the plan hires %s" % none["hires_planned"] in memo
+
+
+def test_memo_states_potential_against_target_and_quota_against_capacity():
+    memo = text("reports/PLAN_MEMO.md")
+    assert "do not reach the target on their own" in memo
+    assert "do not match" in memo

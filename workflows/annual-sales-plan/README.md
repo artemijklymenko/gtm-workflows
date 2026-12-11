@@ -61,10 +61,10 @@ The data is synthetic and the company is invented, so these are results on made-
 
 - Last twelve months booked EUR 4,603,277. A 25% growth target for 2027 is **EUR 5,754,096**.
 - The current 8 AEs have capacity for EUR 3,851,183 after attrition, EUR 1,902,913 short. Two planned hires bring it to EUR 4,960,335, still **EUR 793,761 short**, 13.8% of target.
-- The gap alone calls for 6 hires. Account potential supports 2. The rest of the gap sits in Field Services and Retail, and the plan says so.
+- The gap alone calls for 6 hires. The territory support floor limits the plan to 2. The count is sensitive to the floor: 6 hires without one, 3 hires at a floor of 34%. The rest of the gap sits in Field Services and Retail, and the plan says so.
 - A hire in Logistics Enterprise starting in June adds EUR 452,109 in the year, 43% of what a January start adds.
 - Territories: the biggest book held 10.0 times the potential of the smallest. After 54 moves of 600 accounts it is 5.1 times, and the Gini figure falls from 0.41 to 0.32.
-- Quotas sum to EUR 6,329,506, target plus 10%. 6 of 8 current AEs sit at the edge of the band around last year's quota.
+- Quotas sum to EUR 6,329,506, target plus 10%. 6 of 8 current AEs sit at the edge of the band around last year's quota, so their quotas follow last year's more than their territory. The current AEs carry EUR 5,960,548 of quota against EUR 3,851,183 of modelled capacity.
 - If hiring slips a quarter the shortfall is EUR 1,294,959. If the win rate drops two points it is EUR 1,679,330. New-business win rate moves it most.
 
 ![Capacity against target by month, with hires](reports/charts/capacity_vs_target.png)
@@ -111,21 +111,21 @@ Every rule is in `config.yaml`. The run takes about a second. See the [running g
 
 ## The step to cut
 
-Seasonality by quarter. It changes annual capacity by EUR 40,517 (0.7% of target), against EUR 58,756 (1.0% of target) for expansion potential score for customers. Every quarter's bootstrap interval contains a flat 25 percent share, so one year of data cannot show a seasonal pattern. The plan keeps it halfway shrunk toward flat. Cutting it would change the monthly phasing and the timing value of a hire, and nothing else.
+Seasonality by quarter. It changes annual capacity by EUR 40,517 (0.7% of target) and changes no hire count, no move and no quota. The expansion potential score for customers changes EUR 58,756 of quota between AEs and 34 of 76 account moves differ, which is a different kind of change, so the two figures are not a like-for-like ranking. Every quarter's bootstrap interval contains a flat 25 percent share, so one year of data cannot show a seasonal pattern. The plan keeps it halfway shrunk toward flat. Cutting it would change the monthly phasing and the timing value of a hire, and nothing else.
 
 ## Limits
 
 - The data is synthetic and the company is invented. Nothing here is a real-world result.
-- One year of history. The Logistics Enterprise segment is 50% of the target and rests on 12 won deals.
-- Capacity uses segment averages. It does not model a rep's own skill, and accounts move to balance potential, not to reward performance. The segment coverage build found no rep move that the data supports.
-- Potential counts only the 600 accounts that exist today. New accounts created next year are not scored.
+- One year of history. The Logistics Enterprise segment is 50% of the target and rests on 12 won deals. Win rates use closed deals only, and counting old open deals as lost lowers the company rate (see [VALIDATION.md](VALIDATION.md)).
+- Capacity uses segment averages and does not model a rep's own skill. A hire in Logistics Enterprise is credited with EUR 1,547,229 a year when fully ramped, more than any current AE booked last year (the highest is EUR 1,415,988). Accounts move to balance potential, not to reward performance. The segment coverage build found no rep move that the data supports.
+- Potential counts only the 600 accounts that exist today, and adds up to EUR 4,060,251, 71% of the target. New accounts created next year are not scored.
 - No cost data, so the hiring plan states count and timing and not return.
-- Win rates use closed deals. Old open deals are left out, and counting them as lost lowers the company rate (see [VALIDATION.md](VALIDATION.md)).
+- Quotas and capacity are built separately and do not agree: the quota total is above modelled capacity, and the 50%% band decides most current AE quotas.
 
 ## Decisions a team would need to make
 
 1. The growth rate (25%) and the split by segment. Both are policy, not data.
-2. Whether to hire into a segment where the gap needs a hire but account potential does not support one (the 35% support floor).
+2. Whether to hire into a segment where the gap needs a hire but account potential does not support one (the 35% support floor). The hire count moves from 1 to 6 across the floors tested.
 3. The ramp (0%, 0%, 25%, 50%, 75%, 100%) and the earliest hire start (March 2027).
 4. Expected attrition (10% a year) and whether backfills are counted as hires.
 5. The over-assignment (10%) and the quota band (50% around last year).

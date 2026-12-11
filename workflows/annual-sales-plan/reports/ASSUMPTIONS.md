@@ -16,23 +16,40 @@ Every assumption in the plan, its value, where it came from and how far it moves
 | Over-assignment | 10% | `quota.over_assignment` | Policy input. | Moves the quota total one for one. Does not touch capacity. | not tested |
 | Quota band | +/-50% | `quota.band` | Policy input. | Decides which quotas are clamped. Does not touch capacity. | not tested |
 | Territory tolerance, move cap, hire weight | 15%, 25%, 0.4 | `territory.*` | Policy inputs. | Change the moves and each AE's quota, not capacity. | not tested |
-| Hire floor and territory support floor | EUR 100,000, 35% | `hiring.min_hire_contribution, territory.support_floor` | Assumptions. | Decide whether a segment gets a hire. Tested as a design choice, not in the sensitivity table. | not tested |
+| Hire floor and territory support floor | EUR 100,000, 35% | `hiring.min_hire_contribution, territory.support_floor` | Assumptions. | Decide whether a segment gets a hire. The hire count moves with the floor: see the table below. | not tested |
 
 ## Sensitivity, largest first
 
-| Rank | Assumption | Low case | High case | Shortfall, low | Shortfall, high | Swing |
-|---|---|---|---|---|---|---|
-| 1 | New-business win rate | +2 points | -2 points | EUR 500,747 | EUR 1,679,330 | EUR 1,178,583 |
-| 2 | Productivity per slot | 110% | 90% | EUR 554,701 | EUR 1,289,794 | EUR 735,093 |
-| 3 | Hire start | as planned | 3 months later | EUR 793,761 | EUR 1,294,959 | EUR 501,198 |
-| 4 | Annual attrition | 5% | 20% | EUR 660,499 | EUR 1,083,762 | EUR 423,263 |
-| 5 | Growth on baseline | 20% | 30% | EUR 600,942 | EUR 1,023,925 | EUR 422,983 |
-| 6 | Ramp length | one month faster | one month slower | EUR 676,897 | EUR 962,753 | EUR 285,857 |
-| 7 | Logistics Enterprise share of target | 45% | 55% | EUR 984,487 | EUR 871,695 | EUR 112,792 |
-| 8 | Thin-segment blend | as built | off (use raw segment productivity) | EUR 793,761 | EUR 696,782 | EUR 96,979 |
-| 9 | Seasonality by quarter | on (as built) | off (flat quarters) | EUR 793,761 | EUR 834,278 | EUR 40,517 |
+| Rank | Assumption | Low case | High case | Shortfall, low | Shortfall, high | Swing | Swing in total capacity |
+|---|---|---|---|---|---|---|---|
+| 1 | New-business win rate | +2 points | -2 points | EUR 500,747 | EUR 1,679,330 | EUR 1,178,583 | EUR 1,771,139 |
+| 2 | Productivity per slot | 110% | 90% | EUR 554,701 | EUR 1,289,794 | EUR 735,093 | EUR 992,067 |
+| 3 | Hire start | as planned | 3 months later | EUR 793,761 | EUR 1,294,959 | EUR 501,198 | EUR 501,198 |
+| 4 | Annual attrition | 5% | 20% | EUR 660,499 | EUR 1,083,762 | EUR 423,263 | EUR 430,754 |
+| 5 | Growth on baseline | 20% | 30% | EUR 600,942 | EUR 1,023,925 | EUR 422,983 | EUR 0 |
+| 6 | Ramp length | one month faster | one month slower | EUR 676,897 | EUR 962,753 | EUR 285,857 | EUR 334,149 |
+| 7 | Logistics Enterprise share of target | 45% | 55% | EUR 984,487 | EUR 871,695 | EUR 112,792 | EUR 0 |
+| 8 | Thin-segment blend | as built | off (use raw segment productivity) | EUR 793,761 | EUR 696,782 | EUR 96,979 | EUR 727,571 |
+| 9 | Seasonality by quarter | on (as built) | off (flat quarters) | EUR 793,761 | EUR 834,278 | EUR 40,517 | EUR 40,517 |
+
+The shortfall is counted per segment and never below zero, so a segment that moves into surplus hides part of the change. The last column is the plain change in total capacity and is not clipped. It is the fairer size for the thin-segment blend and for productivity.
 
 ![Sensitivity](charts/sensitivity.png)
+
+## Territory support floor and the hire count
+
+The hiring plan is capped by how much account potential a segment holds per slot. The table re-plans the hires at other floors, with the same targets and the same capacity rules.
+
+| Floor | Hires planned | Segments hired into | Capacity with hires | Shortfall |
+|---|---|---|---|---|
+| none | 6 | FS_MM, LOG_ENT, LOG_MM, RET_MM | EUR 5,685,845 | EUR 215,232 |
+| 25% | 4 | FS_MM, LOG_ENT, LOG_MM, RET_MM | EUR 5,323,090 | EUR 431,006 |
+| 30% | 3 | FS_MM, LOG_ENT, LOG_MM | EUR 5,180,460 | EUR 573,636 |
+| 34% | 3 | FS_MM, LOG_ENT, LOG_MM | EUR 5,180,460 | EUR 573,636 |
+| 35% | 2 | LOG_ENT, LOG_MM | EUR 4,960,335 | EUR 793,761 |
+| 45% | 1 | LOG_ENT | EUR 4,676,011 | EUR 1,078,085 |
+
+The floor used in the plan is 35%. Hires added at lower floors go to segments whose accounts already hold less potential per AE than the company average, so a new hire there would start with a thin book.
 
 ## Seasonality rests on one year
 

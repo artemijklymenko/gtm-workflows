@@ -72,3 +72,4 @@ sensitivity:
   win_rate_delta: [-0.02, 0.02]
   hire_slip_months: [3]
   seasonality_off: true
+  support_floor: [0.0, 0.25, 0.30, 0.34, 0.35, 0.45]   # 0 means no territory limit on hires
