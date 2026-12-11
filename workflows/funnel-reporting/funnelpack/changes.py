@@ -1,6 +1,8 @@
 """This period against the prior period, each with the small-sample guard."""
-from . import guard, metrics
-from .guard import Rate
+import datetime as dt
+import statistics
+
+from . import cal, guard, metrics
 
 
 def _won_items(ctx, months):
@@ -52,7 +54,6 @@ def headline(ctx, prior_snapshot=None):
     avg = lambda items: sum(items) / len(items)  # noqa: E731
     add("avg_deal", "Average deal size", "EUR", metrics.average_deal_size(ctx, cs, ce), metrics.average_deal_size(ctx, ps, pe),
         guard.judge_bootstrap([d.amount for d in wc_], [d.amount for d in wp_], avg, cfg, seed + 2), len(wc_), len(wp_))
-    import statistics
     cyc_c = [(d.close - d.created).days for d in wc_]
     cyc_p = [(d.close - d.created).days for d in wp_]
     add("cycle", "Sales cycle length (median days)", "days", metrics.sales_cycle_days(ctx, cs, ce)[0],
@@ -64,13 +65,12 @@ def headline(ctx, prior_snapshot=None):
         metrics.sales_velocity(ctx, ps, pe, pooled), None,
         note="Not tested: a product of four inputs, each tested above. Win rate pooled over all mature months for both periods.")
 
-    from . import cal
     nxt = cal.quarter_after(ctx.as_of)
     now_items = [(d.amount, d.expected) for d in ctx.open_all if d.expected is not None]
     cov_now = metrics.pipeline_coverage(ctx, now_items, nxt)
     cov_then = None
     if prior_snapshot:
-        qthen = cal.quarter_after(ctx.pack_date - __import__("datetime").timedelta(days=7 * 13))
+        qthen = cal.quarter_after(ctx.pack_date - dt.timedelta(days=7 * 13))
         cov_then = metrics.pipeline_coverage(ctx, [(r["amount"], r["expected"]) for r in prior_snapshot], qthen)
     add("coverage", "Pipeline coverage, next quarter", "ratio", cov_now, cov_then, None,
         note="Point in time, not a sample, so no change call. Prior figure is the snapshot 13 weeks ago, for the quarter that followed it.")

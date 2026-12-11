@@ -8,10 +8,13 @@ import random
 from pathlib import Path
 
 from . import cal
+from .load import InputError
 
 
 def _opps_by_source_month(deals_csv, cfg):
     counts = {}
+    if not Path(deals_csv).is_file():
+        raise InputError("Input file not found: deals.csv. The pack cannot be built without it.")
     with open(deals_csv, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["cohort"] != cfg["population"]["cohort"] or r["source"] not in cfg["population"]["new_business_sources"]:
@@ -58,8 +61,8 @@ def generate(root, build_dir, cfg):
 
     inputs = Path(build_dir) / "inputs"
     answer = Path(build_dir) / "answer"
-    inputs.mkdir(exist_ok=True)
-    answer.mkdir(exist_ok=True)
+    inputs.mkdir(parents=True, exist_ok=True)
+    answer.mkdir(parents=True, exist_ok=True)
     with open(inputs / "channel_spend_monthly.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["month", "source", "spend_eur"])
