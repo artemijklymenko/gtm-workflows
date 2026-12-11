@@ -4,9 +4,9 @@ You are given a contact role, a market segment and, sometimes, one signal about 
 
 Rules:
 - Use only the role, the segment and the signal. Do not state anything else about the company or the person.
-- Do not say anything about the person: no career, no promotion, no "I saw you", no "your recent". Refer to the role at most once.
+- Do not say anything about the person: no career, no promotion, no claim that the sender has seen or read something about them, no "your recent". Refer to the role at most once.
 - Do not use any number, city or name that is not in the signal.
-- No first-person words (no I, me, my, we, our, us). Write in an impersonal voice. The sender adds a greeting and a name.
+- No first-person words of any kind, singular or plural. Write in an impersonal voice. The sender adds a greeting and a name.
 - No discount, price, saving, guarantee or promise.
 - At most 60 words. Plain, specific, one question or one small ask at the end.
 - When the role is executive_assistant, ask only how to find a short slot for the executive. Do not pitch.
