@@ -137,3 +137,17 @@ Each item becomes a test.
 ## Decisions a team would need to make
 
 Collected in the README. The first list: the maturity percentile, whether stale open deals should be counted as lost, the gross margin, whether coverage should use the next quarter or the current one, and the thresholds of the change guard.
+
+## Amendments made while building
+
+Calls made without anyone to ask. Each is recorded here with its reason.
+
+1. **Leak finder gained an end-to-end table.** The step-level test excluded the weakest segment, because its worst step (Negotiation to Closed Won) is reached by fewer than 20 deals. An end-to-end view (Discovery to Closed Won, same thin-cell rule) was added so a segment that fails late is still visible. The step-level thin rule was not relaxed.
+2. **Pipeline coverage has no sample test.** Its prior figure is the weekly snapshot 13 weeks before the pack date, for the quarter that followed it. A point in time is not a sample, so the pack shows both levels and makes no change call.
+3. **Sales velocity has no change call**, and the pack says why. It pools the win rate over all mature months for both periods so that the two figures differ only in volume, deal size and cycle.
+4. **Win rate by value uses the latest amount on each deal**, not the amount at creation, so a lost deal is valued at the last estimate it had. Pipeline created uses the creation amount.
+5. **A cell is "past the maturity age"** when the end of its age month is at least the maturity age after the end of the creation month. Cells inside that age are italic. This marks the rising part of each row. The matured figure is the last cell of a mature row.
+6. **Spend is generated from deal volumes** (a fixed monthly part plus a cost per opportunity, with noise) so cost per opportunity looks plausible. The cost levels are invented and sit in `config.yaml`.
+7. **The spend problems are planted inside the mature window** (a missing month, a conflicting duplicate) so that the economics have to drop months. Two more (a negative value, a non-numeric value) sit outside it, because the pack should still list them.
+8. **Rows that fail a check go to `out/quarantine.csv`** and the pack builds on the rest. A whole input that is unusable stops the build instead.
+9. **The pack refuses to write if a consistency check fails**, and the failing check is named. The check is run on the finished tables, not on the code that built them.
