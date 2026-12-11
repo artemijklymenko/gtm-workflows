@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from agentkit.guard import FENCE_NOTE, clean_text, fence, find_instruction_like, grounded, scan_output
-from agentkit.model import RunStopped
+from agentkit.model import ModelResult, RunStopped
 
 from .config import BUILD
 from .permissions import TOOLS, WRITE_TOOLS
@@ -154,7 +154,12 @@ class Assistant:
 
     def _step(self, **kw):
         self.budget.check()
-        res = self.client.run(max_output_tokens=self.per_call_tokens, **kw)
+        try:
+            res = self.client.run(max_output_tokens=self.per_call_tokens, **kw)
+        except RunStopped:
+            raise
+        except Exception as exc:                      # noqa: BLE001  a broken step is a hand-off to a person, never a crash or a guess
+            res = ModelResult(None, "", {"calls": 1}, getattr(self.client, "backend", "unknown"), kw["step"], "", "error", [type(exc).__name__])
         self.budget.charge(res)
         return res
 

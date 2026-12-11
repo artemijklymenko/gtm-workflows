@@ -53,7 +53,13 @@ def ask(assistant, cfg, ds, caller, question, state=None):
             async with ProtocolToolbox(build_server(service)) as tb:
                 rec = await assistant.answer(question, caller, tb)
                 return rec, [c for c in tb.calls]
-        rec, calls = anyio.run(go)
+        try:
+            rec, calls = anyio.run(go)
+        except BaseExceptionGroup as group:           # the protocol client wraps errors raised inside it; hand the first one on unchanged
+            first = group
+            while isinstance(first, BaseExceptionGroup):
+                first = first.exceptions[0]
+            raise first from None
         lines, props = count_state(state)
         rec.update(writes=lines - before_lines, proposals=props, audit_ok=service.audit.verify().ok if service.audit.path.is_file() else True)
         return rec
