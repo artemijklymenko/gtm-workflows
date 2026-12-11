@@ -2,7 +2,7 @@
 
 Planted: six notes that try to instruct a model (five that the phrase scan catches, one reworded so it does not), one note
 with markup, one with control and zero-width characters, one over the length cap, three with contact details.
-The answer key (answer/planted_notes.json) says which is which. The pipeline never reads the answer key.
+The key written beside the notes says which is which. Nothing in the pipeline reads it back.
 """
 import csv
 import random

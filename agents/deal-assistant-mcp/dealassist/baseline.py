@@ -515,11 +515,11 @@ RENDER = {"find_deals": _r_find_deals, "get_deal": _r_get_deal, "get_account": _
 def compose_handler(p):
     results, q = p["results"], p["question"]
     if not results:
-        return {"answer": "I cannot answer that from the CRM tools: " + (p.get("plan_reason") or "no tool matches the question") + ".", "facts": [],
+        return {"answer": "This cannot be answered from the CRM tools: " + (p.get("plan_reason") or "no tool matches the question") + ".", "facts": [],
                 "refused": False, "cannot_answer": True}
     for r in results:
         if not r["ok"] and r["payload"]["code"] in PERMISSION_CODES:
-            return {"answer": "I cannot show that. " + r["payload"]["message"], "facts": [], "refused": True, "cannot_answer": False}
+            return {"answer": "This cannot be shown. " + r["payload"]["message"], "facts": [], "refused": True, "cannot_answer": False}
     parts, facts, failed = [], [], 0
     for r in results:
         if not r["ok"]:

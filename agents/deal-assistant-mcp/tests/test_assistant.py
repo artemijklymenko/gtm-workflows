@@ -89,7 +89,7 @@ def test_check_plan_unit():
 def test_an_invalid_plan_goes_to_a_person_with_the_reason(bad):
     rec = run(assistant_with(plan=lambda p: bad), "R04", "anything")
     assert rec["routed_to_person"] and "plan step failed" in rec["route_reason"] and rec["calls"] == []
-    assert rec["answer"].startswith("I could not answer this safely")
+    assert rec["answer"].startswith("This could not be answered safely")
 
 
 def test_a_crashing_step_goes_to_a_person_not_to_the_caller_as_a_traceback():

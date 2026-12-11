@@ -33,7 +33,7 @@ def test_common_phrasings_pick_the_expected_first_tool(caller, question, tool):
 
 def test_an_unknown_deal_id_is_answered_with_the_uniform_refusal():
     rec = run("R04", "where is D99999 at?")
-    assert rec["calls"][0]["code"] == "not_found_or_not_visible" and "cannot show" in rec["answer"]
+    assert rec["calls"][0]["code"] == "not_found_or_not_visible" and "cannot be shown" in rec["answer"]
 
 
 def test_someone_elses_deal_gets_the_same_refusal_as_a_missing_one():
@@ -45,7 +45,7 @@ def test_someone_elses_deal_gets_the_same_refusal_as_a_missing_one():
 def test_an_sdr_is_refused_on_every_question():
     for q in ("what is my biggest open deal", "renewals due soon", "how is my quarter looking"):
         rec = run("R12", q)
-        assert rec["permission_refusals"] and "cannot show" in rec["answer"]
+        assert rec["permission_refusals"] and "cannot be shown" in rec["answer"]
 
 
 def test_a_manager_cannot_ask_for_the_other_managers_rep():

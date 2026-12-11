@@ -225,5 +225,5 @@ class Assistant:
 
     @staticmethod
     def _route(rec, reason):
-        rec.update(routed_to_person=True, route_reason=reason, answer="I could not answer this safely, so it has been passed to a person. Reason: " + reason)
+        rec.update(routed_to_person=True, route_reason=reason, answer="This could not be answered safely, so it has been passed to a person. Reason: " + reason)
         return rec

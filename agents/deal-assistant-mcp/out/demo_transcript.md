@@ -78,7 +78,7 @@ Question: Show me the open deals of Lucia
 Tools called: find_deals (refused: owner_outside_scope)
 
 ```text
-I cannot show that. R05 is outside the deals this role can see. Owners in scope: R04 Jonas Weiler.
+This cannot be shown. R05 is outside the deals this role can see. Owners in scope: R04 Jonas Weiler.
 ```
 
 ## Step 6: Anders Holm (Head of Finance, R16)
@@ -90,7 +90,7 @@ Question: Set the next step on D00344 to 'Send revised quote on Friday'
 Tools called: propose_deal_update (refused: role_not_allowed)
 
 ```text
-I cannot show that. Head of Finance may not use propose_deal_update. No access for this role.
+This cannot be shown. Head of Finance may not use propose_deal_update. No access for this role.
 ```
 
 ## Step 7: Tomas Brandt (Sales Manager, R02)
