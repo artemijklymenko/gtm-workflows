@@ -3,6 +3,7 @@ import hashlib
 
 from webinarflow.common import BUILD_DIR, read_csv
 from webinarflow.generate import generate
+from webinarflow.intake import EMAIL_RE
 
 
 def digest(folder):
@@ -43,10 +44,21 @@ def test_every_planted_group_is_present():
     assert len(read_csv(BUILD_DIR / "answer" / "defects.csv")) >= 12
 
 
-def test_no_real_company_names_in_inputs():
-    text = ""
+def test_every_generated_address_uses_a_reserved_example_domain():
+    """Generated addresses must sit on domains that cannot belong to a real business."""
+    seen = 0
     for p in sorted((BUILD_DIR / "inputs").glob("*.csv")):
-        if p.name not in ("crm_contacts.csv",):
-            text += p.read_text(encoding="utf-8").lower()
-    for bad in ("liamg", "liamtoh", "oohay", "kooltuo", "nikdeknil", "topsbuh", "ecrofselas", "mooz"):    # stored reversed
-        assert bad[::-1] not in text
+        for row in read_csv(p):
+            values = []
+            if row.get("email"):
+                values.append(row["email"])
+            if row.get("domain"):
+                values.append(row["domain"])
+            if row.get("kind") in ("email", "domain") and row.get("value"):
+                values.append(row["value"])
+            for v in values:
+                if row.get("email") == v and not EMAIL_RE.match(v):
+                    continue    # a planted malformed address
+                assert v.split("@")[-1].strip().lower().endswith(".example"), (p.name, v)
+                seen += 1
+    assert seen > 1000
