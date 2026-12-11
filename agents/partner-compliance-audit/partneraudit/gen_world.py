@@ -331,6 +331,9 @@ class World:
         rng = self.rng
         plan = [("pct_off_list", 6, ["pricing"], "C01"), ("hedged", 10, ["home", "services", "news"], "C02"),
                 ("integration", 5, ["services"], "C06"), ("legit_name", 3, ["pricing"], "C04"),
+                ("go_live", 6, ["home", "services", "news"], "C02"), ("payroll_service", 4, ["services", "news"], "C06"),
+                ("service_rate", 4, ["services", "pricing"], "C01"), ("cert_generic", 3, ["news", "home"], "C03"),
+                ("platform_word", 3, ["news", "home", "services"], "C04"),
                 ("current_screenshot", 2, ["services"], "C08")]
         for tag, count, ptypes, rule in plan:
             made, tries = 0, 0
