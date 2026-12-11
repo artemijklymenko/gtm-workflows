@@ -9,7 +9,7 @@ from .config import dt, hours, iso
 def signals(cfg, store, now):
     m = cfg["monitor"]
     oldest = 0.0
-    for l in store.q("SELECT l.status, l.batch_day, b.cut_at FROM lines l LEFT JOIN batches b ON b.batch_day=l.batch_day WHERE l.status IN ('batched','attempting','holding') AND b.cut_at IS NOT NULL"):
+    for l in store.q("SELECT l.status, COALESCE(l.first_due_at, b.cut_at) AS cut_at FROM lines l LEFT JOIN batches b ON b.batch_day=l.batch_day WHERE l.status IN ('batched','attempting','holding') AND COALESCE(l.first_due_at, b.cut_at) IS NOT NULL"):
         oldest = max(oldest, hours(dt(l["cut_at"]), now))
     since = iso(now - timedelta(hours=m["error_rate_window_hours"]))
     calls = store.one("SELECT COUNT(*) n, COALESCE(SUM(CASE WHEN ok=0 THEN 1 ELSE 0 END),0) bad FROM calls WHERE at>?", (since,))

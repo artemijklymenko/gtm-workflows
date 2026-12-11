@@ -45,7 +45,8 @@ def findings(cfg, store, vendor, now):
     # 2 submitted and not acknowledged (pipeline side)
     for l in store.q("SELECT * FROM lines WHERE status IN ('batched','attempting')"):
         b = store.one("SELECT cut_at FROM batches WHERE batch_day=?", (l["batch_day"],))
-        age = hours(dt(b["cut_at"]), now) if b else 0
+        due = l["first_due_at"] or (b["cut_at"] if b else None)
+        age = hours(dt(due), now) if due else 0
         if age >= rc["not_acknowledged_hours"]:
             out.append(("submitted_not_acknowledged", l["key"], f"{l['status']} for {age:.0f} hours since the cut-off"))
     # 5 stuck in state

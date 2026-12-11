@@ -212,7 +212,11 @@ class Gen:
             o["ship_to"]["city"] = "Capital"
             o["customs"] = None
             return o["country"]
-        go("country_not_shipped", "COUNTRY_NOT_SHIPPED", free, c_ns, lambda o: R(o, "COUNTRY_NOT_SHIPPED", "cancel", owner="support"))
+        cns = [0]
+        def cns_res(o):
+            cns[0] += 1
+            R(o, "COUNTRY_NOT_SHIPPED", "cancel" if cns[0] % 3 == 0 else "fail", owner="support")
+        go("country_not_shipped", "COUNTRY_NOT_SHIPPED", free, c_ns, cns_res)
 
         def too_long(o):
             l = badge_line(o)

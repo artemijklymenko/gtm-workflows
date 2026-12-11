@@ -46,7 +46,7 @@ def cut_table(store):
     for unit, names in IDENT.items():
         lines = _source_lines(names)
         rows.append((unit, fires.get(unit, 0), lines, fires.get(unit, 0) / lines if lines else 0.0))
-    rows.sort(key=lambda r: (r[3], r[0]))
+    rows.sort(key=lambda r: (round(r[3], 6), r[1], r[0]))
     return rows
 
 
@@ -120,7 +120,7 @@ def build(cfg, store, vendor, facts, res, ignore_mode, as_of):
     for a in store.q("SELECT * FROM alerts ORDER BY id"):
         L.append(f"| {a['signal']} | {a['started_at']} | {a['cleared_at'] or 'still open'} | {a['detail']} |")
     L += ["", "## Which rule earns its place least", "",
-          "Complexity here is the number of lines in `fulfil/*.py` and `config.yaml` that mention the rule or fix, or its helpers. Firing is how many exception rows or applied fixes it produced. Lowest firing per line first. A rule marked as a guard is not offered as the cut, because it stops a value that the batch builder cannot read.", "",
+          "Complexity here is the number of lines in `fulfil/*.py` and `config.yaml` that mention the rule or fix, or its helpers. Firing is how many exception rows or applied fixes it produced. Lowest firing per line first, and on a tie the one that fired least. A rule marked as a guard is not offered as the cut, because it stops a value that the batch builder cannot read.", "",
           "| Rule or fix | Fired | Lines that mention it | Fired per line |", "|---|---|---|---|"]
     for u, f_, l_, r_ in cut:
         L.append(f"| {u}{' (guard)' if u in GUARDS else ''} | {f_} | {l_} | {r_:.2f} |")

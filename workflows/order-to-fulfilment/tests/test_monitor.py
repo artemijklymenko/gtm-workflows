@@ -71,3 +71,12 @@ def test_signals_do_not_call_the_vendor(tmp_path):
     pipe, store, vendor = make(tmp_path, plan=OUTAGE)
     vendor.list_jobs = vendor.submit = vendor.lookup = lambda *a, **k: (_ for _ in ()).throw(AssertionError("monitor touched the vendor"))
     monitor.evaluate(pipe.cfg, store, T0 + timedelta(hours=14))
+
+
+def test_queue_age_counts_from_the_first_cut_off_not_the_latest_redrive(tmp_path):
+    long = {**EMPTY_PLAN, "unreachable": [["2026-09-01T13:00:00", "2026-09-03T12:00:00"]]}
+    pipe, store, _ = make(tmp_path, plan=long)
+    evs, _p = clean_order("O1")
+    drive(pipe, evs, days=5)
+    a = [x for x in alerts(store) if x[0] == "queue_age_hours"]
+    assert a and a[0][1] < "2026-09-02T18:00:00" and a[0][2] is not None

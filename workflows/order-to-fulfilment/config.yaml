@@ -145,7 +145,7 @@ validation:
     NAME_TOO_LONG:
       owner: customer
       blocking: true
-      fix: "Name is {n} characters, the template allows {max}. Proposed name: {proposal}. Ask the buyer to confirm it."
+      fix: 'Name is {n} characters, the template allows {max}. Proposed name: "{proposal}". Ask the buyer to confirm it.'
     PHOTO_REF_MISSING:
       owner: customer
       blocking: true

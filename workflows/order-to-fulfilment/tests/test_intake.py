@@ -106,3 +106,16 @@ def test_edit_naming_a_missing_field_is_quarantined_not_fatal(tmp_path):
     drive(pipe, [ev("O1", "order_created", T0, payload()), ev("O1", "order_edited", T0 + timedelta(minutes=1), {"rev": 2, "changes": {"lines.9.qty": 4}})], days=1)
     assert store.one("SELECT COUNT(*) n FROM quarantine")["n"] == 1
     assert store.one("SELECT state FROM orders")["state"] == "awaiting_payment"
+
+
+def test_garbage_in_a_valid_envelope_never_crashes_the_feed(tmp_path):
+    pipe, store, _ = make(tmp_path)
+    good = payload()
+    evs = [ev("BADREV", "order_created", T0, {"rev": "x", "lines": []}),
+           ev("EMPTY", "order_created", T0, {}), paid("EMPTY", T0, 5.0),
+           ev("NOPAY", "payment_captured", T0, {"payment_id": "p"}),
+           ev("OK", "order_created", T0, good), paid("OK", T0, good["total_eur"])]
+    drive(pipe, evs, days=1)
+    assert store.one("SELECT COUNT(*) n FROM quarantine")["n"] >= 1
+    assert store.one("SELECT state FROM orders WHERE order_id='EMPTY'")["state"] == "held"
+    assert store.one("SELECT state FROM orders WHERE order_id='OK'")["state"] not in ("held", "awaiting_payment")

@@ -249,6 +249,15 @@ class Pipeline:
         self.s.x("UPDATE exceptions SET status='resolved', resolved_at=?, resolution=? WHERE order_id=? AND status='open'", (iso(self.now), "order cancelled", oid))
         self._notify(oid, "cancelled", "", why)
 
+    def _fail_order(self, oid, why):
+        """An order nobody can fulfil. Not the same as a cancel: the buyer did not ask for it."""
+        if not self._move(oid, "failed", why):
+            return
+        self.s.x("UPDATE lines SET status='cancelled' WHERE order_id=? AND status IN ('pending','holding')", (oid,))
+        self.s.x("UPDATE reservations SET active=0 WHERE order_id=?", (oid,))
+        self.s.x("UPDATE exceptions SET status='resolved', resolved_at=?, resolution=? WHERE order_id=? AND status='open'", (iso(self.now), "order failed: " + why, oid))
+        self._notify(oid, "order_failed", "", why)
+
     # ------------------------------------------------------------ validation and queueing
     def _stock_available(self, sku, oid):
         levels = self.inp["stock_levels"].get(sku)
@@ -375,6 +384,8 @@ class Pipeline:
                         self._after_change(oid)
                 elif act == "cancel":
                     self._cancel_order(oid, "cancelled by " + e["owner"] + " after an exception")
+                elif act == "fail":
+                    self._fail_order(oid, "cannot be fulfilled, closed by " + e["owner"])
                 elif act == "acknowledge":
                     self._close_exc(oid, e["code"], e["subject"], "acknowledged by " + e["owner"])
                     if e["code"] == "ACCOUNT_NOT_FOUND":
@@ -445,7 +456,7 @@ class Pipeline:
                 self._open_exc(l["order_id"], "VENDOR_SUBMIT_FAILED", l["key"], {"key": l["key"], "attempts": l["attempts"] + l["redrives"] * 6}, f"holding since redrives ran out")
                 self._to_held(l["order_id"])
         lines = self.s.q("SELECT * FROM lines WHERE status='pending' ORDER BY key")
-        self.s.x("UPDATE lines SET status='batched', batch_day=?, next_at=? WHERE status='pending'", (d, iso(self.now)))
+        self.s.x("UPDATE lines SET status='batched', batch_day=?, next_at=?, first_due_at=COALESCE(first_due_at, ?) WHERE status='pending'", (d, iso(self.now), iso(self.now)))
         self.s.x("INSERT INTO batches(batch_day,cut_at,file_hash,n_lines) VALUES(?,?,?,?)", (d, iso(self.now), "", len(lines)))
         self.s.commit()
         self.crash("after_cut")

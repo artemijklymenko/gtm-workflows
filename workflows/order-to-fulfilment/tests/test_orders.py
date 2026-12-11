@@ -204,3 +204,14 @@ def test_customer_info_needed_message_is_written_once_per_problem(tmp_path):
     p["ship_to"]["postcode"] = ""
     drive(pipe, [ev("O1", "order_created", T0, p), paid("O1", T0, p["total_eur"]), ev("O1", "order_edited", T0 + timedelta(hours=1), {"rev": 2, "changes": {"ship_to.city": "Kiel"}})], days=2)
     assert store.one("SELECT COUNT(*) n FROM notifications WHERE kind='info_needed'")["n"] == 1
+
+
+def test_a_person_closing_an_unfulfillable_order_sets_it_to_failed(tmp_path):
+    res = {("O1", "COUNTRY_NOT_SHIPPED"): {"order_id": "O1", "code": "COUNTRY_NOT_SHIPPED", "action": "fail", "patch": {}, "delay_hours": 2}}
+    pipe, store, vendor = make(tmp_path, resolutions=res)
+    p = payload(country="Brazil")
+    drive(pipe, [ev("O1", "order_created", T0, p), paid("O1", T0, p["total_eur"])], days=2)
+    assert store.one("SELECT state FROM orders")["state"] == "failed"
+    assert store.one("SELECT status FROM exceptions WHERE code='COUNTRY_NOT_SHIPPED'")["status"] == "resolved"
+    assert "order_failed" in [r["kind"] for r in store.q("SELECT kind FROM notifications")]
+    assert vendor.jobs_per_key() == {}

@@ -28,18 +28,18 @@ def test_clean_order_has_no_failures():
     assert codes(payload(), payments=[{"payment_id": "P1", "amount_eur": 26.7}], known={"A0001"}) == []
 
 
-@pytest.mark.parametrize("pc", ["", " ", "n/a", "-", "TBC", "tbc", "none", "0"])
-def test_postcode_missing_or_placeholder(pc):
-    assert "ADDR_POSTCODE_MISSING" in codes(with_("ship_to.postcode", pc))
+def test_postcode_missing_or_placeholder():
+    for pc in ["", " ", "n/a", "-", "TBC", "tbc", "none", "0"]:
+        assert "ADDR_POSTCODE_MISSING" in codes(with_("ship_to.postcode", pc)), pc
 
 
 def test_postcode_present_passes():
     assert "ADDR_POSTCODE_MISSING" not in codes(with_("ship_to.postcode", "20095"))
 
 
-@pytest.mark.parametrize("country", ["Brazil", "Japan", "", "Atlantis"])
-def test_country_not_shipped(country):
-    assert "COUNTRY_NOT_SHIPPED" in codes(with_("ship_to.country", country))
+def test_country_not_shipped():
+    for country in ["Brazil", "Japan", "", "Atlantis"]:
+        assert "COUNTRY_NOT_SHIPPED" in codes(with_("ship_to.country", country)), country
 
 
 def test_non_eu_needs_customs_fields():
@@ -55,10 +55,10 @@ def test_eu_destination_does_not_need_customs():
     assert "CUSTOMS_MISSING" not in codes(payload(country="France"))
 
 
-@pytest.mark.parametrize("n,expected", [(27, False), (28, False), (29, True), (45, True)])
-def test_name_length_boundary(n, expected):
-    d = with_("lines.0.personalisation.0.name", "x" * n)
-    assert ("NAME_TOO_LONG" in codes(d)) == expected
+def test_name_length_boundary():
+    for n, expected in [(27, False), (28, False), (29, True), (45, True)]:
+        d = with_("lines.0.personalisation.0.name", "x" * n)
+        assert ("NAME_TOO_LONG" in codes(d)) == expected, n
 
 
 def test_name_length_is_measured_after_trim():
@@ -74,9 +74,9 @@ def test_name_too_long_row_proposes_a_shorter_name():
     assert len(f.params["proposal"]) <= 28 and f.params["n"] > 28
 
 
-@pytest.mark.parametrize("ref", ["", "  ", "TBC", "n/a", "-", "none"])
-def test_photo_ref_missing(ref):
-    assert "PHOTO_REF_MISSING" in codes(with_("lines.0.personalisation.1.photo_ref", ref))
+def test_photo_ref_missing():
+    for ref in ["", "  ", "TBC", "n/a", "-", "none"]:
+        assert "PHOTO_REF_MISSING" in codes(with_("lines.0.personalisation.1.photo_ref", ref)), ref
 
 
 def test_personalisation_count_must_match_quantity():
@@ -88,9 +88,9 @@ def test_personalisation_count_must_match_quantity():
     assert "PERSONALISATION_COUNT" in codes(d2)
 
 
-@pytest.mark.parametrize("v", ["12 345", "A#1", "12345678901", ""])
-def test_staff_number_format(v):
-    assert "STAFF_NO_FORMAT" in codes(with_("lines.0.personalisation.0.staff_no", v))
+def test_staff_number_format():
+    for v in ["12 345", "A#1", "12345678901", ""]:
+        assert "STAFF_NO_FORMAT" in codes(with_("lines.0.personalisation.0.staff_no", v)), v
 
 
 def test_staff_number_with_hyphen_and_letters_is_valid():
@@ -101,15 +101,14 @@ def test_duplicate_staff_number_in_one_line():
     assert "DUPLICATE_STAFF_NO" in codes(with_("lines.0.personalisation.1.staff_no", "00001"))
 
 
-@pytest.mark.parametrize("q", [0, -3, 501, "12", 2.5, None, True, [3]])
-def test_quantity_must_be_a_whole_number_in_range(q):
-    assert "QTY_OUT_OF_RANGE" in codes(with_("lines.0.qty", q))
+def test_quantity_must_be_a_whole_number_in_range():
+    for q in [0, -3, 501, "12", 2.5, None, True, [3]]:
+        assert "QTY_OUT_OF_RANGE" in codes(with_("lines.0.qty", q)), q
 
 
-@pytest.mark.parametrize("q", [1, 3, 500])
-def test_quantity_bounds_are_inclusive(q):
-    d = payload(qty=q)
-    assert "QTY_OUT_OF_RANGE" not in codes(d)
+def test_quantity_bounds_are_inclusive():
+    for q in [1, 3, 500]:
+        assert "QTY_OUT_OF_RANGE" not in codes(payload(qty=q)), q
 
 
 def test_out_of_stock_uses_the_stock_callback_and_the_override():
@@ -165,10 +164,10 @@ def test_trim_whitespace_everywhere_and_logged():
     assert fx[0]["rule"] == "trim_whitespace" and fx[0]["before"] == "  Hamburg " and fx[0]["after"] == "Hamburg" and fx[0]["field"] == "ship_to.city"
 
 
-@pytest.mark.parametrize("raw,canon", [("UK", "United Kingdom"), ("Deutschland", "Germany"), (" holland ", "Netherlands"), ("espana", "Spain"), ("Germany", "Germany")])
-def test_country_names_are_normalised(raw, canon):
-    d2, _ = fixed(with_("ship_to.country", raw))
-    assert d2["ship_to"]["country"] == canon
+def test_country_names_are_normalised():
+    for raw, canon in [("UK", "United Kingdom"), ("Deutschland", "Germany"), (" holland ", "Netherlands"), ("espana", "Spain"), ("Germany", "Germany")]:
+        d2, _ = fixed(with_("ship_to.country", raw))
+        assert d2["ship_to"]["country"] == canon, raw
 
 
 def test_unknown_country_is_left_alone_for_the_rule_to_flag():
@@ -181,19 +180,19 @@ def test_postcode_is_upper_cased():
     assert d2["ship_to"]["postcode"] == "SW1A 1AA"
 
 
-@pytest.mark.parametrize("raw,want", [("ANNA KOWALSKA", "Anna Kowalska"), ("anna van der berg", "Anna van der Berg"), ("JEAN-LUC PICARD", "Jean-Luc Picard")])
-def test_all_caps_or_all_lower_names_are_title_cased(raw, want):
-    d2, fx = fixed(with_("lines.0.personalisation.0.name", raw))
-    assert d2["lines"][0]["personalisation"][0]["name"] == want
-    assert any(f["rule"] == "title_case_name" and f["applied"] == 1 for f in fx)
+def test_all_caps_or_all_lower_names_are_title_cased():
+    for raw, want in [("ANNA KOWALSKA", "Anna Kowalska"), ("anna van der berg", "Anna van der Berg"), ("JEAN-LUC PICARD", "Jean-Luc Picard")]:
+        d2, fx = fixed(with_("lines.0.personalisation.0.name", raw))
+        assert d2["lines"][0]["personalisation"][0]["name"] == want
+        assert any(f["rule"] == "title_case_name" and f["applied"] == 1 for f in fx)
 
 
-@pytest.mark.parametrize("raw", ["RUAIRI O'BRANDT", "KIRSTEN MCVALE", "ANNA MACLORE", "mcdonald", "JOSS 2ND"])
-def test_names_that_would_be_mangled_are_left_alone_and_logged_as_skipped(raw):
-    d2, fx = fixed(with_("lines.0.personalisation.0.name", raw))
-    assert d2["lines"][0]["personalisation"][0]["name"] == raw
-    assert any(f["rule"] == "title_case_name" and f["applied"] == 0 for f in fx)
-    assert not name_case_is_safe(raw)
+def test_names_that_would_be_mangled_are_left_alone_and_logged_as_skipped():
+    for raw in ["RUAIRI O'BRANDT", "KIRSTEN MCVALE", "ANNA MACLORE", "mcdonald", "JOSS 2ND"]:
+        d2, fx = fixed(with_("lines.0.personalisation.0.name", raw))
+        assert d2["lines"][0]["personalisation"][0]["name"] == raw
+        assert any(f["rule"] == "title_case_name" and f["applied"] == 0 for f in fx)
+        assert not name_case_is_safe(raw)
 
 
 def test_mixed_case_name_is_not_touched():
