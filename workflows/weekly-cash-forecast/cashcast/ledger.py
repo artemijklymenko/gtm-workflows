@@ -139,6 +139,9 @@ def load_ledger(inputs_dir):
                 raise ValueError("amount must be positive")
             if r["customer_id"] not in contracts:
                 raise ValueError("unknown customer")
+            c = contracts[r["customer_id"]]
+            if amt > c.annual * max(c.term_months, 12) / 12:
+                raise ValueError("amount is larger than the whole contract value")
             issue, due = parse_date(r["issue_date"]), parse_date(r["due_date"])
             if due < issue:
                 raise ValueError("due date before issue date")

@@ -107,3 +107,11 @@ def test_reconciliation_holds_at_every_cut(tmp_path):
     for cut in ("2025-01-15", "2025-03-01", "2025-05-02", "2025-07-01"):
         r = ledger.reconcile(L.snapshot(d(cut)))
         assert r["collected"] + r["open"] + r["written_off"] == r["issued"]
+
+
+def test_invoice_larger_than_the_whole_contract_is_quarantined(tmp_path):
+    # Default contract: 4000.00 a year for 12 months.
+    make_inputs(tmp_path, invoices=[inv_row(1, amount="4000.00"), inv_row(2, start="2025-04-01", amount="99999999.00")])
+    L = ledger.load_ledger(tmp_path)
+    assert list(L.invoices) == ["INV-00001"]
+    assert len(L.quarantine) == 1 and "larger than the whole contract" in L.quarantine[0][2]

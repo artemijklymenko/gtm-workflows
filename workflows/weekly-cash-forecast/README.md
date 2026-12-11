@@ -99,7 +99,7 @@ The first rebuilds every file, byte for byte. The third writes the report for an
 | Any input file missing | File not found | Stops with a message naming the file | Was the export written, and to the right folder |
 | Missing column | Column check on load | Stops with the missing column names | Did the export change its header |
 | Invoice file empty | Zero usable invoices | Writes a report that says there is nothing to forecast | Whether the export ran |
-| Bad date, amount, unknown customer or invoice | Row validation | Quarantines the row with the reason in `out/quarantine.csv` and carries on | The quarantine file, then the source system |
+| Bad date, amount, an invoice above its contract's whole value, unknown customer or invoice | Row validation | Quarantines the row with the reason in `out/quarantine.csv` and carries on | The quarantine file, then the source system |
 | Duplicate invoice or payment id | Id check | Keeps the first row and quarantines the rest, so cash is never counted twice | Whether the export ran twice |
 | Overpayment | Running balance per invoice | Quarantines the payment | Whether a credit note is missing |
 | No payments to score | Backtest has no actuals | Reports that there is no track record and uses method B | Whether the payment export is empty |
