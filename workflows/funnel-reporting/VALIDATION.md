@@ -43,7 +43,7 @@ The difference between 3.6% and 3.8% is the denominator. The earlier rule counts
 
 ## 4. Does the leak finder surface the planted weak segment
 
-The data notes name one weak segment (Healthcare Mid-Market, planted base win rate 3 percent against 12 to 19 percent elsewhere) and a source effect (inbound strong, cold outbound weak). The leak finder was built and run before the notes were read. The check was done once, afterwards, and nothing in the build was changed because of it.
+The data notes name one weak segment (Healthcare Mid-Market, planted base win rate 3 percent against 12 to 19 percent elsewhere) and a source effect (inbound strong, cold outbound weak). The end-to-end table was added after the notes had been read (design amendment 1), because the step-level thin-cell rule hid the weak segment. So the end-to-end result below is not an untouched test. The table exists because of what the notes said. The thin-cell rule itself was not relaxed.
 
 - End to end, Healthcare Mid-Market is in the ranked list: 1 of 26 won (3.8%) against 11.8% for the rest, rank 2 of 3 segment cells by EUR at stake (EUR 622,369 open pipeline there). It is ranked behind LOG_ENT because they carry more open pipeline.
 
@@ -54,3 +54,19 @@ The data notes name one weak segment (Healthcare Mid-Market, planted base win ra
 - Logistics Enterprise ranks first end to end. The data notes explain part of that (a weak rep pairing in that segment), so it reads as a coverage finding and not an error.
 
 Outcome: the planted weak segment is surfaced end to end (a segment-level leak, rank 2 of 3), and not at the step where it really fails. The leak finder ranks by money at stake, so a weak segment with little open pipeline sits below a large one, and a thin step is never ranked.
+
+## 5. Does the change guard ever call a change
+
+The volume rows of the change table are replayed at earlier month ends, with the same rules. Only rows fixed by creation dates are replayed. Win rate, average deal size and cycle length read outcomes, and the deal file holds final outcomes, so an earlier date cannot be replayed for them without look-ahead.
+
+| As-of date | Volume rows tested | Moved by 10% or more | Called a change | Rows called |
+|---|---|---|---|---|
+| 2026-05-31 | 5 | 5 | 1 | opps |
+| 2026-06-30 | 5 | 5 | 3 | opps, pipeline_created, mix_inbound |
+| 2026-07-31 | 5 | 5 | 4 | opps, pipeline_created, mix_inbound, mix_outbound_sdr |
+| 2026-08-31 | 5 | 4 | 2 | opps, pipeline_created |
+| 2026-09-30 | 5 | 4 | 2 | opps, pipeline_created |
+| 2026-10-31 | 5 | 5 | 0 | none |
+| 2026-11-30 | 5 | 4 | 0 | none |
+
+Across these 7 dates the guard called 12 rows and held back 20 that moved by 10% or more. It is not set so tight that it can never fire. It has not been shown on win rate, where the mature cohorts are too small.

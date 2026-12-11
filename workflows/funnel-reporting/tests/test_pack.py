@@ -415,3 +415,66 @@ def test_generated_spend_is_deterministic_and_plausible(tmp_path):
     clean = [r for r in rows if isinstance(r[2], int) and r[2] > 0]
     assert all(2000 <= r[2] <= 80000 for r in clean)
     assert (tmp_path / "answer" / "planted_spend_problems.csv").is_file()
+
+
+# ---- review fixes
+def test_headline_win_rate_rows_name_their_creation_months(ds_pack):
+    _, pack, md = ds_pack
+    rows = [l for l in md.splitlines() if l.startswith("| Win rate (by") and "no clear change" in l]
+    assert len(rows) >= 2 and all("creation months" in l for l in rows)
+    assert "count a deal that is still open as not won" in md
+
+
+def test_velocity_sentence_does_not_call_untested_inputs_unchanged(ds_pack):
+    _, pack, md = ds_pack
+    assert "4 of its 4 inputs" not in md
+    assert "untested, which is not the same as unchanged" in md
+    assert "held at one pooled figure" in md
+
+
+def test_guard_text_does_not_count_alarms_it_cannot_support(ds_pack):
+    _, pack, md = ds_pack
+    assert "would have raised" not in md
+    assert "The rows are not independent" in md
+
+
+def test_economics_say_channel_spend_only(ds_pack):
+    _, pack, md = ds_pack
+    assert "channel spend only" in md.lower()
+    t = (config.BUILD_DIR / "reports" / "METRIC_DICTIONARY.md").read_text()
+    assert "not fully loaded" in t
+
+
+def test_guard_history_fires_on_earlier_volume_rows(ds_pack):
+    from funnelpack import validation
+    ds, _, _ = ds_pack
+    hist = validation.guard_history(ds)
+    assert len(hist) == 7
+    assert sum(len(called) for _, _, _, called in hist) > 0
+    assert all(set(called) <= set(big) for _, _, big, called in hist)
+
+
+def test_guard_history_ignores_outcomes_that_were_unknown_then(ds_pack):
+    """Flipping every outcome and close date must not move the replayed volume rows."""
+    import copy
+    import datetime as dt
+    from funnelpack import validation
+    ds, _, _ = ds_pack
+    before = validation.guard_history(ds)
+    alt = copy.copy(ds)
+    ctx = copy.copy(ds.ctx)
+    deals = copy.deepcopy(ds.ctx.all_deals)
+    for d in deals:
+        d.outcome = "won" if d.outcome != "won" else "lost"
+        d.close = d.created + dt.timedelta(days=30)
+    ctx = type(ds.ctx)(ds.ctx.cfg, deals, ds.ctx.reps, spend=ds.ctx.spend)
+    ctx.pack_date = ds.ctx.pack_date
+    alt.ctx = ctx
+    assert validation.guard_history(alt) == before
+
+
+def test_validation_does_not_claim_a_blind_planted_check(built):
+    out, _ = built
+    t = (out / "VALIDATION.md").read_text()
+    assert "nothing in the build was changed because of it" not in t
+    assert "not an untouched test" in t

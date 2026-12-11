@@ -107,7 +107,7 @@ metrics:
     definition: Channel spend divided by opportunities created from that source, over the same months.
     population: Mature creation months where the source has exactly one valid spend row.
     anchor: creation month
-    excludes: Months with a missing, repeated-with-different-value, negative or non-numeric spend row.
+    excludes: Months with a missing, repeated-with-different-value, negative or non-numeric spend row. Sales and SDR pay, tools and overhead are not in the spend file, so this is channel cost and not fully loaded acquisition cost.
     owner: Marketing Lead
   - name: cost_per_won_deal
     title: Cost per won deal
@@ -116,7 +116,7 @@ metrics:
     definition: The same spend divided by deals won from those creation months.
     population: As cost_per_opportunity, mature months only so wins are not still arriving.
     anchor: creation month
-    excludes: As cost_per_opportunity. Marked thin below 10 won deals.
+    excludes: As cost_per_opportunity, including the channel-only scope. Marked thin below 10 won deals.
     owner: Head of Finance
   - name: payback_months
     title: Payback months
@@ -125,7 +125,7 @@ metrics:
     definition: Cost per won deal divided by the monthly gross profit of an average won deal (average annual amount over 12, times the gross margin in config.yaml).
     population: As cost_per_won_deal.
     anchor: creation month
-    excludes: Expansion and churn. The gross margin is an assumption for decision.
+    excludes: Expansion and churn, and any cost not in the spend file, so payback is shorter than a fully loaded figure would be. The gross margin is an assumption for decision.
     owner: Head of Finance
   - name: maturity_age_days
     title: Maturity age

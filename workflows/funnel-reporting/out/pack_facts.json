@@ -505,18 +505,25 @@
   "text": "2.8"
  },
  {
-  "id": "velocity_inputs",
+  "id": "velocity_min_deals",
   "sections": [
    "Headline"
   ],
-  "text": "4"
+  "text": "20"
  },
  {
   "id": "velocity_quiet_inputs",
   "sections": [
    "Headline"
   ],
-  "text": "4"
+  "text": "1"
+ },
+ {
+  "id": "velocity_untested_inputs",
+  "sections": [
+   "Headline"
+  ],
+  "text": "2"
  },
  {
   "id": "win_rate_pooled",

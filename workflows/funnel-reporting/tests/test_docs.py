@@ -97,8 +97,9 @@ def test_small_counts_in_the_readme_match_the_run():
     assert "Five creation months" in res and "2025-12 to 2026-04" in res
     assert "Of the 9 headline rows" in res and "8 moved" in res
     assert re.search(r"%s of the %s tested rows|%s of the %s rows" % ("8", "9", "8", "9"), PACK)
-    assert facts["velocity_quiet_inputs"] == "4" and facts["velocity_inputs"] == "4"
-    assert "all 4 of its inputs" in section(README, "The step to cut")
+    assert facts["velocity_quiet_inputs"] == "1" and facts["velocity_untested_inputs"] == "2"
+    cut = section(README, "The step to cut")
+    assert "none of its four inputs shows a called change" in cut and "untested" in cut
     assert "All 5 planted spend problems" in res
     assert "5 of 5 planted problems found" in (B / "VALIDATION.md").read_text()
     assert "4 won deals each" in res

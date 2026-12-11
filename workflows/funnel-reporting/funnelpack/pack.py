@@ -70,7 +70,8 @@ class Pack:
         self.add("## 1. Headline metrics", "")
         self.add("Date-anchored rows compare %s to %s with %s to %s. The win rate rows compare creation months %s with %s, "
                  "because only mature months may carry a win rate. A change is called only when both periods have at least %d deals, "
-                 "the move is at least %d%% and it clears the noise test. Otherwise the pack says no clear change."
+                 "the move is at least %d%% and it clears the noise test. Otherwise the pack says no clear change. "
+                 "Both win rates count a deal that is still open as not won, so they are lower than a won over closed figure."
                  % (cs, ce, ps, pe, mlabel(cp[0]) if cp else "n/a", mlabel(cp[1]) if cp else "n/a",
                     ctx.cfg["change_guard"]["min_deals"], round(100 * ctx.cfg["change_guard"]["min_relative_change"])), "")
         fmts = {"count": num, "EUR": eur, "share": pct1, "days": days, "EUR per day": eur_day, "ratio": ratio}
@@ -90,6 +91,8 @@ class Pack:
             if r["verdict"]:
                 verdict = r["verdict"].text
                 basis = "%s and %s deals" % (num(r["cur_n"]), num(r["prior_n"]))
+                if r["key"] in ("win_rate_count", "win_rate_value") and cp:
+                    basis += ", creation months %s and %s" % (mlabel(cp[0]), mlabel(cp[1]))
             else:
                 verdict = "not tested"
                 basis = r["note"]
@@ -97,22 +100,31 @@ class Pack:
         self.add(*table(["Metric", "This period", "Prior period", "Change", "Basis"], out))
         self.add("")
         vel = next(r for r in rows if r["key"] == "velocity")
-        inputs = [r for r in rows if r["key"] in ("opps", "win_rate_count", "avg_deal", "cycle")]
-        quiet = sum(1 for r in inputs if r["verdict"] and not r["verdict"].called)
+        min_deals = ctx.cfg["change_guard"]["min_deals"]
+        tested_quiet = [r for r in rows if r["key"] == "opps" and r["verdict"] and not r["verdict"].called]
+        too_few = [r for r in rows if r["key"] in ("avg_deal", "cycle") and r["verdict"]
+                   and min(r["cur_n"], r["prior_n"]) < min_deals]
+        quiet_rest = [r for r in rows if r["key"] in ("avg_deal", "cycle") and r["verdict"] and r not in too_few
+                      and not r["verdict"].called]
         if vel["current"] and vel["prior"]:
-            self.add("Sales velocity rose %s-fold (%s to %s) while %s of its %s inputs show no clear change. It carries no test of its own, "
-                     "so on its own it would read as a large move. See the step to cut in the README."
+            self.add("Sales velocity rose %s-fold (%s to %s) while none of its four inputs shows a called change. Win rate is held at one "
+                     "pooled figure for both periods, so it cannot move. %s input(s) show no clear change on enough deals. %s input(s) "
+                     "(average deal size, cycle length) rest on fewer than %s won deals in the smaller period and are untested, which is "
+                     "not the same as unchanged. Velocity carries no test of its own, so on its own it would read as a large move. "
+                     "See the step to cut in the README."
                      % (self.fact("velocity_fold", round(vel["current"] / vel["prior"], 1), lambda x: "%.1f" % x, S),
                         self.fact("h_velocity_prior", vel["prior"], eur_day, S), self.fact("h_velocity_cur", vel["current"], eur_day, S),
-                        self.fact("velocity_quiet_inputs", quiet, num, S), self.fact("velocity_inputs", len(inputs), num, S)), "")
+                        self.fact("velocity_quiet_inputs", len(tested_quiet) + len(quiet_rest), num, S),
+                        self.fact("velocity_untested_inputs", len(too_few), num, S), self.fact("velocity_min_deals", min_deals, num, S)), "")
         stopped = [r for r in rows if r["verdict"] is not None and r["verdict"].looked_big and not r["verdict"].called]
         stopped.sort(key=lambda r: (-abs(r["verdict"].relative), r["key"]))
         self.t["stopped"] = stopped
         if stopped:
             tested = len([r for r in rows if r["verdict"]])
             self.add("**Where the guard stopped a false alarm.** %d of the %d rows with a change test moved by %d%% or more. "
-                     "None cleared the guard. A report without one would have raised %d alarms this week. The three largest:"
-                     % (len(stopped), tested, round(100 * ctx.cfg["change_guard"]["min_relative_change"]), len(stopped)), "")
+                     "None cleared the guard. Read the count with care. The rows are not independent: the three source mix rows add to "
+                     "100%%, and average deal size and cycle length use the same won deals. The three largest moves:"
+                     % (len(stopped), tested, round(100 * ctx.cfg["change_guard"]["min_relative_change"])), "")
             body = []
             for r in stopped[:3]:
                 fmt = fmts[r["unit"]]
@@ -245,7 +257,8 @@ class Pack:
         top = leaks.top_by_family(res, ctx.cfg["leaks"]["top_n"])
         self.add("## 4. Leak finder", "")
         self.add("Cells where conversion is furthest below the rest of the funnel, ranked by gap in points times the open pipeline "
-                 "now sitting there (EUR at stake). A cell needs at least %d deals reaching the step. %s cells were too thin and are "
+                 "now sitting there (EUR at stake). For a step, EUR at stake is the open value that would have moved one step further at the rate "
+                 "of the rest. It is not expected revenue. The end to end table is closer to revenue. A cell needs at least %d deals reaching the step. %s cells were too thin and are "
                  "not ranked. %s cells were tested." % (ctx.cfg["leaks"]["min_entered"], self.fact("leak_thin", res["thin"], num, S),
                                                        self.fact("leak_tested", res["tested"], num, S)), "")
         names = {"segment": "Segment", "source": "Source"}
@@ -303,6 +316,8 @@ class Pack:
             self.add("Spend data is unavailable (%s). Cost per opportunity, cost per won deal and payback are not shown." % self.ds.spend_note, "")
             return
         self.add("Economics use mature creation months %s with exactly one valid spend row. Payback uses a gross margin of %d%% (an assumption). "
+                 "Spend is channel spend only, with no sales pay, tools or overhead, so cost per won deal and payback are lower than a fully loaded figure. "
+                 "The spend file is generated for this build from deal volumes, so cost per opportunity follows the volumes by construction. "
                  "%s marks fewer than %d won deals." % (mlabel(ctx.mature), round(100 * ctx.cfg["economics"]["gross_margin"]), THIN,
                                                         ctx.cfg["economics"]["min_won_for_cost_per_won"]), "")
         body = []

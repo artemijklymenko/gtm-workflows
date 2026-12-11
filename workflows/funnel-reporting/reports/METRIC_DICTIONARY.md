@@ -141,7 +141,7 @@ Every figure in the weekly pack is produced by one function named here. Each met
 | Definition | Channel spend divided by opportunities created from that source, over the same months. |
 | Population | Mature creation months where the source has exactly one valid spend row. |
 | Anchored on | creation month |
-| Left out, and why | Months with a missing, repeated-with-different-value, negative or non-numeric spend row. |
+| Left out, and why | Months with a missing, repeated-with-different-value, negative or non-numeric spend row. Sales and SDR pay, tools and overhead are not in the spend file, so this is channel cost and not fully loaded acquisition cost. |
 | Unit | EUR |
 | Owner | Marketing Lead |
 | Function | `funnelpack.metrics.cost_per_opportunity` |
@@ -153,7 +153,7 @@ Every figure in the weekly pack is produced by one function named here. Each met
 | Definition | The same spend divided by deals won from those creation months. |
 | Population | As cost_per_opportunity, mature months only so wins are not still arriving. |
 | Anchored on | creation month |
-| Left out, and why | As cost_per_opportunity. Marked thin below 10 won deals. |
+| Left out, and why | As cost_per_opportunity, including the channel-only scope. Marked thin below 10 won deals. |
 | Unit | EUR |
 | Owner | Head of Finance |
 | Function | `funnelpack.metrics.cost_per_won_deal` |
@@ -165,7 +165,7 @@ Every figure in the weekly pack is produced by one function named here. Each met
 | Definition | Cost per won deal divided by the monthly gross profit of an average won deal (average annual amount over 12, times the gross margin in config.yaml). |
 | Population | As cost_per_won_deal. |
 | Anchored on | creation month |
-| Left out, and why | Expansion and churn. The gross margin is an assumption for decision. |
+| Left out, and why | Expansion and churn, and any cost not in the spend file, so payback is shorter than a fully loaded figure would be. The gross margin is an assumption for decision. |
 | Unit | months |
 | Owner | Head of Finance |
 | Function | `funnelpack.metrics.payback_months` |

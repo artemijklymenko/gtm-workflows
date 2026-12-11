@@ -10,14 +10,14 @@ Maturity age: 207 days. A creation month is mature when its last day plus 207 da
 
 ## 1. Headline metrics
 
-Date-anchored rows compare 2026-09-01 to 2026-11-30 with 2026-06-01 to 2026-08-31. The win rate rows compare creation months 2026-03 to 2026-04 with 2026-01 to 2026-02, because only mature months may carry a win rate. A change is called only when both periods have at least 20 deals, the move is at least 10% and it clears the noise test. Otherwise the pack says no clear change.
+Date-anchored rows compare 2026-09-01 to 2026-11-30 with 2026-06-01 to 2026-08-31. The win rate rows compare creation months 2026-03 to 2026-04 with 2026-01 to 2026-02, because only mature months may carry a win rate. A change is called only when both periods have at least 20 deals, the move is at least 10% and it clears the noise test. Otherwise the pack says no clear change. Both win rates count a deal that is still open as not won, so they are lower than a won over closed figure.
 
 | Metric | This period | Prior period | Change | Basis |
 |---|---|---|---|---|
 | Opportunities created | 111 | 100 | no clear change (move of +11.0% is inside the noise, z = 0.76) | 111 and 100 deals |
 | Pipeline created | EUR 5,222,400 | EUR 5,082,400 | no clear change (move of +2.8% is under the 10% threshold) | 111 and 100 deals |
-| Win rate (by count) | 12.0% | 10.1% | no clear change (move of +18.3% is inside the noise, z = 0.49) | 117 and 168 deals |
-| Win rate (by value) | 9.8% | 6.0% | no clear change (move of +63.4% is inside the noise, 95% interval for the difference -0.05728 to 0.1677) | 117 and 168 deals |
+| Win rate (by count) | 12.0% | 10.1% | no clear change (move of +18.3% is inside the noise, z = 0.49) | 117 and 168 deals, creation months 2026-03 to 2026-04 and 2026-01 to 2026-02 |
+| Win rate (by value) | 9.8% | 6.0% | no clear change (move of +63.4% is inside the noise, 95% interval for the difference -0.05728 to 0.1677) | 117 and 168 deals, creation months 2026-03 to 2026-04 and 2026-01 to 2026-02 |
 | Average deal size | EUR 48,767 | EUR 24,341 | no clear change (only 18 deals in the smaller period, the minimum is 20) | 23 and 18 deals |
 | Sales cycle length (median days) | 108 days | 133 days | no clear change (only 18 deals in the smaller period, the minimum is 20) | 23 and 18 deals |
 | Sales velocity | EUR 62 per day | EUR 22 per day | not tested | Not tested: a product of four inputs, each tested above. Win rate pooled over all mature months for both periods. |
@@ -26,9 +26,9 @@ Date-anchored rows compare 2026-09-01 to 2026-11-30 with 2026-06-01 to 2026-08-3
 | Source mix: outbound_sdr | 38.7% | 30.0% | no clear change (move of +29.1% is inside the noise, z = 1.33) | 111 and 100 deals |
 | Source mix: partner | 19.8% | 16.0% | no clear change (move of +23.9% is inside the noise, z = 0.72) | 111 and 100 deals |
 
-Sales velocity rose 2.8-fold (EUR 22 per day to EUR 62 per day) while 4 of its 4 inputs show no clear change. It carries no test of its own, so on its own it would read as a large move. See the step to cut in the README.
+Sales velocity rose 2.8-fold (EUR 22 per day to EUR 62 per day) while none of its four inputs shows a called change. Win rate is held at one pooled figure for both periods, so it cannot move. 1 input(s) show no clear change on enough deals. 2 input(s) (average deal size, cycle length) rest on fewer than 20 won deals in the smaller period and are untested, which is not the same as unchanged. Velocity carries no test of its own, so on its own it would read as a large move. See the step to cut in the README.
 
-**Where the guard stopped a false alarm.** 8 of the 9 rows with a change test moved by 10% or more. None cleared the guard. A report without one would have raised 8 alarms this week. The three largest:
+**Where the guard stopped a false alarm.** 8 of the 9 rows with a change test moved by 10% or more. None cleared the guard. Read the count with care. The rows are not independent: the three source mix rows add to 100%, and average deal size and cycle length use the same won deals. The three largest moves:
 
 | Metric | Apparent move | Figures | Deals | Why it is not a change |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ The maturity age is read from the data (the 90th percentile of days to close ove
 
 ## 4. Leak finder
 
-Cells where conversion is furthest below the rest of the funnel, ranked by gap in points times the open pipeline now sitting there (EUR at stake). A cell needs at least 20 deals reaching the step. 80 cells were too thin and are not ranked. 82 cells were tested.
+Cells where conversion is furthest below the rest of the funnel, ranked by gap in points times the open pipeline now sitting there (EUR at stake). For a step, EUR at stake is the open value that would have moved one step further at the rate of the rest. It is not expected revenue. The end to end table is closer to revenue. A cell needs at least 20 deals reaching the step. 80 cells were too thin and are not ranked. 82 cells were tested.
 
 **By segment, step by step.**
 
@@ -181,7 +181,7 @@ Opportunities created, 2026-09-01 to 2026-11-30 against 2026-06-01 to 2026-08-31
 | partner | 22 | 19.8% | 16 | 16.0% |
 | Total | 111 | 100.0% | 100 | 100.0% |
 
-Economics use mature creation months 2025-12 to 2026-04 with exactly one valid spend row. Payback uses a gross margin of 75% (an assumption). † marks fewer than 10 won deals.
+Economics use mature creation months 2025-12 to 2026-04 with exactly one valid spend row. Payback uses a gross margin of 75% (an assumption). Spend is channel spend only, with no sales pay, tools or overhead, so cost per won deal and payback are lower than a fully loaded figure. The spend file is generated for this build from deal volumes, so cost per opportunity follows the volumes by construction. † marks fewer than 10 won deals.
 
 | Source | Months used | Spend | Opportunities | Cost per opportunity | Won | Cost per won deal | Average won deal | Payback |
 |---|---|---|---|---|---|---|---|---|

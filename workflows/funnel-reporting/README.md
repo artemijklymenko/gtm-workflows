@@ -52,9 +52,9 @@ The data is synthetic (an invented company, Nethbrook). Figures are from the run
 
 - Maturity age is 207 days, read from the deals that have closed. Five creation months are mature (2025-12 to 2026-04): 348 deals, 39 won. Win rate by count is 11.2%. By value it is 7.6%.
 - A naive report on the last three months shows 1.8%. Taking all twelve months shows 10.1% (60 of 597). Both mislead, in different ways, and the chart shows which months are still closing.
-- Of the 9 headline rows that carry a change test, 8 moved by 10% or more. None cleared the guard, so the pack calls no change this week.
+- Of the 9 headline rows that carry a change test, 8 moved by 10% or more. None cleared the guard, so the pack calls no change this week. The rows are not independent, so 8 is not 8 separate alarms. Replayed at earlier month ends, the guard does call changes on the volume rows (see `VALIDATION.md`). Win rate, deal size and cycle length cannot be replayed without look-ahead, so the guard has not been shown to fire on them.
 - The leak finder ranks Logistics Enterprise first end to end (2 of 53 won, 3.8%, against 12.5% for the rest, EUR 799,926 at stake). Cold outbound is second (6 of 146, 4.1%, against 16.3%). 80 step-level cells were too thin to rank.
-- Inbound costs EUR 3,740 per won deal and pays back in 3.6 months. Outbound (EUR 38,120) and partner (EUR 14,195) rest on 4 won deals each and are marked thin.
+- Inbound costs EUR 3,740 per won deal and pays back in 3.6 months. Outbound (EUR 38,120) and partner (EUR 14,195) rest on 4 won deals each and are marked thin. Spend is generated from deal volumes and covers channel cost only, so these levels show how the tables work and say nothing about real acquisition cost.
 - All 5 planted spend problems were found. Skipped and backward stage moves are counted and shown: this data has 0 of each, and the tests plant them.
 
 ![Naive against matured win rate by creation month](reports/charts/naive_vs_matured.png)
@@ -100,7 +100,7 @@ Terms are in the [glossary](../../docs/GLOSSARY.md). Setup notes are in [RUNNING
 
 ## The step to cut
 
-Sales velocity. It rose 2.8-fold (EUR 22 to EUR 62 per day) between the two periods while all 4 of its inputs show no clear change. It is a product of four noisy figures and it carries no test of its own, so it moves more than any input and cannot be defended. No decision in the pack depends on it.
+Sales velocity. It rose 2.8-fold (EUR 22 to EUR 62 per day) between the two periods, yet none of its four inputs shows a called change. Win rate is held at one pooled figure for both periods. Average deal size and cycle length rest on 23 and 18 won deals, under the minimum of 20, so they are untested. Opportunities created show no clear change. Velocity is a product of four noisy figures, it carries no test of its own, and it moves more than any input. The pack gives no decision that depends on it, and that is a judgement from this pack, not a measured result. It is also a required metric, so it stays in the dictionary and is the first thing to drop from the weekly page.
 
 ## Limits
 
