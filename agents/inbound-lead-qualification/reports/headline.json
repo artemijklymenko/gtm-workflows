@@ -1,0 +1,16 @@
+{
+  "buying_not_to_person": 0,
+  "calls": 699,
+  "chains_ok": true,
+  "discard_digest_total": 90,
+  "discarded": 90,
+  "eval_cases": 105,
+  "eval_passed": 75,
+  "eval_verdict": "fail",
+  "in_hours_n": 212,
+  "in_hours_within": 197,
+  "leads": 429,
+  "sentence": "On 429 synthetic leads the rules baseline sent 311 to a person and discarded 90, with 0 buying-intent leads left without a person; 197 of 212 in-hours leads reached a rep decision inside the target, and the baseline passed 75 of 105 eval cases, verdict fail against the declared bar.",
+  "to_a_person": 311,
+  "wrong_discard": 0
+}

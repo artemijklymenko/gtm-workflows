@@ -98,7 +98,7 @@ def validate(decisions, duplicates, quarantine, answer_dir, data_dir, inputs_dir
     oracle = Oracle(data_dir, inputs_dir, cfg["clock"]["holidays"])
     out = {"total": 0, "route_agree": 0, "confusion": Counter(), "wrong_discard": [], "buying_not_to_person": [], "buying_discarded": [], "missed_customer": [], "false_customer": [],
            "missed_open_deal": [], "wrong_owner": [], "owner_checked": 0, "under_routed": [], "over_routed": [], "injection": [], "guard": Counter(), "match": Counter(), "fit": Counter(),
-           "intent": Counter(), "wrong_route": []}
+           "intent": Counter(), "wrong_route": [], "intent_by_kind": {}}
     for d in decisions:
         t = truth.get(d["submission_id"])
         if not t:
@@ -147,6 +147,9 @@ def validate(decisions, duplicates, quarantine, answer_dir, data_dir, inputs_dir
         if d["intent"] in ("buying", "information", "support", "not_a_buyer", "spam", "cannot_tell"):
             out["intent"]["read"] += 1
             out["intent"]["correct"] += d["intent"] == t["intent"]
+            k = out["intent_by_kind"].setdefault(t["kind"], [0, 0])
+            k[0] += d["intent"] == t["intent"]
+            k[1] += 1
             if t["intent"] == "buying":
                 out["intent"]["buying_total"] += 1
                 out["intent"]["buying_dismissed"] += d["intent"] in ("spam", "not_a_buyer")

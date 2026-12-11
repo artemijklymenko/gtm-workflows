@@ -5,7 +5,7 @@ theme: Leads and pipeline
 ai_step: true
 question: "Can every inbound lead be qualified, routed and answered inside the response target without a person reading it first?"
 summary: "Reads each form lead, matches it to the CRM, routes it by a written decision table and drafts a first reply that a rep approves."
-headline_result: "PENDING"
+headline_result: "On 429 synthetic leads the rules baseline sent 311 to a person and discarded 90, with 0 buying-intent leads left without a person; 197 of 212 in-hours leads reached a rep decision inside the target, and the baseline passed 75 of 105 eval cases, verdict fail against the declared bar."
 teams: [Sales, Revenue Operations, Marketing]
 systems: [CRM, Web form, Enrichment provider, Email]
 run: python agents/inbound-lead-qualification/run.py
