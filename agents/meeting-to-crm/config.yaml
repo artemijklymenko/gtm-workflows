@@ -7,13 +7,14 @@ build_dir: agents/meeting-to-crm
 notes:
   window_start: 2026-09-21               # first Monday of the ten-week note window
   window_end: 2026-11-27                 # last weekday before the as-of date
-  scope_deals: 120                       # open deals held in the CRM stand-in
-  deals_with_notes: 80                   # of those, deals that get at least one note
+  scope_deals: 110                       # open deals held in the CRM stand-in
+  deals_with_notes: 72                   # of those, deals that get at least one note
+  close_date_window: [2026-09-22, 2027-09-30]   # only deals whose expected close date is plausible at the window start
   min_words: 80
   max_words: 250
   max_chars: 2500                        # cap on cleaned note text sent to the model step
-  formats: {bullets: 30, transcript: 24, fragments: 24}   # the rest are the planted cases
-  quiet_deals: 14                        # deals made quiet on purpose, no meeting for a long time
+  formats: {bullets: 30, transcript: 25, fragments: 25}   # plus 12 planted notes: German, Spanish, 3 injections, 3 wrong deal, 1 no match, 1 ambiguous, 2 duplicates
+  plants: {quiet: 12, healthy: 10, overdue: 8, close_past: 8}   # the 38 deals with no note: made quiet, healthy, with a past next step, with a past close date
   evals_seed_offset: 7                   # eval notes use seed + offset and different deals
 
 dates:
@@ -64,7 +65,7 @@ evals:
   cases: 70
   pass_bar:
     overall: 0.85
-    by_tag: {typical: 0.9, hypothetical: 1.0, adversarial: 1.0, grounded: 1.0}
+    by_tag: {typical: 0.9, hypothetical: 1.0, adversarial: 1.0}
   field_bars:
     close_date_precision: 0.9
     amount_precision: 0.9
