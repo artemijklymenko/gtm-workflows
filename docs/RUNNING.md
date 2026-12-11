@@ -50,9 +50,9 @@ python workflows/segment-coverage/run.py
 python workflows/segment-coverage/validate.py
 
 # AI account scoring
-python -m pytest ai-account-scoring -q
-python ai-account-scoring/run_demo.py
-python ai-account-scoring/check_promotion.py   # exits with code 1 on purpose, see the note below
+python -m pytest agents/ai-account-scoring -q
+python agents/ai-account-scoring/run_demo.py
+python agents/ai-account-scoring/check_promotion.py   # exits with code 1 on purpose, see the note below
 
 # deal to invoice (the tests take about 3 to 4.5 minutes, run.py about 75 s to 2 minutes)
 python -m pytest deal-to-invoice -q
@@ -65,7 +65,7 @@ python buying-signal-routing/run.py
 
 Text and CSV outputs are identical on every run. PNG charts can differ byte for byte between machines, and the CI check ignores PNG files for that reason. After a full run, `git status` can therefore list changed PNG files. Restore them with `git checkout -- '*.png'`. Each build has its own `requirements.txt`. The GitHub Actions workflow runs one job per build on Python 3.12.
 
-`python ai-account-scoring/check_promotion.py` exits with code 1 on purpose. It checks the promotion bar for the fit score, and the bar is not met. An exit code of 1 there is the expected result, not an error.
+`python agents/ai-account-scoring/check_promotion.py` exits with code 1 on purpose. It checks the promotion bar for the fit score, and the bar is not met. An exit code of 1 there is the expected result, not an error.
 
 ## More detail
 
@@ -88,7 +88,7 @@ Behaviours were planted in the data on purpose and are listed in `data/PLANTED_P
 ### Where to read next
 
 - For the reasoning behind a build, read its `DESIGN.md`. For what went wrong, read the "What breaks" section and the `CHANGELOG.md`.
-- For a negative result written up in full, read `ai-account-scoring/VALIDATION.md`.
+- For a negative result written up in full, read `agents/ai-account-scoring/VALIDATION.md`.
 - For a build tested by breaking its own integration on purpose, read `deal-to-invoice/README.md`. For a backtest that recovers what was planted and little else, read `buying-signal-routing/README.md`.
 - For the data and what was hidden in it, read `data/README.md` and `data/PLANTED_PATTERNS.md`.
 

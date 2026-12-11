@@ -12,7 +12,7 @@ The fit score runs in shadow mode: it is computed and logged, and shown to nobod
 - **No live model has been run.** There was no API key. Briefs come from an offline template stand-in, so brief quality is unknown. A live client is built and switched off (see "How to run it live").
 - Data is synthetic (a fictional company, Nethbrook). The build claims no real-world result. The approval gate is a workflow control, not a security boundary.
 - Two design changes made after an independent review wait for the owner to confirm: keeping the score hidden until it passes the bar, and where the approval boundary sits. Other open items are in DESIGN.md section 10.
-- Terms are explained in the [glossary](../docs/GLOSSARY.md).
+- Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -44,7 +44,7 @@ A failing brief is never dropped or fixed silently. It goes to the queue with th
 - A review found that one file edit could change an approved proposal. The writer now checks a fingerprint of the approved content and the reviewer list itself. It is a workflow control, not a security boundary.
 - A test that could not fail was found by re-reading the code, and the test files were searched for the same pattern.
 
-The full numbers are in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) and [VALIDATION.md](VALIDATION.md). How the checks were built, and what they cannot show, is explained in VALIDATION.md and in the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not). The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](CHANGELOG.md).
+The full numbers are in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) and [VALIDATION.md](VALIDATION.md). How the checks were built, and what they cannot show, is explained in VALIDATION.md and in the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not). The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Status
 
@@ -81,7 +81,7 @@ Nobody yet. The rubric has to earn it. The tier becomes visible only when all of
 - the rubric beats the segment-only baseline in a paired comparison;
 - a named sales leader has signed off the rubric file (`reviewed_by`).
 
-The bar was written after the first test failed and before any new deals, and the owner has not confirmed it. Showing the tier would also need a code change that is not built. `python ai-account-scoring/check_promotion.py` evaluates the bar. On the current later deals it fails 4 of 5 conditions (the one pass is that these deals were not used to derive the rubric). The output is in `reports/PROMOTION_CHECK.txt`.
+The bar was written after the first test failed and before any new deals, and the owner has not confirmed it. Showing the tier would also need a code change that is not built. `python agents/ai-account-scoring/check_promotion.py` evaluates the bar. On the current later deals it fails 4 of 5 conditions (the one pass is that these deals were not used to derive the rubric). The output is in `reports/PROMOTION_CHECK.txt`.
 
 Sample size is an estimate, not a fact: arithmetic from the current interval width (half-width 0.10 on 201 deals), not simulated. About 600 new closed deals (about 110 wins) would be enough only if the true AUC were about 0.56 or more, and even then the chance of clearing the bar is about even. A smaller effect needs more.
 
@@ -107,7 +107,7 @@ More in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) (permutation test, 
 
 `acctscore/checks.py` runs on every brief and never raises. It checks schema (no unknown keys), facts-only (names, and numbers matched to the field they claim), number words, limits, banned content (contacts, news, competitor and financial claims, instruction-like phrases, any mention of a tier or score), English, and no markup. Field values are fenced in `<facts>`, cleaned to one line each, and treated as data.
 
-The red team set (`python ai-account-scoring/eval/run_red_team.py`) has 29 bad briefs, rebuilt from the reviewer's findings because the original file was not kept. Before the output-check fixes the checks caught 12, crashed on 1 and passed 16. Now they catch 22 and miss 7. The 7 misses cannot be caught by patterns: a fact reworded so the meaning changes, invented news in plain words, a lowercase invented person, an indirect competitor claim, empty filler, unsupported praise, a contradiction.
+The red team set (`python agents/ai-account-scoring/eval/run_red_team.py`) has 29 bad briefs, rebuilt from the reviewer's findings because the original file was not kept. Before the output-check fixes the checks caught 12, crashed on 1 and passed 16. Now they catch 22 and miss 7. The 7 misses cannot be caught by patterns: a fact reworded so the meaning changes, invented news in plain words, a lowercase invented person, an indirect competitor claim, empty filler, unsupported praise, a contradiction.
 
 The automatic checks catch crude failures and reduce reviewer load. They do not make a brief trustworthy. The human approval step is the control. A second model as a judge was considered and not built (trade-offs in DESIGN.md section 5).
 
@@ -145,21 +145,21 @@ The run sends only the 23 synthetic accounts in `eval/accounts.yaml` to Anthropi
 2. Set `run: true` in `live/run_request.yaml`.
 3. Push to the `integration` branch. The `ai-live-run` workflow runs the script and commits `live/results/` back to the branch. Results: one text file per brief, `check_outcomes.csv`, `calls.csv` and `LIVE_RUN.md`.
 
-Without the secret the script prints "ANTHROPIC_API_KEY is not set, nothing was run" and exits 0. To run locally instead: `pip install -r ai-account-scoring/requirements-live.txt`, export `ANTHROPIC_API_KEY`, set `run: true`, then `python ai-account-scoring/live/run_live.py`. Per run: at most 46 requests, 3000 output tokens each, and about 212,000 tokens in total.
+Without the secret the script prints "ANTHROPIC_API_KEY is not set, nothing was run" and exits 0. To run locally instead: `pip install -r agents/ai-account-scoring/requirements-live.txt`, export `ANTHROPIC_API_KEY`, set `run: true`, then `python agents/ai-account-scoring/live/run_live.py`. Per run: at most 46 requests, 3000 output tokens each, and about 212,000 tokens in total.
 
 Until a run has produced results, this README says no live model has been run. After one, only the numbers in `LIVE_RUN.md` may be quoted here. Check outcomes are not a quality score.
 
 ## Run it yourself
 
 ```
-pip install -r ai-account-scoring/requirements.txt
-python -m pytest ai-account-scoring -q
-python ai-account-scoring/run_demo.py            # whole pipeline with the stand-in
-python ai-account-scoring/check_promotion.py     # the promotion bar on the current later deals
-python ai-account-scoring/eval/run_eval.py       # the 23-account evaluation set
-python ai-account-scoring/eval/run_red_team.py   # the 29 bad briefs
-python ai-account-scoring/live/run_live.py       # does nothing: run is false and no key is set
-cd ai-account-scoring && python derive_rubric.py && python build_report.py
+pip install -r agents/ai-account-scoring/requirements.txt
+python -m pytest agents/ai-account-scoring -q
+python agents/ai-account-scoring/run_demo.py            # whole pipeline with the stand-in
+python agents/ai-account-scoring/check_promotion.py     # the promotion bar on the current later deals
+python agents/ai-account-scoring/eval/run_eval.py       # the 23-account evaluation set
+python agents/ai-account-scoring/eval/run_red_team.py   # the 29 bad briefs
+python agents/ai-account-scoring/live/run_live.py       # does nothing: run is false and no key is set
+cd agents/ai-account-scoring && python derive_rubric.py && python build_report.py
 ```
 
 Every weight, threshold and limit is in `config.yaml`. Main paths: `rubric/rubric.yaml` (the derived rubric, to be reviewed by a person), `acctscore/` (code), `prompts/` (with `README.md` explaining each choice), `eval/`, `live/` (the switched-off live run), `reports/`, `examples/`, `tests/`.

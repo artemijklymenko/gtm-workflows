@@ -1,12 +1,12 @@
 """Pin headline numbers from the real data. If one changes, find out why before updating it."""
 import pytest
-from acctscore.config import ROOT, load_config
+from acctscore.config import ROOT, load_config, REPO_ROOT
 from acctscore.data import load_accounts, load_deals, training_deals
 from acctscore.evaluate import labels_for, run_evaluation, time_split
 from acctscore.rubric import load_rubric
 
 CFG = load_config()
-FOLDER = (ROOT / CFG["data"]["folder"]).resolve()
+FOLDER = (REPO_ROOT / CFG["data"]["folder"]).resolve()
 
 
 @pytest.fixture(scope="module")

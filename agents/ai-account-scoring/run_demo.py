@@ -2,8 +2,8 @@
 
 new accounts -> score -> stand-in brief -> checks -> review queue -> (simulated) reviewer -> CRM stand-in file.
 The reviewer's decisions here are scripted for the demo. In use, a person runs the review CLI.
-Usage: python ai-account-scoring/run_demo.py
-       python ai-account-scoring/run_demo.py --write-examples   # also rebuild examples/ (fixed timestamps)
+Usage: python agents/ai-account-scoring/run_demo.py
+       python agents/ai-account-scoring/run_demo.py --write-examples   # also rebuild examples/ (fixed timestamps)
 """
 import json
 import shutil
@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from acctscore import queue as q                                  # noqa: E402
-from acctscore.config import ROOT, load_config                    # noqa: E402
+from acctscore.config import ROOT, load_config, REPO_ROOT                    # noqa: E402
 from acctscore.crm import NotApproved, write_approved             # noqa: E402
 from acctscore.data import load_accounts, read_csv                # noqa: E402
 from acctscore.model_interface import standin_writer              # noqa: E402
@@ -28,7 +28,7 @@ def write_examples():
     """Rebuild examples/ from a throwaway queue: one pending, one approved, one rejected proposal and their audit log."""
     import tempfile
     cfg = load_config()
-    folder = (ROOT / cfg["data"]["folder"]).resolve()
+    folder = (REPO_ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     segments = {r["segment_id"]: r["name"] for r in read_csv(folder / "segments.csv")}
     rubric = load_rubric(ROOT / "rubric" / "rubric.yaml")
@@ -50,7 +50,7 @@ def main():
     if "--write-examples" in sys.argv:
         write_examples()
     cfg = load_config()
-    folder = (ROOT / cfg["data"]["folder"]).resolve()
+    folder = (REPO_ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     segments = {r["segment_id"]: r["name"] for r in read_csv(folder / "segments.csv")}
     rubric = load_rubric(ROOT / "rubric" / "rubric.yaml")

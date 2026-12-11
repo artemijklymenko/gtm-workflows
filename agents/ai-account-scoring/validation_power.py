@@ -10,7 +10,7 @@ Usage: python validation_power.py
 """
 import math
 import random
-from acctscore.config import ROOT, load_config
+from acctscore.config import ROOT, load_config, REPO_ROOT
 from acctscore.data import load_accounts, load_deals, training_deals
 from acctscore.evaluate import auc, labels_for, time_split, tier_for
 from acctscore.rubric import derive_points, segment_rates, tier_cutoffs
@@ -45,7 +45,7 @@ def two_prop_z(a_w, a_n, c_w, c_n):
 
 def main():
     cfg = load_config()
-    folder = (ROOT / cfg["data"]["folder"]).resolve()
+    folder = (REPO_ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     deals = training_deals(load_deals(folder), cfg)
     train, test = time_split(deals, cfg["evaluation"]["cutoff_date"])

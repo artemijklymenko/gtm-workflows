@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from acctscore.config import ROOT, load_config          # noqa: E402
+from acctscore.config import ROOT, load_config, REPO_ROOT          # noqa: E402
 from acctscore.data import load_accounts, read_csv       # noqa: E402
 from acctscore.model_interface import standin_writer     # noqa: E402
 from acctscore.pipeline import make_proposal             # noqa: E402
@@ -27,7 +27,7 @@ def brief_text(brief):
 def run(cfg=None, eval_path=None):
     """Return a list of per-account results and a summary dict."""
     cfg = cfg or load_config()
-    folder = (ROOT / cfg["data"]["folder"]).resolve()
+    folder = (REPO_ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     segments = {r["segment_id"]: r["name"] for r in read_csv(folder / "segments.csv")}
     rubric = load_rubric(ROOT / "rubric" / "rubric.yaml")

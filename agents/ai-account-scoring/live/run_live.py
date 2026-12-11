@@ -5,7 +5,7 @@ Writes live/results/: briefs/<nn>_<account_id>.txt, check_outcomes.csv, calls.cs
 It measures which automatic checks pass or fail, tokens and latency. It does NOT measure whether a brief is good.
 It writes nothing to any CRM, review queue or audit log. See DESIGN.md section 11.
 
-Usage: python ai-account-scoring/live/run_live.py
+Usage: python agents/ai-account-scoring/live/run_live.py
 """
 import argparse
 import csv
@@ -19,7 +19,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from acctscore.config import ROOT, load_config            # noqa: E402
+from acctscore.config import ROOT, load_config, REPO_ROOT            # noqa: E402
 from acctscore.data import load_accounts, read_csv         # noqa: E402
 from acctscore.live_client import AnthropicWriter, RunStopped, make_client, scrub   # noqa: E402
 from acctscore.pipeline import make_proposal               # noqa: E402
@@ -159,12 +159,12 @@ def main(argv=None, env=None, out=print, client_factory=make_client, sleep=None,
     try:
         client = client_factory(key, live_cfg)
     except ImportError:
-        say("The anthropic package is not installed. Run: pip install -r ai-account-scoring/requirements-live.txt")
+        say("The anthropic package is not installed. Run: pip install -r agents/ai-account-scoring/requirements-live.txt")
         return 1
     kw = {"sleep": sleep} if sleep else {}
     writer = AnthropicWriter(client, live_cfg, secret=key, **kw)
 
-    folder = (ROOT / cfg["data"]["folder"]).resolve()
+    folder = (REPO_ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     segments = {r["segment_id"]: r["name"] for r in read_csv(folder / "segments.csv")}
     rubric = load_rubric(ROOT / "rubric" / "rubric.yaml")

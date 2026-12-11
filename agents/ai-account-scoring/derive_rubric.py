@@ -5,7 +5,7 @@ Default uses only deals closed before evaluation.cutoff_date, so the shipped rub
 was tested. --through-latest uses all closed deals (what a real deployment would do after review).
 """
 import sys
-from acctscore.config import load_config, ROOT
+from acctscore.config import load_config, ROOT, REPO_ROOT
 from acctscore.data import load_accounts, load_deals, training_deals
 from acctscore.evaluate import labels_for, time_split
 from acctscore.rubric import build_rubric, save_rubric
@@ -13,7 +13,7 @@ from acctscore.rubric import build_rubric, save_rubric
 
 def main(through_latest=False):
     cfg = load_config()
-    folder = (ROOT / cfg["data"]["folder"]).resolve()
+    folder = (REPO_ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     deals = training_deals(load_deals(folder), cfg)
     if not through_latest:

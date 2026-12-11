@@ -10,7 +10,7 @@ tier visible needs a code change that is not built. Exit code 1 if the bar is no
 import argparse
 import sys
 
-from acctscore.config import ROOT, load_config
+from acctscore.config import ROOT, load_config, REPO_ROOT
 from acctscore.data import load_accounts, load_deals, training_deals
 from acctscore.evaluate import tier_for
 from acctscore.features import account_labels
@@ -25,7 +25,7 @@ def main(argv=None):
     ap.add_argument("--save", action="store_true")
     a = ap.parse_args(argv)
     cfg = load_config()
-    folder = (ROOT / cfg["data"]["folder"]).resolve()
+    folder = (REPO_ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     rubric = load_rubric(a.rubric or ROOT / "rubric" / "rubric.yaml")
     labels = {k: account_labels(a, cfg, rubric["size_in_segment_cuts"]) for k, a in accounts.items()}   # the rubric's own cuts

@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt                                   # noqa: E402
 
-from acctscore.config import ROOT, load_config                    # noqa: E402
+from acctscore.config import ROOT, load_config, REPO_ROOT                    # noqa: E402
 from acctscore.data import load_accounts, load_deals, training_deals  # noqa: E402
 from acctscore.evaluate import (auc, labels_for, paired_auc_difference, permutation_pvalue, run_evaluation,   # noqa: E402
                                 time_split, tier_for, within_segment_aucs)
@@ -109,7 +109,7 @@ def chart_auc(res, path):
 
 def main():
     cfg = load_config()
-    folder = (ROOT / cfg["data"]["folder"]).resolve()
+    folder = (REPO_ROOT / cfg["data"]["folder"]).resolve()
     accounts = load_accounts(folder)
     deals = training_deals(load_deals(folder), cfg)
     cutoff = cfg["evaluation"]["cutoff_date"]

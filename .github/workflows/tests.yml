@@ -82,9 +82,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r ai-account-scoring/requirements.txt
-      - run: python -m pytest ai-account-scoring -q
-      - run: python ai-account-scoring/run_demo.py
+      - run: pip install -r agents/ai-account-scoring/requirements.txt
+      - run: python -m pytest agents/ai-account-scoring -q
+      - run: python agents/ai-account-scoring/run_demo.py
       - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
         run: git diff --exit-code -- . ':(exclude)*.png'
 

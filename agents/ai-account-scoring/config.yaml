@@ -1,7 +1,7 @@
 # Every weight, threshold and limit lives here. Edit this file, not the code.
 
 data:
-  folder: ../data/out            # relative to this folder
+  folder: data/out               # relative to the repo root
   training_cohort: in_window     # per data dictionary: use in_window deals for rates
   training_sources: [inbound, outbound_sdr, partner]   # expansions are not new accounts
 

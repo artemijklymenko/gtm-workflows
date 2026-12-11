@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from acctscore import pipeline                                          # noqa: E402
 from acctscore.checks import run_checks                                  # noqa: E402
-from acctscore.config import load_config                                 # noqa: E402
+from acctscore.config import load_config, REPO_ROOT                                 # noqa: E402
 from acctscore.live_client import AnthropicWriter, AuthStop, CallCapReached, RunStopped, classify, scrub   # noqa: E402
 from acctscore.model_interface import standin_writer                     # noqa: E402
 
@@ -324,21 +324,21 @@ def test_scrub_removes_the_key_and_key_shaped_text():
 # ---- the workflow file ---------------------------------------------------------------------------
 
 def workflow():
-    return yaml.safe_load((ROOT.parent / ".github" / "workflows" / "ai-live-run.yml").read_text())
+    return yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "ai-live-run.yml").read_text())
 
 
 def test_workflow_triggers_permissions_and_concurrency():
     w = workflow()
     on = w.get("on", w.get(True))
     assert on["push"]["branches"] == ["integration"]
-    assert on["push"]["paths"] == ["ai-account-scoring/live/run_request.yaml"]
+    assert on["push"]["paths"] == ["agents/ai-account-scoring/live/run_request.yaml"]
     assert "workflow_dispatch" in on
     assert w["permissions"] == {"contents": "write"}
     assert w["concurrency"]["group"] and w["concurrency"]["cancel-in-progress"] is False
 
 
 def test_workflow_uses_the_secret_only_as_an_environment_variable():
-    text = (ROOT.parent / ".github" / "workflows" / "ai-live-run.yml").read_text()
+    text = (REPO_ROOT / ".github" / "workflows" / "ai-live-run.yml").read_text()
     assert text.count("secrets.ANTHROPIC_API_KEY") == 1
     assert "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}" in text
     assert "[skip ci]" in text and "requirements-live.txt" in text
