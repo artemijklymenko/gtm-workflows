@@ -1,0 +1,12 @@
+name: knowledge-assistant
+title: Knowledge assistant
+group: agents
+theme: Customers and partners
+ai_step: true
+question: "Can staff get product answers that show their source, and can sales hear each week what shipped and who it matters to?"
+summary: "Answers product questions only from the current documents with a source for every sentence, logs what the documents cannot answer, and drafts a weekly sales note for an editor to approve."
+headline_result: "HEADLINE_PLACEHOLDER"
+teams: [Customer Success, Sales, Revenue Operations, Product]
+systems: [Documentation library, CRM, Chat, Email]
+run: python agents/knowledge-assistant/run.py
+test: python -m pytest agents/knowledge-assistant -q
