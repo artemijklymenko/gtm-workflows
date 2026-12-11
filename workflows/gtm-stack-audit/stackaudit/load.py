@@ -131,7 +131,11 @@ def _load_contracts(d, inputs_dir, cfg):
             if price <= 0:
                 raise ValueError("unit_price_eur must be above zero")
             per_seat = r["price_model"] == "per_seat_month"
-            seats = _int(r["seats_bought"], "seats_bought", lo=1, blank_ok=not per_seat)
+            lim = cfg["limits"]
+            top = lim["max_seat_price_eur_month"] if per_seat else lim["max_flat_fee_eur_year"]
+            if price > top:
+                raise ValueError(f"unit_price_eur {price} is above the limit of {top} for a {'per-seat' if per_seat else 'flat-fee'} contract")
+            seats = _int(r["seats_bought"], "seats_bought", lo=1, hi=lim["max_seats"], blank_ok=not per_seat)
             if per_seat and seats is None:
                 raise ValueError("a per-seat contract needs seats_bought")
             term = _int(r["term_months"], "term_months", lo=1)
@@ -144,7 +148,7 @@ def _load_contracts(d, inputs_dir, cfg):
             floor = _int(r["seat_floor_pct"], "seat_floor_pct", lo=0, hi=100, blank_ok=True)
             d.contracts[tid] = {"contract_id": r["contract_id"], "tool_id": tid, "seats_bought": seats, "price_model": r["price_model"], "unit_price": price,
                                 "billing": r["billing_frequency"], "term_months": term, "start": start, "renewal": ren,
-                                "notice_days": _int(r["notice_days"], "notice_days", lo=0), "auto_renew": _bool(r["auto_renew"], "auto_renew"),
+                                "notice_days": _int(r["notice_days"], "notice_days", lo=0, hi=cfg["limits"]["max_notice_days"]), "auto_renew": _bool(r["auto_renew"], "auto_renew"),
                                 "uplift_pct": uplift, "floor_pct": floor}
         except ValueError as e:
             d.q("contracts.csv", r, str(e))
@@ -191,6 +195,7 @@ def _load_usage(d, inputs_dir, cfg):
             slot[m] = (logins, ka)
         except ValueError as e:
             d.q("usage_monthly.csv", r, str(e))
+    usage_seen = {k: set(v) for k, v in d.usage.items()}
     # a seat-month with no row counts as zero actions
     for s in d.seats:
         slot = d.usage.setdefault((s["tool_id"], s["user_id"]), {})
@@ -198,6 +203,11 @@ def _load_usage(d, inputs_dir, cfg):
             if m >= s["assigned"].replace(day=1) and m not in slot:
                 d.missing_usage_months += 1
                 slot[m] = (0, 0)
+    for m in months_of_window(cfg)[-cfg["usage"]["active_months"]:]:
+        due = [s for s in d.seats if s["assigned"].replace(day=1) <= m]
+        gone = sum(1 for s in due if m not in usage_seen.get((s["tool_id"], s["user_id"]), set()))
+        if due and gone / len(due) > cfg["usage"]["max_missing_share"]:
+            raise AuditError(f"usage_monthly.csv has no row for {gone} of {len(due)} seats in {m:%Y-%m}: the export looks cut off, and every seat would look unused")
     if d.missing_usage_months:
         n = d.missing_usage_months
         d.warnings.append(f"{n} seat-month{'s' if n != 1 else ''} had no usage row and {'were' if n != 1 else 'was'} counted as zero actions")

@@ -10,11 +10,18 @@ usage:
   active_min_actions: 1         # a key action, not a login
   underused_below: 5            # key actions in the active window; below this an active seat is under-used
   quiet_lookback_months: 4      # a seat with no key action in the active window but one inside this many months is "quiet": kept and listed, never cut (covers a quarterly user)
+  max_missing_share: 0.25       # stop if more than this share of the seats due a row in a month of the active window have none (a late or cut-off export)
   grace_days: 30                # a seat assigned this recently is not called unused
   trend_months: 3               # trend: average monthly active users, last 3 months against first 3
   trend_flat_pct: 10            # inside plus or minus this many percent the trend is "flat"
   # in the generated inputs, the user ids that hold seats as people, and the ones that are accounts
   protected_seat_types: [admin, integration]
+
+limits:                         # sanity bounds: a contract row outside them is quarantined as a probable typing or export error
+  max_seat_price_eur_month: 2000
+  max_flat_fee_eur_year: 1000000
+  max_seats: 5000
+  max_notice_days: 365
 
 seats:
   headroom_pct: 10              # ASSUMPTION: spare seats kept above what is needed, rounded up

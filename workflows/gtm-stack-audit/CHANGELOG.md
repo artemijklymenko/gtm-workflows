@@ -16,3 +16,4 @@
 - 2026-12-11 README, doc tests, build metadata with the headline result, and dated amendments to the design page.
 - 2026-12-11 Review: removed the list of real vendor names from the doc tests
 - 2026-12-11 Review: seats idle for two months but used within four are called quiet and are no longer cut. Numbers, memo, validation and README regenerated
+- 2026-12-11 Review: a usage export cut off before the last month stops the run, and absurd contract prices, seat counts and notice periods are quarantined

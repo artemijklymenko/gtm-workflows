@@ -92,9 +92,10 @@ The run rebuilds the inputs, the answer key, `out/` and `reports/` from one seed
 |---|---|---|---|
 | Any input file | File missing, empty, or a column absent | The run stops with one line, for example "Input file missing: contracts.csv" | Whether the export ran and kept its header |
 | A row in seats, usage, contracts, tools, users or capabilities | A value fails its check (duplicate, unknown user, negative count, bad date, renewal not start plus term, stale renewal) | The row goes to `out/quarantine.csv` with a reason. The memo counts them | The reason column, then the source system |
+| A contract | A price, seat count or notice period far outside a sane range | The row is quarantined with the limit it broke |
 | A contract | No valid contract for a tool | The tool is not costed and a warning names it. If no contract is valid the run stops | `out/quarantine.csv` for that tool |
 | Capability matrix | Levels outside 1 and 2, or usage shares not adding to 1 | The tool is left out of overlap and a warning names it | The usage export behind the shares |
-| Usage | A seat-month has no row | Counted as zero actions and a warning gives the count | Whether the export dropped months |
+| Usage | A seat-month has no row | Counted as zero actions and a warning gives the count. If more than a quarter of the seats have no row in a month of the last two, the run stops, because every seat would look unused | Whether the export was cut off before the last month |
 | Seats against contracts | More seats assigned than bought | Reported as a true-up risk | The contract and the assignment list |
 | Memo and README | Numbers drift from the files | The doc tests fail | Re-run, then update the README |
 

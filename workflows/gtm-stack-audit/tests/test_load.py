@@ -149,3 +149,33 @@ def test_leaver_without_date_is_quarantined(inputs_copy, cfg):
 def test_missing_config_file_is_a_clear_message(tmp_path):
     with pytest.raises(AuditError, match="Config file not found"):
         load_config(tmp_path / "nope.yaml")
+
+
+def test_a_usage_export_cut_off_before_the_last_month_stops_the_run(inputs_copy, cfg):
+    p = inputs_copy / "usage_monthly.csv"
+    p.write_text("".join(l for l in p.read_text(encoding="utf-8").splitlines(True) if not l.startswith("2026-11")), encoding="utf-8")
+    with pytest.raises(AuditError, match="export looks cut off"):
+        load_all(inputs_copy, cfg)
+
+
+def test_a_small_gap_in_the_last_month_is_only_a_warning(inputs_copy, cfg):
+    p = inputs_copy / "usage_monthly.csv"
+    lines = p.read_text(encoding="utf-8").splitlines(True)
+    drop = [i for i, l in enumerate(lines) if l.startswith("2026-11")][:5]
+    p.write_text("".join(l for i, l in enumerate(lines) if i not in drop), encoding="utf-8")
+    d = load_all(inputs_copy, cfg)
+    assert any("no usage row" in w for w in d.warnings)
+
+
+def test_an_absurd_price_is_quarantined(inputs_copy, cfg):
+    edit(inputs_copy / "contracts.csv", ",per_seat_month,75.00,", ",per_seat_month,75000000.00,")
+    d = load_all(inputs_copy, cfg)
+    assert any("above the limit" in q[2] for q in d.quarantine) and "T01" not in d.contracts
+
+
+def test_an_absurd_flat_fee_and_notice_period_are_quarantined(inputs_copy, cfg):
+    edit(inputs_copy / "contracts.csv", ",flat_year,24000.00,", ",flat_year,24000000.00,")
+    edit(inputs_copy / "contracts.csv", ",90,true,5,", ",9000,true,5,")
+    d = load_all(inputs_copy, cfg)
+    reasons = [q[2] for q in d.quarantine]
+    assert any("above the limit" in r for r in reasons) and any("notice_days out of range" in r for r in reasons)
