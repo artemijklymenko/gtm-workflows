@@ -1,0 +1,13 @@
+name: buying-signal-routing
+title: Buying signal routing
+group: workflows
+theme: Leads and pipeline
+question: "Which buying signals deserve a rep's time, and who gets the alert?"
+summary: "Filters, scores and routes buying signals to the right rep, and backtests each rule against what was planted in the data."
+headline_result: "Suppression removed 5,368 of 7,469 alerts (71.9%), and the score threshold added nothing measurable."
+teams: [Sales development, Marketing]
+systems: [CRM, Web and intent signals]
+run: python workflows/buying-signal-routing/run.py
+test: python -m pytest workflows/buying-signal-routing -q
+ci:
+  timeout_minutes: 15
