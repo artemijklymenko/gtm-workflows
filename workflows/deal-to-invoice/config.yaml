@@ -2,9 +2,9 @@
 # Money rules are in the code (Decimal, half-up, cents). Presentation choices (chart sizes, colours) are in the code.
 
 data_dir: data/out              # relative to the repo root
-inputs_dir: deal-to-invoice/inputs
-answer_dir: deal-to-invoice/answer
-reports_dir: deal-to-invoice/reports
+inputs_dir: workflows/deal-to-invoice/inputs
+answer_dir: workflows/deal-to-invoice/answer
+reports_dir: workflows/deal-to-invoice/reports
 seed: 20261201                  # default seed of the pipeline simulation (fix delays, faults)
 report_seeds: 20                # seeds 1..N used for pooled numbers in the reports
 

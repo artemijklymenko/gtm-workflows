@@ -13,7 +13,7 @@ def validation_md(cfg, g, r):
         "The generator and the checks were written together, so this is a check of the code against its own test data. It is not blind and not independent, "
         "and it says nothing about how often these problems occur in real systems. The injection rates are in `config.yaml` and were chosen to give enough cases to count.", "",
         "The answer files are `answer/injected_problems.csv` and `answer/finance_errors.csv`. Only this validation reads them. "
-        "Tests prove that the pipeline does not (`tests/test_simulate.py`). This file is rewritten by `python deal-to-invoice/run.py`.", "",
+        "Tests prove that the pipeline does not (`tests/test_simulate.py`). This file is rewritten by `python workflows/deal-to-invoice/run.py`.", "",
         "## 1. Readiness gate against the injected gaps", "",
         f"Counted per deal and reason, on the {g['deals']} deals that have an accepted quote (the {g['no_quote_deals']} deals without one are not part of this table: "
         f"{g['no_quote_flagged']} of {g['no_quote_deals']} fail with `no_accepted_quote`, which follows directly from the quote status, so that count is a tautology). A failure is expected when a gap was injected that the gate is built to see ({g['injected']}), "

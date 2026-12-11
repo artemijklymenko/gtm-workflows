@@ -11,8 +11,8 @@ In the design, sales ops gets a list of what to fix before a deal can be billed,
 - Synthetic data on an invented company. Nothing here is a real-world result, and nothing claims time saved.
 - The faults and gaps were injected by the same build that detects them, so catching them shows the code agrees with its own test data, not that it would catch real problems.
 - The finance system is a small stand-in file with a fault injector, not a model of any real product. No CRM is connected and nothing touches the network. Tax is simplified: one placeholder VAT rate per country. This is not tax advice and not a compliant invoicing system.
-- Draft for review. The open decisions below are not confirmed by the owner. How the checks were built, and what they cannot show, is in [`VALIDATION.md`](VALIDATION.md) and in the top-level README section [What this is and is not](../README.md#what-this-is-and-is-not).
-- Terms are explained in the [glossary](../docs/GLOSSARY.md).
+- Draft for review. The open decisions below are not confirmed by the owner. How the checks were built, and what they cannot show, is in [`VALIDATION.md`](VALIDATION.md) and in the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not).
+- Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
 
@@ -128,7 +128,7 @@ The one step to cut first, if scope has to shrink: calendar proration of the fir
 
 ## How it is tested
 
-- `python -m pytest deal-to-invoice -q`.
+- `python -m pytest workflows/deal-to-invoice -q`.
 - Gate: hand-made records for each reason, boundaries at the tolerance, blanks never guessed.
 - Builder: hand-computed schedules (quarterly with a 17 of 90 day stub, monthly remainder, two-year terms, quote-level discount, credit line) and 144 generated cases against a second, separately written calculation in `tests/oracle.py` (the oracle: exact fractions, day-by-day counting, no shared code), plus all 35 shared deals.
 - Crash safety (`tests/test_crash.py`): the sender is killed before the create call, after it and before the local write, and after the write, then restarted from the queue on disk, against a finance stand-in that honors keys and one that ignores them; the same day is replayed twice against finance state that survived, with the queue kept and with the queue lost.
@@ -159,9 +159,9 @@ The one step to cut first, if scope has to shrink: calendar proration of the fir
 ## Run it
 
 ```
-pip install -r deal-to-invoice/requirements.txt
-python deal-to-invoice/run.py            # inputs, answer files, reports, charts, VALIDATION.md
-python -m pytest deal-to-invoice -q
+pip install -r workflows/deal-to-invoice/requirements.txt
+python workflows/deal-to-invoice/run.py            # inputs, answer files, reports, charts, VALIDATION.md
+python -m pytest workflows/deal-to-invoice -q
 ```
 
 Measured on shared machines: `run.py` took 75 seconds to 2 minutes 16 seconds, and the tests took 2 minutes 55 seconds to 4.5 minutes. The CI job has a 20 minute limit.

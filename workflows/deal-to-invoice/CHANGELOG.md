@@ -61,7 +61,7 @@ Wrote `DESIGN.md` first and committed it alone, before any code: workflow diagra
 - Added `d2ilib/analysis.py`, `d2ilib/reports.py`, `d2ilib/charts.py`, `run.py`, `reports/`.
 - Wording fix: the lag report first said the lag of deals ready at close is bounded by the 15-minute tick. The longest was 2565 minutes, a deal that closed during the outage. The text now says so.
 - Wording fix: the detection report labelled 183 failed reconciliation read attempts as runs. They are retries at each tick.
-- Run time of `python deal-to-invoice/run.py`: about 40 seconds.
+- Run time of `python workflows/deal-to-invoice/run.py`: about 40 seconds.
 
 ## 14. Documents
 - Added `README.md`, this change log, dated amendments to `DESIGN.md` (monitor definitions, reconciliation reads through the API, corrections and scenarios), and `tests/test_docs.py`.

@@ -2,7 +2,7 @@
 
 All data is synthetic. Every gap, edit and finance-side error below was injected by the same build that detects it. The generator and the checks were written together, so this is a check of the code against its own test data. It is not blind and not independent, and it says nothing about how often these problems occur in real systems. The injection rates are in `config.yaml` and were chosen to give enough cases to count.
 
-The answer files are `answer/injected_problems.csv` and `answer/finance_errors.csv`. Only this validation reads them. Tests prove that the pipeline does not (`tests/test_simulate.py`). This file is rewritten by `python deal-to-invoice/run.py`.
+The answer files are `answer/injected_problems.csv` and `answer/finance_errors.csv`. Only this validation reads them. Tests prove that the pipeline does not (`tests/test_simulate.py`). This file is rewritten by `python workflows/deal-to-invoice/run.py`.
 
 ## 1. Readiness gate against the injected gaps
 

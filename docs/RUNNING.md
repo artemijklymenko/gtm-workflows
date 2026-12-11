@@ -55,8 +55,8 @@ python agents/ai-account-scoring/run_demo.py
 python agents/ai-account-scoring/check_promotion.py   # exits with code 1 on purpose, see the note below
 
 # deal to invoice (the tests take about 3 to 4.5 minutes, run.py about 75 s to 2 minutes)
-python -m pytest deal-to-invoice -q
-python deal-to-invoice/run.py
+python -m pytest workflows/deal-to-invoice -q
+python workflows/deal-to-invoice/run.py
 
 # buying signal routing (the tests take about 100 to 205 s, run.py about 38 to 58 s)
 python -m pytest buying-signal-routing -q
@@ -89,7 +89,7 @@ Behaviours were planted in the data on purpose and are listed in `data/PLANTED_P
 
 - For the reasoning behind a build, read its `DESIGN.md`. For what went wrong, read the "What breaks" section and the `CHANGELOG.md`.
 - For a negative result written up in full, read `agents/ai-account-scoring/VALIDATION.md`.
-- For a build tested by breaking its own integration on purpose, read `deal-to-invoice/README.md`. For a backtest that recovers what was planted and little else, read `buying-signal-routing/README.md`.
+- For a build tested by breaking its own integration on purpose, read `workflows/deal-to-invoice/README.md`. For a backtest that recovers what was planted and little else, read `buying-signal-routing/README.md`.
 - For the data and what was hidden in it, read `data/README.md` and `data/PLANTED_PATTERNS.md`.
 
 ### What the repo does not show

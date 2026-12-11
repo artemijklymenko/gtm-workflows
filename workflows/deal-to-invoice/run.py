@@ -1,4 +1,4 @@
-"""One command: python deal-to-invoice/run.py
+"""One command: python workflows/deal-to-invoice/run.py
 Regenerates the inputs and answer files, runs the simulations, and rewrites reports/, charts and VALIDATION.md."""
 import sys
 import tempfile

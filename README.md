@@ -12,7 +12,7 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 
 ## Start here
 
-1. [deal-to-invoice](deal-to-invoice/): what happens when the link between a closed deal and finance breaks.
+1. [deal-to-invoice](workflows/deal-to-invoice/): what happens when the link between a closed deal and finance breaks.
 2. [quote-approval-routing](quote-approval-routing/): who must approve a quote, and why.
 3. [buying-signal-routing](buying-signal-routing/): which signals deserve a rep's time.
 
@@ -25,7 +25,7 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 | [customer-health-and-solution-priority](workflows/customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions get built? | Red flagged all 15 churns or downgrades a month ahead, on an easy test. A simpler usage-and-trend score matched it at one month, did better at two and caught fewer at three (6 against 9 of 13). |
 | [segment-coverage](workflows/segment-coverage/) | Which segments earn their rep coverage, and who should cover what? | The model recommends no rep move and no segment cut. One segment is just under the evidence bar. |
 | [ai-account-scoring](agents/ai-account-scoring/) | Can rules and a model write a checked pre-meeting brief? | The fit score did not meet its bar, so it is computed and logged but shown to nobody. The later-deal test was inconclusive, with the best estimate unfavourable. |
-| [deal-to-invoice](deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had a quote in the data and 13 passed the readiness gate. Duplicate protection depends on finance honoring keys, and a wrong invoice builder still passes reconciliation. |
+| [deal-to-invoice](workflows/deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had a quote in the data and 13 passed the readiness gate. Duplicate protection depends on finance honoring keys, and a wrong invoice builder still passes reconciliation. |
 | [buying-signal-routing](buying-signal-routing/) | Which buying signals deserve a rep's time, and who gets the alert? | Suppression removes most of the volume. The score threshold adds nothing measurable, on data built so that only signal type matters. |
 
 Terms are explained in [GLOSSARY.md](docs/GLOSSARY.md).

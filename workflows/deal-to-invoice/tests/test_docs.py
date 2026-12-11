@@ -38,7 +38,7 @@ def test_readme_has_the_required_parts():
     assert "Limits in short" not in readme
     assert readme.index("## What this does for a revenue team") < readme.index("## Limits") < readme.index("```mermaid") < readme.index("## What it found") < readme.index("## How the parts work")
     assert "injected by the same build that detects them" in first30
-    assert "[glossary](../docs/GLOSSARY.md)" in readme.split("```mermaid")[0]
+    assert "[glossary](../../docs/GLOSSARY.md)" in readme.split("```mermaid")[0]
     assert "same-day alert" not in readme and "cannot make a second invoice" not in readme
     assert "honoring the keys" in readme.split("## What it found")[1].split("## How the parts work")[0]
     assert "reports/RUNBOOK.md" in "\n".join(readme.split("\n")[:12]) and "FINDINGS.md" in readme
