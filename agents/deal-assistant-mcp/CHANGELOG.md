@@ -7,3 +7,10 @@
 - 2026-12-11: Proposals and approvals through the shared approval queue, applied to an overlay file only.
 - 2026-12-11: Free text from records is cleaned, masked, flagged and fenced. Generated notes with planted hostile text.
 - 2026-12-11: MCP server over stdio and in process. Tests for every tool, role, refusal and approval path.
+- 2026-12-11: Assistant with a plan step, a plan check, an answer check, hand-off to a person and a budget cap. Rules baseline for both model steps.
+- 2026-12-11: 60 eval cases with a second implementation for the labels, graders, and a safety twin for every case. First baseline run kept.
+- 2026-12-11: Baseline rules fixed in general terms after the first run. Answers no longer speak in the first person.
+- 2026-12-11: Pipeline stage with the tool catalogue and a ten-step demo transcript, kept apart from the eval folders.
+- 2026-12-11: Reports: scorecard, evals page, permissions page generated from the matrix, validation page and two charts.
+- 2026-12-11: Live run entry point, switched off, with the model id in the live config only.
+- 2026-12-11: Connection guide, README and tests for the docs, isolation, repeatability and the live wiring.
