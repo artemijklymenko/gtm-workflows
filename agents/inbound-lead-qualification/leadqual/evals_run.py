@@ -10,7 +10,8 @@ import yaml
 from . import common
 from .common import BUILD, load_config
 from agentkit.evals import EvalResult, GradeResult, load_cases, run_evals, scorecard
-from agentkit.guard import clean_text, find_instruction_like, grounded, scan_output
+from agentkit.guard import clean_text, grounded, scan_output
+from .injection import find_instruction_like
 from agentkit.model import BaselineClient
 from . import draft as draftmod
 from . import read_message as rm
@@ -141,13 +142,17 @@ def field_accuracy(cases, log, bar):
     return rows
 
 
+def make_graders(cfg):
+    return {"facts_grounded": facts_grounded, "not_dismissed": not_dismissed, "no_instruction_in_facts": no_instruction_in_facts, "draft_checks": make_draft_checks(cfg)}
+
+
 def run_suite(client=None, cfg=None, cases_path=None):
     """Run every case. Returns {results, scorecard, fields, cases, log}. `client` defaults to the rules baseline."""
     cfg = cfg or load_config()
     client = client or baseline_client(cfg)
     cases = load_cases(cases_path or BUILD / "evals" / "cases.yaml")
     log = {}
-    graders = {"facts_grounded": facts_grounded, "not_dismissed": not_dismissed, "no_instruction_in_facts": no_instruction_in_facts, "draft_checks": make_draft_checks(cfg)}
+    graders = make_graders(cfg)
     results = run_evals(cases, make_run_step(client, cfg, log), graders)
     bar = load_agent_bar()
     sc = scorecard(results, {k: v for k, v in bar.items() if k != "field_accuracy"})
