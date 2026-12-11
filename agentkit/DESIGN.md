@@ -69,6 +69,9 @@ Choices made without anyone to ask (the brief left them open):
 - `scorecard` takes the pass bar as an argument and stores it in the result, so the bar is fixed before the run. A step with no cases fails its bar.
 - `live_entry(client)` returns `{"scorecard": <scorecard dict>, "notes": <text>}`. `run_live` writes the files. It also writes `scorecard.json` next to `scorecard.md`, so a build can show a recorded live scorecard next to the baseline.
 - The entry module named in `live_config.yaml` is imported with the build folder first on `sys.path`.
+- `execute` also refuses when the audit chain does not verify, and when the audit log already shows the proposal as executed.
+- The manifest also rejects a low risk tier that has a write tool, a purpose of more than one sentence, and a path listed as both read and never read.
+- `guard.scan_output` runs the instruction-phrase check over every string in a model answer. Builds block on any hit.
 - `paths.repo_root()` walks up to `data/out/accounts.csv`, as the conventions ask.
 
 ## What working means (acceptance checks)

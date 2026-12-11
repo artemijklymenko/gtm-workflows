@@ -13,3 +13,4 @@
 - 2026-12-11: Tests grouped by behaviour, with helpers for fresh folders.
 - 2026-12-11: Requirements, build metadata and README.
 - 2026-12-11: Doc and hygiene tests.
+- 2026-12-11: Design page lists the extra rules added while building.
