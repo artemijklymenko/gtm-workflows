@@ -1,0 +1,12 @@
+name: outbound-org-maps
+title: Outbound org maps
+group: agents
+theme: Leads and pipeline
+ai_step: true
+question: "Who is on the buying committee at each target account, who is missing, and who should be contacted first?"
+summary: "Maps the buying committee of each target account from a messy contact list, lists the gaps, plans the first three contacts with reasons and drafts openers that wait for approval."
+headline_result: "PLACEHOLDER"
+teams: [Sales Development, Sales, Revenue Operations]
+systems: [CRM, Contact directory, Signal feed]
+run: python agents/outbound-org-maps/run.py
+test: python -m pytest agents/outbound-org-maps -q
