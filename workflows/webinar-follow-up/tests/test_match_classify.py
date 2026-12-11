@@ -183,3 +183,13 @@ def test_customer_status_uses_contract_dates_not_the_current_flag(crm):
     assert crm.customer_at(c["account_id"], c["contract_start_date"] + "T12:00:00") is not None
     assert crm.customer_at(c["account_id"], c["churn_or_downgrade_date"] + "T12:00:00") is None
     assert crm.customer_at(c["account_id"], "2000-01-01T00:00:00") is None
+
+
+def test_a_close_runner_up_blocks_an_automatic_name_match(matcher, cfg):
+    gap = cfg["matching"]["min_gap"]
+    kind, acc, *_ = matcher._decide_by_name([(0.95, "A1"), (0.95 - gap + 0.01, "A2")])
+    assert kind == "queue" and acc is None
+    kind, acc, *_ = matcher._decide_by_name([(0.95, "A1"), (0.95 - gap - 0.01, "A2")])
+    assert kind == "attach" and acc == "A1"
+    kind, *_ = matcher._decide_by_name([(cfg["matching"]["auto_threshold"] - 0.01, "A1")])
+    assert kind == "queue"

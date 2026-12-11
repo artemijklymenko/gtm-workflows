@@ -14,6 +14,30 @@ from webinarflow.pipeline import run_all, timing_rows, write_crm
 INPUTS = BUILD_DIR / "inputs"
 
 
+def test_suppression_holds_in_the_full_run_for_every_planted_contact(result, isolated_inputs):
+    """End to end: no do-not-contact person has any task, note or nurture item, and no person at an account with an open escalation has a sales task."""
+    lists = result["ctx"].lists
+    store = result["store"]
+    live = [t for obj in ("task", "note") for t in store.data[obj].values() if t["status"] == "open"]
+    recs = {rec["person_key"]: rec for b in result["webinars"].values() for rec in b["recs"]}
+    dnc_people = {k for k, rec in recs.items() if any(e in lists["dnc_emails"] or e.split("@")[1] in lists["dnc_domains"] for e in rec["reg"]["emails"])}
+    assert len(dnc_people) >= 10
+    assert not [t["person_key"] for t in live if t["person_key"] in dnc_people]
+    assert all(recs[k]["follow_up"] == "suppressed_do_not_contact" for k in dnc_people)
+    escalated = {k for k, rec in recs.items() if rec["suppression"] == "open_escalation"}
+    assert len(escalated) >= 10
+    assert not [t for t in live if t["person_key"] in escalated and t["team"] in ("AE", "SDR", "MKT")]
+
+
+def test_no_person_has_two_open_tasks_for_one_team_after_the_late_file_and_the_rerun(result):
+    seen = set()
+    for t in result["store"].data["task"].values():
+        k = (t["person_key"], t["team"], t["status"])
+        if t["status"] == "open":
+            assert k not in seen, k
+            seen.add(k)
+
+
 def test_the_third_run_with_the_same_files_changes_nothing(result):
     for r in result["run_log"]:
         if r["run"] == "3_rerun":
