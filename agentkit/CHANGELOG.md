@@ -4,3 +4,4 @@
 - 2026-12-11: Schema validator, clock and repo root helper.
 - 2026-12-11: Model contract with baseline, replay and live back ends.
 - 2026-12-11: Guard functions.
+- 2026-12-11: Hash-chained audit log.
