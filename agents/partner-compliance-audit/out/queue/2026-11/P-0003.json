@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "4d9ab44fa9870ce225dbe6f08572e415a7eee81faedbcf7f8f819649a934d78f",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Ahorro asegurado: las horas extra bajar\u00e1n un 25% en tres meses."
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "4d9ab44fa9870ce225dbe6f08572e415a7eee81faedbcf7f8f819649a934d78f",
+  "id": "P-0003",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-27bc87f514",
+    "page": "home",
+    "partner": "P-041",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-041 home",
+  "result": {
+    "finding": "F-27bc87f514",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-27bc87f514"
+}

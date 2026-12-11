@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "5925b7970d78db3af1585d4ba37d83d72aec0ba2a5a912fdbe2d1dfa3d814ef1",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Reference project: Hollin Field Services, shift planning for field teams."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "5925b7970d78db3af1585d4ba37d83d72aec0ba2a5a912fdbe2d1dfa3d814ef1",
+  "id": "P-0002",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-08c561d014",
+    "page": "customers",
+    "partner": "P-001",
+    "rule": "C07",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C07 found on P-001 customers",
+  "result": {
+    "finding": "F-08c561d014",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-08c561d014"
+}

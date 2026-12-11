@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "2c9d2c60e90917b906b5bd7a6fc0c98ba1b56a6c8ff1be11df3d7d2081202a1e",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "The consultancy guarantees a 30% reduction in scheduling costs within the first year."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "2c9d2c60e90917b906b5bd7a6fc0c98ba1b56a6c8ff1be11df3d7d2081202a1e",
+  "id": "P-0017",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-98ba306eab"
+    ],
+    "month": "2026-08",
+    "partner": "P-053",
+    "text": "# Content review notice: P-053\n\nReview month: 2026-08\nPartner: Partner P-053, payroll bureau, Portugal\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: home\nWording found: \"The consultancy guarantees a 30% reduction in scheduling costs within the first year.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-053",
+  "result": {
+    "file": "P-053.md",
+    "sent_to": "partner:P-053"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-053"
+}

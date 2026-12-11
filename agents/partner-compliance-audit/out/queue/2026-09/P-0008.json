@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "1c2363c5808a93479ff35d1becab11ef618c6dd800555736bd4ae58abe8e4fd7",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "El seguimiento GPS de veh\u00edculos forma parte del nivel Business."
+  ],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-30T09:00:00",
+  "fingerprint": "1c2363c5808a93479ff35d1becab11ef618c6dd800555736bd4ae58abe8e4fd7",
+  "id": "P-0008",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-c862d08f08",
+    "page": "services",
+    "partner": "P-004",
+    "rule": "C06",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C06 found on P-004 services",
+  "result": {
+    "finding": "F-c862d08f08",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-c862d08f08"
+}

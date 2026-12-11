@@ -1,0 +1,29 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Il livello Platform Premium \u00e8 adatto a grandi team di pianificazione."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "ffc8b50253bce07b8ebd5eaa3afc5b7327369f5a5599f0b9ea1ea9543faf7003",
+  "id": "P-0001",
+  "note": "reviewer read the name as a typo and took no action",
+  "payload": {
+    "finding": "F-0f5bf44004",
+    "page": "pricing",
+    "partner": "P-007",
+    "rule": "C04",
+    "severity": "low"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C04 found on P-007 pricing",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "finding:F-0f5bf44004"
+}

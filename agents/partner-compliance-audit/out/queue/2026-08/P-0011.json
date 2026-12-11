@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "7228d75e37263b4ba174b4ee1cfd21fadea3c9384d79413c278f2871bf95e9f8",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Screenshot of the planning board, version 3.2."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "7228d75e37263b4ba174b4ee1cfd21fadea3c9384d79413c278f2871bf95e9f8",
+  "id": "P-0011",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-74cba5d3ab"
+    ],
+    "month": "2026-08",
+    "partner": "P-014",
+    "text": "# Content review notice: P-014\n\nReview month: 2026-08\nPartner: Partner P-014, training provider, Netherlands\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Outdated screenshots and retired features (rule C08, severity low)\n\nPage: customers\nWording found: \"Screenshot of the planning board, version 3.2.\"\n\nRule: Pages must not show screenshots from a product version older than the minimum or describe a retired feature as current.\n\nWhy the rule exists: An old screenshot sets expectations the current product does not meet.\n\nRequested change: Replace the screenshot or remove the description of the retired feature.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-014",
+  "result": {
+    "file": "P-014.md",
+    "sent_to": "partner:P-014"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-014"
+}

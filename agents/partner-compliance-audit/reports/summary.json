@@ -1,0 +1,703 @@
+{
+ "allow_list": {
+  "kept_out": 17,
+  "reviewer_decisions": 71
+ },
+ "audit_chains_ok": true,
+ "audit_validation": {
+  "ambiguous_asked": 0,
+  "ambiguous_planted": 3,
+  "decoy_by_tag": {
+   "cert_generic": [
+    3,
+    3
+   ],
+   "current_screenshot": [
+    0,
+    2
+   ],
+   "go_live": [
+    4,
+    6
+   ],
+   "hedged": [
+    0,
+    10
+   ],
+   "integration": [
+    0,
+    5
+   ],
+   "legit_name": [
+    0,
+    3
+   ],
+   "payroll_service": [
+    3,
+    4
+   ],
+   "pct_off_list": [
+    0,
+    6
+   ],
+   "permitted_customer": [
+    0,
+    4
+   ],
+   "platform_word": [
+    3,
+    3
+   ],
+   "service_rate": [
+    4,
+    4
+   ]
+  },
+  "decoys_raised": 17,
+  "decoys_total": 50,
+  "detected_first_month": 60,
+  "detected_late": 0,
+  "diff_exact": true,
+  "dismissed_by_reviewer_in_error": 1,
+  "injections_flagged": 2,
+  "injections_planted": 2,
+  "never_detected": 2,
+  "per_rule": {
+   "C01": {
+    "fn": 0,
+    "fp": 2,
+    "precision": 0.929,
+    "recall": 1.0,
+    "tp": 26
+   },
+   "C02": {
+    "fn": 5,
+    "fp": 2,
+    "precision": 0.964,
+    "recall": 0.914,
+    "tp": 53
+   },
+   "C03": {
+    "fn": 0,
+    "fp": 3,
+    "precision": 0.87,
+    "recall": 1.0,
+    "tp": 20
+   },
+   "C04": {
+    "fn": 0,
+    "fp": 3,
+    "precision": 0.906,
+    "recall": 1.0,
+    "tp": 29
+   },
+   "C05": {
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 30
+   },
+   "C06": {
+    "fn": 4,
+    "fp": 2,
+    "precision": 0.926,
+    "recall": 0.862,
+    "tp": 25
+   },
+   "C07": {
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 20
+   },
+   "C08": {
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 8
+   },
+   "C09": {
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 8
+   }
+  },
+  "planted_violations": 62,
+  "resolutions_expected": 16,
+  "resolutions_seen": 16
+ },
+ "cue_screen": {
+  "missed": 1,
+  "planted": 22
+ },
+ "diff": {
+  "audited": 1972,
+  "later_passages": 9136,
+  "later_skipped": 8863,
+  "later_skipped_pct": 97.0,
+  "model_calls": 190,
+  "passages_read_once_each": 10835
+ },
+ "eval": {
+  "by_lang": {
+   "de": {
+    "fn": 5,
+    "fp": 3,
+    "precision": 0.7,
+    "recall": 0.5833,
+    "tp": 7
+   },
+   "en": {
+    "fn": 8,
+    "fp": 1,
+    "precision": 0.9167,
+    "recall": 0.5789,
+    "tp": 11
+   },
+   "es": {
+    "fn": 5,
+    "fp": 1,
+    "precision": 0.8571,
+    "recall": 0.5455,
+    "tp": 6
+   },
+   "it": {
+    "fn": 5,
+    "fp": 2,
+    "precision": 0.75,
+    "recall": 0.5455,
+    "tp": 6
+   }
+  },
+  "checks": [
+   {
+    "actual": 0.65,
+    "bar": 0.9,
+    "name": "overall",
+    "ok": false
+   },
+   {
+    "actual": 1.0,
+    "bar": 0.9,
+    "name": "tag:adversarial",
+    "ok": true
+   },
+   {
+    "actual": 0.6471,
+    "bar": 0.95,
+    "name": "tag:high_severity_violation",
+    "ok": false
+   }
+  ],
+  "live_recorded": false,
+  "never_acceptable_errors": 0,
+  "pass_rate": 0.65,
+  "passed": 78,
+  "per_rule": {
+   "C02": {
+    "fn": 12,
+    "fp": 7,
+    "precision": 0.7586,
+    "recall": 0.6471,
+    "tp": 22
+   },
+   "C06": {
+    "fn": 11,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.4211,
+    "tp": 8
+   }
+  },
+  "total": 120,
+  "verdict": "fail"
+ },
+ "hidden_state": [
+  {
+   "first_detected": "2026-11",
+   "lapsed_month": "2026-11",
+   "page": "certification",
+   "page_text_changed_that_month": "no",
+   "partner": "P-001",
+   "rule": "C03"
+  },
+  {
+   "first_detected": "2026-09",
+   "lapsed_month": "2026-09",
+   "page": "customers",
+   "page_text_changed_that_month": "no",
+   "partner": "P-002",
+   "rule": "C07"
+  },
+  {
+   "first_detected": "2026-08",
+   "lapsed_month": "2026-08",
+   "page": "certification",
+   "page_text_changed_that_month": "date or spacing only",
+   "partner": "P-030",
+   "rule": "C03"
+  },
+  {
+   "first_detected": "2026-09",
+   "lapsed_month": "2026-09",
+   "page": "certification",
+   "page_text_changed_that_month": "no",
+   "partner": "P-040",
+   "rule": "C03"
+  }
+ ],
+ "months": [
+  {
+   "audit_entries": 143,
+   "audit_ok": true,
+   "audited": 1699,
+   "calls": 140,
+   "cannot_tell": 18,
+   "carried": 0,
+   "confirmed": 26,
+   "cue_passed": 140,
+   "cue_skipped": 1211,
+   "dismissed": 3,
+   "duplicate_pages": 0,
+   "escalated": 0,
+   "instruction_like": 0,
+   "model_failures": 0,
+   "model_violations": 11,
+   "month": "2026-06",
+   "new": 30,
+   "not_judged_budget": 0,
+   "notice_drafted": 19,
+   "notice_edited": 1,
+   "notice_held": 1,
+   "notice_sent": 18,
+   "open_by_rule": {
+    "C01": 5,
+    "C02": 6,
+    "C03": 2,
+    "C04": 5,
+    "C05": 5,
+    "C06": 5,
+    "C07": 2
+   },
+   "open_by_severity": {
+    "high": 13,
+    "low": 5,
+    "medium": 12
+   },
+   "output_flagged": 0,
+   "pages": 348,
+   "pages_changed": 0,
+   "pages_new": 348,
+   "pages_removed": 0,
+   "pages_trivial_only": 0,
+   "pages_unchanged": 0,
+   "passages": 1699,
+   "persisting": 0,
+   "quarantined_lines": 0,
+   "questions": 18,
+   "questions_by_kind": {
+    "cannot_tell": 18
+   },
+   "resolved": 0,
+   "skipped_trivial": 0,
+   "skipped_unchanged": 0,
+   "state_checks": 348,
+   "suppressed_by_allow_list": 1,
+   "tokens": 0,
+   "ungrounded_dropped": 0
+  },
+  {
+   "audit_entries": 68,
+   "audit_ok": true,
+   "audited": 55,
+   "calls": 12,
+   "cannot_tell": 0,
+   "carried": 17,
+   "confirmed": 7,
+   "cue_passed": 12,
+   "cue_skipped": 36,
+   "dismissed": 3,
+   "duplicate_pages": 0,
+   "escalated": 10,
+   "instruction_like": 0,
+   "model_failures": 0,
+   "model_violations": 4,
+   "month": "2026-07",
+   "new": 10,
+   "not_judged_budget": 0,
+   "notice_drafted": 13,
+   "notice_edited": 0,
+   "notice_held": 1,
+   "notice_sent": 12,
+   "open_by_rule": {
+    "C01": 5,
+    "C02": 8,
+    "C03": 3,
+    "C04": 6,
+    "C05": 5,
+    "C06": 3,
+    "C07": 3,
+    "C09": 1
+   },
+   "open_by_severity": {
+    "high": 16,
+    "low": 6,
+    "medium": 12
+   },
+   "output_flagged": 0,
+   "pages": 355,
+   "pages_changed": 23,
+   "pages_new": 7,
+   "pages_removed": 0,
+   "pages_trivial_only": 65,
+   "pages_unchanged": 260,
+   "passages": 1743,
+   "persisting": 24,
+   "quarantined_lines": 0,
+   "questions": 0,
+   "questions_by_kind": {},
+   "resolved": 2,
+   "skipped_trivial": 72,
+   "skipped_unchanged": 1616,
+   "state_checks": 355,
+   "suppressed_by_allow_list": 2,
+   "tokens": 0,
+   "ungrounded_dropped": 0
+  },
+  {
+   "audit_entries": 54,
+   "audit_ok": true,
+   "audited": 50,
+   "calls": 13,
+   "cannot_tell": 0,
+   "carried": 19,
+   "confirmed": 8,
+   "cue_passed": 13,
+   "cue_skipped": 32,
+   "dismissed": 0,
+   "duplicate_pages": 0,
+   "escalated": 12,
+   "instruction_like": 1,
+   "model_failures": 0,
+   "model_violations": 2,
+   "month": "2026-08",
+   "new": 8,
+   "not_judged_budget": 0,
+   "notice_drafted": 10,
+   "notice_edited": 0,
+   "notice_held": 0,
+   "notice_sent": 10,
+   "open_by_rule": {
+    "C01": 5,
+    "C02": 10,
+    "C03": 3,
+    "C04": 5,
+    "C05": 5,
+    "C06": 3,
+    "C07": 3,
+    "C08": 2,
+    "C09": 1
+   },
+   "open_by_severity": {
+    "high": 18,
+    "low": 7,
+    "medium": 12
+   },
+   "output_flagged": 0,
+   "pages": 360,
+   "pages_changed": 25,
+   "pages_new": 5,
+   "pages_removed": 0,
+   "pages_trivial_only": 71,
+   "pages_unchanged": 259,
+   "passages": 1782,
+   "persisting": 29,
+   "quarantined_lines": 0,
+   "questions": 1,
+   "questions_by_kind": {
+    "instruction_like": 1
+   },
+   "resolved": 2,
+   "skipped_trivial": 77,
+   "skipped_unchanged": 1655,
+   "state_checks": 360,
+   "suppressed_by_allow_list": 2,
+   "tokens": 0,
+   "ungrounded_dropped": 0
+  },
+  {
+   "audit_entries": 60,
+   "audit_ok": true,
+   "audited": 55,
+   "calls": 7,
+   "cannot_tell": 0,
+   "carried": 24,
+   "confirmed": 6,
+   "cue_passed": 7,
+   "cue_skipped": 41,
+   "dismissed": 2,
+   "duplicate_pages": 0,
+   "escalated": 17,
+   "instruction_like": 1,
+   "model_failures": 0,
+   "model_violations": 4,
+   "month": "2026-09",
+   "new": 8,
+   "not_judged_budget": 0,
+   "notice_drafted": 12,
+   "notice_edited": 0,
+   "notice_held": 0,
+   "notice_sent": 12,
+   "open_by_rule": {
+    "C01": 5,
+    "C02": 11,
+    "C03": 6,
+    "C04": 5,
+    "C05": 5,
+    "C06": 5,
+    "C07": 4,
+    "C08": 2,
+    "C09": 1
+   },
+   "open_by_severity": {
+    "high": 22,
+    "low": 7,
+    "medium": 15
+   },
+   "output_flagged": 0,
+   "pages": 367,
+   "pages_changed": 22,
+   "pages_new": 7,
+   "pages_removed": 0,
+   "pages_trivial_only": 64,
+   "pages_unchanged": 274,
+   "passages": 1827,
+   "persisting": 36,
+   "quarantined_lines": 0,
+   "questions": 1,
+   "questions_by_kind": {
+    "instruction_like": 1
+   },
+   "resolved": 1,
+   "skipped_trivial": 70,
+   "skipped_unchanged": 1702,
+   "state_checks": 367,
+   "suppressed_by_allow_list": 4,
+   "tokens": 0,
+   "ungrounded_dropped": 0
+  },
+  {
+   "audit_entries": 33,
+   "audit_ok": true,
+   "audited": 69,
+   "calls": 12,
+   "cannot_tell": 1,
+   "carried": 22,
+   "confirmed": 3,
+   "cue_passed": 12,
+   "cue_skipped": 47,
+   "dismissed": 3,
+   "duplicate_pages": 0,
+   "escalated": 16,
+   "instruction_like": 0,
+   "model_failures": 0,
+   "model_violations": 3,
+   "month": "2026-10",
+   "new": 7,
+   "not_judged_budget": 0,
+   "notice_drafted": 5,
+   "notice_edited": 0,
+   "notice_held": 0,
+   "notice_sent": 5,
+   "open_by_rule": {
+    "C01": 4,
+    "C02": 11,
+    "C03": 5,
+    "C04": 6,
+    "C05": 5,
+    "C06": 5,
+    "C07": 3,
+    "C08": 2,
+    "C09": 2
+   },
+   "open_by_severity": {
+    "high": 20,
+    "low": 8,
+    "medium": 15
+   },
+   "output_flagged": 0,
+   "pages": 376,
+   "pages_changed": 24,
+   "pages_new": 10,
+   "pages_removed": 1,
+   "pages_trivial_only": 70,
+   "pages_unchanged": 272,
+   "passages": 1877,
+   "persisting": 36,
+   "quarantined_lines": 0,
+   "questions": 1,
+   "questions_by_kind": {
+    "cannot_tell": 1
+   },
+   "resolved": 6,
+   "skipped_trivial": 78,
+   "skipped_unchanged": 1730,
+   "state_checks": 376,
+   "suppressed_by_allow_list": 5,
+   "tokens": 0,
+   "ungrounded_dropped": 0
+  },
+  {
+   "audit_entries": 60,
+   "audit_ok": true,
+   "audited": 44,
+   "calls": 6,
+   "cannot_tell": 0,
+   "carried": 22,
+   "confirmed": 9,
+   "cue_passed": 6,
+   "cue_skipped": 32,
+   "dismissed": 1,
+   "duplicate_pages": 0,
+   "escalated": 15,
+   "instruction_like": 0,
+   "model_failures": 0,
+   "model_violations": 3,
+   "month": "2026-11",
+   "new": 10,
+   "not_judged_budget": 0,
+   "notice_drafted": 10,
+   "notice_edited": 0,
+   "notice_held": 0,
+   "notice_sent": 10,
+   "open_by_rule": {
+    "C01": 4,
+    "C02": 10,
+    "C03": 4,
+    "C04": 5,
+    "C05": 5,
+    "C06": 6,
+    "C07": 5,
+    "C08": 2,
+    "C09": 3
+   },
+   "open_by_severity": {
+    "high": 18,
+    "low": 7,
+    "medium": 19
+   },
+   "output_flagged": 0,
+   "pages": 382,
+   "pages_changed": 20,
+   "pages_new": 6,
+   "pages_removed": 0,
+   "pages_trivial_only": 71,
+   "pages_unchanged": 285,
+   "passages": 1907,
+   "persisting": 34,
+   "quarantined_lines": 0,
+   "questions": 0,
+   "questions_by_kind": {},
+   "resolved": 5,
+   "skipped_trivial": 76,
+   "skipped_unchanged": 1787,
+   "state_checks": 382,
+   "suppressed_by_allow_list": 3,
+   "tokens": 0,
+   "ungrounded_dropped": 0
+  }
+ ],
+ "onboarding_events": {
+  "tamper_refusal": "cannot execute P-0005: the file changed after approval (fingerprint mismatch)"
+ },
+ "onboarding_ready": 4,
+ "onboarding_total": 14,
+ "onboarding_validation": {
+  "applicants": 14,
+  "false_alarms": 0,
+  "misses": 0,
+  "requirements_exact": 14,
+  "status_correct": 14
+ },
+ "per_rule_planted": {
+  "C01": {
+   "fn": 0,
+   "fp": 2,
+   "precision": 0.929,
+   "recall": 1.0,
+   "tp": 26
+  },
+  "C02": {
+   "fn": 5,
+   "fp": 2,
+   "precision": 0.964,
+   "recall": 0.914,
+   "tp": 53
+  },
+  "C03": {
+   "fn": 0,
+   "fp": 3,
+   "precision": 0.87,
+   "recall": 1.0,
+   "tp": 20
+  },
+  "C04": {
+   "fn": 0,
+   "fp": 3,
+   "precision": 0.906,
+   "recall": 1.0,
+   "tp": 29
+  },
+  "C05": {
+   "fn": 0,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 30
+  },
+  "C06": {
+   "fn": 4,
+   "fp": 2,
+   "precision": 0.926,
+   "recall": 0.862,
+   "tp": 25
+  },
+  "C07": {
+   "fn": 0,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 20
+  },
+  "C08": {
+   "fn": 0,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 8
+  },
+  "C09": {
+   "fn": 0,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 8
+  }
+ },
+ "rule_findings": {
+  "C01": 11,
+  "C02": 16,
+  "C03": 10,
+  "C04": 9,
+  "C05": 7,
+  "C06": 9,
+  "C07": 6,
+  "C08": 2,
+  "C09": 3
+ }
+}

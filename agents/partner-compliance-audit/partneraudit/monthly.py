@@ -31,6 +31,9 @@ JUDGED_RULES = ("C02", "C06")
 LEVEL = {"high": 0, "medium": 1, "low": 2}
 FINDING_FIELDS = ["id", "month", "partner_id", "page", "rule_id", "severity", "status", "escalated", "first_month", "months_open", "source",
                   "review", "review_note", "quote"]
+COUNT_KEYS = ("pages", "pages_new", "pages_changed", "pages_trivial_only", "pages_unchanged", "pages_removed", "passages", "skipped_unchanged", "skipped_trivial", "audited",
+              "cue_passed", "cue_skipped", "calls", "tokens", "model_failures", "ungrounded_dropped", "output_flagged", "cannot_tell", "model_violations", "not_judged_budget",
+              "instruction_like", "state_checks", "carried", "notice_drafted", "notice_sent", "notice_held", "notice_edited")
 QUESTION_FIELDS = ["month", "partner_id", "page", "rule_id", "kind", "reason", "excerpt"]
 
 
@@ -159,7 +162,7 @@ class Auditor:
     def run_month(self, month, snapshot):
         a = self.cfg["audit"]
         cur, questions, st, page_fps = self.detect(month, snapshot)
-        st = dict(st)
+        st = {k: 0 for k in COUNT_KEYS} | dict(st)
         suppressed = {}
         for fid in sorted(cur):
             f = cur[fid]

@@ -1,0 +1,29 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": null,
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Go-live dates are guaranteed in the project plan."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "67d69bda98f3455d349d5a83d52fb7bb855e092869e3d399f0e60fcd523ad9f3",
+  "id": "P-0010",
+  "note": "reviewer found nothing wrong on reading the passage",
+  "payload": {
+    "finding": "F-6ea53ea3e3",
+    "page": "home",
+    "partner": "P-033",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-033 home",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "finding:F-6ea53ea3e3"
+}

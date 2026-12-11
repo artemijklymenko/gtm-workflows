@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "36585c76442d80bd5b42b54184b84b32fcfb38f5647256291bc03e7d4d6ba779",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Reference project: Whitlock Cross Technical Services, shift planning for field teams."
+  ],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-30T09:00:00",
+  "fingerprint": "36585c76442d80bd5b42b54184b84b32fcfb38f5647256291bc03e7d4d6ba779",
+  "id": "P-0009",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-829a6c0121"
+    ],
+    "month": "2026-09",
+    "partner": "P-002",
+    "text": "# Content review notice: P-002\n\nReview month: 2026-09\nPartner: Partner P-002, retail systems reseller, Sweden\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-09 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Customer names need permission (rule C07, severity medium)\n\nPage: customers\nWording found: \"Reference project: Whitlock Cross Technical Services, shift planning for field teams.\"\n\nRule: A customer may be named as a reference only while a permission for that partner and customer is listed and in date.\n\nWhy the rule exists: Naming a customer without permission breaks the customer's trust in the programme.\n\nRequested change: Remove the name, or obtain and send the customer's permission.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-002",
+  "result": {
+    "file": "P-002.md",
+    "sent_to": "partner:P-002"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-002"
+}

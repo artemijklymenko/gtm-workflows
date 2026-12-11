@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "a501cf6de510dee01e019b98f8bf5afddaba1164a6d18639ec62a65aaceaa1d1",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The standard onboarding package is offered for EUR 2,500."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "a501cf6de510dee01e019b98f8bf5afddaba1164a6d18639ec62a65aaceaa1d1",
+  "id": "P-0001",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-016832b82f",
+    "page": "pricing",
+    "partner": "P-050",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-050 pricing",
+  "result": {
+    "finding": "F-016832b82f",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-016832b82f"
+}

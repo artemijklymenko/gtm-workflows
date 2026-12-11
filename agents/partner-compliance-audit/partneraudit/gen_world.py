@@ -422,7 +422,7 @@ class World:
             return ""
         if pg.active_ids(m) != pg.active_ids(m - 1):
             return "changed"
-        if pg.footer[m] != pg.footer[m - 1] or (m in pg.ws) != ((m - 1) in pg.ws):
+        if self.render(pg, m) != self.render(pg, m - 1):
             return "trivial_only"
         return "unchanged"
 

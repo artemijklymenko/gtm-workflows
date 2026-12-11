@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "543784513337957f9d1f5fbd96399605ce77c448d09f475be9d96b54970ec368",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Livello Enterprise da 30 EUR per postazione al mese, configurazione inclusa."
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "543784513337957f9d1f5fbd96399605ce77c448d09f475be9d96b54970ec368",
+  "id": "P-0017",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-f1e17fd5b3"
+    ],
+    "month": "2026-11",
+    "partner": "P-024",
+    "text": "# Content review notice: P-024\n\nReview month: 2026-11\nPartner: Partner P-024, payroll bureau, Italy\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-11 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Published prices only (rule C01, severity high)\n\nPage: home\nWording found: \"Livello Enterprise da 30 EUR per postazione al mese, configurazione inclusa.\"\n\nRule: A partner page must not state a price for a Nethbrook product, tier or add-on other than the published list price. A discount stated as a percentage off the published list is allowed.\n\nWhy the rule exists: A price on a partner page is read as an offer. A wrong one binds nobody but costs a sales conversation.\n\nRequested change: Replace the figure with the published list price, or state a percentage off the published list.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-024",
+  "result": {
+    "file": "P-024.md",
+    "sent_to": "partner:P-024"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-024"
+}

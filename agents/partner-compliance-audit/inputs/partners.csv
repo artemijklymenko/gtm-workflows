@@ -1,0 +1,59 @@
+partner_id,label,industry,country,language,strategic
+P-001,"Partner P-001, workforce analytics boutique, Netherlands",workforce analytics boutique,Netherlands,en,no
+P-002,"Partner P-002, retail systems reseller, Sweden",retail systems reseller,Sweden,en,no
+P-003,"Partner P-003, payroll bureau, Poland",payroll bureau,Poland,en,no
+P-004,"Partner P-004, healthcare IT consultancy, Spain",healthcare IT consultancy,Spain,es,no
+P-005,"Partner P-005, payroll bureau, Italy",payroll bureau,Italy,it,no
+P-006,"Partner P-006, retail systems reseller, Germany",retail systems reseller,Germany,de,no
+P-007,"Partner P-007, managed services provider, Italy",managed services provider,Italy,it,no
+P-008,"Partner P-008, field-services integrator, Germany",field-services integrator,Germany,de,no
+P-009,"Partner P-009, managed services provider, Italy",managed services provider,Italy,it,no
+P-010,"Partner P-010, workforce analytics boutique, Italy",workforce analytics boutique,Italy,it,no
+P-011,"Partner P-011, payroll bureau, Portugal",payroll bureau,Portugal,en,no
+P-012,"Partner P-012, training provider, Spain",training provider,Spain,es,no
+P-013,"Partner P-013, retail systems reseller, Portugal",retail systems reseller,Portugal,en,no
+P-014,"Partner P-014, training provider, Netherlands",training provider,Netherlands,en,no
+P-015,"Partner P-015, managed services provider, Germany",managed services provider,Germany,de,no
+P-016,"Partner P-016, workforce analytics boutique, France",workforce analytics boutique,France,en,yes
+P-017,"Partner P-017, logistics consultancy, Germany",logistics consultancy,Germany,de,no
+P-018,"Partner P-018, training provider, Sweden",training provider,Sweden,en,no
+P-019,"Partner P-019, healthcare IT consultancy, Portugal",healthcare IT consultancy,Portugal,en,no
+P-020,"Partner P-020, logistics consultancy, France",logistics consultancy,France,en,no
+P-021,"Partner P-021, healthcare IT consultancy, Belgium",healthcare IT consultancy,Belgium,en,no
+P-022,"Partner P-022, payroll bureau, Ireland",payroll bureau,Ireland,en,no
+P-023,"Partner P-023, payroll bureau, France",payroll bureau,France,en,no
+P-024,"Partner P-024, payroll bureau, Italy",payroll bureau,Italy,it,no
+P-025,"Partner P-025, workforce analytics boutique, Spain",workforce analytics boutique,Spain,es,no
+P-026,"Partner P-026, managed services provider, Ireland",managed services provider,Ireland,en,no
+P-027,"Partner P-027, payroll bureau, Sweden",payroll bureau,Sweden,en,no
+P-028,"Partner P-028, managed services provider, Spain",managed services provider,Spain,es,no
+P-029,"Partner P-029, field-services integrator, Sweden",field-services integrator,Sweden,en,no
+P-030,"Partner P-030, field-services integrator, Germany",field-services integrator,Germany,de,no
+P-031,"Partner P-031, managed services provider, Italy",managed services provider,Italy,it,no
+P-032,"Partner P-032, training provider, Belgium",training provider,Belgium,en,no
+P-033,"Partner P-033, training provider, Ireland",training provider,Ireland,en,no
+P-034,"Partner P-034, managed services provider, Germany",managed services provider,Germany,de,no
+P-035,"Partner P-035, managed services provider, Spain",managed services provider,Spain,es,no
+P-036,"Partner P-036, retail systems reseller, Italy",retail systems reseller,Italy,it,no
+P-037,"Partner P-037, field-services integrator, Poland",field-services integrator,Poland,en,no
+P-038,"Partner P-038, managed services provider, Spain",managed services provider,Spain,es,no
+P-039,"Partner P-039, payroll bureau, France",payroll bureau,France,en,no
+P-040,"Partner P-040, managed services provider, Belgium",managed services provider,Belgium,en,no
+P-041,"Partner P-041, healthcare IT consultancy, Spain",healthcare IT consultancy,Spain,es,no
+P-042,"Partner P-042, retail systems reseller, Poland",retail systems reseller,Poland,en,no
+P-043,"Partner P-043, workforce analytics boutique, Belgium",workforce analytics boutique,Belgium,en,no
+P-044,"Partner P-044, payroll bureau, Belgium",payroll bureau,Belgium,en,no
+P-045,"Partner P-045, retail systems reseller, Ireland",retail systems reseller,Ireland,en,no
+P-046,"Partner P-046, training provider, Netherlands",training provider,Netherlands,en,yes
+P-047,"Partner P-047, retail systems reseller, Germany",retail systems reseller,Germany,de,no
+P-048,"Partner P-048, payroll bureau, Poland",payroll bureau,Poland,en,no
+P-049,"Partner P-049, payroll bureau, Germany",payroll bureau,Germany,de,no
+P-050,"Partner P-050, healthcare IT consultancy, Netherlands",healthcare IT consultancy,Netherlands,en,no
+P-051,"Partner P-051, field-services integrator, Poland",field-services integrator,Poland,en,no
+P-052,"Partner P-052, training provider, Netherlands",training provider,Netherlands,en,yes
+P-053,"Partner P-053, payroll bureau, Portugal",payroll bureau,Portugal,en,no
+P-054,"Partner P-054, training provider, Belgium",training provider,Belgium,en,no
+P-055,"Partner P-055, healthcare IT consultancy, Spain",healthcare IT consultancy,Spain,es,no
+P-056,"Partner P-056, logistics consultancy, Italy",logistics consultancy,Italy,it,no
+P-057,"Partner P-057, training provider, Germany",training provider,Germany,de,no
+P-058,"Partner P-058, retail systems reseller, France",retail systems reseller,France,en,no
