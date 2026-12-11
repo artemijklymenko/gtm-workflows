@@ -10,6 +10,7 @@ tools:
   - {name: read_shared_data, kind: read, target: "accounts, deals, customers and solution requests (shared CSV files)", approval: none}
   - {name: answer_in_chat, kind: read, target: "reply shown to the person who asked, read only", approval: none}
   - {name: send_weekly_note, kind: write, target: "internal send to the sales team (outbox folder)", approval: required}
+  - {name: send_gap_digest, kind: write, target: "internal send to the docs owner (outbox folder)", approval: required}
 data_read: [inputs/docs/, inputs/questions_log.csv, data/out/]
 data_never_read: [answer/, evals/]
 budget: {max_calls_per_run: 500, max_output_tokens_per_run: 120000}
