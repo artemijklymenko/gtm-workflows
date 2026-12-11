@@ -25,8 +25,9 @@ def findings(cfg, store, vendor, now):
     rc = cfg["reconcile"]
     out = []
     # 1 paid and not submitted: no line has reached the vendor, no person owns it, and it has waited too long
+    orders = {r["order_id"]: r for r in store.q("SELECT * FROM orders")}
     for oid, t in sorted(shop_view(store).items()):
-        o = store.one("SELECT * FROM orders WHERE order_id=?", (oid,))
+        o = orders.get(oid)
         age = hours(dt(t), now)
         if o is not None:
             # time spent held by a person does not count: measure from the later of payment and the last state change

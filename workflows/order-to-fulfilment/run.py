@@ -30,7 +30,7 @@ def main(root=None, quiet=False):
         ans = validation.read_answer(answer / "planted.csv")
         res = validation.compare(store, vendor, ans, cfg)
         # the same run against a vendor that ignores idempotency keys
-        p2, s2, v2, _ = sim.run(cfg, inputs, Path(work) / "out_ignore", work_dir=Path(work) / "ignores", vendor_mode="ignores_keys")
+        p2, s2, v2, _ = sim.run(cfg, inputs, Path(work) / "out_ignore", work_dir=Path(work) / "ignores", vendor_mode="ignores_keys", observe=False)
         per2 = v2.jobs_per_key()
         ignore_mode = {"max_jobs_per_key": max(per2.values()) if per2 else 0, "orders_shipped": s2.one("SELECT COUNT(*) n FROM orders WHERE state='shipped'")["n"], "exceptions": s2.one("SELECT COUNT(*) n FROM exceptions")["n"]}
         flow, summary = reports.build(cfg, store, vendor, facts, res, ignore_mode, as_of)

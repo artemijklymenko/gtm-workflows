@@ -92,6 +92,9 @@ class Pipeline:
         return "; ".join(parts) + f" to {ship.get('city', '?')}, {ship.get('country', '?')}"
 
     def _open_exc(self, oid, code, subject, params, detail=""):
+        row = self.s.one("SELECT * FROM exceptions WHERE order_id=? AND code=? AND subject=?", (oid, code, subject))
+        if row and not (row["status"] == "resolved" and (row["resolution"] or "").startswith("condition cleared")):
+            return False
         rule = self.cfg["validation"]["rules"][code]
         try:
             fix = rule["fix"].format(**params)
@@ -102,12 +105,9 @@ class Pipeline:
         if o:
             acc = self.inp["accounts"].get(o["account_id"] or "")
             ctx = f"{(acc or {}).get('name') or 'guest buyer'} | " + self._summary(self._doc(o))
-        row = self.s.one("SELECT * FROM exceptions WHERE order_id=? AND code=? AND subject=?", (oid, code, subject))
         if row:
-            if row["status"] == "resolved" and (row["resolution"] or "").startswith("condition cleared"):
-                self.s.x("UPDATE exceptions SET status='open', resolved_at=NULL, resolution=NULL, detail=?, suggested_fix=? WHERE id=?", (f"{detail} | {ctx}", fix, row["id"]))
-                return True
-            return False
+            self.s.x("UPDATE exceptions SET status='open', resolved_at=NULL, resolution=NULL, detail=?, suggested_fix=? WHERE id=?", (f"{detail} | {ctx}", fix, row["id"]))
+            return True
         self.s.x("INSERT INTO exceptions(order_id,code,subject,owner,blocking,opened_at,detail,suggested_fix,status) VALUES(?,?,?,?,?,?,?,?,?)",
                  (oid, code, subject, rule["owner"], 1 if rule["blocking"] else 0, iso(self.now), f"{detail} | {ctx}", fix, "open"))
         if rule["owner"] == "customer" and rule["blocking"]:

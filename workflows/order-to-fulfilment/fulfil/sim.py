@@ -27,7 +27,7 @@ def build(cfg, inputs_dir, out_dir, work_dir, vendor_mode=None, crash_hook=None,
     return pipe, store, vendor
 
 
-def run(cfg, inputs_dir, out_dir, work_dir=None, vendor_mode=None, until=None, events=None, pipe=None, start=None, plan_override=None):
+def run(cfg, inputs_dir, out_dir, work_dir=None, vendor_mode=None, until=None, events=None, pipe=None, start=None, plan_override=None, observe=True):
     """Runs the whole window. Returns (pipeline, store, vendor, info). `events` can replace the event file (a list of raw lines)."""
     raw = events if events is not None else read_lines(Path(inputs_dir) / "order_events.jsonl")
     raw = [l for l in raw if l.strip()]
@@ -61,9 +61,9 @@ def run(cfg, inputs_dir, out_dir, work_dir=None, vendor_mode=None, until=None, e
             pipe.ingest(pending[ptr], now)
             ptr += 1
         pipe.tick(now)
-        if now.hour == int(rh) and now.minute == int(rm):
+        if observe and now.hour == int(rh) and now.minute == int(rm):
             recon.run(cfg, store, vendor, now)
-        if now.minute == 0 and now.hour % max(1, cfg["monitor"]["eval_minutes"] // 60) == 0 or cfg["monitor"]["eval_minutes"] < 60:
+        if observe and (now.minute == 0 and now.hour % max(1, cfg["monitor"]["eval_minutes"] // 60) == 0 or cfg["monitor"]["eval_minutes"] < 60):
             monitor.evaluate(cfg, store, now)
         now += step
         info["ticks"] += 1

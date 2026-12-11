@@ -23,6 +23,14 @@ CREATE TABLE IF NOT EXISTS tracking(tracking_no TEXT PRIMARY KEY, order_id TEXT)
 CREATE TABLE IF NOT EXISTS stale_edits(id INTEGER PRIMARY KEY AUTOINCREMENT, order_id TEXT, event_id TEXT, at TEXT);
 CREATE TABLE IF NOT EXISTS holding_log(id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT, at TEXT, reason TEXT, event TEXT);
 CREATE TABLE IF NOT EXISTS cancel_requests(order_id TEXT PRIMARY KEY, requested_at TEXT, status TEXT, next_at TEXT);
+CREATE INDEX IF NOT EXISTS ix_events_status ON events(status);
+CREATE INDEX IF NOT EXISTS ix_events_order ON events(order_id, status);
+CREATE INDEX IF NOT EXISTS ix_events_seq ON events(seq);
+CREATE INDEX IF NOT EXISTS ix_orders_state ON orders(state);
+CREATE INDEX IF NOT EXISTS ix_lines_status ON lines(status, next_at);
+CREATE INDEX IF NOT EXISTS ix_lines_order ON lines(order_id, line_no);
+CREATE INDEX IF NOT EXISTS ix_exceptions_status ON exceptions(status);
+CREATE INDEX IF NOT EXISTS ix_calls_at ON calls(at);
 """
 
 
