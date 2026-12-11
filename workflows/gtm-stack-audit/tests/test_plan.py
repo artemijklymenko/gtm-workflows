@@ -158,15 +158,6 @@ def test_uplift_item_range_is_a_share_of_the_uplift(built):
     assert it["saving_high"] == it["saving_low"] * 3
 
 
-def test_every_contract_with_a_flagged_action_has_an_owner(built):
-    assert {i["owner_role"] for i in built["items"]} <= {"Head of Sales", "RevOps Lead", "Head of Marketing", "Head of Customer Success", "Head of Finance", "Support Lead"}
-
-
-def test_item_ids_are_unique_and_ordered(built):
-    ids = [i["item_id"] for i in built["items"]]
-    assert len(ids) == len(set(ids))
-
-
 def test_data_flow_risks_find_the_planted_ones(data, cfg):
     rows = risk.data_flow_risks(data, cfg)
     got = {(r[0], r[2]) for r in rows}

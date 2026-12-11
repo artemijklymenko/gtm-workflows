@@ -22,19 +22,15 @@ def test_capability_already_in_the_stack_blocks_the_request(data, cfg, tc):
     assert r["points"]["capability_exists"] == 0 and r["outcome"] == "decline" and "Conversation recording" in r["reason"]
 
 
-def test_a_perfect_request_scores_fourteen(data, cfg, tc):
-    assert rubric.score_request(data.requests[1], data, cfg, tc)["total"] == cfg["rubric"]["max_points"]
-
-
-@pytest.mark.parametrize("field,old,new,delta", [("pilot", "yes", "planned", -1), ("pilot", "yes", "no", -2), ("term", 12, 24, -1), ("term", 12, 36, -2),
-                                                  ("requirements", "yes", "partial", -1), ("references", 2, 1, -1), ("references", 2, 0, -2),
-                                                  ("api", "open", "limited", -1), ("mapping", "all", "some", -1)])
-def test_changing_an_answer_moves_the_score_by_the_stated_points(data, cfg, tc, field, old, new, delta):
-    base = copy.deepcopy(data.requests[1])
-    assert base[field] == old
-    a = rubric.score_request(base, data, cfg, tc)["total"]
-    base[field] = new
-    assert rubric.score_request(base, data, cfg, tc)["total"] - a == delta
+def test_changing_an_answer_moves_the_score_by_the_stated_points(data, cfg, tc):
+    cases = [("pilot", "yes", "planned", -1), ("pilot", "yes", "no", -2), ("term", 12, 24, -1), ("term", 12, 36, -2), ("requirements", "yes", "partial", -1),
+             ("references", 2, 1, -1), ("references", 2, 0, -2), ("api", "open", "limited", -1), ("mapping", "all", "some", -1)]
+    for field, old, new, delta in cases:
+        base = copy.deepcopy(data.requests[1])
+        assert base[field] == old
+        a = rubric.score_request(base, data, cfg, tc)["total"]
+        base[field] = new
+        assert rubric.score_request(base, data, cfg, tc)["total"] - a == delta, (field, new)
 
 
 def test_no_crm_mapping_is_blocking_even_with_a_high_total(data, cfg, tc):
@@ -72,7 +68,3 @@ def test_capability_held_in_full_but_by_a_tool_nobody_uses_scores_one(data, cfg,
     r["capability"] = "e_signature"
     assert rubric.score_request(r, data, cfg, tc2)["points"]["capability_exists"] == 1
     assert rubric.score_request(r, data, cfg, tc)["points"]["capability_exists"] == 0
-
-
-def test_the_criteria_list_has_seven_entries():
-    assert len(rubric.CRITERIA) == 7

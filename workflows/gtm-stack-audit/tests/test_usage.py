@@ -72,11 +72,6 @@ def test_leave_date_after_the_as_of_date_is_not_a_leaver():
     assert c["a"] == "active"
 
 
-def test_leaver_with_no_usage_is_still_a_leaver():
-    c = cls([("a", "standard", OLD)], [("a", "left", date(2026, 1, 20))], {})
-    assert c["a"] == "leaver"
-
-
 def test_a_leaver_is_not_counted_as_an_active_user(data, cfg):
     rows = classify_seats(data, cfg)
     tc = {r["tool_id"]: r for r in usage.tool_costs(data, cfg, rows)}

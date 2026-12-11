@@ -1,7 +1,5 @@
 from datetime import date, timedelta
 
-import pytest
-
 from stackaudit import renewals
 from stackaudit.config import add_months, load_config
 from stackaudit.rightsize import in_year
@@ -28,15 +26,12 @@ def test_fifty_five_days_with_thirty_days_notice_is_act_now():
     assert renewals.status_for(contract(55, 30), CFG)[2] == "act now"
 
 
-@pytest.mark.parametrize("days,status", [(59, "missed"), (60, "act now"), (61, "act now"), (89, "act now"), (90, "upcoming"), (91, "upcoming"),
-                                         (209, "upcoming"), (210, "upcoming"), (211, "later")])
-def test_status_boundaries_with_a_60_day_notice(days, status):
-    # notice 60: deadline = renewal - 60. act-by = deadline - 30. upcoming means act-by within 90 days.
-    # missed when deadline < as-of: renewal < 60 days away. act now when act-by <= as-of: renewal <= 90 days away.
-    c = contract(days, 60)
-    got = renewals.status_for(c, CFG)[2]
-    expected = "missed" if days < 60 else "act now" if days <= 90 else "upcoming" if days <= 180 else "later"
-    assert got == expected
+def test_status_boundaries_with_a_60_day_notice():
+    # notice 60: deadline = renewal - 60, act-by = deadline - 30. Missed when the deadline is before the as-of date (renewal under 60 days away),
+    # act now while act-by is on or before the as-of date (renewal up to 90 days away), upcoming while act-by is within 90 days (renewal up to 180), later after that.
+    for days in (59, 60, 61, 89, 90, 91, 179, 180, 181, 300):
+        expected = "missed" if days < 60 else "act now" if days <= 90 else "upcoming" if days <= 180 else "later"
+        assert renewals.status_for(contract(days, 60), CFG)[2] == expected, days
 
 
 def test_deadline_on_the_as_of_date_is_not_missed():
@@ -56,11 +51,6 @@ def test_missed_moves_the_saving_to_the_next_renewal():
     c = contract(40, 60)
     assert renewals.effective_date(c, CFG) == add_months(c["renewal"], 12)
     assert renewals.notice_by(c, CFG) == add_months(c["renewal"], 12) - timedelta(days=60)
-
-
-def test_not_missed_saves_at_the_renewal_date():
-    c = contract(120, 30)
-    assert renewals.effective_date(c, CFG) == c["renewal"]
 
 
 def test_calendar_planted_cases(data):

@@ -31,16 +31,6 @@ def test_partial_cover_of_a_full_capability_counts_half():
     assert overlap.weighted_cover({"a": (1, 1.0)}, {"a": (2, 1.0)}) == pytest.approx(1.0)
 
 
-def test_the_weights_move_the_score():
-    y = {"a": (2, 0.5), "b": (2, 0.5)}
-    x_heavy_a = {"a": (2, 0.9), "b": (2, 0.1)}
-    x_heavy_b = {"a": (2, 0.1), "b": (2, 0.9)}
-    only_a = {"a": (2, 1.0)}
-    assert overlap.weighted_cover(x_heavy_a, only_a) > overlap.weighted_cover(x_heavy_b, only_a)
-    assert overlap.plain_cover(x_heavy_a, only_a) == overlap.plain_cover(x_heavy_b, only_a) == 0.5
-    assert y  # unused
-
-
 def test_a_capability_held_but_never_used_adds_nothing():
     x = {"a": (2, 1.0), "z": (2, 0.0)}
     assert overlap.weighted_cover(x, {"a": (2, 1.0)}) == pytest.approx(1.0)
@@ -114,3 +104,11 @@ def test_compare_methods_reports_the_difference(pairs):
     c = overlap.compare_methods(pairs)
     assert c["only_weighted"] == [] and len(c["only_plain"]) > 0
     assert set(c["retire_weighted"]) == {"T04", "T06"}
+
+
+def test_the_weights_move_the_score():
+    heavy_a = {"a": (2, 0.9), "b": (2, 0.1)}
+    heavy_b = {"a": (2, 0.1), "b": (2, 0.9)}
+    only_a = {"a": (2, 1.0)}
+    assert overlap.weighted_cover(heavy_a, only_a) > overlap.weighted_cover(heavy_b, only_a)
+    assert overlap.plain_cover(heavy_a, only_a) == overlap.plain_cover(heavy_b, only_a) == 0.5

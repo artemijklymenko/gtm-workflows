@@ -26,18 +26,21 @@ def test_seat_month_missing_a_usage_row_counts_as_zero(data):
     assert data.missing_usage_months == 1
 
 
-@pytest.mark.parametrize("name", ["tools.csv", "contracts.csv", "users.csv", "seats.csv", "usage_monthly.csv", "capabilities.csv", "tool_requests.csv"])
-def test_missing_file_is_a_clear_message(inputs_copy, cfg, name):
-    (inputs_copy / name).unlink()
-    with pytest.raises(AuditError, match=f"Input file missing: {name}"):
-        load_all(inputs_copy, cfg)
+def test_missing_file_is_a_clear_message(inputs_copy, cfg):
+    for name in ["tools.csv", "contracts.csv", "users.csv", "seats.csv", "usage_monthly.csv", "capabilities.csv", "tool_requests.csv"]:
+        (inputs_copy / name).rename(inputs_copy / (name + ".hidden"))
+        with pytest.raises(AuditError, match=f"Input file missing: {name}"):
+            load_all(inputs_copy, cfg)
+        (inputs_copy / (name + ".hidden")).rename(inputs_copy / name)
 
 
-@pytest.mark.parametrize("name", ["tools.csv", "contracts.csv", "seats.csv", "usage_monthly.csv", "capabilities.csv"])
-def test_empty_file_is_a_clear_message(inputs_copy, cfg, name):
-    (inputs_copy / name).write_text("", encoding="utf-8")
-    with pytest.raises(AuditError, match="empty"):
-        load_all(inputs_copy, cfg)
+def test_empty_file_is_a_clear_message(inputs_copy, cfg):
+    for name in ["tools.csv", "contracts.csv", "seats.csv", "usage_monthly.csv", "capabilities.csv"]:
+        keep = (inputs_copy / name).read_text(encoding="utf-8")
+        (inputs_copy / name).write_text("", encoding="utf-8")
+        with pytest.raises(AuditError, match="empty"):
+            load_all(inputs_copy, cfg)
+        (inputs_copy / name).write_text(keep, encoding="utf-8")
 
 
 def test_header_only_file_is_a_clear_message(inputs_copy, cfg):

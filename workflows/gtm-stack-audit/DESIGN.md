@@ -137,3 +137,18 @@ Seats never used. Seats of people who left. Seats that lapsed (used earlier, non
 - Usage is monthly, so the active window is two whole months.
 - The uplift negotiation share (25 to 75 percent) and the large-rung thresholds are assumptions. They sit in config.
 - The plain count comparator ignores capability levels on purpose, to match "a plain count of shared capabilities".
+
+## 10. Amendments
+
+2026-12-11, while building. The table in section 4 is the starting design. Where it differs from these lines, these lines hold and `config.yaml` has the values.
+
+1. Risk to the team uses two numbers together: active users who must move and the share of the tool's use the keeper does not carry. High: 8 or more users, or more than 25 percent uncovered with 4 or more users. Medium: 4 or more users, or more than 10 percent uncovered with at least 1 user, or the tool writes to the CRM. A tool with one user and all its use uncovered is medium, not high.
+2. Effort points: base 1 for a retire (4 for a replace), 1 point for a tool that writes to the CRM, 1 for personal data, 2 for more than 10 percent uncovered, 1 per 5 users. The first values proved too heavy for a plain merge of two small tools.
+3. Replace (large) also needs fewer than 65 percent of the standard seats active. Without it, two well-used tools came up as replace candidates on cover alone. The value was set after seeing which tool it picked, and `VALIDATION.md` says so.
+4. Low-use retire needs 2 active users or fewer, 25 key actions or fewer in the active window, and no integration seat with activity. A sync tool used only through a service account was otherwise a false retire.
+5. Leave alone means an active share of 85 percent or more and at least 10 percent of total spend, plus the system of record. The first rule (top quarter by cost) caught five tools.
+6. The notice-only quick item (turn off auto-renew) is written only for a contract that has another item or has missed its notice, and only when its status is not `later`. It books no saving. Its text says what it protects.
+7. `users_affected` on a retire item is every active user of the retired tool. The seats the keeper must add are a smaller number and sit in the detail text.
+8. A usage month with no row is counted as zero actions and noted as a warning. It is not quarantined. A contract with more seats assigned than bought is kept and reported as a true-up risk.
+9. Two more false alarms were planted so the validation has something to report: three quarterly users (a seat that is needed but shows no action in two months) and, by chance, one light user with no action in either month.
+10. Tools without a valid contract are left out of costing, the calendar and the plan. A pair that includes one is not used to retire the other.

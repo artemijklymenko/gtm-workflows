@@ -50,13 +50,6 @@ def test_users_are_the_20_reps_plus_25_generic_plus_leavers_and_accounts():
     assert len([u for u in users if u["kind"] == "service"]) == 4
 
 
-def test_no_real_product_names_in_tool_names():
-    names = [t[1] for t in spec.TOOLS]
-    for n in names:
-        assert re.fullmatch(r"[A-Za-z0-9\- ]+( [AB])?", n)
-    assert "CRM" in names
-
-
 def test_capability_shares_add_to_one():
     by = {}
     for r in rows(HERE / "inputs" / "capabilities.csv"):

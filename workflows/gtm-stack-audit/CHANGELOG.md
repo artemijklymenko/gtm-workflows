@@ -12,3 +12,5 @@
 - 2026-12-11 Tool request rubric and scorer with three generated requests.
 - 2026-12-11 Planted a quarterly user (a real false alarm of the two-month rule) and a light user who made no key action, so the validation reports a miss.
 - 2026-12-11 Pipeline, charts, memo, validation report and the single run command. Tests for the end-to-end run, determinism, answer-key isolation and failure inputs.
+- 2026-12-11 Warning for more seats assigned than bought. Tools with no valid contract are kept out of costing and the plan.
+- 2026-12-11 README, doc tests, build metadata with the headline result, and dated amendments to the design page.

@@ -4,7 +4,7 @@ group: workflows
 theme: Systems and governance
 question: "What do the revenue tools cost, who uses them, and what can be cut before each renewal?"
 summary: "Audits an invented 22-tool revenue stack for cost, seat use, overlap and renewal dates, then writes a consolidation plan and a renewal calendar with savings dated at renewal."
-headline_result: "PLACEHOLDER"
+headline_result: "The plan saves €31,968 to €46,884 a year (14.4% to 21.1% of the €222,720 spend), but only €22,016 to €31,103 of it lands in the next 12 months because savings start at renewal."
 teams: [RevOps, Finance, Sales, Marketing]
 systems: [CRM, Contract register, Usage exports]
 run: python workflows/gtm-stack-audit/run.py
