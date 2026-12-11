@@ -132,3 +132,31 @@ def test_history_time_going_backwards_is_counted_not_dropped(tmp_path):
                                 ["D1", "2", "Discovery", "Qualified", "2026-01-04T09:00:00", "1000"]],
                      [good("D1", current_stage="Qualified")])
     assert len(kept) == 1 and load.history_anomalies(kept) == ["D1"]
+
+
+def test_absurd_amount_is_quarantined_when_a_limit_is_given(tmp_path):
+    p = tmp_path / "deals.csv"
+    write_csv(p, DEAL_HEADER, [good("D1", amount_eur="1e12"), good("D2", amount_eur="inf"), good("D3", amount_eur="90000")])
+    deals, bad = load.load_deals(p, SEGS, max_amount=5_000_000)
+    assert [d.deal_id for d in deals] == ["D3"]
+    assert sorted(b.key for b in bad) == ["D1", "D2"]
+    assert all("limit" in b.reason for b in bad)
+
+
+def test_deal_created_after_the_as_of_date_is_quarantined(tmp_path):
+    import datetime as dt
+    p = tmp_path / "deals.csv"
+    write_csv(p, DEAL_HEADER, [good("D1", created_date="2027-05-01"), good("D2", created_date="2026-11-30")])
+    deals, bad = load.load_deals(p, SEGS, as_of=dt.date(2026, 11, 30))
+    assert [d.deal_id for d in deals] == ["D2"]
+    assert bad[0].key == "D1" and "after the as-of date" in bad[0].reason
+
+
+def test_spend_generator_names_a_missing_deals_column(tmp_path):
+    from funnelpack import gen_spend
+    root = tmp_path / "root"
+    (root / "data" / "out").mkdir(parents=True)
+    write_csv(root / "data" / "out" / "deals.csv", ["deal_id", "cohort", "created_date"], [["D1", "in_window", "2026-01-05"]])
+    cfg = {"population": {"cohort": "in_window", "new_business_sources": ["inbound"]}}
+    with pytest.raises(InputError, match="missing column"):
+        gen_spend._opps_by_source_month(root / "data" / "out" / "deals.csv", cfg)

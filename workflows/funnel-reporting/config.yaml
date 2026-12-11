@@ -8,6 +8,7 @@ population:
   cohort: in_window              # pre_window rows are survivors, legacy rows have no losses
   new_business_sources: [inbound, outbound_sdr, partner]
   expansion_source: expansion    # counted once in a footnote, in no rate
+  max_amount_eur: 5000000        # a deal amount above this is quarantined as a typing error (the largest in the data is under 400,000)
 
 maturity:
   percentile: 0.90               # of days from creation to close, resolved new-business deals

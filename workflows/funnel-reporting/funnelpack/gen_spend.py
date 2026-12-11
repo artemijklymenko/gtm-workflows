@@ -8,19 +8,16 @@ import random
 from pathlib import Path
 
 from . import cal
-from .load import InputError
+from .load import read_table
 
 
 def _opps_by_source_month(deals_csv, cfg):
     counts = {}
-    if not Path(deals_csv).is_file():
-        raise InputError("Input file not found: deals.csv. The pack cannot be built without it.")
-    with open(deals_csv, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["cohort"] != cfg["population"]["cohort"] or r["source"] not in cfg["population"]["new_business_sources"]:
-                continue
-            key = (r["source"], r["created_date"][:7] + "-01")
-            counts[key] = counts.get(key, 0) + 1
+    for _, r in read_table(deals_csv, ["cohort", "source", "created_date"]):
+        if r["cohort"] != cfg["population"]["cohort"] or r["source"] not in cfg["population"]["new_business_sources"]:
+            continue
+        key = (r["source"], (r["created_date"] or "")[:7] + "-01")
+        counts[key] = counts.get(key, 0) + 1
     return counts
 
 

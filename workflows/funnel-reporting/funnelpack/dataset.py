@@ -17,7 +17,8 @@ def build(root, build_dir, cfg, spend_path=None):
     segments = load.load_segments(data / "segments.csv")
     accounts = load.load_accounts(data / "accounts.csv")
     reps = load.load_reps(data / "reps.csv")
-    deals, bad = load.load_deals(data / "deals.csv", segments, accounts)
+    deals, bad = load.load_deals(data / "deals.csv", segments, accounts, as_of=cfg["as_of"],
+                                  max_amount=cfg["population"]["max_amount_eur"])
     deals, bad_h = load.attach_history(deals, data / "deal_stage_history.csv")
     snaps = load.snapshot_dates(data / "deal_snapshots_weekly.csv")
     latest_change = max((m.at.date() for d in deals for m in d.history), default=None)

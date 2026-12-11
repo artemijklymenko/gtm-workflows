@@ -84,8 +84,10 @@ def _timestamp(text):
     return dt.datetime.fromisoformat(text.strip())
 
 
-def load_deals(path, segments, accounts=None):
-    """Check each deals row. Returns (deals, quarantined)."""
+def load_deals(path, segments, accounts=None, as_of=None, max_amount=None):
+    """Check each deals row. Returns (deals, quarantined).
+
+    as_of: a deal created after this date is quarantined. max_amount: a larger amount is quarantined."""
     cols = ["deal_id", "account_id", "owner_ae_id", "segment_id", "source", "cohort", "created_date",
             "amount_eur", "current_stage", "close_date", "outcome"]
     deals, bad, seen = [], [], set()
@@ -113,6 +115,12 @@ def load_deals(path, segments, accounts=None):
             continue
         if not amount > 0:
             reject("amount_eur is not above zero")
+            continue
+        if max_amount is not None and amount > max_amount:
+            reject("amount_eur is above the limit of %s" % format(int(max_amount), ","))
+            continue
+        if as_of is not None and created > as_of:
+            reject("created_date is after the as-of date")
             continue
         if r["source"] not in SOURCES:
             reject("unknown source '%s'" % r["source"])
