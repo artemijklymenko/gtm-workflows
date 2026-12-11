@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "0bec967f13de477d7ceaaa09712cd4b0293302e9b3f8e597d85cea6005ee25e4",
+  "approved_fingerprint": "294d239df6db5693705e36eb88e65b24117b2680a1006646c76ad18073628666",
   "created_at": "2026-08-31T09:00:00",
   "decided_at": "2026-08-31T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-08-31T09:00:00",
   "expires_at": "2026-09-30T09:00:00",
-  "fingerprint": "0bec967f13de477d7ceaaa09712cd4b0293302e9b3f8e597d85cea6005ee25e4",
+  "fingerprint": "294d239df6db5693705e36eb88e65b24117b2680a1006646c76ad18073628666",
   "id": "P-0009",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-08",
     "partner": "P-005",
-    "text": "# Content review notice: P-005\n\nReview month: 2026-08\nPartner: Partner P-005, payroll bureau, Italy\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Certified wording only when certified (rule C03, severity high)\n\nPage: home\nWording found: \"Partner P-005 \u00e8 Nethbrook Partner Certificato.\"\n\nRule: The words certified partner may be used only while the partner is certified and the certification is in date on the register.\n\nWhy the rule exists: A false badge misleads customers about who is trained to deliver the product.\n\nRequested change: Remove the wording until the certification is renewed, or renew the certification.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-005\n\nReview month: 2026-08\nPartner: Partner P-005, payroll bureau, Italy\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Certified wording only when certified (rule C03, severity high)\n\nPage: home\nWording found: \"Partner P-005 \u00e8 Nethbrook Partner Certificato.\"\n\nRule: The words certified partner may be used only while the partner is certified and the certification is in date on the register.\n\nWhy the rule exists: A false badge misleads customers about who is trained to deliver the product.\n\nRequested change: Remove the wording until the certification is renewed, or renew the certification.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-005",

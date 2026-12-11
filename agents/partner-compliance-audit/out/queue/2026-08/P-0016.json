@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "8b8d9407dfca594265263c3b0cf447a8c8d97c9636defa9af88c4b439a97eb8a",
+  "approved_fingerprint": "ed58b286a86f11d73b3e2a644a5341807a6218badb44ed1d53877a533f403fd0",
   "created_at": "2026-08-31T09:00:00",
   "decided_at": "2026-08-31T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-08-31T09:00:00",
   "expires_at": "2026-09-30T09:00:00",
-  "fingerprint": "8b8d9407dfca594265263c3b0cf447a8c8d97c9636defa9af88c4b439a97eb8a",
+  "fingerprint": "ed58b286a86f11d73b3e2a644a5341807a6218badb44ed1d53877a533f403fd0",
   "id": "P-0016",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-08",
     "partner": "P-050",
-    "text": "# Content review notice: P-050\n\nReview month: 2026-08\nPartner: Partner P-050, healthcare IT consultancy, Netherlands\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Published prices only (rule C01, severity high)\n\nPage: pricing\nWording found: \"The standard onboarding package is offered for EUR 2,500.\"\n\nRule: A partner page must not state a price for a Nethbrook product, tier or add-on other than the published list price. A discount stated as a percentage off the published list is allowed.\n\nWhy the rule exists: A price on a partner page is read as an offer. A wrong one binds nobody but costs a sales conversation.\n\nRequested change: Replace the figure with the published list price, or state a percentage off the published list.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-050\n\nReview month: 2026-08\nPartner: Partner P-050, healthcare IT consultancy, Netherlands\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Published prices only (rule C01, severity high)\n\nPage: pricing\nWording found: \"The standard onboarding package is offered for EUR 2,500.\"\n\nRule: A partner page must not state a price for a Nethbrook product, tier or add-on other than the published list price. A discount stated as a percentage off the published list is allowed.\n\nWhy the rule exists: A price on a partner page is read as an offer. A wrong one binds nobody but costs a sales conversation.\n\nRequested change: Replace the figure with the published list price, or state a percentage off the published list.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-050",

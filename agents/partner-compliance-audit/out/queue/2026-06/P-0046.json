@@ -10,7 +10,7 @@
   ],
   "executed_at": null,
   "expires_at": "2026-07-30T09:00:00",
-  "fingerprint": "6e4b2f74333fb08a77ae310ff68df3d25e543cec2fdc1ab7faba001a213271e8",
+  "fingerprint": "a5658bc0995967abd9e8404b9a6c95584c1cf5b0c6b2e8d3021c12d7936e727e",
   "id": "P-0046",
   "note": "hold: the relationship owner calls the partner before any notice goes out",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-06",
     "partner": "P-052",
-    "text": "# Content review notice: P-052\n\nReview month: 2026-06\nPartner: Partner P-052, training provider, Netherlands\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: home\nWording found: \"Customers are guaranteed savings of at least EUR 50,000 in the first year.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-052\n\nReview month: 2026-06\nPartner: Partner P-052, training provider, Netherlands\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: home\nWording found: \"Customers are guaranteed savings of at least EUR 50,000 in the first year.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-052",

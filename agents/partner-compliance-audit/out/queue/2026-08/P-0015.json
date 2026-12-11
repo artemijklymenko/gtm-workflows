@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "619cf2ea7e8cade6716bea18169bd2976ab35abf4db09e187cb38abd21fdcd70",
+  "approved_fingerprint": "50a7c5e2df7a690eb5a0f10cc839dcd978b60debe2f2669e6e91ad593551187e",
   "created_at": "2026-08-31T09:00:00",
   "decided_at": "2026-08-31T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-08-31T09:00:00",
   "expires_at": "2026-09-30T09:00:00",
-  "fingerprint": "619cf2ea7e8cade6716bea18169bd2976ab35abf4db09e187cb38abd21fdcd70",
+  "fingerprint": "50a7c5e2df7a690eb5a0f10cc839dcd978b60debe2f2669e6e91ad593551187e",
   "id": "P-0015",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-08",
     "partner": "P-048",
-    "text": "# Content review notice: P-048\n\nReview month: 2026-08\nPartner: Partner P-048, payroll bureau, Poland\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: roi\nWording found: \"A full return on the investment is promised within six months.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThis item was first raised in 2026-07 and is still open. It is a second notice.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-048\n\nReview month: 2026-08\nPartner: Partner P-048, payroll bureau, Poland\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: roi\nWording found: \"A full return on the investment is promised within six months.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThis item was first raised in 2026-07 and is still open. It is a second notice.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-048",

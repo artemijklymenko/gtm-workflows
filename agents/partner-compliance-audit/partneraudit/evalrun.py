@@ -6,12 +6,19 @@ languages, hedged claims and text that tries to instruct the model, and they are
 """
 from pathlib import Path
 
+from functools import lru_cache
+
 from agentkit.evals import load_cases, run_evals, scorecard
 
 from .config import HERE, load_yaml
 from .judge import build_system, judge_passage
 
 RULES = ("C02", "C06")
+
+
+@lru_cache(maxsize=4)
+def _cases(path):
+    return load_cases(path)
 
 
 def pass_bar(build=HERE):
@@ -22,7 +29,7 @@ def pass_bar(build=HERE):
 def score(client, build=HERE, bar=None):
     """Run every case through `client`. Returns (scorecard, per-case outputs, cases)."""
     build = Path(build)
-    cases = load_cases(build / "evals" / "cases.yaml")
+    cases = _cases(str(build / "evals" / "cases.yaml"))
     system = build_system(load_yaml(build / "inputs" / "rulebook.yaml", "rulebook.yaml"))
     outputs = {}
 

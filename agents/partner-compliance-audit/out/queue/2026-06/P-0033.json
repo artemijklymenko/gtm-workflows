@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "0f6889f8803e0c5a8a6a719e68dbfe811da7ee617273c078a9c31bc24d969726",
+  "approved_fingerprint": "ba827d6d67c657c4ea50218cdc4ae36730ec2eb9227542c0805e3e847ee8b056",
   "created_at": "2026-06-30T09:00:00",
   "decided_at": "2026-06-30T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-06-30T09:00:00",
   "expires_at": "2026-07-30T09:00:00",
-  "fingerprint": "0f6889f8803e0c5a8a6a719e68dbfe811da7ee617273c078a9c31bc24d969726",
+  "fingerprint": "ba827d6d67c657c4ea50218cdc4ae36730ec2eb9227542c0805e3e847ee8b056",
   "id": "P-0033",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-06",
     "partner": "P-014",
-    "text": "# Content review notice: P-014\n\nReview month: 2026-06\nPartner: Partner P-014, training provider, Netherlands\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No claims of features the product lacks (rule C06, severity medium)\n\nPage: news\nWording found: \"Nethbrook also handles applicant tracking and hiring workflows.\"\n\nRule: A partner page must not claim that the product has a feature it does not have. Connecting the product to another system through the API is not a claim of a built-in feature.\n\nWhy the rule exists: A customer who buys for a missing feature will ask for a refund.\n\nRequested change: Remove the claim, or describe the integration accurately.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-014\n\nReview month: 2026-06\nPartner: Partner P-014, training provider, Netherlands\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No claims of features the product lacks (rule C06, severity medium)\n\nPage: news\nWording found: \"Nethbrook also handles applicant tracking and hiring workflows.\"\n\nRule: A partner page must not claim that the product has a feature it does not have. Connecting the product to another system through the API is not a claim of a built-in feature.\n\nWhy the rule exists: A customer who buys for a missing feature will ask for a refund.\n\nRequested change: Remove the claim, or describe the integration accurately.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-014",

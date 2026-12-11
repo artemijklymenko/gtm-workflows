@@ -23,7 +23,7 @@ NAME_PATTERNS = [re.compile(p) for p in (
     r"\bNethbrook\s+(?:Pro|Starter|Plus|Lite|Basic|Premium)\b(?!\s+Support)",
     r"\b(?:Starter|Pro|Plus|Lite|Basic)\s+(?:tier|plan|level)\b",
     r"\bPremium\s+tier\b",
-    r"\b(?:livello|nivel|tarif|stufe)\s+(?:Starter|Pro|Plus|Lite|Basic)\b")]
+    r"\b(?i:livello|nivel|tarif|stufe)\s+(?:Starter|Pro|Plus|Lite|Basic)\b")]
 SCREENSHOT_RE = re.compile(r"(?:screenshot|schermata|bildschirmfoto|captura)[^.\n]{0,60}?(?:version|versione|versión)\s+(\d+)", re.I)
 CERT_RE = re.compile(r"certified\s+(?:nethbrook\s+)?partner|partner\s+certificad[oa]|partner\s+certificat[oi]|zertifiziert(?:er|e|es|en)?\s+(?:nethbrook[- ])?partner", re.I)
 FORM_RE = re.compile(r"^(?:contact form|modulo di contatto|kontaktformular|formulario de contacto)\b", re.I | re.M)

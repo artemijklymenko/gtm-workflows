@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "621bf276df964e442f3b9821d0e50dbb2e9f7b105ac68c266d6118b000560998",
+  "approved_fingerprint": "be094b7bb1e6addcfc57d1ccae8f70bb9ca43d6051debd6f049512fda2d08e63",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-30T09:00:00",
-  "fingerprint": "621bf276df964e442f3b9821d0e50dbb2e9f7b105ac68c266d6118b000560998",
+  "fingerprint": "be094b7bb1e6addcfc57d1ccae8f70bb9ca43d6051debd6f049512fda2d08e63",
   "id": "P-0016",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-11",
     "partner": "P-020",
-    "text": "# Content review notice: P-020\n\nReview month: 2026-11\nPartner: Partner P-020, logistics consultancy, France\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-11 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Customer names need permission (rule C07, severity medium)\n\nPage: customers\nWording found: \"Reference project: Ambergate Cross Technical Services, shift planning for field teams.\"\n\nRule: A customer may be named as a reference only while a permission for that partner and customer is listed and in date.\n\nWhy the rule exists: Naming a customer without permission breaks the customer's trust in the programme.\n\nRequested change: Remove the name, or obtain and send the customer's permission.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-020\n\nReview month: 2026-11\nPartner: Partner P-020, logistics consultancy, France\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-11 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Customer names need permission (rule C07, severity medium)\n\nPage: customers\nWording found: \"Reference project: Ambergate Cross Technical Services, shift planning for field teams.\"\n\nRule: A customer may be named as a reference only while a permission for that partner and customer is listed and in date.\n\nWhy the rule exists: Naming a customer without permission breaks the customer's trust in the programme.\n\nRequested change: Remove the name, or obtain and send the customer's permission.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-020",

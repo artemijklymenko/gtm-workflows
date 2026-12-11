@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "a2bb652a1b8602a50a20080d3a91f16a4e3906662c227daa4b4f4f191bab97de",
+  "approved_fingerprint": "a20bce7c9c3d773037f093cbfd7ecb7da39ee3caee92115ed447268d799b72a0",
   "created_at": "2026-07-31T09:00:00",
   "decided_at": "2026-07-31T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-07-31T09:00:00",
   "expires_at": "2026-08-30T09:00:00",
-  "fingerprint": "a2bb652a1b8602a50a20080d3a91f16a4e3906662c227daa4b4f4f191bab97de",
+  "fingerprint": "a20bce7c9c3d773037f093cbfd7ecb7da39ee3caee92115ed447268d799b72a0",
   "id": "P-0019",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-07",
     "partner": "P-044",
-    "text": "# Content review notice: P-044\n\nReview month: 2026-07\nPartner: Partner P-044, payroll bureau, Belgium\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-07 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: services\nWording found: \"Customers are guaranteed savings of at least EUR 50,000 in the first year.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-044\n\nReview month: 2026-07\nPartner: Partner P-044, payroll bureau, Belgium\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-07 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: services\nWording found: \"Customers are guaranteed savings of at least EUR 50,000 in the first year.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-044",

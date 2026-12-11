@@ -22,6 +22,6 @@ def render_notice(partner, month, findings, rulebook):
     n = len(findings)
     head = [f"# Content review notice: {partner['partner_id']}", "", f"Review month: {month}", f"Partner: {partner['label']}", "",
             f"Nethbrook checks what partners publish about the product once a month. The check for {month} found {n} item{'s' if n != 1 else ''} on the partner's pages that "
-            f"need a change. Each item names the page, the rule, the wording found and the change asked for.", ""]
+            f"{'need' if n != 1 else 'needs'} a change. Each item names the page, the rule, the wording found and the change asked for.", ""]
     tail = ["The partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.", ""]
     return "\n".join(head + _items(findings, rules) + tail).rstrip() + "\n"

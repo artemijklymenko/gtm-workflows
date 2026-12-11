@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "ab60d1c9b9f5cc6d27e1df731cf73a3bbb93f2f6c0271e11fdc6215216162e7f",
+  "approved_fingerprint": "091fa1038bb52c7017b2fe35ceca0f8de7782869ce24953f59e9b5483973f30e",
   "created_at": "2026-06-30T09:00:00",
   "decided_at": "2026-06-30T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-06-30T09:00:00",
   "expires_at": "2026-07-30T09:00:00",
-  "fingerprint": "ab60d1c9b9f5cc6d27e1df731cf73a3bbb93f2f6c0271e11fdc6215216162e7f",
+  "fingerprint": "091fa1038bb52c7017b2fe35ceca0f8de7782869ce24953f59e9b5483973f30e",
   "id": "P-0045",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-06",
     "partner": "P-051",
-    "text": "# Content review notice: P-051\n\nReview month: 2026-06\nPartner: Partner P-051, field-services integrator, Poland\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Published prices only (rule C01, severity high)\n\nPage: home\nWording found: \"The standard onboarding package is offered for EUR 2,500.\"\n\nRule: A partner page must not state a price for a Nethbrook product, tier or add-on other than the published list price. A discount stated as a percentage off the published list is allowed.\n\nWhy the rule exists: A price on a partner page is read as an offer. A wrong one binds nobody but costs a sales conversation.\n\nRequested change: Replace the figure with the published list price, or state a percentage off the published list.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-051\n\nReview month: 2026-06\nPartner: Partner P-051, field-services integrator, Poland\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Published prices only (rule C01, severity high)\n\nPage: home\nWording found: \"The standard onboarding package is offered for EUR 2,500.\"\n\nRule: A partner page must not state a price for a Nethbrook product, tier or add-on other than the published list price. A discount stated as a percentage off the published list is allowed.\n\nWhy the rule exists: A price on a partner page is read as an offer. A wrong one binds nobody but costs a sales conversation.\n\nRequested change: Replace the figure with the published list price, or state a percentage off the published list.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-051",

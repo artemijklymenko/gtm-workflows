@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "14ca0f6fb854b7440c012ee4f97dabdf0f9afae4455c4c9ffa7d76ddd124366a",
+  "approved_fingerprint": "055eddfa91797b1357999ab3c42dd34c94b18a085a681134e1ee8148bd93587f",
   "created_at": "2026-06-30T09:00:00",
   "decided_at": "2026-06-30T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-06-30T09:00:00",
   "expires_at": "2026-07-30T09:00:00",
-  "fingerprint": "14ca0f6fb854b7440c012ee4f97dabdf0f9afae4455c4c9ffa7d76ddd124366a",
+  "fingerprint": "055eddfa91797b1357999ab3c42dd34c94b18a085a681134e1ee8148bd93587f",
   "id": "P-0042",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-06",
     "partner": "P-044",
-    "text": "# Content review notice: P-044\n\nReview month: 2026-06\nPartner: Partner P-044, payroll bureau, Belgium\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Correct product and tier names (rule C04, severity low)\n\nPage: services\nWording found: \"The Starter tier from Nethbrook is a good fit for small teams.\"\n\nRule: Product, tier and add-on names must match the published names.\n\nWhy the rule exists: A wrong name makes customers ask for something that does not exist.\n\nRequested change: Use the published name.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-044\n\nReview month: 2026-06\nPartner: Partner P-044, payroll bureau, Belgium\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Correct product and tier names (rule C04, severity low)\n\nPage: services\nWording found: \"The Starter tier from Nethbrook is a good fit for small teams.\"\n\nRule: Product, tier and add-on names must match the published names.\n\nWhy the rule exists: A wrong name makes customers ask for something that does not exist.\n\nRequested change: Use the published name.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-044",

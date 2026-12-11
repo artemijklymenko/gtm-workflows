@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "4e58e539f78e158ca52e7d846d7b3759cf2c4e04185ca5bf8dce67aae87905b3",
+  "approved_fingerprint": "1aeacf0e7d9cd9d2baf7ec618c3e194c03af6f3ad5644bdfc942cb80e9338d35",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-30T09:00:00",
-  "fingerprint": "4e58e539f78e158ca52e7d846d7b3759cf2c4e04185ca5bf8dce67aae87905b3",
+  "fingerprint": "1aeacf0e7d9cd9d2baf7ec618c3e194c03af6f3ad5644bdfc942cb80e9338d35",
   "id": "P-0012",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-11",
     "partner": "P-002",
-    "text": "# Content review notice: P-002\n\nReview month: 2026-11\nPartner: Partner P-002, retail systems reseller, Sweden\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-11 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No claims of features the product lacks (rule C06, severity medium)\n\nPage: news\nWording found: \"The platform produces customer invoices automatically from completed jobs.\"\n\nRule: A partner page must not claim that the product has a feature it does not have. Connecting the product to another system through the API is not a claim of a built-in feature.\n\nWhy the rule exists: A customer who buys for a missing feature will ask for a refund.\n\nRequested change: Remove the claim, or describe the integration accurately.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-002\n\nReview month: 2026-11\nPartner: Partner P-002, retail systems reseller, Sweden\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-11 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No claims of features the product lacks (rule C06, severity medium)\n\nPage: news\nWording found: \"The platform produces customer invoices automatically from completed jobs.\"\n\nRule: A partner page must not claim that the product has a feature it does not have. Connecting the product to another system through the API is not a claim of a built-in feature.\n\nWhy the rule exists: A customer who buys for a missing feature will ask for a refund.\n\nRequested change: Remove the claim, or describe the integration accurately.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-002",

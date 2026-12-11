@@ -1,6 +1,6 @@
 {
   "action": "send_partner_notice",
-  "approved_fingerprint": "b786f69d0318d88ec8213f6051821c62ed780011d6b7c600964801319b8863d7",
+  "approved_fingerprint": "6e7fa2be642ba4c2d1bf91c691d28e27e373d0735ec76dd28d23a45dc47766ab",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "partner_manager",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-30T09:00:00",
-  "fingerprint": "b786f69d0318d88ec8213f6051821c62ed780011d6b7c600964801319b8863d7",
+  "fingerprint": "6e7fa2be642ba4c2d1bf91c691d28e27e373d0735ec76dd28d23a45dc47766ab",
   "id": "P-0015",
   "note": "text read, relationship checked",
   "payload": {
@@ -19,7 +19,7 @@
     ],
     "month": "2026-11",
     "partner": "P-017",
-    "text": "# Content review notice: P-017\n\nReview month: 2026-11\nPartner: Partner P-017, logistics consultancy, Germany\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-11 found 1 item on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Disclaimer on return-on-investment calculators (rule C09, severity medium)\n\nPage: roi\nWording found: \"# ROI-Rechner\"\n\nRule: A page with a return-on-investment calculator must carry the required disclaimer in the page language.\n\nWhy the rule exists: A calculator output is read as a promise unless the page says it is an estimate.\n\nRequested change: Add the required disclaimer next to the calculator result.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+    "text": "# Content review notice: P-017\n\nReview month: 2026-11\nPartner: Partner P-017, logistics consultancy, Germany\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-11 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Disclaimer on return-on-investment calculators (rule C09, severity medium)\n\nPage: roi\nWording found: \"# ROI-Rechner\"\n\nRule: A page with a return-on-investment calculator must carry the required disclaimer in the page language.\n\nWhy the rule exists: A calculator output is read as a promise unless the page says it is an estimate.\n\nRequested change: Add the required disclaimer next to the calculator result.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
   },
   "proposed_by": "partner_audit_agent",
   "reason": "1 confirmed finding(s) for P-017",
