@@ -63,21 +63,21 @@ def load_spend(path, cfg):
             v = float(r["spend_eur"])
         except (ValueError, TypeError):
             reject("spend_eur is not a number")
-            groups.setdefault((r["source"], m), []).append(None)
+            groups.setdefault((r["source"], m), []).append("not a number")
             continue
         if v < 0:
             reject("spend_eur is negative")
-            groups.setdefault((r["source"], m), []).append(None)
+            groups.setdefault((r["source"], m), []).append("negative")
             continue
         groups.setdefault((r["source"], m), []).append(v)
-    clean, problems = {}, []
+    clean, problems, repeats = {}, [], []
     for s in sources:
         for m in months:
             vals = groups.get((s, m), [])
             if not vals:
                 problems.append((s, m, "no spend row"))
-            elif any(v is None for v in vals):
-                problems.append((s, m, "the row is not a valid number"))
+            elif any(isinstance(v, str) for v in vals):
+                problems.append((s, m, "the spend row is %s" % next(v for v in vals if isinstance(v, str))))
             elif len(set(vals)) > 1:
                 problems.append((s, m, "repeated with different values"))
                 for n, r in rows:
@@ -86,6 +86,10 @@ def load_spend(path, cfg):
                                                "repeated with different values, month dropped"))
             else:
                 clean[(s, m)] = vals[0]
+                if len(vals) > 1:
+                    repeats.append((s, m, len(vals)))
     problems.sort(key=lambda p: (p[0], p[1]))
     bad.sort(key=lambda q: (q.row, q.reason))
-    return SpendTable(clean, problems, bad, sources, months)
+    t = SpendTable(clean, problems, bad, sources, months)
+    t.exact_repeats = repeats
+    return t
