@@ -1,0 +1,61 @@
+line_key,order_id,reason,at,event,line_status_now,redrives
+SO-10105:1:r1,SO-10105,PHOTO_UNREADABLE,2026-09-08T14:00:00,held: vendor named this line,superseded,0
+SO-10069:1:r1,SO-10069,PHOTO_UNREADABLE,2026-09-15T14:00:00,held: vendor named this line,superseded,0
+SO-10125:1:r1,SO-10125,PHOTO_UNREADABLE,2026-09-21T14:00:00,held: vendor named this line,superseded,0
+SO-10086:1:r1,SO-10086,vendor_unreachable,2026-10-09T05:30:00,held: lookup failed,shipped,1
+SO-10086:2:r1,SO-10086,vendor_unreachable,2026-10-09T05:30:00,held: lookup failed,shipped,1
+SO-10277:1:r1,SO-10277,vendor_unreachable,2026-10-09T05:30:00,held: lookup failed,shipped,1
+SO-10313:1:r1,SO-10313,vendor_unreachable,2026-10-09T05:30:00,held: lookup failed,shipped,1
+SO-10342:1:r1,SO-10342,vendor_unreachable,2026-10-09T05:30:00,held: lookup failed,shipped,1
+SO-10500:1:r1,SO-10500,vendor_unreachable,2026-10-09T05:30:00,held: lookup failed,shipped,1
+SO-10313:1:r1,SO-10313,vendor_unreachable,2026-10-09T14:00:00,redriven,shipped,1
+SO-10342:1:r1,SO-10342,vendor_unreachable,2026-10-09T14:00:00,redriven,shipped,1
+SO-10086:1:r1,SO-10086,vendor_unreachable,2026-10-09T14:00:00,redriven,shipped,1
+SO-10086:2:r1,SO-10086,vendor_unreachable,2026-10-09T14:00:00,redriven,shipped,1
+SO-10277:1:r1,SO-10277,vendor_unreachable,2026-10-09T14:00:00,redriven,shipped,1
+SO-10500:1:r1,SO-10500,vendor_unreachable,2026-10-09T14:00:00,redriven,shipped,1
+SO-10155:1:r1,SO-10155,PHOTO_UNREADABLE,2026-11-04T14:00:00,held: vendor named this line,superseded,0
+SO-10242:1:r1,SO-10242,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10244:1:r1,SO-10244,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10244:2:r1,SO-10244,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10304:1:r1,SO-10304,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10311:1:r1,SO-10311,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10447:1:r1,SO-10447,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10468:1:r1,SO-10468,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10531:1:r1,SO-10531,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10583:1:r1,SO-10583,vendor_unreachable,2026-11-13T05:30:00,held: lookup failed,shipped,2
+SO-10304:1:r1,SO-10304,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10468:1:r1,SO-10468,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10311:1:r1,SO-10311,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10242:1:r1,SO-10242,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10244:1:r1,SO-10244,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10244:2:r1,SO-10244,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10583:1:r1,SO-10583,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10447:1:r1,SO-10447,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10531:1:r1,SO-10531,vendor_unreachable,2026-11-13T14:00:00,redriven,shipped,2
+SO-10242:1:r1,SO-10242,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10244:1:r1,SO-10244,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10244:2:r1,SO-10244,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10304:1:r1,SO-10304,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10311:1:r1,SO-10311,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10447:1:r1,SO-10447,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10468:1:r1,SO-10468,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10531:1:r1,SO-10531,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10583:1:r1,SO-10583,vendor_unreachable,2026-11-14T05:30:00,held: lookup failed,shipped,2
+SO-10015:1:r1,SO-10015,vendor_unreachable,2026-11-14T05:45:00,held: lookup failed,shipped,1
+SO-10124:1:r1,SO-10124,vendor_unreachable,2026-11-14T05:45:00,held: lookup failed,shipped,1
+SO-10420:1:r2,SO-10420,vendor_unreachable,2026-11-14T05:45:00,held: lookup failed,shipped,1
+SO-10475:1:r1,SO-10475,vendor_unreachable,2026-11-14T05:45:00,held: lookup failed,shipped,1
+SO-10304:1:r1,SO-10304,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10468:1:r1,SO-10468,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10311:1:r1,SO-10311,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10242:1:r1,SO-10242,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10244:1:r1,SO-10244,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10244:2:r1,SO-10244,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10583:1:r1,SO-10583,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10447:1:r1,SO-10447,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10531:1:r1,SO-10531,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,2
+SO-10420:1:r2,SO-10420,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,1
+SO-10475:1:r1,SO-10475,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,1
+SO-10124:1:r1,SO-10124,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,1
+SO-10015:1:r1,SO-10015,vendor_unreachable,2026-11-14T14:00:00,redriven,shipped,1
