@@ -34,7 +34,8 @@ watch: {base: 0.30, slope: 0.35, noise: 0.28}   # slope is smaller than it could
 question: {base: 0.14, slope: 0.20}            # chatty people ask anyway
 poll_response: 0.62
 poll_noise: 0.35                               # share of poll answers drawn without regard to interest
-meeting_base: {open_deal: 0.20, customer: 0.05, target_account: 0.07, new_company_in_profile: 0.06, outside_profile: 0.0, consultant: 0.0, competitor: 0.0, student_or_job_seeker: 0.0, unknown_personal: 0.03, unknown_gap: 0.02}
+# Raised on 2026-12-11 after the first run produced 31 meetings from 875 people, too few for any cell. Chosen for sample size. The ranking results were not used to set them.
+meeting_base: {open_deal: 0.40, customer: 0.12, target_account: 0.16, new_company_in_profile: 0.13, outside_profile: 0.0, consultant: 0.0, competitor: 0.0, student_or_job_seeker: 0.0, unknown: 0.05, unknown_personal: 0.05, unknown_gap: 0.05}
 meeting_interest: {floor: 0.4, slope: 1.2}     # factor = floor + slope * interest
 meeting_noshow_factor: 0.25
 follow_up_uplift: {max: 0.5, decay_hours: 8, relevance_half: 0.5}   # engaged attendees, human follow-up

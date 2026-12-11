@@ -219,7 +219,7 @@ class Gen:
         rng, g = self.rng, self.g
         open_by_acc, cust = state
         self.person_n += 1
-        p = {"pid": f"P{self.person_n:04d}", "mix_cat": cat, "cat": cat, "subtype": "", "account_id": "", "company_code": "", "domain_kind": "",
+        p = {"pid": f"P{self.person_n:04d}", "wdate": wcfg["date"], "mix_cat": cat, "cat": cat, "subtype": "", "account_id": "", "company_code": "", "domain_kind": "",
              "planted": "none", "dup": ""}
         f, ini = name if name else (rng.choice(N.FIRST_NAMES), rng.choice("ABCDEFGHIJKLMNOPRSTVW"))
         p["name"] = f"{f} {ini}."
@@ -528,6 +528,37 @@ class Gen:
         return out
 
 
+def label_suppression(G):
+    """Re-labels every person from the final lists, so the answer key matches what was written to the input files."""
+    dnc_e = {r["value"] for r in G.dnc if r["kind"] == "email"}
+    dnc_d = {r["value"] for r in G.dnc if r["kind"] == "domain"}
+    team_of = {"open_deal": "AE", "customer": "CSM", "target_account": "SDR"}
+    for p in G.persons:
+        day = dt.date.fromisoformat(p["wdate"])
+        if p["cat"] == "internal":
+            p["planted"] = "none"
+        elif p["email"] in dnc_e or p["email"].split("@")[1] in dnc_d:
+            p["planted"] = "dnc"
+        elif p["account_id"] and p["cat"] in team_of and any(
+                e["account_id"] == p["account_id"] and e["status"] == "open" and dt.date.fromisoformat(e["opened_on"]) <= day and (not e["closed_on"] or dt.date.fromisoformat(e["closed_on"]) > day) for e in G.escal):
+            p["planted"] = "escalation"
+        else:
+            p["planted"] = "none"
+            for t in G.touches:
+                if t["email"] == p["email"]:
+                    age = (day - dt.date.fromisoformat(t["touched_on"])).days
+                    if age < 0:
+                        continue
+                    if age > 5:
+                        p["planted"] = "recent_touch_old"
+                    elif t["team"] == team_of.get(p["cat"]):
+                        p["planted"] = "recent_touch_same_team"
+                        break
+                    else:
+                        p["planted"] = "recent_touch_other_team"
+                        break
+
+
 def generate(out_inputs=None, out_answer=None, gcfg=None, repo=REPO_ROOT):
     gcfg = gcfg or load_generator_config()
     out_inputs = Path(out_inputs or BUILD_DIR / "inputs")
@@ -566,6 +597,7 @@ def generate(out_inputs=None, out_answer=None, gcfg=None, repo=REPO_ROOT):
     write_csv(out_inputs / "do_not_contact.csv", G.dnc, ["kind", "value", "note"])
     write_csv(out_inputs / "support_escalations.csv", G.escal, ["account_id", "opened_on", "closed_on", "status"])
     write_csv(out_inputs / "recent_touches.csv", G.touches, ["email", "team", "touched_on"])
+    label_suppression(G)
     # truth rows pick up the planted suppression after the domain-level plant
     by_pid = {p["pid"]: p for p in G.persons}
     for t in G.truth:
