@@ -1,0 +1,16 @@
+reg_id,webinar_id,reason_code
+BAD-0372,retail-summit,webinar_mismatch
+BAD-0373,logistics-overtime,minutes_out_of_range
+BAD-0374,logistics-overtime,attended_inconsistent
+BAD-0375,logistics-overtime,attended_value_unknown
+BAD-0376,logistics-overtime,email_missing
+BAD-0611,healthcare-compliance,minutes_out_of_range
+BAD-0612,healthcare-compliance,minutes_out_of_range
+BAD-0613,healthcare-compliance,attended_inconsistent
+BAD-0614,healthcare-compliance,email_missing
+BAD-0615,healthcare-compliance,email_malformed
+BAD-0966,product-launch,attended_value_unknown
+BAD-0967,product-launch,email_missing
+BAD-0968,product-launch,email_malformed
+BAD-0969,product-launch,registered_at_malformed
+BAD-0970,retail-summit,webinar_mismatch

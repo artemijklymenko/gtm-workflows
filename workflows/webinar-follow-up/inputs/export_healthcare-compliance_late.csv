@@ -1,0 +1,21 @@
+reg_id,webinar_id,email,name,company,job_title,registered_at,attended,minutes_watched,poll_current_tool,poll_replacing,poll_timeline,question,updated_at
+W2-0377,healthcare-compliance,eli.d@rowanbankfreight.example,Eli D.,Rowanbank Freight,VP Operations,2026-06-06T19:45:00,yes,21,spreadsheets,evaluating,six_to_twelve_months,,LATE
+W2-0379,healthcare-compliance,maren.m@greshamhealthservices.example,Maren M.,Gresham Health,Head of Workforce,2026-06-09T22:22:29,yes,11,competitor_tool,yes,no_timeline,,LATE
+W2-0389,healthcare-compliance,ines.g@yarrowhaulage.example,Ines G.,Yarrow Haulage,Depot Manager,2026-06-04T16:38:19,yes,19,competitor_tool,not_sure,no_timeline,,LATE
+W2-0390,healthcare-compliance,pavel.v@freemail-two.example,Pavel V.,n/a,Analyst,2026-06-04T09:59:19,yes,55,,,,,LATE
+W2-0409,healthcare-compliance,eli.i@campus-d.example,Eli I.,,Student,2026-06-04T21:39:18,yes,15,spreadsheets,yes,within_3_months,"Sorry if covered already, Will the slides be shared? Thanks!",LATE
+W2-0424,healthcare-compliance,nina.h@u0156.example,Nina H.,U-0156 Freight Forwarder,Director,2026-06-03T02:17:46,yes,60,spreadsheets,evaluating,no_timeline,,LATE
+W2-0471,healthcare-compliance,tove.m@hollin-group.example,Tove M.,Hlolin Reach Installations,Scheduling Coordinator,2026-06-06T16:53:03,yes,28,none,evaluating,within_3_months,Is there a per-seat price for a team of 400? (for our team),LATE
+W2-0495,healthcare-compliance,mara.n@inbox-four.example,Mara N.,,Site Manager,2026-06-08T02:35:37,yes,34,legacy_scheduling_software,not_sure,three_to_six_months,,LATE
+W2-0530,healthcare-compliance,zeno.c@c0203.example,Zeno C.,c-0203,Freelance planner,2026-06-08T17:26:16,yes,51,,,,,LATE
+W2-0537,healthcare-compliance,noor.o@u0206.example,Noor O.,U-0206 Diagnostic Lab Group,Head of Workforce,2026-06-10T13:30:00,yes,30,,,,,LATE
+W2-0554,healthcare-compliance,maren.v@c0216.example,Maren V.,C-0216 Management Consultancy,Business advisor,2026-06-10T06:14:24,yes,2,,,,,LATE
+W2-0576,healthcare-compliance,bruno.c@college-c.example,Bruno C.,Univ.,Looking for new role,2026-06-09T13:40:02,yes,3,none,yes,three_to_six_months,,LATE
+W2-0581,healthcare-compliance,anja.f@tidewellreachcaregroup.example,Anja F.,tidewell reach care group,Finance Director,2026-06-09T16:07:48,yes,15,,,,Will the slides be shared? Thanks!,LATE
+W2-0586,healthcare-compliance,zeno.k@u0231.example,Zeno K.,u-0231,Compliance Manager,2026-06-07T06:20:57,yes,53,,,,,LATE
+W2-0605,healthcare-compliance,alma.v@glenmoor-group.example,Alma V.,Glenmoor Quay,Operations Analyst,2026-06-10T15:02:00,yes,57,in_house_tool,not_sure,three_to_six_months,,LATE
+W2-0606,healthcare-compliance,edda.h@pinecrestmedicaltransport.example,Edda H.,Pinecrest Medical Transport,HR Manager,2026-06-10T15:17:00,yes,38,,,,,LATE
+W2-0607,healthcare-compliance,floor.t@aldertechnicalservices.example,Floor T.,ALDER TECHNICAL SERVICES,Depot Manager,2026-06-10T15:14:00,yes,51,,,,"Sorry if covered already, Can staff swap shifts without a manager? Thanks",LATE
+W2-0608,healthcare-compliance,ilan.p@u0237.example,Ilan P.,u-0237,Ops Mgr,2026-06-10T15:05:00,yes,26,in_house_tool,yes,three_to_six_months,,LATE
+W2-0609,healthcare-compliance,hedi.d@u0238.example,Hedi D.,U-0238 Diagnostic Lab Group Ltd,Coordinator,2026-06-10T15:23:00,yes,40,in_house_tool,no,six_to_twelve_months,,LATE
+W2-0610,healthcare-compliance,kirsi.d@zephyrhealthservices.example,Kirsi D.,Zephyr Health Services,Care Operations Director,2026-06-10T15:08:00,yes,35,in_house_tool,yes,no_timeline,Is there a per-seat price for a team of 40? (for our team),LATE

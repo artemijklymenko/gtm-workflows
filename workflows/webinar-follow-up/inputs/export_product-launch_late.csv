@@ -1,0 +1,21 @@
+reg_id,webinar_id,email,name,company,job_title,registered_at,attended,minutes_watched,poll_current_tool,poll_replacing,poll_timeline,question,updated_at
+W3-0655,product-launch,viggo.w@hollinstores.example,Viggo W.,Hollin,Operations Director,2026-10-11T19:30:45,yes,12,spreadsheets,not_sure,no_timeline,One more thing: How long does migration from spreadsheets take?,LATE
+W3-0665,product-launch,ilan.v@yarrowtechnicalservices.example,Ilan V.,Yarrow Tech Svcs,Service Delivery Manager,2026-10-14T01:05:09,yes,49,legacy_scheduling_software,evaluating,no_timeline,,LATE
+W3-0674,product-launch,quin.l@u0252.example,Quin L.,U-0252 Electronics Retailer,Scheduling Coordinator,2026-10-13T02:32:53,yes,26,none,evaluating,no_timeline,,LATE
+W3-0785,product-launch,bram.p@freemail-one.example,Bram P.,n/a,Transport Planner,2026-10-09T16:50:07,yes,11,,,,,LATE
+W3-0815,product-launch,gia.o@u0311.example,Gia O.,Company U-0311,Operations Director,2026-10-13T05:57:36,yes,12,competitor_tool,yes,within_3_months,Will the slides be shared? (for our team),LATE
+W3-0817,product-launch,emil.r@willowmeregategrocers.example,Emil R.,Willowmere Gate Grocers,Head of Operations,2026-10-10T00:42:56,yes,40,legacy_scheduling_software,evaluating,six_to_twelve_months,"Hi, What would our budget need to be for 60 seats? Thanks!",LATE
+W3-0848,product-launch,dara.b@webmail-three.example,Dara B.,none,Seeking operations roles,2026-10-12T17:28:28,yes,56,,,,"Sorry if covered already, Is there a recording? (for our team)",LATE
+W3-0850,product-launch,ren.b@u0322.example,Ren B.,Company U-0322,Site Manager,2026-10-12T09:51:17,yes,16,legacy_scheduling_software,no,within_3_months,,LATE
+W3-0894,product-launch,robin.a@kelderbycargo.example,Robin A.,Kelderby Cargo,Planning Manager,2026-10-12T17:46:15,yes,22,,,,,LATE
+W3-0895,product-launch,cleo.b@webmail-three.example,Cleo B.,Ironbridge,"Director, Field Operations",2026-10-09T17:28:11,yes,36,in_house_tool,evaluating,six_to_twelve_months,,LATE
+W3-0898,product-launch,mika.l@greywaterquaytransport.example,Mika L.,Greywater Quay Transport,"Director, Field Operations",2026-10-12T22:54:16,yes,28,,,,,LATE
+W3-0913,product-launch,dina.d@tallowreachinstallations.example,Dina D.,Tallow,IT Manager,2026-10-11T17:53:38,yes,54,,,,,LATE
+W3-0914,product-launch,zeno.v@u0343.example,Zeno V.,U-0343 Warehouse Operator Ltd,Dispatch Manager,2026-10-03T23:09:12,yes,36,legacy_scheduling_software,yes,no_timeline,Do you give a discount for annual billing?,LATE
+W3-0923,product-launch,vera.d@greywatermaintenance.example,Vera D.,Greywater Maintenance,Fleet Operations Lead,2026-10-11T12:48:49,yes,31,spreadsheets,yes,no_timeline,,LATE
+W3-0960,product-launch,dara.w@quillgategatemedicaltransport.example,Dara W.,Quillgate Gate Medical Transport,Operations Analyst,2026-10-14T16:09:00,yes,38,legacy_scheduling_software,not_sure,no_timeline,Quick question: Can you share the licence cost for 80 people?,LATE
+W3-0961,product-launch,noor.r@lindenmaintenance.example,Noor R.,Linden,Finance Director,2026-10-14T16:01:00,yes,17,,,,,LATE
+W3-0962,product-launch,floor.f@blackthorncargo.example,Floor F.,Blackthorn Cargo,"Director, Field Operations",2026-10-14T16:22:00,yes,13,spreadsheets,evaluating,six_to_twelve_months,,LATE
+W3-0963,product-launch,alma.c@ambergatecrosstechnicalservices.example,Alma C.,Ambergate Cross Tech Svcs,Depot Manager,2026-10-14T16:23:00,yes,38,in_house_tool,no,three_to_six_months,,LATE
+W3-0964,product-launch,quin.o@u0357.example,Quin O.,U-0357 Private Clinic Group,Director,2026-10-14T16:04:00,yes,45,legacy_scheduling_software,not_sure,six_to_twelve_months,,LATE
+W3-0965,product-launch,greta.i@stonebrookcaregroup.example,Greta I.,Stonebrook  Care  Group,IT Manager,2026-10-14T16:22:00,yes,60,in_house_tool,yes,no_timeline,,LATE

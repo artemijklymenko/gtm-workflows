@@ -1,0 +1,99 @@
+# Every rule, threshold, seed and the as-of date of the pipeline.
+# The generator's planted values are NOT here (see generator_config.yaml).
+# Items marked ASSUMPTION are design-time choices. None was tuned on the outcome backtest.
+
+seed: 14014
+as_of: 2026-11-30
+data_dir: data/out
+inputs_dir: workflows/webinar-follow-up/inputs
+out_dir: workflows/webinar-follow-up/out
+reports_dir: workflows/webinar-follow-up/reports
+
+internal_domains: [nethbrook.example]
+personal_domains: [freemail-one.example, freemail-two.example, webmail-three.example, inbox-four.example]
+academic_domains: [uni-a.example, uni-b.example, college-c.example, campus-d.example]
+
+intake:
+  max_extra_minutes: 5          # minutes watched may exceed the webinar length by this much before the row is rejected
+  merge_two_email_duplicates: true
+
+matching:
+  legal_suffixes: [ltd, limited, gmbh, bv, nv, sa, sl, srl, spa, sas, ag, ab, oy, inc, llc, plc, co, corp]
+  abbreviations: {svcs: services, svc: services, tech: technical, dist: distribution, intl: international, "&": and, mgmt: management, hc: healthcare}
+  auto_threshold: 0.90          # best name score at or above this, with the gap below, attaches
+  min_gap: 0.08
+  queue_floor: 0.70             # from here to the auto threshold: review queue with the guess shown
+  name_only_on_business_domain: true   # a business domain unknown to the CRM may attach by name alone
+
+enrichment:
+  industry_to_vertical:
+    freight forwarder: Logistics
+    courier operator: Logistics
+    warehouse operator: Logistics
+    last-mile carrier: Logistics
+    field maintenance contractor: Field Services
+    technical installer: Field Services
+    facilities services: Field Services
+    grocery chain: Retail
+    fashion retailer: Retail
+    electronics retailer: Retail
+    private clinic group: Healthcare
+    home care provider: Healthcare
+    diagnostic lab group: Healthcare
+  consulting_industries: [management consultancy, staffing agency, systems integrator]
+  competitor_industries: [scheduling software vendor]
+
+classification:
+  student_title_keywords: [student, graduate, job seeker, jobseeker, looking for, seeking, between roles, intern at university, thesis]
+  consultant_title_keywords: [consultant, advisor, adviser, freelance]
+  order: [competitor, student_or_job_seeker, open_deal, customer, target_account, new_company_in_profile, outside_profile, unknown]
+
+score:                          # 0 to 100
+  attended: 30
+  share_watched: 30             # points at 100 percent watched, linear
+  asked_question: 15
+  replacing_tool: {yes: 12, evaluating: 6, no: 0, not_sure: 0}
+  timeline: {within_3_months: 13, three_to_six_months: 8, six_to_twelve_months: 3, no_timeline: 0}
+  bands: {high: 60, medium: 35}   # at or above: high. at or above: medium. below: low. no-show: none
+  engaged_rule: score             # score | attended (the alternative is used only for the step-to-cut comparison)
+
+routing:
+  sdr_segments:                 # ASSUMPTION: the shared data gives SDRs no segment cover
+    R12: [LOG_MM, LOG_ENT]
+    R13: [FS_SMB, FS_MM]
+    R14: [RET_MM]
+    R15: [HC_MM]
+  sdr_daily_cap: 8              # ASSUMPTION
+  customer_question_due_days: 1
+  suppression:
+    recent_touch_days: 5
+    escalation_open_statuses: [open, escalated]
+
+clock:
+  work_start: "09:00"
+  work_end: "17:30"
+  export_lag_minutes: 20
+  run_base_minutes: 6
+  run_minutes_per_row: 0.01
+  late_arrival_time: "14:00"    # on the next working day
+  nurture_batch_time: "09:00"   # next working day
+  target_working_hours: 4       # for open-deal and engaged follow-ups
+
+outcomes:
+  meeting_window_days: 14
+  fast_effect_hours: 8          # not a rule: the backtest compares queued within the target against later
+  min_cell: 30                  # below this many people a cell is flagged too small
+  bootstrap_resamples: 400
+  bootstrap_seed: 7
+
+question_topics:                # first match wins, in this order
+  pricing: [price, pricing, cost, per seat, licence, license, discount, budget]
+  overtime_and_rules: [overtime, working-time, working time, rest period, labour law, labor law, break rules]
+  compliance_and_audit: [audit, compliance, inspection, regulat, certif, evidence]
+  payroll_and_integrations: [payroll, integrat, hr system, export, api, connect]
+  routes_and_dispatch: [route, dispatch, driver, travel time, depot, map]
+  migration_and_pilot: [migrat, pilot, trial, onboard, rollout, switch from, move from]
+  mobile_and_offline: [offline, mobile, app, phone]
+  shift_swaps_and_planning: [swap, rota, roster, shift plan, availability, absence, sickness]
+  data_and_security: [hosted, hosting, data residency, security, gdpr, privacy]
+  support_issue: [failed, error, broken, not working, who should i contact, bug, outage]

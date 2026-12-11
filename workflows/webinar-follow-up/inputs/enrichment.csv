@@ -1,0 +1,692 @@
+domain,company_label,industry,employees,country
+alderbayinstallations.example,Alder Bay Installations,utilities maintenance,281,Poland
+alderlogistics.example,Alder Logistics,last-mile delivery,4159,France
+aldermaintenance.example,Alder Maintenance,telecom installation,179,Netherlands
+alderstores.example,Alder Stores,diy and home improvement,433,Netherlands
+aldertechnicalservices.example,Alder Technical Services,hvac and building services,205,Germany
+ambergatecaregroup.example,Ambergate Care Group,diagnostic labs,227,Ireland
+ambergatecargo.example,Ambergate Cargo,courier services,284,France
+ambergatefreight.example,Ambergate Freight,warehousing and distribution,1882,United Kingdom
+ambergatelineinstallations.example,Ambergate Line Installations,telecom installation,82,Netherlands
+ambergatereachcourier.example,Ambergate Reach Courier,freight and transport,111,Germany
+ambergateridgefieldservices.example,Ambergate Ridge Field Services,utilities maintenance,61,Germany
+ambergateyardtechnicalservices.example,Ambergate Yard Technical Services,electrical contracting,34,Belgium
+ashgrovegatecargo.example,Ashgrove Gate Cargo,courier services,2263,United Kingdom
+ashgrovelinecargo.example,Ashgrove Line Cargo,courier services,2766,Netherlands
+ashgrovelinedistribution.example,Ashgrove Line Distribution,freight and transport,180,Ireland
+ashgrovemarket.example,Ashgrove Market,consumer electronics retail,537,Netherlands
+ashgroveworkshomecare.example,Ashgrove Works Home Care,diagnostic labs,763,Germany
+ashgroveyardengineeringservices.example,Ashgrove Yard Engineering Services,facilities maintenance,23,Italy
+bellwethercourier.example,Bellwether Courier,last-mile delivery,4425,United Kingdom
+bellwetherengineeringservices.example,Bellwether Engineering Services,utilities maintenance,45,Poland
+bellwetherhaulage.example,Bellwether Haulage,courier services,253,Ireland
+bellwetherlineinstallations.example,Bellwether Line Installations,electrical contracting,75,Netherlands
+bellwetherpointdistribution.example,Bellwether Point Distribution,courier services,1000,Belgium
+bellwetherreachinstallations.example,Bellwether Reach Installations,telecom installation,424,Germany
+bellwethertransport.example,Bellwether Transport,courier services,316,Germany
+birchfieldbaytechnicalservices.example,Birchfield Bay Technical Services,hvac and building services,512,Poland
+birchfieldbridgecourier.example,Birchfield Bridge Courier,warehousing and distribution,262,Sweden
+birchfieldengineeringservices.example,Birchfield Engineering Services,utilities maintenance,62,Italy
+birchfieldstores.example,Birchfield Stores,grocery retail,206,Germany
+birchfieldtechnicalservices.example,Birchfield Technical Services,electrical contracting,76,France
+birchfieldyardhomegarden.example,Birchfield Yard Home & Garden,grocery retail,386,Portugal
+blackthorncargo.example,Blackthorn Cargo,courier services,314,Netherlands
+blackthornengineeringservices.example,Blackthorn Engineering Services,telecom installation,324,Germany
+blackthornfieldservices.example,Blackthorn Field Services,telecom installation,46,France
+blackthornhaulage.example,Blackthorn Haulage,last-mile delivery,3860,Netherlands
+blackthornlogistics.example,Blackthorn Logistics,courier services,101,Sweden
+blackthornpointmarket.example,Blackthorn Point Market,grocery retail,1000,Sweden
+blackthornridgeinstallations.example,Blackthorn Ridge Installations,facilities maintenance,141,Spain
+brackenridgecrosstransport.example,Brackenridge Cross Transport,freight and transport,1210,Ireland
+brackenridgepointtechnicalservices.example,Brackenridge Point Technical Services,utilities maintenance,66,Belgium
+brackenridgereachfreight.example,Brackenridge Reach Freight,last-mile delivery,4580,Spain
+brackenridgeridgefieldservices.example,Brackenridge Ridge Field Services,facilities maintenance,33,France
+brackenridgeridgefreight.example,Brackenridge Ridge Freight,freight and transport,1000,United Kingdom
+brackenridgeridgegrocers.example,Brackenridge Ridge Grocers,grocery retail,296,Poland
+brightwellcourier.example,Brightwell Courier,last-mile delivery,4109,France
+brightwelldistribution.example,Brightwell Distribution,last-mile delivery,179,Poland
+brightwellhomecare.example,Brightwell Home Care,private clinics,940,Portugal
+brightwellmarket.example,Brightwell Market,consumer electronics retail,137,Portugal
+brightwellquayengineeringservices.example,Brightwell Quay Engineering Services,telecom installation,94,Ireland
+brightwellworksinstallations.example,Brightwell Works Installations,utilities maintenance,775,Italy
+c0015.example,Firm C-0015 (staffing agency),staffing agency,195,Netherlands
+c0021.example,Firm C-0021 (management consultancy),management consultancy,241,Netherlands
+c0028.example,Firm C-0028 (management consultancy),management consultancy,38,Poland
+c0032.example,Firm C-0032 (systems integrator),systems integrator,194,Netherlands
+c0038.example,Firm C-0038 (management consultancy),management consultancy,389,Denmark
+c0048.example,Firm C-0048 (management consultancy),management consultancy,119,United Kingdom
+c0070.example,Firm C-0070 (staffing agency),staffing agency,150,Sweden
+c0072.example,Firm C-0072 (staffing agency),,336,Denmark
+c0079.example,Firm C-0079 (systems integrator),systems integrator,73,Spain
+c0082.example,Firm C-0082 (management consultancy),management consultancy,207,Sweden
+c0107.example,Firm C-0107 (systems integrator),systems integrator,44,Belgium
+c0125.example,Firm C-0125 (management consultancy),management consultancy,334,Denmark
+c0132.example,Firm C-0132 (systems integrator),systems integrator,218,Denmark
+c0143.example,Firm C-0143 (systems integrator),systems integrator,117,United Kingdom
+c0150.example,Firm C-0150 (systems integrator),systems integrator,382,Netherlands
+c0154.example,Firm C-0154 (management consultancy),management consultancy,56,Sweden
+c0164.example,Firm C-0164 (management consultancy),management consultancy,53,Austria
+c0175.example,Firm C-0175 (management consultancy),management consultancy,28,Germany
+c0186.example,Firm C-0186 (systems integrator),systems integrator,245,Austria
+c0191.example,Firm C-0191 (staffing agency),,366,Ireland
+c0203.example,Firm C-0203 (management consultancy),management consultancy,202,Sweden
+c0204.example,Firm C-0204 (management consultancy),management consultancy,147,Germany
+c0205.example,Firm C-0205 (systems integrator),systems integrator,226,Spain
+c0208.example,Firm C-0208 (staffing agency),staffing agency,131,Ireland
+c0211.example,Firm C-0211 (management consultancy),management consultancy,269,Austria
+c0216.example,Firm C-0216 (management consultancy),management consultancy,74,Ireland
+c0221.example,Firm C-0221 (systems integrator),systems integrator,54,Austria
+c0249.example,Firm C-0249 (staffing agency),staffing agency,240,Poland
+c0258.example,Firm C-0258 (staffing agency),,182,Germany
+c0260.example,Firm C-0260 (systems integrator),systems integrator,19,Netherlands
+c0264.example,Firm C-0264 (management consultancy),management consultancy,359,Poland
+c0278.example,Firm C-0278 (staffing agency),staffing agency,47,Italy
+c0286.example,Firm C-0286 (systems integrator),systems integrator,117,Belgium
+c0287.example,Firm C-0287 (systems integrator),systems integrator,252,Poland
+c0313.example,Firm C-0313 (management consultancy),management consultancy,360,Portugal
+c0317.example,Firm C-0317 (staffing agency),staffing agency,377,Sweden
+c0323.example,Firm C-0323 (systems integrator),systems integrator,90,United Kingdom
+c0346.example,Firm C-0346 (systems integrator),systems integrator,352,Portugal
+c0353.example,Firm C-0353 (staffing agency),staffing agency,302,France
+cairnholtcargo.example,Cairnholt Cargo,courier services,466,Poland
+cairnholtfreight.example,Cairnholt Freight,freight and transport,1682,Italy
+cairnholthealthservices.example,Cairnholt Health Services,medical transport,101,Germany
+cairnholttechnicalservices.example,Cairnholt Technical Services,hvac and building services,48,Germany
+clearwellgrocers.example,Clearwell Grocers,grocery retail,436,Ireland
+clearwellinstallations.example,Clearwell Installations,electrical contracting,295,Italy
+clearwellmaintenance.example,Clearwell Maintenance,facilities maintenance,74,United Kingdom
+clearwellpointinstallations.example,Clearwell Point Installations,electrical contracting,22,Germany
+clearwellquayinstallations.example,Clearwell Quay Installations,telecom installation,487,France
+clearwelltechnicalservices.example,Clearwell Technical Services,telecom installation,43,Netherlands
+clearwellworksfreight.example,Clearwell Works Freight,last-mile delivery,1861,Germany
+clearwellyardinstallations.example,Clearwell Yard Installations,facilities maintenance,464,Spain
+cobaltbaytransport.example,Cobalt Bay Transport,last-mile delivery,1226,Germany
+cobaltcourier.example,Cobalt Courier,freight and transport,1001,Italy
+cobalthealthservices.example,Cobalt Health Services,medical transport,476,Spain
+cobaltinstallations.example,Cobalt Installations,utilities maintenance,132,France
+cobaltridgedistribution.example,Cobalt Ridge Distribution,freight and transport,253,Portugal
+cobaltvalemaintenance.example,Cobalt Vale Maintenance,electrical contracting,43,Austria
+copperfieldcourier.example,Copperfield Courier,courier services,1964,Italy
+copperfielddistribution.example,Copperfield Distribution,last-mile delivery,5313,Germany
+copperfieldfreight.example,Copperfield Freight,warehousing and distribution,196,Poland
+copperfieldgatecaregroup.example,Copperfield Gate Care Group,diagnostic labs,160,Portugal
+copperfieldhaulage.example,Copperfield Haulage,last-mile delivery,150,United Kingdom
+copperfieldhomecare.example,Copperfield Home Care,home care,289,France
+copperfieldmarket.example,Copperfield Market,fashion retail,445,Portugal
+copperfieldpointfreight.example,Copperfield Point Freight,freight and transport,3901,France
+copperfieldreachretail.example,Copperfield Reach Retail,diy and home improvement,344,France
+drummondfieldservices.example,Drummond Field Services,facilities maintenance,282,France
+drummondgatefieldservices.example,Drummond Gate Field Services,hvac and building services,91,France
+drummondmaintenance.example,Drummond Maintenance,facilities maintenance,308,France
+drummondridgemaintenance.example,Drummond Ridge Maintenance,utilities maintenance,48,Germany
+drummondyardfreight.example,Drummond Yard Freight,freight and transport,219,Ireland
+drummondyardhomegarden.example,Drummond Yard Home & Garden,fashion retail,1000,Ireland
+dunmorecargo.example,Dunmore Cargo,warehousing and distribution,421,Germany
+dunmoredistribution.example,Dunmore Distribution,freight and transport,474,Netherlands
+dunmorepointinstallations.example,Dunmore Point Installations,hvac and building services,30,France
+dunmoreretail.example,Dunmore Retail,fashion retail,620,Belgium
+eastvalebridgemaintenance.example,Eastvale Bridge Maintenance,electrical contracting,382,Netherlands
+eastvalecrossmedicaltransport.example,Eastvale Cross Medical Transport,medical transport,270,Sweden
+eastvalelinetransport.example,Eastvale Line Transport,warehousing and distribution,219,Ireland
+eastvalelogistics.example,Eastvale Logistics,courier services,847,Germany
+eastvalereachcargo.example,Eastvale Reach Cargo,freight and transport,1000,Austria
+eastvaletechnicalservices.example,Eastvale Technical Services,electrical contracting,320,Germany
+eastvaleworksengineeringservices.example,Eastvale Works Engineering Services,telecom installation,47,Spain
+elmsteaddistribution.example,Elmstead Distribution,freight and transport,2534,France
+elmsteadfreight.example,Elmstead Freight,freight and transport,2170,France
+elmsteadhomegarden.example,Elmstead Home & Garden,grocery retail,115,Italy
+eskdaleclinics.example,Eskdale Clinics,medical transport,372,Germany
+eskdalecrossengineeringservices.example,Eskdale Cross Engineering Services,facilities maintenance,51,Sweden
+eskdalefieldservices.example,Eskdale Field Services,telecom installation,34,Netherlands
+eskdaletechnicalservices.example,Eskdale Technical Services,hvac and building services,43,Belgium
+everleycourier.example,Everley Courier,courier services,3017,Germany
+everleyfieldservices.example,Everley Field Services,facilities maintenance,68,Netherlands
+everleygatecourier.example,Everley Gate Courier,freight and transport,281,Ireland
+everleypointcourier.example,Everley Point Courier,freight and transport,9448,Ireland
+everleytechnicalservices.example,Everley Technical Services,telecom installation,53,Netherlands
+fallowmerehealthservices.example,Fallowmere Health Services,private clinics,207,Italy
+fallowmerelogistics.example,Fallowmere Logistics,warehousing and distribution,220,Portugal
+fallowmeretransport.example,Fallowmere Transport,last-mile delivery,306,Portugal
+farrowdalequaystores.example,Farrowdale Quay Stores,fashion retail,588,Portugal
+farrowdaleyardhaulage.example,Farrowdale Yard Haulage,last-mile delivery,361,Germany
+fernhillbayclinics.example,Fernhill Bay Clinics,medical transport,210,United Kingdom
+fernhillfieldservices.example,Fernhill Field Services,telecom installation,352,Spain
+fernhillgateengineeringservices.example,Fernhill Gate Engineering Services,utilities maintenance,57,United Kingdom
+fernhillgatestores.example,Fernhill Gate Stores,consumer electronics retail,585,Netherlands
+fernhillhomecare.example,Fernhill Home Care,diagnostic labs,442,Germany
+fernhillmaintenance.example,Fernhill Maintenance,utilities maintenance,351,Poland
+fernhillreachengineeringservices.example,Fernhill Reach Engineering Services,electrical contracting,334,Italy
+foxhollowcrosscargo.example,Foxhollow Cross Cargo,warehousing and distribution,2578,Belgium
+foxhollowgateretail.example,Foxhollow Gate Retail,fashion retail,178,Italy
+foxhollowinstallations.example,Foxhollow Installations,telecom installation,101,Italy
+foxhollowreachhomecare.example,Foxhollow Reach Home Care,diagnostic labs,215,Italy
+foxhollowridgegrocers.example,Foxhollow Ridge Grocers,consumer electronics retail,215,France
+garnetengineeringservices.example,Garnet Engineering Services,telecom installation,33,Spain
+garnethomegarden.example,Garnet Home & Garden,fashion retail,287,Portugal
+garnetlineengineeringservices.example,Garnet Line Engineering Services,telecom installation,22,France
+garnetpointengineeringservices.example,Garnet Point Engineering Services,electrical contracting,258,Austria
+garnetridgemedicaltransport.example,Garnet Ridge Medical Transport,medical transport,136,Portugal
+garnetworksfieldservices.example,Garnet Works Field Services,electrical contracting,161,Portugal
+glenmoorbaylogistics.example,Glenmoor Bay Logistics,warehousing and distribution,5102,France
+glenmoorvalefieldservices.example,Glenmoor Vale Field Services,facilities maintenance,25,Denmark
+glenmoorvalestores.example,Glenmoor Vale Stores,diy and home improvement,317,Spain
+greshambridgelogistics.example,Gresham Bridge Logistics,warehousing and distribution,2191,Belgium
+greshamgrocers.example,Gresham Grocers,fashion retail,230,Italy
+greshampointretail.example,Gresham Point Retail,diy and home improvement,174,Sweden
+greshamretail.example,Gresham Retail,consumer electronics retail,126,Sweden
+greshamtechnicalservices.example,Gresham Technical Services,facilities maintenance,46,Sweden
+greywatercrosscourier.example,Greywater Cross Courier,warehousing and distribution,139,France
+greywaterdistribution.example,Greywater Distribution,freight and transport,9584,Spain
+greywaterhomecare.example,Greywater Home Care,home care,188,France
+greywatermaintenance.example,Greywater Maintenance,utilities maintenance,240,Netherlands
+greywaterquaytransport.example,Greywater Quay Transport,last-mile delivery,382,France
+greywaterreachlogistics.example,Greywater Reach Logistics,courier services,2758,Germany
+greywatertechnicalservices.example,Greywater Technical Services,utilities maintenance,223,Spain
+greywatervalelogistics.example,Greywater Vale Logistics,freight and transport,3965,United Kingdom
+halcyondistribution.example,Halcyon Distribution,freight and transport,568,Germany
+halcyongrocers.example,Halcyon Grocers,grocery retail,764,Poland
+halcyonhaulage.example,Halcyon Haulage,courier services,1315,Portugal
+halcyonreachfieldservices.example,Halcyon Reach Field Services,electrical contracting,376,Sweden
+halcyonretail.example,Halcyon Retail,grocery retail,279,Spain
+halcyonstores.example,Halcyon Stores,grocery retail,213,Germany
+halcyontechnicalservices.example,Halcyon Technical Services,utilities maintenance,287,Austria
+halcyonyarddistribution.example,Halcyon Yard Distribution,freight and transport,696,United Kingdom
+harborcargo.example,Harbor Cargo,warehousing and distribution,754,Italy
+harborengineeringservices.example,Harbor Engineering Services,telecom installation,50,Germany
+harborlinemaintenance.example,Harbor Line Maintenance,electrical contracting,41,Germany
+harborpointinstallations.example,Harbor Point Installations,electrical contracting,20,Poland
+harborridgecourier.example,Harbor Ridge Courier,last-mile delivery,781,Poland
+harboryardtechnicalservices.example,Harbor Yard Technical Services,utilities maintenance,20,Italy
+hazelwickbridgefreight.example,Hazelwick Bridge Freight,freight and transport,1717,Italy
+hazelwickcourier.example,Hazelwick Courier,freight and transport,4366,Poland
+hazelwickmaintenance.example,Hazelwick Maintenance,utilities maintenance,36,United Kingdom
+hazelwickpointengineeringservices.example,Hazelwick Point Engineering Services,hvac and building services,62,Netherlands
+hazelwickstores.example,Hazelwick Stores,grocery retail,608,Netherlands
+hazelwickworkstechnicalservices.example,Hazelwick Works Technical Services,utilities maintenance,29,Sweden
+heronsgatecrosscargo.example,Heronsgate Cross Cargo,warehousing and distribution,187,Germany
+heronsgategatemedicaltransport.example,Heronsgate Gate Medical Transport,private clinics,539,Spain
+heronsgatehomegarden.example,Heronsgate Home & Garden,fashion retail,429,Germany
+heronsgatepointcaregroup.example,Heronsgate Point Care Group,private clinics,366,Italy
+heronsgateretail.example,Heronsgate Retail,fashion retail,280,Spain
+hollincrosslogistics.example,Hollin Cross Logistics,freight and transport,3889,Austria
+hollinengineeringservices.example,Hollin Engineering Services,facilities maintenance,40,Spain
+hollinfieldservices.example,Hollin Field Services,electrical contracting,52,Austria
+hollininstallations.example,Hollin Installations,hvac and building services,28,Spain
+hollinquaytechnicalservices.example,Hollin Quay Technical Services,utilities maintenance,263,Spain
+hollinstores.example,Hollin Stores,fashion retail,1000,Sweden
+hollinvalegrocers.example,Hollin Vale Grocers,diy and home improvement,540,France
+inglenookcaregroup.example,Inglenook Care Group,medical transport,375,Netherlands
+inglenooklogistics.example,Inglenook Logistics,freight and transport,3378,France
+inglenookquayretail.example,Inglenook Quay Retail,grocery retail,833,France
+inglenookridgefieldservices.example,Inglenook Ridge Field Services,electrical contracting,300,France
+inglenooktechnicalservices.example,Inglenook Technical Services,hvac and building services,23,Austria
+ironbridgebridgestores.example,Ironbridge Bridge Stores,consumer electronics retail,175,Poland
+ironbridgecargo.example,Ironbridge Cargo,freight and transport,6064,Poland
+ironbridgecourier.example,Ironbridge Courier,freight and transport,363,Belgium
+ironbridgedistribution.example,Ironbridge Distribution,last-mile delivery,364,Italy
+ironbridgelinemedicaltransport.example,Ironbridge Line Medical Transport,diagnostic labs,504,Spain
+ironbridgequaylogistics.example,Ironbridge Quay Logistics,freight and transport,2392,Poland
+ironbridgeworksinstallations.example,Ironbridge Works Installations,hvac and building services,226,Germany
+juniperclinics.example,Juniper Clinics,medical transport,573,Belgium
+junipercrossmarket.example,Juniper Cross Market,grocery retail,101,Spain
+juniperinstallations.example,Juniper Installations,electrical contracting,149,Spain
+juniperquaytechnicalservices.example,Juniper Quay Technical Services,telecom installation,25,Netherlands
+junipertechnicalservices.example,Juniper Technical Services,facilities maintenance,216,Spain
+juniperworkshomecare.example,Juniper Works Home Care,private clinics,623,Germany
+k01-labs.example,Competitor K-01 (scheduling software vendor),scheduling software vendor,900,Spain
+k02-labs.example,Competitor K-02 (scheduling software vendor),scheduling software vendor,80,Poland
+k03-labs.example,Competitor K-03 (scheduling software vendor),scheduling software vendor,300,Poland
+k04-labs.example,Competitor K-04 (scheduling software vendor),scheduling software vendor,900,United Kingdom
+k06-labs.example,Competitor K-06 (scheduling software vendor),scheduling software vendor,300,Poland
+kelderbybayinstallations.example,Kelderby Bay Installations,telecom installation,48,France
+kelderbybridgeengineeringservices.example,Kelderby Bridge Engineering Services,facilities maintenance,328,Spain
+kelderbybridgehaulage.example,Kelderby Bridge Haulage,freight and transport,459,Belgium
+kelderbycargo.example,Kelderby Cargo,last-mile delivery,4360,Denmark
+kelderbyhealthservices.example,Kelderby Health Services,home care,145,Denmark
+kelderbylinedistribution.example,Kelderby Line Distribution,freight and transport,326,Portugal
+kelderbypointcaregroup.example,Kelderby Point Care Group,diagnostic labs,679,Spain
+kelderbyquaymaintenance.example,Kelderby Quay Maintenance,electrical contracting,307,Italy
+kelderbyridgecargo.example,Kelderby Ridge Cargo,warehousing and distribution,233,Netherlands
+kelderbyridgemarket.example,Kelderby Ridge Market,consumer electronics retail,269,Poland
+kelderbytechnicalservices.example,Kelderby Technical Services,electrical contracting,230,Ireland
+kestrelbridgemedicaltransport.example,Kestrel Bridge Medical Transport,diagnostic labs,321,Italy
+kestrelgatecargo.example,Kestrel Gate Cargo,last-mile delivery,446,Italy
+kestrelmarket.example,Kestrel Market,fashion retail,746,United Kingdom
+kestrelridgemarket.example,Kestrel Ridge Market,grocery retail,260,France
+kestreltechnicalservices.example,Kestrel Technical Services,facilities maintenance,100,Spain
+kingsmeadcrossfieldservices.example,Kingsmead Cross Field Services,electrical contracting,20,Italy
+kingsmeadcrosslogistics.example,Kingsmead Cross Logistics,courier services,1541,Italy
+kingsmeadgrocers.example,Kingsmead Grocers,consumer electronics retail,374,Germany
+kingsmeadhaulage.example,Kingsmead Haulage,warehousing and distribution,1610,Italy
+kingsmeadinstallations.example,Kingsmead Installations,hvac and building services,128,United Kingdom
+kingsmeadmaintenance.example,Kingsmead Maintenance,telecom installation,47,Poland
+kingsmeadtechnicalservices.example,Kingsmead Technical Services,electrical contracting,35,Germany
+larchmoorbridgetechnicalservices.example,Larchmoor Bridge Technical Services,utilities maintenance,33,Spain
+larchmoorcaregroup.example,Larchmoor Care Group,medical transport,407,Poland
+larchmoorgrocers.example,Larchmoor Grocers,grocery retail,1000,Italy
+larchmoormaintenance.example,Larchmoor Maintenance,electrical contracting,38,France
+larchmoorvalemaintenance.example,Larchmoor Vale Maintenance,electrical contracting,879,Belgium
+larchmooryardhomegarden.example,Larchmoor Yard Home & Garden,diy and home improvement,468,Italy
+lindenbridgehomegarden.example,Linden Bridge Home & Garden,grocery retail,429,Italy
+lindenhomegarden.example,Linden Home & Garden,grocery retail,361,Portugal
+lindenmaintenance.example,Linden Maintenance,hvac and building services,66,France
+lindenworksfieldservices.example,Linden Works Field Services,electrical contracting,350,Netherlands
+lockwooddistribution.example,Lockwood Distribution,last-mile delivery,3302,Netherlands
+lockwoodpointfieldservices.example,Lockwood Point Field Services,facilities maintenance,47,Germany
+lowmoorlogistics.example,Lowmoor Logistics,freight and transport,128,France
+lowmoorpointstores.example,Lowmoor Point Stores,consumer electronics retail,369,France
+lowmoorreachhomecare.example,Lowmoor Reach Home Care,home care,211,France
+lowmooryardmarket.example,Lowmoor Yard Market,fashion retail,727,Sweden
+maplecrosscaregroup.example,Maplecross Care Group,medical transport,227,Germany
+maplecrossdistribution.example,Maplecross Distribution,freight and transport,625,Germany
+maplecrosslinegrocers.example,Maplecross Line Grocers,fashion retail,493,Italy
+maplecrosstechnicalservices.example,Maplecross Technical Services,electrical contracting,25,Germany
+marlowgatetechnicalservices.example,Marlow Gate Technical Services,hvac and building services,164,Spain
+marlowinstallations.example,Marlow Installations,utilities maintenance,738,Poland
+marlowmaintenance.example,Marlow Maintenance,electrical contracting,40,Spain
+marlowmedicaltransport.example,Marlow Medical Transport,home care,399,Netherlands
+marlowpointfreight.example,Marlow Point Freight,warehousing and distribution,292,Denmark
+marlowpointinstallations.example,Marlow Point Installations,facilities maintenance,472,Portugal
+marlowstores.example,Marlow Stores,diy and home improvement,542,Spain
+marlowworksdistribution.example,Marlow Works Distribution,courier services,269,Spain
+marlowyardgrocers.example,Marlow Yard Grocers,grocery retail,1000,Poland
+merrowbayhomegarden.example,Merrow Bay Home & Garden,fashion retail,553,Germany
+merrowcargo.example,Merrow Cargo,freight and transport,4498,Germany
+merrowyardengineeringservices.example,Merrow Yard Engineering Services,facilities maintenance,283,Germany
+merrowyardfieldservices.example,Merrow Yard Field Services,hvac and building services,65,United Kingdom
+merrowyardlogistics.example,Merrow Yard Logistics,warehousing and distribution,305,Germany
+millbrookcargo.example,Millbrook Cargo,freight and transport,715,France
+millbrookcourier.example,Millbrook Courier,courier services,2050,Germany
+millbrookfreight.example,Millbrook Freight,courier services,186,Spain
+millbrookhomegarden.example,Millbrook Home & Garden,grocery retail,676,Spain
+millbrookmaintenance.example,Millbrook Maintenance,facilities maintenance,37,Germany
+millbrookmedicaltransport.example,Millbrook Medical Transport,medical transport,195,France
+millbrookreachlogistics.example,Millbrook Reach Logistics,freight and transport,156,France
+millbrookyardfreight.example,Millbrook Yard Freight,freight and transport,4313,France
+northfoldcourier.example,Northfold Courier,courier services,291,Spain
+northfoldcrosscourier.example,Northfold Cross Courier,courier services,117,France
+northfoldengineeringservices.example,Northfold Engineering Services,telecom installation,46,Belgium
+northfoldhomecare.example,Northfold Home Care,private clinics,185,France
+northfoldlinefreight.example,Northfold Line Freight,warehousing and distribution,147,United Kingdom
+northfoldlinehomecare.example,Northfold Line Home Care,diagnostic labs,295,Italy
+northfoldmaintenance.example,Northfold Maintenance,hvac and building services,225,Germany
+northfoldvalemarket.example,Northfold Vale Market,consumer electronics retail,302,France
+northfoldworksfieldservices.example,Northfold Works Field Services,hvac and building services,635,Spain
+northfoldworksinstallations.example,Northfold Works Installations,electrical contracting,61,Belgium
+oakhurstbridgedistribution.example,Oakhurst Bridge Distribution,last-mile delivery,345,Netherlands
+oakhurstcargo.example,Oakhurst Cargo,warehousing and distribution,167,Portugal
+oakhurstengineeringservices.example,Oakhurst Engineering Services,facilities maintenance,352,Denmark
+oakhurstfieldservices.example,Oakhurst Field Services,facilities maintenance,86,Austria
+oakhurstpointfieldservices.example,Oakhurst Point Field Services,electrical contracting,136,France
+oakhurststores.example,Oakhurst Stores,fashion retail,120,Ireland
+oakhurstworksstores.example,Oakhurst Works Stores,grocery retail,783,United Kingdom
+oakhurstyardcaregroup.example,Oakhurst Yard Care Group,medical transport,733,Germany
+orchardhaulage.example,Orchard Haulage,last-mile delivery,5365,France
+orchardlogistics.example,Orchard Logistics,last-mile delivery,436,France
+otterburnbridgestores.example,Otterburn Bridge Stores,grocery retail,848,United Kingdom
+otterburncrosscourier.example,Otterburn Cross Courier,warehousing and distribution,238,Denmark
+otterburnmarket.example,Otterburn Market,diy and home improvement,304,Belgium
+pendlebridgelogistics.example,Pendle Bridge Logistics,freight and transport,340,Germany
+pendlecourier.example,Pendle Courier,last-mile delivery,2432,Spain
+pendlecrossinstallations.example,Pendle Cross Installations,electrical contracting,53,France
+pendledistribution.example,Pendle Distribution,warehousing and distribution,6552,France
+pendlelogistics.example,Pendle Logistics,freight and transport,295,Germany
+pendleridgecourier.example,Pendle Ridge Courier,courier services,3682,Germany
+pendletechnicalservices.example,Pendle Technical Services,electrical contracting,44,United Kingdom
+pendlevalefieldservices.example,Pendle Vale Field Services,hvac and building services,32,Belgium
+pendleyardretail.example,Pendle Yard Retail,consumer electronics retail,606,Germany
+pinecrestbaymarket.example,Pinecrest Bay Market,grocery retail,574,Italy
+pinecrestcrosshomegarden.example,Pinecrest Cross Home & Garden,diy and home improvement,193,France
+pinecrestdistribution.example,Pinecrest Distribution,courier services,1686,France
+pinecresthealthservices.example,Pinecrest Health Services,medical transport,643,Italy
+pinecrestinstallations.example,Pinecrest Installations,telecom installation,37,France
+pinecresttechnicalservices.example,Pinecrest Technical Services,facilities maintenance,269,Sweden
+quillgatebridgeengineeringservices.example,Quillgate Bridge Engineering Services,electrical contracting,94,Germany
+quillgatecaregroup.example,Quillgate Care Group,diagnostic labs,262,Poland
+quillgatecourier.example,Quillgate Courier,warehousing and distribution,435,Denmark
+quillgatefieldservices.example,Quillgate Field Services,facilities maintenance,249,Germany
+quillgategateengineeringservices.example,Quillgate Gate Engineering Services,hvac and building services,109,United Kingdom
+quillgatemaintenance.example,Quillgate Maintenance,telecom installation,85,Belgium
+quillgateworkshomecare.example,Quillgate Works Home Care,medical transport,221,Spain
+raventhorpeclinics.example,Raventhorpe Clinics,home care,231,Germany
+raventhorpecrossgrocers.example,Raventhorpe Cross Grocers,fashion retail,458,France
+raventhorpegatehaulage.example,Raventhorpe Gate Haulage,freight and transport,690,Germany
+raventhorpegrocers.example,Raventhorpe Grocers,diy and home improvement,420,United Kingdom
+raventhorpestores.example,Raventhorpe Stores,fashion retail,233,Austria
+raventhorpetechnicalservices.example,Raventhorpe Technical Services,hvac and building services,288,Poland
+raventhorpetransport.example,Raventhorpe Transport,courier services,1107,Ireland
+redwaterfreight.example,Redwater Freight,courier services,2677,Spain
+redwatergrocers.example,Redwater Grocers,grocery retail,476,Germany
+redwaterhomegarden.example,Redwater Home & Garden,consumer electronics retail,156,Poland
+redwaterlogistics.example,Redwater Logistics,freight and transport,344,Germany
+redwatermaintenance.example,Redwater Maintenance,utilities maintenance,288,Netherlands
+redwateryardhealthservices.example,Redwater Yard Health Services,diagnostic labs,134,France
+ridgewaydistribution.example,Ridgeway Distribution,last-mile delivery,2061,Germany
+ridgewayengineeringservices.example,Ridgeway Engineering Services,hvac and building services,607,Netherlands
+ridgewayfieldservices.example,Ridgeway Field Services,facilities maintenance,45,Spain
+ridgewayhomecare.example,Ridgeway Home Care,medical transport,185,Sweden
+ridgewayinstallations.example,Ridgeway Installations,electrical contracting,48,Germany
+ridgewaymedicaltransport.example,Ridgeway Medical Transport,diagnostic labs,739,Austria
+ridgewayretail.example,Ridgeway Retail,grocery retail,187,Sweden
+rowanbankbaycargo.example,Rowanbank Bay Cargo,warehousing and distribution,1000,Denmark
+rowanbankcaregroup.example,Rowanbank Care Group,home care,352,Belgium
+rowanbankcrosshomecare.example,Rowanbank Cross Home Care,medical transport,182,France
+rowanbankengineeringservices.example,Rowanbank Engineering Services,facilities maintenance,236,Denmark
+rowanbankfieldservices.example,Rowanbank Field Services,facilities maintenance,92,Germany
+rowanbankfreight.example,Rowanbank Freight,courier services,1184,Poland
+rowanbankhaulage.example,Rowanbank Haulage,last-mile delivery,223,Spain
+rowanbankinstallations.example,Rowanbank Installations,utilities maintenance,410,Belgium
+rowanbanklinemaintenance.example,Rowanbank Line Maintenance,telecom installation,472,Spain
+rowanbankpointhomegarden.example,Rowanbank Point Home & Garden,consumer electronics retail,567,France
+rowanbankpointinstallations.example,Rowanbank Point Installations,facilities maintenance,37,Italy
+rowanbankstores.example,Rowanbank Stores,consumer electronics retail,101,Italy
+saltmarshlineclinics.example,Saltmarsh Line Clinics,medical transport,638,Germany
+saltmarshlogistics.example,Saltmarsh Logistics,warehousing and distribution,1791,Netherlands
+sandfordbayhealthservices.example,Sandford Bay Health Services,private clinics,324,Belgium
+sandfordbaymaintenance.example,Sandford Bay Maintenance,utilities maintenance,478,France
+sandfordfreight.example,Sandford Freight,last-mile delivery,684,Spain
+sandfordgateinstallations.example,Sandford Gate Installations,utilities maintenance,338,Netherlands
+sandfordmarket.example,Sandford Market,consumer electronics retail,161,France
+silverlakebridgeengineeringservices.example,Silverlake Bridge Engineering Services,facilities maintenance,46,France
+silverlakebridgemedicaltransport.example,Silverlake Bridge Medical Transport,home care,320,United Kingdom
+silverlakehealthservices.example,Silverlake Health Services,medical transport,700,France
+silverlakelogistics.example,Silverlake Logistics,courier services,4922,United Kingdom
+silverlakeworksmaintenance.example,Silverlake Works Maintenance,utilities maintenance,409,Denmark
+silverlakeyardtechnicalservices.example,Silverlake Yard Technical Services,hvac and building services,100,France
+stonebrookbridgehaulage.example,Stonebrook Bridge Haulage,freight and transport,1087,Austria
+stonebrookcaregroup.example,Stonebrook Care Group,home care,646,Netherlands
+stonebrookfreight.example,Stonebrook Freight,warehousing and distribution,1000,United Kingdom
+stonebrookstores.example,Stonebrook Stores,diy and home improvement,235,Netherlands
+stonebrookvaledistribution.example,Stonebrook Vale Distribution,courier services,793,Spain
+stonebrookworksdistribution.example,Stonebrook Works Distribution,courier services,624,Germany
+summerfieldcaregroup.example,Summerfield Care Group,medical transport,806,Germany
+summerfieldclinics.example,Summerfield Clinics,home care,203,Sweden
+summerfieldcrossgrocers.example,Summerfield Cross Grocers,fashion retail,227,Germany
+summerfieldhealthservices.example,Summerfield Health Services,private clinics,969,Spain
+summerfieldreachinstallations.example,Summerfield Reach Installations,hvac and building services,224,France
+tallowcaregroup.example,Tallow Care Group,diagnostic labs,325,Austria
+tallowfieldservices.example,Tallow Field Services,utilities maintenance,268,Portugal
+tallowgrocers.example,Tallow Grocers,fashion retail,221,Austria
+tallowhomegarden.example,Tallow Home & Garden,consumer electronics retail,396,Netherlands
+tallowinstallations.example,Tallow Installations,telecom installation,433,Netherlands
+tallowreachinstallations.example,Tallow Reach Installations,telecom installation,526,United Kingdom
+tallowreachtechnicalservices.example,Tallow Reach Technical Services,telecom installation,190,Portugal
+thornburybaylogistics.example,Thornbury Bay Logistics,warehousing and distribution,296,Austria
+thornburybridgeinstallations.example,Thornbury Bridge Installations,facilities maintenance,209,Ireland
+thornburycargo.example,Thornbury Cargo,courier services,1000,Germany
+thornburygatehomecare.example,Thornbury Gate Home Care,medical transport,261,Germany
+thornburyinstallations.example,Thornbury Installations,utilities maintenance,21,Austria
+thornburyretail.example,Thornbury Retail,grocery retail,510,Italy
+thornburyyardfieldservices.example,Thornbury Yard Field Services,telecom installation,200,Poland
+tidewellbridgehealthservices.example,Tidewell Bridge Health Services,home care,249,Belgium
+tidewellcrossfieldservices.example,Tidewell Cross Field Services,utilities maintenance,489,United Kingdom
+tidewellreachcaregroup.example,Tidewell Reach Care Group,home care,169,Austria
+tidewellridgemarket.example,Tidewell Ridge Market,consumer electronics retail,525,Spain
+tidewelltransport.example,Tidewell Transport,freight and transport,304,Portugal
+u0003.example,Company U-0003 (freight forwarder),freight forwarder,3988,Portugal
+u0004.example,Company U-0004 (warehouse operator),warehouse operator,3884,United Kingdom
+u0005.example,Company U-0005 (fashion retailer),fashion retailer,113,Sweden
+u0006.example,Company U-0006 (grocery chain),grocery chain,36,France
+u0008.example,Company U-0008 (grocery chain),grocery chain,21,Denmark
+u0010.example,Company U-0010 (facilities services),facilities services,192,Denmark
+u0011.example,Company U-0011 (warehouse operator),warehouse operator,3253,Denmark
+u0012.example,Company U-0012 (facilities services),facilities services,654,Germany
+u0013.example,Company U-0013 (diagnostic lab group),diagnostic lab group,33,United Kingdom
+u0014.example,Company U-0014 (public body),public body,1444,Poland
+u0016.example,Company U-0016 (grocery chain),grocery chain,286,Denmark
+u0018.example,Company U-0018 (last-mile carrier),last-mile carrier,,Austria
+u0019.example,Company U-0019 (fashion retailer),fashion retailer,591,Portugal
+u0020.example,Company U-0020 (field maintenance contractor),field maintenance contractor,831,Belgium
+u0022.example,Company U-0022 (technical installer),technical installer,357,Poland
+u0025.example,Company U-0025 (field maintenance contractor),field maintenance contractor,,Austria
+u0030.example,Company U-0030 (fashion retailer),fashion retailer,898,United Kingdom
+u0031.example,Company U-0031 (public body),public body,2480,Spain
+u0033.example,Company U-0033 (home care provider),home care provider,871,Belgium
+u0034.example,Company U-0034 (last-mile carrier),last-mile carrier,2635,Portugal
+u0035.example,Company U-0035 (retail bank),retail bank,4146,Spain
+u0036.example,Company U-0036 (warehouse operator),warehouse operator,3913,Denmark
+u0039.example,Company U-0039 (retail bank),retail bank,3087,Spain
+u0040.example,Company U-0040 (grocery chain),grocery chain,444,Germany
+u0041.example,Company U-0041 (diagnostic lab group),diagnostic lab group,49,Belgium
+u0042.example,Company U-0042 (grocery chain),grocery chain,605,Portugal
+u0043.example,Company U-0043 (field maintenance contractor),field maintenance contractor,422,Spain
+u0045.example,Company U-0045 (diagnostic lab group),diagnostic lab group,72,Belgium
+u0046.example,Company U-0046 (last-mile carrier),last-mile carrier,928,Denmark
+u0047.example,Company U-0047 (electronics retailer),electronics retailer,157,France
+u0050.example,Company U-0050 (technical installer),technical installer,,Portugal
+u0051.example,Company U-0051 (freight forwarder),freight forwarder,1876,Italy
+u0052.example,Company U-0052 (education provider),education provider,1266,Poland
+u0053.example,Company U-0053 (private clinic group),private clinic group,648,Italy
+u0054.example,Company U-0054 (facilities services),facilities services,426,Portugal
+u0055.example,Company U-0055 (courier operator),courier operator,174,Netherlands
+u0056.example,Company U-0056 (fashion retailer),,669,Germany
+u0058.example,Company U-0058 (facilities services),facilities services,47,Sweden
+u0062.example,Company U-0062 (fashion retailer),,10,Denmark
+u0063.example,Company U-0063 (diagnostic lab group),diagnostic lab group,581,Denmark
+u0065.example,Company U-0065 (diagnostic lab group),diagnostic lab group,72,France
+u0068.example,Company U-0068 (education provider),education provider,3029,Austria
+u0071.example,Company U-0071 (field maintenance contractor),field maintenance contractor,878,Ireland
+u0073.example,Company U-0073 (fashion retailer),fashion retailer,40,France
+u0074.example,Company U-0074 (freight forwarder),freight forwarder,1034,United Kingdom
+u0077.example,Company U-0077 (warehouse operator),,3444,United Kingdom
+u0078.example,Company U-0078 (private clinic group),private clinic group,180,Belgium
+u0080.example,Company U-0080 (last-mile carrier),last-mile carrier,745,Poland
+u0081.example,Company U-0081 (private clinic group),private clinic group,198,Germany
+u0083.example,Company U-0083 (last-mile carrier),last-mile carrier,1366,Poland
+u0084.example,Company U-0084 (private clinic group),private clinic group,369,Portugal
+u0085.example,Company U-0085 (private clinic group),private clinic group,633,Spain
+u0086.example,Company U-0086 (field maintenance contractor),field maintenance contractor,759,Portugal
+u0087.example,Company U-0087 (fashion retailer),fashion retailer,269,Poland
+u0088.example,Company U-0088 (facilities services),,537,Austria
+u0090.example,Company U-0090 (grocery chain),grocery chain,651,Belgium
+u0091.example,Company U-0091 (diagnostic lab group),diagnostic lab group,119,Poland
+u0093.example,Company U-0093 (facilities services),facilities services,732,Ireland
+u0095.example,Company U-0095 (freight forwarder),freight forwarder,2072,Italy
+u0097.example,Company U-0097 (fashion retailer),fashion retailer,,Sweden
+u0098.example,Company U-0098 (home care provider),home care provider,503,Netherlands
+u0099.example,Company U-0099 (last-mile carrier),last-mile carrier,2322,Ireland
+u0101.example,Company U-0101 (manufacturer),manufacturer,4335,Italy
+u0102.example,Company U-0102 (courier operator),courier operator,1487,France
+u0103.example,Company U-0103 (software house),software house,2734,Germany
+u0104.example,Company U-0104 (media agency),media agency,,Portugal
+u0105.example,Company U-0105 (education provider),education provider,3582,Netherlands
+u0106.example,Company U-0106 (home care provider),home care provider,204,United Kingdom
+u0108.example,Company U-0108 (warehouse operator),warehouse operator,712,Netherlands
+u0110.example,Company U-0110 (home care provider),home care provider,789,France
+u0111.example,Company U-0111 (diagnostic lab group),diagnostic lab group,223,United Kingdom
+u0112.example,Company U-0112 (retail bank),,4015,Portugal
+u0114.example,Company U-0114 (public body),public body,4470,Austria
+u0115.example,Company U-0115 (field maintenance contractor),field maintenance contractor,725,Germany
+u0116.example,Company U-0116 (manufacturer),manufacturer,4875,Italy
+u0117.example,Company U-0117 (technical installer),technical installer,,Italy
+u0118.example,Company U-0118 (facilities services),facilities services,250,Ireland
+u0120.example,Company U-0120 (electronics retailer),electronics retailer,38,France
+u0121.example,Company U-0121 (courier operator),courier operator,1764,Sweden
+u0122.example,Company U-0122 (fashion retailer),fashion retailer,726,United Kingdom
+u0123.example,Company U-0123 (technical installer),technical installer,230,Italy
+u0124.example,Company U-0124 (courier operator),courier operator,924,Austria
+u0126.example,Company U-0126 (fashion retailer),fashion retailer,895,Austria
+u0129.example,Company U-0129 (private clinic group),private clinic group,651,Sweden
+u0133.example,Company U-0133 (last-mile carrier),last-mile carrier,768,Sweden
+u0134.example,Company U-0134 (courier operator),courier operator,421,Netherlands
+u0136.example,Company U-0136 (software house),,4049,Poland
+u0137.example,Company U-0137 (freight forwarder),freight forwarder,945,Germany
+u0138.example,Company U-0138 (private clinic group),private clinic group,902,Ireland
+u0139.example,Company U-0139 (education provider),education provider,1889,Belgium
+u0141.example,Company U-0141 (media agency),media agency,4804,Austria
+u0142.example,Company U-0142 (technical installer),technical installer,366,Sweden
+u0144.example,Company U-0144 (freight forwarder),freight forwarder,647,Germany
+u0145.example,Company U-0145 (education provider),education provider,4159,Poland
+u0147.example,Company U-0147 (software house),,4039,Austria
+u0152.example,Company U-0152 (private clinic group),private clinic group,429,United Kingdom
+u0157.example,Company U-0157 (freight forwarder),freight forwarder,902,France
+u0158.example,Company U-0158 (technical installer),technical installer,572,France
+u0161.example,Company U-0161 (home care provider),,812,Portugal
+u0162.example,Company U-0162 (education provider),,3195,Sweden
+u0163.example,Company U-0163 (software house),software house,4630,Ireland
+u0165.example,Company U-0165 (diagnostic lab group),diagnostic lab group,681,Spain
+u0166.example,Company U-0166 (diagnostic lab group),diagnostic lab group,533,Sweden
+u0167.example,Company U-0167 (courier operator),courier operator,3853,Portugal
+u0168.example,Company U-0168 (private clinic group),private clinic group,,Austria
+u0169.example,Company U-0169 (home care provider),home care provider,662,Sweden
+u0171.example,Company U-0171 (private clinic group),private clinic group,983,Italy
+u0172.example,Company U-0172 (field maintenance contractor),field maintenance contractor,92,Denmark
+u0173.example,Company U-0173 (education provider),,802,Sweden
+u0177.example,Company U-0177 (software house),software house,4891,Denmark
+u0178.example,Company U-0178 (warehouse operator),warehouse operator,1210,Denmark
+u0179.example,Company U-0179 (private clinic group),private clinic group,113,Portugal
+u0180.example,Company U-0180 (private clinic group),private clinic group,256,Italy
+u0181.example,Company U-0181 (technical installer),technical installer,,Ireland
+u0182.example,Company U-0182 (technical installer),technical installer,729,Austria
+u0184.example,Company U-0184 (public body),,4500,Spain
+u0185.example,Company U-0185 (fashion retailer),fashion retailer,45,Portugal
+u0187.example,Company U-0187 (software house),software house,,Germany
+u0190.example,Company U-0190 (last-mile carrier),last-mile carrier,,Portugal
+u0192.example,Company U-0192 (courier operator),courier operator,1727,Denmark
+u0193.example,Company U-0193 (facilities services),facilities services,,Sweden
+u0194.example,Company U-0194 (home care provider),home care provider,791,Spain
+u0195.example,Company U-0195 (retail bank),,1483,Netherlands
+u0197.example,Company U-0197 (electronics retailer),electronics retailer,55,Italy
+u0198.example,Company U-0198 (field maintenance contractor),field maintenance contractor,343,Austria
+u0199.example,Company U-0199 (media agency),media agency,4600,Spain
+u0200.example,Company U-0200 (grocery chain),grocery chain,29,Poland
+u0201.example,Company U-0201 (private clinic group),private clinic group,385,Italy
+u0202.example,Company U-0202 (home care provider),home care provider,441,United Kingdom
+u0206.example,Company U-0206 (diagnostic lab group),diagnostic lab group,395,Ireland
+u0207.example,Company U-0207 (warehouse operator),warehouse operator,3295,France
+u0209.example,Company U-0209 (home care provider),home care provider,525,Belgium
+u0210.example,Company U-0210 (courier operator),courier operator,1785,Netherlands
+u0212.example,Company U-0212 (home care provider),home care provider,817,Belgium
+u0214.example,Company U-0214 (diagnostic lab group),diagnostic lab group,566,Netherlands
+u0219.example,Company U-0219 (software house),software house,3325,Ireland
+u0220.example,Company U-0220 (diagnostic lab group),diagnostic lab group,61,Portugal
+u0223.example,Company U-0223 (technical installer),technical installer,804,Portugal
+u0224.example,Company U-0224 (private clinic group),private clinic group,571,Portugal
+u0227.example,Company U-0227 (media agency),media agency,1688,United Kingdom
+u0228.example,Company U-0228 (last-mile carrier),last-mile carrier,1493,Ireland
+u0230.example,Company U-0230 (home care provider),home care provider,446,Italy
+u0231.example,Company U-0231 (last-mile carrier),last-mile carrier,450,Ireland
+u0232.example,Company U-0232 (warehouse operator),warehouse operator,2304,Austria
+u0233.example,Company U-0233 (warehouse operator),warehouse operator,3327,Austria
+u0234.example,Company U-0234 (diagnostic lab group),diagnostic lab group,638,Belgium
+u0236.example,Company U-0236 (facilities services),facilities services,847,Spain
+u0237.example,Company U-0237 (diagnostic lab group),diagnostic lab group,968,Spain
+u0238.example,Company U-0238 (diagnostic lab group),diagnostic lab group,991,Ireland
+u0240.example,Company U-0240 (electronics retailer),electronics retailer,923,Belgium
+u0241.example,Company U-0241 (grocery chain),grocery chain,579,France
+u0243.example,Company U-0243 (facilities services),facilities services,852,Italy
+u0244.example,Company U-0244 (freight forwarder),freight forwarder,3613,Portugal
+u0245.example,Company U-0245 (grocery chain),grocery chain,636,United Kingdom
+u0246.example,Company U-0246 (last-mile carrier),last-mile carrier,2400,Portugal
+u0247.example,Company U-0247 (last-mile carrier),last-mile carrier,943,Netherlands
+u0248.example,Company U-0248 (warehouse operator),warehouse operator,2701,United Kingdom
+u0250.example,Company U-0250 (last-mile carrier),last-mile carrier,1920,United Kingdom
+u0252.example,Company U-0252 (electronics retailer),electronics retailer,120,United Kingdom
+u0253.example,Company U-0253 (electronics retailer),electronics retailer,,Belgium
+u0256.example,Company U-0256 (warehouse operator),warehouse operator,2546,Belgium
+u0261.example,Company U-0261 (courier operator),courier operator,122,France
+u0262.example,Company U-0262 (fashion retailer),fashion retailer,818,Ireland
+u0267.example,Company U-0267 (electronics retailer),electronics retailer,639,Belgium
+u0270.example,Company U-0270 (fashion retailer),fashion retailer,873,Denmark
+u0272.example,Company U-0272 (field maintenance contractor),field maintenance contractor,323,Ireland
+u0274.example,Company U-0274 (technical installer),technical installer,318,Denmark
+u0275.example,Company U-0275 (field maintenance contractor),field maintenance contractor,399,United Kingdom
+u0276.example,Company U-0276 (last-mile carrier),last-mile carrier,765,Austria
+u0277.example,Company U-0277 (fashion retailer),fashion retailer,10,Germany
+u0280.example,Company U-0280 (diagnostic lab group),diagnostic lab group,857,Portugal
+u0281.example,Company U-0281 (private clinic group),private clinic group,756,United Kingdom
+u0282.example,Company U-0282 (public body),public body,4914,Austria
+u0284.example,Company U-0284 (fashion retailer),fashion retailer,900,Germany
+u0288.example,Company U-0288 (software house),software house,798,Austria
+u0289.example,Company U-0289 (courier operator),courier operator,1672,Italy
+u0291.example,Company U-0291 (home care provider),home care provider,21,Netherlands
+u0292.example,Company U-0292 (software house),software house,273,Austria
+u0293.example,Company U-0293 (technical installer),technical installer,278,Netherlands
+u0294.example,Company U-0294 (manufacturer),,3388,Belgium
+u0295.example,Company U-0295 (private clinic group),private clinic group,196,Belgium
+u0296.example,Company U-0296 (field maintenance contractor),field maintenance contractor,735,Poland
+u0300.example,Company U-0300 (last-mile carrier),last-mile carrier,3510,Ireland
+u0301.example,Company U-0301 (media agency),media agency,1247,Netherlands
+u0303.example,Company U-0303 (freight forwarder),freight forwarder,3162,France
+u0304.example,Company U-0304 (manufacturer),,3278,Austria
+u0305.example,Company U-0305 (fashion retailer),fashion retailer,401,United Kingdom
+u0306.example,Company U-0306 (retail bank),retail bank,1968,Netherlands
+u0307.example,Company U-0307 (media agency),media agency,1176,Austria
+u0308.example,Company U-0308 (private clinic group),private clinic group,366,Ireland
+u0310.example,Company U-0310 (freight forwarder),freight forwarder,,Poland
+u0311.example,Company U-0311 (software house),,1339,Spain
+u0314.example,Company U-0314 (fashion retailer),fashion retailer,757,Italy
+u0315.example,Company U-0315 (software house),software house,1372,Poland
+u0316.example,Company U-0316 (technical installer),technical installer,632,Germany
+u0318.example,Company U-0318 (electronics retailer),electronics retailer,717,Portugal
+u0319.example,Company U-0319 (warehouse operator),warehouse operator,443,Ireland
+u0320.example,Company U-0320 (warehouse operator),warehouse operator,1811,Poland
+u0321.example,Company U-0321 (warehouse operator),warehouse operator,2070,Poland
+u0322.example,Company U-0322 (private clinic group),private clinic group,19,United Kingdom
+u0327.example,Company U-0327 (media agency),,1925,Spain
+u0328.example,Company U-0328 (technical installer),technical installer,,Germany
+u0329.example,Company U-0329 (field maintenance contractor),,307,Ireland
+u0330.example,Company U-0330 (freight forwarder),freight forwarder,191,Denmark
+u0331.example,Company U-0331 (home care provider),home care provider,913,Ireland
+u0333.example,Company U-0333 (freight forwarder),freight forwarder,530,Poland
+u0336.example,Company U-0336 (fashion retailer),fashion retailer,80,Denmark
+u0337.example,Company U-0337 (courier operator),courier operator,811,Sweden
+u0339.example,Company U-0339 (home care provider),home care provider,52,Portugal
+u0340.example,Company U-0340 (diagnostic lab group),diagnostic lab group,383,France
+u0341.example,Company U-0341 (manufacturer),manufacturer,222,Belgium
+u0342.example,Company U-0342 (private clinic group),private clinic group,817,Germany
+u0343.example,Company U-0343 (warehouse operator),warehouse operator,3692,Portugal
+u0345.example,Company U-0345 (technical installer),technical installer,148,Spain
+u0347.example,Company U-0347 (private clinic group),private clinic group,931,Netherlands
+u0349.example,Company U-0349 (grocery chain),grocery chain,470,Portugal
+u0351.example,Company U-0351 (private clinic group),,597,Spain
+u0352.example,Company U-0352 (private clinic group),private clinic group,12,Belgium
+u0354.example,Company U-0354 (last-mile carrier),last-mile carrier,3446,Austria
+u0355.example,Company U-0355 (grocery chain),grocery chain,409,Italy
+u0356.example,Company U-0356 (fashion retailer),fashion retailer,525,Italy
+u0357.example,Company U-0357 (private clinic group),private clinic group,975,Italy
+umbercrosscargo.example,Umber Cross Cargo,warehousing and distribution,4366,Netherlands
+umberhealthservices.example,Umber Health Services,diagnostic labs,152,United Kingdom
+umbervaledistribution.example,Umber Vale Distribution,courier services,112,Portugal
+umberworkscourier.example,Umber Works Courier,courier services,4371,France
+valewoodfreight.example,Valewood Freight,last-mile delivery,312,Sweden
+valewoodreachstores.example,Valewood Reach Stores,consumer electronics retail,101,Poland
+valewoodretail.example,Valewood Retail,fashion retail,101,Netherlands
+valewoodyardclinics.example,Valewood Yard Clinics,diagnostic labs,136,Germany
+wexcombelinetechnicalservices.example,Wexcombe Line Technical Services,electrical contracting,46,Netherlands
+wexcombetechnicalservices.example,Wexcombe Technical Services,telecom installation,316,Spain
+whitlockbaylogistics.example,Whitlock Bay Logistics,last-mile delivery,2195,Netherlands
+whitlockcrosstechnicalservices.example,Whitlock Cross Technical Services,utilities maintenance,59,Spain
+whitlockinstallations.example,Whitlock Installations,electrical contracting,90,Germany
+whitlockvaletechnicalservices.example,Whitlock Vale Technical Services,facilities maintenance,32,Portugal
+whitlockworkstechnicalservices.example,Whitlock Works Technical Services,facilities maintenance,277,Austria
+willowmerecargo.example,Willowmere Cargo,courier services,133,Germany
+willowmeregategrocers.example,Willowmere Gate Grocers,diy and home improvement,577,Italy
+willowmerestores.example,Willowmere Stores,diy and home improvement,284,Spain
+willowmerevalestores.example,Willowmere Vale Stores,consumer electronics retail,278,Netherlands
+willowmereworkscourier.example,Willowmere Works Courier,freight and transport,1623,France
+willowmereyardinstallations.example,Willowmere Yard Installations,telecom installation,31,United Kingdom
+willowmereyardtechnicalservices.example,Willowmere Yard Technical Services,electrical contracting,24,United Kingdom
+windrushcargo.example,Windrush Cargo,warehousing and distribution,2641,Poland
+windrushclinics.example,Windrush Clinics,medical transport,148,Germany
+windrushgatetechnicalservices.example,Windrush Gate Technical Services,facilities maintenance,53,Portugal
+windrushmaintenance.example,Windrush Maintenance,hvac and building services,25,France
+windrushquayinstallations.example,Windrush Quay Installations,electrical contracting,20,France
+windrushreachmaintenance.example,Windrush Reach Maintenance,hvac and building services,61,Italy
+windrushridgeengineeringservices.example,Windrush Ridge Engineering Services,electrical contracting,42,Sweden
+windrushridgetechnicalservices.example,Windrush Ridge Technical Services,utilities maintenance,792,Spain
+windrushvalelogistics.example,Windrush Vale Logistics,warehousing and distribution,547,Portugal
+windrushworksretail.example,Windrush Works Retail,consumer electronics retail,185,France
+yarrowhaulage.example,Yarrow Haulage,freight and transport,3697,Poland
+yarrowlogistics.example,Yarrow Logistics,warehousing and distribution,322,Netherlands
+yarrowquaycargo.example,Yarrow Quay Cargo,last-mile delivery,567,Sweden
+yarrowridgehomecare.example,Yarrow Ridge Home Care,private clinics,343,Germany
+yarrowtechnicalservices.example,Yarrow Technical Services,utilities maintenance,67,Netherlands
+yarrowyardmarket.example,Yarrow Yard Market,consumer electronics retail,444,Italy
+zephyrbridgelogistics.example,Zephyr Bridge Logistics,warehousing and distribution,606,Portugal
+zephyrcourier.example,Zephyr Courier,last-mile delivery,3495,Ireland
+zephyrdistribution.example,Zephyr Distribution,warehousing and distribution,1066,Germany
+zephyrengineeringservices.example,Zephyr Engineering Services,electrical contracting,429,Italy
+zephyrhealthservices.example,Zephyr Health Services,medical transport,210,France
+zephyrmaintenance.example,Zephyr Maintenance,hvac and building services,395,France
+zephyrpointdistribution.example,Zephyr Point Distribution,courier services,1000,Poland

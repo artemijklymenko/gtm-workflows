@@ -1,0 +1,17 @@
+reg_id,webinar_id,email,name,company,job_title,registered_at,attended,minutes_watched,poll_current_tool,poll_replacing,poll_timeline,question,updated_at
+W1-0016,logistics-overtime,timo.l@clearwellworksfreight.example,Timo L.,Clearwell Works Freight,Scheduling Coordinator,2026-02-16T22:04:33,yes,31,,,,,LATE
+W1-0018,logistics-overtime,rune.m@webmail-three.example,Rune M.,,Transport Planner,2026-02-06T19:30:04,yes,26,none,no,no_timeline,,LATE
+W1-0100,logistics-overtime,yara.s@uni-a.example,Yara S.,Univ.,MSc student,2026-02-15T01:03:42,yes,38,none,no,three_to_six_months,Do you offer internships? Thanks!,LATE
+W1-0102,logistics-overtime,robin.i@garnettransport.example,Robin I.,Garnet Transport Ltd,Site Manager,2026-02-05T18:37:54,yes,2,,,,,LATE
+W1-0208,logistics-overtime,ilan.e@freemail-one.example,Ilan E.,freelance,"Director, Field Operations",2026-02-16T13:14:12,yes,55,in_house_tool,no,no_timeline,,LATE
+W1-0277,logistics-overtime,yusra.j@pendlebridgelogistics.example,Yusra J.,Pendle  Bridge  Logistics,Operations Analyst,2026-02-16T20:10:17,yes,56,,,,,LATE
+W1-0291,logistics-overtime,ilan.o@pendlehaulage.example,Ilan O.,Pendle Haulage GmbH,Operations Analyst,2026-02-13T08:22:02,yes,42,spreadsheets,no,no_timeline,,LATE
+W1-0304,logistics-overtime,dara.j@brightwelltransport.example,Dara J.,Brightwell Transport,Depot Manager,2026-02-16T14:32:05,yes,20,legacy_scheduling_software,no,six_to_twelve_months,,LATE
+W1-0342,logistics-overtime,zoe.s@u0133.example,Zoe S.,U-0133 Last-Mile Carrier,Workforce Planner,2026-02-17T03:06:08,yes,2,legacy_scheduling_software,evaluating,six_to_twelve_months,,LATE
+W1-0351,logistics-overtime,wanda.c@u0136.example,Wanda C.,U-0136 Software House Ltd,Service Delivery Manager,2026-02-13T02:11:44,yes,7,,,,,LATE
+W1-0366,logistics-overtime,ilan.m@sandfordfreight.example,Ilan M.,Sandford Freight.,Fleet Operations Lead,2026-02-17T10:14:00,yes,22,,,,Can dispatch reassign a driver from the map? Thanks,LATE
+W1-0367,logistics-overtime,nico.g@saltmarshfreight.example,Nico G.,Saltmarsh Frieght,Scheduling Coordinator,2026-02-17T10:14:00,yes,38,legacy_scheduling_software,yes,three_to_six_months,,LATE
+W1-0368,logistics-overtime,ines.l@inbox-four.example,Ines L.,inglenook logistics,Operations Director,2026-02-17T10:25:00,yes,43,spreadsheets,no,no_timeline,,LATE
+W1-0369,logistics-overtime,eli.p@u0138.example,Eli P.,U-0138 Private Clinic Group,Regional Manager,2026-02-17T10:15:00,yes,2,,,,,LATE
+W1-0370,logistics-overtime,alex.a@greywaterfreight.example,Alex A.,greywater freight,Dispatch Manager,2026-02-17T10:06:00,yes,35,competitor_tool,yes,no_timeline,,LATE
+W1-0371,logistics-overtime,kai.s@whitlockyardclinics.example,Kai S.,Whitlock Yard Clinics,Regional Manager,2026-02-17T10:22:00,yes,20,spreadsheets,not_sure,no_timeline,,LATE
