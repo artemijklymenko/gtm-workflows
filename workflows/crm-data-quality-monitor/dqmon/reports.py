@@ -12,7 +12,7 @@ PREVENT_EXTRA = {
     "DEAL-STALE": ("Show days since last activity on the deal list and notify the owner at the stale limit.", "A deal logged as touched by an empty note."),
     "ACC-COUNTRY-VARIANT": ("Replace the free-text country field with a pick list.", "Imports that bypass the field settings."),
     "ACC-INDUSTRY-VARIANT": ("Replace the free-text industry field with a pick list.", "Imports that bypass the field settings."),
-    "CON-EMAIL-FORMAT": ("Trim and lower-case email in the save step.", "Nothing, once the step runs on every route in."),
+    "CON-EMAIL-FORMAT": ("Trim and lower-case email in the save step.", "Addresses entered by a route that skips the save step."),
     "CON-COUNTRY-VARIANT": ("Pick list for contact country, defaulted from the account.", "Imports that bypass the field settings."),
     "ACC-CITY-FORMAT": ("Trim text fields at save.", "Wrong spelling that is tidy, such as a different town name."),
     "DEAL-NO-NEXT-STEP": ("Make next step required once a deal reaches Solution Fit.", "A placeholder such as a full stop. Add a minimum length."),
@@ -204,13 +204,16 @@ def validation_md(cfg, worlds, rules, s, val):
 def prevention_md(cfg, worlds, rules):
     c = worlds["C"]
     cnt = Counter(r["rule_id"] for r in c.ledger.rows.values())
+    for pre in ("ACC", "CON"):          # both duplicate tiers are one entry point problem
+        cnt[f"{pre}-DUP-LIKELY"] += cnt.pop(f"{pre}-DUP-POSSIBLE", 0)
     top = sorted(cnt.items(), key=lambda x: (-x[1], x[0]))[:5]
     L = ["# Prevention: stop the five most frequent findings at the point of entry", "",
-         "Frequency is the number of distinct findings opened over the 45 days in the full-monitor world. The settings are written in CRM-neutral words. Synthetic data, invented company.", ""]
+         "Frequency is the number of distinct findings opened over the 45 days in the full-monitor world. The two duplicate tiers count as one problem. The settings are written in CRM-neutral words. Synthetic data, invented company.", ""]
     for i, (rid, n) in enumerate(top, 1):
         r = rules[rid]
         extra = PREVENT_EXTRA.get(rid, (r["prevention"], ""))
-        L += [f"## {i}. {rid} ({n} findings)", "", f"- What arrives: {r['description']}",
+        both = " (likely and possible tiers together)" if "DUP-LIKELY" in rid else ""
+        L += [f"## {i}. {rid} ({n} findings{both})", "", f"- What arrives: {r['description']}",
               f"- Setting that would stop it: {extra[0]}", f"- What still gets through: {extra[1] or 'Not assessed.'}",
               f"- What it breaks: " + "; ".join(f"{b['build']} ({b['effect']})" for b in r["breaks"]), ""]
     L += ["The monitor stays useful after these are in place. Entry rules do not cover imports, integrations and records that were already wrong.", ""]
