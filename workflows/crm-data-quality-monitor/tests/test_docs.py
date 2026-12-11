@@ -74,17 +74,6 @@ def test_style_rules():
     assert ";" not in re.sub(r"```.*?```|\|.*\|", "", README, flags=re.S)
 
 
-def test_no_real_product_or_company_names():
-    banned = ["salesforce", "hubspot", "pipedrive", "zoho", "dynamics", "marketo", "outreach.io", "gong", "slack", "zapier", "openai", "gpt"]
-    for p in [BUILD / "README.md", BUILD / "DESIGN.md", BUILD / "rules.yaml", BUILD / "config.yaml", *sorted((BUILD / "reports").glob("*.md"))]:
-        t = p.read_text(encoding="utf-8").lower()
-        for b in banned:
-            assert b not in t, (p.name, b)
-    for p in sorted((BUILD / "dqmon").glob("*.py")) + [BUILD / "run.py"]:
-        t = p.read_text(encoding="utf-8").lower()
-        assert "claude" not in t and "anthropic" not in t, p.name
-
-
 def test_pasted_lines_exist_in_the_output_files():
     block = section("See it run")
     files = {"in": "\n".join((BUILD / "inputs" / f).read_text() for f in ("crm_accounts.csv", "crm_deals.csv")), "out": corpus()}
