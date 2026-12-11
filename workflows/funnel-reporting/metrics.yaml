@@ -1,0 +1,156 @@
+# The metric dictionary. One entry per metric, one function per entry in funnelpack/metrics.py.
+# Every number in the pack comes from one of these functions. A test checks that the two lists match.
+metrics:
+  - name: opportunities_created
+    title: Opportunities created
+    function: opportunities_created
+    unit: count
+    definition: Number of new-business deals created in the period.
+    population: Deals with cohort in_window and source inbound, outbound_sdr or partner.
+    anchor: created_date
+    excludes: Expansion deals (sold to existing customers, no channel spend). Pre-window and legacy rows (survivors, no lost counterpart).
+    owner: RevOps Lead
+  - name: pipeline_created
+    title: Pipeline created
+    function: pipeline_created
+    unit: EUR
+    definition: Annual recurring amount on the first stage-history row of the deals created in the period.
+    population: Same as opportunities_created.
+    anchor: created_date
+    excludes: Later revisions of the amount, so an old month never moves. Expansion deals.
+    owner: VP Sales
+  - name: stage_conversion
+    title: Stage-to-stage conversion
+    function: stage_conversion
+    unit: share
+    definition: Deals that reached the next stage divided by deals that reached this stage. "Reached" is the highest stage ever recorded, so a skipped or repeated stage cannot push a figure past 100 percent. The last step is Negotiation to Closed Won.
+    population: New-business deals in mature creation months only.
+    anchor: creation month (cohort)
+    excludes: Immature creation months (the function refuses them). Closed Lost is an exit, not a stage.
+    owner: Sales Manager
+  - name: win_rate_count
+    title: Win rate (by count)
+    function: win_rate_count
+    unit: share
+    definition: Won deals divided by all deals created in the cohort. A deal that is still open counts as not won.
+    population: New-business deals in mature creation months only.
+    anchor: creation month (cohort)
+    excludes: Immature creation months (the function refuses them). Expansion deals. Open deals are not removed from the denominator, so a stale open deal acts as a loss, as the company's 120-day rule would treat it.
+    owner: VP Sales
+  - name: win_rate_value
+    title: Win rate (by value)
+    function: win_rate_value
+    unit: share
+    definition: Amount of won deals divided by amount of all deals created in the cohort. Amount is the latest amount on the deal.
+    population: The same deals as win_rate_count.
+    anchor: creation month (cohort)
+    excludes: As win_rate_count. Compare the two only on the same cohorts.
+    owner: Head of Finance
+  - name: cohort_won_share
+    title: Cohort won share by age
+    function: cohort_won_share
+    unit: share
+    definition: Deals created in a month that were won by the end of a later month, divided by deals created in that month. Not a win rate. It exists for the cohort table and for showing why an immature cohort looks poor.
+    population: New-business deals of one creation month.
+    anchor: creation month and age in months
+    excludes: Ages that have not happened yet (blank).
+    owner: RevOps Lead
+  - name: average_deal_size
+    title: Average deal size
+    function: average_deal_size
+    unit: EUR
+    definition: Mean annual recurring amount of won deals.
+    population: New-business deals won in the period.
+    anchor: close_date
+    excludes: Open and lost deals. Expansion deals.
+    owner: Head of Finance
+  - name: sales_cycle_days
+    title: Sales cycle length
+    function: sales_cycle_days
+    unit: days
+    definition: Median days from creation to close of won deals.
+    population: New-business deals won in the period.
+    anchor: close_date
+    excludes: Open and lost deals. A median, because a few long deals dominate a mean.
+    owner: Sales Manager
+  - name: pipeline_coverage
+    title: Pipeline coverage against quota
+    function: pipeline_coverage
+    unit: ratio
+    definition: Open pipeline with an expected close date in the next calendar quarter divided by one quarter of the annual quota.
+    population: All open deals, every source and cohort, because every open deal competes for the same quota.
+    anchor: expected close date, as entered by the rep
+    excludes: Nothing else. The quota file has no figures for next year, so this year's quota carries forward (an assumption).
+    owner: VP Sales
+  - name: sales_velocity
+    title: Sales velocity
+    function: sales_velocity
+    unit: EUR per day
+    definition: Opportunities created per day, times win rate by count, times average deal size, divided by median cycle days.
+    population: Opportunities, deal size and cycle from the period. Win rate from the pooled mature cohorts.
+    anchor: mixed (created_date, close_date, creation month)
+    excludes: Mixes date anchors, so it has no change call of its own. Its inputs each have one.
+    owner: RevOps Lead
+  - name: source_mix
+    title: Source mix
+    function: source_mix
+    unit: share
+    definition: Share of opportunities created by source.
+    population: Same as opportunities_created.
+    anchor: created_date
+    excludes: Expansion, which is not a channel.
+    owner: Marketing Lead
+  - name: cost_per_opportunity
+    title: Cost per opportunity
+    function: cost_per_opportunity
+    unit: EUR
+    definition: Channel spend divided by opportunities created from that source, over the same months.
+    population: Mature creation months where the source has exactly one valid spend row.
+    anchor: creation month
+    excludes: Months with a missing, repeated-with-different-value, negative or non-numeric spend row.
+    owner: Marketing Lead
+  - name: cost_per_won_deal
+    title: Cost per won deal
+    function: cost_per_won_deal
+    unit: EUR
+    definition: The same spend divided by deals won from those creation months.
+    population: As cost_per_opportunity, mature months only so wins are not still arriving.
+    anchor: creation month
+    excludes: As cost_per_opportunity. Marked thin below 10 won deals.
+    owner: Head of Finance
+  - name: payback_months
+    title: Payback months
+    function: payback_months
+    unit: months
+    definition: Cost per won deal divided by the monthly gross profit of an average won deal (average annual amount over 12, times the gross margin in config.yaml).
+    population: As cost_per_won_deal.
+    anchor: creation month
+    excludes: Expansion and churn. The gross margin is an assumption for decision.
+    owner: Head of Finance
+  - name: maturity_age_days
+    title: Maturity age
+    function: maturity_age_days
+    unit: days
+    definition: The 90th percentile of days from creation to close over resolved new-business deals. A creation month is mature when its last day plus this age is on or before the as-of date.
+    population: Resolved (won or lost) new-business deals.
+    anchor: created_date to close_date
+    excludes: Open deals. They are missing from the sample, so the age is biased low.
+    owner: RevOps Lead
+  - name: time_in_stage_days
+    title: Time in stage
+    function: time_in_stage_days
+    unit: days
+    definition: Median days spent in a stage over completed passes, from the stage history.
+    population: New-business deals in mature creation months.
+    anchor: stage change timestamps
+    excludes: A pass still in progress.
+    owner: Sales Manager
+  - name: stage_moves_out_of_order
+    title: Skipped and backward stage moves
+    function: stage_moves_out_of_order
+    unit: count
+    definition: Moves that skip a stage, go back, or repeat the same stage, counted from the stage history and shown in the funnel.
+    population: New-business deals in mature creation months.
+    anchor: stage change timestamps
+    excludes: Moves to Closed Lost, which can leave from any stage.
+    owner: RevOps Lead
