@@ -41,6 +41,7 @@ class Deal:
     close: object  # date or None
     outcome: str
     history: list = field(default_factory=list)  # list of Move, sorted by change_seq
+    expected: object = None  # expected close date of an open deal, as entered by the rep
 
     @property
     def creation_amount(self):
@@ -148,9 +149,15 @@ def load_deals(path, segments, accounts=None):
             if close < created:
                 reject("close_date is before created_date")
                 continue
+        expected = None
+        if r["outcome"] == "open":
+            try:
+                expected = _date(r["close_date"])
+            except ValueError:
+                expected = None
         seen.add(key)
         deals.append(Deal(key, r["account_id"], r["owner_ae_id"], r["segment_id"], r["source"], r["cohort"],
-                          created, amount, r["current_stage"], close, r["outcome"]))
+                          created, amount, r["current_stage"], close, r["outcome"], expected=expected))
     return deals, bad
 
 
