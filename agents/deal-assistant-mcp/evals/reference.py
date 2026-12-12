@@ -103,6 +103,7 @@ def quarter(caller, q, owner=None):
             "quota": round(quota), "attainment_pct": round(100 * won / quota, 1), "gap": max(round(quota) - won, 0)}
 
 
+@lru_cache(maxsize=None)
 def snapshots():
     out = {}
     for r in table("deal_snapshots_weekly"):
