@@ -2,7 +2,7 @@
 provider: anthropic
 model: claude-sonnet-5-5
 max_calls: 300                    # 60 questions x 2 steps = 120 calls, plus retries. Every request counts.
-max_output_tokens_per_run: 150000
+max_output_tokens_per_run: 60000
 timeout_seconds: 60
 transient_retries: 1
 entry_module: dealassist.live_entry
