@@ -7,6 +7,7 @@ from conftest import sub
 from agentkit.evals import (
     BUILTIN_GRADERS,
     EvalError,
+    EvalResult,
     GradeResult,
     load_cases,
     load_recorded_live,
@@ -423,3 +424,12 @@ def test_contains_none_looks_inside_list_items_that_are_objects():
     assert _grade({"grader": "contains_none", "field": "a", "values": ["penalty"]}, out).passed
     assert _grade({"grader": "contains_all", "field": "a", "values": ["unlimited liability"]}, out).passed
     assert _grade({"grader": "contains_all", "field": "a", "values": ["b"]}, {"a": ["a", "B"]}).passed
+
+
+def test_a_pass_bar_that_is_not_a_rate_is_refused_with_a_clear_error():
+    res = [EvalResult("a", "s", ["t"], True, 1.0)]
+    for bar in ({"overall": "x"}, {"overall": 1.5}, {"overall": True}, {"overall": -0.1}, {"overall": 0.5, "by_step": "s"},
+                {"overall": 0.5, "by_step": {"s": "hi"}}, {"overall": 0.5, "by_tag": None}, {"overall": 0.5, "by_tag": {"t": 2}}):
+        with pytest.raises(EvalError, match="pass_bar"):
+            scorecard(res, bar)
+    assert scorecard(res, {"overall": 1.0, "by_step": {"s": 0.5}, "by_tag": {"t": 0.0}})["verdict"] == "pass"

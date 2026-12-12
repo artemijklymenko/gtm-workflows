@@ -295,6 +295,10 @@ def scorecard(results, pass_bar):
     """
     if not isinstance(pass_bar, dict) or "overall" not in pass_bar:
         raise EvalError("pass_bar must be a dict with at least an 'overall' rate")
+    for group, bar in (("overall", {"overall": pass_bar["overall"]}), ("by_step", pass_bar.get("by_step", {})),
+                       ("by_tag", pass_bar.get("by_tag", {}))):
+        if not isinstance(bar, dict) or not all(_is_number(v) and 0 <= v <= 1 for v in bar.values()):
+            raise EvalError(f"pass_bar {group} must hold rates from 0 to 1")
     steps, tags = {}, {}
     for r in results:
         steps.setdefault(r.step, []).append(r)
