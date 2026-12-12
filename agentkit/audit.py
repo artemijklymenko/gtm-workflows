@@ -15,6 +15,7 @@ log is for one writer at a time.
 """
 import hashlib
 import json
+
 try:
     import fcntl
 except ImportError:                                  # not a POSIX system: appends are then not safe against a second writer
