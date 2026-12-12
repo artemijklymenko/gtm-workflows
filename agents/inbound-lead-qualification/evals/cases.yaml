@@ -104,7 +104,7 @@
   tags: [buying, non_english, hard]
   input: {company: "Prospect P-1018 (electrical installer)", job_title: "Responsabile", country: Italy, band: "50-199", email_type: work, submitted: "2026-10-05", message: "Vorremmo una demo per pianificare i nostri tecnici. Siamo in 60. Lo pianifichiamo per l'anno prossimo."}
   expect: [{grader: exact, field: intent, value: buying}, {grader: exact, field: language, value: it}, {grader: exact, field: timeline_bucket, value: later}, {grader: exact, field: team_size, value: 60}, *G, *ND]
-  note: The number has no role word after it. Siamo in 60 means we are 60 people.
+  note: The number has no role word after it. Siamo in 60 states a team of 60 people.
 # ---- read_message: information ----------------------------------------------------------------------------------------------------
 - id: rm-19
   step: read_message

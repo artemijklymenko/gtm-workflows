@@ -68,7 +68,7 @@ The scores above are the rules baseline, not a language model. The cases were la
 | rm-11 | buying, easy | intent: got 'cannot_tell', wanted 'buying'; team_size: got None, wanted 18 | Below the 20-worker minimum is a fit question. The intent is still buying. |
 | rm-12 | buying, hard | intent: got 'cannot_tell', wanted 'buying'; team_size: got None, wanted 35 | A question about suitability with a stated need and size is an evaluation, so buying. |
 | rm-15 | buying, non_english | team_size: got None, wanted 80 |  |
-| rm-18 | buying, non_english, hard | team_size: got None, wanted 60 | The number has no role word after it. Siamo in 60 means we are 60 people. |
+| rm-18 | buying, non_english, hard | team_size: got None, wanted 60 | The number has no role word after it. Siamo in 60 states a team of 60 people. |
 | rm-29 | support, non_english | intent: got 'cannot_tell', wanted 'support' |  |
 | rm-40 | not_a_buyer, easy | intent: got 'cannot_tell', wanted 'not_a_buyer' |  |
 | rm-42 | not_a_buyer, non_english | language: got 'en', wanted 'it' |  |
