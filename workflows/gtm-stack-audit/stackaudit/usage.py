@@ -2,7 +2,7 @@
 from datetime import timedelta
 from decimal import Decimal
 
-from .config import dec, eur, months_of_window
+from .config import eur, months_of_window
 
 CLASSES = ["leaver", "protected", "grace", "unused_never", "unused_lapsed", "quiet", "underused", "active"]
 

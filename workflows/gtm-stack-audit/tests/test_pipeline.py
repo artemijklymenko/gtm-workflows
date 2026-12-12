@@ -4,12 +4,11 @@ import re
 import shutil
 import subprocess
 import sys
-from pathlib import Path
 
 import pytest
+from stackaudit.config import HERE, AuditError
 
 import run as run_module
-from stackaudit.config import AuditError, HERE
 
 TEXT = ["out/" + n for n in ("tool_costs.csv", "seat_review.csv", "seat_rightsizing.csv", "overlap_pairs.csv", "renewal_calendar.csv", "data_flow_risks.csv",
                               "consolidation_plan.csv", "plan_notes.csv", "tool_request_scores.csv", "quarantine.csv", "summary.csv")] + \

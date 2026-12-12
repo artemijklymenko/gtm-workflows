@@ -1,7 +1,7 @@
 from datetime import date
 
 from stackaudit import usage
-from stackaudit.config import load_config
+from stackaudit.config import dec, load_config
 from stackaudit.load import Data
 from stackaudit.usage import annual_cost, classify_seats, renewal_cost
 
@@ -58,7 +58,7 @@ def test_a_quarterly_user_is_quiet_not_unused_and_is_not_removable():
     from stackaudit.rightsize import rightsize
     cnt = {k: 0 for k in usage.CLASSES}
     cnt["quiet"] = 3
-    r = rightsize({"seats_bought": 3, "unit_price": usage.dec("10"), "uplift_pct": 0, "floor_pct": None, "price_model": "per_seat_month"}, cnt, load_config())
+    r = rightsize({"seats_bought": 3, "unit_price": dec("10"), "uplift_pct": 0, "floor_pct": None, "price_model": "per_seat_month"}, cnt, load_config())
     assert r["removed_base"] == 0 and r["removed_high"] == 0
 
 
@@ -139,6 +139,7 @@ def test_trend_labels():
 
 def test_planted_dormant_seats_are_all_found_as_never_used(data, cfg):
     import csv
+
     from stackaudit.config import HERE
     got = {(r["tool_id"], r["user_id"]) for r in classify_seats(data, cfg) if r["class"] == "unused_never"}
     with open(HERE / "answer" / "planted.csv", encoding="utf-8", newline="") as f:

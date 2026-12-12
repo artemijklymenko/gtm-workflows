@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import timedelta
 
 from stackaudit import renewals
 from stackaudit.config import add_months, load_config

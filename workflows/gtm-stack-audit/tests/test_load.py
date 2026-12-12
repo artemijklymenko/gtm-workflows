@@ -1,5 +1,4 @@
 import pytest
-
 from stackaudit.config import AuditError, load_config
 from stackaudit.load import load_all
 

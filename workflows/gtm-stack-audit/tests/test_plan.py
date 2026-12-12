@@ -1,7 +1,6 @@
 from datetime import timedelta
 
 import pytest
-
 from stackaudit import overlap, plan, renewals, rightsize, risk, usage
 from stackaudit.config import add_months, eur
 from stackaudit.usage import classify_seats, renewal_cost

@@ -1,5 +1,4 @@
 """Capability overlap between tools, weighted by what is actually used, and the plain count it is compared with."""
-from .config import eur
 
 
 def weighted_cover(x, y):

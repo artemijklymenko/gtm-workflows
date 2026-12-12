@@ -3,9 +3,9 @@ import math
 
 from .config import dec, eur
 from .overlap import lost_when_retired, weighted_cover
-from .renewals import act_by_for, effective_date, notice_by, status_for
+from .renewals import act_by_for, effective_date, notice_by
 from .rightsize import in_year, rightsize, seat_counts
-from .usage import annual_cost, renewal_cost, renewal_unit_price
+from .usage import annual_cost, renewal_cost
 
 RUNGS = {"quick": "Q", "medium": "M", "large": "L"}
 

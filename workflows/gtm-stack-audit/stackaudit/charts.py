@@ -5,8 +5,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
-import matplotlib.ticker  # noqa: E402,F401  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401  # noqa: E402
 
 BLUE, ORANGE, GREY = "#2F5D8A", "#C8553D", "#9AA5B1"
 OFFSETS = {"T09": (6, 4, "left"), "T19": (3, -12, "right"), "T03": (6, -9, "left"), "T05": (6, 5, "left"), "T14": (6, 4, "left")}

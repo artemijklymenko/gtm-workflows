@@ -1,9 +1,9 @@
 """Load and check the inputs. A bad row goes to quarantine with a reason. A missing or unreadable file stops the run with one line."""
 import re
 from datetime import date
-from decimal import Decimal, InvalidOperation
+from decimal import InvalidOperation
 
-from .config import AuditError, add_months, dec, find_repo_root, months_of_window, read_csv_rows, to_date
+from .config import AuditError, add_months, dec, find_repo_root, months_of_window, read_csv_rows
 
 CRM_LINKS = ("writes", "reads", "both", "none", "self")
 SEAT_TYPES = ("standard", "admin", "integration")

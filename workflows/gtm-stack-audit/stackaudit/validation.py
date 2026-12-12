@@ -2,7 +2,6 @@
 import csv
 from pathlib import Path
 
-from .config import money_short, to_date
 from .reports import table
 
 

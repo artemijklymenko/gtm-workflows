@@ -1,7 +1,6 @@
 import copy
 
 import pytest
-
 from stackaudit import rubric, usage
 from stackaudit.usage import classify_seats
 

@@ -7,7 +7,6 @@ sys.path.insert(0, str(HERE))
 import shutil  # noqa: E402
 
 import pytest  # noqa: E402
-
 from stackaudit.config import load_config  # noqa: E402
 from stackaudit.load import load_all  # noqa: E402
 

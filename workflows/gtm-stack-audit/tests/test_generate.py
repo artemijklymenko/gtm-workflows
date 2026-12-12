@@ -3,7 +3,7 @@ import filecmp
 import re
 
 from stackaudit import spec
-from stackaudit.config import HERE, find_repo_root, load_config, read_csv_rows
+from stackaudit.config import HERE, find_repo_root
 from stackaudit.generate import generate
 
 

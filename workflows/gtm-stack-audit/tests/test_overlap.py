@@ -1,5 +1,4 @@
 import pytest
-
 from oracle import all_pairs
 from stackaudit import overlap, usage
 from stackaudit.usage import classify_seats

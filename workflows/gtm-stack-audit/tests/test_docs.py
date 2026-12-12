@@ -2,7 +2,6 @@ import csv
 import re
 
 import yaml
-
 from stackaudit.config import HERE
 
 README = (HERE / "README.md").read_text(encoding="utf-8")
