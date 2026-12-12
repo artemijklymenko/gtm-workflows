@@ -109,7 +109,7 @@ def test_pipeline_is_deterministic(cfg, tmp_path):
 
 def test_same_note_twice_changes_nothing(cfg, tmp_path):
     small = copy.deepcopy(cfg)
-    run = run_pipeline(small, HERE / "inputs", tmp_path / "x", baseline_client(), None)
+    run = run_pipeline(small, copy_inputs(tmp_path), tmp_path / "x", baseline_client(), None)
     before = (len(run.crm.history), len(run.queue.list()), run.counts["model_calls"])
     row = next(r for r in csv.DictReader(open(HERE / "inputs" / "meetings.csv")) if r["note_id"] == "N-003")
     text = (HERE / "inputs" / "notes" / "N-003.txt").read_text()
@@ -168,9 +168,19 @@ def test_raised_error_in_the_step_is_a_failed_note_not_a_crash(cfg, tmp_path):
 
 # ---- broken inputs -----------------------------------------------------------------------------------------------------
 
-def copy_inputs(tmp_path):
+def copy_inputs(tmp_path, first=12):
+    """A copy of the inputs holding the first `first` meetings and their notes. Enough for every input-failure test and a
+    twelfth of the cost of the full run."""
     dst = tmp_path / "inputs"
-    shutil.copytree(HERE / "inputs", dst)
+    (dst / "notes").mkdir(parents=True)
+    rows = list(csv.DictReader(open(HERE / "inputs" / "meetings.csv")))[:first]
+    with open(dst / "meetings.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    for r in rows:
+        shutil.copy(HERE / "inputs" / "notes" / f"{r['note_id']}.txt", dst / "notes")
+    shutil.copy(HERE / "inputs" / "crm_start.csv", dst)
     return dst
 
 

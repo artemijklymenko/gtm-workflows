@@ -13,3 +13,4 @@
 - 2026-12-11 The CRM stand-in refuses close date, amount and seats writes unless a stored proposal approved by a person matches the content, so the gate no longer depends on the caller.
 - 2026-12-11 Removed the list of vendor names from the documentation tests and the vendor-name checks from three test files.
 - 2026-12-11 Added 15 hand-written eval cases in other words, scored apart from the 70 generated ones, and reworded the results so template scores are not read as accuracy on real notes.
+- 2026-12-11 Input-failure tests run on a twelve-meeting copy of the inputs instead of the full set. The suite takes about 17 seconds on a quiet machine, with every assertion kept.
