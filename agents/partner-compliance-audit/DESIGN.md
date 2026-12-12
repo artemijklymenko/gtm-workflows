@@ -21,8 +21,8 @@ flowchart TD
   E --> G[Judge passage: model step]
   F --> H[Findings with quote, rule, severity]
   G --> H
-  H --> I[Status: new, persisting, resolved]
-  I --> J[Reviewer confirms or dismisses]
+  H --> Q[Status: new, persisting, resolved]
+  Q --> J[Reviewer confirms or dismisses]
   J --> K[Notice drafted from rulebook wording]
   C --> L{Person approves}
   K --> L
@@ -102,3 +102,13 @@ The model step is `judge_passage`. Given one passage and the judgement rules (gu
 - Judging claims in languages other than the four generated.
 - Sending real email. The outbox is a folder.
 - Automatic escalation outside the audit. Escalation is a flag in the report.
+
+## Decisions made while building
+
+- The rules baseline was written before the eval cases and was not tuned afterwards. Its scores are a floor, not a model result.
+- A question to the reviewer ("cannot tell") is asked once per passage version. The reviewer's answer to a question is not modelled.
+- An escalated finding gets one second notice, when it has been open for two months.
+- Cue screen: only passages with a claim cue go to the model step. The run reports how many planted violations the screen would have missed.
+- Allow list: a dismissed passage is not raised again while its text is unchanged. State rules key the allow list on the finding id plus the quote.
+- Audit logs and approval queues are kept per month, so the kit's file costs stay small.
+- The reviewer is an input file (`reviewer_desk.csv`) and one planted reviewer error shows what the allow list can hide.
