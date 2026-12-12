@@ -237,7 +237,7 @@ def test_an_audit_line_that_is_not_json_is_rejected(repo, policy):
 def test_every_rule_in_the_policy_has_a_fixture_above(policy):
     import inspect
 
-    import test_gate_rules as me
-    text = inspect.getsource(me)
+    import test_gate_rules as this_module
+    text = inspect.getsource(this_module)
     for rule in policy["rules"]:
         assert f'"{rule}"' in text, rule

@@ -1,6 +1,6 @@
 """Build the registry: one record per agent, generated from manifests and evidence. Nothing here is typed by hand."""
 from agentreg import gate, promotion
-from agentreg.permissions import agent_access, classify, matrix
+from agentreg.permissions import classify, matrix
 from agentreg.stats import agent_stats
 
 
@@ -56,8 +56,8 @@ def build(root, policy=None):
     agents = []
     for ev in evs:
         raw = ev["raw"]
-        mine = [x for x in violations if x.agent == ev["name"]]
-        conds = promotion.conditions(ev, mine, policy)
+        own = [x for x in violations if x.agent == ev["name"]]
+        conds = promotion.conditions(ev, own, policy)
         tools = [t for t in raw.get("tools") or [] if isinstance(t, dict)]
         stats = agent_stats(ev)
         steps = [s for s in raw.get("model_steps") or [] if isinstance(s, dict)]
@@ -82,7 +82,7 @@ def build(root, policy=None):
             "live": {"model_configured": ev["live"]["model_configured"], "run_switch_on": ev["live"]["run_switch"], "recorded": ev["live"]["scorecard"] is not None},
             "last_run": ev["last_run"], "last_run_source": ev["last_run_source"],
             "stats": stats,
-            "violations": [{"rule": x.rule, "message": x.message, "known": (x.agent, x.rule) in known_set} for x in mine],
+            "violations": [{"rule": x.rule, "message": x.message, "known": (x.agent, x.rule) in known_set} for x in own],
             "missing_evidence": missing_evidence(ev, policy),
             "promotion": {"declared": raw.get("status"), "earned": promotion.earned_status(conds), "conditions": conds},
         })

@@ -14,18 +14,20 @@ The quality signal in the last tier uses the policy limits: at most 30% edited o
 
 0 of 8 agents qualify for live-with-approval. No live run is recorded for any agent, so none can.
 
-| Agent | Declared status | Earned on the evidence | First condition not met |
-| --- | --- | --- | --- |
-| ai-account-scoring | shadow | none | S2: Baseline scorecard recorded |
-| contract-redline-review | assisted | assisted | L1: A live scorecard is recorded |
-| deal-assistant-mcp | assisted | none | S1: Manifest valid and no policy violation |
-| inbound-lead-qualification | shadow | assisted | L1: A live scorecard is recorded |
-| knowledge-assistant | shadow | assisted | L1: A live scorecard is recorded |
-| meeting-to-crm | shadow | none | S1: Manifest valid and no policy violation |
-| outbound-org-maps | shadow | assisted | L1: A live scorecard is recorded |
-| partner-compliance-audit | shadow | assisted | L1: A live scorecard is recorded |
+| Agent | Declared status | Earned on the evidence | Declared ahead of evidence | First condition not met |
+| --- | --- | --- | --- | --- |
+| ai-account-scoring | shadow | none | yes | S2: Baseline scorecard recorded |
+| contract-redline-review | assisted | assisted | no | L1: A live scorecard is recorded |
+| deal-assistant-mcp | assisted | none | yes | S1: Manifest valid and no policy violation |
+| inbound-lead-qualification | shadow | assisted | no | L1: A live scorecard is recorded |
+| knowledge-assistant | shadow | assisted | no | L1: A live scorecard is recorded |
+| meeting-to-crm | shadow | none | yes | S1: Manifest valid and no policy violation |
+| outbound-org-maps | shadow | assisted | no | L1: A live scorecard is recorded |
+| partner-compliance-audit | shadow | assisted | no | L1: A live scorecard is recorded |
 
-Earned means every condition of that status and of every lower status is met. Declared above earned would be a violation of the status rules above.
+Earned means every condition of that status and of every lower status is met. Declared ahead of evidence means the manifest claims a higher status than the conditions support today. The gate only fails the two status rules in `policy.yaml`, so this column is the stricter reading.
+
+Declared ahead of evidence: ai-account-scoring, deal-assistant-mcp, meeting-to-crm.
 
 ## ai-account-scoring
 

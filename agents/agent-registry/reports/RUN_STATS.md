@@ -12,7 +12,7 @@ Counted from the audit logs and approval queue files each agent committed from i
 | meeting-to-crm | 242 | 44 | 1 | 4 | 4 | 189 | 233 | 10.2% | 0 | not recorded |
 | outbound-org-maps | 185 | 2 | 1 | 1 | 0 | 120 | 122 | 50.0% | 0 | 559 of 1200 |
 | partner-compliance-audit | 154 | 137 | 2 | 15 | 0 | 0 | 138 | 11.0% | 0 | 190 of 400 |
-| All agents | 908 | 418 | 40 | 40 | 4 | 1135 | 762 | | | |
+| All agents | 908 | 418 | 40 | 40 | 4 | 1135 | 762 | 16.1% (80 of 498) | | |
 
 Notes:
 

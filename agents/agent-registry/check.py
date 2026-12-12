@@ -10,6 +10,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent.parent))
 
 from agentreg import gate  # noqa: E402
+
 from agentkit.paths import repo_root  # noqa: E402
 
 
@@ -20,6 +21,9 @@ def main(argv=None):
     root = Path(args.root) if args.root else repo_root(HERE)
     policy = gate.load_policy()
     evs, violations = gate.check_all(root, policy)
+    if not evs:
+        print(f"no agent found under {root / 'agents'}: wrong root?")
+        return 2
     new, known, stale = gate.split_known(violations, policy)
     for x in known:
         print(f"known: {x.line()}")

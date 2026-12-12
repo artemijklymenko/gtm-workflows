@@ -1,7 +1,6 @@
 """The registry is generated from the manifests and the evidence, and regenerating it gives the committed files."""
 import json
 import re
-from pathlib import Path
 
 import yaml
 from agentreg import build, evidence, gate, promotion
@@ -21,7 +20,7 @@ def test_there_is_one_registry_row_per_agent_manifest(policy):
     assert sorted(a["folder"].split("/")[1] for a in reg["agents"]) == manifests
     md = (HERE / "REGISTRY.md").read_text()
     for name in manifests:
-        assert f"[{name}]({name}/)" in md
+        assert f"[{name}](../{name}/)" in md
 
 
 def test_every_row_field_comes_from_the_manifest():

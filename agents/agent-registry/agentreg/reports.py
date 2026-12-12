@@ -1,5 +1,5 @@
 """Markdown reports from the registry dict. Pure functions: the same registry gives the same text."""
-from agentreg.promotion import RULES, TIERS
+from agentreg.promotion import RULES, TIERS, rank
 
 
 def pct(x):
@@ -11,7 +11,7 @@ def yn(x):
 
 
 def _link(a):
-    return f"[{a['name']}]({a['folder'].split('/', 1)[1]}/)"
+    return f"[{a['name']}](../{a['folder'].split('/', 1)[1]}/)"
 
 
 def _cell(text):
@@ -70,11 +70,17 @@ def promotion_md(reg, policy):
             "## Result", "",
             f"{q} of {len(reg['agents'])} agents qualify for live-with-approval. "
             + ("No live run is recorded for any agent, so none can." if not any(a["live"]["recorded"] for a in reg["agents"]) else ""), "",
-            "| Agent | Declared status | Earned on the evidence | First condition not met |", "| --- | --- | --- | --- |"]
+            "| Agent | Declared status | Earned on the evidence | Declared ahead of evidence | First condition not met |", "| --- | --- | --- | --- | --- |"]
+    ahead = []
     for a in reg["agents"]:
         first = next((f"{c['id']}: {c['text']}" for c in a["promotion"]["conditions"] if not c["met"]), "none")
-        out.append(f"| {a['name']} | {a['promotion']['declared']} | {a['promotion']['earned']} | {_cell(first)} |")
-    out += ["", "Earned means every condition of that status and of every lower status is met. Declared above earned would be a violation of the status rules above.", ""]
+        is_ahead = rank(a["promotion"]["declared"]) > rank(a["promotion"]["earned"])
+        if is_ahead:
+            ahead.append(a["name"])
+        out.append(f"| {a['name']} | {a['promotion']['declared']} | {a['promotion']['earned']} | {yn(is_ahead)} | {_cell(first)} |")
+    out += ["", "Earned means every condition of that status and of every lower status is met. Declared ahead of evidence means the manifest claims a higher status than the conditions support today. "
+            "The gate only fails the two status rules in `policy.yaml`, so this column is the stricter reading.", "",
+            f"Declared ahead of evidence: {', '.join(ahead) if ahead else 'none'}.", ""]
     for a in reg["agents"]:
         out += [f"## {a['name']}", "", "| Id | Status it counts toward | Condition | Met | Evidence |", "| --- | --- | --- | --- | --- |"]
         out += [f"| {c['id']} | {c['tier']} | {c['text']} | {yn(c['met'])} | {_cell(c['evidence'])} |" for c in a["promotion"]["conditions"]]
@@ -113,7 +119,10 @@ def run_stats_md(reg):
         calls = "not recorded" if s["model_calls"] is None else f"{s['model_calls']} of {s['call_budget']}" if s["call_budget"] else str(s["model_calls"])
         out.append(f"| {a['name']} | {s['proposed']} | {s['approved']} | {s['edited']} | {s['rejected']} | {s['expired']} | {s['auto_applied']} | {s['executed']} | "
                    f"{pct(s['edited_or_rejected_share'])} | {s['model_failures_routed_to_person']} | {calls} |")
-    out += [f"| All agents | {tot['proposed']} | {tot['approved']} | {tot['edited']} | {tot['rejected']} | {tot['expired']} | {tot['auto_applied']} | {tot['executed']} | | | |", "",
+    decided = tot["approved"] + tot["edited"] + tot["rejected"]
+    share = pct((tot["edited"] + tot["rejected"]) / decided) if decided else "n/a"
+    out += [f"| All agents | {tot['proposed']} | {tot['approved']} | {tot['edited']} | {tot['rejected']} | {tot['expired']} | {tot['auto_applied']} | {tot['executed']} | "
+            f"{share} ({tot['edited'] + tot['rejected']} of {decided}) | | |", "",
             "Notes:", "",
             "- Approved counts decisions by a person without an edit. Edited counts approvals with a change. Auto-approved proposals are in the applied column, not in approved.",
             "- Applied without a person counts auto-approved proposals and writes logged as automatic CRM writes.",
