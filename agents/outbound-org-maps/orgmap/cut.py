@@ -30,7 +30,7 @@ def cut_analysis(build, full, truth, client=None, root=None):
     plan_changed_by_inference = sum(1 for a in fe if fe[a] != ie.get(a))
     step1_changed_by_inference = sum(1 for a in fe if [x for x in fe[a] if x[0] == 1] != [x for x in ie.get(a, []) if x[0] == 1])
     plan_changed_by_signals = sum(1 for a in fe if fe[a] != se.get(a))
-    sig_full, sig_none = _signal_touches(full), _signal_touches(no_sig)
+    sig_full, _sig_none = _signal_touches(full), _signal_touches(no_sig)
     draft_f, draft_s = _step1_drafts(full), _step1_drafts(no_sig)
     drafts_changed_by_signals = sum(1 for a in draft_f if draft_f[a] != draft_s.get(a))
     touches_full = sum(1 for t in full["touches"] if t["status"] == "planned")

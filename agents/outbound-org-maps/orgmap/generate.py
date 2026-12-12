@@ -184,7 +184,6 @@ def generate(build=None, root=None):
     for acct in targets:
         people_by_acct[acct["account_id"]] = _contacts_for_account(rng, cfg, acct, next_id)
     allp = [p for a in sorted(people_by_acct) for p in people_by_acct[a]]
-    byid = {p["id"]: p for p in allp}
     planted = {p["id"]: [] for p in allp}
 
     # adversarial text in a title or a department field

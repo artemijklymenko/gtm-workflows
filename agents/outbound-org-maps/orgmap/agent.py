@@ -248,7 +248,7 @@ def _approval_demo(queue, audit, pids, ap, writer, work):
     who, editor = ap["demo_reviewer"], ap["demo_editor"]
     lines = ["# Approval demo", "", "Every outreach draft is a proposal with risk high. These four show the gate. The rest stay pending for a person.", ""]
     lines.append(f"- Self approval is refused: {_try(lambda: queue.approve(pids[0], by=ap['proposed_by']))}")
-    p = queue.approve(pids[0], by=who, note="reads well, signal is real")
+    queue.approve(pids[0], by=who, note="reads well, signal is real")
     done = queue.execute(pids[0], writer)
     lines.append(f"- {pids[0]} approved by {who} and written to the outbox stand-in. Status {done['status']}.")
     if len(pids) > 1:
