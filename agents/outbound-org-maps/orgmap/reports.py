@@ -8,7 +8,7 @@ from .charts import ROLE_NAMES, accuracy_chart, coverage_chart, removed_chart
 from .common import write_json
 from .taxonomy import ROLE_LABELS
 
-REMOVED_LABELS = {"suppressed_do_not_contact": "Do not contact", "suppressed_open_conversation": "Open conversation", "suppressed_csm_route": "Via the CSM",
+REMOVED_LABELS = {"suppressed_do_not_contact": "Do not contact", "suppressed_open_conversation": "Open conversation", "suppressed_csm_route": "Via the CSM", "suppressed_unreadable_reason": "Suppressed, reason unreadable",
                   "stale_left_company": "Left the company", "stale_not_verified": "Not verified in a year", "duplicate": "Duplicate"}
 
 

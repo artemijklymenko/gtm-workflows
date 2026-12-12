@@ -46,7 +46,7 @@ The role missing most often is technical evaluator: missing in 27 of 60 accounts
 | Left the company | 51 |
 | Not verified in a year | 24 |
 | Do not contact | 10 |
-| Open conversation | 8 |
+| Open conversation | 9 |
 | Duplicate | 6 |
 | Via the CSM | 6 |
 | Quarantined (malformed rows in any input) | 9 |
@@ -83,4 +83,4 @@ The role missing most often is technical evaluator: missing in 27 of 60 accounts
 
 ## Model use in this run
 
-The back end was the rules baseline: 560 step calls, 290 answered from the title cache, budget of 1200 calls.
+The back end was the rules baseline: 559 step calls, 290 answered from the title cache, budget of 1200 calls.

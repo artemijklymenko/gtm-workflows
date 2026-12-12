@@ -669,7 +669,6 @@ K0747,A0449,Responsabile Acquisti,,procurement,manager,procurement_legal,0.9,ok,
 K0748,A0449,Addetto,,unknown,unknown,unclear,0.4,ok,false,"keywords: unknown, unknown"
 K0749,A0449,Direttore Commerciale - HQ,Vendite,commercial,director,not_relevant,0.9,ok,false,"keywords: commercial, director"
 K0750,A0449,Assistente di Direzione,Direzione,admin_support,individual,executive_assistant,0.9,ok,false,assistant wording
-K0890,A0449,RESPONSABILE OPERATIONS,,operations,manager,problem_owner,0.9,ok,false,"keywords: operations, manager"
 K0751,A0466,inhaber,Geschäftsleitung,general_management,c_level,executive_sponsor,0.9,ok,false,"keywords: general_management, c_level"
 K0752,A0466,Leiter Flotte & Logistik,Logistik,operations,director,problem_owner,0.9,ok,false,"keywords: operations, director"
 K0753,A0466,Leiter Flotte & Logistik,Betrieb,operations,director,problem_owner,0.9,ok,false,"keywords: operations, director"

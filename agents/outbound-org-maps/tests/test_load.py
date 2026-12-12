@@ -21,7 +21,8 @@ def work_copy(tmp_path):
 
 def test_removal_reasons_are_counted(loaded):
     c = collections.Counter(r["reason"] for r in loaded["removed"])
-    assert c["suppressed_do_not_contact"] == 10 and c["suppressed_csm_route"] == 6 and c["suppressed_open_conversation"] == 8
+    assert c["suppressed_do_not_contact"] == 10 and c["suppressed_csm_route"] == 6
+    assert c["suppressed_open_conversation"] == 9          # 8 listed, plus the second directory row of one listed person
     assert c["stale_left_company"] > 0 and c["stale_not_verified"] > 0 and c["duplicate"] > 0
 
 
@@ -93,3 +94,37 @@ def test_suppression_beats_other_problems(tmp_path):
     (w / "inputs" / "suppression.csv").write_text("suppression_id,contact_id,reason,note,added_date\nS1,K1,do_not_contact,,2026-01-01\n")
     r = load_inputs(w, CFG)
     assert [x["reason"] for x in r["removed"]] == ["suppressed_do_not_contact"] and not [q for q in r["quarantine"] if q["file"] == "contacts.csv"]
+
+
+HEADER = "contact_id,account_id,name,title,department,location,reports_to,record_status,last_verified\n"
+
+
+def _one_account(tmp_path, rows, suppression):
+    w = work_copy(tmp_path)
+    acct = load_inputs(BUILD, CFG)["targets"][0]["account_id"]
+    (w / "inputs" / "contacts.csv").write_text(HEADER + "".join(r.format(a=acct) + "\n" for r in rows))
+    (w / "inputs" / "suppression.csv").write_text("suppression_id,contact_id,reason,note,added_date\n" + "".join(f"S{i},{x},2026-01-01\n" for i, x in enumerate(suppression)).replace(",2026", ",,2026"))
+    return load_inputs(w, CFG)
+
+
+def test_second_row_of_a_suppressed_person_is_removed_too(tmp_path):
+    r = _one_account(tmp_path, ["K1,{a},Ana B.,Head of Ops,,X,,active,2026-10-01", "K2,{a},ana  b.,HEAD OF OPS,,X,,active,2026-09-01", "K3,{a},Ben C.,Dispatcher,,X,,active,2026-10-01"],
+                     ["K1,do_not_contact"])
+    assert [c["contact_id"] for c in r["contacts"]] == ["K3"]
+    assert {x["contact_id"]: x["reason"] for x in r["removed"]} == {"K1": "suppressed_do_not_contact", "K2": "suppressed_do_not_contact"}
+
+
+def test_suppression_row_with_an_unreadable_reason_still_suppresses(tmp_path):
+    r = _one_account(tmp_path, ["K1,{a},Ana B.,Head of Ops,,X,,active,2026-10-01", "K3,{a},Ben C.,Dispatcher,,X,,active,2026-10-01"], ["K1,never email"])
+    assert [c["contact_id"] for c in r["contacts"]] == ["K3"]
+    assert any("suppressed anyway" in q["reason"] for q in r["quarantine"] if q["file"] == "suppression.csv")
+
+
+def test_suppression_matches_ids_in_any_case_with_stray_spaces(tmp_path):
+    r = _one_account(tmp_path, ["K1,{a},Ana B.,Head of Ops,,X,,active,2026-10-01"], [" k1 ,do_not_contact"])
+    assert r["contacts"] == [] and r["removed"][0]["reason"] == "suppressed_do_not_contact"
+
+
+def test_suppression_row_with_a_blank_reason_still_suppresses(tmp_path):
+    r = _one_account(tmp_path, ["K1,{a},Ana B.,Head of Ops,,X,,active,2026-10-01"], ["K1,"])
+    assert r["contacts"] == []

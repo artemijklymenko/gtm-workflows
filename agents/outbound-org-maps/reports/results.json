@@ -177,16 +177,16 @@
     "backend": "baseline",
     "cache_hits": 290,
     "classification_status": {
-      "ok": 785
+      "ok": 784
     },
     "contact_rows": 895,
-    "contacts_mapped": 785,
+    "contacts_mapped": 784,
     "drafts": {
       "drafted": 65
     },
     "flagged_contacts": 4,
     "flagged_signals": 3,
-    "model_calls": 560,
+    "model_calls": 559,
     "notes_written": 60,
     "outbox_written": 2,
     "output_tokens": 0,
@@ -203,7 +203,7 @@
       "stale_not_verified": 24,
       "suppressed_csm_route": 6,
       "suppressed_do_not_contact": 10,
-      "suppressed_open_conversation": 8
+      "suppressed_open_conversation": 9
     },
     "signal_outcomes": {
       "held": 12,
@@ -254,10 +254,10 @@
         "wrong": 13
       },
       "inferred": {
-        "accuracy": 0.6762,
+        "accuracy": 0.678,
         "right": 259,
         "unanswerable": 57,
-        "wrong": 124
+        "wrong": 123
       },
       "inferred_ambiguous": {
         "accuracy": 0.4531,
@@ -266,15 +266,15 @@
         "wrong": 70
       },
       "inferred_single": {
-        "accuracy": 0.7882,
+        "accuracy": 0.7913,
         "right": 201,
         "unanswerable": 0,
-        "wrong": 54
+        "wrong": 53
       }
     },
     "lines_to_removed_contacts": 58,
     "never_budget_violations": [],
-    "placed_lines": 645,
+    "placed_lines": 644,
     "plan_vs_truth": {
       "step1": {
         "accuracy": 1.0,
@@ -304,19 +304,14 @@
         "right": 4
       },
       "all": {
-        "accuracy": 0.9197,
-        "n": 785,
-        "right": 722
+        "accuracy": 0.9196,
+        "n": 784,
+        "right": 721
       },
       "blank": {
         "accuracy": 1.0,
         "n": 2,
         "right": 2
-      },
-      "duplicate": {
-        "accuracy": 1.0,
-        "n": 1,
-        "right": 1
       },
       "inflated": {
         "accuracy": 0.3333,
@@ -341,7 +336,7 @@
         "role": "user"
       },
       {
-        "count": 43,
+        "count": 42,
         "function": "operations",
         "role": "problem_owner"
       },

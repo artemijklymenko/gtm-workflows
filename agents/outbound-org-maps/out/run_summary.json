@@ -7,16 +7,16 @@
   "backend": "baseline",
   "cache_hits": 290,
   "classification_status": {
-    "ok": 785
+    "ok": 784
   },
   "contact_rows": 895,
-  "contacts_mapped": 785,
+  "contacts_mapped": 784,
   "drafts": {
     "drafted": 65
   },
   "flagged_contacts": 4,
   "flagged_signals": 3,
-  "model_calls": 560,
+  "model_calls": 559,
   "notes_written": 60,
   "outbox_written": 2,
   "output_tokens": 0,
@@ -33,7 +33,7 @@
     "stale_not_verified": 24,
     "suppressed_csm_route": 6,
     "suppressed_do_not_contact": 10,
-    "suppressed_open_conversation": 8
+    "suppressed_open_conversation": 9
   },
   "signal_outcomes": {
     "held": 12,

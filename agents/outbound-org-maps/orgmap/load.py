@@ -42,6 +42,15 @@ def read_input(inputs_dir, name, cols):
     return rows
 
 
+def id_key(value):
+    """A contact id as compared against the suppression list: no spaces, any case."""
+    return re.sub(r"\s+", "", str(value or "")).casefold()
+
+
+def reason_key(value):
+    return re.sub(r"[\s-]+", "_", str(value or "").strip().lower())
+
+
 def _norm_key(text):
     return re.sub(r"\s+", " ", clean_text(text, 200)).casefold()
 
@@ -61,26 +70,39 @@ def load_inputs(build, cfg):
             notes.append(f"{name}.csv has no rows")
     target_ids = {t["account_id"] for t in targets}
 
-    # suppression table: valid rows only, first reason wins for a repeated contact
+    # suppression table. A row with a contact id always suppresses that person: an unreadable reason must not let the person through.
     suppressed = {}
     for i, r in enumerate(sup_rows, 2):
-        cid, reason = (r.get("contact_id") or "").strip(), (r.get("reason") or "").strip()
-        if not cid or reason not in SUPPRESSION_REASONS:
-            quarantine.append({"file": "suppression.csv", "line": i, "reason": "no contact id or unknown reason", "ref": cid})
-        elif cid not in suppressed:
-            suppressed[cid] = reason
-    contact_ids = {(r.get("contact_id") or "").strip() for r in contacts}
+        key, reason = id_key(r.get("contact_id")), reason_key(r.get("reason"))
+        if not key:
+            quarantine.append({"file": "suppression.csv", "line": i, "reason": "no contact id", "ref": ""})
+            continue
+        if reason not in SUPPRESSION_REASONS:
+            quarantine.append({"file": "suppression.csv", "line": i, "reason": "unknown reason, the contact is suppressed anyway", "ref": (r.get("contact_id") or "").strip()})
+            reason = "unreadable_reason"
+        suppressed.setdefault(key, reason)
+    contact_keys = {id_key(r.get("contact_id")) for r in contacts}
     for i, r in enumerate(sup_rows, 2):
-        cid = (r.get("contact_id") or "").strip()
-        if cid and cid not in contact_ids and suppressed.get(cid):
-            quarantine.append({"file": "suppression.csv", "line": i, "reason": "suppression for a contact that is not in the directory", "ref": cid})
+        key = id_key(r.get("contact_id"))
+        if key and key not in contact_keys:
+            quarantine.append({"file": "suppression.csv", "line": i, "reason": "suppression for a contact that is not in the directory", "ref": (r.get("contact_id") or "").strip()})
+    # the same person can sit in the directory twice under two ids: suppression follows the account and the name
+    people = {}
+    for r in contacts:
+        key = id_key(r.get("contact_id"))
+        if key in suppressed and _norm_key(r.get("name") or ""):
+            people.setdefault((_norm_key(r.get("account_id") or ""), _norm_key(r["name"])), suppressed[key])
 
     kept = []
     for i, r in enumerate(contacts, 2):
         cid = (r.get("contact_id") or "").strip()
         acct = (r.get("account_id") or "").strip()
-        if cid in suppressed:                                   # first, before anything else
-            removed.append({"contact_id": cid, "account_id": acct, "reason": f"suppressed_{suppressed[cid]}", "detail": "on the suppression list"})
+        person = (_norm_key(acct), _norm_key(r.get("name") or ""))
+        if id_key(cid) in suppressed:                           # first, before anything else
+            removed.append({"contact_id": cid, "account_id": acct, "reason": f"suppressed_{suppressed[id_key(cid)]}", "detail": "on the suppression list"})
+            continue
+        if person in people:
+            removed.append({"contact_id": cid, "account_id": acct, "reason": f"suppressed_{people[person]}", "detail": "same account and name as a suppressed contact"})
             continue
         problem = None
         if not cid:

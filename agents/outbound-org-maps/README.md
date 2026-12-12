@@ -70,7 +70,7 @@ The data is synthetic and the company invented. Scores are for the rules baselin
 - 38 accounts get a three-step plan and 22 get fewer, because a role is missing. 9 plan steps go through an assistant.
 - Title classification reaches 81.7% role accuracy on 180 titles against a bar of 85%, so it fails. One assistant was classed as a budget owner, against a bar of zero (`reports/EVALS.md`).
 - Openers pass every check on 20 of 20 cases against a bar of 90%.
-- Reporting lines given by the directory are right 93.6% of the time. Inferred lines are right 67.6% of the time, and 45.3% when several people tie (`VALIDATION.md`).
+- Reporting lines given by the directory are right 93.6% of the time. Inferred lines are right 67.8% of the time, and 45.3% when several people tie (`VALIDATION.md`).
 - 65 openers were drafted. 61 are still pending approval. The audit chain verifies.
 
 ![Role accuracy by kind of title](reports/charts/accuracy.png)
@@ -128,7 +128,7 @@ python -m pytest agents/outbound-org-maps -q
 
 ## The step to cut
 
-Signal follow-up changes the plan least. Switching it off changed 0 of 60 entry plans. It added 5 touches and put a signal into 21 first openers. Reporting-line inference changed 32 of 60 plans, but it is only 67.6% right, so it needs the most care (`reports/CUT.md`).
+Signal follow-up changes the plan least. Switching it off changed 0 of 60 entry plans. It added 5 touches and put a signal into 21 first openers. Reporting-line inference changed 32 of 60 plans, but it is only 67.8% right, so it needs the most care (`reports/CUT.md`).
 
 ## Limits
 
