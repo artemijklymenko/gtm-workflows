@@ -23,3 +23,5 @@ names-model .github/workflows/*.yml                             # the live-run w
 names-model requirements.txt                                    # a comment saying the SDK is not installed by default
 names-social README.md                                          # the owner's profile link
 names-integration tools/check_repo_allow.txt                    # this file names the paths above
+first-person agents/deal-assistant-mcp/out/demo_transcript.md  # quotes the questions as a rep, a manager and finance would type them
+first-person agents/deal-assistant-mcp/reports/EVALS.md        # quotes the eval questions as typed
