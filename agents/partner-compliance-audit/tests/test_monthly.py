@@ -306,3 +306,43 @@ def test_notice_is_third_person_and_quotes_the_rulebook(tmp_path):
     a.run_month("2026-06", snap(PRICE))
     text = (tmp_path / "out" / "notices" / "2026-06" / "P-900.md").read_text()
     assert "Published prices only" in text and "Why the rule exists" in text and not re.search(r"\b(I|my|we|our|us|me)\b", text, re.IGNORECASE)
+
+
+# ---- added after a separate review ----------------------------------------------------------------------------
+
+def test_a_dismissed_finding_never_reaches_a_notice_or_the_outbox(tmp_path):
+    a = make_auditor(tmp_path, desk_rows=[desk(PRICE, "C01", decision="dismiss")])
+    st = a.run_month("2026-06", snap(PRICE))[0]
+    assert st["dismissed"] == 1 and st["notice_drafted"] == 0 and st["notice_sent"] == 0
+    assert not (tmp_path / "out" / "notices").exists() and not (tmp_path / "out" / "outbox").exists()
+
+
+def test_only_confirmed_findings_are_in_the_notice_when_two_are_raised_on_one_partner(tmp_path):
+    a = make_auditor(tmp_path, desk_rows=[desk(PRICE, "C01"), desk(GUARANTEE, "C02", decision="dismiss")])
+    a.run_month("2026-06", snap(PRICE, GUARANTEE))
+    sent = (tmp_path / "out" / "outbox" / "notices" / "2026-06" / "P-900.md").read_text()
+    assert PRICE in sent and GUARANTEE not in sent
+
+
+def test_a_confirmed_finding_is_not_noticed_again_while_it_persists_unescalated(tmp_path):
+    low = "The Platform Premium tier suits large planning teams."
+    a = make_auditor(tmp_path, desk_rows=[desk(low, "C04")])
+    a.run_month("2026-06", snap(low))
+    st = a.run_month("2026-07", snap(low))[0]
+    assert st["persisting"] == 1 and st["notice_drafted"] == 0
+
+
+def test_a_new_sentence_in_the_same_paragraph_makes_the_finding_new_again_by_design(tmp_path):
+    a = make_auditor(tmp_path, desk_rows=[desk(PRICE, "C01")])
+    a.run_month("2026-06", snap(PRICE))
+    longer = PRICE + " Annual billing applies."
+    st, op, resolved, *_ = a.run_month("2026-07", snap(longer))
+    assert len(resolved) == 1 and [f["status"] for f in op] == ["new"]
+
+
+def test_a_dismissal_has_no_expiry_so_the_passage_stays_hidden_months_later(tmp_path):
+    a = make_auditor(tmp_path)
+    a.run_month("2026-06", snap(PRICE))
+    for month, partner in (("2027-06", "P-901"), ("2028-06", "P-902")):
+        st, op, *_ = a.run_month(month, snap(PRICE, partner=partner))
+        assert op == [] and st["suppressed_by_allow_list"] == 1
