@@ -1,17 +1,16 @@
 """Checks that the written pages agree with the files the run wrote, and the house rules on wording."""
 import ast
-import io
-import tokenize
 import csv
+import io
 import json
 import re
+import tokenize
 
 import yaml
-
-from agentkit.manifest import load_manifest
-
 from conftest import FIRST_PERSON
 from knowassist.config import BUILD
+
+from agentkit.manifest import load_manifest
 
 README = (BUILD / "README.md").read_text()
 

@@ -3,16 +3,15 @@ import sys
 from pathlib import Path
 
 import yaml
+from knowassist.config import BUILD
+from knowassist.live_entry import live_entry
 
 from agentkit.live import KEY_VAR, NOT_REQUESTED, run_live
 from agentkit.model import LiveClient
 
-from knowassist.config import BUILD
-from knowassist.live_entry import live_entry
-
 AGENTKIT_TESTS = Path(__file__).resolve().parents[3] / "agentkit" / "tests"
 sys.path.insert(0, str(AGENTKIT_TESTS))
-from stubs import FAKE_KEY, StubSDK, live_cfg, reply   # noqa: E402
+from stubs import FAKE_KEY, StubSDK, live_cfg, reply  # noqa: E402
 
 sys.path.remove(str(AGENTKIT_TESTS))
 

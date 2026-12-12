@@ -1,15 +1,10 @@
 import csv
-import re
-import shutil
-from datetime import date
 
 import pytest
-
 from conftest import FIRST_PERSON
-from knowassist.config import BUILD, load_config
+from knowassist.config import BUILD
 from knowassist.corpus import DocError, load_corpus, parse_document, slug
 from knowassist.gen_inputs import generate, make_questions
-
 
 
 def test_document_set_shape(corpus):

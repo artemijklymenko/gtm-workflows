@@ -1,13 +1,12 @@
-import pytest
+
+from knowassist.answer import ANSWER_SCHEMA, baseline_answer, build_user, system_prompt
+from knowassist.assistant import Assistant, Budget, prepare_question
+from knowassist.checks import check_answer, has_history_marker, numbers
 
 from agentkit.audit import AuditLog, verify
 from agentkit.clock import FixedClock
 from agentkit.model import BaselineClient
 from agentkit.schema import validate
-
-from knowassist.answer import ANSWER_SCHEMA, baseline_answer, build_user, system_prompt
-from knowassist.assistant import Assistant, Budget, prepare_question
-from knowassist.checks import check_answer, has_history_marker, numbers
 
 
 def sent(text, cite, quote=None):

@@ -1,17 +1,12 @@
 import json
-import re
-from copy import deepcopy
 
 import pytest
 import yaml
+from conftest import FIRST_PERSON
+from knowassist import accuracy as ac
+from knowassist.config import BUILD
 
 from agentkit.evals import load_cases
-
-from knowassist import accuracy as ac
-from conftest import FIRST_PERSON
-from knowassist.config import BUILD
-from knowassist.corpus import slug
-
 
 
 @pytest.fixture(scope="session")
@@ -284,7 +279,6 @@ def test_an_old_value_is_never_given_as_current_for_a_question_only_a_superseded
 
 
 def test_the_strict_count_is_never_above_the_loose_count_and_the_readme_gives_it_first(ev):
-    from pathlib import Path
     loose = ev["card"]["by_step"]["answer"]["passed"]
     assert ev["strict_answer"] < loose
     head = json.loads((BUILD / "reports" / "headline.json").read_text())

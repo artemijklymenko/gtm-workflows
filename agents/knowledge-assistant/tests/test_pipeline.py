@@ -2,16 +2,14 @@ import csv
 import json
 import re
 import shutil
-from pathlib import Path
 
 import pytest
-
-from agentkit.audit import verify
-
 from knowassist.assistant import Budget
 from knowassist.config import BUILD
 from knowassist.corpus import DocError
 from knowassist.pipeline import read_questions, run_pipeline
+
+from agentkit.audit import verify
 
 PIPELINE_MODULES = ["answer", "assistant", "checks", "config", "corpus", "gaps", "index", "match", "notes", "pipeline", "render", "retrieve", "textutil"]
 

@@ -3,15 +3,14 @@ import json
 from copy import deepcopy
 
 import pytest
-
-from agentkit.model import BaselineClient
-
 from knowassist import notes as nt
 from knowassist.assistant import Budget
-from knowassist.config import BUILD, data_path
+from knowassist.config import data_path
 from knowassist.match import Matcher, load_shared
 from knowassist.pipeline import baseline_client, build_week
 from knowassist.render import render_note
+
+from agentkit.model import BaselineClient
 
 WEEKS = ["2026-04-13", "2026-06-15", "2026-10-12"]
 

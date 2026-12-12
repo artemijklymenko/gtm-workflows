@@ -1,4 +1,5 @@
 import re
+
 """Puts the build folder and the repository root on sys.path so `knowassist` and `agentkit` import however pytest starts."""
 import sys
 from pathlib import Path
@@ -11,7 +12,6 @@ for p in (str(ROOT), str(BUILD)):
 
 
 import pytest  # noqa: E402
-
 from knowassist.config import load_config  # noqa: E402
 from knowassist.corpus import load_corpus  # noqa: E402
 from knowassist.index import Index  # noqa: E402

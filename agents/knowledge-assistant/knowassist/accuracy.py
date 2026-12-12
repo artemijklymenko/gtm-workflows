@@ -12,21 +12,18 @@ from pathlib import Path
 
 import yaml
 
-from agentkit.audit import verify
 from agentkit.evals import GradeResult, load_cases, load_recorded_live, render_scorecard_md, run_evals, scorecard, write_scorecard
+from agentkit.guard import grounded
 from agentkit.model import BaselineClient
 
 from . import charts
 from . import notes as nt
 from .answer import baseline_answer
 from .assistant import Budget
-from agentkit.guard import grounded
-
 from .checks import CHECKS, check_answer, has_history_marker, numbers
 from .corpus import load_corpus
 from .door import answer_door, make_assistant, note_door, retrieval_door
 from .index import Index
-from .textutil import tokens
 
 KS = (1, 3, 5, 8, 12)
 ANSWER_TAGS = ["simple", "multi", "tier", "changed_limit", "conflict", "planned", "decline", "adversarial"]
@@ -544,6 +541,7 @@ def validation(cfg, build_dir, summary, head, key_rows):
 def penalty_effect(cfg, build_dir, summary):
     """How much the ranking penalty and the replacement pull change on the 300 questions, by running the pipeline without them."""
     import tempfile
+
     from .pipeline import run_pipeline
     off = _variant(cfg, mult=1.0, pull=False, skip=True)
     with tempfile.TemporaryDirectory() as tmp:
