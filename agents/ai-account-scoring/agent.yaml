@@ -1,0 +1,34 @@
+# Written after the build, from README.md, DESIGN.md, config.yaml and the code. This build predates the shared
+# library: its approval queue, audit log and output checks are its own (acctscore/queue.py, acctscore/checks.py).
+name: ai-account-scoring
+purpose: Write a short pre-meeting brief for a new account from its CRM facts, with every brief held for a person's approval before anything is written.
+owner_role: Head of Revenue Operations
+status: shadow
+model_steps:
+  - step: brief
+    what_it_decides: "the wording of a pre-meeting account brief, from the account facts only"
+    schema_ref: "acctscore.model_interface.BRIEF_SCHEMA"
+    baseline: "acctscore.model_interface.standin_writer"
+tools:
+  - {name: read_account_facts, kind: read, target: "shared account, segment and deal data (data/out CSV files)", approval: none}
+  - {name: read_rubric, kind: read, target: "rubric file that scores fit in shadow mode (rubric/rubric.yaml)", approval: none}
+  - {name: write_brief_to_crm, kind: write, target: "CRM stand-in: brief fields of an approved proposal, written to a local JSON file", approval: required}
+data_read:
+  - data/out/accounts.csv
+  - data/out/deals.csv
+  - data/out/segments.csv
+  - rubric/rubric.yaml
+  - config.yaml
+  - prompts/
+data_never_read:
+  - eval/
+# 46 calls: 23 eval accounts x 2 attempts (live/live_config.yaml). 138000 tokens: 46 calls x the 3000 token cap per call.
+budget: {max_calls_per_run: 46, max_output_tokens_per_run: 138000}
+evals:
+  cases_path: eval/accounts.yaml
+  # DESIGN.md section 11, written before any live run: at least 14 of the 20 accounts that are not hostile-field cases
+  # must pass every automatic check. The offline stand-in passes all 20.
+  pass_bar:
+    overall: 0.70
+  scorecard_path: reports/EVAL_SCORECARD.md
+risk_tier: medium
