@@ -66,14 +66,22 @@ def catalogue_json(builds: list[dict]) -> str:
     return json.dumps({"builds": rows}, indent=2, ensure_ascii=False) + "\n"
 
 
+def kind(build: dict) -> str:
+    """How the front page labels a build: a shared library, an AI agent (it has a model step) or a workflow."""
+    if build["group"] == "library":
+        return "Shared library"
+    return "AI agent" if has_ai_step(build) else "Workflow"
+
+
 def readme_block(builds: list[dict]) -> str:
+    """The front page tables: what each build is for and what it does. Results live in docs/CATALOGUE.md."""
     lines = []
     if not builds:
         lines += ["No builds are listed yet.", ""]
     for theme, group in by_theme(builds):
-        lines += [f"### {theme}", "", "| Build | The question | Headline result (synthetic data) |", "| --- | --- | --- |"]
+        lines += [f"### {theme}", "", "| Build | Type | The question it answers | What it does |", "| --- | --- | --- | --- |"]
         for b in group:
-            lines.append(f"| [{cell(b['title'])}]({b['path']}/) | {cell(b['question'])} | {cell(b['headline_result'])} |")
+            lines.append(f"| [{cell(b['title'])}]({b['path']}/) | {kind(b)} | {cell(b['question'])} | {cell(b['summary'])} |")
         lines.append("")
     return "\n".join(lines).rstrip("\n")
 
