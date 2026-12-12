@@ -6,6 +6,8 @@ import csv
 from datetime import date
 from pathlib import Path
 
+MAX_AMOUNT_EUR = 1_000_000_000
+
 REQUIRED = {
     "reps.csv": ["rep_id", "name", "role", "manager_id", "annual_quota_eur"],
     "segments.csv": ["segment_id", "name"],
@@ -99,9 +101,11 @@ class Dataset:
                 row["created_date"] = _date(r["created_date"]).isoformat()
                 if row["amount_eur"] < 0:
                     raise ValueError("amount below zero")
+                if row["amount_eur"] > MAX_AMOUNT_EUR:
+                    raise ValueError("amount above one billion")
                 row["seats"] = int(float(r["seats"])) if r.get("seats", "").strip() else None
                 row["discount_pct"] = float(r["discount_pct"]) if r.get("discount_pct", "").strip() else None
-            except (ValueError, TypeError) as e:
+            except (ValueError, TypeError, OverflowError) as e:
                 self._bad("deals.csv", line, f"bad value: {e}", r)
                 continue
             self.deals[r["deal_id"]] = row
@@ -116,7 +120,7 @@ class Dataset:
                 row["renewal_date"] = _date(r["renewal_date"]).isoformat()
                 row["arr_current_eur"] = int(round(float(r["arr_current_eur"])))
                 self.customers[r["customer_id"]] = row
-            except (ValueError, TypeError) as e:
+            except (ValueError, TypeError, OverflowError) as e:
                 self._bad("customers.csv", line, f"bad value: {e}", r)
         self.snapshots = {}
         for line, r in raw["deal_snapshots_weekly.csv"]:
@@ -124,7 +128,7 @@ class Dataset:
                 self.snapshots.setdefault(r["deal_id"], []).append(
                     {"date": _date(r["snapshot_date"]).isoformat(), "stage": r["stage"], "amount_eur": int(round(float(r["amount_eur"]))),
                      "close_date": _date(r["expected_close_date"]).isoformat(), "forecast_category": r["forecast_category"]})
-            except (ValueError, TypeError) as e:
+            except (ValueError, TypeError, OverflowError) as e:
                 self._bad("deal_snapshots_weekly.csv", line, f"bad value: {e}", r)
         for rows in self.snapshots.values():
             rows.sort(key=lambda x: x["date"])
@@ -135,7 +139,7 @@ class Dataset:
                 self.history.setdefault(r["deal_id"], []).append(
                     {"seq": int(r["change_seq"]), "from": r["from_stage"] or None, "to": r["to_stage"], "date": _date(r["changed_at"]).isoformat(),
                      "amount_eur": int(round(float(r["amount_eur"])))})
-            except (ValueError, TypeError) as e:
+            except (ValueError, TypeError, OverflowError) as e:
                 self._bad("deal_stage_history.csv", line, f"bad value: {e}", r)
         for rows in self.history.values():
             rows.sort(key=lambda x: x["seq"])
@@ -146,7 +150,7 @@ class Dataset:
                        "active_seats": int(float(r["active_seats"])), "usage_trend_pct": float(r["weekly_usage_trend_pct"]),
                        "invoice_days_late": float(r["invoice_days_late_90d"]),
                        "survey_score": float(r["survey_score"]) if r["survey_score"].strip() else None}
-            except (ValueError, TypeError) as e:
+            except (ValueError, TypeError, OverflowError) as e:
                 self._bad("customer_health_inputs_monthly.csv", line, f"bad value: {e}", r)
                 continue
             cur = self.health.get(r["customer_id"])
@@ -161,7 +165,7 @@ class Dataset:
                     try:
                         self.notes.setdefault(r["deal_id"], []).append(
                             {"note_id": r["note_id"], "date": _date(r["note_date"]).isoformat(), "author_id": r["author_id"], "text": r["text"]})
-                    except (ValueError, TypeError) as e:
+                    except (ValueError, TypeError, OverflowError) as e:
                         self._bad(Path(notes_path).name, line, f"bad value: {e}", r)
         for rows in self.notes.values():
             rows.sort(key=lambda x: (x["date"], x["note_id"]))

@@ -80,3 +80,17 @@ def test_negative_amount_is_quarantined(tmp_path):
 def test_missing_notes_file_is_noted_not_fatal(tmp_path):
     ds = load_dataset(CFG["data"]["dir"] and DS.data_dir, tmp_path / "nope.csv")
     assert ds.notes_missing and ds.notes == {}
+
+
+@pytest.mark.parametrize("bad", ["inf", "1e99", "nan", ""])
+def test_absurd_or_missing_amounts_are_quarantined_not_fatal(tmp_path, bad):
+    d = copy_data(tmp_path / "d")
+    rows = list(csv.DictReader(open(d / "deals.csv")))
+    names = list(rows[0])
+    rows[0]["amount_eur"] = bad
+    with open(d / "deals.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=names)
+        w.writeheader()
+        w.writerows(rows)
+    ds = load_dataset(d)
+    assert len(ds.quarantine) == 1 and rows[0]["deal_id"] not in ds.deals
