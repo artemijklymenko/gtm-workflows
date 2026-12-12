@@ -278,3 +278,54 @@ def test_repo_root_walks_up_and_fails_cleanly(tmp_path):
             check_repo_root_missing_raises,
     ):
         check(sub(tmp_path, check))
+
+
+# ---- review fixes: what verify catches, with and without an expected head --------------------------------------------
+
+def rebuilt(entries):
+    """Entries with the chain recomputed, as someone who knows the hash rule could write them."""
+    prev, out = GENESIS, []
+    for e in entries:
+        e = {k: e[k] for k in ("seq", "ts", "actor", "event", "subject", "details")} | {"prev": prev}
+        e["hash"] = entry_hash(e)
+        prev = e["hash"]
+        out.append(json.dumps(e, sort_keys=True))
+    return out
+
+
+def test_a_field_added_to_a_line_is_found(log):
+    ls = lines(log)
+    e = json.loads(ls[1])
+    e["approved"] = True
+    write(log, [ls[0], json.dumps(e)] + ls[2:])
+    v = verify(log.path)
+    assert not v.ok and v.line == 2 and "field outside the hash" in v.reason
+
+
+def test_sequence_check_catches_a_rebuilt_chain_with_a_gap(log):
+    es = log.entries()
+    es[2]["seq"] = 9
+    write(log, rebuilt(es))
+    v = verify(log.path)
+    assert not v.ok and v.line == 3 and "sequence" in v.reason
+
+
+def test_cut_tail_is_found_only_with_the_expected_head(log):
+    head = log.head()
+    write(log, lines(log)[:-2])
+    assert verify(log.path).ok                              # the chain alone cannot see a cut tail
+    v = verify(log.path, expected_head=head)
+    assert not v.ok and "cut at the end" in v.reason
+    log.path.write_text("")
+    assert verify(log.path).ok and not verify(log.path, expected_head=head).ok
+
+
+def test_a_line_appended_by_hand_is_found_unless_its_hash_is_right(log):
+    head = log.head()
+    last = log.entries()[-1]
+    forged = {"seq": 6, "ts": last["ts"], "actor": "x", "event": "approved", "subject": "P-0001", "details": {}, "prev": last["hash"]}
+    write(log, lines(log) + [json.dumps(dict(forged, hash="f" * 64))])
+    assert not verify(log.path).ok and "hash does not match" in verify(log.path).reason
+    write(log, lines(log)[:-1] + [json.dumps(dict(forged, hash=entry_hash(forged)))])
+    assert verify(log.path).ok                              # a correct hash needs no key: only the stored head catches it
+    assert not verify(log.path, expected_head=head).ok

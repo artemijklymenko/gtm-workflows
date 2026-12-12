@@ -3,10 +3,13 @@
 Each entry carries the hash of the previous entry and its own hash. Editing a line, deleting a line or
 reordering lines breaks the chain, and `verify` names the first broken line.
 
-Protects against: silent edits, deletions and reordering of lines in the middle of the log.
-Does not protect against: someone who rewrites every later line and recomputes every hash, or who cuts lines off
-the end. Store the head hash somewhere else (`AuditLog.head()`) and pass it to `verify(expected_head=...)` to
-catch a cut tail. This is a tamper-evidence aid, not a security boundary.
+Protects against: silent edits, deletions and reordering of lines in the middle of the log, and a field added to a
+line (a line may hold only the hashed fields and `hash`).
+Does not protect against: someone who rewrites every later line and recomputes every hash (the hash needs no key, so
+anyone who can read this code can do it), or who cuts lines off the end, or who appends a line with a correct hash.
+`verify(path)` alone accepts all three. A cut or extended tail is found only by `verify(path, expected_head=...)`,
+where the head hash (`AuditLog.head()`) was stored somewhere the editor cannot reach, after the last write that
+mattered. This is a tamper-evidence aid, not a security boundary.
 """
 import hashlib
 import json
@@ -121,6 +124,8 @@ def verify(path, expected_head=None):
             ok_shape = False
         if not ok_shape:
             return Verdict(False, n, lineno, "line is not a log entry")
+        if set(entry) - set(FIELDS) - {"hash"}:
+            return Verdict(False, n, lineno, "line carries a field outside the hash: it was edited")
         if entry["prev"] != prev:
             return Verdict(False, n, lineno, "previous hash does not match: a line was deleted, inserted or moved")
         if entry_hash(entry) != entry["hash"]:
