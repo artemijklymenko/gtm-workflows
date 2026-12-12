@@ -238,3 +238,66 @@ def test_a_perfect_stand_in_model_passes_the_answer_cases_it_is_given(cfg, index
     sub = [c for c in cases if c["step"] == "answer" and "decline" in c["tags"]]
     res, _ = ac.collect(cfg, index, client, sub)
     assert all(r.passed for r in res)
+
+
+# ---- the review set and the two readings of a pass -------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def rv(cfg):
+    return ac.review_scores(cfg, BUILD)
+
+
+def _overlap(case, by_id):
+    from knowassist.textutil import tokens
+    q = set(tokens(case["input"]["question"]))
+    sup = " ".join(by_id[s]["text"] + " " + by_id[s]["heading"] for s in case["expect"].get("support", []) if s in by_id)
+    return len(q & set(tokens(sup))) / max(1, len(q))
+
+
+def test_the_review_set_has_paraphrased_and_superseded_only_questions(rv):
+    assert len(rv["paraphrase"]) == 14 and rv["super_n"] == 2 and len(rv["answerable"]) == 13
+
+def test_paraphrased_questions_share_less_wording_with_their_support_than_the_main_set(ev, rv):
+    by_id = ev["index"].by_id
+    main = [_overlap(c, by_id) for c in ev["cases"] if c["step"] == "answer" and c["expect"].get("support")]
+    para = [_overlap(c, by_id) for c in rv["answerable"]]
+    assert sum(para) / len(para) < sum(main) / len(main) - 0.1
+
+
+def test_retrieval_on_paraphrased_questions_is_scored_apart_and_is_lower(ev, rv):
+    n = len(rv["answerable"])
+    assert rv["by_k"][5] / n < ev["retrieval_by_k"][5] - 0.3
+    assert [rv["by_k"][k] for k in ac.KS] == sorted(rv["by_k"][k] for k in ac.KS)
+
+
+def test_each_paraphrase_failure_is_either_a_retrieval_miss_or_an_answering_miss(rv):
+    failed = [c for c in rv["answerable"] if not rv["results"][c["id"]].passed]
+    assert len(failed) == rv["retrieval_miss"] + rv["answering_miss"]
+
+
+def test_an_old_value_is_never_given_as_current_for_a_question_only_a_superseded_guide_answers(rv):
+    for c in rv["cases"]:
+        if "superseded_only" in c["tags"]:
+            assert rv["comps"][c["id"]]["not_stale_ok"], c["id"]
+            text = " ".join(s["text"] for s in rv["outputs"][c["id"]]["sentences"]).lower()
+            assert "at most 3" not in text and "reason given by the staff member" not in text
+
+
+def test_the_strict_count_is_never_above_the_loose_count_and_the_readme_gives_it_first(ev):
+    from pathlib import Path
+    loose = ev["card"]["by_step"]["answer"]["passed"]
+    assert ev["strict_answer"] < loose
+    head = json.loads((BUILD / "reports" / "headline.json").read_text())
+    assert head["answer_strict_passed"] == ev["strict_answer"]
+    readme = (BUILD / "README.md").read_text()
+    assert f"{ev['strict_answer']} of 80 answer cases" in readme and f"passed {loose} of 80 answer cases" in readme
+    assert readme.index(f"{ev['strict_answer']} of 80") < readme.index(f"passed {loose} of 80")
+
+
+def test_the_review_numbers_in_the_readme_match_the_headline_file(rv):
+    head = json.loads((BUILD / "reports" / "headline.json").read_text())["review"]
+    assert head["para_passed"] == rv["para_passed"] and head["by_k"]["5"] == rv["by_k"][5]
+    readme = (BUILD / "README.md").read_text()
+    assert f"{rv['by_k'][5]} of {len(rv['answerable'])} in the top 5" in readme
+    assert f"passed {rv['para_passed']} of {len(rv['paraphrase'])}" in readme
+    assert f"{rv['retrieval_miss']} failures were retrieval misses" in readme.replace("Eight", "8")

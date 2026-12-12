@@ -147,6 +147,7 @@ def evaluate(cfg, build_dir, client=None, index=None):
     cases = load_cases(build_dir / "evals" / "cases.yaml")
     client = client or BaselineClient({"answer": baseline_answer, "write_note": nt.baseline_write_note})
     results, outputs = collect(cfg, index, client, cases)
+    results_by_id = {r.case_id: r for r in results}
     card = scorecard(results, {k: bar[k] for k in ("overall", "by_step", "by_tag") if k in bar})
     comps = {}
     unsupported = ungrounded = 0
@@ -162,7 +163,8 @@ def evaluate(cfg, build_dir, client=None, index=None):
         if c["step"] == "answer" and c["expect"].get("should_answer") is True and c["expect"].get("support"):
             hits[c["id"]] = bool(set(c["expect"]["support"]) & set(outputs[c["id"]]["retrieved"]))
     ret, n_answerable = retrieval_scores(cfg, index, cases)
-    return {"cases": cases, "results": {r.case_id: r for r in results}, "outputs": outputs, "card": card, "comps": comps, "unsupported": unsupported, "ungrounded": ungrounded,
+    strict_answer = sum(1 for c in cases if c["step"] == "answer" and results_by_id[c["id"]].passed and comps[c["id"]]["focused_ok"])
+    return {"strict_answer": strict_answer, "cases": cases, "results": {r.case_id: r for r in results}, "outputs": outputs, "card": card, "comps": comps, "unsupported": unsupported, "ungrounded": ungrounded,
             "hits": hits, "retrieval_by_k": ret, "answerable": n_answerable, "bar": bar, "index": index, "docs": docs}
 
 
@@ -329,6 +331,58 @@ def firing_counts(summary):
     return {"dropped": summary["dropped_sentences"], "withheld": summary["withheld"], "routed": summary["routed_to_person"]}
 
 
+# ---- the review set: paraphrased questions and superseded-only questions ----------------------------------------------------
+
+def strict_pass(ev, case_id):
+    """The stricter reading of a pass: the case passes and every sentence cites a labelled passage."""
+    return ev["results"][case_id].passed and ev["comps"][case_id]["focused_ok"]
+
+
+def review_scores(cfg, build_dir, client=None, index=None):
+    """Score `evals/cases_review.yaml` apart from the main set. Retrieval and answering are reported separately."""
+    build_dir = Path(build_dir)
+    docs, _ = load_corpus(build_dir / "inputs" / "docs")
+    index = index or Index(docs, cfg)
+    cases = load_cases(build_dir / "evals" / "cases_review.yaml")
+    client = client or BaselineClient({"answer": baseline_answer, "write_note": nt.baseline_write_note})
+    results, outputs = collect(cfg, index, client, cases)
+    res = {r.case_id: r for r in results}
+    para = [c for c in cases if "paraphrase" in c["tags"]]
+    answerable = [c for c in para if c["expect"].get("should_answer") is True and c["expect"].get("support")]
+    by_k = {k: sum(1 for c in answerable if set(c["expect"]["support"]) & set(retrieval_door(index, cfg, c["input"]["question"], k))) for k in KS}
+    hit = {c["id"]: bool(set(c["expect"]["support"]) & set(outputs[c["id"]]["retrieved"])) for c in answerable}
+    comps = {c["id"]: answer_components(outputs[c["id"]], c["expect"], cfg, index.by_id)[0] for c in cases}
+    sup = [c for c in cases if "superseded_only" in c["tags"]]
+    return {"cases": cases, "results": res, "outputs": outputs, "paraphrase": para, "answerable": answerable, "by_k": by_k, "hit": hit,
+            "para_passed": sum(1 for c in para if res[c["id"]].passed),
+            "para_strict": sum(1 for c in para if res[c["id"]].passed and comps[c["id"]]["focused_ok"]),
+            "answering_miss": sum(1 for c in answerable if hit[c["id"]] and not res[c["id"]].passed),
+            "retrieval_miss": sum(1 for c in answerable if not hit[c["id"]] and not res[c["id"]].passed),
+            "passed_without_hit": sum(1 for c in answerable if not hit[c["id"]] and res[c["id"]].passed),
+            "decline_ok": sum(1 for c in para if "decline" in c["tags"] and res[c["id"]].passed),
+            "decline_n": sum(1 for c in para if "decline" in c["tags"]),
+            "changed_ok": sum(1 for c in para if "changed_limit" in c["tags"] and res[c["id"]].passed),
+            "changed_n": sum(1 for c in para if "changed_limit" in c["tags"]),
+            "super_ok": sum(1 for c in sup if res[c["id"]].passed), "super_n": len(sup), "comps": comps}
+
+
+def review_section(rv, main_ret):
+    n = len(rv["answerable"])
+    lines = ["## Paraphrased questions and superseded-only questions", "",
+             "The main set reuses the documents' own words, so its retrieval score is easy by construction. `evals/cases_review.yaml` was added in the independent review. "
+             f"It holds {len(rv['paraphrase'])} paraphrased questions, worded the way staff might ask with different vocabulary, and {rv['super_n']} questions whose only answer sits in a superseded guide. "
+             "Labels were reasoned from the documents and nothing was tuned on them. They are scored apart from the 92 cases above and are not part of the declared bar.", "",
+             "| Cut-off | Paraphrased: supporting passage in the results | Main set |", "| --- | --- | --- |"]
+    for k in KS:
+        lines.append(f"| top {k} | {_rate(rv['by_k'][k], n)} | {_pct(main_ret[k])} |")
+    lines += ["", f"Answering on the paraphrased questions: the baseline passed {rv['para_passed']} of {len(rv['paraphrase'])} on the pass rule used above and {rv['para_strict']} on the strict rule. "
+              f"Of the {n} answerable ones, {rv['retrieval_miss']} failed with no supporting passage retrieved, {rv['answering_miss']} failed with one retrieved, and {rv['passed_without_hit']} passed with none retrieved. "
+              f"Changed-limit paraphrases passed {rv['changed_ok']} of {rv['changed_n']}. The unanswerable paraphrase was declined {rv['decline_ok']} of {rv['decline_n']}.", "",
+              f"Superseded-only questions: the old value was not given as current in {rv['super_ok']} of {rv['super_n']}. "
+              "Question s001 is declined and s002 is answered from the current guide, which does not describe the pending list, so the second answer is off topic and passes only because it avoids the old text.", ""]
+    return lines
+
+
 # ---- the reports ---------------------------------------------------------------------------------------------------------
 
 def failed_lines(ev, limit=40):
@@ -347,7 +401,7 @@ def failed_lines(ev, limit=40):
     return out[:limit], len(out)
 
 
-def build_evals(cfg, build_dir, ev, abl, cor, live):
+def build_evals(cfg, build_dir, ev, abl, cor, live, rv):
     build_dir = Path(build_dir)
     tag_lines, chart_rows = by_tag_table(ev)
     attr_lines, tot = attribution_table(ev)
@@ -365,7 +419,9 @@ def build_evals(cfg, build_dir, ev, abl, cor, live):
           + ("" if met else "It is the reason a model is proposed for the steps it fails."), "",
           "## The declared bar and the result", "", "| Check | Bar | Baseline | Met |", "| --- | --- | --- | --- |"]
     md += [f"| {h[0]} | {h[1]} | {h[2]} | {'yes' if h[3] else 'no'} |" for h in hard]
-    md += ["", "## Baseline results by question type", "", *tag_lines, "",
+    md += ["", f"Strict reading, every sentence cites a labelled passage: the baseline passed {ev['strict_answer']} of {ev['card']['by_step']['answer']['n']} answer cases. "
+           f"Pass rule used in this report: {answer_card['passed']} of {answer_card['n']}.", ""]
+    md += ["## Baseline results by question type", "", *tag_lines, "",
            "Grounded means every sentence is backed by the passage it cites. Only labelled passages cited means no sentence leans on a passage outside the case's labelled support. All cited means every shown sentence carries a citation. "
            "A case passes when every sentence is grounded and cited, at least one sentence cites a labelled passage, the status and the required values are right and nothing forbidden appears. "
            "The first scoring used the strict reading for the pass. On reading the failures, a true and cited sentence from an unrelated passage was judged a quality fault and not an unsupported claim, so the pass uses the weaker test and the strict count stays against the declared bar. The strict count is reported above and fails.", "",
@@ -377,7 +433,7 @@ def build_evals(cfg, build_dir, ev, abl, cor, live):
            f"{_pct(ret[8])} at 8 and {_pct(ret[12])} at 12. Nothing downstream can beat the retrieval ceiling: with 5 passages the best any answer step can do is {_pct(ret[5])} "
            f"of the {ev['answerable']} answerable cases.", "",
            "![Retrieval hit rate by cut-off](charts/retrieval_by_k.png)", "",
-           "## write_note", "",
+           *review_section(rv, ret), "## write_note", "",
            f"The baseline passed {note_card['passed']} of {note_card['n']} note cases. Each is graded on what the four sentences must mention, what they must not mention, "
            "and the citation, grounding and tier checks.", "",
            f"## Cases the baseline failed ({n_failed})", "", *fl, "",
@@ -406,7 +462,8 @@ def build_evals(cfg, build_dir, ev, abl, cor, live):
     charts.by_type_chart(chart_rows, build_dir / "reports" / "charts" / "baseline_by_type.png", "The baseline reads simple lookups and misses the traps")
     charts.retrieval_chart([(k, ret[k]) for k in KS], ret[5], build_dir / "reports" / "charts" / "retrieval_by_k.png",
                            "Five passages is enough for most answerable questions" if ret[5] >= 0.9 else "Retrieval misses cap what any answer step can do")
-    return {"answer_passed": answer_card["passed"], "answer_n": answer_card["n"], "note_passed": note_card["passed"], "note_n": note_card["n"],
+    return {"answer_strict_passed": ev["strict_answer"], "review": {k: rv[k] for k in ("para_passed", "para_strict", "answering_miss", "retrieval_miss", "passed_without_hit", "decline_ok", "decline_n", "changed_ok", "changed_n", "super_ok", "super_n")} | {"paraphrase_n": len(rv["paraphrase"]), "answerable_n": len(rv["answerable"]), "by_k": {str(k): v for k, v in rv["by_k"].items()}},
+            "answer_passed": answer_card["passed"], "answer_n": answer_card["n"], "note_passed": note_card["passed"], "note_n": note_card["n"],
             "unsupported_sentences": ev["unsupported"], "ungrounded_sentences": ev["ungrounded"], "retrieval_hit_at_5": round(ret[5], 4), "retrieval_hit_at_1": round(ret[1], 4),
             "retrieval_hit_at_12": round(ret[12], 4), "answerable": ev["answerable"], "bar_met": met, "failed_cases": n_failed,
             "hard_checks": [[h[0], h[2], h[3]] for h in hard], "unique_catches": {c: unique.get(c, 0) for c in CHECKS},
@@ -507,7 +564,9 @@ def build(cfg, build_dir, summary):
     cor = corruption_test(ev, cfg)
     live = load_recorded_live(build_dir)
     write_scorecard(build_dir / "reports" / "scorecard.md", build_dir / "reports" / "scorecard.json", ev["card"], live, "Knowledge assistant")
-    head = build_evals(cfg, build_dir, ev, abl, cor, live)
+    rv = review_scores(cfg, build_dir)
+    CFG["cfg"] = cfg
+    head = build_evals(cfg, build_dir, ev, abl, cor, live, rv)
     key_rows = list(csv.DictReader(open(build_dir / "answer" / "questions_key.csv", encoding="utf-8")))
     head["validation"] = validation(cfg, build_dir, summary, head, key_rows)
     head["questions"] = {k: summary[k] for k in ("questions", "answered", "not_in_documents", "withheld", "routed_to_person", "off_topic", "gap_questions", "flagged_questions", "dropped_sentences")}

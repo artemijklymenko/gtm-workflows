@@ -61,8 +61,9 @@ The top of a weekly note, then one rep's matched accounts. The editor approves, 
 
 All documents, questions, deals and customers are synthetic. The scores are those of the rules baseline, not a model.
 
-- The baseline passed 51 of 80 answer cases and 10 of 12 note cases, 61 of 92 in all, against a bar of 85 percent. The bar is not met.
-- Retrieval put a supporting passage in the top 5 for 60 of 60 answerable cases, 82 percent at rank 1. Misses are answering misses, not search misses.
+- On the strict reading, where every sentence must cite a passage labelled as support, the baseline passed 35 of 80 answer cases. On the looser pass rule used in the scorecard, where every sentence must be grounded and cited and at least one must cite labelled support, it passed 51 of 80 answer cases and 10 of 12 note cases, 61 of 92 in all, against a bar of 85 percent. Neither meets the bar. The looser rule was adopted after the first scores were read, and `reports/EVALS.md` says why.
+- Retrieval put a supporting passage in the top 5 for 60 of 60 answerable cases, 82 percent at rank 1. That score is easy by construction, because these questions reuse the documents' own words. On 13 answerable questions worded differently it was 5 of 13 in the top 5.
+- On those paraphrased questions the baseline passed 3 of 14 (1 on the strict reading). Eight failures were retrieval misses and 3 were answering misses.
 - It does well on simple lookups (13 of 17) and badly on the traps: several passages 3 of 10, apparent conflicts 3 of 6, must decline 9 of 15.
 - Sentences backed by their cited passage: all of them. Sentences citing a passage outside the case's labelled support: 69 against a bar of zero.
 - On the 300 chat questions it answered 238 and declined 62, 50 of them filed as 45 documentation gaps.

@@ -24,6 +24,7 @@
   ],
   "answer_n": 80,
   "answer_passed": 51,
+  "answer_strict_passed": 35,
   "answerable": 60,
   "audit_entries": 311,
   "bar_met": false,
@@ -166,6 +167,28 @@
   "retrieval_hit_at_1": 0.8167,
   "retrieval_hit_at_12": 1.0,
   "retrieval_hit_at_5": 1.0,
+  "review": {
+    "answerable_n": 13,
+    "answering_miss": 3,
+    "by_k": {
+      "1": 2,
+      "12": 8,
+      "3": 4,
+      "5": 5,
+      "8": 6
+    },
+    "changed_n": 4,
+    "changed_ok": 1,
+    "decline_n": 1,
+    "decline_ok": 1,
+    "para_passed": 3,
+    "para_strict": 1,
+    "paraphrase_n": 14,
+    "passed_without_hit": 0,
+    "retrieval_miss": 8,
+    "super_n": 2,
+    "super_ok": 2
+  },
   "ungrounded_sentences": 0,
   "unique_catches": {
     "citation_format": 0,

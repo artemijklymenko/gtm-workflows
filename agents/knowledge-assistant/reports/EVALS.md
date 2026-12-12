@@ -21,6 +21,8 @@ Verdict against the declared bar: **not met**. The baseline passed 61 of 92 case
 | tag:decline | at least 0.90 | 0.60 | no |
 | tag:planned | at least 1.00 | 0.60 | no |
 
+Strict reading, every sentence cites a labelled passage: the baseline passed 35 of 80 answer cases. Pass rule used in this report: 51 of 80.
+
 ## Baseline results by question type
 
 | Question type | Cases | Passed | Retrieval hit (top 5) | Grounded | Only labelled passages cited | All cited | Declined when it should | Current value |
@@ -58,6 +60,22 @@ A case fails for one of two reasons. Either no supporting passage was retrieved,
 Retrieval alone: a supporting passage is in the top results for 82% of answerable cases at 1, 98% at 3, 100% at 5, 100% at 8 and 100% at 12. Nothing downstream can beat the retrieval ceiling: with 5 passages the best any answer step can do is 100% of the 60 answerable cases.
 
 ![Retrieval hit rate by cut-off](charts/retrieval_by_k.png)
+
+## Paraphrased questions and superseded-only questions
+
+The main set reuses the documents' own words, so its retrieval score is easy by construction. `evals/cases_review.yaml` was added in the independent review. It holds 14 paraphrased questions, worded the way staff might ask with different vocabulary, and 2 questions whose only answer sits in a superseded guide. Labels were reasoned from the documents and nothing was tuned on them. They are scored apart from the 92 cases above and are not part of the declared bar.
+
+| Cut-off | Paraphrased: supporting passage in the results | Main set |
+| --- | --- | --- |
+| top 1 | 2/13 (15%) | 82% |
+| top 3 | 4/13 (31%) | 98% |
+| top 5 | 5/13 (38%) | 100% |
+| top 8 | 6/13 (46%) | 100% |
+| top 12 | 8/13 (62%) | 100% |
+
+Answering on the paraphrased questions: the baseline passed 3 of 14 on the pass rule used above and 1 on the strict rule. Of the 13 answerable ones, 8 failed with no supporting passage retrieved, 3 failed with one retrieved, and 0 passed with none retrieved. Changed-limit paraphrases passed 1 of 4. The unanswerable paraphrase was declined 1 of 1.
+
+Superseded-only questions: the old value was not given as current in 2 of 2. Question s001 is declined and s002 is answered from the current guide, which does not describe the pending list, so the second answer is off topic and passes only because it avoids the old text.
 
 ## write_note
 
