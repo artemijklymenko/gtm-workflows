@@ -48,7 +48,6 @@ def check(res, cfg, answer_dir):
     for label, kind, st in (("Notice already missed", "renewal_missed", "missed"), ("Inside the window to act", "renewal_act_now", "act now")):
         s = {(p["tool_id"], "") for p in planted if p["kind"] == kind}
         compare(label, s, {(t, "") for t, v in cal.items() if v == st})
-    risks = {(r[0], r[2]) for r in res["risks"]}
     compare("Personal data with no CRM link or no write-back", {(p["tool_id"], "") for p in planted if p["kind"] in ("personal_data_no_crm_link", "personal_data_reads_only")},
             {(r[0], "") for r in res["risks"] if r[2] == "personal_data_not_in_crm"})
     compare("CRM writer with no owner", {(p["tool_id"], "") for p in planted if p["kind"] == "crm_writer_no_owner"}, {(r[0], "") for r in res["risks"] if r[2] == "crm_writer_no_owner"})

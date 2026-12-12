@@ -32,12 +32,11 @@ def analyse(inputs_dir, cfg, repo=None):
 
 
 def summary_rows(res, cfg):
-    d, tc, t = res["data"], res["tc"], res["totals"]
+    d, _tc, t = res["data"], res["tc"], res["totals"]
     total = sum((r["annual_cost"] for r in res["tc_rows"] if r["annual_cost"] is not None), eur(0))
     seats = res["seats"]
     n = lambda cls: sum(1 for s in seats if s["class"] == cls)
     m = res["methods"]
-    cal = {r["tool_id"]: r for r in res["cal"]}
     rows = [
         ("tools", len(d.tools), str(len(d.tools))),
         ("total_annual_spend_eur", total, money_short(total)),
