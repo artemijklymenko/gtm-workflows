@@ -233,3 +233,33 @@ def test_a_changed_playbook_that_is_broken_stops_the_run(built, tmp_path):
     from redline.playbook import PlaybookError
     with pytest.raises(PlaybookError):
         pipeline.run_pipeline(b, ROOT, cfg=built["cfg"], out_dir=tmp_path / "o")
+
+
+# ---- cross-references and a contract with a deleted clause --------------------------------------------------------
+
+def _review(text):
+    import yaml
+    from redline.decide import Budget, Counters
+    from redline.parse import parse_agreement
+    from redline.playbook import load_playbook
+    cfg = yaml.safe_load((HERE / "config.yaml").read_text())
+    tpl = parse_agreement((HERE / "inputs" / "template" / "standard_agreement.md").read_text())
+    deal = {"deal_id": "DX", "amount_eur": 50000, "country": "Germany", "owner": "Rep", "account": "A"}
+    return pipeline.review_contract(load_playbook(HERE / "playbook.yaml"), tpl, text, deal, pipeline.default_client(), cfg, Budget(400, 60000), Counters())
+
+
+def _template():
+    return (HERE / "inputs" / "template" / "standard_agreement.md").read_text()
+
+
+def test_a_cross_reference_that_points_somewhere_new_is_a_change():
+    rv = _review(_template().replace("subject to the limit in clause 4", "subject to the limit in clause 9"))
+    assert len(rv["changes"]) == 1 and rv["changes"][0]["clause_id"] == "indemnities" and rv["changes"][0]["outcome"] != "standard"
+
+
+def test_a_cross_reference_follows_a_renumbering_without_a_change():
+    t = _template()
+    new = t.replace("## 3. Termination", "## 4. Termination").replace("## 4. Limitation", "## 3. Limitation")
+    new = new.replace("subject to the limit in clause 4", "subject to the limit in clause 3")
+    rv = _review(new)
+    assert rv["changes"] == []

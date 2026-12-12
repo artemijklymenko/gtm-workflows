@@ -187,12 +187,14 @@ def normal_form(sentence, rename=None):
 
 @lru_cache(maxsize=None)
 def _normal_form(sentence, rename=None):
-    """A sentence reduced to what carries meaning: case, spacing, punctuation, numbering, spelling and number style removed."""
+    """A sentence reduced to what carries meaning: case, spacing, punctuation, numbering, spelling and number style removed.
+
+    A reference to another clause ("clause 4") is kept. The pipeline writes the template's numbers over a renumbered
+    contract's references first, so a reference that points somewhere new still shows as a change."""
     t = fold(strip_numbering(sentence))
     for old, new in (rename or ()):
         t = re.sub(rf"\b{re.escape(old)}\b", new, t)
     t = t.lower()
-    t = re.sub(r"\b(clause|section|article)\s+\d+(?:\.\d+)*", r"\1 #", t)
     t = _digits_for_words(t)
     t = re.sub(r"\b(" + "|".join(re.escape(k) for k in sorted(SPELLING, key=len, reverse=True)) + r")\b",
                lambda m: SPELLING[m.group(1)], t)

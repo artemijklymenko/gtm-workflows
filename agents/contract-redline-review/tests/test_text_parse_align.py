@@ -39,7 +39,7 @@ def test_normal_form_ignores_style_not_meaning():
     b = normal_form("Payable within 30 days: email sent")
     assert a == b
     assert normal_form("Payable within 45 days") != normal_form("Payable within 30 days")
-    assert normal_form("see clause 4") == normal_form("see clause 5")
+    assert normal_form("see clause 4") != normal_form("see clause 5")      # a changed reference is a change, see test_pipeline
 
 
 def test_sentences_split_on_full_stops_not_decimals():

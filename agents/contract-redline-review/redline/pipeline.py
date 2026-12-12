@@ -70,12 +70,24 @@ def _map_rename(clauses, rename):
     return n
 
 
+_CLAUSE_REF = re.compile(r"\b(clause|section|article)(\s+)(\d{1,2})((?:\.\d+)*)", re.I)
+
+
+def _map_refs(clauses, number_map):
+    """Write the template's clause numbers over the contract's references, where the contract renumbered its clauses.
+
+    A reference to a number that no aligned clause carries is left alone, so it shows as a change."""
+    for c in clauses:
+        c.lines = [_CLAUSE_REF.sub(lambda m: f"{m.group(1)}{m.group(2)}{number_map.get(m.group(3), m.group(3))}{m.group(4)}", line) for line in c.lines]
+
+
 def review_contract(pb, template, text, deal, client, cfg, budget, counters):
     """Review one contract text. Raises ParseError when the text cannot be read as an agreement."""
     ag = parse_agreement(text)
     al = align_clauses(template.clauses, ag.clauses, cfg.get("alignment"))
     rename = detect_renames([(template.clauses[ti].sentences, ag.clauses[ci].sentences) for ti, ci, _ in al.pairs],
                             cfg.get("cosmetic", {}).get("rename_min_support", 3))
+    _map_refs(ag.clauses, {str(ag.clauses[ci].number): str(template.clauses[ti].number) for ti, ci, _ in al.pairs})
     cosmetic = Counter()
     if rename:
         _map_rename(ag.clauses, rename)

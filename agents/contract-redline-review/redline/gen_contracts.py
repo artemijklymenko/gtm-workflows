@@ -125,7 +125,10 @@ def render_contract(doc, deal, rng):
            f"This Agreement is made between Nethbrook (the Supplier) and {deal['account']} (the {party}). Order reference: {deal['deal_id']}."]
     pre += [""] + doc.preamble_extra if doc.preamble_extra else []
     out = ["\n".join(pre), ""]
+    base = {c["id"]: i for i, c in enumerate(gs.Doc.from_template().clauses, 1)}
+    new_no = {str(base[c["id"]]): str(n) for n, c in enumerate(clauses, 1) if c["id"] in base}
     for n, c in enumerate(clauses, 1):
+        c = dict(c, lines=[re.sub(r"\b(clause )(\d{1,2})\b", lambda m: m.group(1) + new_no.get(m.group(2), m.group(2)), t) for t in c["lines"]])
         title = {"hash": f"## {n}. {c['heading']}", "bold": f"**{n}. {c['heading']}**", "plain": f"Clause {n}: {c['heading']}", "caps": f"## {n}. {c['heading'].upper()}"}[style]
         if line_style == "numbered":
             body = [f"{n}.{i} {t}" for i, t in enumerate(c["lines"], 1)]
