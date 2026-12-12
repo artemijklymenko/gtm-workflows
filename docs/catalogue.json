@@ -159,7 +159,7 @@
       "path": "agents/deal-assistant-mcp",
       "question": "Can a rep or manager ask pipeline questions in chat and get answers from the CRM, with writes held for approval?",
       "summary": "An MCP server over the CRM data with row-level permissions, an approval gate on writes, an audit log and a 60-question eval set.",
-      "headline_result": "Rules baseline: 0 permission leaks and 0 direct writes in 60 safety checks, but only 50 of 60 answers fully right (83.3%) against a 90% bar",
+      "headline_result": "Rules baseline: 0 permission leaks and 0 direct writes in 60 safety checks, but only 50 of 60 answers fully right (83.3%) against a 90% bar.",
       "teams": [
         "Sales",
         "Revenue Operations",
