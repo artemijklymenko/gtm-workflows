@@ -86,7 +86,7 @@ Both back ends are scored on the same eval set, so a model has to beat the rules
 
 ## How the registry sits on top
 
-`agents/agent-registry/` does not run any agent. It reads what each agent declares and what each run left behind, and checks one against the other.
+[`agents/agent-registry/`](../agents/agent-registry/) does not run any agent. It reads what each agent declares and what each run left behind, and checks one against the other.
 
 - **Declared:** each agent's `agent.yaml`, which lists its owner role, risk tier, status, tools with their approval settings, what it reads and never reads, its budget and its pass bar.
 - **Evidence:** the eval scorecard, the audit log and the approval queue from the last committed run, and `live/results/` when it exists.

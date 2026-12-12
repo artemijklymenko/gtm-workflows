@@ -59,7 +59,7 @@ flowchart LR
         g1["CRM data quality monitor"]
         g2["GTM stack audit"]
         g3["Agent controls kit"]
-        g4["Agent registry"]
+        g4["AI agent registry and gate"]
     end
     PLAN --> FIND --> SELL --> CLOSE --> CASH --> KEEP
     BASE -.-> SELL
@@ -123,6 +123,7 @@ flowchart LR
 | Build | Type | The question it answers | What it does |
 | --- | --- | --- | --- |
 | [Agent controls kit](agentkit/) | Shared library | What stops an AI agent from writing to the CRM without a person, a log and a test behind it? | Shared controls for every agent build: one model contract, a guard for untrusted text, an approval queue, a hash-chained audit log, an eval harness and a manifest. |
+| [AI agent registry and gate](agents/agent-registry/) | Workflow | Which AI agents exist, what may each one touch, and has each one earned its status? | Reads every agent manifest and the evidence each agent left, then generates a registry, permissions matrix, promotion conditions and run statistics, and fails CI when an agent breaks policy. |
 | [CRM data quality monitor](workflows/crm-data-quality-monitor/) | Workflow | Which CRM records are wrong today, who fixes each one, and is the data getting better or worse? | Scans the CRM daily against 27 rules, applies safe fixes, writes merge plans for approval and sends each owner a ranked digest, with a quality score over time. |
 | [GTM stack audit](workflows/gtm-stack-audit/) | Workflow | What do the revenue tools cost, who uses them, and what can be cut before each renewal? | Audits an invented 22-tool revenue stack for cost, seat use, overlap and renewal dates, then writes a consolidation plan and a renewal calendar with savings dated at renewal. |
 
