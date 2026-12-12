@@ -1,7 +1,7 @@
 # The only file that names the live model. Change the model here, never in code.
 model: claude-sonnet-5-5
-max_calls: 160                    # 70 eval cases, one retry on invalid output, some headroom
-max_output_tokens_per_run: 90000
+max_calls: 200                    # 85 eval cases, one retry on invalid output, some headroom
+max_output_tokens_per_run: 110000
 max_output_tokens_per_call: 1200
 timeout_seconds: 60
 transient_retries: 1

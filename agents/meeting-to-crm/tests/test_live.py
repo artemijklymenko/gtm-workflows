@@ -55,10 +55,10 @@ def test_wiring_runs_every_eval_case_through_the_stub_and_writes_results(tmp_pat
     b = live_copy(tmp_path)
     sdk = StubSDK(EMPTY)
     r = run_live(b, env={KEY_VAR: KEY}, sdk=sdk)
-    assert r["ran"] and r["reason"] == "completed" and r["summary"]["calls"] == 70
+    assert r["ran"] and r["reason"] == "completed" and r["summary"]["calls"] == 85
     res = b / "live" / "results"
     card = json.loads((res / "scorecard.json").read_text())
-    assert card["total"] == 70 and any(c["name"] == "field:close_date_precision" for c in card["checks"])
+    assert card["total"] == 85 and any(c["name"] == "field:close_date_precision" for c in card["checks"])
     assert "Live model, field by field" in (res / "scorecard.md").read_text()
     for f in res.iterdir():
         assert KEY not in f.read_text()
@@ -72,7 +72,7 @@ def test_invalid_model_output_goes_to_the_failure_path_not_a_crash(tmp_path):
     r = run_live(b, env={KEY_VAR: KEY}, sdk=StubSDK("not json at all"))
     assert r["ran"] and r["reason"] == "completed"
     card = json.loads((b / "live" / "results" / "scorecard.json").read_text())
-    assert card["passed"] < 35 and card["verdict"] == "fail"
+    assert card["passed"] < 43 and card["verdict"] == "fail"
 
 
 def test_call_cap_stops_the_live_run_cleanly(tmp_path):

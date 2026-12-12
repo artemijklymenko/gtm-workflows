@@ -120,7 +120,7 @@ def validate_run(run, rows, truth, crm_start, final_csv, flags_set, replay_chang
 
 def validation_md(v, plants):
     r = v["recall"]
-    L = ["# Validation against the answer key", "", "The answer key lists what each note really says, where it belongs, and which deals were made quiet on purpose. The pipeline never reads it. Synthetic data only.", "",
+    L = ["# Validation against the answer key", "", "The answer key lists what each note really says, where it belongs, and which deals were made quiet on purpose. The pipeline never reads it. Synthetic data only. The notes were written by a generator whose phrasing the baseline rules share, so every figure below checks the plumbing, not accuracy on real notes. The hand-written eval cases in `reports/EVALS.md` are the only check in other words.", "",
          "## Matching", "", f"{v['matching']['right']} of {v['matching']['notes']} notes ended where the key says: written to the right deal, sent to a person for the right reason, or skipped as a duplicate. Wrong: {', '.join(v['matching']['wrong_ids']) or 'none'}.", "",
          "## Fields written without a person", "",
          f"{v['auto']['written']} low-risk field writes were applied automatically. {v['auto']['wrong']} of them were not in the key"

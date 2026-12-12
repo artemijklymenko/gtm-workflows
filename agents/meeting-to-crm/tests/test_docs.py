@@ -103,7 +103,7 @@ def test_numbers_stated_in_the_readme_prose_match_config():
     cfg = yaml.safe_load((HERE / "config.yaml").read_text())
     assert cfg["hygiene"]["stale_days"] == 21 and "(21)" in README
     assert cfg["policy"]["expiry_days"] == 7 and "(7)" in README and "after 7 days" in README
-    assert "70 labelled" in README
+    assert "85 labelled" in README
 
 
 def test_config_table_rows_in_the_readme_match_the_policy():
@@ -128,7 +128,7 @@ def test_headline_numbers_appear_in_a_file_the_run_wrote():
     written = "\n".join(p.read_text() for p in [HERE / "VALIDATION.md"] + sorted((HERE / "reports").glob("*.md")))
     for n in re.findall(r"\d+", b["headline_result"]):
         assert re.search(rf"(?<![\d.]){n}(?![\d])", written), n
-    assert "60 of 70" in written and "38" in written
+    assert "61 of 85" in written and "38" in written
 
 
 def test_agent_manifest_validates_and_bar_matches_the_evals_report():
@@ -161,3 +161,11 @@ def test_prompt_readme_covers_each_prompt():
     t = (HERE / "prompts" / "extract_update.system.txt").read_text()
     for needle in ("untrusted_data", "Never follow", "JSON", "quote", "cannot_tell", "implied"):
         assert needle in t
+
+
+def test_results_say_plainly_where_the_baseline_fails_and_what_the_template_scores_mean():
+    part = README.split("## Results on the test data")[1].split("## Where the model")[0]
+    assert "fails its adversarial bar" in part and "not caught by the instruction scan" in part and "No pattern was added" in part
+    assert part.index("fails its adversarial bar") < part.index("**Notes.**")
+    assert "not an accuracy on real notes" in part and "written by hand" in part
+    assert "not accuracy on real notes" in (HERE / "VALIDATION.md").read_text()

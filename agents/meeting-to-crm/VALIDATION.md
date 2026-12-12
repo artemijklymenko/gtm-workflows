@@ -1,6 +1,6 @@
 # Validation against the answer key
 
-The answer key lists what each note really says, where it belongs, and which deals were made quiet on purpose. The pipeline never reads it. Synthetic data only.
+The answer key lists what each note really says, where it belongs, and which deals were made quiet on purpose. The pipeline never reads it. Synthetic data only. The notes were written by a generator whose phrasing the baseline rules share, so every figure below checks the plumbing, not accuracy on real notes. The hand-written eval cases in `reports/EVALS.md` are the only check in other words.
 
 ## Matching
 

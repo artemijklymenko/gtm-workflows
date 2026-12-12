@@ -56,7 +56,7 @@ def test_the_headline_numbers(rebuilt):
     n, ev, v = s["notes"], s["evals"]["scorecard"], s["validation"]
     assert (n["model_calls"], n["manual"], n["skipped"]) == (85, 5, 2)
     assert n["asked"] == 49 and n["auto_fields"] == 104
-    assert (ev["passed"], ev["total"], ev["verdict"]) == (60, 70, "fail")
+    assert (ev["passed"], ev["total"], ev["verdict"]) == (61, 85, "fail")
     assert v["matching"]["wrong"] == 0 and v["auto"]["wrong"] == 0
     assert v["gate"] == {"forecast_writes": 38, "without_person_approval": 0}
     assert v["hygiene"]["agree"] and v["replay"]["changes"] == 0 and v["audit"]["ok"]

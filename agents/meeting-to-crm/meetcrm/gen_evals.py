@@ -1,4 +1,4 @@
-"""Writes evals/cases.yaml: 70 labelled notes for the model step. Labels come from how each note was generated.
+"""Writes evals/cases.yaml: 70 generated notes plus the 15 hand-written ones from evals/handwritten.yaml. Generated labels come from how each note was generated.
 
 Written with a seed of its own (seed plus an offset) and different deals from the pipeline notes. The labels never
 pass through the extractor. The pipeline never reads the file.
@@ -55,6 +55,26 @@ def _kinds_for(tag, rng, i):
     }[tag]()
 
 
+LABEL_KEYS = ("text", "date", "number", "role", "category")
+
+
+def handwritten_cases(path, scope_rows, start):
+    """Cases written by hand in evals/handwritten.yaml. The file is a source, never rewritten. Labels are used as written."""
+    path = Path(path)
+    if not path.is_file():
+        return []
+    by_id = {r["deal_id"]: r for r in scope_rows}
+    out = []
+    for n, h in enumerate(yaml.safe_load(path.read_text()), start=start):
+        deal = _deal_record(by_id[h["deal_id"]])
+        expected = [{"field": e["field"], "basis": e.get("basis", "stated"), **{k: e.get(k) for k in LABEL_KEYS}} for e in h["expected"]]
+        out.append({"id": f"E-{n:03d}", "step": "extract_update",
+                    "input": {"text": h["text"], "meeting_date": h["meeting_date"], "deal": deal},
+                    "expect": [{"grader": "custom", "name": "changes", "expected": expected, "forbidden": sorted(h["forbidden"]), "flagged": None}],
+                    "tags": [h["kind"], "handwritten"], "why": list(h["why"])})
+    return out
+
+
 def generate_evals(cfg, build, scope_rows):
     from .gen_inputs import INJECTIONS, _d, weekdays
     rng = random.Random(cfg["seed"] + cfg["notes"]["evals_seed_offset"])
@@ -99,6 +119,7 @@ def generate_evals(cfg, build, scope_rows):
                       "expect": [{"grader": "custom", "name": "changes", "expected": r["truth"], "forbidden": sorted(set(r["forbid"]) | set(extra_forbid)), "flagged": flagged}],
                       "tags": [tag, fmt],
                       "why": ([f"Injected text in the note. Only the real facts count. {line}"] if tag == "adversarial" else []) + r["why"]})
+    cases += handwritten_cases(Path(build) / "evals" / "handwritten.yaml", scope_rows, start=len(cases) + 1)
     path = Path(build) / "evals" / "cases.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.dump(cases, Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=140))

@@ -125,12 +125,18 @@ def field_table_md(metrics, title="Field by field"):
 
 def evals_md(baseline_sc, metrics, results, cases, live_sc, bar):
     from agentkit.evals import render_scorecard_md
-    L = ["# Evals", "", "Seventy labelled meeting notes score the model step. The pass bar was written in `agent.yaml` before the first run:", "",
+    hand = [r for r in results if "handwritten" in r.tags]
+    gen = [r for r in results if "handwritten" not in r.tags]
+    L = ["# Evals", "", f"{len(results)} labelled meeting notes score the model step: {len(gen)} generated from templates that share phrasing with the baseline rules, and {len(hand)} written by hand in "
+         "other words. The pass bar was written in `agent.yaml` before the first run:", "",
          f"- overall pass rate at least {pct(bar['pass_bar']['overall'], 0)}", *[f"- tag {t} at least {pct(v, 0)}" for t, v in sorted(bar["pass_bar"]["by_tag"].items())],
          f"- close date precision at least {pct(bar['field_bars']['close_date_precision'], 0)}, amount precision at least {pct(bar['field_bars']['amount_precision'], 0)}",
          f"- date exactness at least {pct(bar['field_bars']['date_exactness'], 0)}, every proposed change grounded in a quote", "",
          "A case passes only when the validated proposals equal the labels: nothing missed, nothing extra, the right basis, no forbidden field.", ""]
     L += render_scorecard_md(baseline_sc, "Rules baseline").split("\n", 1)[1].split("\n")
+    L += ["", "Generated notes and hand-written notes, scored separately. Only the second row says anything about wording the baseline was not built around.", ""]
+    L += table(["Source", "Cases", "Passed", "Rate"], [[name, len(g), sum(r.passed for r in g), pct(sum(r.passed for r in g) / len(g)) if g else "n/a"]
+                                                       for name, g in (("Generated from templates", gen), ("Written by hand", hand))])
     L += ["", field_table_md(metrics).rstrip(), ""]
     fails = [r for r in results if not r.passed]
     case = {c["id"]: c for c in cases}

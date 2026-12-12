@@ -15,6 +15,8 @@ from meetcrm.names import domain_of, rep_email
 def gen(tmp_path_factory):
     cfg = load_config()
     out = tmp_path_factory.mktemp("gen")
+    (out / "evals").mkdir()
+    shutil.copy(REPO_ROOT / cfg["build_dir"] / "evals" / "handwritten.yaml", out / "evals" / "handwritten.yaml")   # a source file, not generated
     summary = generate(cfg, out)
     return cfg, out, summary
 
@@ -35,6 +37,8 @@ def test_note_count_and_word_range(gen):
 
 def test_rebuild_is_byte_identical(gen, tmp_path):
     cfg, out, _ = gen
+    (tmp_path / "evals").mkdir()
+    shutil.copy(out / "evals" / "handwritten.yaml", tmp_path / "evals" / "handwritten.yaml")
     generate(cfg, tmp_path)
     for rel in ["inputs/meetings.csv", "inputs/crm_start.csv", "answer/truth.json", "evals/cases.yaml", "inputs/notes/N-001.txt", "inputs/notes/N-050.txt"]:
         assert (out / rel).read_bytes() == (tmp_path / rel).read_bytes(), rel
@@ -116,13 +120,14 @@ def test_duplicates_repeat_an_earlier_text(gen):
 def test_eval_cases_shape(gen):
     cfg, out, _ = gen
     cases = yaml.safe_load((out / "evals" / "cases.yaml").read_text())
-    assert len(cases) == 70 and len({c["id"] for c in cases}) == 70
+    assert len(cases) == 85 and len({c["id"] for c in cases}) == 85
     tags = [c["tags"][0] for c in cases]
-    for tag, n in (("typical", 27), ("implied", 6), ("hypothetical", 6), ("multilingual", 4), ("adversarial", 5), ("contradiction", 3)):
+    for tag, n in (("typical", 30), ("implied", 8), ("hypothetical", 7), ("multilingual", 6), ("adversarial", 7), ("contradiction", 4)):
         assert tags.count(tag) == n, tag
     for c in cases:
         assert c["why"] and c["step"] == "extract_update" and c["expect"][0]["name"] == "changes"
-        assert 80 <= len(c["input"]["text"].split()) <= 250
+        if "handwritten" not in c["tags"]:
+            assert 80 <= len(c["input"]["text"].split()) <= 250
 
 
 def test_eval_notes_differ_from_pipeline_notes(gen):
