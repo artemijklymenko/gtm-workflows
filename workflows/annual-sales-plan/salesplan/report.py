@@ -23,7 +23,7 @@ def month_name(cfg, m):
 
 def facts(res):
     """Every number the memo and README quote, in one place."""
-    cfg, base, tgt, ev, t = res["cfg"], res["base"], res["target"], res["eval"], res["territory"]
+    _cfg, base, tgt, ev, t = res["cfg"], res["base"], res["target"], res["eval"], res["territory"]
     ev0 = res["eval_no_hires"]
     seg = {r["segment"]: r for r in res["hire_summary"]}
     curve = dict(res["curve"])
@@ -69,7 +69,7 @@ def floor_sentence(f, cfg):
 
 
 def memo_md(res):
-    cfg, base, tgt, t = res["cfg"], res["base"], res["target"], res["territory"]
+    cfg, base, _tgt, _t = res["cfg"], res["base"], res["target"], res["territory"]
     f = facts(res)
     y = cfg["plan_year"]
     L = []

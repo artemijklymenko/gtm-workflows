@@ -29,7 +29,7 @@ def worked_example(res, files):
 
 
 def readme_md(res, files):
-    cfg, base, tgt, t, q = res["cfg"], res["base"], res["target"], res["territory"], res["quotas"]
+    cfg, base, _tgt, _t, _q = res["cfg"], res["base"], res["target"], res["territory"], res["quotas"]
     f = facts(res)
     ex = worked_example(res, files)
     mv = ex["mv"] if ex else None
