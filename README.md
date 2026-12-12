@@ -1,6 +1,6 @@
 # GTM Workflows
 
-[![tests](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml/badge.svg?branch=integration)](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml)
+[![tests](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/artemijklymenko/gtm-workflows/actions/workflows/tests.yml)
 
 Revenue operations work that can be read and run. Automations, planning models and AI agents for a go-to-market team, all built on one invented B2B software company. Each one has a one-page workflow, a design page, tests, a review by a reviewer that did not build it, and one command that reruns it.
 

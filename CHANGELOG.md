@@ -4,6 +4,7 @@ Changes to the repository as a whole, newest first. Each build keeps its own `CH
 
 ## 2026-12-12
 
+- Tests now run once per change: on pull requests and on `main`, not on every branch push as well. The front page badge follows `main`.
 - Added agentkit: shared controls for every agent build, namely one model contract, a guard for untrusted text, an approval queue, a hash-chained audit log, an eval harness and a manifest check.
 - Added annual-sales-plan: one FY2027 plan from the shared data, with target, monthly capacity, hiring plan, territory rebalance, quotas, scenarios and a sensitivity table.
 - Added commission-calculator: a written compensation plan turned into config, monthly statements, locked months and payroll and accrual files that agree to the cent.

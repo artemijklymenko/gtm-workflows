@@ -1,8 +1,11 @@
 name: tests
 
+# A branch push does not run this: its pull request does. That keeps one run per change instead of two.
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
