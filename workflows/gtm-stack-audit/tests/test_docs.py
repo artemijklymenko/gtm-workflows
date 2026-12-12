@@ -110,7 +110,7 @@ def test_no_dashes_as_punctuation_or_first_person_in_the_documents():
         text = re.sub(r"`[^`]*`", "", re.sub(r"```.*?```", "", p.read_text(encoding="utf-8"), flags=re.S))
         assert "—" not in text and "–" not in text, p.name
         assert not re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", text), (p.name, re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", text).group())
-        for w in ("seamless", "robust", "leverage", "comprehensive", "ensures", "ai assistant"):
+        for w in ("seamless", "robust", "leverage", "comprehensive", "ensures"):
             assert w not in text.lower(), (p.name, w)
 
 

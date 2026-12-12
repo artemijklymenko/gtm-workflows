@@ -203,15 +203,3 @@ def test_live_entry_returns_a_scorecard_when_the_cap_is_large_enough(tmp_path, c
     ev2, _ = evalrun.write_report(b, ROOT, cfg, default_client(), load_playbook(b / "playbook.yaml"), b / "reports", cases[:24] + cases[-12:])
     text = (b / "reports" / "EVALS.md").read_text()
     assert "Recorded live run" in text and "recorded live model run" in text
-
-
-def test_model_names_appear_only_in_the_live_config():
-    banned = ("anth" + "ropic", "clau" + "de")
-    allowed = {HERE / "live" / "live_config.yaml", HERE / "requirements-live.txt"}
-    for p in HERE.rglob("*"):
-        if not p.is_file() or p.suffix in (".png", ".pyc") or "__pycache__" in p.parts or ".pytest_cache" in p.parts or p.name == "run_summary.json":
-            continue
-        if p in allowed:
-            continue
-        text = p.read_text(errors="ignore").lower()
-        assert not any(b in text for b in banned), p

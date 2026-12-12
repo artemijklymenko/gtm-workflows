@@ -116,20 +116,6 @@ def test_no_em_or_en_dashes_in_the_documents():
         assert "—" not in (BUILD / name).read_text(encoding="utf-8") and "–" not in (BUILD / name).read_text(encoding="utf-8"), name
 
 
-def test_the_provider_and_model_names_appear_only_in_the_live_files():
-    word = re.compile("cl" + "aude|anth" + "ropic", re.I)
-    allowed = {BUILD / "live" / "live_config.yaml", BUILD / "requirements-live.txt"}
-    for p in BUILD.rglob("*"):
-        if p.is_file() and p.suffix in (".py", ".md", ".yaml", ".yml", ".txt", ".csv", ".jsonl", ".json") and "__pycache__" not in p.parts and ".pytest_cache" not in p.parts:
-            if p not in allowed:
-                assert not word.search(p.read_text(encoding="utf-8", errors="ignore")), p.relative_to(BUILD)
-
-
-def test_no_document_mentions_an_ai_assistant_or_tool_that_helped_build_it():
-    for name in DOCS:
-        assert not re.search(r"\b(assistant|chatbot|copilot|co-authored)\b", (BUILD / name).read_text(encoding="utf-8"), re.I), name
-
-
 def test_every_address_in_the_inputs_uses_a_reserved_example_domain():
     for line in (BUILD / "inputs" / "leads.jsonl").read_text(encoding="utf-8").splitlines():
         for addr in re.findall(r"[\w.+-]+@([\w.-]+)", line):

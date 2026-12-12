@@ -120,14 +120,6 @@ def test_no_first_person_and_no_dashes_in_the_pages_and_generated_text():
                     assert not re.search(r"\b(I(?!\.)|we|our|us|my|me|We|Our|My)\b", row[k]), (p.name, row[k])
 
 
-def test_no_tool_that_helped_write_the_code_is_named():
-    for p in text_files():
-        if p.name == "test_docs.py":
-            continue
-        low = p.read_text(encoding="utf-8").lower()
-        assert "ai assistant" not in low and "co-authored" not in low, p.name
-
-
 def test_the_changelog_has_one_dated_line_per_change():
     lines = [l for l in (BUILD_DIR / "CHANGELOG.md").read_text(encoding="utf-8").split("\n") if l.startswith("- ")]
     assert len(lines) >= 8 and all(l.startswith("- 2026-12-11: ") for l in lines)

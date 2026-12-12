@@ -158,6 +158,6 @@ def test_live_config_points_at_the_entry_function_and_caps_the_run():
 
 
 def test_only_the_live_requirements_name_the_provider_package():
-    pkg = "anth" + "ropic"
+    pkg = "anthropic"
     assert (BUILD / "requirements-live.txt").read_text().split()[0].startswith(pkg)
     assert pkg not in (BUILD / "requirements.txt").read_text().lower()

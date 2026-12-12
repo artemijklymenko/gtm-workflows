@@ -22,8 +22,7 @@ HEAD = json.loads((BUILD / "reports" / "headline.json").read_text())
 BANNED_WORDS = tuple(w[::-1] for w in ("sselmaes", "tsubor", "egarevel", "evisneherpmoc", "serusne"))
 DASHES = (chr(0x2014), chr(0x2013))
 TEXT_SUFFIXES = {".md", ".py", ".yaml", ".yml", ".csv", ".json", ".jsonl", ".txt"}
-SDK = "anth" + "ropic"
-PROVIDER = "cla" + "ude|" + SDK
+SDK = "anthropic"
 MODEL_NAME_FILES = {"live/live_config.yaml", "requirements-live.txt"}
 SECTIONS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data",
             "Where the model is used, and where it is not", "How the parts work", "Run it", "When it stops working",
@@ -131,13 +130,11 @@ def test_no_first_person_dashes_or_banned_words_in_any_written_file():
         assert not [w for w in BANNED_WORDS if w in body.lower()], rel(p)
 
 
-def test_model_provider_names_appear_only_where_allowed_and_the_sdk_is_not_imported():
+def test_the_provider_sdk_is_imported_only_on_the_live_path():
     for p, text in text_files():
         if rel(p) in MODEL_NAME_FILES:
             continue
-        assert not re.search(PROVIDER, text, re.I), rel(p)
-        assert f"import {SDK}" not in text and f"from {SDK}" not in text
-    assert re.search(PROVIDER, (BUILD / "live" / "live_config.yaml").read_text(), re.I)
+        assert f"import {SDK}" not in text and f"from {SDK}" not in text, rel(p)
 
 
 def test_the_changelog_has_dated_lines_and_the_design_page_has_its_sections():

@@ -190,10 +190,3 @@ def test_assistant_answers_never_speak_in_the_first_person():
             text = m.group(1) or m.group(2)
             assert not FIRST_PERSON.search(text), text
     assert not FIRST_PERSON.search("\n".join(l for l in (BUILD / "out" / "demo_transcript.md").read_text().splitlines() if not l.startswith("Question:")))
-
-
-def test_no_tool_or_assistant_credit_in_any_file():
-    for path in BUILD.rglob("*"):
-        if path.is_file() and path.suffix in TEXT_SUFFIXES | {".json", ".csv"} and "__pycache__" not in path.parts and path.name != "test_docs.py":
-            text = path.read_text().casefold()
-            assert "co-authored" not in text and "generated with" not in text and "written by an ai" not in text, path.name

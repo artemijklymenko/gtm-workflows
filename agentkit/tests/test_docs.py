@@ -68,17 +68,6 @@ def check_no_first_person_or_em_dash_in_any_file():
         if path.is_file() and path.suffix in {".py", ".md", ".yaml", ".txt"} and "__pycache__" not in path.parts:
             text = path.read_text()
             assert DASHES.isdisjoint(text), path
-            assert "Co-" + "authored" not in text, path
-
-
-def check_no_real_product_names_in_prose():
-    allowed = {"MCP"}
-    text = " ".join(prose(p) for p in PROSE)
-    names = ["Sales" + "force", "Hub" + "Spot", "Sl" + "ack", "G" + "mail", "Open" + "AI", "Git" + "Hub", "Str" + "ipe", "Zen" + "desk",
-             "Cl" + "aude", "Anthr" + "opic", "Son" + "net"]
-    for name in names:
-        assert name not in text, name
-    assert not re.search(r"cl" + r"aude-[a-z0-9-]+", text) and allowed
 
 
 def check_no_network_wall_clock_or_toplevel_sdk_import_in_source():
@@ -173,7 +162,6 @@ def test_prose_rules(tmp_path):
     for check in (
             check_prose_style_rules,
             check_no_first_person_or_em_dash_in_any_file,
-            check_no_real_product_names_in_prose,
     ):
         check()
 

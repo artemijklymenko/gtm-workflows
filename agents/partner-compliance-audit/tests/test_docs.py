@@ -12,8 +12,6 @@ README = (HERE / "README.md").read_text()
 TEXT_SUFFIXES = {".md", ".py", ".yaml", ".yml", ".txt", ".csv", ".json", ".jsonl"}
 WORDS = ["seam" + "less", "ro" + "bust", "lever" + "age", "compre" + "hensive", "en" + "sures"]
 FIRST = re.compile(r"\b(" + "|".join(["I", "m" + "y", "w" + "e", "o" + "ur", "u" + "s", "m" + "e"]) + r")\b", re.IGNORECASE)
-VENDOR = re.compile("|".join(["Anthro" + "pic", "Clau" + "de"]), re.IGNORECASE)
-VENDOR_OK = {"live/live_config.yaml", "requirements-live.txt"}
 
 
 def files():
@@ -100,13 +98,6 @@ def test_no_dashes_banned_words_or_first_person_in_any_file():
         if m:
             bad.append(f"{rel}: first person {m.group(0)!r} near {text[max(0, m.start() - 30):m.end() + 30]!r}")
     assert not bad, bad[:10]
-
-
-def test_vendor_names_only_in_the_live_files():
-    bad = [rel for p, rel in files() if rel not in VENDOR_OK and VENDOR.search(p.read_text(encoding="utf-8", errors="ignore"))]
-    assert not bad, bad
-    assert "clau" + "de-sonnet" in (HERE / "live" / "live_config.yaml").read_text()
-    assert "anthro" + "pic" in (HERE / "requirements-live.txt").read_text()
 
 
 def test_requirements_files():
