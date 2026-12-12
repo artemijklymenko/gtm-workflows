@@ -433,3 +433,14 @@ def test_a_pass_bar_that_is_not_a_rate_is_refused_with_a_clear_error():
         with pytest.raises(EvalError, match="pass_bar"):
             scorecard(res, bar)
     assert scorecard(res, {"overall": 1.0, "by_step": {"s": 0.5}, "by_tag": {"t": 0.0}})["verdict"] == "pass"
+
+
+def test_side_by_side_report_names_each_scorecard(tmp_path):
+    base = scorecard([EvalResult("a", "s", [], True, 1.0), EvalResult("b", "s", [], False, 0.0)], {"overall": 0.5})
+    live = scorecard([EvalResult("a", "s", [], True, 1.0), EvalResult("b", "s", [], True, 1.0)], {"overall": 0.5})
+    write_scorecard(tmp_path / "s.md", tmp_path / "s.json", base, live, title="Check")
+    md = (tmp_path / "s.md").read_text()
+    assert md.index("# Check: baseline") < md.index("# Check: live model") < md.index("## Side by side")
+    assert "| overall | 50.0% (1/2) | 100.0% (2/2) |" in md
+    write_scorecard(tmp_path / "n.md", tmp_path / "n.json", base, None, title="Check")
+    assert "live model" not in (tmp_path / "n.md").read_text() and "No live run has been recorded" in (tmp_path / "n.md").read_text()

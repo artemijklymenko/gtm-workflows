@@ -351,7 +351,7 @@ def write_scorecard(md_path, json_path, baseline, live=None, title="Scorecard"):
     if live is None:
         md += "\nNo live run has been recorded, so only the baseline is scored.\n"
     else:
-        md += "\n" + render_scorecard_md(live, f"{title}: live model").split("\n", 1)[1]
+        md += "\n" + render_scorecard_md(live, f"{title}: live model")
         md += "\n## Side by side\n\n| Group | Baseline | Live model |\n| --- | --- | --- |\n"
         md += f"| overall | {_pct(baseline['pass_rate'])} ({baseline['passed']}/{baseline['total']}) | {_pct(live['pass_rate'])} ({live['passed']}/{live['total']}) |\n"
         for s in sorted(set(baseline["by_step"]) | set(live["by_step"])):
