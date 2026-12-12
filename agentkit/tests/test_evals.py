@@ -364,3 +364,62 @@ def test_scorecard_files(tmp_path):
             check_load_recorded_live,
     ):
         check(sub(tmp_path, check))
+
+
+# ---- review fixes: expectations that ask for nothing, booleans, odd output types -----------------------------------
+
+def _grade(expect, out, case_input=None, graders=None):
+    case = {"id": "c1", "step": "s", "input": case_input or {"text": "alpha beta"}, "expect": expect}
+    return run_evals([case], lambda step, inp: out, graders)[0]
+
+
+@pytest.mark.parametrize("expect", [
+    {"grader": "exact", "field": "a"},
+    {"grader": "one_of", "field": "a"},
+    {"grader": "one_of", "field": "a", "values": []},
+    {"grader": "set_f1", "field": "a"},
+    {"grader": "set_f1", "field": "a", "value": "x"},
+    {"grader": "set_f1", "field": "a", "value": [], "min_f1": 2},
+    {"grader": "numeric_within", "field": "a"},
+    {"grader": "numeric_within", "field": "a", "value": "1"},
+    {"grader": "numeric_within", "field": "a", "value": True},
+    {"grader": "numeric_within", "field": "a", "value": 1, "tolerance": "x"},
+    {"grader": "contains_all", "field": "a"},
+    {"grader": "contains_all", "field": "a", "values": []},
+    {"grader": "contains_none", "field": "a", "values": None},
+    {"grader": "custom"},
+])
+def test_an_expectation_that_asks_for_nothing_is_refused_before_any_step_runs(expect):
+    called = []
+    case = {"id": "c1", "step": "s", "input": {"x": 1}, "expect": expect}
+    with pytest.raises(EvalError, match="c1"):
+        run_evals([case], lambda step, inp: called.append(1) or {"a": None})
+    assert called == []
+
+
+def test_exact_expecting_null_must_say_so():
+    assert _grade({"grader": "exact", "field": "a", "value": None}, {"a": None}).passed
+    assert not _grade({"grader": "exact", "field": "a", "value": None}, {"a": 0}).passed
+
+
+def test_a_boolean_is_not_the_number_one():
+    assert not _grade({"grader": "exact", "field": "a", "value": 1}, {"a": True}).passed
+    assert not _grade({"grader": "exact", "field": "a", "value": True}, {"a": 1}).passed
+    assert _grade({"grader": "exact", "field": "a", "value": True}, {"a": True}).passed
+    assert not _grade({"grader": "one_of", "field": "a", "values": [0, 1]}, {"a": False}).passed
+    assert _grade({"grader": "one_of", "field": "a", "values": [0, 1]}, {"a": 1}).passed
+
+
+def test_set_f1_on_output_that_is_not_a_list_of_text_fails_the_case_without_crashing():
+    exp = {"grader": "set_f1", "field": "a", "value": ["x"]}
+    assert not _grade(exp, {"a": {"x": 1}}).passed
+    assert not _grade(exp, {"a": [["x"]]}).passed
+    assert _grade({"grader": "set_f1", "field": "a", "value": [{"k": 1}]}, {"a": [{"k": 1}]}).passed
+
+
+def test_contains_none_looks_inside_list_items_that_are_objects():
+    out = {"a": [{"clause": "Unlimited liability applies"}]}
+    assert not _grade({"grader": "contains_none", "field": "a", "values": ["unlimited liability"]}, out).passed
+    assert _grade({"grader": "contains_none", "field": "a", "values": ["penalty"]}, out).passed
+    assert _grade({"grader": "contains_all", "field": "a", "values": ["unlimited liability"]}, out).passed
+    assert _grade({"grader": "contains_all", "field": "a", "values": ["b"]}, {"a": ["a", "B"]}).passed

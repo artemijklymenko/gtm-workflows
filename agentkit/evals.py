@@ -84,7 +84,38 @@ def validate_cases(cases):
         for chk in _checks(c["expect"], cid):
             if not isinstance(chk.get("grader"), str):
                 raise EvalError(f"case {cid}: every expect needs a grader name")
+            _check_expectation(chk, cid)
     return cases
+
+
+def _is_number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _check_expectation(chk, cid):
+    """An expectation that asks for nothing would pass every output. Refuse it before any step runs."""
+    name = chk["grader"]
+    if name in ("one_of", "contains_all", "contains_none"):
+        v = chk.get("values")
+        if not (isinstance(v, str) and v.strip()) and not (isinstance(v, list) and v):
+            raise EvalError(f"case {cid}: grader {name} needs a non-empty `values`")
+    elif name == "exact":
+        if "value" not in chk:
+            raise EvalError(f"case {cid}: grader exact needs `value` (write value: null to expect null)")
+    elif name == "set_f1":
+        if not isinstance(chk.get("value"), list):
+            raise EvalError(f"case {cid}: grader set_f1 needs `value` as a list (an empty list means nothing is expected)")
+        if "min_f1" in chk and not (_is_number(chk["min_f1"]) and 0 <= chk["min_f1"] <= 1):
+            raise EvalError(f"case {cid}: min_f1 must be a number from 0 to 1")
+    elif name == "numeric_within":
+        if not _is_number(chk.get("value")):
+            raise EvalError(f"case {cid}: grader numeric_within needs a numeric `value`")
+        for key in ("tolerance", "relative"):
+            if key in chk and not (_is_number(chk[key]) and chk[key] >= 0):
+                raise EvalError(f"case {cid}: {key} must be a number of at least 0")
+    elif name == "custom":
+        if not isinstance(chk.get("name"), str) or not chk["name"]:
+            raise EvalError(f"case {cid}: a custom grader needs `name`")
 
 
 def _checks(expect, cid="?"):
@@ -121,17 +152,28 @@ def _as_list(x):
     return list(x) if isinstance(x, (list, tuple, set)) else [x]
 
 
+def _same(a, b):
+    """Equal, and a boolean is not a number (True == 1 in Python, and must not pass for it)."""
+    return a == b and isinstance(a, bool) == isinstance(b, bool)
+
+
+def _key(x):
+    """A hashable, comparable form of any item: text is normalised, anything else becomes sorted JSON text."""
+    return _norm(x) if isinstance(x, str) else json.dumps(x, sort_keys=True, default=str)
+
+
 def g_exact(out, ex, case):
-    return GradeResult(out == ex.get("value"), 1.0 if out == ex.get("value") else 0.0, f"got {out!r}, wanted {ex.get('value')!r}")
+    ok = _same(out, ex.get("value"))
+    return GradeResult(ok, 1.0 if ok else 0.0, f"got {out!r}, wanted {ex.get('value')!r}")
 
 
 def g_one_of(out, ex, case):
-    ok = out in _as_list(ex.get("values"))
+    ok = any(_same(out, v) for v in _as_list(ex.get("values")))
     return GradeResult(ok, 1.0 if ok else 0.0, f"got {out!r}, allowed {ex.get('values')!r}")
 
 
 def g_set_f1(out, ex, case):
-    got, want = {_norm(x) for x in _as_list(out) if x is not None}, {_norm(x) for x in _as_list(ex.get("value", [])) if x is not None}
+    got, want = {_key(x) for x in _as_list(out) if x is not None}, {_key(x) for x in _as_list(ex.get("value", [])) if x is not None}
     tp = len(got & want)
     p = tp / len(got) if got else (1.0 if not want else 0.0)
     r = tp / len(want) if want else (1.0 if not got else 0.0)
@@ -151,11 +193,18 @@ def g_numeric_within(out, ex, case):
 
 
 def _haystack(out):
-    return [_norm(x) for x in out] if isinstance(out, list) else _norm(out if isinstance(out, str) else json.dumps(out, sort_keys=True))
+    """Text is compared as normalised text. A list keeps its items: text items match whole, other items as JSON text."""
+    if isinstance(out, list):
+        return [_norm(x) if isinstance(x, str) else _norm(json.dumps(x, sort_keys=True, default=str)) for x in out], \
+               [isinstance(x, str) for x in out]
+    return _norm(out if isinstance(out, str) else json.dumps(out, sort_keys=True, default=str)), None
 
 
 def _contains(hay, needle):
-    return needle in hay if isinstance(hay, list) else needle in hay
+    items, is_text = hay
+    if is_text is None:
+        return needle in items
+    return any(needle == h if text else needle in h for h, text in zip(items, is_text))
 
 
 def g_contains_all(out, ex, case):
