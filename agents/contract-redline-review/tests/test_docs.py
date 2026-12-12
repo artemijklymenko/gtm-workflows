@@ -2,7 +2,6 @@ import json
 import re
 
 import yaml
-
 from conftest import HERE
 
 README = (HERE / "README.md").read_text()

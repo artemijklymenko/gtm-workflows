@@ -1,6 +1,4 @@
 """Three charts. matplotlib, Agg backend, house style."""
-from collections import Counter
-from pathlib import Path
 
 import matplotlib
 

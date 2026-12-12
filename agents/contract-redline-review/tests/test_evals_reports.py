@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 import yaml
-from helpers import HERE, ROOT
-
-from agentkit.evals import load_cases, load_recorded_live
-from agentkit.manifest import load_manifest
 from redline import evalgen, evalrun, validate
 from redline.pipeline import default_client
 from redline.playbook import load_playbook
+
+from agentkit.evals import load_recorded_live
+from agentkit.manifest import load_manifest
+from helpers import HERE, ROOT
 
 
 @pytest.fixture(scope="module")
@@ -169,8 +169,8 @@ def test_live_run_is_off_by_default_and_writes_nothing():
 
 
 def test_live_entry_works_against_a_stand_in_client(tmp_path, cases):
-    from helpers import FAKE_KEY, StubSDK, reply
     from agentkit.live import KEY_VAR, run_live
+    from helpers import FAKE_KEY, StubSDK, reply
     b = tmp_path / "b"
     shutil.copytree(HERE, b, ignore=shutil.ignore_patterns("out", "reports", "__pycache__", ".pytest_cache"))
     (b / "live" / "run_request.yaml").write_text('run: true\ndate: "2026-12-11"\n')
@@ -186,8 +186,8 @@ def test_live_entry_works_against_a_stand_in_client(tmp_path, cases):
 
 
 def test_live_entry_returns_a_scorecard_when_the_cap_is_large_enough(tmp_path, cases):
-    from helpers import FAKE_KEY, StubSDK, reply
     from agentkit.live import KEY_VAR, run_live
+    from helpers import FAKE_KEY, StubSDK, reply
     b = tmp_path / "b"
     shutil.copytree(HERE, b, ignore=shutil.ignore_patterns("out", "reports", "__pycache__", ".pytest_cache"))
     (b / "live" / "run_request.yaml").write_text('run: true\ndate: "2026-12-11"\n')

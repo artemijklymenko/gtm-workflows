@@ -13,7 +13,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
-from .text import SPELLING, fold, normal_form, tokens
+from .text import SPELLING, fold, normal_form
 
 RISK_WORDS = {"not", "no", "never", "all", "any", "each", "every", "only", "sole", "shall", "may", "must", "will", "unlimited",
               "without", "except", "unless", "either", "neither", "both", "customer", "supplier", "party", "parties", "less",

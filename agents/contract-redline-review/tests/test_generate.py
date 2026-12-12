@@ -2,14 +2,14 @@ import csv
 import re
 
 import pytest
-from helpers import ROOT, fresh_build
-
 from redline import gen_scenarios as gs
 from redline import numeric
 from redline.context import load_deal_table
 from redline.parse import parse_agreement
 from redline.playbook import load_playbook
 from redline.text import normal_form
+
+from helpers import ROOT, fresh_build
 
 
 def rows(path):

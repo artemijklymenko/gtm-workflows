@@ -8,8 +8,6 @@ from pathlib import Path
 
 import yaml
 
-from agentkit.evals import scorecard
-
 from . import evalrun
 from .pipeline import load_config
 from .playbook import load_playbook

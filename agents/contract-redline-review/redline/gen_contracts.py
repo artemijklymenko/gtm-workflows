@@ -121,7 +121,7 @@ def render_contract(doc, deal, rng):
     for nc in doc.new_clauses:
         clauses.insert(rng.randint(1, len(clauses)), nc)
     party = getattr(doc, "renamed", "Customer")
-    pre = [f"# Subscription Agreement", "",
+    pre = ["# Subscription Agreement", "",
            f"This Agreement is made between Nethbrook (the Supplier) and {deal['account']} (the {party}). Order reference: {deal['deal_id']}."]
     pre += [""] + doc.preamble_extra if doc.preamble_extra else []
     out = ["\n".join(pre), ""]

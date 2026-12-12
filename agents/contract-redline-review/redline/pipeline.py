@@ -6,7 +6,6 @@ Protects against: an unreadable, empty, duplicate or unknown contract (quarantin
 fails or runs out of budget (the change goes to Legal with the reason), a contract that talks to the model.
 Does not protect against: a contract that is a different document in the same format. It would show many changes.
 """
-import json
 import re
 from collections import Counter
 from pathlib import Path
@@ -22,7 +21,7 @@ from .context import load_deal_table
 from .decide import Budget, Counters, decide_change
 from .diff import detect_renames, diff_clause
 from .parse import ParseError, parse_agreement
-from .playbook import LEGAL, PlaybookError, load_playbook
+from .playbook import LEGAL, load_playbook
 from .review import write_outputs
 from .text import split_sentences
 

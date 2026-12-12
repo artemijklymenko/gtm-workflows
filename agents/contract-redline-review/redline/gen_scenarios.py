@@ -4,7 +4,6 @@ Generator side only. Each scenario edits a copy of the template (a `Doc`) and re
 answer key. Expected outcomes are written here by reasoning about the playbook, not by calling the pipeline's
 rules, so a validation run compares two separate statements of the same policy.
 """
-import copy
 from dataclasses import dataclass, field
 
 from . import gen_template

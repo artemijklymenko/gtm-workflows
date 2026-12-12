@@ -9,7 +9,7 @@ clauses and go to a person.
 import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
-from functools import lru_cache
+from functools import cache
 
 from .text import normal_form, tokens
 
@@ -27,7 +27,7 @@ def _head_key(h):
     return re.sub(r"[^a-z ]", "", h.lower()).strip()
 
 
-@lru_cache(maxsize=None)
+@cache
 def heading_similarity(a, b):
     a, b = _head_key(a), _head_key(b)
     if not a or not b:

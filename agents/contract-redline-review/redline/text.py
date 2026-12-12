@@ -7,7 +7,7 @@ not read as numbers, and the change falls through to the other rules.
 import re
 import unicodedata
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 
 UNITS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
@@ -27,7 +27,7 @@ _NUMBERING = re.compile(r"^\s*(?:\d+(?:\.\d+)*[.)]?|\([a-z0-9]{1,3}\)|[-*•])\s
 _WORD_OR_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?|[A-Za-z]+(?:'[A-Za-z]+)?|[%€]")
 
 
-@lru_cache(maxsize=None)
+@cache
 def _fold(text):
     t = str(text)
     if not t.isascii():
@@ -185,7 +185,7 @@ def normal_form(sentence, rename=None):
     return _normal_form(sentence, tuple(sorted(rename.items())))
 
 
-@lru_cache(maxsize=None)
+@cache
 def _normal_form(sentence, rename=None):
     """A sentence reduced to what carries meaning: case, spacing, punctuation, numbering, spelling and number style removed.
 

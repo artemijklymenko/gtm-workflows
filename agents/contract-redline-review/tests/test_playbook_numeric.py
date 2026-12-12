@@ -3,9 +3,8 @@ import copy
 import pytest
 import yaml
 from oracle import ORACLES, SENTENCES
-
 from redline import numeric
-from redline.playbook import Playbook, PlaybookError, load_playbook, validate_playbook
+from redline.playbook import PlaybookError, load_playbook, validate_playbook
 
 HERE = __import__("pathlib").Path(__file__).resolve().parent.parent
 BIG = {"amount_eur": 500000, "country": "Germany"}

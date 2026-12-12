@@ -1,10 +1,10 @@
 import pytest
 import yaml
-
-from agentkit.model import BaselineClient, CallCapReached, RunStopped
 from redline.baseline import baseline_classify
 from redline.decide import SCHEMA, Budget, Counters, decide_change, system_prompt
 from redline.playbook import load_playbook
+
+from agentkit.model import BaselineClient, CallCapReached, RunStopped
 
 HERE = __import__("pathlib").Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((HERE / "config.yaml").read_text())

@@ -12,10 +12,10 @@ Does not protect against: a model that is confidently wrong and quotes real word
 eval set are the controls for that.
 """
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
-from agentkit.guard import FENCE_NOTE, clean_text, find_instruction_like, fence, grounded, scan_output
+from agentkit.guard import FENCE_NOTE, clean_text, fence, find_instruction_like, grounded, scan_output
 from agentkit.model import RunStopped
 
 from . import numeric

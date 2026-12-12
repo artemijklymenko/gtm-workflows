@@ -1,5 +1,4 @@
 import pytest
-
 from redline import gen_template as g
 from redline.align import align_clauses
 from redline.diff import detect_renames, diff_clause

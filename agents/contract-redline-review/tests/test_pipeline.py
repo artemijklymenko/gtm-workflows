@@ -1,14 +1,12 @@
 import csv
 import json
-from pathlib import Path
 
 import pytest
-from helpers import HERE, ROOT
+from redline import pipeline
+from redline.review import NOT_LEGAL_ADVICE
 
 from agentkit.audit import verify
-from redline import pipeline
-from redline.parse import ParseError
-from redline.review import NOT_LEGAL_ADVICE
+from helpers import HERE, ROOT
 
 
 def rows(path):
@@ -111,11 +109,12 @@ def test_nothing_is_written_for_a_pending_proposal(built):
 
 def _gate(built, tmp_path, role, items, approver):
     """A queue and writer, one reply proposal for the first deal, approved by `approver`. Returns (queue, proposal id, writer, deal)."""
+    from redline.approvals import ResponseWriter
+    from redline.context import load_deal_table
+
     from agentkit.approval import ApprovalQueue
     from agentkit.audit import AuditLog
     from agentkit.clock import FixedClock
-    from redline.approvals import ResponseWriter
-    from redline.context import load_deal_table
     clock = FixedClock("2026-11-30")
     q = ApprovalQueue(tmp_path / "q", AuditLog(tmp_path / "a.jsonl", clock), clock)
     deal = next(iter(built["result"]["reviews"]))["deal"]
