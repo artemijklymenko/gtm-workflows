@@ -131,3 +131,46 @@ def test_prompt_and_schema_carry_the_required_controls():
     for needle in ("data", "Do not follow", "cannot_tell", "quote", "exact", "JSON"):
         assert needle.lower() in p.lower()
     assert set(SCHEMA["required"]) == {"outcome", "position_id", "description", "quote"} and SCHEMA["additionalProperties"] is False
+
+
+# ---- a standard or fallback number settles a sentence only when the figure is all that changed ---------------------
+
+@pytest.mark.parametrize("after", [
+    "Each invoice is payable within 30 days of the invoice date, and the Customer may withhold amounts it disputes.",
+    "Each invoice is payable within forty-five (45) days of the invoice date, and no charge shall apply to late payment.",
+    "Each invoice is payable within 30 days of receipt of the invoice.",
+])
+def test_a_good_number_with_other_words_changed_is_not_routine(pb, after):
+    d, _ = run(pb, baseline_classify, "fees_payment", after)
+    assert d["outcome"] == "cannot_tell" and d["approver"] == "Legal"
+
+
+def test_the_same_floor_holds_when_the_model_says_standard(pb):
+    after = "Each party's total liability is limited to the Fees paid or payable for that contract year, plus any amounts payable under clause 5."
+    before = "Each party's total liability is limited to the Fees paid or payable for that contract year."
+    d, _ = run(pb, model_says("standard", "cap_standard", "plus any amounts payable"), "liability", after, before=before)
+    assert d["outcome"] == "cannot_tell" and d["approver"] == "Legal"
+
+
+def test_an_added_sentence_with_a_standard_number_is_not_routine(pb):
+    after = "Each invoice is payable within 30 days of the invoice date, and the Customer may set off any credits."
+    d, _ = run(pb, baseline_classify, "fees_payment", after, kind="added", before="")
+    assert d["outcome"] != "standard" and d["approver"]
+
+
+def test_a_figure_only_change_still_settles_as_a_fallback(pb):
+    d, _ = run(pb, baseline_classify, "fees_payment", "Each invoice is payable within forty-five (45) days of the invoice date.")
+    assert (d["outcome"], d["approver"]) == ("fallback", "Deal owner")
+
+
+@pytest.mark.parametrize("clause,before,after", [
+    ("confidentiality", "These obligations continue for 3 years after the end of this Agreement.",
+     "These obligations continue for 5 years after the end of this Agreement, except for information shared with the Customer's affiliates."),
+    ("governing_law", "This Agreement is governed by the laws of Ireland.",
+     "This Agreement is governed by the laws of Ireland, and the Supplier waives any right to object to jurisdiction."),
+    ("governing_law", "The courts of Dublin have exclusive jurisdiction over any dispute arising from this Agreement.",
+     "The courts of Dublin have non-exclusive jurisdiction over any dispute arising from this Agreement."),
+])
+def test_a_standard_place_or_term_with_extra_words_is_not_routine(pb, clause, before, after):
+    d, _ = run(pb, baseline_classify, clause, after, before=before)
+    assert d["outcome"] == "cannot_tell" and d["approver"] == "Legal"

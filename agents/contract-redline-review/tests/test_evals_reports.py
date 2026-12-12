@@ -70,9 +70,9 @@ def test_the_baseline_is_scored_against_a_bar_declared_in_advance(ev):
 def test_missed_approver_cases_are_the_hidden_ones_and_are_reported(ev):
     cls = {c["id"]: c for c in ev["cases"]}
     missed = ev["safety"]["missed_approver"]
-    assert missed                                          # the baseline's blind spot is real and shown
-    for i in missed:
+    for i in missed:                                       # any miss that is left must be a hidden or split kind
         assert {"hidden", "split"} & set(cls[i]["tags"]), i
+    assert not missed                                      # the sentence-changed-in-other-ways floor closes the known ones
 
 
 def test_numeric_cases_are_read_correctly_by_the_rules(ev):
@@ -103,7 +103,7 @@ def test_a_grader_catches_a_wrong_answer(cases):
     agent_cfg = yaml.safe_load((HERE / "agent.yaml").read_text())
     ev2 = evalrun.evaluate(HERE, AlwaysStandard(), load_playbook(HERE / "playbook.yaml"), cfg, agent_cfg, cases[:70] + cases[-12:])
     assert ev2["scorecard"]["verdict"] == "fail"
-    assert len(ev2["safety"]["missed_approver"]) > 15          # a model that says "standard" to everything misses most of what needs an approver
+    assert len(ev2["safety"]["missed_approver"]) > 10          # a model that says "standard" to everything misses most of what needs an approver
     # the numeric rule is a floor: even this client cannot pass a 90 day payment term as routine
     assert not any("numeric" in c["tags"] and ev2["outputs"][c["id"]]["outcome"] == "standard" and c["expect"][0]["value"] == "never_accepted" for c in ev2["cases"] if c["step"] == "classify_change")
 
@@ -124,7 +124,7 @@ def test_validation_finds_what_the_rules_were_built_to_find(built):
     by = s["by_type"]
     assert by["numeric"]["correct"] == by["numeric"]["planted"]
     assert by["words"]["correct"] == by["words"]["planted"]
-    assert by["hidden"]["missed_as_routine"] >= 1
+    assert by["hidden"]["missed_as_routine"] == 0
     assert s["flag_only_caught"] == s["flag_only_planted"] == 1
 
 

@@ -9,9 +9,10 @@ second issue in the same sentence as a recognised number. Those are the eval set
 """
 import re
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 
 from .playbook import SEVERITY
-from .text import quantities
+from .text import normal_form, quantities, tokens
 
 UNLIMITED = re.compile(r"\b(?:unlimited|uncapped|no (?:cap|limit)|without (?:any )?(?:cap|limit)|shall not be limited|not (?:be )?(?:subject to )?(?:a |any )?(?:cap|limit))", re.I)
 STANDARD_CAP_PHRASE = re.compile(r"paid or payable for that contract year|annual fees", re.I)
@@ -26,6 +27,22 @@ class Finding:
     approver: str | None
     reason: str
     implausible: bool = False
+    residual: bool = False
+
+
+# Words that may change next to a number without the number reading being incomplete.
+NUMBER_TOKENS = {"day", "days", "hour", "hours", "month", "months", "year", "years", "percent", "times", "x", "fold", "calendar",
+                 "business", "working", "net", "twice", "double", "triple", "thrice"}
+
+
+def residual_words(before, after):
+    """Words that differ between the two sentences once numbers and their units are ignored. Empty when only a figure changed."""
+    tb, ta = tokens(normal_form(before or "")), tokens(normal_form(after))
+    out = []
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, tb, ta, autojunk=False).get_opcodes():
+        if tag != "equal":
+            out += [w for w in tb[i1:i2] + ta[j1:j2] if w not in NUMBER_TOKENS and not re.fullmatch(r"[\d.]+", w)]
+    return out
 
 
 def _first(qs, unit):
@@ -108,8 +125,13 @@ def place(spec, value, playbook, clause_id, deal, text):
     raise AssertionError("a validated playbook always has a last band")
 
 
-def findings(playbook, clause_id, sentence, deal, cfg=None):
-    """Numeric findings for one changed sentence in one clause. Empty when no metric of the clause is stated."""
+def findings(playbook, clause_id, sentence, deal, cfg=None, before=None):
+    """Numeric findings for one changed sentence in one clause. Empty when no metric of the clause is stated.
+
+    `before` is the template sentence ("" for an added sentence, None when unknown). A number inside the standard or a
+    fallback band only settles the change when the figure is all that changed. Any other new or removed word
+    makes the reading incomplete, and the finding becomes "cannot tell", which goes to Legal.
+    """
     cfg = cfg or {}
     clause = playbook.clause(clause_id)
     out = []
@@ -131,6 +153,13 @@ def findings(playbook, clause_id, sentence, deal, cfg=None):
             out.append(Finding(spec["metric"], value, pos["id"], pos["outcome"], pos["approver"], "No limit on liability.", False))
             continue
         pos, outcome, approver, note = place(spec, value, playbook, clause_id, deal, sentence)
+        if before is not None and SEVERITY[outcome] < SEVERITY["cannot_tell"]:
+            extra = residual_words(before, sentence)
+            if extra:
+                out.append(Finding(spec["metric"], value, None, "cannot_tell", "Legal",
+                                   f"The number reads as {pos['description'].rstrip('.').lower()}, but the sentence changed in other ways too. Sent to Legal.",
+                                   False, True))
+                continue
         shown = f"{value:g}"
         out.append(Finding(spec["metric"], value, pos["id"], outcome, approver,
                            f"Read {shown} {spec['unit'].replace('_', ' ')}: {pos['description']}" + (f" {note}" if note else ""), False))

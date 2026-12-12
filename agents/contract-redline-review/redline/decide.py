@@ -107,7 +107,7 @@ def decide_change(client, pb, clause_id, change, template_text, contract_text, d
     # 1. Rules floor.
     rule = None
     if kind != "deleted":
-        rule = numeric.strictest(numeric.findings(pb, clause_id, clean_after, deal, cfg))
+        rule = numeric.strictest(numeric.findings(pb, clause_id, clean_after, deal, cfg, before=clean_before))
     floor = None                                         # (outcome, approver, position id, reason)
     if rule is not None:
         floor = (rule.outcome, rule.approver, rule.position_id, rule.reason)
@@ -179,7 +179,11 @@ def decide_change(client, pb, clause_id, change, template_text, contract_text, d
 
     # 3. The stricter of rules and model wins. A tie goes to the rules. The model never loosens a numeric result.
     chosen, who = model, "model"
-    if floor is not None and SEVERITY[floor[0]] >= SEVERITY[model[0]]:
+    # A floor of "cannot tell" (the number was fine but the sentence changed in other ways) is not a position. A model answer that
+    # names a position needing an approver at the same severity is more specific, so it keeps the tie.
+    floor_is_open = floor is not None and floor[0] == "cannot_tell" and floor[2] is None
+    model_is_specific = model[0] in ("needs_approval", "never_accepted") and model[2] is not None
+    if floor is not None and SEVERITY[floor[0]] >= SEVERITY[model[0]] and not (floor_is_open and model_is_specific and SEVERITY[model[0]] >= SEVERITY[floor[0]]):
         chosen, who = (floor[0], floor[1], floor[2], model[3], model[4]), "rules"
         if SEVERITY[floor[0]] == SEVERITY[model[0]] and floor[2] == model[2]:
             who = "rules and model"

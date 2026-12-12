@@ -100,14 +100,15 @@ def _signal_hits(playbook, clause_id, kind, before, after):
         years = [q.value for q in quantities(after) if q.unit == "years"]
         if years and max(years) > 5 or re.search(r"indefinite|perpetual", after, I):
             hits.append(("conf_perpetual", after))
-        elif years and max(years) == 5:
+        elif years and max(years) == 5 and not numeric.residual_words(before, after):
             hits.append(("conf_5_years", after))
     if clause_id == "governing_law" and kind != "deleted":
         named = playbook.named_country(after)
         if named:
             hits.append(("law_customer_eu", after))
         elif re.search(r"laws? of ireland|courts? of dublin", after, I):
-            hits.append(("law_standard", after))
+            if not numeric.residual_words(before, after):       # the standard place, with nothing else changed
+                hits.append(("law_standard", after))
         elif re.search(r"governed by|laws? of|courts? of|jurisdiction", after, I):
             hits.append(("law_other", after))
     return hits
@@ -118,11 +119,14 @@ def baseline_classify(payload):
     pb, cid, ch, deal = payload["playbook"], payload["clause_id"], payload["change"], payload.get("deal")
     kind, before, after = ch["kind"], ch.get("before", ""), ch.get("after", "")
     quote = before if kind == "deleted" else after
+    residual = None
     candidates = []                                        # (severity, order, position id, matched text)
     if kind != "deleted":
-        f = numeric.strictest(numeric.findings(pb, cid, after, deal, payload.get("cfg")))
+        f = numeric.strictest(numeric.findings(pb, cid, after, deal, payload.get("cfg"), before=before))
         if f is not None and f.position_id:
             candidates.append((SEVERITY[f.outcome], 0, f.position_id, after))
+        elif f is not None and f.residual:
+            residual = f
         elif f is not None:                                # implausible or inconsistent number
             return {"outcome": "needs_approval", "position_id": None, "description": f.reason, "quote": after}
     for i, (pid, matched) in enumerate(_signal_hits(pb, cid, kind, before, after), 1):
@@ -130,6 +134,8 @@ def baseline_classify(payload):
         if pos:
             res = pb.resolve(pos, deal, after)[0]
             candidates.append((SEVERITY[res], i, pid, matched))
+    if residual is not None and (not candidates or max(c[0] for c in candidates) < SEVERITY["cannot_tell"]):
+        return {"outcome": "cannot_tell", "position_id": None, "description": residual.reason, "quote": after}
     if not candidates:
         if cid == "new_clause":
             return {"outcome": "needs_approval", "position_id": "new_other", "description": "A clause that is not in the standard agreement.", "quote": quote}
