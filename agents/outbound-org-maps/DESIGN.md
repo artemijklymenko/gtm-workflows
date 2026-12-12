@@ -98,7 +98,7 @@ Seniority scale: c-level, VP, director (includes "Head of"), manager (includes t
 | Budget per run | 1,200 model calls, 150,000 output tokens | A loop must stop. Hitting the cap stops the run cleanly and routes the rest to a person |
 | Approval | every outreach draft needs a person, risk high. Notes and tasks are auto-applied and logged | A draft can reach a real person. A note can be corrected |
 
-The agent manifest carries risk tier `medium`. The kit rejects an auto-logged write on a high tier agent, and the brief wants notes and tasks auto-applied. The outreach proposals carry risk `high` in the queue and have no auto path.
+The agent manifest carries risk tier `medium`, and the reason is written in `agent.yaml`. The agent has no send tool. The only write toward a person outside the company is the draft release, which needs a named approver and lands in an outbox file. A rep then sends it from their own mailbox, so two people act before anything leaves. Notes and tasks are internal and can be corrected, so they are auto-applied and logged. Each draft proposal carries risk `high` in the queue and has no auto path, and the pipeline refuses to start if the draft release is listed as an auto action. The tier must become `high`, with notes and tasks moved to approval, as soon as the outbox feeds anything that sends without a further human step. The notes carry a label while the back end has missed its bar, and the status stays `shadow`.
 
 ## What working means
 

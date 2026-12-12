@@ -19,7 +19,7 @@ from .classify import Classifier, baseline_classify, strip_instruction
 from .common import BUILD, as_of, load_config, read_csv, repo_root, write_csv, write_json, write_jsonl
 from .coverage import coverage
 from .draft import Drafter, baseline_draft, safe_signal
-from .load import load_inputs
+from .load import InputError, load_inputs
 from .mapping import build_account_map
 from .plan import entry_plan, signal_touches
 from .render import render_map
@@ -67,6 +67,8 @@ def run_pipeline(build=None, client=None, cfg=None, root=None, demo=True, use_in
     clock = FixedClock(cfg["as_of"])
     audit = AuditLog(work / "audit.jsonl", clock)
     ap = cfg["approval"]
+    if set(ap["auto_actions"]) & set(ap["approval_actions"]) or "release_outreach_draft" in ap["auto_actions"] or "release_outreach_draft" not in ap["approval_actions"]:
+        raise InputError("config: release_outreach_draft must need approval and can never be auto-applied")
     queue = ApprovalQueue(work / "queue", audit, clock, policy={"auto": ap["auto_actions"], "expiry_days": ap["expiry_days"]})
     data = load_inputs(build, cfg)
     segs = _segment_names(root)

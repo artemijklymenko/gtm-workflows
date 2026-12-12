@@ -27,4 +27,11 @@ evals:
     - "a procurement or legal contact classed as budget owner"
     - "a draft that carries text from an instruction-like signal"
   scorecard_path: out/scorecard.md
+# Why medium and not high. The agent has no send tool. Its only write toward a person outside the company is
+# release_outreach_draft, which needs a named approver and puts text in an outbox file. A rep then sends it from
+# their own mailbox, so a second person acts before anything leaves. The auto-applied writes are internal CRM notes
+# and tasks, which a rep can correct. Each queued draft carries risk "high" so it always needs a person.
+# This tier must become high, and the note and task writes must move to approval "required", the day the outbox is
+# connected to anything that sends without a further human step. The pipeline refuses to start if the draft
+# release is listed as an auto action. Status stays shadow: the notes are built on a baseline that missed its bar.
 risk_tier: medium

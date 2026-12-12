@@ -149,7 +149,7 @@ Signal follow-up changes the plan least. Switching it off changed 0 of 60 entry 
 5. How old a signal can be before it is ignored (45 days here).
 6. Whether assistants are contacted at all, or only used as a route.
 7. Who approves openers and how fast.
-8. Whether notes and tasks stay auto-applied or also need approval.
+8. Whether notes and tasks stay auto-applied or also need approval. The risk tier is medium because nothing is sent by the agent. It becomes high, with approval on every write, if the outbox ever feeds a tool that sends.
 
 ## What broke while building it
 

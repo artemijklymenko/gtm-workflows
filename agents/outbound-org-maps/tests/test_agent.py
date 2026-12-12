@@ -298,3 +298,29 @@ def test_the_label_matches_the_recorded_score():
     import json
     card = json.loads((BUILD / "reports" / "results.json").read_text())
     assert card["evals"]["step_verdict"]["classify_title"] == "fail"
+
+
+def test_config_cannot_make_the_draft_release_automatic(tmp_path):
+    import yaml
+    w = make_work(tmp_path, small=True)
+    cfg = yaml.safe_load((w / "config.yaml").read_text())
+    cfg["approval"]["auto_actions"].append("release_outreach_draft")
+    with pytest.raises(InputError, match="must need approval"):
+        run_pipeline(w, cfg=cfg, root=ROOT, write=False)
+
+
+def test_manifest_and_pipeline_agree_on_which_writes_need_a_person():
+    import yaml
+    m = yaml.safe_load((BUILD / "agent.yaml").read_text())
+    cfg = load_config()
+    tools = {t["name"]: t["approval"] for t in m["tools"] if t["kind"] == "write"}
+    assert tools == {"write_account_note": "auto-logged", "create_plan_task": "auto-logged", "release_outreach_draft": "required"}
+    assert set(cfg["approval"]["auto_actions"]) == {"write_account_note", "create_plan_task"}
+    assert m["risk_tier"] == "medium" and "Why medium" in (BUILD / "agent.yaml").read_text()
+
+
+def test_every_draft_proposal_is_high_risk_and_pending_or_decided_by_a_person(run):
+    _, r = run
+    drafts = [p for p in r["queue"].list() if p["action"] == "release_outreach_draft"]
+    assert drafts and all(p["risk"] == "high" and p["decided_by"] != "auto" for p in drafts)
+    assert all(p["decided_by"] == "auto" for p in r["queue"].list() if p["action"] != "release_outreach_draft")
