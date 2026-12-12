@@ -2,11 +2,10 @@ import json
 import shutil
 from types import SimpleNamespace
 
-import pytest
 import yaml
-from agentkit.live import KEY_VAR, run_live
 from conftest import HERE
-from meetcrm.extract import SCHEMA
+
+from agentkit.live import KEY_VAR, run_live
 
 KEY = "sk-ant-test-0123456789abcdef"
 

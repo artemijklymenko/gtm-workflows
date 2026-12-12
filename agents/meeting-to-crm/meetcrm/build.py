@@ -6,7 +6,6 @@ the answer key or the evals. The simulated deal owner (a stand-in for a person) 
 import csv
 import re
 import shutil
-from datetime import date
 from pathlib import Path
 
 from agentkit.evals import load_cases
@@ -18,7 +17,7 @@ from .config import HERE, load_config
 from .controls import run_controls_demo
 from .extract import baseline_extract
 from .gen_inputs import generate
-from .pipeline import PipelineInputError, card, run_pipeline
+from .pipeline import card, run_pipeline
 from .simreview import load_truth, make_reviewer
 
 RESULTS_START, RESULTS_END = "<!-- results:start -->", "<!-- results:end -->"

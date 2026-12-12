@@ -7,7 +7,6 @@ read a reworded instruction. Those are the gaps the eval set is built to show.
 import json
 import re
 from datetime import date
-from pathlib import Path
 
 from agentkit.guard import FENCE_NOTE, clean_text, find_instruction_like
 

@@ -4,14 +4,12 @@ Written with a seed of its own (seed plus an offset) and different deals from th
 pass through the extractor. The pipeline never reads the file.
 """
 import random
-from datetime import date, timedelta
 from pathlib import Path
 
 import yaml
 
 from .gen_lang import compose_lang
 from .gen_text import compose
-
 
 
 class _Dumper(yaml.SafeDumper):

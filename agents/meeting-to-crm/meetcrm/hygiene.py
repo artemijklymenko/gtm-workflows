@@ -1,7 +1,6 @@
 """Deal hygiene after the writes: quiet deals, next steps in the past, close dates in the past. One digest per rep."""
 import csv
 from datetime import date
-from pathlib import Path
 
 FLAG_COLS = ["deal_id", "account_name", "owner_ae_id", "flag", "detail", "days"]
 FLAG_TEXT = {"quiet": "No meeting and no next step", "next_step_overdue": "Next step date has passed", "close_date_past": "Close date has passed"}

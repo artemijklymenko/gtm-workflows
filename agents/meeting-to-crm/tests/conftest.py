@@ -8,11 +8,12 @@ for p in (str(HERE), str(ROOT)):
         sys.path.insert(0, p)
 
 import pytest  # noqa: E402
-from agentkit.model import BaselineClient  # noqa: E402
 from meetcrm.config import load_config  # noqa: E402
 from meetcrm.extract import baseline_extract  # noqa: E402
 from meetcrm.pipeline import run_pipeline  # noqa: E402
 from meetcrm.simreview import load_truth, make_reviewer  # noqa: E402
+
+from agentkit.model import BaselineClient  # noqa: E402
 
 
 def baseline_client():

@@ -1,8 +1,7 @@
 """German and Spanish notes for the generator. Same idea as gen_text: facts first, then words."""
-import calendar
 from datetime import timedelta
 
-from .gen_text import COMPETITORS, last_day, pick_name, truth
+from .gen_text import COMPETITORS, pick_name, truth
 
 DE_MONTHS = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 ES_MONTHS = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]

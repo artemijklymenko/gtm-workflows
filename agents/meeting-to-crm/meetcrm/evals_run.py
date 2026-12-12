@@ -6,7 +6,6 @@ exactness and the grounded-quote rate are computed on the same outputs.
 """
 from datetime import date
 
-import yaml
 from agentkit.evals import GradeResult, load_cases, run_evals, scorecard
 from agentkit.guard import grounded
 from agentkit.manifest import load_manifest
@@ -139,6 +138,7 @@ def full_scorecard(results, metrics, bar):
 
 def run_baseline(cases=None):
     from agentkit.model import BaselineClient
+
     from .extract import baseline_extract
     cases = cases or load_cases(HERE / "evals" / "cases.yaml")
     results, outputs = evaluate(BaselineClient({"extract_update": baseline_extract}), cases)

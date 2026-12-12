@@ -5,9 +5,10 @@ import shutil
 import struct
 
 import pytest
-from agentkit.audit import verify
 from conftest import HERE
 from meetcrm.build import main
+
+from agentkit.audit import verify
 
 GENERATED = ["inputs", "answer", "evals", "out", "reports", "VALIDATION.md", "README.md"]
 

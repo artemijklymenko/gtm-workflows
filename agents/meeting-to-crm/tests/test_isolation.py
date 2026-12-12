@@ -1,9 +1,7 @@
 import ast
-import csv
 import re
 import shutil
 import sys
-from pathlib import Path
 
 from conftest import HERE, baseline_client
 from meetcrm.pipeline import run_pipeline

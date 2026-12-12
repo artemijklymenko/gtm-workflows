@@ -1,11 +1,12 @@
 import csv
 
 import pytest
+from conftest import HERE
+from meetcrm.crm import CrmError, CrmStandIn, NotApproved, StaleWrite
+
 from agentkit.approval import ApprovalQueue
 from agentkit.audit import AuditLog
 from agentkit.clock import FixedClock
-from conftest import HERE
-from meetcrm.crm import CrmError, CrmStandIn, NotApproved, StaleWrite
 
 
 @pytest.fixture

@@ -1,15 +1,14 @@
 import copy
-from datetime import date
 
 import pytest
 import yaml
+from conftest import HERE, baseline_client
+from meetcrm.evals_run import evaluate, field_metrics, grade_changes, pair_up, run_baseline
+from meetcrm.extract import baseline_extract, change
+
 from agentkit.evals import EvalError, load_cases
 from agentkit.manifest import load_manifest
 from agentkit.model import BaselineClient, CallCapReached
-from conftest import HERE, baseline_client
-from meetcrm.config import load_config
-from meetcrm.evals_run import evaluate, field_metrics, full_scorecard, grade_changes, pair_up, run_baseline
-from meetcrm.extract import baseline_extract, change
 
 
 def lab(field, **kw):
@@ -177,7 +176,6 @@ def test_reworded_instruction_is_not_caught_and_no_pattern_was_added_for_it():
 
 
 def test_relative_dates_follow_the_meeting_date_not_the_run_date():
-    from meetcrm.extract import baseline_extract
     def next_step_date(meeting):
         out = baseline_extract({"note": "Next step: Nethbrook will send the revised quote next Thursday.", "meeting_date": meeting, "deal": {}})
         return next(c["date"] for c in out["changes"] if c["field"] == "next_step")

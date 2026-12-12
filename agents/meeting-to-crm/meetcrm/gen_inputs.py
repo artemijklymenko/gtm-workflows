@@ -11,9 +11,7 @@ import shutil
 from datetime import date, timedelta
 from pathlib import Path
 
-import yaml
-
-from .config import REPO_ROOT, as_of
+from .config import REPO_ROOT
 from .gen_lang import compose_lang
 from .gen_text import compose
 from .names import domain_of, rep_email

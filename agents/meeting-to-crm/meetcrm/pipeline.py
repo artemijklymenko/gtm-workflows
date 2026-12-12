@@ -14,7 +14,7 @@ from agentkit.approval import ApprovalError, ApprovalQueue
 from agentkit.audit import AuditLog
 from agentkit.clock import FixedClock
 from agentkit.guard import scan_output
-from agentkit.model import CallCapReached, RunStopped
+from agentkit.model import CallCapReached
 
 from .config import REPO_ROOT, as_of
 from .crm import CrmStandIn

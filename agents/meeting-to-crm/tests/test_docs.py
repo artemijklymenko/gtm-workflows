@@ -1,8 +1,9 @@
 import re
 
 import yaml
-from agentkit.manifest import load_manifest
 from conftest import HERE
+
+from agentkit.manifest import load_manifest
 
 README = (HERE / "README.md").read_text()
 THEMES = ["Planning and pay", "Leads and pipeline", "Quote to cash", "Customers and partners", "Systems and governance"]

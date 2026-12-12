@@ -1,15 +1,14 @@
 import copy
 import csv
-import json
 import shutil
-from datetime import date
 
 import pytest
-from agentkit.audit import verify
-from agentkit.model import BaselineClient
 from conftest import HERE, baseline_client
 from meetcrm.extract import baseline_extract
 from meetcrm.pipeline import PipelineInputError, run_pipeline
+
+from agentkit.audit import verify
+from agentkit.model import BaselineClient
 
 
 def proposals(run):

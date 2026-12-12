@@ -1,10 +1,8 @@
-from datetime import date
 
-import pytest
-import yaml
-from agentkit.model import BaselineClient
 from meetcrm.config import HERE
 from meetcrm.extract import SCHEMA, baseline_extract, clean_note, extract_update, fence_note, system_prompt, user_message
+
+from agentkit.model import BaselineClient
 from agentkit.schema import validate
 
 DEAL = {"deal_id": "D1", "account_name": "Alpha Freight", "stage": "Proposal", "forecast_category": "Pipeline", "amount_eur": 50000, "seats": 100,
