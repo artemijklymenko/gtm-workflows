@@ -2,7 +2,7 @@
 import datetime as dt
 
 from . import cal, maturity
-from .load import STAGE_INDEX, LOST, WON, STAGES
+from .load import LOST, STAGE_INDEX
 
 
 def reached(deal):

@@ -4,7 +4,7 @@ import datetime as dt
 from pathlib import Path
 
 from . import cal
-from .load import Quarantined, InputError
+from .load import InputError, Quarantined
 
 
 class SpendTable:

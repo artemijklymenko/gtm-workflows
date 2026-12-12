@@ -2,7 +2,8 @@
 import datetime as dt
 from pathlib import Path
 
-from . import freshness, load, spend as spend_mod
+from . import freshness, load
+from . import spend as spend_mod
 from .config import pack_date
 from .context import Context
 

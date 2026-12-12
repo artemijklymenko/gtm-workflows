@@ -3,14 +3,13 @@ import datetime as dt
 import json
 import math
 import shutil
-from pathlib import Path
 
 import pytest
-
-import run as run_module
 from funnelpack import checks, config, dataset, dictionary, facts, freshness, load, writer
 from funnelpack.facts import ConsistencyError, Facts
 from funnelpack.pack import Pack
+
+import run as run_module
 
 ROOT = config.find_root()
 CFG = config.load_config()
@@ -458,6 +457,7 @@ def test_guard_history_ignores_outcomes_that_were_unknown_then(ds_pack):
     """Flipping every outcome and close date must not move the replayed volume rows."""
     import copy
     import datetime as dt
+
     from funnelpack import validation
     ds, _, _ = ds_pack
     before = validation.guard_history(ds)

@@ -1,5 +1,4 @@
 import pytest
-
 from fixtures import write_csv
 from funnelpack import load
 from funnelpack.load import InputError

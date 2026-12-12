@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 from . import cal  # noqa: E402
-from .load import STAGES, WON  # noqa: E402
+from .load import WON  # noqa: E402
 
 BLUE, RED, GREY = "#2F5D8A", "#C8553D", "#9AA5B1"
 

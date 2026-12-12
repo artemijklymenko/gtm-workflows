@@ -1,9 +1,8 @@
 """Write the pack and its companions. Nothing is written if a check fails."""
 import csv
-import os
 from pathlib import Path
 
-from . import charts, checks, cohorts, dictionary, funnel, metrics
+from . import charts, checks, dictionary, funnel
 from .facts import ConsistencyError
 from .pack import Pack
 

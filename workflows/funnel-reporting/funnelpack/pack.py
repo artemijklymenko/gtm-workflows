@@ -1,9 +1,8 @@
 """Assemble the weekly pack. Every figure goes through Facts, and every number comes from the analysis modules."""
-import datetime as dt
 
-from . import changes, cohorts, cal, economics, freshness, funnel, leaks, metrics
+from . import cal, changes, cohorts, economics, freshness, funnel, leaks, metrics
 from .dictionary import load_dictionary
-from .facts import Facts, pct1, pct0, num, eur, days, ratio, months_, eur_day
+from .facts import Facts, days, eur, eur_day, months_, num, pct0, pct1, ratio
 from .load import STAGES, WON
 
 THIN = "†"  # dagger

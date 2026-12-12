@@ -1,8 +1,6 @@
 """Refuse to build a pack on stale or incomplete snapshot data."""
 import datetime as dt
 
-from .load import InputError
-
 
 class StaleData(Exception):
     """The inputs are too old or have gaps. The message says what, in plain words."""

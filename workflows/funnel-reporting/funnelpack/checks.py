@@ -1,6 +1,6 @@
 """Consistency checks on a built pack. Any failure stops the pack from being written."""
 from . import dictionary, funnel
-from .load import STAGE_INDEX, STAGES
+from .load import STAGES
 
 
 def independent_reach_counts(deals):

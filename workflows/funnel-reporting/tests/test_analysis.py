@@ -1,8 +1,7 @@
 import datetime as dt
 
 import pytest
-
-from fixtures import CFG, REPS, mk, ctx_for, d
+from fixtures import CFG, ctx_for, d, mk
 from funnelpack import changes, cohorts, economics, funnel, leaks, metrics
 from funnelpack.spend import SpendTable
 

@@ -43,11 +43,11 @@ def pct0(x):
 
 
 def num(x):
-    return "{:,}".format(int(round(x)))
+    return f"{int(round(x)):,}"
 
 
 def eur(x):
-    return "n/a" if x is None else "EUR " + "{:,}".format(int(round(x)))
+    return "n/a" if x is None else "EUR " + f"{int(round(x)):,}"
 
 
 def days(x):
@@ -63,4 +63,4 @@ def months_(x):
 
 
 def eur_day(x):
-    return "n/a" if x is None else "EUR %s per day" % "{:,}".format(int(round(x)))
+    return "n/a" if x is None else "EUR %s per day" % f"{int(round(x)):,}"

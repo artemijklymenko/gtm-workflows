@@ -1,7 +1,6 @@
 import statistics
 
 import pytest
-
 from fixtures import CFG, write_csv
 from funnelpack import guard, spend
 from funnelpack.guard import Rate

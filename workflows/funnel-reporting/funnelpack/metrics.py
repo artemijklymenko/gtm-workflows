@@ -7,7 +7,7 @@ import statistics
 
 from . import cal
 from .guard import Rate
-from .load import STAGES, STAGE_INDEX, WON, LOST
+from .load import LOST, STAGE_INDEX
 
 
 class ImmatureCohort(ValueError):

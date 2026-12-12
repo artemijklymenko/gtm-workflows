@@ -1,9 +1,7 @@
 import json
 import re
-from pathlib import Path
 
 import yaml
-
 from funnelpack import config, dictionary
 
 B = config.BUILD_DIR

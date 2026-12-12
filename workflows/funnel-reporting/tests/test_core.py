@@ -1,8 +1,7 @@
 import datetime as dt
 
 import pytest
-
-from fixtures import CFG, REPS, mk, ctx_for, d
+from fixtures import CFG, ctx_for, d, mk
 from funnelpack import cal, freshness, maturity, metrics
 from funnelpack.guard import Rate
 from funnelpack.metrics import ImmatureCohort

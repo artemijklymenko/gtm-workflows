@@ -4,7 +4,7 @@ import datetime as dt
 
 from funnelpack.config import load_config
 from funnelpack.context import Context
-from funnelpack.load import Deal, Move, STAGES, WON, LOST
+from funnelpack.load import LOST, WON, Deal, Move
 
 CFG = load_config()
 REPS = {"R04": {"name": "AE one", "role": "Account Executive", "quota": 400000.0},
