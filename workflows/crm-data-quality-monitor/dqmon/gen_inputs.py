@@ -459,7 +459,7 @@ def plant_field_problems(g):
                     edit={"target_object": "deal", "target_id": d, "field": "amount_eur", "value": amt})
     for base, n in chunks(8, 5):
         for d in g.pick(open_deals, n, "deal"):
-            when, cd = day_for(base), g.deals[d]["close_date"]
+            when, _cd = day_for(base), g.deals[d]["close_date"]
             g.set_at(when, "deal", d, close_date="")
             fut = g.iso(max(when, g.start) + timedelta(days=r.randint(25, 70)))
             g.plant("DEAL-NO-CLOSE-DATE", "deal", d, when, "blank", "owner",

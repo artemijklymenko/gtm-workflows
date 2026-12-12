@@ -78,7 +78,7 @@ def waiting_for(world, rules):
     """Classify open findings on the last day by what they wait for."""
     from .scan import fid
     pend = {fid(e["finding_rule"], e["finding_record"]) for e in world.edits if world.edit_status[e["edit_id"]] == "pending"}
-    shown = set()
+    set()
     last_open = sorted(world.ledger.open_ids)
     cnt = Counter()
     by_rule = defaultdict(Counter)

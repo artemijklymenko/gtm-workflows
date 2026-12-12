@@ -122,7 +122,7 @@ class World:
 
     def run(self):
         cfg, rules = self.cfg, self.rules
-        prev_shown, quiet = set(), 0
+        prev_shown, _quiet = set(), 0
         for i, day in enumerate(cfg["dates"], 1):
             causes = {"edit": set(), "merge": set()}
             self.apply_arrivals(day)

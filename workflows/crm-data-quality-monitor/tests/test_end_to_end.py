@@ -178,7 +178,7 @@ def test_owner_edits_only_apply_to_findings_shown_the_day_before(built):
 
 def test_score_matches_an_independent_recomputation(built):
     """Recompute the last-day score from findings.csv and the final state, not from the score module."""
-    w, cfg = built["worlds"]["C"], built["cfg"]
+    w, _cfg = built["worlds"]["C"], built["cfg"]
     open_rows = [r for r in rows(built["dirs"]["out"] / "findings.csv") if r["status"] == "open"]
     rules = built["rules"]
     dirty = {"a": set(), "c": set(), "d": set()}
