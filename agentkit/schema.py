@@ -57,7 +57,7 @@ def validate(data, schema, path="$"):
         return []
     if data is None and schema.get("nullable"):
         return []
-    if "enum" in schema and data not in schema["enum"]:
+    if "enum" in schema and not any(v == data and isinstance(v, bool) == isinstance(data, bool) for v in schema["enum"]):
         errors.append(f"{path}: {data!r} is not one of {schema['enum']}")
     if isinstance(data, str):
         if "minLength" in schema and len(data) < schema["minLength"]:

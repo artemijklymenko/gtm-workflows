@@ -146,3 +146,11 @@ def test_schema_mistakes_are_programming_errors(tmp_path):
             check_schema_must_be_dict,
     ):
         check()
+
+
+def test_enum_does_not_let_a_boolean_pass_for_a_number_or_the_other_way_round():
+    assert validate(False, {"enum": [0, 1]}) != []
+    assert validate(True, {"enum": [0, 1]}) != []
+    assert validate(1, {"enum": [True]}) != []
+    assert validate(1, {"enum": [0, 1]}) == [] and validate(True, {"enum": [True]}) == []
+    assert validate({"flag": 1}, {"type": "object", "properties": {"flag": {"enum": [True, False]}}}) != []
