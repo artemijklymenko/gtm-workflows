@@ -46,24 +46,24 @@ def user_text(ctx, brief):
 
 T = {
     "en": {"hello": "Hello {first},", "hello0": "Hello,", "thanks": "Thanks for getting in touch.", "wrote": "You wrote: \"{q}\"", "size": "You mentioned {n} people.",
-           "call": "The quickest next step is a short intro call with me. Would you be open to one this week?", "price": "A specialist will go through pricing on that call.",
-           "ask": "To point you to the right person, could you tell me what you want to schedule and roughly how many people are in the team?",
-           "customer": "I have passed your message to your account owner, {rep}, who will come back to you.", "support": "This looks like a question for our customer success team. I have passed it to {rep}, who will come back to you.",
+           "call": "The quickest next step is a short intro call with {rep}. Would you be open to one this week?", "price": "A specialist will go through pricing on that call.",
+           "ask": "To point you to the right person, could you say what needs scheduling and roughly how many people are in the team?",
+           "customer": "Your message has been passed to your account owner, {rep}, who will come back to you.", "support": "This looks like a question for the customer success team. It has been passed to {rep}, who will come back to you.",
            "bye": "Best regards,", "subject": "Your enquiry", "subject_support": "Your question"},
-    "es": {"hello": "Hola {first},", "hello0": "Hola,", "thanks": "Gracias por escribirnos.", "wrote": "Nos escribió: \"{q}\"", "size": "Mencionó {n} personas.",
-           "call": "El siguiente paso más rápido es una breve llamada conmigo. ¿Le vendría bien esta semana?", "price": "En esa llamada un especialista repasará el precio.",
-           "ask": "Para dirigirle a la persona adecuada, ¿podría contarme qué quiere planificar y cuántas personas forman el equipo?",
-           "customer": "He pasado su mensaje a su responsable de cuenta, {rep}, que le responderá.", "support": "Parece una consulta para nuestro equipo de atención al cliente. La he pasado a {rep}, que le responderá.",
+    "es": {"hello": "Hola {first},", "hello0": "Hola,", "thanks": "Gracias por su mensaje.", "wrote": "Su mensaje: \"{q}\"", "size": "Mencionó {n} personas.",
+           "call": "El siguiente paso más rápido es una breve llamada con {rep}. ¿Le vendría bien esta semana?", "price": "En esa llamada un especialista repasará el precio.",
+           "ask": "Para dirigirle a la persona adecuada, ¿podría indicar qué quiere planificar y cuántas personas forman el equipo?",
+           "customer": "Su mensaje ha pasado a su responsable de cuenta, {rep}, que le responderá.", "support": "Parece una consulta para el equipo de atención al cliente. Ha pasado a {rep}, que le responderá.",
            "bye": "Un saludo,", "subject": "Su consulta", "subject_support": "Su pregunta"},
     "de": {"hello": "Guten Tag {first},", "hello0": "Guten Tag,", "thanks": "Danke für Ihre Nachricht.", "wrote": "Sie schrieben: \"{q}\"", "size": "Sie nannten {n} Personen.",
-           "call": "Der schnellste nächste Schritt ist ein kurzes Kennenlerngespräch mit mir. Hätten Sie diese Woche Zeit?", "price": "In diesem Gespräch geht ein Spezialist auf die Preise ein.",
-           "ask": "Damit ich Sie an die richtige Person weiterleiten kann: Was möchten Sie planen, und wie viele Personen gehören zum Team?",
-           "customer": "Ich habe Ihre Nachricht an Ihren Ansprechpartner {rep} weitergegeben, der sich bei Ihnen meldet.", "support": "Das ist eine Frage für unser Kundenteam. Ich habe sie an {rep} weitergegeben, der sich bei Ihnen meldet.",
+           "call": "Der schnellste nächste Schritt ist ein kurzes Kennenlerngespräch mit {rep}. Hätten Sie diese Woche Zeit?", "price": "In diesem Gespräch geht ein Spezialist auf die Preise ein.",
+           "ask": "Damit die richtige Person antworten kann: Was soll geplant werden, und wie viele Personen gehören zum Team?",
+           "customer": "Ihre Nachricht liegt jetzt bei Ihrem Ansprechpartner {rep}, der sich bei Ihnen meldet.", "support": "Das ist eine Frage für das Kundenteam. Sie liegt jetzt bei {rep}, der sich bei Ihnen meldet.",
            "bye": "Viele Grüße,", "subject": "Ihre Anfrage", "subject_support": "Ihre Frage"},
-    "it": {"hello": "Buongiorno {first},", "hello0": "Buongiorno,", "thanks": "Grazie per averci scritto.", "wrote": "Ci ha scritto: \"{q}\"", "size": "Ha indicato {n} persone.",
-           "call": "Il passo più rapido è una breve chiamata conoscitiva con me. Sarebbe disponibile questa settimana?", "price": "Durante la chiamata uno specialista illustrerà i prezzi.",
-           "ask": "Per indirizzarla alla persona giusta, può dirmi cosa vuole pianificare e quante persone fanno parte del team?",
-           "customer": "Ho passato il suo messaggio al suo responsabile di account, {rep}, che le risponderà.", "support": "Sembra una domanda per il nostro team di assistenza clienti. L'ho passata a {rep}, che le risponderà.",
+    "it": {"hello": "Buongiorno {first},", "hello0": "Buongiorno,", "thanks": "Grazie per il messaggio.", "wrote": "Nel messaggio si legge: \"{q}\"", "size": "Ha indicato {n} persone.",
+           "call": "Il passo più rapido è una breve chiamata conoscitiva con {rep}. Sarebbe disponibile questa settimana?", "price": "Durante la chiamata uno specialista illustrerà i prezzi.",
+           "ask": "Per indirizzare la richiesta alla persona giusta, può indicare cosa vuole pianificare e quante persone fanno parte del team?",
+           "customer": "Il messaggio è stato passato al suo responsabile di account, {rep}, che risponderà.", "support": "Sembra una domanda per il team di assistenza clienti. È stata passata a {rep}, che risponderà.",
            "bye": "Cordiali saluti,", "subject": "La sua richiesta", "subject_support": "La sua domanda"},
 }
 PRICE_ASKED = ["quote", "pricing", "price", "presupuesto", "precio", "angebot", "preis", "preventivo", "prezzo", "cost"]
@@ -105,7 +105,7 @@ def baseline_draft_reply(p):
     elif f.get("intent") in ("information", "cannot_tell") and not f.get("need_quote"):
         parts.append(t["ask"])
     else:
-        parts.append(t["call"])
+        parts.append(t["call"].format(rep=rep))
         if any(w in fold_keep(p["message"]) for w in PRICE_ASKED):
             parts.append(t["price"])
     parts += ["", t["bye"], rep]

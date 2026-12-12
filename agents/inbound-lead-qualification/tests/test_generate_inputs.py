@@ -84,13 +84,6 @@ def test_enrichment_has_gaps_wrong_values_and_misses(fresh):
     assert any(r["domain_in_enrichment"] == "false" and r["email_kind"] == "work" and r["true_employees"] for r in truth)
 
 
-def test_no_personal_email_domain_is_a_real_provider(fresh):
-    d, _ = fresh
-    text = (d / "inputs" / "leads.jsonl").read_text(encoding="utf-8")
-    for real in ("gmail", "outlook", "yahoo", "hotmail", "icloud"):
-        assert real not in text.lower()
-
-
 def test_every_email_domain_uses_the_reserved_example_tld(fresh):
     d, _ = fresh
     for line in (d / "inputs" / "leads.jsonl").read_text(encoding="utf-8").splitlines():

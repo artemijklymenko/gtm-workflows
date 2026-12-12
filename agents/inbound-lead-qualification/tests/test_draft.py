@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from agentkit.model import BaselineClient, CallCapReached
 
@@ -170,3 +172,28 @@ def test_brief_has_no_prices_no_figures_and_no_customer_names():
 def test_schema_is_valid_for_a_good_answer():
     from agentkit.schema import validate
     assert validate(good(), SCHEMA) == []
+
+
+FIRST_PERSON_EN = re.compile(r"\b(I|I'm|I've|I'll|me|my|we|we're|our|ours|us)\b")
+FIRST_PERSON_OTHER = re.compile(r"\b(mir|mich|wir|unser\w*|ich|yo|nosotros|nuestr\w*|conmigo|he pasado|la he pasado|ci ha|ho passato|nostr\w*|mi)\b", re.I)
+
+
+def test_no_reply_template_speaks_in_the_first_person():
+    from leadqual.draft import T
+    for lang, t in T.items():
+        for key, text in t.items():
+            pattern = FIRST_PERSON_EN if lang == "en" else FIRST_PERSON_OTHER
+            assert not pattern.search(text), (lang, key, text)
+
+
+def test_the_rep_edit_line_and_the_committed_replies_have_no_first_person_outside_the_leads_own_words():
+    import json
+    from leadqual.common import BUILD
+    from leadqual.pipeline import EDIT_LINE
+    for lang, text in EDIT_LINE.items():
+        assert not (FIRST_PERSON_EN if lang == "en" else FIRST_PERSON_OTHER).search(text), text
+    for line in (BUILD / "out" / "sent_replies.jsonl").read_text(encoding="utf-8").splitlines():
+        rec = json.loads(line)
+        own = re.sub(r"\"[^\"]*\"", "", rec["body"])                 # the lead's quoted words are theirs
+        pattern = FIRST_PERSON_EN if rec["language"] == "en" else FIRST_PERSON_OTHER
+        assert not pattern.search(own), (rec["proposal_id"], own)

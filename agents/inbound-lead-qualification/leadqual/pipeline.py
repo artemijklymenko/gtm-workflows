@@ -36,7 +36,7 @@ from .worktime import WorkCalendar
 
 AUTO_ACTIONS = ["create_lead", "attach_to_account", "create_task"]
 PERSON_ROUTES = ("ae_handoff", "sdr_qualify", "account_owner", "support_redirect")
-EDIT_LINE = {"en": "I can also work around your calendar.", "es": "Puedo adaptarme a su agenda.", "de": "Ich richte mich gern nach Ihrem Kalender.", "it": "Posso adattarmi alla sua agenda."}
+EDIT_LINE = {"en": "A time that suits your calendar can be arranged.", "es": "Es posible adaptarse a su agenda.", "de": "Ein Termin nach Ihrem Kalender ist möglich.", "it": "È possibile concordare un orario secondo la sua agenda."}
 
 
 def default_client(cfg):
@@ -110,7 +110,7 @@ class Pipeline:
                 edited = dict(prop["payload"], body=f"{head}\n\n{EDIT_LINE.get(lang, EDIT_LINE['en'])}\n{tail}")
                 self.queue.edit_and_approve(pid, by=rep.name, new_payload=edited, note="added a line before sending")
             else:
-                self.queue.reject(pid, by=rep.name, note="draft not suitable, will write my own")
+                self.queue.reject(pid, by=rep.name, note="draft not suitable, the rep writes an own reply")
                 row.update(decision="rejected", decided_at=self.clock.iso())
                 return
         except ApprovalError as exc:

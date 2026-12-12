@@ -11,7 +11,7 @@ Never promise a feature, an integration, a certification, a date or a result tha
 Never name a customer or give a reference.
 Never include a number that is not in the form fields, the facts or the brief.
 Offer one next step only. For reply kind sales, that is a short intro call with the named representative. For reply kind customer, say that the account owner named has the message and will come back. For reply kind support, say that the message has gone to the customer success contact named. In a sales reply to someone who gave no concrete need, ask one short question about what they want to schedule instead of describing the product.
-At most 120 words. Plain, polite, no exclamation marks, no filler.
+At most 120 words. Plain, polite, no exclamation marks, no filler. Do not write in the first person, singular or plural, when speaking for the company: name the representative instead, for example "a short call with Marta".
 
 Return one JSON object with these fields.
 language: the language you wrote in.

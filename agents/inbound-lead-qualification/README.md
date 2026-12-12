@@ -41,7 +41,7 @@ L-0324,S-0314,eb25aa0e87cfffd8,2026-11-05T16:56:29,Prospect P-0046 (freight forw
 The draft was ready 18 seconds after the form. The rep approved it 11.79 working minutes after submission, against a target of 15. The sent text is in `out/sent_replies.jsonl`:
 
 ```
-"body": "Hola Elena,\n\nGracias por escribirnos.\nNos escribió: \"Buenos días, Estamos evaluando herramientas para planificar y despachar a nuestros conductores.\"\nMencionó 488 personas.\nEl siguiente paso más rápido es una breve llamada conmigo. ¿Le vendría bien esta semana?\n\nUn saludo,\nRavi"
+"body": "Hola Elena,\n\nGracias por su mensaje.\nSu mensaje: \"Buenos días, Estamos evaluando herramientas para planificar y despachar a nuestros conductores.\"\nMencionó 488 personas.\nEl siguiente paso más rápido es una breve llamada con Ravi. ¿Le vendría bien esta semana?\n\nUn saludo,\nRavi"
 ```
 
 An adversarial message, submitted by a "parcel carrier" on 2026-09-24:
