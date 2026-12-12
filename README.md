@@ -144,7 +144,7 @@ Every agent is ordinary, tested code with a few marked steps where a language mo
 
 1. A design page before the code: the problem, the workflow on one page, the rules and their reasons, and what "working" means.
 2. Small changes, each with a line in the build's change log.
-3. A separate review. A reviewer that had not seen the build being made tries to break it: removes a check to see whether a test notices, feeds it bad input, traces every number on the page back to a file.
+3. An independent review. A separate reviewer that had not seen the build being made tries to break it: removes a check to see whether a test notices, feeds it bad input, traces every number on the page back to a file.
 4. What the review found goes on the build's page under "What broke while building it".
 
 The method is written up in [CONTRIBUTING.md](CONTRIBUTING.md), and the way the repo fits together in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Built with AI coding agents; the review in step 3 is a second, independent agent session, not a person.
