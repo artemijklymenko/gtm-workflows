@@ -1,0 +1,11 @@
+name: commission-calculator
+title: Commission calculator
+group: workflows
+theme: Planning and pay
+question: "What is each rep owed this month, and can they check it themselves?"
+summary: "Turns a written compensation plan into config, calculates monthly statements from closed deals, locks closed months, and gives finance payroll and accrual files that agree to the cent."
+headline_result: "The plan cost 8.95% of bookings at 110.9% team attainment, and a second implementation agreed with the main code on all 576 compared lines."
+run: python workflows/commission-calculator/run.py
+test: python -m pytest workflows/commission-calculator -q
+teams: [Sales, Finance]
+systems: [CRM, Payroll export]

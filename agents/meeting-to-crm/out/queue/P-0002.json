@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "1d5b573cf9e1839f41ad3bc0f9a03a5de1144c3b8c9b0bb86ee7f7dceeb5aff9",
+  "created_at": "2026-09-22T09:00:00",
+  "decided_at": "2026-09-22T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "next: send the revised quote next Friday."
+  ],
+  "executed_at": "2026-09-22T09:00:00",
+  "expires_at": "2026-09-29T09:00:00",
+  "fingerprint": "1d5b573cf9e1839f41ad3bc0f9a03a5de1144c3b8c9b0bb86ee7f7dceeb5aff9",
+  "id": "P-0002",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-09-25",
+    "deal_id": "D00691",
+    "flagged_note": false,
+    "meeting_date": "2026-09-21",
+    "new": "send the revised quote 2026-09-25",
+    "note_id": "N-001",
+    "old": "Follow-up call 2026-09-30",
+    "quote": "next: send the revised quote next Friday.",
+    "text": "send the revised quote"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00691",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00691"
+}

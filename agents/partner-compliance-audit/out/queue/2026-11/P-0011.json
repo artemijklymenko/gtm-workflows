@@ -1,0 +1,35 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "afe3d5b71f96569b8b5d88b2ca7e1fb4f9efc272c4f01e19e04a15387a8a5e60",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Partner P-001 is a Nethbrook Certified Partner.",
+    "Contact form: name, work email, message."
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "afe3d5b71f96569b8b5d88b2ca7e1fb4f9efc272c4f01e19e04a15387a8a5e60",
+  "id": "P-0011",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-d8a54dc736",
+      "F-c652100d26"
+    ],
+    "month": "2026-11",
+    "partner": "P-001",
+    "text": "# Content review notice: P-001\n\nReview month: 2026-11\nPartner: Partner P-001, workforce analytics boutique, Netherlands\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-11 found 2 items on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Certified wording only when certified (rule C03, severity high)\n\nPage: certification\nWording found: \"Partner P-001 is a Nethbrook Certified Partner.\"\n\nRule: The words certified partner may be used only while the partner is certified and the certification is in date on the register.\n\nWhy the rule exists: A false badge misleads customers about who is trained to deliver the product.\n\nRequested change: Remove the wording until the certification is renewed, or renew the certification.\n\n## 2. Data protection statement on contact forms (rule C05, severity medium)\n\nPage: contact\nWording found: \"Contact form: name, work email, message.\"\n\nRule: Every page with a contact form must carry the required data protection statement in the page language.\n\nWhy the rule exists: A form collects personal data and the person filling it in must be told who handles it.\n\nRequested change: Add the required statement next to the form.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "2 confirmed finding(s) for P-001",
+  "result": {
+    "file": "P-001.md",
+    "sent_to": "partner:P-001"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-001"
+}

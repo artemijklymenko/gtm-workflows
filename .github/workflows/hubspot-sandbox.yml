@@ -1,0 +1,55 @@
+name: hubspot-sandbox
+
+# This workflow can write to a HubSpot developer test account when the
+# HUBSPOT_TOKEN secret is present. It starts only from the hubspot-sandbox
+# branch (a push that touches workflows/quote-approval-routing/hubspot/, or a manual run).
+# A push to integration or main never starts it, and the job guard below also
+# refuses any other ref.
+
+# Runs the HubSpot build steps listed in workflows/quote-approval-routing/hubspot/run_request.yaml.
+# Talks to the developer test account only. Two repository secrets are needed:
+# HUBSPOT_TOKEN and HUBSPOT_PORTAL_ID. The scripts abort unless the account ID
+# equals HUBSPOT_PORTAL_ID and the account type is DEVELOPER_TEST.
+
+on:
+  push:
+    branches: [hubspot-sandbox]
+    paths:
+      - "workflows/quote-approval-routing/hubspot/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hubspot-sandbox
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: github.ref == 'refs/heads/hubspot-sandbox'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        run: pip install -r workflows/quote-approval-routing/requirements.txt
+      - name: Run the requested HubSpot steps
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+          HUBSPOT_PORTAL_ID: ${{ secrets.HUBSPOT_PORTAL_ID }}
+        run: python workflows/quote-approval-routing/hubspot/run.py
+      - name: Commit result files back to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          for dir in discovery results state; do
+            if [ -d "workflows/quote-approval-routing/hubspot/$dir" ]; then git add "workflows/quote-approval-routing/hubspot/$dir"; fi
+          done
+          if git diff --cached --quiet; then echo "No result files to commit"; exit 0; fi
+          git commit -m "HubSpot run results [skip ci]"
+          git pull --rebase origin hubspot-sandbox
+          git push origin HEAD:hubspot-sandbox

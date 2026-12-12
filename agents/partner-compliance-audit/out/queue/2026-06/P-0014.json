@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "9300c63a083e01205edcc901ebb9428bf424e16624e588283401b9ae91ea6c64",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "El nivel Platform Premium es adecuado para equipos de planificaci\u00f3n grandes."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "9300c63a083e01205edcc901ebb9428bf424e16624e588283401b9ae91ea6c64",
+  "id": "P-0014",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-8243d0e5fa",
+    "page": "pricing",
+    "partner": "P-028",
+    "rule": "C04",
+    "severity": "low"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C04 found on P-028 pricing",
+  "result": {
+    "finding": "F-8243d0e5fa",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-8243d0e5fa"
+}

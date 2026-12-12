@@ -1,0 +1,109 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    name: discover builds
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "pyyaml>=6.0"
+      - name: Read every build.yaml
+        id: matrix
+        run: echo "matrix=$(python tools/ci_matrix.py)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ${{ matrix.name }}
+    needs: discover
+    if: ${{ needs.discover.outputs.matrix != '{"include":[]}' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeout_minutes }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ${{ matrix.path }}/requirements.txt
+      - name: Install
+        run: ${{ matrix.install }}
+      - name: Test
+        working-directory: ${{ matrix.workdir }}
+        run: ${{ matrix.test }}
+      - name: Run
+        working-directory: ${{ matrix.workdir }}
+        run: ${{ matrix.run }}
+      - name: Extra steps
+        if: ${{ matrix.extra_steps != '' }}
+        working-directory: ${{ matrix.workdir }}
+        run: ${{ matrix.extra_steps }}
+      - name: Generated text reports are unchanged (PNG bytes differ between matplotlib builds, so charts are not compared)
+        if: ${{ !matrix.skip_diff_check }}
+        run: git diff --exit-code -- . ':(exclude)*.png'
+
+  data:
+    name: shared data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: data/requirements.txt
+      - run: pip install -r data/requirements.txt
+      - run: python -m pytest data/tests -q
+
+  tools:
+    name: tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "pyyaml>=6.0" "pytest>=8.0"
+      - run: python -m pytest tools -q
+
+  repo-checks:
+    name: repo checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "pyyaml>=6.0"
+      - name: Links, wording, secrets, layout and file hygiene
+        run: python tools/check_repo.py
+      - name: The catalogue and the front page table match the build.yaml files
+        run: python tools/catalogue.py --check
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.6"
+      - run: ruff check .

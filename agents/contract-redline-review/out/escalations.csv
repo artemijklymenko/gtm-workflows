@@ -1,0 +1,107 @@
+approver,deal_id,deal_value_eur,deal_owner,customer_country,change_id,clause_heading,outcome,position_id,why
+Finance,D00612,309960,Lucia Ferrer,France,D00612-C02,Termination,needs_approval,tfc_added,Changed text matches the position: A right for the customer to end the agreement for convenience.
+Finance,D00239,143739,Lucia Ferrer,France,D00239-C01,Fees and Payment,needs_approval,late_interest_removed,Changed text matches the position: Interest on late payment removed or waived.
+Finance,D00538,75696,Niamh Gallagher,Spain,D00538-C04,Insurance,needs_approval,insurance_5m,"Changed text matches the position: Cover of EUR 5 million for a deal of at least 100,000 EUR."
+Finance,D00235,54043,Pieter van Dalen,France,D00235-C01,Fees and Payment,needs_approval,pay_net_60,Changed text matches the position: Payment within 46 to 60 days.
+Finance,D00737,45737,Sofie Dahl,Italy,D00737-C01,Fees and Payment,needs_approval,late_interest_removed,Removed text matches the position: Interest on late payment removed or waived.
+Finance,D00737,45737,Sofie Dahl,Italy,D00737-C03,Service Levels,needs_approval,uptime_99_9,Changed text matches the position: Availability above 99.7 and up to 99.9 percent.
+Finance,D00131,36780,Hugo Lambert,Netherlands,D00131-C02,Service Levels,needs_approval,credit_25,Changed text matches the position: Credit above 15 and up to 25 percent.
+Finance,D00799,27888,Alina Rusu,Germany,D00799-C01,Fees and Payment,needs_approval,pay_net_60,Changed text matches the position: Payment within 46 to 60 days.
+Finance,D00566,27360,Alina Rusu,France,D00566-C02,Service Levels,needs_approval,credit_25,Changed text matches the position: Credit above 15 and up to 25 percent.
+Finance,D00741,23069,Hugo Lambert,Germany,D00741-C01,Term and Renewal,needs_approval,auto_renewal_removed,Removed text matches the position: Automatic renewal removed or made subject to the customer's agreement.
+Finance,D00622,22810,Hugo Lambert,United Kingdom,D00622-C01,Term and Renewal,needs_approval,auto_renewal_removed,Changed text matches the position: Automatic renewal removed or made subject to the customer's agreement.
+Finance,D00345,19339,Hugo Lambert,Spain,D00345-C02,Service Levels,needs_approval,uptime_99_9,Changed text matches the position: Availability above 99.7 and up to 99.9 percent.
+Finance,D00345,19339,Hugo Lambert,Spain,D00345-C04,Insurance,needs_approval,insurance_10m,Changed text matches the position: Cover above EUR 5 million and up to EUR 10 million.
+Finance,D00814,18636,Hugo Lambert,Germany,D00814-C01,Fees and Payment,needs_approval,late_interest_removed,Removed text matches the position: Interest on late payment removed or waived.
+Finance,D00103,12240,Lucia Ferrer,France,D00103-C02,Term and Renewal,needs_approval,auto_renewal_removed,Removed text matches the position: Automatic renewal removed or made subject to the customer's agreement.
+Finance,D00661,11240,Niamh Gallagher,Sweden,D00661-C01,Fees and Payment,needs_approval,late_interest_removed,Changed text matches the position: Interest on late payment removed or waived.
+Finance,D00222,9955,Pieter van Dalen,France,D00222-C03,Insurance,needs_approval,insurance_5m,"Changed text matches the position: Cover of EUR 5 million for a deal of at least 100,000 EUR."
+Finance,D00788,4637,Jonas Weiler,Denmark,D00788-C01,Fees and Payment,needs_approval,pay_net_45,"Changed text matches the position: Payment within 45 days for a deal of at least 20,000 EUR."
+Finance,D00788,4637,Jonas Weiler,Denmark,D00788-C02,Term and Renewal,needs_approval,price_notice_120,Changed text matches the position: Notice of a fee increase 91 to 120 days before renewal.
+Finance,D00890,1102,Mateusz Krol,Belgium,D00890-C01,Fees and Payment,needs_approval,pay_net_60,Changed text matches the position: Payment within 46 to 60 days.
+Finance,D00848,1058,Alina Rusu,Germany,D00848-C01,Fees and Payment,needs_approval,pay_net_60,Changed text matches the position: Payment within 46 to 60 days.
+Finance,D00848,1058,Alina Rusu,Germany,D00848-C02,Term and Renewal,needs_approval,auto_renewal_removed,Changed text matches the position: Automatic renewal removed or made subject to the customer's agreement.
+Legal,D00612,309960,Lucia Ferrer,France,D00612-C01,Fees and Payment,never_accepted,pay_over_60,Changed text matches the position: Payment terms beyond 60 days.
+Legal,D00612,309960,Lucia Ferrer,France,D00612-C03,Service Levels,needs_approval,sla_sole_remedy_removed,Removed text matches the position: Service credits no longer the only remedy.
+Legal,D00068,292740,Pieter van Dalen,Poland,D00068-C03,Source Code Escrow (new clause),needs_approval,,A clause that is not in the standard agreement.
+Legal,D00587,272748,Sofie Dahl,Netherlands,D00587-C01,Indemnities,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00168,262800,Lucia Ferrer,Ireland,D00168-C01,Fees and Payment,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00046,183984,Lucia Ferrer,Poland,D00046-C02,Governing Law and Jurisdiction,needs_approval,law_other,Changed text matches the position: Any other governing law or courts.
+Legal,D00046,183984,Lucia Ferrer,Poland,D00046-C03,Governing Law and Jurisdiction,needs_approval,law_other,Changed text matches the position: Any other governing law or courts.
+Legal,D00046,183984,Lucia Ferrer,Poland,D00046-C04,Audit Rights,never_accepted,audit_notice_under_10,"Changed text matches the position: Audit notice of under 10 days, or an audit at any time."
+Legal,D00239,143739,Lucia Ferrer,France,D00239-C02,Confidentiality,needs_approval,conf_perpetual,"Changed text matches the position: Confidentiality with no end date, or longer than 5 years."
+Legal,D00666,103594,Lucia Ferrer,Ireland,D00666-C01,Fees and Payment,never_accepted,pay_over_60,Changed text matches the position: Payment terms beyond 60 days.
+Legal,D00666,103594,Lucia Ferrer,Ireland,D00666-C02,Indemnities,needs_approval,indemnity_cap_removed,Removed text matches the position: An indemnity that sits outside the liability cap.
+Legal,D00666,103594,Lucia Ferrer,Ireland,D00666-C03,Audit Rights,never_accepted,audit_notice_under_10,"Changed text matches the position: Audit notice of under 10 days, or an audit at any time."
+Legal,D00772,76320,Alina Rusu,Spain,D00772-C02,Changes to the Service,needs_approval,changes_consent,Changed text matches the position: The customer's consent for any change to the Services.
+Legal,D00772,76320,Alina Rusu,Spain,D00772-C03,Review Notes (new clause),needs_approval,,A clause that is not in the standard agreement.
+Legal,D00538,75696,Niamh Gallagher,Spain,D00538-C01,Limitation of Liability,never_accepted,cap_over_2x,Changed text matches the position: Cap above 2 times the annual Fees.
+Legal,D00538,75696,Niamh Gallagher,Spain,D00538-C02,Limitation of Liability,needs_approval,,The change could not be matched to a playbook position.
+Legal,D00718,70258,Mateusz Krol,Germany,D00718-C01,Data Protection,never_accepted,breach_under_24h,Changed text matches the position: Breach notice in under 24 hours.
+Legal,D00718,70258,Mateusz Krol,Germany,D00718-C02,Insurance,needs_approval,,"The whole clause ""Insurance"" is missing from the returned contract, with no comment."
+Legal,D00369,63706,Lucia Ferrer,United Kingdom,D00369-C02,Governing Law and Jurisdiction,needs_approval,law_customer_eu,"Changed text matches the position: The law and courts of the customer's own country, where that country is listed in eu_governing_law."
+Legal,D00369,63706,Lucia Ferrer,United Kingdom,D00369-C03,Governing Law and Jurisdiction,needs_approval,law_customer_eu,"Changed text matches the position: The law and courts of the customer's own country, where that country is listed in eu_governing_law."
+Legal,D00235,54043,Pieter van Dalen,France,D00235-C02,Limitation of Liability,cannot_tell,,"The number reads as cap of one times the annual fees, but the sentence changed in other ways too. Sent to Legal."
+Legal,D00235,54043,Pieter van Dalen,France,D00235-C03,Publicity,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00328,48017,Lucia Ferrer,Portugal,D00328-C01,Fees and Payment,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00328,48017,Lucia Ferrer,Portugal,D00328-C02,Limitation of Liability,needs_approval,cap_2x,Changed text matches the position: Cap above 1.5 and up to 2 times the annual Fees.
+Legal,D00328,48017,Lucia Ferrer,Portugal,D00328-C03,Data Protection,cannot_tell,,"The number reads as breach notice within 48 hours, but the sentence changed in other ways too. Sent to Legal."
+Legal,D00737,45737,Sofie Dahl,Italy,D00737-C02,Limitation of Liability,needs_approval,cap_1_5x,"Changed text matches the position: Cap of up to one and a half times the annual Fees for a deal of at least 60,000 EUR."
+Legal,D00131,36780,Hugo Lambert,Netherlands,D00131-C03,Changes to the Service,needs_approval,changes_consent,Changed text matches the position: The customer's consent for any change to the Services.
+Legal,D00774,36263,Niamh Gallagher,Ireland,D00774-C01,Fees and Payment,never_accepted,pay_over_60,Changed text matches the position: Payment terms beyond 60 days.
+Legal,D00774,36263,Niamh Gallagher,Ireland,D00774-C02,Fees and Payment,needs_approval,,The change could not be matched to a playbook position.
+Legal,D00774,36263,Niamh Gallagher,Ireland,D00774-C03,Termination,never_accepted,tfc_with_refund,Changed text matches the position: Termination for convenience with a refund of prepaid fees.
+Legal,D00774,36263,Niamh Gallagher,Ireland,D00774-C04,Limitation of Liability,needs_approval,cap_carve_out,"Added text matches the position: Amounts or claims excluded from the cap, or counted outside it."
+Legal,D00633,32232,Alina Rusu,Spain,D00633-C02,Limitation of Liability,never_accepted,cap_unlimited,"Changed text matches the position: No cap, or a cap removed."
+Legal,D00799,27888,Alina Rusu,Germany,D00799-C02,Term and Renewal,never_accepted,price_notice_over_120,Changed text matches the position: Notice of a fee increase more than 120 days before renewal.
+Legal,D00566,27360,Alina Rusu,France,D00566-C01,Limitation of Liability,cannot_tell,,"The number reads as cap of one times the annual fees, but the sentence changed in other ways too. Sent to Legal."
+Legal,D00566,27360,Alina Rusu,France,D00566-C03,Intellectual Property,needs_approval,ip_custom_work,Added text matches the position: The customer owns work built specially for it.
+Legal,D00741,23069,Hugo Lambert,Germany,D00741-C03,Service Levels,never_accepted,uptime_over_99_9,Changed text matches the position: Availability above 99.9 percent.
+Legal,D00741,23069,Hugo Lambert,Germany,D00741-C04,Exclusivity (new clause),never_accepted,new_exclusivity,Added text matches the position: Exclusivity or non-compete on the Supplier.
+Legal,D00622,22810,Hugo Lambert,United Kingdom,D00622-C02,Intellectual Property,never_accepted,ip_assignment,Added text matches the position: Ownership of the Services or their improvements passes to the customer.
+Legal,D00345,19339,Hugo Lambert,Spain,D00345-C01,Fees and Payment,never_accepted,pay_over_60,Changed text matches the position: Payment terms beyond 60 days.
+Legal,D00345,19339,Hugo Lambert,Spain,D00345-C03,Publicity,needs_approval,,"The whole clause ""Publicity"" is missing from the returned contract, with no comment."
+Legal,D00814,18636,Hugo Lambert,Germany,D00814-C02,Indemnities,needs_approval,indemnity_scope_broad,Added text matches the position: An indemnity widened beyond third party IP claims.
+Legal,D00814,18636,Hugo Lambert,Germany,D00814-C04,Subcontractors,needs_approval,sub_prior_consent,Changed text matches the position: The customer's prior consent for any subcontractor.
+Legal,D00802,16850,Hugo Lambert,Sweden,D00802-C01,Limitation of Liability,never_accepted,cap_over_2x,Changed text matches the position: Cap above 2 times the annual Fees.
+Legal,D00802,16850,Hugo Lambert,Sweden,D00802-C02,Service Levels,never_accepted,uptime_over_99_9,Changed text matches the position: Availability above 99.9 percent.
+Legal,D00802,16850,Hugo Lambert,Sweden,D00802-C03,Notices,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00802,16850,Hugo Lambert,Sweden,D00802-C04,Most Favoured Pricing (new clause),never_accepted,new_mfc,Added text matches the position: A most-favoured-customer or price-matching clause.
+Legal,D00397,16205,Alina Rusu,Netherlands,D00397-C02,Intellectual Property,needs_approval,ip_custom_work,Added text matches the position: The customer owns work built specially for it.
+Legal,D00397,16205,Alina Rusu,Netherlands,D00397-C05,Changes to the Service,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00733,13657,Pieter van Dalen,Germany,D00733-C01,Indemnities,needs_approval,indemnity_cap_removed,Removed text matches the position: An indemnity that sits outside the liability cap.
+Legal,D00733,13657,Pieter van Dalen,Germany,D00733-C02,Governing Law and Jurisdiction,needs_approval,law_customer_eu,"Changed text matches the position: The law and courts of the customer's own country, where that country is listed in eu_governing_law."
+Legal,D00733,13657,Pieter van Dalen,Germany,D00733-C03,Governing Law and Jurisdiction,needs_approval,law_customer_eu,"Changed text matches the position: The law and courts of the customer's own country, where that country is listed in eu_governing_law."
+Legal,D00103,12240,Lucia Ferrer,France,D00103-C01,Fees and Payment,never_accepted,pay_over_60,Changed text matches the position: Payment terms beyond 60 days.
+Legal,D00103,12240,Lucia Ferrer,France,D00103-C03,Limitation of Liability,needs_approval,cap_2x,Changed text matches the position: Cap above 1.5 and up to 2 times the annual Fees.
+Legal,D00103,12240,Lucia Ferrer,France,D00103-C04,Audit Rights,needs_approval,,"The whole clause ""Audit Rights"" is missing from the returned contract, with no comment."
+Legal,D00761,11750,Sofie Dahl,Spain,D00761-C01,Term and Renewal,never_accepted,price_notice_over_120,Changed text matches the position: Notice of a fee increase more than 120 days before renewal.
+Legal,D00761,11750,Sofie Dahl,Spain,D00761-C02,Limitation of Liability,needs_approval,cap_carve_out,"Added text matches the position: Amounts or claims excluded from the cap, or counted outside it."
+Legal,D00761,11750,Sofie Dahl,Spain,D00761-C04,Assignment,needs_approval,assign_restricted,Changed text matches the position: The Supplier may not assign to an affiliate or a successor without consent.
+Legal,D00661,11240,Niamh Gallagher,Sweden,D00661-C02,Indemnities,needs_approval,indemnity_cap_removed,Changed text matches the position: An indemnity that sits outside the liability cap.
+Legal,D00661,11240,Niamh Gallagher,Sweden,D00661-C04,Service Levels,never_accepted,credit_over_25,Changed text matches the position: Credit above 25 percent.
+Legal,D00222,9955,Pieter van Dalen,France,D00222-C01,Governing Law and Jurisdiction,needs_approval,law_other,Changed text matches the position: Any other governing law or courts.
+Legal,D00222,9955,Pieter van Dalen,France,D00222-C02,Governing Law and Jurisdiction,needs_approval,law_other,Changed text matches the position: Any other governing law or courts.
+Legal,D00222,9955,Pieter van Dalen,France,D00222-C05,Notices,needs_approval,,The change could not be matched to a playbook position.
+Legal,D00581,7547,Mateusz Krol,Italy,D00581-C01,Limitation of Liability,needs_approval,cap_carve_out,"Added text matches the position: Amounts or claims excluded from the cap, or counted outside it."
+Legal,D00581,7547,Mateusz Krol,Italy,D00581-C02,Service Levels,never_accepted,credit_over_25,Changed text matches the position: Credit above 25 percent.
+Legal,D00866,5700,Lucia Ferrer,France,D00866-C01,Limitation of Liability,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00866,5700,Lucia Ferrer,France,D00866-C03,Confidentiality,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00866,5700,Lucia Ferrer,France,D00866-C04,Audit Rights,never_accepted,audit_notice_under_10,"Changed text matches the position: Audit notice of under 10 days, or an audit at any time."
+Legal,D00788,4637,Jonas Weiler,Denmark,D00788-C03,Limitation of Liability,needs_approval,cap_2x,Changed text matches the position: Cap above 1.5 and up to 2 times the annual Fees.
+Legal,D00788,4637,Jonas Weiler,Denmark,D00788-C04,Changes to the Service,needs_approval,,"The whole clause ""Changes to the Service"" is missing from the returned contract, with no comment."
+Legal,D00836,2592,Hugo Lambert,France,D00836-C02,Limitation of Liability,cannot_tell,,"The number reads as cap of one times the annual fees, but the sentence changed in other ways too. Sent to Legal."
+Legal,D00836,2592,Hugo Lambert,France,D00836-C03,Indemnities,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00836,2592,Hugo Lambert,France,D00836-C05,Audit Rights,never_accepted,audit_notice_under_10,"Changed text matches the position: Audit notice of under 10 days, or an audit at any time."
+Legal,D00890,1102,Mateusz Krol,Belgium,D00890-C02,Limitation of Liability,needs_approval,cap_1_5x,"Changed text matches the position: Cap of up to one and a half times the annual Fees for a deal of at least 60,000 EUR."
+Legal,D00890,1102,Mateusz Krol,Belgium,D00890-C03,Intellectual Property,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00890,1102,Mateusz Krol,Belgium,D00890-C04,Assignment,needs_approval,assign_restricted,Changed text matches the position: The Supplier may not assign to an affiliate or a successor without consent.
+Legal,D00848,1058,Alina Rusu,Germany,D00848-C03,Limitation of Liability,cannot_tell,,The change could not be matched to a playbook position.
+Legal,D00848,1058,Alina Rusu,Germany,D00848-C04,Insurance,never_accepted,insurance_over_10m,Changed text matches the position: Cover above EUR 10 million.
+Security,D00587,272748,Sofie Dahl,Netherlands,D00587-C02,Security,needs_approval,sec_customer_pentest,Added text matches the position: The customer runs its own penetration tests.
+Security,D00131,36780,Hugo Lambert,Netherlands,D00131-C01,Data Protection,needs_approval,breach_24h,Changed text matches the position: Breach notice within 24 to 47 hours.
+Security,D00799,27888,Alina Rusu,Germany,D00799-C03,Data Protection,needs_approval,residency_country,Changed text matches the position: Storage restricted to one named country or region other than the EEA or the EU.
+Security,D00814,18636,Hugo Lambert,Germany,D00814-C03,Security,needs_approval,sec_cert_removed,Removed text matches the position: The certification duty is weakened or removed.
+Security,D00733,13657,Pieter van Dalen,Germany,D00733-C04,Audit Rights,needs_approval,audit_onsite,Added text matches the position: On-site audits or more than one audit a year.
+Security,D00222,9955,Pieter van Dalen,France,D00222-C04,Security,needs_approval,sec_cert_removed,Removed text matches the position: The certification duty is weakened or removed.
+Security,D00581,7547,Mateusz Krol,Italy,D00581-C04,Audit Rights,needs_approval,audit_notice_10,Changed text matches the position: Audit notice of 10 to 19 days.

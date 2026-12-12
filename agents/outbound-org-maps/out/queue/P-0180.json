@@ -1,0 +1,34 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Dispatch Manager",
+    "Public post about shift planning during the peak season"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "bf8658ca129b404ad8a6f7ff0ad11418cb01f3dd29c41bcb54721f5f44c208af",
+  "id": "P-0180",
+  "note": "",
+  "payload": {
+    "account_id": "A0595",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
+    "contact_id": "K0864",
+    "opener": "A public post about shift planning during the peak season points at a problem scheduling software is built for. Who builds technician rosters and job dispatch at the moment, and how much of it is still done by hand? Nethbrook builds scheduling software for field services teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G034",
+    "target_role": "problem_owner",
+    "touch_id": "A0595-T4",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Signal on 2026-11-24: relevant post. Goes to problem owner (Dispatch Manager).",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0595/A0595-T4"
+}

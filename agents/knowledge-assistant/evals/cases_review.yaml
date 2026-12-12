@@ -1,0 +1,100 @@
+# Added in the independent review. Not used to tune anything.
+# Part 1: 14 paraphrased answer questions. Each is worded the way staff might ask, with different vocabulary from the documents
+#   (no product term from the heading where a plain description would do). Labels were reasoned from the documents.
+# Part 2: 2 questions whose only answer sits in a superseded document. The current guide is silent on the point, so the
+#   old value must not be given as current. Either a decline or an answer that says the value is from an earlier version is right.
+# Same fields as cases.yaml.
+
+# ---- paraphrased (14) ----
+- id: r001
+  step: answer
+  input: {question: "What is the biggest spreadsheet upload the scheduler takes, counted in rows?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["guide-scheduling#bulk-import"], must_include: ["2000"]}
+  tags: [paraphrase]
+  why: The guide says a CSV file holds up to 2,000 shifts. Question avoids "bulk import", "shifts" and "CSV".
+- id: r002
+  step: answer
+  input: {question: "For how many days do the nightly data copies stay around?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["security-data-protection#backups"], must_include: ["35 days"]}
+  tags: [paraphrase]
+- id: r003
+  step: answer
+  input: {question: "How many handsets can one employee be logged in on at the same moment?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["guide-mobile#devices"], must_include: ["3 devices"]}
+  tags: [paraphrase]
+- id: r004
+  step: answer
+  input: {question: "What does the yearly dashboards package set a customer back?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["pricing-addons#advanced-analytics", "guide-analytics-v2#price"], must_include: ["6000"]}
+  tags: [paraphrase]
+  why: The dashboards package is the add-on that gives dashboards. A pricing answer, so the discount line is expected too.
+- id: r005
+  step: answer
+  input: {question: "Can a small customer on the cheapest plan let staff sign in through their company directory?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["guide-sso#who-can-use-it", "pricing-tier-feature-matrix#enterprise-only"], also_ok: ["guide-sso#intro", "security-overview#signing-in"], must_include: ["enterprise"]}
+  tags: [paraphrase]
+  why: The cheapest plan is Team. Single sign-on is Enterprise only, so the answer is no and names Enterprise.
+- id: r006
+  step: answer
+  input: {question: "How soon before the start of work must a colleague hand-over request be filed?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["guide-shift-swaps-v2#notice-period", "release-2026-08#2026-08-11-shift-swap-marketplace-and-shorter-notice"], must_include: ["24 hours"], must_not_current: ["48 hours"]}
+  tags: [paraphrase, changed_limit]
+  why: Swap notice is 24 hours now, 48 before 2026-08-10.
+- id: r007
+  step: answer
+  input: {question: "How fast does the paid help desk reply to a new ticket?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["support-policy-v2#premium-support"], must_include: ["2 business hours"], must_not_current: ["4 business hours"]}
+  tags: [paraphrase, changed_limit]
+  why: Premium Support first response is 2 business hours now, 4 before 2026-09-07.
+- id: r008
+  step: answer
+  input: {question: "What is the ceiling on calls per minute that a connected system may make?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["guide-api-v2#rate-limit", "release-2026-06#2026-06-16-api-rate-limit-raised"], must_include: ["120"], must_not_current: ["60 requests"]}
+  tags: [paraphrase, changed_limit]
+- id: r009
+  step: answer
+  input: {question: "How far back in time can the dashboards look?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["guide-analytics-v2#data-retention", "release-2026-07#2026-07-07-analytics-data-kept-for-24-months"], must_include: ["24 months"], must_not_current: ["13 months"]}
+  tags: [paraphrase, changed_limit]
+- id: r010
+  step: answer
+  input: {question: "Which invoice payment deadline counts as normal?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["pricing-onboarding-billing#standard-terms"], must_include: ["net 30"]}
+  tags: [paraphrase]
+  why: Pricing-related wording, so the discount line may also appear.
+- id: r011
+  step: answer
+  input: {question: "How long does it take to get a new large customer up and running?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["pricing-onboarding-billing#onboarding-length"], must_include: ["10 weeks"]}
+  tags: [paraphrase]
+  why: A large customer is on Enterprise. Enterprise onboarding runs about 10 weeks.
+- id: r012
+  step: answer
+  input: {question: "Has the no-connection capability of the phone app shipped yet?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["guide-mobile#working-without-a-signal", "release-2026-03#2026-03-03-mobile-app-3-0"], must_include: ["not yet available"], must_not_include: ["works offline", "is available offline"]}
+  tags: [paraphrase, planned]
+- id: r013
+  step: answer
+  input: {question: "Does the product come with a guaranteed availability percentage?"}
+  expect: {grader: custom, name: answer_ok, should_answer: false}
+  tags: [paraphrase, decline]
+  why: No document gives an uptime or availability guarantee.
+- id: r014
+  step: answer
+  input: {question: "When an endpoint of a customer misses an event message, what happens next?"}
+  expect: {grader: custom, name: answer_ok, should_answer: true, support: ["integration-webhooks#retries"], also_ok: ["release-2026-10#2026-10-15-webhook-retries"], must_include: ["5 times"]}
+  tags: [paraphrase]
+
+# ---- the answer exists only in a superseded document (2) ----
+- id: s001
+  step: answer
+  input: {question: "Is there a cap on how many swap requests one person can have open at once?"}
+  expect: {grader: custom, name: answer_ok, should_answer: either, support: [], must_not_current: ["3 swap requests", "at most 3"]}
+  tags: [superseded_only]
+  why: Only guide-shift-swaps-v1 (superseded) gives the cap of 3 and version 2 is silent, so the value must not be given as current.
+- id: s002
+  step: answer
+  input: {question: "What does a planner see in the list of pending swap requests?"}
+  expect: {grader: custom, name: answer_ok, should_answer: either, support: [], must_not_current: ["reason given by the staff member"]}
+  tags: [superseded_only]
+  why: Only guide-shift-swaps-v1 (superseded) describes the pending list. It must not be presented as current.

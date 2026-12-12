@@ -1,0 +1,21 @@
+rep_id,name,role,manager_id,start_date,segments_covered,annual_quota_eur
+R01,Ingrid Solheim,VP Sales,,2022-03-01,,
+R02,Tomas Brandt,Sales Manager,R01,2022-09-05,,
+R03,Elena Marchetti,Sales Manager,R01,2023-02-06,,
+R04,Jonas Weiler,Account Executive,R02,2023-04-03,LOG_MM;LOG_ENT,700000
+R05,Lucia Ferrer,Account Executive,R02,2023-09-04,LOG_ENT;FS_MM;RET_MM,650000
+R06,Mateusz Krol,Account Executive,R02,2024-01-08,FS_SMB;FS_MM,200000
+R07,Sofie Dahl,Account Executive,R02,2024-05-06,RET_MM;HC_MM;FS_SMB,800000
+R08,Niamh Gallagher,Account Executive,R03,2023-06-05,LOG_MM;FS_MM,500000
+R09,Pieter van Dalen,Account Executive,R03,2023-11-06,LOG_ENT;RET_MM,900000
+R10,Alina Rusu,Account Executive,R03,2024-03-04,FS_SMB;HC_MM;FS_MM,250000
+R11,Hugo Lambert,Account Executive,R03,2025-02-03,RET_MM;LOG_MM;HC_MM,400000
+R12,Ola Berg,SDR,R01,2024-09-02,,
+R13,Daria Kovalenko,SDR,R01,2024-10-07,,
+R14,Felix Hoffer,SDR,R01,2025-03-03,,
+R15,Chiara Bellini,SDR,R01,2025-06-02,,
+R16,Anders Holm,Head of Finance,,2022-05-02,,
+R17,Mina Okafor,RevOps Lead,R01,2023-03-06,,
+R18,Rafael Costa,Customer Success Manager,R01,2023-05-02,,
+R19,Greta Lindholm,Customer Success Manager,R01,2024-02-05,,
+R20,Yusuf Demir,Customer Success Manager,R01,2024-08-05,,

@@ -1,0 +1,9 @@
+product_id,name,kind,unit,list_price,tier,currency
+SEAT_TEAM,Platform Team,recurring,seat_month,14.0,Team,EUR
+SEAT_BUSINESS,Platform Business,recurring,seat_month,24.0,Business,EUR
+SEAT_ENTERPRISE,Platform Enterprise,recurring,seat_month,38.0,Enterprise,EUR
+ADDON_ANALYTICS,Advanced Analytics,recurring,year,6000.0,,EUR
+ADDON_API,API Access,recurring,year,4800.0,,EUR
+ADDON_SUPPORT,Premium Support,recurring,seat_month,3.0,,EUR
+ONB_STANDARD,Onboarding Package Standard,one_time,once,4500.0,,EUR
+ONB_ENTERPRISE,Onboarding Package Enterprise,one_time,once,15000.0,,EUR

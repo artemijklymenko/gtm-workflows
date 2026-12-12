@@ -1,0 +1,77 @@
+{
+ "dup_tracking": [
+  "SO-10506",
+  "SO-10576"
+ ],
+ "dup_update_orders": [
+  "SO-10082",
+  "SO-10379",
+  "SO-10018",
+  "SO-10118",
+  "SO-10114",
+  "SO-10344",
+  "SO-10121",
+  "SO-10134"
+ ],
+ "file_truncated_days": [
+  "2026-10-20"
+ ],
+ "ghost_jobs": [
+  {
+   "key": "SO-99001:1:r0",
+   "qty": 3,
+   "ship_at": "2026-10-30T10:00:00"
+  }
+ ],
+ "lost_response_days": [
+  "2026-10-11",
+  "2026-10-17",
+  "2026-10-18"
+ ],
+ "overship": [
+  "SO-10144",
+  "SO-10044"
+ ],
+ "partial": {
+  "SO-10245": {
+   "complete": true,
+   "first_share": 0.6
+  },
+  "SO-10451": {
+   "complete": false,
+   "first_share": 0.6
+  },
+  "SO-10474": {
+   "complete": true,
+   "first_share": 0.6
+  },
+  "SO-10481": {
+   "complete": true,
+   "first_share": 0.6
+  },
+  "SO-10493": {
+   "complete": false,
+   "first_share": 0.6
+  },
+  "SO-10523": {
+   "complete": true,
+   "first_share": 0.6
+  }
+ },
+ "unreachable": [
+  [
+   "2026-10-08T13:00:00",
+   "2026-10-09T06:00:00"
+  ],
+  [
+   "2026-11-12T10:00:00",
+   "2026-11-14T12:00:00"
+  ]
+ ],
+ "unreadable_photo_refs": [
+  "ph/0125/0110.jpg",
+  "ph/0105/0101.jpg",
+  "ph/0069/0101.jpg",
+  "ph/0155/0103.jpg"
+ ]
+}

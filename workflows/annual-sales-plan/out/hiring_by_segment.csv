@@ -1,0 +1,7 @@
+segment,target_eur,capacity_before_hires_eur,gap_eur,hires_the_gap_calls_for,hires_planned,territory_supports_hires,capacity_after_hires_eur,shortfall_after_hires_eur,note
+LOG_MM,978196,673986,304210,1,1,1,958311,19885,
+LOG_ENT,2877048,1955242,921806,1,1,12,2780069,96979,
+FS_SMB,230164,164540,65624,0,0,0,164540,65624,"no hire: one hire would add EUR 79327 in the year, under the floor of EUR 100000. The gap stays with existing AEs as stretch."
+FS_MM,978196,652254,325942,2,0,0,652254,325942,territory limit: the gap needs 2 hire(s) but the segment's account potential supports 0.
+RET_MM,632951,380365,252586,2,0,0,380365,252586,territory limit: the gap needs 2 hire(s) but the segment's account potential supports 0.
+HC_MM,57541,24797,32744,0,0,0,24797,32744,"no hire: one hire would add EUR 13947 in the year, under the floor of EUR 100000. The gap stays with existing AEs as stretch."

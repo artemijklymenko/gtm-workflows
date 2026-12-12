@@ -1,0 +1,39 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "fafd9b66f13cd71968456a117015b743a780229640b86ebf5d95430d881e84ed",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "La consultora garantiza una reducci\u00f3n del 30% en los costes de planificaci\u00f3n durante el primer a\u00f1o.",
+    "Partner P-028 es Nethbrook Partner Certificado.",
+    "Nethbrook Pro incluye planificaci\u00f3n avanzada para cada equipo.",
+    "El nivel Platform Premium es adecuado para equipos de planificaci\u00f3n grandes."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "fafd9b66f13cd71968456a117015b743a780229640b86ebf5d95430d881e84ed",
+  "id": "P-0037",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-d910377b4c",
+      "F-ddec1ec101",
+      "F-c316d3dbd0",
+      "F-8243d0e5fa"
+    ],
+    "month": "2026-06",
+    "partner": "P-028",
+    "text": "# Content review notice: P-028\n\nReview month: 2026-06\nPartner: Partner P-028, managed services provider, Spain\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 4 items on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: home\nWording found: \"La consultora garantiza una reducci\u00f3n del 30% en los costes de planificaci\u00f3n durante el primer a\u00f1o.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\n## 2. Certified wording only when certified (rule C03, severity high)\n\nPage: home\nWording found: \"Partner P-028 es Nethbrook Partner Certificado.\"\n\nRule: The words certified partner may be used only while the partner is certified and the certification is in date on the register.\n\nWhy the rule exists: A false badge misleads customers about who is trained to deliver the product.\n\nRequested change: Remove the wording until the certification is renewed, or renew the certification.\n\n## 3. Correct product and tier names (rule C04, severity low)\n\nPage: certification\nWording found: \"Nethbrook Pro incluye planificaci\u00f3n avanzada para cada equipo.\"\n\nRule: Product, tier and add-on names must match the published names.\n\nWhy the rule exists: A wrong name makes customers ask for something that does not exist.\n\nRequested change: Use the published name.\n\n## 4. Correct product and tier names (rule C04, severity low)\n\nPage: pricing\nWording found: \"El nivel Platform Premium es adecuado para equipos de planificaci\u00f3n grandes.\"\n\nRule: Product, tier and add-on names must match the published names.\n\nWhy the rule exists: A wrong name makes customers ask for something that does not exist.\n\nRequested change: Use the published name.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "4 confirmed finding(s) for P-028",
+  "result": {
+    "file": "P-028.md",
+    "sent_to": "partner:P-028"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-028"
+}

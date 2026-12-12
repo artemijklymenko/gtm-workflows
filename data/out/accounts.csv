@@ -1,0 +1,601 @@
+account_id,name,segment_id,industry,employees,country,owner_ae_id,is_customer,created_date,field_workers,number_of_sites,current_tooling,hiring_field_staff
+A0001,Clearwell Technical Services,FS_SMB,Telecom Installation,43,Netherlands,R10,false,2025-10-04,24,1,none,no
+A0002,Kingsmead Cross Field Services,FS_SMB,Electrical Contracting,20,Italy,R07,false,2025-11-25,15,1,spreadsheets,no
+A0003,Ridgeway Works Transport,LOG_ENT,Freight and Transport,4228,Italy,R09,false,2026-02-02,3002,66,competitor_tool,no
+A0004,Elmstead Field Services,FS_SMB,Electrical Contracting,66,Spain,R06,false,2026-01-14,39,1,none,no
+A0005,Rowanbank Point Home & Garden,RET_MM,Consumer Electronics Retail,567,France,R09,false,2025-11-06,202,8,spreadsheets,no
+A0006,Heronsgate Bay Health Services,HC_MM,Diagnostic Labs,272,Netherlands,R11,false,2025-08-29,101,3,spreadsheets,yes
+A0007,Dunmore Ridge Logistics,LOG_ENT,Warehousing and Distribution,10689,France,R05,false,2026-01-13,6972,245,spreadsheets,yes
+A0008,Whitlock Vale Technical Services,FS_SMB,Facilities Maintenance,32,Portugal,R06,false,2026-01-19,23,1,none,yes
+A0009,Lowmoor Point Stores,RET_MM,Consumer Electronics Retail,369,France,R09,true,2025-10-23,154,4,in_house_tool,yes
+A0010,Oakhurst Bridge Distribution,LOG_MM,Last-mile Delivery,345,Netherlands,R11,false,2026-03-12,172,3,in_house_tool,no
+A0011,Lowmoor Field Services,FS_MM,Utilities Maintenance,267,Spain,R08,true,2025-03-14,137,2,legacy_scheduling_software,no
+A0012,Valewood Courier,LOG_MM,Freight and Transport,364,France,R11,false,2025-09-28,212,9,none,yes
+A0013,Glenmoor Vale Home & Garden,RET_MM,Consumer Electronics Retail,297,Ireland,R09,false,2025-11-28,158,4,competitor_tool,yes
+A0014,Valewood Quay Engineering Services,FS_MM,Telecom Installation,368,Belgium,R05,false,2025-12-11,256,4,spreadsheets,yes
+A0015,Pendle Yard Retail,RET_MM,Consumer Electronics Retail,606,Germany,R05,false,2025-12-05,261,6,none,yes
+A0016,Yarrow Clinics,HC_MM,Diagnostic Labs,999,France,R07,false,2025-12-18,555,8,spreadsheets,no
+A0017,Linden Freight,LOG_ENT,Warehousing and Distribution,4116,Germany,R04,false,2025-11-21,2156,36,competitor_tool,no
+A0018,Thornbury Gate Home Care,HC_MM,Medical Transport,261,Germany,R11,false,2026-01-14,144,2,spreadsheets,yes
+A0019,Stonebrook Works Installations,FS_SMB,Telecom Installation,100,Denmark,R06,false,2025-09-29,51,2,none,no
+A0020,Harbor Installations,FS_SMB,Electrical Contracting,100,Germany,R10,false,2025-08-24,50,1,competitor_tool,yes
+A0021,Tallow Installations,FS_MM,Telecom Installation,433,Netherlands,R05,false,2025-08-19,301,9,spreadsheets,no
+A0022,Ironbridge Line Medical Transport,HC_MM,Diagnostic Labs,504,Spain,R07,false,2026-02-02,213,4,in_house_tool,no
+A0023,Merrow Yard Engineering Services,FS_MM,Facilities Maintenance,283,Germany,R08,false,2026-01-05,202,6,spreadsheets,no
+A0024,Silverlake Technical Services,FS_SMB,HVAC and Building Services,82,France,R07,false,2026-02-13,52,1,none,no
+A0025,Copperfield Grocers,RET_MM,Fashion Retail,294,Portugal,R05,false,2025-08-21,158,5,spreadsheets,no
+A0026,Copperfield Market,RET_MM,Fashion Retail,445,Portugal,R07,true,2025-08-21,188,6,none,yes
+A0027,Gresham Medical Transport,HC_MM,Home Care,282,Sweden,R11,false,2026-10-13,107,4,none,no
+A0028,Merrow Bay Home & Garden,RET_MM,Fashion Retail,553,Germany,R07,true,2025-11-09,224,11,legacy_scheduling_software,no
+A0029,Larchmoor Line Installations,FS_MM,Telecom Installation,342,France,R08,true,2025-12-22,257,3,in_house_tool,no
+A0030,Hollin Reach Installations,FS_MM,Telecom Installation,555,Spain,R08,false,2026-01-09,283,10,none,no
+A0031,Cairnholt Line Engineering Services,FS_MM,HVAC and Building Services,101,United Kingdom,R06,false,2025-11-23,65,1,spreadsheets,yes
+A0032,Kingsmead Technical Services,FS_SMB,Electrical Contracting,35,Germany,R10,false,2025-11-08,27,1,spreadsheets,yes
+A0033,Redwater Cross Clinics,HC_MM,Medical Transport,421,Germany,R11,false,2026-04-20,215,8,none,yes
+A0034,Cairnholt Health Services,HC_MM,Medical Transport,101,Germany,R10,false,2026-05-11,48,2,legacy_scheduling_software,yes
+A0035,Juniper Clinics,HC_MM,Medical Transport,573,Belgium,R11,false,2026-04-21,290,11,legacy_scheduling_software,yes
+A0036,Oakhurst Works Stores,RET_MM,Grocery Retail,783,United Kingdom,R11,false,2025-10-21,381,14,spreadsheets,yes
+A0037,Kingsmead Cross Logistics,LOG_ENT,Courier Services,1541,Italy,R09,true,2024-12-23,716,17,in_house_tool,no
+A0038,Larchmoor Freight,LOG_MM,Freight and Transport,135,France,R04,true,2026-05-19,90,2,competitor_tool,no
+A0039,Halcyon Technical Services,FS_MM,Utilities Maintenance,287,Austria,R06,false,2025-08-21,213,2,spreadsheets,yes
+A0040,Fernhill Quay Freight,LOG_MM,Freight and Transport,209,Italy,R11,true,2025-11-11,126,4,spreadsheets,no
+A0041,Yarrow Haulage,LOG_ENT,Freight and Transport,3697,Poland,R09,false,2025-11-16,1660,70,competitor_tool,yes
+A0042,Marlow Medical Transport,HC_MM,Home Care,399,Netherlands,R10,false,2025-03-25,233,4,spreadsheets,no
+A0043,Brackenridge Cross Transport,LOG_ENT,Freight and Transport,1210,Ireland,R04,false,2025-12-30,772,11,spreadsheets,no
+A0044,Linden Reach Transport,LOG_ENT,Last-mile Delivery,1704,United Kingdom,R09,false,2026-03-08,944,29,spreadsheets,no
+A0045,Cairnholt Cargo,LOG_MM,Courier Services,466,Poland,R11,false,2025-12-03,328,10,none,no
+A0046,Ridgeway Installations,FS_SMB,Electrical Contracting,48,Germany,R10,false,2025-10-02,35,1,spreadsheets,no
+A0047,Umber Yard Haulage,LOG_ENT,Warehousing and Distribution,1968,Sweden,R09,false,2025-11-15,1088,19,legacy_scheduling_software,yes
+A0048,Ridgeway Field Services,FS_SMB,Facilities Maintenance,45,Spain,R07,true,2025-08-05,35,1,in_house_tool,no
+A0049,Harbor Transport,LOG_MM,Freight and Transport,168,Netherlands,R04,false,2026-02-26,91,2,in_house_tool,yes
+A0050,Larchmoor Works Market,RET_MM,DIY and Home Improvement,313,Denmark,R05,false,2025-10-13,128,3,spreadsheets,no
+A0051,Thornbury Retail,RET_MM,Grocery Retail,510,Italy,R09,false,2025-12-27,175,8,in_house_tool,no
+A0052,Everley Courier,LOG_ENT,Courier Services,3017,Germany,R05,true,2024-12-03,2053,50,spreadsheets,no
+A0053,Brightwell Works Installations,FS_MM,Utilities Maintenance,775,Italy,R10,false,2025-08-19,467,10,competitor_tool,no
+A0054,Birchfield Stores,RET_MM,Grocery Retail,206,Germany,R11,true,2025-09-04,76,2,in_house_tool,yes
+A0055,Juniper Installations,FS_MM,Electrical Contracting,149,Spain,R05,false,2025-09-04,101,2,legacy_scheduling_software,yes
+A0056,Sandford Bay Transport,LOG_ENT,Freight and Transport,2503,France,R05,false,2025-10-17,1278,34,none,no
+A0057,Tidewell Cross Field Services,FS_MM,Utilities Maintenance,489,United Kingdom,R10,false,2026-01-20,325,11,none,yes
+A0058,Kestrel Gate Cargo,LOG_MM,Last-mile Delivery,446,Italy,R11,true,2026-01-26,200,8,legacy_scheduling_software,no
+A0059,Greywater Cross Courier,LOG_MM,Warehousing and Distribution,139,France,R08,false,2026-04-21,66,2,spreadsheets,no
+A0060,Ironbridge Quay Logistics,LOG_ENT,Freight and Transport,2392,Poland,R05,false,2025-10-14,1387,49,in_house_tool,no
+A0061,Zephyr Courier,LOG_ENT,Last-mile Delivery,3495,Ireland,R09,false,2025-11-19,1787,61,competitor_tool,no
+A0062,Drummond Yard Home & Garden,RET_MM,Fashion Retail,1000,Ireland,R07,false,2025-11-10,463,20,competitor_tool,yes
+A0063,Umber Cross Cargo,LOG_ENT,Warehousing and Distribution,4366,Netherlands,R09,true,2026-04-26,2855,53,legacy_scheduling_software,no
+A0064,Juniper Bridge Haulage,LOG_ENT,Courier Services,1301,United Kingdom,R05,false,2025-12-14,717,11,in_house_tool,no
+A0065,Rowanbank Transport,LOG_MM,Freight and Transport,390,Spain,R08,false,2025-12-10,225,5,competitor_tool,no
+A0066,Clearwell Cargo,LOG_MM,Last-mile Delivery,271,Spain,R08,true,2024-11-13,119,3,none,yes
+A0067,Lockwood Field Services,FS_SMB,Electrical Contracting,29,Spain,R10,false,2026-01-02,15,1,legacy_scheduling_software,no
+A0068,Heronsgate Gate Medical Transport,HC_MM,Private Clinics,539,Spain,R07,false,2025-08-31,310,7,spreadsheets,yes
+A0069,Maplecross Line Grocers,RET_MM,Fashion Retail,493,Italy,R11,false,2025-09-05,182,11,spreadsheets,no
+A0070,Brightwell Distribution,LOG_MM,Last-mile Delivery,179,Poland,R04,false,2026-04-13,118,2,none,no
+A0071,Hollin Stores,RET_MM,Fashion Retail,1000,Sweden,R09,false,2025-09-30,350,11,spreadsheets,no
+A0072,Foxhollow Installations,FS_MM,Telecom Installation,101,Italy,R06,false,2025-12-10,58,1,spreadsheets,no
+A0073,Millbrook Cargo,LOG_MM,Freight and Transport,715,France,R04,false,2026-03-22,341,7,legacy_scheduling_software,no
+A0074,Ashgrove Line Distribution,LOG_MM,Freight and Transport,180,Ireland,R11,false,2025-12-10,97,3,in_house_tool,no
+A0075,Valewood Reach Stores,RET_MM,Consumer Electronics Retail,101,Poland,R11,false,2025-11-29,46,1,none,no
+A0076,Linden Line Distribution,LOG_ENT,Freight and Transport,1243,Germany,R05,false,2026-01-30,894,15,none,no
+A0077,Halcyon Grocers,RET_MM,Grocery Retail,764,Poland,R09,false,2025-11-07,245,14,in_house_tool,no
+A0078,Blackthorn Field Services,FS_SMB,Telecom Installation,46,France,R10,false,2025-10-28,31,1,spreadsheets,no
+A0079,Kelderby Line Distribution,LOG_MM,Freight and Transport,326,Portugal,R04,true,2024-07-31,161,3,none,no
+A0080,Greywater Distribution,LOG_ENT,Freight and Transport,9584,Spain,R09,true,2025-12-03,5833,102,competitor_tool,no
+A0081,Ridgeway Retail,RET_MM,Grocery Retail,187,Sweden,R09,false,2025-11-12,82,2,competitor_tool,no
+A0082,Maplecross Line Transport,LOG_ENT,Courier Services,3196,Italy,R05,false,2025-08-27,2265,35,spreadsheets,no
+A0083,Redwater Stores,RET_MM,Fashion Retail,242,Spain,R11,false,2025-09-07,87,4,in_house_tool,yes
+A0084,Summerfield Quay Health Services,HC_MM,Medical Transport,557,Spain,R07,false,2025-10-25,284,7,spreadsheets,yes
+A0085,Windrush Reach Maintenance,FS_SMB,HVAC and Building Services,61,Italy,R06,false,2025-10-09,42,1,in_house_tool,yes
+A0086,Eastvale Cross Medical Transport,HC_MM,Medical Transport,270,Sweden,R11,false,2026-08-01,127,4,competitor_tool,no
+A0087,Orchard Haulage,LOG_ENT,Last-mile Delivery,5365,France,R04,true,2024-07-26,3714,84,in_house_tool,no
+A0088,Larchmoor Point Haulage,LOG_ENT,Warehousing and Distribution,2415,Sweden,R04,false,2026-03-31,1713,32,spreadsheets,yes
+A0089,Brightwell Courier,LOG_ENT,Last-mile Delivery,4109,France,R04,false,2026-03-27,1929,80,none,no
+A0090,Tidewell Reach Care Group,HC_MM,Home Care,169,Austria,R10,false,2025-08-29,81,2,in_house_tool,yes
+A0091,Blackthorn Logistics,LOG_MM,Courier Services,101,Sweden,R04,false,2026-02-09,72,2,spreadsheets,yes
+A0092,Inglenook Care Group,HC_MM,Medical Transport,375,Netherlands,R10,false,2026-01-04,184,5,competitor_tool,yes
+A0093,Orchard Logistics,LOG_MM,Last-mile Delivery,436,France,R04,false,2026-01-06,251,8,legacy_scheduling_software,yes
+A0094,Wexcombe Line Technical Services,FS_SMB,Electrical Contracting,46,Netherlands,R07,true,2026-01-10,29,1,legacy_scheduling_software,no
+A0095,Harbor Engineering Services,FS_SMB,Telecom Installation,50,Germany,R07,true,2025-11-02,38,1,legacy_scheduling_software,yes
+A0096,Pinecrest Bay Market,RET_MM,Grocery Retail,574,Italy,R09,false,2025-09-26,285,5,legacy_scheduling_software,no
+A0097,Foxhollow Gate Retail,RET_MM,Fashion Retail,178,Italy,R05,false,2025-11-11,67,4,competitor_tool,no
+A0098,Ironbridge Point Installations,FS_SMB,Telecom Installation,45,Germany,R10,false,2025-10-30,26,1,spreadsheets,no
+A0099,Greywater Reach Logistics,LOG_ENT,Courier Services,2758,Germany,R05,false,2025-11-29,1978,25,legacy_scheduling_software,no
+A0100,Windrush Ridge Engineering Services,FS_SMB,Electrical Contracting,42,Sweden,R10,false,2025-08-30,24,1,in_house_tool,yes
+A0101,Marlow Gate Technical Services,FS_MM,HVAC and Building Services,164,Spain,R08,false,2025-12-07,133,4,none,no
+A0102,Greywater Freight,LOG_MM,Freight and Transport,693,United Kingdom,R04,false,2025-09-23,362,8,competitor_tool,yes
+A0103,Hazelwick Works Technical Services,FS_SMB,Utilities Maintenance,29,Sweden,R07,false,2025-10-17,24,1,legacy_scheduling_software,yes
+A0104,Lockwood Point Field Services,FS_SMB,Facilities Maintenance,47,Germany,R07,true,2025-03-26,37,1,none,yes
+A0105,Juniper Cross Market,RET_MM,Grocery Retail,101,Spain,R09,true,2024-09-11,35,1,spreadsheets,yes
+A0106,Harbor Ridge Courier,LOG_MM,Last-mile Delivery,781,Poland,R11,false,2026-02-02,474,8,legacy_scheduling_software,no
+A0107,Garnet Medical Transport,HC_MM,Medical Transport,406,Germany,R11,false,2025-09-28,168,9,spreadsheets,no
+A0108,Kelderby Point Care Group,HC_MM,Diagnostic Labs,679,Spain,R10,false,2026-04-27,285,14,none,yes
+A0109,Stonebrook Field Services,FS_MM,HVAC and Building Services,963,Germany,R06,false,2025-11-26,618,16,in_house_tool,yes
+A0110,Tallow Home & Garden,RET_MM,Consumer Electronics Retail,396,Netherlands,R11,false,2025-11-25,133,4,legacy_scheduling_software,yes
+A0111,Linden Ridge Maintenance,FS_SMB,Facilities Maintenance,34,Germany,R06,true,2025-09-30,28,1,spreadsheets,no
+A0112,Hollin Engineering Services,FS_SMB,Facilities Maintenance,40,Spain,R06,true,2025-09-30,29,1,legacy_scheduling_software,yes
+A0113,Kelderby Ridge Cargo,LOG_MM,Warehousing and Distribution,233,Netherlands,R11,false,2026-01-27,127,2,none,yes
+A0114,Ridgeway Engineering Services,FS_MM,HVAC and Building Services,607,Netherlands,R08,false,2025-10-06,450,5,legacy_scheduling_software,no
+A0115,Fallowmere Health Services,HC_MM,Private Clinics,207,Italy,R10,false,2024-07-13,89,3,legacy_scheduling_software,no
+A0116,Stonebrook Logistics,LOG_MM,Last-mile Delivery,263,Spain,R11,false,2026-04-13,135,3,spreadsheets,no
+A0117,Tallow Reach Technical Services,FS_MM,Telecom Installation,190,Portugal,R05,false,2025-12-12,125,2,competitor_tool,no
+A0118,Gresham Field Services,FS_MM,Facilities Maintenance,290,Netherlands,R08,false,2025-10-10,207,3,competitor_tool,yes
+A0119,Windrush Cargo,LOG_ENT,Warehousing and Distribution,2641,Poland,R09,false,2025-07-29,1259,43,none,no
+A0120,Stonebrook Vale Distribution,LOG_MM,Courier Services,793,Spain,R11,false,2025-07-26,564,8,in_house_tool,no
+A0121,Birchfield Yard Home & Garden,RET_MM,Grocery Retail,386,Portugal,R09,false,2026-01-11,161,8,legacy_scheduling_software,no
+A0122,Harbor Point Installations,FS_SMB,Electrical Contracting,20,Poland,R10,false,2025-10-01,11,1,spreadsheets,no
+A0123,Willowmere Technical Services,FS_SMB,Utilities Maintenance,22,Sweden,R10,true,2025-04-19,14,1,competitor_tool,no
+A0124,Blackthorn Cargo,LOG_MM,Courier Services,314,Netherlands,R04,true,2026-04-17,167,3,spreadsheets,no
+A0125,Fallowmere Clinics,HC_MM,Medical Transport,341,Netherlands,R10,false,2025-12-23,197,4,competitor_tool,yes
+A0126,Fernhill Cross Home Care,HC_MM,Home Care,608,Spain,R07,false,2025-08-29,232,11,in_house_tool,yes
+A0127,Greywater Quay Transport,LOG_MM,Last-mile Delivery,382,France,R11,false,2026-02-16,187,3,spreadsheets,no
+A0128,Eastvale Technical Services,FS_MM,Electrical Contracting,320,Germany,R10,false,2025-11-14,221,4,legacy_scheduling_software,no
+A0129,Hollin Quay Technical Services,FS_MM,Utilities Maintenance,263,Spain,R06,false,2026-03-07,162,3,legacy_scheduling_software,no
+A0130,Stonebrook Freight,LOG_MM,Warehousing and Distribution,1000,United Kingdom,R04,true,2025-10-16,469,17,in_house_tool,no
+A0131,Copperfield Cross Distribution,LOG_ENT,Last-mile Delivery,6575,Poland,R09,true,2025-08-26,3659,112,legacy_scheduling_software,no
+A0132,Northfold Maintenance,FS_MM,HVAC and Building Services,225,Germany,R08,true,2025-10-01,154,2,none,no
+A0133,Thornbury Yard Field Services,FS_MM,Telecom Installation,200,Poland,R10,false,2026-01-02,125,2,competitor_tool,no
+A0134,Bellwether Reach Installations,FS_MM,Telecom Installation,424,Germany,R05,true,2025-12-04,345,8,spreadsheets,yes
+A0135,Valewood Retail,RET_MM,Fashion Retail,101,Netherlands,R07,false,2025-11-28,52,2,spreadsheets,no
+A0136,Alder Bay Installations,FS_MM,Utilities Maintenance,281,Poland,R05,false,2026-01-22,230,3,none,no
+A0137,Harbor Yard Technical Services,FS_SMB,Utilities Maintenance,20,Italy,R06,false,2025-09-29,14,1,spreadsheets,no
+A0138,Foxhollow Cross Cargo,LOG_ENT,Warehousing and Distribution,2578,Belgium,R09,true,2024-10-08,1793,43,none,yes
+A0139,Sandford Stores,RET_MM,Grocery Retail,192,France,R05,false,2025-08-13,85,3,spreadsheets,no
+A0140,Merrow Ridge Cargo,LOG_ENT,Freight and Transport,3650,Netherlands,R09,false,2026-02-26,1994,75,legacy_scheduling_software,yes
+A0141,Farrowdale Engineering Services,FS_MM,Electrical Contracting,203,France,R05,true,2025-08-25,125,2,spreadsheets,no
+A0142,Halcyon Haulage,LOG_ENT,Courier Services,1315,Portugal,R05,false,2025-12-01,809,13,spreadsheets,yes
+A0143,Harbor Distribution,LOG_ENT,Warehousing and Distribution,5696,Spain,R04,false,2025-10-08,2630,51,spreadsheets,no
+A0144,Millbrook Reach Logistics,LOG_MM,Freight and Transport,156,France,R04,false,2026-04-16,88,2,in_house_tool,no
+A0145,Dunmore Cargo,LOG_MM,Warehousing and Distribution,421,Germany,R11,false,2025-11-03,223,4,spreadsheets,yes
+A0146,Otterburn Bridge Stores,RET_MM,Grocery Retail,848,United Kingdom,R07,true,2025-10-18,454,12,in_house_tool,no
+A0147,Lockwood Yard Stores,RET_MM,Consumer Electronics Retail,221,Germany,R07,true,2025-08-16,103,4,in_house_tool,yes
+A0148,Millbrook Transport,LOG_MM,Freight and Transport,260,Belgium,R04,false,2026-05-15,173,4,spreadsheets,no
+A0149,Hazelwick Stores,RET_MM,Grocery Retail,608,Netherlands,R05,false,2025-10-20,218,7,legacy_scheduling_software,yes
+A0150,Quillgate Field Services,FS_MM,Facilities Maintenance,249,Germany,R10,false,2025-12-19,150,2,spreadsheets,no
+A0151,Zephyr Distribution,LOG_ENT,Warehousing and Distribution,1066,Germany,R04,false,2026-01-03,676,12,spreadsheets,no
+A0152,Glenmoor Quay Stores,RET_MM,Consumer Electronics Retail,286,Spain,R11,false,2025-12-23,135,3,in_house_tool,no
+A0153,Northfold Cross Courier,LOG_MM,Courier Services,117,France,R04,false,2026-03-04,73,1,legacy_scheduling_software,no
+A0154,Farrowdale Distribution,LOG_MM,Warehousing and Distribution,499,United Kingdom,R04,false,2025-11-20,356,10,spreadsheets,yes
+A0155,Fernhill Health Services,HC_MM,Medical Transport,345,Italy,R11,false,2026-10-27,161,3,legacy_scheduling_software,no
+A0156,Ashgrove Home Care,HC_MM,Private Clinics,692,Austria,R11,false,2025-03-15,297,13,competitor_tool,no
+A0157,Garnet Transport,LOG_MM,Warehousing and Distribution,352,United Kingdom,R11,false,2026-01-15,193,5,competitor_tool,no
+A0158,Stonebrook Retail,RET_MM,DIY and Home Improvement,286,Italy,R07,false,2025-08-27,95,5,legacy_scheduling_software,no
+A0159,Bellwether Engineering Services,FS_SMB,Utilities Maintenance,45,Poland,R07,false,2026-02-03,34,1,in_house_tool,no
+A0160,Birchfield Bay Technical Services,FS_MM,HVAC and Building Services,512,Poland,R05,true,2025-08-08,273,12,competitor_tool,yes
+A0161,Copperfield Home Care,HC_MM,Home Care,289,France,R10,false,2025-11-27,142,4,none,no
+A0162,Millbrook Freight,LOG_MM,Courier Services,186,Spain,R04,false,2025-11-09,130,2,competitor_tool,yes
+A0163,Quillgate Yard Logistics,LOG_ENT,Last-mile Delivery,1469,Spain,R05,false,2025-08-23,1039,12,in_house_tool,no
+A0164,Cobalt Vale Maintenance,FS_SMB,Electrical Contracting,43,Austria,R06,true,2025-08-21,22,1,in_house_tool,no
+A0165,Zephyr Health Services,HC_MM,Medical Transport,210,France,R07,false,2026-03-06,112,2,in_house_tool,no
+A0166,Gresham Technical Services,FS_SMB,Facilities Maintenance,46,Sweden,R06,false,2025-10-09,25,1,spreadsheets,yes
+A0167,Bellwether Courier,LOG_ENT,Last-mile Delivery,4425,United Kingdom,R04,false,2025-10-18,2239,49,spreadsheets,no
+A0168,Merrow Yard Logistics,LOG_MM,Warehousing and Distribution,305,Germany,R08,false,2026-02-25,153,4,legacy_scheduling_software,no
+A0169,Kestrel Market,RET_MM,Fashion Retail,746,United Kingdom,R11,false,2026-01-20,381,9,in_house_tool,no
+A0170,Marlow Stores,RET_MM,DIY and Home Improvement,542,Spain,R05,true,2025-09-23,264,6,spreadsheets,no
+A0171,Tallow Grocers,RET_MM,Fashion Retail,221,Austria,R11,false,2025-09-02,71,5,competitor_tool,no
+A0172,Bellwether Point Distribution,LOG_MM,Courier Services,1000,Belgium,R08,false,2026-05-07,478,13,in_house_tool,yes
+A0173,Juniper Technical Services,FS_MM,Facilities Maintenance,216,Spain,R08,true,2025-09-08,129,4,competitor_tool,yes
+A0174,Zephyr Maintenance,FS_MM,HVAC and Building Services,395,France,R08,true,2025-10-30,245,4,none,yes
+A0175,Yarrow Logistics,LOG_MM,Warehousing and Distribution,322,Netherlands,R11,true,2026-03-24,148,3,competitor_tool,no
+A0176,Quillgate Care Group,HC_MM,Diagnostic Labs,262,Poland,R10,false,2026-01-01,102,3,none,yes
+A0177,Glenmoor Vale Stores,RET_MM,DIY and Home Improvement,317,Spain,R09,false,2025-12-09,124,4,legacy_scheduling_software,yes
+A0178,Blackthorn Engineering Services,FS_MM,Telecom Installation,324,Germany,R10,false,2026-02-01,262,7,spreadsheets,yes
+A0179,Hazelwick Courier,LOG_ENT,Freight and Transport,4366,Poland,R05,false,2025-08-15,1876,45,in_house_tool,yes
+A0180,Harbor Quay Home & Garden,RET_MM,Consumer Electronics Retail,101,Sweden,R05,false,2025-09-18,39,1,legacy_scheduling_software,no
+A0181,Fernhill Bay Clinics,HC_MM,Medical Transport,210,United Kingdom,R10,false,2026-03-02,78,4,spreadsheets,no
+A0182,Valewood Freight,LOG_MM,Last-mile Delivery,312,Sweden,R04,false,2025-11-07,199,3,none,yes
+A0183,Sandford Market,RET_MM,Consumer Electronics Retail,161,France,R05,false,2025-10-02,58,2,competitor_tool,yes
+A0184,Greywater Maintenance,FS_MM,Utilities Maintenance,240,Netherlands,R06,true,2025-09-13,161,3,spreadsheets,no
+A0185,Brackenridge Ridge Field Services,FS_SMB,Facilities Maintenance,33,France,R07,false,2026-02-01,24,1,competitor_tool,no
+A0186,Tidewell Ridge Market,RET_MM,Consumer Electronics Retail,525,Spain,R05,true,2024-11-06,171,9,spreadsheets,no
+A0187,Thornbury Cargo,LOG_MM,Courier Services,1000,Germany,R11,false,2026-02-08,644,9,none,yes
+A0188,Tallow Care Group,HC_MM,Diagnostic Labs,325,Austria,R10,false,2026-02-15,171,5,legacy_scheduling_software,yes
+A0189,Eastvale Line Transport,LOG_MM,Warehousing and Distribution,219,Ireland,R11,false,2026-01-11,121,3,legacy_scheduling_software,no
+A0190,Ambergate Cross Stores,RET_MM,Consumer Electronics Retail,808,France,R09,false,2025-10-24,278,11,competitor_tool,no
+A0191,Ambergate Ridge Transport,LOG_MM,Warehousing and Distribution,426,Denmark,R11,false,2025-09-15,229,5,legacy_scheduling_software,yes
+A0192,Whitlock Line Technical Services,FS_SMB,Electrical Contracting,20,Spain,R10,false,2025-09-29,10,1,legacy_scheduling_software,no
+A0193,Northfold Works Field Services,FS_MM,HVAC and Building Services,635,Spain,R10,false,2025-09-07,454,15,competitor_tool,yes
+A0194,Gresham Grocers,RET_MM,Fashion Retail,230,Italy,R09,false,2025-12-21,87,5,competitor_tool,yes
+A0195,Birchfield Cargo,LOG_MM,Courier Services,234,Germany,R04,false,2026-01-27,101,2,in_house_tool,yes
+A0196,Fernhill Home Care,HC_MM,Diagnostic Labs,442,Germany,R11,false,2026-11-12,242,11,in_house_tool,no
+A0197,Stonebrook Care Group,HC_MM,Home Care,646,Netherlands,R10,false,2024-09-15,319,7,in_house_tool,yes
+A0198,Brackenridge Reach Freight,LOG_ENT,Last-mile Delivery,4580,Spain,R09,false,2025-09-17,1950,52,legacy_scheduling_software,no
+A0199,Sandford Gate Installations,FS_MM,Utilities Maintenance,338,Netherlands,R08,false,2025-12-24,222,5,spreadsheets,no
+A0200,Millbrook Yard Freight,LOG_ENT,Freight and Transport,4313,France,R09,true,2025-10-07,2488,46,legacy_scheduling_software,yes
+A0201,Kingsmead Courier,LOG_ENT,Courier Services,4315,Germany,R09,false,2026-01-20,2604,40,in_house_tool,yes
+A0202,Rowanbank Care Group,HC_MM,Home Care,352,Belgium,R11,false,2024-07-19,143,4,spreadsheets,no
+A0203,Kingsmead Haulage,LOG_ENT,Warehousing and Distribution,1610,Italy,R09,false,2025-08-22,881,24,spreadsheets,yes
+A0204,Hazelwick Point Engineering Services,FS_SMB,HVAC and Building Services,62,Netherlands,R06,false,2026-01-24,45,1,legacy_scheduling_software,yes
+A0205,Oakhurst Cargo,LOG_MM,Warehousing and Distribution,167,Portugal,R08,false,2026-02-23,114,4,none,no
+A0206,Foxhollow Reach Home Care,HC_MM,Diagnostic Labs,215,Italy,R11,false,2024-08-12,109,2,in_house_tool,yes
+A0207,Eskdale Field Services,FS_SMB,Telecom Installation,34,Netherlands,R07,false,2026-02-16,17,1,none,yes
+A0208,Bellwether Haulage,LOG_MM,Courier Services,253,Ireland,R08,false,2026-03-09,157,2,spreadsheets,no
+A0209,Willowmere Gate Grocers,RET_MM,DIY and Home Improvement,577,Italy,R07,false,2025-11-23,255,14,legacy_scheduling_software,no
+A0210,Willowmere Ridge Transport,LOG_MM,Last-mile Delivery,396,Belgium,R04,true,2026-01-10,251,4,competitor_tool,yes
+A0211,Silverlake Bridge Engineering Services,FS_SMB,Facilities Maintenance,46,France,R06,true,2025-09-03,25,1,spreadsheets,yes
+A0212,Halcyon Reach Field Services,FS_MM,Electrical Contracting,376,Sweden,R08,false,2025-10-27,285,6,in_house_tool,no
+A0213,Eastvale Field Services,FS_MM,Facilities Maintenance,145,Germany,R08,false,2025-12-09,85,2,none,yes
+A0214,Eastvale Works Engineering Services,FS_SMB,Telecom Installation,47,Spain,R07,false,2025-10-24,34,1,in_house_tool,no
+A0215,Copperfield Freight,LOG_MM,Warehousing and Distribution,196,Poland,R11,true,2025-09-28,92,2,in_house_tool,yes
+A0216,Larchmoor Maintenance,FS_SMB,Electrical Contracting,38,France,R10,true,2025-08-01,24,1,spreadsheets,yes
+A0217,Garnet Point Engineering Services,FS_MM,Electrical Contracting,258,Austria,R10,false,2025-08-19,151,4,none,no
+A0218,Summerfield Reach Installations,FS_MM,HVAC and Building Services,224,France,R10,true,2025-12-09,173,2,spreadsheets,no
+A0219,Rowanbank Haulage,LOG_MM,Last-mile Delivery,223,Spain,R08,false,2026-04-23,158,2,none,yes
+A0220,Kelderby Bay Installations,FS_SMB,Telecom Installation,48,France,R06,false,2026-01-03,25,1,legacy_scheduling_software,yes
+A0221,Willowmere Courier,LOG_ENT,Freight and Transport,2249,France,R05,false,2026-01-30,1468,19,spreadsheets,yes
+A0222,Umber Vale Distribution,LOG_MM,Courier Services,112,Portugal,R04,true,2025-11-11,59,1,legacy_scheduling_software,no
+A0223,Elmstead Freight,LOG_ENT,Freight and Transport,2170,France,R05,false,2026-01-02,1339,18,legacy_scheduling_software,no
+A0224,Maplecross Field Services,FS_SMB,Electrical Contracting,100,Germany,R06,true,2025-11-28,79,2,competitor_tool,no
+A0225,Fernhill Maintenance,FS_MM,Utilities Maintenance,351,Poland,R05,true,2025-10-11,295,4,spreadsheets,no
+A0226,Yarrow Quay Cargo,LOG_MM,Last-mile Delivery,567,Sweden,R08,true,2026-02-15,408,9,legacy_scheduling_software,no
+A0227,Bellwether Bay Installations,FS_MM,HVAC and Building Services,172,United Kingdom,R08,true,2025-08-18,133,2,none,yes
+A0228,Windrush Ridge Technical Services,FS_MM,Utilities Maintenance,792,Spain,R08,false,2025-12-20,624,7,none,no
+A0229,Cobalt Installations,FS_MM,Utilities Maintenance,132,France,R10,false,2025-07-31,90,1,spreadsheets,no
+A0230,Whitlock Line Engineering Services,FS_MM,HVAC and Building Services,480,France,R05,false,2026-01-07,392,10,spreadsheets,yes
+A0231,Elmstead Home & Garden,RET_MM,Grocery Retail,115,Italy,R07,true,2026-01-16,38,1,none,yes
+A0232,Pinecrest Medical Transport,HC_MM,Diagnostic Labs,259,France,R11,false,2026-04-29,133,6,legacy_scheduling_software,yes
+A0233,Glenmoor Field Services,FS_SMB,HVAC and Building Services,59,Spain,R07,false,2025-11-27,46,1,spreadsheets,no
+A0234,Halcyon Distribution,LOG_MM,Freight and Transport,568,Germany,R04,false,2026-01-12,332,5,competitor_tool,yes
+A0235,Garnet Works Field Services,FS_MM,Electrical Contracting,161,Portugal,R10,false,2025-10-25,97,2,none,no
+A0236,Maplecross Technical Services,FS_SMB,Electrical Contracting,25,Germany,R10,false,2026-01-07,16,1,spreadsheets,yes
+A0237,Rowanbank Point Installations,FS_SMB,Facilities Maintenance,37,Italy,R10,true,2025-06-30,23,1,spreadsheets,no
+A0238,Kelderby Ridge Market,RET_MM,Consumer Electronics Retail,269,Poland,R07,true,2025-10-19,111,4,spreadsheets,no
+A0239,Halcyon Retail,RET_MM,Grocery Retail,279,Spain,R05,false,2025-10-04,92,3,spreadsheets,no
+A0240,Ironbridge Courier,LOG_MM,Freight and Transport,363,Belgium,R04,false,2026-04-10,235,7,spreadsheets,no
+A0241,Tidewell Cargo,LOG_ENT,Courier Services,4286,Spain,R09,false,2025-10-28,2493,90,legacy_scheduling_software,yes
+A0242,Ironbridge Yard Care Group,HC_MM,Medical Transport,241,Germany,R10,false,2026-09-29,130,3,none,no
+A0243,Redwater Home & Garden,RET_MM,Consumer Electronics Retail,156,Poland,R07,false,2026-01-08,69,3,spreadsheets,no
+A0244,Oakhurst Stores,RET_MM,Fashion Retail,120,Ireland,R05,true,2025-09-27,46,2,none,no
+A0245,Zephyr Installations,FS_MM,HVAC and Building Services,552,Germany,R06,false,2025-09-13,356,6,legacy_scheduling_software,no
+A0246,Yarrow Technical Services,FS_SMB,Utilities Maintenance,67,Netherlands,R07,false,2025-12-21,56,1,legacy_scheduling_software,no
+A0247,Juniper Bridge Field Services,FS_SMB,Utilities Maintenance,31,Denmark,R10,false,2025-10-25,26,1,in_house_tool,yes
+A0248,Northfold Line Home Care,HC_MM,Diagnostic Labs,295,Italy,R10,false,2025-09-21,165,3,none,yes
+A0249,Copperfield Cargo,LOG_ENT,Courier Services,1189,Austria,R05,false,2026-03-07,800,19,competitor_tool,no
+A0250,Whitlock Gate Engineering Services,FS_MM,HVAC and Building Services,272,France,R06,false,2025-12-29,161,3,spreadsheets,yes
+A0251,Stonebrook Stores,RET_MM,DIY and Home Improvement,235,Netherlands,R11,false,2025-08-18,91,5,none,no
+A0252,Summerfield Cargo,LOG_ENT,Courier Services,4817,Germany,R04,false,2025-12-21,2283,64,in_house_tool,no
+A0253,Merrow Cargo,LOG_ENT,Freight and Transport,4498,Germany,R05,false,2025-10-22,2006,61,spreadsheets,no
+A0254,Everley Gate Courier,LOG_MM,Freight and Transport,281,Ireland,R04,false,2025-11-01,152,5,spreadsheets,yes
+A0255,Rowanbank Cross Home Care,HC_MM,Medical Transport,182,France,R11,true,2025-11-08,74,3,competitor_tool,yes
+A0256,Willowmere Vale Stores,RET_MM,Consumer Electronics Retail,278,Netherlands,R05,false,2026-01-01,99,3,spreadsheets,yes
+A0257,Farrowdale Quay Stores,RET_MM,Fashion Retail,588,Portugal,R09,false,2026-01-08,306,13,spreadsheets,no
+A0258,Greywater Home Care,HC_MM,Home Care,188,France,R07,false,2026-10-06,94,4,in_house_tool,no
+A0259,Halcyon Point Installations,FS_SMB,Electrical Contracting,23,Netherlands,R07,false,2025-11-13,16,1,competitor_tool,yes
+A0260,Fallowmere Logistics,LOG_MM,Warehousing and Distribution,220,Portugal,R11,false,2026-02-07,144,2,competitor_tool,no
+A0261,Clearwell Distribution,LOG_MM,Warehousing and Distribution,176,Sweden,R08,false,2026-01-18,123,2,spreadsheets,no
+A0262,Inglenook Logistics,LOG_ENT,Freight and Transport,3378,France,R04,true,2025-10-26,1545,35,spreadsheets,yes
+A0263,Otterburn Field Services,FS_MM,Facilities Maintenance,753,Netherlands,R10,false,2025-10-11,546,10,legacy_scheduling_software,yes
+A0264,Linden Home & Garden,RET_MM,Grocery Retail,361,Portugal,R11,false,2025-10-10,158,4,in_house_tool,yes
+A0265,Summerfield Care Group,HC_MM,Medical Transport,806,Germany,R07,false,2026-09-14,363,9,legacy_scheduling_software,yes
+A0266,Ashgrove Gate Cargo,LOG_ENT,Courier Services,2263,United Kingdom,R09,false,2025-12-06,1422,45,competitor_tool,yes
+A0267,Harbor Line Maintenance,FS_SMB,Electrical Contracting,41,Germany,R10,false,2026-02-24,25,1,legacy_scheduling_software,yes
+A0268,Fernhill Reach Engineering Services,FS_MM,Electrical Contracting,334,Italy,R10,true,2025-06-21,261,3,legacy_scheduling_software,yes
+A0269,Pendle Logistics,LOG_MM,Freight and Transport,295,Germany,R11,true,2026-04-02,180,4,in_house_tool,yes
+A0270,Alder Technical Services,FS_MM,HVAC and Building Services,205,Germany,R06,false,2025-09-02,140,2,spreadsheets,no
+A0271,Copperfield Point Freight,LOG_ENT,Freight and Transport,3901,France,R05,false,2026-03-16,2390,55,competitor_tool,no
+A0272,Ironbridge Bridge Stores,RET_MM,Consumer Electronics Retail,175,Poland,R11,false,2025-10-14,89,2,spreadsheets,yes
+A0273,Windrush Clinics,HC_MM,Medical Transport,148,Germany,R07,false,2026-10-12,56,2,legacy_scheduling_software,yes
+A0274,Foxhollow Ridge Grocers,RET_MM,Consumer Electronics Retail,215,France,R07,true,2025-11-06,90,4,spreadsheets,yes
+A0275,Northfold Works Installations,FS_SMB,Electrical Contracting,61,Belgium,R10,false,2025-08-05,45,1,spreadsheets,no
+A0276,Gresham Ridge Technical Services,FS_MM,Facilities Maintenance,494,Sweden,R06,false,2026-02-02,273,10,none,yes
+A0277,Brightwell Quay Engineering Services,FS_SMB,Telecom Installation,94,Ireland,R07,true,2025-11-19,77,1,spreadsheets,yes
+A0278,Heronsgate Point Care Group,HC_MM,Private Clinics,366,Italy,R07,false,2025-09-21,149,3,none,no
+A0279,Rowanbank Bay Cargo,LOG_MM,Warehousing and Distribution,1000,Denmark,R08,true,2025-11-20,661,9,none,yes
+A0280,Raventhorpe Gate Haulage,LOG_MM,Freight and Transport,690,Germany,R08,false,2026-03-13,393,11,legacy_scheduling_software,yes
+A0281,Merrow Gate Field Services,FS_MM,Telecom Installation,231,Denmark,R05,false,2025-10-01,127,2,competitor_tool,no
+A0282,Garnet Engineering Services,FS_SMB,Telecom Installation,33,Spain,R06,true,2025-12-05,16,1,competitor_tool,yes
+A0283,Lowmoor Installations,FS_MM,HVAC and Building Services,181,Germany,R05,true,2025-12-18,92,4,none,no
+A0284,Cobalt Health Services,HC_MM,Medical Transport,476,Spain,R07,false,2025-11-26,255,5,spreadsheets,yes
+A0285,Ambergate Ridge Field Services,FS_SMB,Utilities Maintenance,61,Germany,R06,true,2025-08-02,42,1,competitor_tool,no
+A0286,Thornbury Bay Logistics,LOG_MM,Warehousing and Distribution,296,Austria,R04,true,2025-01-20,180,5,legacy_scheduling_software,yes
+A0287,Kelderby Bridge Engineering Services,FS_MM,Facilities Maintenance,328,Spain,R05,true,2024-07-18,183,6,none,no
+A0288,Oakhurst Point Field Services,FS_MM,Electrical Contracting,136,France,R10,false,2025-09-23,94,3,spreadsheets,yes
+A0289,Northfold Vale Market,RET_MM,Consumer Electronics Retail,302,France,R09,true,2025-11-02,101,3,competitor_tool,no
+A0290,Kelderby Works Cargo,LOG_MM,Freight and Transport,355,France,R08,true,2025-05-21,159,7,spreadsheets,no
+A0291,Glenmoor Vale Field Services,FS_SMB,Facilities Maintenance,25,Denmark,R06,false,2025-10-26,21,1,in_house_tool,no
+A0292,Birchfield Engineering Services,FS_SMB,Utilities Maintenance,62,Italy,R07,false,2025-09-06,46,1,none,yes
+A0293,Eskdale Technical Services,FS_SMB,HVAC and Building Services,43,Belgium,R07,false,2025-11-18,29,1,competitor_tool,yes
+A0294,Kingsmead Grocers,RET_MM,Consumer Electronics Retail,374,Germany,R11,false,2025-11-17,195,7,none,no
+A0295,Harbor Cargo,LOG_MM,Warehousing and Distribution,754,Italy,R11,false,2026-03-19,433,6,none,yes
+A0296,Eastvale Logistics,LOG_MM,Courier Services,847,Germany,R11,false,2025-10-03,416,15,none,yes
+A0297,Quillgate Point Engineering Services,FS_MM,Telecom Installation,976,Belgium,R08,false,2025-11-19,767,12,none,no
+A0298,Millbrook Courier,LOG_ENT,Courier Services,2050,Germany,R05,false,2025-09-20,1158,22,none,no
+A0299,Copperfield Yard Field Services,FS_SMB,Telecom Installation,48,Belgium,R07,true,2025-12-22,24,1,none,no
+A0300,Saltmarsh Logistics,LOG_ENT,Warehousing and Distribution,1791,Netherlands,R04,false,2026-01-12,1034,31,competitor_tool,yes
+A0301,Valewood Technical Services,FS_SMB,Facilities Maintenance,56,Italy,R07,true,2026-01-11,42,1,in_house_tool,yes
+A0302,Raventhorpe Grocers,RET_MM,DIY and Home Improvement,420,United Kingdom,R07,false,2025-11-07,204,10,competitor_tool,no
+A0303,Windrush Gate Technical Services,FS_SMB,Facilities Maintenance,53,Portugal,R06,false,2026-01-11,41,1,none,no
+A0304,Summerfield Cross Grocers,RET_MM,Fashion Retail,227,Germany,R11,false,2025-09-26,86,3,legacy_scheduling_software,yes
+A0305,Kelderby Technical Services,FS_MM,Electrical Contracting,230,Ireland,R08,false,2025-11-13,186,2,legacy_scheduling_software,no
+A0306,Maplecross Care Group,HC_MM,Medical Transport,227,Germany,R11,false,2025-11-09,104,3,none,yes
+A0307,Thornbury Bay Cargo,LOG_ENT,Warehousing and Distribution,3024,Netherlands,R09,true,2025-08-12,1985,38,in_house_tool,yes
+A0308,Pendle Vale Field Services,FS_SMB,HVAC and Building Services,32,Belgium,R10,false,2025-12-14,19,1,legacy_scheduling_software,no
+A0309,Brightwell Reach Maintenance,FS_MM,Utilities Maintenance,220,Portugal,R06,false,2025-08-05,126,3,none,yes
+A0310,Yarrow Ridge Home Care,HC_MM,Private Clinics,343,Germany,R10,false,2025-12-14,186,5,spreadsheets,yes
+A0311,Blackthorn Ridge Installations,FS_MM,Facilities Maintenance,141,Spain,R10,false,2025-11-21,102,2,none,no
+A0312,Otterburn Maintenance,FS_MM,HVAC and Building Services,413,Germany,R10,false,2025-10-11,226,4,spreadsheets,yes
+A0313,Raventhorpe Technical Services,FS_MM,HVAC and Building Services,288,Poland,R06,false,2025-10-15,168,3,legacy_scheduling_software,yes
+A0314,Valewood Installations,FS_MM,Telecom Installation,872,France,R10,false,2025-10-26,573,8,none,no
+A0315,Windrush Works Home & Garden,RET_MM,Consumer Electronics Retail,447,Ireland,R09,false,2025-09-16,221,4,competitor_tool,no
+A0316,Fallowmere Line Home & Garden,RET_MM,Fashion Retail,318,Sweden,R07,false,2025-10-12,147,3,competitor_tool,yes
+A0317,Blackthorn Haulage,LOG_ENT,Last-mile Delivery,3860,Netherlands,R04,true,2025-08-12,2274,46,in_house_tool,yes
+A0318,Linden Cross Freight,LOG_MM,Last-mile Delivery,747,Italy,R08,false,2026-01-10,527,10,spreadsheets,no
+A0319,Drummond Yard Freight,LOG_MM,Freight and Transport,219,Ireland,R08,false,2025-10-30,156,4,none,no
+A0320,Birchfield Bridge Courier,LOG_MM,Warehousing and Distribution,262,Sweden,R04,false,2025-12-18,121,3,none,no
+A0321,Cairnholt Freight,LOG_ENT,Freight and Transport,1682,Italy,R04,false,2025-12-24,1061,15,none,yes
+A0322,Drummond Haulage,LOG_ENT,Courier Services,4193,Austria,R09,false,2026-02-22,2921,67,legacy_scheduling_software,no
+A0323,Garnet Ridge Medical Transport,HC_MM,Medical Transport,136,Portugal,R10,false,2026-11-08,75,2,legacy_scheduling_software,yes
+A0324,Bellwether Gate Distribution,LOG_ENT,Last-mile Delivery,2627,Sweden,R04,false,2026-01-22,1449,51,none,no
+A0325,Hollin Installations,FS_SMB,HVAC and Building Services,28,Spain,R07,false,2025-10-10,18,1,none,yes
+A0326,Willowmere Cross Cargo,LOG_ENT,Freight and Transport,2255,Ireland,R04,false,2025-12-26,1269,26,none,no
+A0327,Orchard Maintenance,FS_SMB,Electrical Contracting,58,Spain,R10,false,2025-10-26,30,1,none,no
+A0328,Stonebrook Works Distribution,LOG_MM,Courier Services,624,Germany,R11,true,2025-12-28,357,12,in_house_tool,no
+A0329,Wexcombe Yard Courier,LOG_MM,Freight and Transport,177,Spain,R08,false,2026-04-03,95,2,spreadsheets,yes
+A0330,Zephyr Works Medical Transport,HC_MM,Medical Transport,338,Germany,R11,false,2026-09-22,128,3,spreadsheets,yes
+A0331,Kelderby Health Services,HC_MM,Home Care,145,Denmark,R07,true,2025-03-02,54,2,in_house_tool,yes
+A0332,Stonebrook Line Maintenance,FS_MM,Telecom Installation,1000,United Kingdom,R05,true,2025-09-06,674,11,spreadsheets,no
+A0333,Redwater Maintenance,FS_MM,Utilities Maintenance,288,Netherlands,R05,false,2025-09-14,227,6,legacy_scheduling_software,no
+A0334,Stonebrook Line Health Services,HC_MM,Home Care,191,Germany,R11,false,2025-11-17,93,3,legacy_scheduling_software,yes
+A0335,Maplecross Distribution,LOG_MM,Freight and Transport,625,Germany,R04,false,2026-02-19,419,11,spreadsheets,yes
+A0336,Stonebrook Bridge Haulage,LOG_ENT,Freight and Transport,1087,Austria,R04,false,2025-08-02,580,13,spreadsheets,yes
+A0337,Quillgate Clinics,HC_MM,Diagnostic Labs,243,France,R10,false,2026-03-02,131,3,legacy_scheduling_software,yes
+A0338,Summerfield Yard Engineering Services,FS_SMB,Facilities Maintenance,31,Spain,R07,false,2025-10-05,21,1,competitor_tool,yes
+A0339,Alder Maintenance,FS_MM,Telecom Installation,179,Netherlands,R08,false,2025-12-14,90,3,competitor_tool,no
+A0340,Garnet Line Engineering Services,FS_SMB,Telecom Installation,22,France,R07,true,2025-10-09,12,1,spreadsheets,no
+A0341,Northfold Engineering Services,FS_SMB,Telecom Installation,46,Belgium,R07,false,2025-07-28,37,1,legacy_scheduling_software,no
+A0342,Willowmere Yard Installations,FS_SMB,Telecom Installation,31,United Kingdom,R07,false,2025-08-31,20,1,spreadsheets,no
+A0343,Kestrel Ridge Market,RET_MM,Grocery Retail,260,France,R05,false,2025-10-08,128,2,in_house_tool,no
+A0344,Birchfield Field Services,FS_MM,Telecom Installation,335,Belgium,R06,false,2025-10-22,223,4,none,no
+A0345,Whitlock Cross Technical Services,FS_SMB,Utilities Maintenance,59,Spain,R06,true,2025-11-03,48,1,legacy_scheduling_software,no
+A0346,Glenmoor Courier,LOG_ENT,Courier Services,1701,Ireland,R04,false,2025-10-29,1084,21,none,no
+A0347,Eastvale Clinics,HC_MM,Home Care,108,Spain,R10,false,2025-09-05,51,2,spreadsheets,no
+A0348,Rowanbank Line Maintenance,FS_MM,Telecom Installation,472,Spain,R05,false,2025-08-23,243,7,none,yes
+A0349,Linden Transport,LOG_MM,Last-mile Delivery,149,France,R11,false,2025-12-23,100,4,legacy_scheduling_software,yes
+A0350,Greywater Technical Services,FS_MM,Utilities Maintenance,223,Spain,R05,true,2025-08-22,122,4,none,no
+A0351,Inglenook Quay Retail,RET_MM,Grocery Retail,833,France,R11,false,2026-01-08,444,9,spreadsheets,yes
+A0352,Ashgrove Market,RET_MM,Consumer Electronics Retail,537,Netherlands,R07,true,2026-01-01,179,7,legacy_scheduling_software,no
+A0353,Halcyon Cross Field Services,FS_MM,Electrical Contracting,169,United Kingdom,R05,false,2026-01-11,98,2,legacy_scheduling_software,no
+A0354,Silverlake Cargo,LOG_ENT,Warehousing and Distribution,2863,Ireland,R05,false,2025-10-08,1814,28,in_house_tool,no
+A0355,Windrush Vale Logistics,LOG_MM,Warehousing and Distribution,547,Portugal,R04,false,2025-10-21,343,9,in_house_tool,no
+A0356,Windrush Market,RET_MM,Consumer Electronics Retail,967,France,R05,false,2025-09-17,440,8,legacy_scheduling_software,no
+A0357,Thornbury Quay Cargo,LOG_MM,Courier Services,207,Belgium,R11,false,2025-12-18,141,2,in_house_tool,no
+A0358,Northfold Courier,LOG_MM,Courier Services,291,Spain,R04,true,2025-09-23,186,3,legacy_scheduling_software,yes
+A0359,Ambergate Reach Courier,LOG_MM,Freight and Transport,111,Germany,R11,true,2026-02-14,49,1,competitor_tool,no
+A0360,Millbrook Home & Garden,RET_MM,Grocery Retail,676,Spain,R09,false,2025-09-25,322,12,legacy_scheduling_software,no
+A0361,Kingsmead Maintenance,FS_SMB,Telecom Installation,47,Poland,R10,false,2025-09-28,33,1,legacy_scheduling_software,yes
+A0362,Zephyr Bridge Logistics,LOG_MM,Warehousing and Distribution,606,Portugal,R04,false,2025-10-25,392,7,none,yes
+A0363,Eastvale Reach Cargo,LOG_MM,Freight and Transport,1000,Austria,R08,false,2026-03-23,618,9,in_house_tool,yes
+A0364,Larchmoor Bridge Technical Services,FS_SMB,Utilities Maintenance,33,Spain,R10,false,2025-08-10,19,1,in_house_tool,no
+A0365,Ashgrove Works Home Care,HC_MM,Diagnostic Labs,763,Germany,R10,false,2026-06-05,316,7,legacy_scheduling_software,no
+A0366,Windrush Maintenance,FS_SMB,HVAC and Building Services,25,France,R10,false,2025-11-08,19,1,spreadsheets,no
+A0367,Willowmere Yard Technical Services,FS_SMB,Electrical Contracting,24,United Kingdom,R06,false,2025-12-19,13,1,spreadsheets,no
+A0368,Copperfield Distribution,LOG_ENT,Last-mile Delivery,5313,Germany,R04,false,2025-10-10,3494,84,in_house_tool,yes
+A0369,Valewood Yard Clinics,HC_MM,Diagnostic Labs,136,Germany,R11,false,2026-02-21,48,2,legacy_scheduling_software,no
+A0370,Redwater Grocers,RET_MM,Grocery Retail,476,Germany,R07,false,2025-09-04,167,7,spreadsheets,no
+A0371,Summerfield Health Services,HC_MM,Private Clinics,969,Spain,R10,false,2025-08-06,498,19,legacy_scheduling_software,yes
+A0372,Gresham Health Services,HC_MM,Diagnostic Labs,259,Spain,R07,false,2026-06-06,98,5,competitor_tool,no
+A0373,Drummond Field Services,FS_MM,Facilities Maintenance,282,France,R05,true,2024-10-01,162,2,spreadsheets,no
+A0374,Kestrel Engineering Services,FS_MM,Telecom Installation,567,Germany,R05,true,2025-12-16,392,10,in_house_tool,yes
+A0375,Marlow Installations,FS_MM,Utilities Maintenance,738,Poland,R10,true,2024-12-24,408,8,spreadsheets,yes
+A0376,Raventhorpe Stores,RET_MM,Fashion Retail,233,Austria,R05,true,2025-12-14,95,3,legacy_scheduling_software,no
+A0377,Lowmoor Logistics,LOG_MM,Freight and Transport,128,France,R08,false,2025-08-12,77,1,none,yes
+A0378,Cobalt Maintenance,FS_MM,HVAC and Building Services,659,France,R05,true,2024-10-19,440,15,none,yes
+A0379,Willowmere Works Courier,LOG_ENT,Freight and Transport,1623,France,R05,false,2025-10-18,760,14,legacy_scheduling_software,no
+A0380,Pendle Maintenance,FS_SMB,Electrical Contracting,79,Spain,R06,true,2025-10-03,65,1,legacy_scheduling_software,no
+A0381,Silverlake Installations,FS_SMB,Facilities Maintenance,26,Poland,R06,false,2025-10-27,18,1,spreadsheets,yes
+A0382,Raventhorpe Clinics,HC_MM,Home Care,231,Germany,R07,false,2025-09-09,107,3,legacy_scheduling_software,no
+A0383,Linden Bridge Home & Garden,RET_MM,Grocery Retail,429,Italy,R07,false,2025-11-20,191,5,none,yes
+A0384,Inglenook Ridge Field Services,FS_MM,Electrical Contracting,300,France,R10,false,2025-09-05,221,3,competitor_tool,yes
+A0385,Drummond Maintenance,FS_MM,Facilities Maintenance,308,France,R05,true,2025-12-19,161,7,spreadsheets,no
+A0386,Quillgate Courier,LOG_MM,Warehousing and Distribution,435,Denmark,R11,false,2026-02-18,233,5,legacy_scheduling_software,no
+A0387,Hollin Vale Grocers,RET_MM,DIY and Home Improvement,540,France,R07,false,2025-09-15,202,5,competitor_tool,no
+A0388,Rowanbank Stores,RET_MM,Consumer Electronics Retail,101,Italy,R07,true,2025-11-29,53,2,none,no
+A0389,Yarrow Yard Market,RET_MM,Consumer Electronics Retail,444,Italy,R09,false,2026-01-19,162,4,none,yes
+A0390,Lowmoor Yard Market,RET_MM,Fashion Retail,727,Sweden,R07,false,2025-11-12,313,9,competitor_tool,yes
+A0391,Heronsgate Cross Cargo,LOG_MM,Warehousing and Distribution,187,Germany,R04,false,2025-11-19,128,2,legacy_scheduling_software,no
+A0392,Marlow Works Distribution,LOG_MM,Courier Services,269,Spain,R11,true,2026-01-09,142,3,in_house_tool,no
+A0393,Brightwell Home Care,HC_MM,Private Clinics,940,Portugal,R07,false,2026-05-05,548,8,spreadsheets,no
+A0394,Brackenridge Ridge Freight,LOG_MM,Freight and Transport,1000,United Kingdom,R04,false,2026-03-30,668,15,legacy_scheduling_software,no
+A0395,Pendle Ridge Courier,LOG_ENT,Courier Services,3682,Germany,R05,true,2025-07-20,2321,31,in_house_tool,yes
+A0396,Cairnholt Technical Services,FS_SMB,HVAC and Building Services,48,Germany,R10,false,2025-12-02,39,1,legacy_scheduling_software,no
+A0397,Willowmere Stores,RET_MM,DIY and Home Improvement,284,Spain,R09,false,2025-12-14,95,5,legacy_scheduling_software,no
+A0398,Raventhorpe Cross Grocers,RET_MM,Fashion Retail,458,France,R11,false,2025-09-05,240,5,competitor_tool,no
+A0399,Marlow Cargo,LOG_ENT,Courier Services,2324,Sweden,R04,false,2025-10-10,1454,31,competitor_tool,no
+A0400,Thornbury Installations,FS_SMB,Utilities Maintenance,21,Austria,R07,false,2026-01-04,14,1,competitor_tool,no
+A0401,Heronsgate Home & Garden,RET_MM,Fashion Retail,429,Germany,R11,false,2025-09-06,139,4,legacy_scheduling_software,yes
+A0402,Cobalt Bay Transport,LOG_ENT,Last-mile Delivery,1226,Germany,R05,true,2024-08-08,873,21,spreadsheets,no
+A0403,Ambergate Home & Garden,RET_MM,DIY and Home Improvement,396,Spain,R11,false,2025-12-27,166,8,none,no
+A0404,Redwater Logistics,LOG_MM,Freight and Transport,344,Germany,R08,false,2025-10-22,232,3,spreadsheets,no
+A0405,Thornbury Cross Medical Transport,HC_MM,Medical Transport,562,Netherlands,R07,false,2025-01-18,251,5,competitor_tool,no
+A0406,Ashgrove Home & Garden,RET_MM,DIY and Home Improvement,388,Ireland,R07,false,2025-10-29,206,4,legacy_scheduling_software,no
+A0407,Copperfield Courier,LOG_ENT,Courier Services,1964,Italy,R04,false,2026-03-02,1076,31,spreadsheets,no
+A0408,Silverlake Works Maintenance,FS_MM,Utilities Maintenance,409,Denmark,R06,false,2025-12-15,323,5,competitor_tool,no
+A0409,Silverlake Vale Maintenance,FS_SMB,Electrical Contracting,56,France,R07,false,2026-02-08,37,1,competitor_tool,no
+A0410,Dunmore Transport,LOG_MM,Freight and Transport,779,United Kingdom,R08,false,2025-12-20,525,13,competitor_tool,no
+A0411,Sandford Freight,LOG_MM,Last-mile Delivery,684,Spain,R08,false,2026-02-16,293,8,none,yes
+A0412,Ridgeway Home Care,HC_MM,Medical Transport,185,Sweden,R07,false,2025-01-13,90,2,spreadsheets,yes
+A0413,Oakhurst Yard Care Group,HC_MM,Medical Transport,733,Germany,R11,false,2025-09-25,337,8,none,yes
+A0414,Oakhurst Engineering Services,FS_MM,Facilities Maintenance,352,Denmark,R06,false,2025-09-09,193,4,spreadsheets,no
+A0415,Rowanbank Freight,LOG_ENT,Courier Services,1184,Poland,R04,false,2025-10-25,686,11,spreadsheets,no
+A0416,Clearwell Quay Installations,FS_MM,Telecom Installation,487,France,R06,false,2026-01-22,384,6,legacy_scheduling_software,no
+A0417,Windrush Quay Installations,FS_SMB,Electrical Contracting,20,France,R07,false,2025-12-10,10,1,spreadsheets,no
+A0418,Blackthorn Maintenance,FS_MM,Utilities Maintenance,720,United Kingdom,R08,false,2026-01-23,412,7,none,no
+A0419,Larchmoor Retail,RET_MM,Consumer Electronics Retail,671,Netherlands,R11,false,2025-11-21,217,6,spreadsheets,yes
+A0420,Ashgrove Yard Engineering Services,FS_SMB,Facilities Maintenance,23,Italy,R06,true,2025-01-20,16,1,legacy_scheduling_software,no
+A0421,Thornbury Bridge Installations,FS_MM,Facilities Maintenance,209,Ireland,R05,true,2025-11-04,145,2,none,yes
+A0422,Alder Stores,RET_MM,DIY and Home Improvement,433,Netherlands,R11,false,2025-08-11,148,4,competitor_tool,no
+A0423,Blackthorn Point Market,RET_MM,Grocery Retail,1000,Sweden,R11,false,2025-10-29,501,12,spreadsheets,yes
+A0424,Copperfield Gate Retail,RET_MM,Grocery Retail,889,Italy,R11,false,2025-09-04,451,21,competitor_tool,yes
+A0425,Clearwell Grocers,RET_MM,Grocery Retail,436,Ireland,R05,true,2025-11-01,186,7,competitor_tool,yes
+A0426,Everley Point Courier,LOG_ENT,Freight and Transport,9448,Ireland,R09,false,2026-03-24,4955,107,none,no
+A0427,Ambergate Freight,LOG_ENT,Warehousing and Distribution,1882,United Kingdom,R04,false,2025-12-11,929,25,spreadsheets,yes
+A0428,Silverlake Bridge Medical Transport,HC_MM,Home Care,320,United Kingdom,R07,false,2024-11-16,181,3,spreadsheets,yes
+A0429,Saltmarsh Freight,LOG_MM,Courier Services,490,Belgium,R04,true,2025-08-30,274,8,legacy_scheduling_software,yes
+A0430,Bellwether Transport,LOG_MM,Courier Services,316,Germany,R11,false,2025-11-18,202,3,legacy_scheduling_software,yes
+A0431,Linden Works Field Services,FS_MM,Electrical Contracting,350,Netherlands,R10,false,2026-01-12,286,3,none,no
+A0432,Windrush Line Maintenance,FS_MM,Telecom Installation,172,France,R08,true,2025-10-05,142,3,spreadsheets,yes
+A0433,Merrow Technical Services,FS_MM,Electrical Contracting,157,Sweden,R10,false,2025-12-05,112,1,none,yes
+A0434,Kingsmead Installations,FS_MM,HVAC and Building Services,128,United Kingdom,R08,false,2026-01-23,99,3,legacy_scheduling_software,no
+A0435,Greywater Vale Logistics,LOG_ENT,Freight and Transport,3965,United Kingdom,R04,false,2025-11-30,1903,52,spreadsheets,no
+A0436,Farrowdale Ridge Home & Garden,RET_MM,Consumer Electronics Retail,510,Belgium,R07,true,2026-02-12,182,5,in_house_tool,no
+A0437,Marlow Point Installations,FS_MM,Facilities Maintenance,472,Portugal,R10,false,2025-08-28,359,8,legacy_scheduling_software,yes
+A0438,Fallowmere Transport,LOG_MM,Last-mile Delivery,306,Portugal,R08,false,2026-03-02,129,3,in_house_tool,yes
+A0439,Hazelwick Maintenance,FS_SMB,Utilities Maintenance,36,United Kingdom,R10,false,2026-02-22,27,1,spreadsheets,yes
+A0440,Saltmarsh Cross Cargo,LOG_MM,Warehousing and Distribution,540,Spain,R08,true,2025-08-27,384,5,legacy_scheduling_software,no
+A0441,Pendle Cross Installations,FS_SMB,Electrical Contracting,53,France,R07,true,2025-12-08,30,1,legacy_scheduling_software,no
+A0442,Hollin Yard Transport,LOG_MM,Freight and Transport,213,Sweden,R11,false,2026-03-20,131,3,spreadsheets,yes
+A0443,Ambergate Care Group,HC_MM,Diagnostic Labs,227,Ireland,R10,false,2026-04-01,119,3,competitor_tool,no
+A0444,Dunmore Retail,RET_MM,Fashion Retail,620,Belgium,R05,false,2025-09-18,329,7,competitor_tool,no
+A0445,Farrowdale Yard Haulage,LOG_MM,Last-mile Delivery,361,Germany,R11,false,2025-09-12,209,7,legacy_scheduling_software,yes
+A0446,Whitlock Yard Health Services,HC_MM,Medical Transport,183,Germany,R11,false,2025-06-23,68,2,legacy_scheduling_software,no
+A0447,Raventhorpe Transport,LOG_ENT,Courier Services,1107,Ireland,R04,false,2026-01-15,634,28,competitor_tool,yes
+A0448,Ironbridge Cargo,LOG_ENT,Freight and Transport,6064,Poland,R09,false,2025-09-08,2964,64,competitor_tool,yes
+A0449,Clearwell Installations,FS_MM,Electrical Contracting,295,Italy,R06,false,2025-12-16,175,3,spreadsheets,yes
+A0450,Millbrook Medical Transport,HC_MM,Medical Transport,195,France,R11,false,2026-07-03,76,2,spreadsheets,yes
+A0451,Brackenridge Point Technical Services,FS_SMB,Utilities Maintenance,66,Belgium,R06,true,2025-08-23,48,1,competitor_tool,no
+A0452,Everley Technical Services,FS_SMB,Telecom Installation,53,Netherlands,R07,false,2025-10-15,29,1,spreadsheets,no
+A0453,Ironbridge Distribution,LOG_MM,Last-mile Delivery,364,Italy,R11,false,2026-02-06,242,3,competitor_tool,no
+A0454,Tallow Reach Installations,FS_MM,Telecom Installation,526,United Kingdom,R06,false,2026-01-08,319,5,competitor_tool,no
+A0455,Northfold Line Freight,LOG_MM,Warehousing and Distribution,147,United Kingdom,R11,true,2025-10-12,85,2,legacy_scheduling_software,no
+A0456,Kestrel Bridge Medical Transport,HC_MM,Diagnostic Labs,321,Italy,R11,false,2025-10-10,171,4,none,yes
+A0457,Pendle Haulage,LOG_MM,Freight and Transport,1000,Austria,R08,false,2025-10-07,508,11,spreadsheets,no
+A0458,Pinecrest Technical Services,FS_MM,Facilities Maintenance,269,Sweden,R06,true,2025-05-29,169,3,none,yes
+A0459,Pinecrest Cross Home & Garden,RET_MM,DIY and Home Improvement,193,France,R05,false,2025-11-26,96,2,competitor_tool,no
+A0460,Windrush Retail,RET_MM,DIY and Home Improvement,272,Italy,R11,false,2025-12-06,94,5,competitor_tool,no
+A0461,Otterburn Market,RET_MM,DIY and Home Improvement,304,Belgium,R07,false,2025-12-31,125,5,spreadsheets,no
+A0462,Blackthorn Bay Field Services,FS_MM,Facilities Maintenance,434,Denmark,R06,false,2025-08-22,298,5,legacy_scheduling_software,no
+A0463,Kestrel Maintenance,FS_MM,HVAC and Building Services,347,Spain,R08,true,2025-12-17,197,4,legacy_scheduling_software,no
+A0464,Juniper Works Home Care,HC_MM,Private Clinics,623,Germany,R11,false,2025-10-26,260,9,none,no
+A0465,Fernhill Field Services,FS_MM,Telecom Installation,352,Spain,R08,false,2025-08-09,183,4,legacy_scheduling_software,no
+A0466,Kestrel Quay Haulage,LOG_ENT,Freight and Transport,3174,Germany,R09,false,2025-12-20,2088,29,legacy_scheduling_software,yes
+A0467,Rowanbank Engineering Services,FS_MM,Facilities Maintenance,236,Denmark,R10,true,2024-11-25,117,3,spreadsheets,yes
+A0468,Larchmoor Care Group,HC_MM,Medical Transport,407,Poland,R10,false,2025-12-07,238,4,legacy_scheduling_software,no
+A0469,Merrow Yard Field Services,FS_SMB,HVAC and Building Services,65,United Kingdom,R06,true,2025-10-10,49,1,none,yes
+A0470,Ambergate Cargo,LOG_MM,Courier Services,284,France,R04,false,2026-02-21,140,3,none,yes
+A0471,Lockwood Distribution,LOG_ENT,Last-mile Delivery,3302,Netherlands,R09,false,2025-09-26,2027,39,none,no
+A0472,Copperfield Gate Care Group,HC_MM,Diagnostic Labs,160,Portugal,R11,false,2026-03-12,89,2,none,yes
+A0473,Millbrook Maintenance,FS_SMB,Facilities Maintenance,37,Germany,R07,false,2025-10-13,28,1,legacy_scheduling_software,no
+A0474,Redwater Line Installations,FS_MM,Electrical Contracting,294,Portugal,R06,false,2025-10-04,240,2,spreadsheets,no
+A0475,Whitlock Works Technical Services,FS_MM,Facilities Maintenance,277,Austria,R06,false,2025-08-12,226,5,competitor_tool,yes
+A0476,Kelderby Freight,LOG_MM,Last-mile Delivery,282,Ireland,R08,false,2025-12-28,134,6,legacy_scheduling_software,no
+A0477,Alder Logistics,LOG_ENT,Last-mile Delivery,4159,France,R05,false,2026-03-05,2726,92,spreadsheets,yes
+A0478,Tallow Field Services,FS_MM,Utilities Maintenance,268,Portugal,R06,false,2025-12-29,209,4,spreadsheets,no
+A0479,Silverlake Logistics,LOG_ENT,Courier Services,4922,United Kingdom,R05,false,2025-11-20,2470,110,none,no
+A0480,Lowmoor Reach Home Care,HC_MM,Home Care,211,France,R07,false,2026-09-26,114,3,none,yes
+A0481,Ridgeway Medical Transport,HC_MM,Diagnostic Labs,739,Austria,R07,false,2026-03-08,375,8,spreadsheets,no
+A0482,Pendle Technical Services,FS_SMB,Electrical Contracting,44,United Kingdom,R10,false,2025-08-28,23,1,legacy_scheduling_software,no
+A0483,Everley Field Services,FS_SMB,Facilities Maintenance,68,Netherlands,R06,true,2025-07-22,47,1,spreadsheets,no
+A0484,Gresham Bridge Logistics,LOG_ENT,Warehousing and Distribution,2191,Belgium,R05,false,2025-10-26,1356,42,spreadsheets,no
+A0485,Quillgate Gate Engineering Services,FS_MM,HVAC and Building Services,109,United Kingdom,R08,false,2025-09-25,84,2,competitor_tool,no
+A0486,Drummond Ridge Maintenance,FS_SMB,Utilities Maintenance,48,Germany,R06,false,2025-10-27,38,1,legacy_scheduling_software,yes
+A0487,Glenmoor Transport,LOG_MM,Last-mile Delivery,414,Germany,R08,false,2025-09-18,236,5,legacy_scheduling_software,no
+A0488,Northfold Home Care,HC_MM,Private Clinics,185,France,R07,true,2025-12-16,77,2,spreadsheets,yes
+A0489,Dunmore Distribution,LOG_MM,Freight and Transport,474,Netherlands,R08,false,2026-03-02,261,10,spreadsheets,yes
+A0490,Willowmere Cargo,LOG_MM,Courier Services,133,Germany,R08,false,2026-04-20,84,1,none,yes
+A0491,Ambergate Cross Technical Services,FS_SMB,Facilities Maintenance,26,France,R06,true,2025-08-09,22,1,in_house_tool,no
+A0492,Silverlake Field Services,FS_SMB,HVAC and Building Services,29,Germany,R10,false,2026-01-02,19,1,spreadsheets,yes
+A0493,Quillgate Maintenance,FS_SMB,Telecom Installation,85,Belgium,R10,false,2026-01-06,69,2,competitor_tool,no
+A0494,Harbor Stores,RET_MM,Grocery Retail,551,France,R09,true,2024-08-11,272,12,legacy_scheduling_software,yes
+A0495,Quillgate Logistics,LOG_MM,Warehousing and Distribution,436,Denmark,R04,true,2026-01-03,200,5,spreadsheets,no
+A0496,Redwater Transport,LOG_ENT,Last-mile Delivery,1001,Ireland,R04,false,2026-02-20,642,9,none,yes
+A0497,Brackenridge Ridge Grocers,RET_MM,Grocery Retail,296,Poland,R05,false,2025-10-11,121,6,none,yes
+A0498,Rowanbank Field Services,FS_SMB,Facilities Maintenance,92,Germany,R10,false,2025-12-30,71,2,in_house_tool,no
+A0499,Wexcombe Technical Services,FS_MM,Telecom Installation,316,Spain,R05,false,2026-01-03,204,4,spreadsheets,no
+A0500,Sandford Bay Health Services,HC_MM,Private Clinics,324,Belgium,R07,false,2025-08-23,164,4,competitor_tool,yes
+A0501,Merrow Care Group,HC_MM,Medical Transport,193,Netherlands,R10,false,2025-12-23,95,2,spreadsheets,yes
+A0502,Kelderby Bridge Haulage,LOG_MM,Freight and Transport,459,Belgium,R08,false,2026-03-13,283,6,spreadsheets,no
+A0503,Kestrel Technical Services,FS_SMB,Facilities Maintenance,100,Spain,R06,false,2025-09-30,80,1,competitor_tool,no
+A0504,Brackenridge Logistics,LOG_MM,Warehousing and Distribution,358,Germany,R11,false,2025-09-02,184,5,spreadsheets,yes
+A0505,Stonebrook Distribution,LOG_MM,Last-mile Delivery,280,Spain,R11,false,2025-08-23,163,2,none,no
+A0506,Cobalt Courier,LOG_ENT,Freight and Transport,1001,Italy,R09,false,2026-03-08,655,23,in_house_tool,no
+A0507,Rowanbank Installations,FS_MM,Utilities Maintenance,410,Belgium,R05,false,2026-01-16,230,6,spreadsheets,no
+A0508,Ridgeway Distribution,LOG_ENT,Last-mile Delivery,2061,Germany,R09,false,2025-12-28,1081,51,competitor_tool,yes
+A0509,Glenmoor Bay Logistics,LOG_ENT,Warehousing and Distribution,5102,France,R09,false,2025-09-11,3283,84,none,no
+A0510,Kestrel Installations,FS_SMB,HVAC and Building Services,88,Belgium,R07,false,2026-02-01,61,2,none,yes
+A0511,Zephyr Point Distribution,LOG_MM,Courier Services,1000,Poland,R08,false,2025-08-11,638,25,legacy_scheduling_software,no
+A0512,Silverlake Health Services,HC_MM,Medical Transport,700,France,R07,false,2026-01-02,273,12,spreadsheets,no
+A0513,Garnet Home & Garden,RET_MM,Fashion Retail,287,Portugal,R11,false,2025-12-13,137,3,in_house_tool,yes
+A0514,Tidewell Bridge Health Services,HC_MM,Home Care,249,Belgium,R07,false,2025-08-09,102,3,spreadsheets,no
+A0515,Kelderby Quay Maintenance,FS_MM,Electrical Contracting,307,Italy,R06,false,2025-08-06,250,3,spreadsheets,yes
+A0516,Ambergate Technical Services,FS_SMB,Telecom Installation,37,Germany,R10,true,2025-08-20,19,1,in_house_tool,no
+A0517,Hazelwick Bridge Freight,LOG_ENT,Freight and Transport,1717,Italy,R05,false,2025-11-18,1082,31,competitor_tool,no
+A0518,Ambergate Yard Technical Services,FS_SMB,Electrical Contracting,34,Belgium,R06,true,2025-10-06,23,1,in_house_tool,yes
+A0519,Quillgate Bridge Engineering Services,FS_SMB,Electrical Contracting,94,Germany,R06,true,2025-12-30,77,2,none,yes
+A0520,Whitlock Maintenance,FS_MM,Telecom Installation,337,Netherlands,R08,false,2025-12-10,254,3,competitor_tool,no
+A0521,Birchfield Clinics,HC_MM,Diagnostic Labs,436,Germany,R11,false,2026-03-20,217,5,none,no
+A0522,Whitlock Installations,FS_SMB,Electrical Contracting,90,Germany,R06,false,2025-10-02,66,1,none,no
+A0523,Halcyon Stores,RET_MM,Grocery Retail,213,Germany,R09,false,2025-10-19,91,3,legacy_scheduling_software,no
+A0524,Tidewell Transport,LOG_MM,Freight and Transport,304,Portugal,R04,false,2026-05-01,178,3,spreadsheets,no
+A0525,Drummond Point Market,RET_MM,DIY and Home Improvement,365,France,R09,false,2025-09-30,135,5,competitor_tool,no
+A0526,Eskdale Cross Engineering Services,FS_SMB,Facilities Maintenance,51,Sweden,R07,false,2025-09-12,29,1,spreadsheets,yes
+A0527,Heronsgate Yard Courier,LOG_MM,Warehousing and Distribution,208,Germany,R08,false,2026-03-23,131,3,none,yes
+A0528,Fernhill Gate Engineering Services,FS_SMB,Utilities Maintenance,57,United Kingdom,R10,false,2025-10-15,35,1,legacy_scheduling_software,yes
+A0529,Marlow Point Freight,LOG_MM,Warehousing and Distribution,292,Denmark,R08,false,2026-03-28,178,3,competitor_tool,no
+A0530,Hollin Field Services,FS_SMB,Electrical Contracting,52,Austria,R10,true,2025-09-06,30,1,none,yes
+A0531,Linden Bay Haulage,LOG_MM,Warehousing and Distribution,310,Austria,R08,false,2025-12-29,182,7,none,yes
+A0532,Larchmoor Grocers,RET_MM,Grocery Retail,1000,Italy,R07,false,2025-08-23,466,14,none,no
+A0533,Drummond Gate Field Services,FS_SMB,HVAC and Building Services,91,France,R06,true,2025-09-12,51,1,spreadsheets,yes
+A0534,Larchmoor Yard Home & Garden,RET_MM,DIY and Home Improvement,468,Italy,R09,false,2025-11-20,243,8,legacy_scheduling_software,no
+A0535,Quillgate Works Home Care,HC_MM,Medical Transport,221,Spain,R10,false,2026-02-16,113,4,legacy_scheduling_software,no
+A0536,Inglenook Technical Services,FS_SMB,HVAC and Building Services,23,Austria,R10,false,2025-08-09,16,1,spreadsheets,yes
+A0537,Pinecrest Installations,FS_SMB,Telecom Installation,37,France,R06,true,2025-11-05,26,1,none,no
+A0538,Summerfield Cross Field Services,FS_SMB,Electrical Contracting,20,France,R10,false,2025-07-26,14,1,spreadsheets,yes
+A0539,Marlow Yard Grocers,RET_MM,Grocery Retail,1000,Poland,R05,false,2025-08-10,330,22,legacy_scheduling_software,no
+A0540,Clearwell Yard Installations,FS_MM,Facilities Maintenance,464,Spain,R06,false,2026-02-02,359,5,legacy_scheduling_software,no
+A0541,Brightwell Market,RET_MM,Consumer Electronics Retail,137,Portugal,R05,false,2025-11-08,59,1,legacy_scheduling_software,no
+A0542,Pinecrest Distribution,LOG_ENT,Courier Services,1686,France,R04,false,2025-08-19,1149,22,none,yes
+A0543,Clearwell Maintenance,FS_SMB,Facilities Maintenance,74,United Kingdom,R10,true,2025-06-27,43,1,spreadsheets,yes
+A0544,Whitlock Yard Clinics,HC_MM,Diagnostic Labs,443,Ireland,R07,false,2025-10-31,158,6,spreadsheets,no
+A0545,Linden Clinics,HC_MM,Medical Transport,925,Italy,R07,false,2026-05-29,405,9,none,no
+A0546,Juniper Quay Technical Services,FS_SMB,Telecom Installation,25,Netherlands,R07,false,2025-12-13,14,1,spreadsheets,yes
+A0547,Otterburn Cross Courier,LOG_MM,Warehousing and Distribution,238,Denmark,R08,false,2026-02-16,170,2,legacy_scheduling_software,no
+A0548,Eskdale Clinics,HC_MM,Medical Transport,372,Germany,R10,false,2026-03-04,169,5,legacy_scheduling_software,yes
+A0549,Larchmoor Vale Maintenance,FS_MM,Electrical Contracting,879,Belgium,R08,false,2026-01-13,610,18,legacy_scheduling_software,no
+A0550,Silverlake Yard Technical Services,FS_SMB,HVAC and Building Services,100,France,R10,false,2026-01-21,82,2,competitor_tool,no
+A0551,Ashgrove Quay Stores,RET_MM,DIY and Home Improvement,221,United Kingdom,R09,false,2025-11-08,79,3,competitor_tool,no
+A0552,Pinecrest Health Services,HC_MM,Medical Transport,643,Italy,R07,false,2026-04-07,242,8,spreadsheets,no
+A0553,Summerfield Clinics,HC_MM,Home Care,203,Sweden,R10,false,2025-09-02,115,4,legacy_scheduling_software,yes
+A0554,Dunmore Point Installations,FS_SMB,HVAC and Building Services,30,France,R07,false,2025-09-03,22,1,in_house_tool,no
+A0555,Gresham Point Retail,RET_MM,DIY and Home Improvement,174,Sweden,R07,true,2026-01-18,91,3,competitor_tool,no
+A0556,Umber Works Courier,LOG_ENT,Courier Services,4371,France,R05,true,2025-12-09,2602,46,competitor_tool,no
+A0557,Orchard Freight,LOG_ENT,Warehousing and Distribution,2188,Germany,R04,false,2026-01-17,1055,43,spreadsheets,yes
+A0558,Gresham Retail,RET_MM,Consumer Electronics Retail,126,Sweden,R09,false,2025-08-29,48,2,legacy_scheduling_software,no
+A0559,Kelderby Cargo,LOG_ENT,Last-mile Delivery,4360,Denmark,R09,false,2025-10-15,2510,63,spreadsheets,no
+A0560,Hazelwick Care Group,HC_MM,Diagnostic Labs,411,Germany,R07,false,2025-12-13,146,4,in_house_tool,no
+A0561,Fernhill Gate Stores,RET_MM,Consumer Electronics Retail,585,Netherlands,R05,false,2026-01-03,209,5,competitor_tool,no
+A0562,Clearwell Works Freight,LOG_ENT,Last-mile Delivery,1861,Germany,R04,false,2025-08-30,1267,18,competitor_tool,yes
+A0563,Halcyon Yard Distribution,LOG_MM,Freight and Transport,696,United Kingdom,R08,false,2025-11-11,363,8,legacy_scheduling_software,no
+A0564,Copperfield Haulage,LOG_MM,Last-mile Delivery,150,United Kingdom,R04,false,2025-11-09,99,2,spreadsheets,yes
+A0565,Umber Health Services,HC_MM,Diagnostic Labs,152,United Kingdom,R07,false,2025-11-20,83,2,none,yes
+A0566,Copperfield Reach Retail,RET_MM,DIY and Home Improvement,344,France,R05,false,2025-09-07,155,8,spreadsheets,no
+A0567,Clearwell Point Installations,FS_SMB,Electrical Contracting,22,Germany,R06,false,2025-11-21,16,1,none,no
+A0568,Pendle Distribution,LOG_ENT,Warehousing and Distribution,6552,France,R09,false,2026-01-29,3325,72,spreadsheets,yes
+A0569,Pendle Courier,LOG_ENT,Last-mile Delivery,2432,Spain,R04,false,2026-01-17,1067,23,none,yes
+A0570,Kingsmead Line Maintenance,FS_SMB,Utilities Maintenance,45,Sweden,R06,false,2025-11-11,24,1,legacy_scheduling_software,no
+A0571,Marlow Maintenance,FS_SMB,Electrical Contracting,40,Spain,R07,false,2025-10-16,27,1,legacy_scheduling_software,yes
+A0572,Hollin Cross Logistics,LOG_ENT,Freight and Transport,3889,Austria,R09,true,2025-10-10,1816,33,none,yes
+A0573,Ironbridge Works Installations,FS_MM,HVAC and Building Services,226,Germany,R10,true,2025-08-07,127,3,none,no
+A0574,Oakhurst Field Services,FS_SMB,Facilities Maintenance,86,Austria,R07,true,2025-09-16,48,1,legacy_scheduling_software,yes
+A0575,Kingsmead Point Field Services,FS_MM,Facilities Maintenance,704,Spain,R05,true,2024-12-16,584,6,none,no
+A0576,Heronsgate Retail,RET_MM,Fashion Retail,280,Spain,R11,false,2026-01-01,92,3,none,no
+A0577,Redwater Yard Health Services,HC_MM,Diagnostic Labs,134,France,R11,false,2026-03-07,80,2,competitor_tool,no
+A0578,Elmstead Distribution,LOG_ENT,Freight and Transport,2534,France,R05,false,2026-02-09,1191,31,competitor_tool,no
+A0579,Brightwell Transport,LOG_MM,Last-mile Delivery,296,Portugal,R04,false,2025-12-15,151,3,legacy_scheduling_software,no
+A0580,Farrowdale Line Care Group,HC_MM,Home Care,318,Italy,R11,false,2025-10-19,171,7,competitor_tool,no
+A0581,Whitlock Bay Logistics,LOG_ENT,Last-mile Delivery,2195,Netherlands,R04,false,2026-01-27,1520,27,spreadsheets,yes
+A0582,Cobalt Ridge Distribution,LOG_MM,Freight and Transport,253,Portugal,R04,false,2025-10-19,173,3,spreadsheets,no
+A0583,Saltmarsh Line Clinics,HC_MM,Medical Transport,638,Germany,R10,false,2025-09-06,313,8,competitor_tool,yes
+A0584,Windrush Works Retail,RET_MM,Consumer Electronics Retail,185,France,R05,false,2025-10-17,61,3,spreadsheets,no
+A0585,Alder Bridge Haulage,LOG_ENT,Freight and Transport,1281,Ireland,R05,false,2026-04-28,759,13,legacy_scheduling_software,yes
+A0586,Northfold Works Maintenance,FS_MM,HVAC and Building Services,631,Germany,R10,false,2025-12-22,355,8,none,yes
+A0587,Fallowmere Haulage,LOG_MM,Last-mile Delivery,291,Italy,R08,false,2026-02-03,178,3,legacy_scheduling_software,no
+A0588,Ambergate Line Installations,FS_SMB,Telecom Installation,82,Netherlands,R10,true,2025-10-12,64,2,competitor_tool,no
+A0589,Northfold Logistics,LOG_MM,Freight and Transport,663,Netherlands,R11,true,2026-04-07,376,7,none,yes
+A0590,Ashgrove Line Cargo,LOG_ENT,Courier Services,2766,Netherlands,R05,false,2025-09-08,1824,44,legacy_scheduling_software,yes
+A0591,Bellwether Line Installations,FS_SMB,Electrical Contracting,75,Netherlands,R06,true,2025-10-05,42,1,legacy_scheduling_software,no
+A0592,Linden Maintenance,FS_SMB,HVAC and Building Services,66,France,R07,true,2026-01-09,52,1,legacy_scheduling_software,no
+A0593,Birchfield Technical Services,FS_SMB,Electrical Contracting,76,France,R06,true,2025-08-28,39,1,spreadsheets,no
+A0594,Glenmoor Home Care,HC_MM,Private Clinics,823,United Kingdom,R11,false,2026-03-17,397,12,none,no
+A0595,Zephyr Engineering Services,FS_MM,Electrical Contracting,429,Italy,R10,false,2025-10-06,254,8,spreadsheets,yes
+A0596,Quillgate Gate Medical Transport,HC_MM,Diagnostic Labs,504,Germany,R10,false,2025-12-20,250,5,legacy_scheduling_software,no
+A0597,Pendle Bridge Logistics,LOG_MM,Freight and Transport,340,Germany,R08,false,2025-12-25,194,3,competitor_tool,yes
+A0598,Sandford Bay Maintenance,FS_MM,Utilities Maintenance,478,France,R06,false,2026-01-07,323,7,competitor_tool,no
+A0599,Redwater Freight,LOG_ENT,Courier Services,2677,Spain,R05,false,2026-01-20,1658,62,competitor_tool,no
+A0600,Eastvale Bridge Maintenance,FS_MM,Electrical Contracting,382,Netherlands,R05,false,2026-01-07,274,6,competitor_tool,no

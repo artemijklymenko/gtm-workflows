@@ -1,0 +1,34 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Shift Planning Lead",
+    "Public post about overtime and roster changes"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "8d940874204fbb1043928a684c5d808b671c4394167b1fcab97ef84897c1799f",
+  "id": "P-0082",
+  "note": "",
+  "payload": {
+    "account_id": "A0221",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
+    "contact_id": "K0385",
+    "opener": "A public post about overtime and roster changes points at a problem scheduling software is built for. Who builds driver rosters and dispatch at the moment, and how much of it is still done by hand? Nethbrook builds scheduling software for logistics teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G026",
+    "target_role": "problem_owner",
+    "touch_id": "A0221-T3",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Signal on 2026-11-22: relevant post. Goes to problem owner (Shift Planning Lead).",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0221/A0221-T3"
+}

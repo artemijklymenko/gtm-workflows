@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "b8fd4eac793833c18d2e9e6572c9ab83910dbfb795a14c0d8e86f0f66b7273ae",
+  "created_at": "2026-11-24T09:00:00",
+  "decided_at": "2026-11-24T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "They are restructuring the field teams next quarter."
+  ],
+  "executed_at": "2026-11-24T09:00:00",
+  "expires_at": "2026-12-01T09:00:00",
+  "fingerprint": "b8fd4eac793833c18d2e9e6572c9ab83910dbfb795a14c0d8e86f0f66b7273ae",
+  "id": "P-0227",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "reorganisation",
+    "deal_id": "D00713",
+    "flagged_note": false,
+    "meeting_date": "2026-11-23",
+    "new": "reorganisation",
+    "note_id": "N-088",
+    "old": "",
+    "quote": "They are restructuring the field teams next quarter."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00713",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00713"
+}

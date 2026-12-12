@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "ac2bbd1c8dbcce730bcff21c2aa597f0995bd9f58ac9a81b097b79082682586d",
+  "created_at": "2026-11-18T09:00:00",
+  "decided_at": "2026-11-18T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Carys R (the IT lead) joined the call for the first time."
+  ],
+  "executed_at": "2026-11-18T09:00:00",
+  "expires_at": "2026-11-25T09:00:00",
+  "fingerprint": "ac2bbd1c8dbcce730bcff21c2aa597f0995bd9f58ac9a81b097b79082682586d",
+  "id": "P-0207",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00814",
+    "flagged_note": false,
+    "meeting_date": "2026-11-17",
+    "new": "Carys R (technical_lead)",
+    "note_id": "N-081",
+    "old": "",
+    "quote": "Carys R (the IT lead) joined the call for the first time.",
+    "role": "technical_lead",
+    "text": "Carys R"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00814",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00814"
+}

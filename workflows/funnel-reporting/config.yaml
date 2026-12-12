@@ -1,0 +1,54 @@
+# Every rule, threshold, seed and date of the build. Presentation choices (colours, sizes) are in the code.
+seed: 20261211                   # spend generation and the bootstrap
+as_of: 2026-11-30
+window_start: 2025-12-01
+window_end: 2026-11-30
+
+population:
+  cohort: in_window              # pre_window rows are survivors, legacy rows have no losses
+  new_business_sources: [inbound, outbound_sdr, partner]
+  expansion_source: expansion    # counted once in a footnote, in no rate
+  max_amount_eur: 5000000        # a deal amount above this is quarantined as a typing error (the largest in the data is under 400,000)
+
+maturity:
+  percentile: 0.90               # of days from creation to close, resolved new-business deals
+  floor_days: 60                 # never fewer than this, so a tiny sample cannot make everything mature
+
+periods:
+  months: 3                      # last 3 calendar months against the 3 before
+  cohort_months: 2               # latest 2 mature creation months against the 2 before
+
+stale_open_days: 120             # open and no stage change for this long
+
+change_guard:
+  min_deals: 20                  # in each period
+  min_relative_change: 0.10      # smaller moves are never called changes
+  z: 1.96                        # counts and rates
+  bootstrap_resamples: 2000      # means, medians, totals, ratios
+  interval: 0.95
+
+thin_cell_min_entered: 20        # a stage cell with fewer deals entering is thin
+
+leaks:
+  min_entered: 20
+  min_gap: 0.05                  # a cell must sit at least this far below the rest (5 points), or it is noise on a small sample
+  top_n: 5
+
+coverage:
+  quarters_per_year: 4           # quarterly quota is annual quota over 4
+  quota_carries_forward: true    # ASSUMPTION: 2026 quotas stand in for next year
+
+economics:
+  gross_margin: 0.75             # ASSUMPTION: share of recurring revenue kept as gross profit
+  min_won_for_cost_per_won: 10   # fewer won deals and the figure is marked thin
+
+freshness:
+  max_snapshot_age_days: 7       # latest snapshot may be at most this far before the pack date
+  max_history_age_days: 14       # latest stage change may be at most this far before the as-of date
+
+spend_generation:
+  # Cost per opportunity in EUR by source, and a fixed monthly part. Invented, plausible against deal volumes.
+  inbound:      {fixed: 6500,  per_opportunity: 520}
+  outbound_sdr: {fixed: 14000, per_opportunity: 780}
+  partner:      {fixed: 2500,  per_opportunity: 900}
+  noise: 0.12                    # relative, uniform

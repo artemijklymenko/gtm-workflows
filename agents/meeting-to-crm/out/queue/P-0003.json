@@ -1,0 +1,35 @@
+{
+  "action": "crm_update_amount",
+  "approved_fingerprint": "fcf826d8740cdec964c4c2a436ddb3c497c7f14aa0dc216554cde30ea54c88bc",
+  "created_at": "2026-09-22T09:00:00",
+  "decided_at": "2026-09-25T10:00:00",
+  "decided_by": "Hugo Lambert",
+  "edits": [],
+  "evidence": [
+    "annual EUR 44,500 agreed."
+  ],
+  "executed_at": "2026-09-25T10:00:00",
+  "expires_at": "2026-09-29T09:00:00",
+  "fingerprint": "fcf826d8740cdec964c4c2a436ddb3c497c7f14aa0dc216554cde30ea54c88bc",
+  "id": "P-0003",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00691",
+    "flagged_note": false,
+    "meeting_date": "2026-09-21",
+    "new": 44500,
+    "note_id": "N-001",
+    "old": 41200,
+    "quote": "annual EUR 44,500 agreed."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "amount moves the forecast or the price",
+  "result": {
+    "deal_id": "D00691",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00691"
+}

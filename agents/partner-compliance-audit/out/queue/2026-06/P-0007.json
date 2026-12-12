@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "ab283cfd267b9e229b729af8313fa74eea99137c2acef786cd5a438e74a41cf4",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Nethbrook also handles applicant tracking and hiring workflows."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "ab283cfd267b9e229b729af8313fa74eea99137c2acef786cd5a438e74a41cf4",
+  "id": "P-0007",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-43c342dd37",
+    "page": "news",
+    "partner": "P-014",
+    "rule": "C06",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C06 found on P-014 news",
+  "result": {
+    "finding": "F-43c342dd37",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-43c342dd37"
+}

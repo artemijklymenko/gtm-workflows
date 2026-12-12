@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-11-30",
+  "data": {
+    "accounts": 600,
+    "customers": 131,
+    "deals": 958,
+    "open_deals": 236,
+    "quarantined_rows": 0,
+    "reps": 20
+  },
+  "demo": {
+    "audit_chain_ok": true,
+    "audit_entries": 14,
+    "refused": 2,
+    "routed_to_person": 0,
+    "steps": 10,
+    "tool_calls": 11,
+    "writes": 1
+  },
+  "notes": {
+    "caught_by_phrase_scan": 4,
+    "generated": 107,
+    "planted_instruction_notes": 6,
+    "returned_fenced_as_data": 6,
+    "returned_unfenced_or_missing": 0
+  },
+  "roles": {
+    "count": 8,
+    "names": [
+      "ae",
+      "csm",
+      "finance",
+      "manager",
+      "none",
+      "revops",
+      "sdr",
+      "vp"
+    ]
+  },
+  "tools": {
+    "count": 11,
+    "names": [
+      "approve",
+      "deals_needing_attention",
+      "find_deals",
+      "get_account",
+      "get_deal",
+      "list_my_pending_approvals",
+      "pipeline_changes",
+      "pipeline_summary",
+      "propose_deal_update",
+      "reject",
+      "renewals_due"
+    ],
+    "write_tools": [
+      "approve",
+      "propose_deal_update",
+      "reject"
+    ]
+  }
+}

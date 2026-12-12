@@ -1,0 +1,4 @@
+Data protection contact
+Name: privacy mailbox
+Role: shared mailbox
+Email: privacy@applicant-10.example

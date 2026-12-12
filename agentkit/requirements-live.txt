@@ -1,0 +1,3 @@
+# Only for a live model run (python -m agentkit.live and the agents-live-run workflow). Normal tests and CI do not need it.
+-r requirements.txt
+anthropic>=0.40

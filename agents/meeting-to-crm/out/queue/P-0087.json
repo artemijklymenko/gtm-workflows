@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "3fc1d9effcca15666ef4123436de44300abc143f5f89c28427ca4c52913851c0",
+  "created_at": "2026-10-15T09:00:00",
+  "decided_at": "2026-10-15T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Maren L is the technical lead and will join the next call."
+  ],
+  "executed_at": "2026-10-15T09:00:00",
+  "expires_at": "2026-10-22T09:00:00",
+  "fingerprint": "3fc1d9effcca15666ef4123436de44300abc143f5f89c28427ca4c52913851c0",
+  "id": "P-0087",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00708",
+    "flagged_note": false,
+    "meeting_date": "2026-10-14",
+    "new": "Maren L (technical_lead)",
+    "note_id": "N-037",
+    "old": "",
+    "quote": "Maren L is the technical lead and will join the next call.",
+    "role": "technical_lead",
+    "text": "Maren L"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00708",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00708"
+}

@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "7f4e7f9f009d6b97f58ed07dbe9d03d506a428c764bc33b6075f7963a103226a",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Enterprise tier from EUR 30 per seat and month, set-up included."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "7f4e7f9f009d6b97f58ed07dbe9d03d506a428c764bc33b6075f7963a103226a",
+  "id": "P-0023",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-c5098bd5e7",
+    "page": "services",
+    "partner": "P-053",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-053 services",
+  "result": {
+    "finding": "F-c5098bd5e7",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-c5098bd5e7"
+}

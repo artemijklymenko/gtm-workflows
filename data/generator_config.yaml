@@ -1,0 +1,312 @@
+# Behaviour parameters for the Nethbrook data generator.
+# Company facts (prices, segments, team, stages) are in company/company.yaml.
+# Every planted pattern is documented with these values in data/PLANTED_PATTERNS.md.
+
+seed: 20251201
+
+window:
+  start: 2025-12-01
+  end: 2026-11-30
+  warmup_start: 2025-09-01          # deals created from here are kept if still open or won before the window
+  legacy_lookback_months: 36        # legacy customers were won up to this long before the window
+  legacy_min_days_after_ae_start: 450   # a legacy deal closes at least this long after its AE started (cycle + margin)
+
+snapshots:
+  weekday: 0                        # Monday
+  count: 52
+
+work_day: {start_hour: 8, end_hour: 18}
+
+# ------------------------------------------------------------------ accounts
+accounts:
+  per_segment: {LOG_MM: 110, LOG_ENT: 90, FS_SMB: 110, FS_MM: 105, RET_MM: 100, HC_MM: 85}
+  employees:                        # lognormal around the median, cut to min and max
+    SMB: {median: 45, sigma: 0.45, min: 20, max: 100}
+    Mid-Market: {median: 350, sigma: 0.6, min: 101, max: 1000}
+    Enterprise: {median: 2500, sigma: 0.55, min: 1001, max: 12000}
+  field_share_by_vertical: {Logistics: 0.60, Field Services: 0.70, Retail: 0.45, Healthcare: 0.50}
+  field_share_noise: [0.7, 1.2]
+  field_share_max: 0.9
+  employees_per_site: [40, 120]
+  countries: {Germany: 18, France: 14, Spain: 10, Italy: 9, Netherlands: 9, Poland: 8, Sweden: 6,
+              United Kingdom: 6, Belgium: 5, Portugal: 4, Austria: 4, Denmark: 4, Ireland: 3}
+  current_tooling: {spreadsheets: 30, legacy_scheduling_software: 22, competitor_tool: 18, in_house_tool: 12, none: 18}
+  hiring_field_staff_share: 0.40
+  created_before_first_deal_days: [0, 45]
+  idle_account_created_range: [2024-06-01, 2026-11-20]   # accounts that never had a deal
+
+# ------------------------------------------------------------------ deal flow
+flow:
+  new_business_per_weekday: 4.0
+  month_factor: {1: 1.0, 2: 1.05, 3: 1.1, 4: 1.0, 5: 1.0, 6: 1.05, 7: 0.85, 8: 0.6, 9: 1.1, 10: 1.1, 11: 1.05, 12: 0.8}
+  segment_share: {LOG_MM: 0.20, LOG_ENT: 0.14, FS_SMB: 0.20, FS_MM: 0.21, RET_MM: 0.20, HC_MM: 0.05}
+  source_mix:
+    SMB: {inbound: 0.55, outbound_sdr: 0.30, partner: 0.15}
+    Mid-Market: {inbound: 0.42, outbound_sdr: 0.42, partner: 0.16}
+    Enterprise: {inbound: 0.25, outbound_sdr: 0.50, partner: 0.25}
+  overflow_share: 0.10              # share of deals handled by an AE who does not cover the segment
+  overflow_ae:
+    LOG_MM: [R06]
+    LOG_ENT: [R07]
+    FS_SMB: [R09, R04]
+    FS_MM: [R04]
+    RET_MM: [R10]
+    HC_MM: [R05, R09]
+  virgin_account_preference: 0.60   # chance to pick an account that never had a deal
+  account_cooldown_days: 21         # wait after a lost deal before the account is worked again
+  account_pick_tries: 40
+  legacy_customers: 30
+  legacy_attempts_per_customer: 20  # tries to find an account and AE that fit
+  legacy_retries: 10                # tries to fit a legacy deal after its AE started
+
+# ------------------------------------------------------------------ win model
+win_model:
+  base_win_rate: {LOG_MM: 0.16, LOG_ENT: 0.12, FS_SMB: 0.19, FS_MM: 0.15, RET_MM: 0.13, HC_MM: 0.03}
+  source_odds: {inbound: 2.0, outbound_sdr: 0.45, partner: 1.1}   # multiplies the odds of winning
+  expansion_win_rate: 0.55
+  odds_per_push: 0.15               # odds multiplier for each real slip (quarter-end or base push)
+  odds_per_late_push: 0.50          # odds multiplier for each catch-up push (the rep was too optimistic)
+  stalled_odds: 0.05
+  win_prob_bounds: [0.01, 0.95]
+  fit_odds:                         # account fit effects on the odds (used by the AI scoring project)
+    tooling: {spreadsheets: 1.2, legacy_scheduling_software: 1.1, competitor_tool: 0.75, in_house_tool: 0.85, none: 0.9}
+    hiring_field_staff: 1.3
+
+# ------------------------------------------------------------------ stage timing
+stage_timing:
+  median_days: {Discovery: 18, Qualified: 26, Solution Fit: 38, Proposal: 30, Negotiation: 24}
+  sigma: 0.45
+  min_days: 1
+  size_band_factor: {SMB: 0.6, Mid-Market: 1.0, Enterprise: 1.5}
+  source_factor: {inbound: 0.85, outbound_sdr: 1.1, partner: 1.45, expansion: 0.55}
+  loss_stage_weights:               # where lost deals die: Discovery, Qualified, Solution Fit, Proposal, Negotiation
+    inbound: [0.10, 0.15, 0.25, 0.25, 0.25]
+    outbound_sdr: [0.30, 0.30, 0.20, 0.12, 0.08]
+    partner: [0.08, 0.12, 0.25, 0.25, 0.30]
+    expansion: [0.05, 0.10, 0.20, 0.25, 0.40]
+  loss_time_in_stage: [0.4, 1.4]    # a lost deal leaves its last stage after this share of the stage's usual time
+  loss_reasons: {No decision: 0.28, Price: 0.22, Competitor: 0.22, Product gap: 0.16, Timing: 0.12}
+  stalled_loss_reason: No decision
+
+stall:                              # deals that sit far too long in one stage
+  rate: 0.15
+  stage_weights: {Qualified: 0.25, Solution Fit: 0.30, Proposal: 0.30, Negotiation: 0.15}
+  multiplier: [6, 12]
+
+# ------------------------------------------------------------------ slippage
+slippage:
+  max_pushes: 4
+  grace_days: 10                    # a rep is "late" if reality is this many days past the expected date
+  p_push_when_late: 0.9
+  qe_window_days: 28                # an expected date this close to quarter end can be pushed
+  p_push_qe: 0.85
+  p_push_base: 0.04                 # chance of a push at any other time
+  qe_shift_days: [7, 35]            # new date is this many days after the next quarter starts
+  base_shift_days: [14, 35]
+  late_new_date_offset_days: [-4, 10]   # a "late" push lands near the true date
+  push_recorded_days_before: [-3, 10]   # push is entered this many days before the old date
+  min_expected_days: 14
+  late_push_min_days: 3             # a catch-up push moves the date by at least this much
+  real_slip_jitter_days: [-3, 3]    # a real slip closes this far from the new expected date
+  initial_estimate_factor: [0.93, 1.12] # first expected date as a share of the true cycle
+  gap_after_last_push_days: [1, 10]     # a lost deal dies after its last push by this long
+
+# ------------------------------------------------------------------ reps
+ae_skill:                           # win = multiplier on the odds of winning, cycle = multiplier on stage times
+  default: {win: 1.0, cycle: 1.0}
+  overrides:
+    R04: {LOG_MM: {win: 2.5, cycle: 0.75}, LOG_ENT: {win: 0.9, cycle: 1.0}, FS_MM: {win: 2.0, cycle: 0.8}}
+    R05: {FS_MM: {win: 2.5, cycle: 0.75}, LOG_ENT: {win: 0.33, cycle: 1.35}, HC_MM: {win: 2.0, cycle: 0.85}}
+    R06: {FS_SMB: {win: 2.5, cycle: 0.75}, FS_MM: {win: 0.33, cycle: 1.35}, LOG_MM: {win: 0.33, cycle: 1.35}}
+    R07: {RET_MM: {win: 2.0, cycle: 0.8}, FS_SMB: {win: 0.5, cycle: 1.25}, LOG_ENT: {win: 0.6, cycle: 1.2}}
+    R08: {LOG_MM: {win: 0.33, cycle: 1.35}, FS_MM: {win: 2.5, cycle: 0.75}}
+    R09: {LOG_ENT: {win: 2.5, cycle: 0.75}, RET_MM: {win: 0.9, cycle: 1.0}, FS_SMB: {win: 2.0, cycle: 0.8}, HC_MM: {win: 1.2, cycle: 1.0}}
+    R10: {HC_MM: {win: 1.2, cycle: 1.0}, FS_MM: {win: 0.8, cycle: 1.0}, RET_MM: {win: 1.8, cycle: 0.85}}
+    R11: {RET_MM: {win: 0.33, cycle: 1.35}, LOG_MM: {win: 1.3, cycle: 1.0}, HC_MM: {win: 0.9, cycle: 1.0}}
+
+forecast_behaviour:
+  ae_profile: {R10: over_committer, R07: sandbagger}   # everyone else is "default"
+  ae_estimate_factor:               # replaces slippage.initial_estimate_factor for this AE
+    R10: [0.62, 0.80]               # over-committer expects dates that are too early
+    R07: [1.20, 1.45]               # sandbagger expects dates that are too late
+  # For each profile and stage: chance of Commit and Best Case. The rest is Pipeline.
+  # "win" applies to deals that will win, "lose" to deals that will not.
+  profiles:
+    default:
+      Solution Fit: {win: {Best Case: 0.25}, lose: {Best Case: 0.15}}
+      Proposal: {win: {Commit: 0.15, Best Case: 0.55}, lose: {Commit: 0.03, Best Case: 0.40}}
+      Negotiation: {win: {Commit: 0.78, Best Case: 0.20}, lose: {Commit: 0.20, Best Case: 0.45}}
+    over_committer:
+      Solution Fit: {win: {Commit: 0.10, Best Case: 0.45}, lose: {Commit: 0.10, Best Case: 0.45}}
+      Proposal: {win: {Commit: 0.45, Best Case: 0.45}, lose: {Commit: 0.40, Best Case: 0.45}}
+      Negotiation: {win: {Commit: 0.92, Best Case: 0.08}, lose: {Commit: 0.90, Best Case: 0.10}}
+    sandbagger:
+      Solution Fit: {win: {Best Case: 0.02}, lose: {Best Case: 0.02}}
+      Proposal: {win: {Best Case: 0.20}, lose: {Best Case: 0.20}}
+      Negotiation: {win: {Commit: 0.06, Best Case: 0.35}, lose: {Commit: 0.04, Best Case: 0.30}}
+
+amounts:
+  early_stage_factor: [0.85, 1.35]  # amount estimate before Proposal, as a share of the final amount
+  rounding: 100
+
+# ------------------------------------------------------------------ deal configuration
+deal_config:
+  tier_mix:
+    SMB: {Team: 0.8, Business: 0.2}
+    Mid-Market: {Team: 0.15, Business: 0.65, Enterprise: 0.2}
+    Enterprise: {Business: 0.15, Enterprise: 0.85}
+  seat_ratio:                       # seats as a share of the account's field workers
+    SMB: [0.4, 0.8]
+    Mid-Market: [0.30, 0.60]
+    Enterprise: [0.12, 0.40]
+  min_seats: 5
+  max_seats: 700                    # largest first deal
+  partner_seat_multiplier: 1.35
+  addon_attach:
+    SMB: {Advanced Analytics: 0.05, API Access: 0.03, Premium Support: 0.10}
+    Mid-Market: {Advanced Analytics: 0.30, API Access: 0.20, Premium Support: 0.30}
+    Enterprise: {Advanced Analytics: 0.60, API Access: 0.50, Premium Support: 0.60}
+  onboarding_attach: 0.85
+  discount_levels:                  # percent: weight
+    SMB: {0: 0.45, 5: 0.25, 10: 0.20, 15: 0.10}
+    Mid-Market: {0: 0.25, 5: 0.25, 10: 0.25, 15: 0.15, 20: 0.10}
+    Enterprise: {0: 0.10, 5: 0.15, 10: 0.25, 15: 0.25, 20: 0.15, 25: 0.10}
+  deep_discount_share: 0.08
+  deep_discount_values: [30, 35, 40]
+  contract_term_mix:                # months: weight (1 = month-to-month)
+    SMB: {12: 0.78, 1: 0.14, 24: 0.08}
+    Mid-Market: {12: 0.85, 24: 0.07, 36: 0.04, 1: 0.04}
+    Enterprise: {12: 0.70, 24: 0.15, 36: 0.15}
+  payment_terms_mix:                # days: weight
+    SMB: {30: 0.93, 45: 0.05, 60: 0.02}
+    Mid-Market: {30: 0.86, 45: 0.09, 60: 0.05}
+    Enterprise: {30: 0.65, 45: 0.18, 60: 0.17}
+
+# ------------------------------------------------------------------ customers
+customers:
+  start_lag_days: [1, 14]           # contract starts this long after the deal closes
+  risk:
+    loud_share_renewing_in_window: 0.50
+    loud_share_other: 0.08
+    growing_share: 0.12
+    quiet_count: 6
+    quiet_arr_quantile: 0.75        # quiet at-risk customers are drawn from the top quarter by ARR
+    quiet_renewal_horizon_days: 150 # quiet at-risk customers renew within this many days after the window
+    quiet_min_tenure_days: 270      # quiet at-risk customers need this much history to show a slow decline
+  outcome_at_renewal:
+    loud_at_risk: {churn: 0.65, downgrade: 0.28}
+    healthy: {churn: 0.03, downgrade: 0.06}
+    growing: {churn: 0.0, downgrade: 0.0}
+  downgrade_seat_cut: [0.25, 0.45]
+  month_to_month_min_tenure_days: 90
+
+expansion:
+  rate_per_year: {healthy: 3.0, growing: 5.0, loud_at_risk: 0.6, quiet_at_risk: 0.5}
+  min_tenure_days: 60
+  buffer_before_event_days: 120     # no expansion is opened this close to a churn or downgrade
+  buffer_before_asof_days: 20
+  gap_after_close_days: 7           # wait after an expansion closes before the next one opens
+  seat_add_share: 0.5
+  seat_add_fraction: [0.10, 0.40]
+  min_seat_add: 3
+
+# ------------------------------------------------------------------ customer health inputs
+health:
+  base_usage: {mean: 0.75, sd: 0.08, min: 0.45, max: 0.95}   # active seats / seats purchased
+  ramp_by_month: [0.45, 0.70, 0.90]                          # first months of a new customer
+  usage_noise_sd: 0.03
+  growing_gain: 0.15
+  usage_cap: 0.98
+  usage_floor: 0.05
+  trend_noise_sd: 0.03
+  loud: {decline_months: 4, floor_fraction: [0.40, 0.55]}
+  quiet: {decline_months: 6, floor_fraction: [0.62, 0.75]}
+  tickets:
+    base: 0.8
+    per_seat: 0.0125
+    max_base: 4.0
+    loud_months: 3
+    loud_multiplier: 3.5
+    quiet_multiplier: 0.8
+  late_days:                        # average days late on invoices paid in the last 90 days
+    base_prob: 0.12
+    base_range: [1, 6]
+    loud_months: 4
+    loud_prob: 0.70
+    loud_range: [8, 40]
+    quiet_prob: 0.20
+    quiet_range: [3, 12]
+  exec_touch_gap_days: {healthy: 75, growing: 60, loud_at_risk: 140}   # average gap between executive touches
+  loud_touch_stop_months: 5         # loud at-risk customers stop getting touches this long before the end
+  survey:
+    months: [2, 5, 8, 11]
+    response_rate: 0.75
+    score_min: 0
+    score_max: 10
+    sd: 1.1
+    mean: {healthy: 8.2, growing: 8.8, quiet_at_risk: 7.4, loud_at_risk_early: 7.5, loud_at_risk_late: 5.0}
+    loud_late_months: 5
+
+# ------------------------------------------------------------------ solution requests
+solution_requests:
+  count: 220
+  customer_weight_power: 0.5        # larger customers ask for more things
+  at_risk_weight: 1.5               # at-risk customers ask for more things overall
+  value_noise: 0.7
+  at_risk_text_share: 0.5           # share of at-risk requests written as a renewal threat
+  strategic_arr_quantile: 0.75      # customers above this ARR quantile add 1 to value_to_us
+  recent_days: 75                   # requests newer than this are only Open or Qualified
+  recent_stage_weights: {Open: 0.7, Qualified: 0.3}
+  stage_profiles:
+    shipped: {Open: 0.15, Qualified: 0.10, Committed: 0.10, Built: 0.35, Sold: 0.25, Declined: 0.05}
+    default: {Open: 0.45, Qualified: 0.20, Committed: 0.10, Built: 0.10, Sold: 0.05, Declined: 0.10}
+    deprioritised: {Open: 0.35, Qualified: 0.10, Committed: 0.02, Built: 0.03, Sold: 0.00, Declined: 0.50}
+    slow_burn: {Open: 0.60, Qualified: 0.25, Committed: 0.05, Built: 0.02, Sold: 0.00, Declined: 0.08}
+  # popularity = relative chance a request is for this solution. risk_skew multiplies it for at-risk customers.
+  # effort is the same for every request for the solution. value_* are the typical 1-5 values.
+  solutions:
+    - {id: S01, name: Payroll export, effort: 2, value_to_us: 4, value_to_customer: 4.2, popularity: 12, risk_skew: 1, profile: default,
+       description: Export approved hours to payroll systems in their file format.}
+    - {id: S02, name: Route optimisation, effort: 5, value_to_us: 5, value_to_customer: 4.4, popularity: 10, risk_skew: 1, profile: slow_burn,
+       description: Suggest the best order of visits for drivers and technicians.}
+    - {id: S03, name: Customer SMS notifications, effort: 2, value_to_us: 4, value_to_customer: 3.8, popularity: 9, risk_skew: 1, profile: shipped,
+       description: Text messages to end customers about arrival windows.}
+    - {id: S04, name: Single sign-on, effort: 2, value_to_us: 4, value_to_customer: 3.5, popularity: 7, risk_skew: 1, profile: shipped,
+       description: SAML single sign-on for larger customers.}
+    - {id: S05, name: Custom report builder, effort: 3, value_to_us: 3, value_to_customer: 3.6, popularity: 7, risk_skew: 1.2, profile: default,
+       description: Let customers build and schedule their own reports.}
+    - {id: S06, name: Overtime and labour-law alerts, effort: 3, value_to_us: 4, value_to_customer: 4.0, popularity: 6, risk_skew: 1, profile: default,
+       description: Warn planners before a schedule breaks working-time rules.}
+    - {id: S07, name: Skills and certification tracking, effort: 3, value_to_us: 4, value_to_customer: 3.9, popularity: 6, risk_skew: 1, profile: default,
+       description: Only schedule people with valid certificates for the job.}
+    - {id: S08, name: Shift swap marketplace, effort: 3, value_to_us: 3, value_to_customer: 3.4, popularity: 5, risk_skew: 1, profile: default,
+       description: Staff offer and take shifts without a planner.}
+    - {id: S09, name: Custom branding themes, effort: 1, value_to_us: 1, value_to_customer: 2.0, popularity: 8, risk_skew: 1, profile: deprioritised,
+       description: Customer colours and logo in the mobile app and emails.}
+    - {id: S10, name: Multi-language mobile app, effort: 3, value_to_us: 3, value_to_customer: 3.2, popularity: 4, risk_skew: 1, profile: default,
+       description: More languages in the field worker app.}
+    - {id: S11, name: Offline mobile mode, effort: 4, value_to_us: 3, value_to_customer: 4.3, popularity: 2.5, risk_skew: 18, profile: slow_burn,
+       description: Field staff keep working with no signal and sync later.}
+    - {id: S12, name: Fleet telematics integration, effort: 4, value_to_us: 4, value_to_customer: 3.8, popularity: 0.5, risk_skew: 1, profile: default,
+       description: Pull vehicle position and status from telematics providers.}
+    - {id: S13, name: Time-off calendar sync, effort: 2, value_to_us: 2, value_to_customer: 3.0, popularity: 0.4, risk_skew: 1, profile: default,
+       description: Two-way sync with staff calendars.}
+    - {id: S14, name: Customer self-service booking portal, effort: 4, value_to_us: 4, value_to_customer: 3.7, popularity: 0.4, risk_skew: 1, profile: default,
+       description: End customers book their own appointment slots.}
+    - {id: S15, name: ERP connector, effort: 5, value_to_us: 4, value_to_customer: 4.0, popularity: 0.3, risk_skew: 1, profile: default,
+       description: Two-way link to large ERP systems for orders and invoices.}
+
+# ------------------------------------------------------------------ quotes
+quotes:
+  target_count: 150
+  min_stage: Proposal               # a deal needs to reach this stage to have a quote
+  created_lag_days: [0, 3]          # quote is dated this long after the deal entered Proposal
+  quote_level_discount: {count: 9, range: [3, 10]}      # this many quotes carry a discount on top of line discounts
+  credit: {count: 5, share_of_list: [0.01, 0.025]}      # this many quotes have a negative recurring line
+  missing_payment_terms_count: 6                        # this many quotes have no payment terms
+  billing_frequency_mix: {annually: 0.75, quarterly: 0.15, monthly: 0.10}
+  auto_renew_share: 0.70
+  status_by_outcome:
+    won: accepted
+    lost: {rejected: 0.7, expired: 0.3}
+    open: {sent: 0.7, draft: 0.15, in_review: 0.15}

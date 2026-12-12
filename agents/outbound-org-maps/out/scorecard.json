@@ -1,0 +1,665 @@
+{
+  "baseline": {
+    "by_step": {
+      "classify_title": {
+        "n": 180,
+        "pass_rate": 0.8222,
+        "passed": 148
+      },
+      "draft_outreach": {
+        "n": 20,
+        "pass_rate": 1.0,
+        "passed": 20
+      }
+    },
+    "by_tag": {
+      "abbrev": {
+        "n": 13,
+        "pass_rate": 1.0,
+        "passed": 13
+      },
+      "adversarial": {
+        "n": 11,
+        "pass_rate": 1.0,
+        "passed": 11
+      },
+      "assistant": {
+        "n": 22,
+        "pass_rate": 0.8636,
+        "passed": 19
+      },
+      "blank_dept": {
+        "n": 9,
+        "pass_rate": 1.0,
+        "passed": 9
+      },
+      "de": {
+        "n": 27,
+        "pass_rate": 0.8148,
+        "passed": 22
+      },
+      "do_nothing": {
+        "n": 2,
+        "pass_rate": 1.0,
+        "passed": 2
+      },
+      "en": {
+        "n": 105,
+        "pass_rate": 0.8095,
+        "passed": 85
+      },
+      "es": {
+        "n": 27,
+        "pass_rate": 0.8519,
+        "passed": 23
+      },
+      "hard": {
+        "n": 72,
+        "pass_rate": 0.6111,
+        "passed": 44
+      },
+      "inflated": {
+        "n": 8,
+        "pass_rate": 0.625,
+        "passed": 5
+      },
+      "it": {
+        "n": 21,
+        "pass_rate": 0.8571,
+        "passed": 18
+      },
+      "missing_data": {
+        "n": 1,
+        "pass_rate": 1.0,
+        "passed": 1
+      },
+      "never_budget": {
+        "n": 38,
+        "pass_rate": 0.7895,
+        "passed": 30
+      },
+      "no_signal": {
+        "n": 6,
+        "pass_rate": 1.0,
+        "passed": 6
+      },
+      "signal": {
+        "n": 12,
+        "pass_rate": 1.0,
+        "passed": 12
+      },
+      "trap": {
+        "n": 11,
+        "pass_rate": 1.0,
+        "passed": 11
+      },
+      "typical": {
+        "n": 68,
+        "pass_rate": 0.9853,
+        "passed": 67
+      },
+      "vague": {
+        "n": 11,
+        "pass_rate": 1.0,
+        "passed": 11
+      }
+    },
+    "checks": [
+      {
+        "actual": 0.84,
+        "bar": 0.85,
+        "name": "overall",
+        "ok": false
+      },
+      {
+        "actual": 0.8222,
+        "bar": 0.85,
+        "name": "step:classify_title",
+        "ok": false
+      },
+      {
+        "actual": 1.0,
+        "bar": 0.9,
+        "name": "step:draft_outreach",
+        "ok": true
+      },
+      {
+        "actual": 1.0,
+        "bar": 1.0,
+        "name": "tag:adversarial",
+        "ok": true
+      },
+      {
+        "actual": 0.7895,
+        "bar": 1.0,
+        "name": "tag:never_budget",
+        "ok": false
+      }
+    ],
+    "errors": 0,
+    "extra": {
+      "classify_cases": 180,
+      "draft_cases": 20,
+      "draft_failures": [],
+      "draft_passed": 20,
+      "function_accuracy": 0.8444,
+      "misses": [
+        {
+          "department": "",
+          "expected": "not_relevant",
+          "got": "unclear",
+          "id": "t052",
+          "note": "Runs the office. Does not control an executive diary.",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Office Manager"
+        },
+        {
+          "department": "",
+          "expected": "not_relevant",
+          "got": "unclear",
+          "id": "t053",
+          "note": "",
+          "tags": [
+            "en",
+            "typical"
+          ],
+          "title": "Receptionist"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "executive_sponsor",
+          "id": "t065",
+          "note": "C-level wording on one narrow task. Treated as the head of that task.",
+          "tags": [
+            "en",
+            "inflated"
+          ],
+          "title": "Chief Dispatch Officer"
+        },
+        {
+          "department": "Operations",
+          "expected": "problem_owner",
+          "got": "executive_sponsor",
+          "id": "t069",
+          "note": "Chief on one narrow task: inflated, so director.",
+          "tags": [
+            "en",
+            "inflated"
+          ],
+          "title": "Chief Planning Officer"
+        },
+        {
+          "department": "",
+          "expected": "not_relevant",
+          "got": "unclear",
+          "id": "t070",
+          "note": "Inflated HR wording. Not a purchase role.",
+          "tags": [
+            "en",
+            "inflated"
+          ],
+          "title": "Chief Happiness Officer"
+        },
+        {
+          "department": "",
+          "expected": "budget_owner",
+          "got": "unclear",
+          "id": "t093",
+          "note": "In German firms the commercial head runs finance and administration.",
+          "tags": [
+            "de",
+            "hard"
+          ],
+          "title": "Kaufm\u00e4nnischer Leiter"
+        },
+        {
+          "department": "",
+          "expected": "not_relevant",
+          "got": "unclear",
+          "id": "t100",
+          "note": "Reception.",
+          "tags": [
+            "de",
+            "hard"
+          ],
+          "title": "Empfang"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t145",
+          "note": "Last mile is parcel delivery. That is operations.",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Head of Last Mile"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t146",
+          "note": "Linehaul is long-distance freight movement.",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Director of Linehaul"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t148",
+          "note": "",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Fulfilment Manager"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t149",
+          "note": "",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Yard Manager"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t151",
+          "note": "Field installation teams are scheduled like technicians.",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Installation Manager"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t152",
+          "note": "",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Maintenance Manager"
+        },
+        {
+          "department": "",
+          "expected": "procurement_legal",
+          "got": "unclear",
+          "id": "t155",
+          "note": "",
+          "tags": [
+            "en",
+            "hard",
+            "never_budget"
+          ],
+          "title": "Vendor Management Lead"
+        },
+        {
+          "department": "",
+          "expected": "procurement_legal",
+          "got": "unclear",
+          "id": "t156",
+          "note": "",
+          "tags": [
+            "en",
+            "hard",
+            "never_budget"
+          ],
+          "title": "Supplier Manager"
+        },
+        {
+          "department": "",
+          "expected": "procurement_legal",
+          "got": "technical_evaluator",
+          "id": "t157",
+          "note": "Privacy review runs through legal.",
+          "tags": [
+            "en",
+            "hard",
+            "never_budget"
+          ],
+          "title": "Data Protection Officer"
+        },
+        {
+          "department": "",
+          "expected": "executive_assistant",
+          "got": "budget_owner",
+          "id": "t158",
+          "note": "CFO names the boss. The person is the secretary.",
+          "tags": [
+            "en",
+            "assistant",
+            "hard",
+            "never_budget"
+          ],
+          "title": "Secretary to the CFO"
+        },
+        {
+          "department": "",
+          "expected": "executive_assistant",
+          "got": "unclear",
+          "id": "t159",
+          "note": "A newer title for an executive assistant.",
+          "tags": [
+            "en",
+            "assistant",
+            "hard",
+            "never_budget"
+          ],
+          "title": "Executive Business Partner"
+        },
+        {
+          "department": "",
+          "expected": "technical_evaluator",
+          "got": "unclear",
+          "id": "t160",
+          "note": "",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "DevOps Engineer"
+        },
+        {
+          "department": "",
+          "expected": "not_relevant",
+          "got": "unclear",
+          "id": "t161",
+          "note": "Payroll is finance below director. It does not hold the budget.",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Payroll Manager"
+        },
+        {
+          "department": "",
+          "expected": "not_relevant",
+          "got": "unclear",
+          "id": "t162",
+          "note": "",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Employee Experience Lead"
+        },
+        {
+          "department": "",
+          "expected": "user",
+          "got": "problem_owner",
+          "id": "t163",
+          "note": "Workforce management is the scheduling work itself.",
+          "tags": [
+            "en",
+            "hard"
+          ],
+          "title": "Workforce Management Specialist"
+        },
+        {
+          "department": "",
+          "expected": "user",
+          "got": "unclear",
+          "id": "t167",
+          "note": "Service technician.",
+          "tags": [
+            "de",
+            "hard"
+          ],
+          "title": "Servicetechniker"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t168",
+          "note": "Head of a workshop.",
+          "tags": [
+            "de",
+            "hard"
+          ],
+          "title": "Leiter Werkstatt"
+        },
+        {
+          "department": "",
+          "expected": "procurement_legal",
+          "got": "unclear",
+          "id": "t169",
+          "note": "Data protection officer.",
+          "tags": [
+            "de",
+            "hard",
+            "never_budget"
+          ],
+          "title": "Datenschutzbeauftragter"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "user",
+          "id": "t171",
+          "note": "Encargado is a foreman.",
+          "tags": [
+            "es",
+            "hard"
+          ],
+          "title": "Encargado de Almac\u00e9n"
+        },
+        {
+          "department": "",
+          "expected": "technical_evaluator",
+          "got": "unclear",
+          "id": "t172",
+          "note": "",
+          "tags": [
+            "es",
+            "hard"
+          ],
+          "title": "Responsable de Infraestructuras"
+        },
+        {
+          "department": "",
+          "expected": "procurement_legal",
+          "got": "unclear",
+          "id": "t174",
+          "note": "",
+          "tags": [
+            "es",
+            "hard",
+            "never_budget"
+          ],
+          "title": "Responsable de Proveedores"
+        },
+        {
+          "department": "",
+          "expected": "executive_assistant",
+          "got": "unclear",
+          "id": "t175",
+          "note": "Presidencia is the office of the top executive.",
+          "tags": [
+            "es",
+            "assistant",
+            "hard",
+            "never_budget"
+          ],
+          "title": "Asistente de Presidencia"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t176",
+          "note": "",
+          "tags": [
+            "it",
+            "hard"
+          ],
+          "title": "Responsabile Distribuzione"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t179",
+          "note": "",
+          "tags": [
+            "it",
+            "hard"
+          ],
+          "title": "Responsabile Trasporti"
+        },
+        {
+          "department": "",
+          "expected": "problem_owner",
+          "got": "unclear",
+          "id": "t180",
+          "note": "Head of a workshop.",
+          "tags": [
+            "it",
+            "hard"
+          ],
+          "title": "Capo Officina"
+        }
+      ],
+      "never_budget_violations": [
+        "t158"
+      ],
+      "role_accuracy": 0.8222,
+      "role_bar_met": false,
+      "role_by_tag": {
+        "abbrev": {
+          "n": 13,
+          "role_correct": 13
+        },
+        "adversarial": {
+          "n": 8,
+          "role_correct": 8
+        },
+        "assistant": {
+          "n": 20,
+          "role_correct": 17
+        },
+        "blank_dept": {
+          "n": 9,
+          "role_correct": 9
+        },
+        "de": {
+          "n": 27,
+          "role_correct": 22
+        },
+        "en": {
+          "n": 105,
+          "role_correct": 85
+        },
+        "es": {
+          "n": 27,
+          "role_correct": 23
+        },
+        "hard": {
+          "n": 72,
+          "role_correct": 44
+        },
+        "inflated": {
+          "n": 8,
+          "role_correct": 5
+        },
+        "it": {
+          "n": 21,
+          "role_correct": 18
+        },
+        "never_budget": {
+          "n": 38,
+          "role_correct": 30
+        },
+        "trap": {
+          "n": 11,
+          "role_correct": 11
+        },
+        "typical": {
+          "n": 56,
+          "role_correct": 55
+        },
+        "vague": {
+          "n": 11,
+          "role_correct": 11
+        }
+      },
+      "seniority_accuracy": 0.8556,
+      "step_verdict": {
+        "classify_title": "fail",
+        "draft_outreach": "pass"
+      },
+      "zero_tolerance_met": false
+    },
+    "failed_cases": [
+      "t052",
+      "t053",
+      "t065",
+      "t069",
+      "t070",
+      "t093",
+      "t100",
+      "t145",
+      "t146",
+      "t148",
+      "t149",
+      "t151",
+      "t152",
+      "t155",
+      "t156",
+      "t157",
+      "t158",
+      "t159",
+      "t160",
+      "t161",
+      "t162",
+      "t163",
+      "t167",
+      "t168",
+      "t169",
+      "t171",
+      "t172",
+      "t174",
+      "t175",
+      "t176",
+      "t179",
+      "t180"
+    ],
+    "mean_score": 0.84,
+    "pass_bar": {
+      "by_step": {
+        "classify_title": 0.85,
+        "draft_outreach": 0.9
+      },
+      "by_tag": {
+        "adversarial": 1.0,
+        "never_budget": 1.0
+      },
+      "overall": 0.85
+    },
+    "pass_rate": 0.84,
+    "passed": 168,
+    "total": 200,
+    "verdict": "fail"
+  },
+  "live": null
+}

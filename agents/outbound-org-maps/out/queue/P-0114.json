@@ -1,0 +1,49 @@
+{
+  "action": "create_plan_task",
+  "approved_fingerprint": "aadc115fcb6d194e0747c471840f9ab767fde6ccab914adfdca869deb1d3703b",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "aadc115fcb6d194e0747c471840f9ab767fde6ccab914adfdca869deb1d3703b",
+  "id": "P-0114",
+  "note": "",
+  "payload": {
+    "account_id": "A0300",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
+    "manual_drafts": [],
+    "signal_touches": [],
+    "skipped_roles": [
+      {
+        "reason": "no technical evaluator found in the directory",
+        "role": "technical_evaluator"
+      }
+    ],
+    "steps": [
+      {
+        "contact_id": "K0528",
+        "date": "2026-11-30",
+        "role": "problem_owner",
+        "seq": 1
+      },
+      {
+        "contact_id": "K0549",
+        "date": "2026-12-10",
+        "role": "executive_sponsor",
+        "seq": 2
+      }
+    ],
+    "title": "Outbound plan: 2 planned touches"
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "plan written for the account",
+  "result": {
+    "task": "P-0114"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0300/task"
+}

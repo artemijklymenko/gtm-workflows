@@ -1,0 +1,29 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": null,
+  "created_at": "2026-07-31T09:00:00",
+  "decided_at": "2026-07-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Platform Updates are announced by Nethbrook every quarter."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-08-30T09:00:00",
+  "fingerprint": "5ae3d4b33d2cd6ecfaf007c45649744cb1095461c40fa72a77cea32107ec1562",
+  "id": "P-0001",
+  "note": "reviewer found nothing wrong on reading the passage",
+  "payload": {
+    "finding": "F-1529ddf6fe",
+    "page": "news",
+    "partner": "P-001",
+    "rule": "C04",
+    "severity": "low"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C04 found on P-001 news",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "finding:F-1529ddf6fe"
+}

@@ -1,0 +1,31 @@
+{
+  "action": "send_onboarding_result",
+  "approved_fingerprint": "68fb28c4b1f5df8fc1421f3482c01f4ddeb3c0a5d2caf59979064f1804d54dd6",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Date of issue: 2026-03-02",
+    "code of conduct: Applicant 01 Field Services Integration GmbH; insurance: Applicant 01 Field Services Integration GmbH; registration: Applicant 01 Field Services Integration GmbH",
+    "Cover per claim: EUR 2,000,000; Valid to: 2026-11-30"
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "68fb28c4b1f5df8fc1421f3482c01f4ddeb3c0a5d2caf59979064f1804d54dd6",
+  "id": "P-0001",
+  "note": "text read",
+  "payload": {
+    "applicant": "A-01",
+    "result": "ready",
+    "text": "# Partner application A-01: result\n\nReview date: 2026-11-30\nResult: ready\n\nNethbrook has reviewed the documents received for application A-01. All seven requirements are met. The application goes to Legal for the partner agreement.\n\n## Checked and fine\n\n- Company registration document (requirement O1): \"Date of issue: 2026-03-02\"\n- Legal entity name (requirement O2): \"code of conduct: Applicant 01 Field Services Integration GmbH; insurance: Applicant 01 Field Services Integration GmbH; registration: Applicant 01 Field Services Integration GmbH\"\n- Liability insurance (requirement O3): \"Cover per claim: EUR 2,000,000; Valid to: 2026-11-30\"\n- Data protection contact (requirement O4): \"Name: Marta H.\"\n- Code of conduct (requirement O5): \"Status: signed\"\n- Certified consultant (requirement O6): \"1. Rosa P., certificate NC-1001, valid until 2027-02-28\"\n- References (requirement O7): \"1. Customer R-01a, role: Head of Operations, project year: 2025\"\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "result for A-01: ready",
+  "result": {
+    "file": "A-01.md"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "applicant:A-01"
+}

@@ -1,0 +1,694 @@
+finding_id,rule_id,object,record,score_object,score_record,severity,owner,first_seen,episode_start,last_seen,episodes,status,closed_on,closed_by,detail
+F0024552e57,DEAL-CLOSE-DATE-PAST,deal,D00425,deal,D00425,high,R06,2026-10-17,2026-11-16,2026-11-30,2,open,,,close date 2026-11-15 is 15 days ago
+F005ac8c7aa,ACC-INDUSTRY-VARIANT,account,A0008,account,A0008,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'FACILITIES MAINTENANCE'
+F00ec05c504,CON-EMAIL-MALFORMED,contact,K00689,contact,K00689,medium,R10,2026-10-17,2026-10-17,2026-10-25,1,closed,2026-10-26,owner,email 'dario.f.cobalt-installations.example'
+F01a44df3cc,ACC-INDUSTRY-VARIANT,account,A0061,account,A0061,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'last mile delivery'
+F02cb1302aa,CON-COUNTRY-VARIANT,contact,K00630,contact,K00630,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'italy'
+F0335040afc,DEAL-NO-NEXT-STEP,deal,D00802,deal,D00802,medium,R11,2026-10-17,2026-10-17,2026-10-25,1,closed,2026-10-26,owner,no next step at Negotiation
+F03c2fdd115,DEAL-NO-NEXT-STEP,deal,D00756,deal,D00756,medium,R04,2026-10-17,2026-10-17,2026-10-24,1,closed,2026-10-25,owner,no next step at Solution Fit
+F0418168451,DEAL-OWNER-INACTIVE,deal,D00591,deal,D00591,critical,R03,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-18,owner,owner R09 is deactivated
+F057728185c,ACC-CUSTOMER-NO-WON,account,A0396,account,A0396,medium,R10,2026-10-17,2026-10-17,2026-11-30,1,open,,,"marked customer, no closed-won deal"
+F06526a991d,CON-DNC-IN-SEQUENCE,enrolment,E00241,contact,K00217,critical,R13,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,owner,K00217 in SEQ-C is do-not-contact
+F06536d7742,CON-COUNTRY-VARIANT,contact,K00997,contact,K00997,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'holland'
+F065f939d77,DEAL-OWNER-INACTIVE,deal,D00291,deal,D00291,critical,R03,2026-10-17,2026-10-17,2026-11-30,1,open,,,owner R09 is deactivated
+F06853b6d0f,ACC-DUP-POSSIBLE,account,A0150|A0623,accounts_pair,A0150|A0623,low,R17,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,merge,"score 0.58 (name 0.83, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F07a73f8004,CON-NO-ACCOUNT,contact,K00233,contact,K00233,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,no account
+F08009d69cc,ACC-DUP-LIKELY,account,A0189|A0604,accounts_pair,A0189|A0604,high,R17,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,merge,"score 0.90 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F0871ef4e54,ACC-DUP-POSSIBLE,account,A0499|A0503,accounts_pair,A0499|A0503,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.57 (name 0.79, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F08be62f8eb,ACC-DUP-POSSIBLE,account,A0032|A0516,accounts_pair,A0032|A0516,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.75, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F092e074797,CON-EMAIL-FORMAT,contact,K01717,contact,K01717,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'MATTEO.Z@HOLLIN-CROSS-LOGISTICS.EXAMPLE'
+F094caca5b5,ACC-NAME-FORMAT,account,A0616,account,A0616,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name 'Eskdale  Technical  Services'
+F0a687eef2e,ACC-COUNTRY-VARIANT,account,A0246,account,A0246,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'nederland'
+F0b46aead23,ACC-NAME-FORMAT,account,A0588,account,A0588,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name 'ambergate line installations'
+F0b4e5d7629,ACC-PHONE-FORMAT,account,A0448,account,A0448,low,R05,2026-10-17,2026-10-17,2026-10-30,1,closed,2026-10-31,owner,phone '+49 30 1234 5678 9012 3456'
+F0b66b54815,CON-DUP-LIKELY,contact,K01319|K01887,contacts_pair,K01319|K01887,medium,R17,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,merge,"score 1.00 (email 1.00, name 1.00, account 1.00, phone 1.00, email_local 1.00)"
+F0cd43f0434,CON-EMAIL-FORMAT,contact,K01887,contact,K01887,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'MARTA.M@RAVENTHORPE-TRANSPORT.EXAMPLE'
+F0ce804b38f,ACC-COUNTRY-VARIANT,account,A0475,account,A0475,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'osterreich'
+F0d1f50662b,DEAL-AMOUNT-ABSURD,deal,D00672,deal,D00672,high,R04,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,owner,amount 30
+F0d85693398,ACC-NAME-FORMAT,account,A0543,account,A0543,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name 'Clearwell  Maintenance'
+F0f06616e14,CON-EMAIL-FORMAT,contact,K01879,contact,K01879,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'OSKAR.B@GREYWATER-FREIGHT.EXAMPLE'
+F0f46a2d961,CON-COUNTRY-VARIANT,contact,K00152,contact,K00152,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'federal republic of germany'
+F0f65b55ab6,DEAL-NO-NEXT-STEP,deal,D00117,deal,D00117,medium,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,no next step at Proposal
+F102e35536e,CON-COUNTRY-VARIANT,contact,K00388,contact,K00388,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Poland '
+F10367580d0,DEAL-CLOSE-DATE-PAST,deal,D00837,deal,D00837,high,R11,2026-10-17,2026-11-23,2026-11-30,2,open,,,close date 2026-11-22 is 8 days ago
+F10de995c88,CON-EMAIL-FORMAT,contact,K00478,contact,K00478,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email ' karel.f@bellwether-engineering-services.example'
+F10f761da60,ACC-DUP-POSSIBLE,account,A0059|A0619,accounts_pair,A0059|A0619,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.74 (name 0.98, domain 0.00, city 1.00, country 1.00, phone 1.00)"
+F1154f8cb7b,CON-EMAIL-FORMAT,contact,K01884,contact,K01884,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Hedda.G@Rowanbank-Freight.Example'
+F12c3d5ea48,ACC-DUP-POSSIBLE,account,A0292|A0595,accounts_pair,A0292|A0595,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F12ea83765c,CON-EMAIL-FORMAT,contact,K01891,contact,K01891,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'NOOR.S@ASHGROVE-LINE-CARGO.EXAMPLE'
+F136929b9fd,CON-NO-ACCOUNT,contact,K00193,contact,K00193,medium,R17,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,owner,no account
+F14120daeb0,CON-DUP-LIKELY,contact,K01234|K01884,contacts_pair,K01234|K01884,medium,R17,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F14e0ffea45,DEAL-STALE,deal,D00517,deal,D00517,medium,R04,2026-10-17,2026-11-27,2026-11-30,2,open,,,last activity 34 days ago
+F157f0536d0,ACC-DUP-POSSIBLE,account,A0128|A0270,accounts_pair,A0128|A0270,low,R17,2026-10-17,2026-10-17,2026-11-11,1,closed,2026-11-12,merge,"score 0.60 (name 0.86, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F15868466aa,ACC-CITY-FORMAT,account,A0551,account,A0551,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city '  London'
+F15e1bce8df,CON-EMAIL-FORMAT,contact,K00906,contact,K00906,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Teo.Z@Thornbury-Bay-Cargo.Example'
+F175e8f8650,CON-NO-ACCOUNT,contact,K00688,contact,K00688,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,no account
+F179b7c6790,CON-EMAIL-FORMAT,contact,K00224,contact,K00224,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Noor.A@Maplecross-Line-Grocers.Example'
+F184ca42822,ACC-CITY-FORMAT,account,A0253,account,A0253,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'cologne'
+F18d3083fe9,ACC-NAME-FORMAT,account,A0228,account,A0228,low,R17,2026-10-17,2026-10-17,2026-11-03,1,closed,2026-11-04,owner,name 'windrush ridge technical services'
+F19ca244e3b,DEAL-NO-NEXT-STEP,deal,D00566,deal,D00566,medium,R10,2026-10-17,2026-10-17,2026-11-30,1,open,,,no next step at Proposal
+F1a2fb9a136,CON-PHONE-FORMAT,contact,K01486,contact,K01486,low,R04,2026-10-17,2026-10-17,2026-11-08,1,closed,2026-11-09,owner,phone '+34 6xx 123'
+F1a9204d2b9,ACC-INDUSTRY-VARIANT,account,A0460,account,A0460,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'diy home improvement'
+F1be89fbd9c,CON-PHONE-FORMAT,contact,K00231,contact,K00231,low,R05,2026-10-17,2026-10-17,2026-11-06,1,closed,2026-11-07,owner,phone '+49 30 1234 5678 9012 3456'
+F1bf3d0e3f8,ACC-INDUSTRY-VARIANT,account,A0048,account,A0048,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'Facilities Maintenance '
+F1d48203aa3,DEAL-NO-DECISION-MAKER,deal,D00397,deal,D00397,high,R10,2026-10-17,2026-10-17,2026-11-20,1,closed,2026-11-21,other change,no contact on the account is a decision maker
+F1d8fc20746,ACC-DUP-LIKELY,account,A0206|A0615,accounts_pair,A0206|A0615,high,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-18,merge,"score 0.90 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F1e2bdee0e9,ACC-COUNTRY-VARIANT,account,A0529,account,A0529,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'DENMARK'
+F1e37d9aa1c,ACC-DUP-POSSIBLE,account,A0207|A0483,accounts_pair,A0207|A0483,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.58 (name 0.82, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F1fd059c20b,CON-EMAIL-MALFORMED,contact,K01167,contact,K01167,medium,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,email 'ilan.r@@yarrow-yard-market.example'
+F215b4583a1,ACC-DUP-POSSIBLE,account,A0124|A0642,accounts_pair,A0124|A0642,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.71 (name 0.52, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F21e920ec02,CON-EMAIL-FORMAT,contact,K01569,contact,K01569,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email ' freya.t@tidewell-transport.example'
+F23a072f6b8,ACC-DUP-POSSIBLE,account,A0381|A0638,accounts_pair,A0381|A0638,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.65 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F23c347cb5d,CON-NO-ACCOUNT,contact,K00977,contact,K00977,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,no account
+F24c0975008,CON-DUP-POSSIBLE,contact,K01532|K01909,contacts_pair,K01532|K01909,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.58 (email 0.00, name 1.00, account 1.00, phone 1.00, email_local 0.83)"
+F25cae0f320,ACC-COUNTRY-VARIANT,account,A0085,account,A0085,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Italy '
+F264df6a6ff,DEAL-CLOSE-DATE-PAST,deal,D00481,deal,D00481,high,R04,2026-10-17,2026-10-17,2026-11-30,1,open,,,close date 2026-09-15 is 76 days ago
+F26c6fe95f4,DEAL-NO-NEXT-STEP,deal,D00867,deal,D00867,medium,R07,2026-10-17,2026-10-17,2026-10-27,1,closed,2026-10-28,owner,no next step at Solution Fit
+F26c81ebb39,DEAL-AMOUNT-ZERO,deal,D00861,deal,D00861,high,R06,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,amount 0
+F297c574bcc,ACC-DUP-POSSIBLE,account,A0580|A0639,accounts_pair,A0580|A0639,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.75 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 1.00)"
+F2ac6200623,ACC-COUNTRY-VARIANT,account,A0369,account,A0369,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Germany '
+F2e0e686d11,ACC-DUP-LIKELY,account,A0067|A0620,accounts_pair,A0067|A0620,high,R17,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,merge,"score 0.88 (name 0.96, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F2ed0f19e40,CON-EMAIL-FORMAT,contact,K00656,contact,K00656,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Lotte.G@Garnet-Point-Engineering-Services.Example'
+F2f7ed2acfa,CON-EMAIL-FORMAT,contact,K00738,contact,K00738,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Freya.A@Whitlock-Gate-Engineering-Services.Example'
+F30d2b32960,ACC-CITY-FORMAT,account,A0593,account,A0593,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'LYON'
+F340e15ac79,ACC-COUNTRY-VARIANT,account,A0020,account,A0020,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'GERMANY'
+F34e8aa7fbf,DEAL-NO-CLOSE-DATE,deal,D00397,deal,D00397,high,R10,2026-10-17,2026-10-17,2026-11-30,1,open,,,no close date
+F3535a578fa,ACC-DUP-POSSIBLE,account,A0023|A0374,accounts_pair,A0023|A0374,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.77, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F359d0eb304,ACC-DUP-POSSIBLE,account,A0588|A0591,accounts_pair,A0588|A0591,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.77, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F35f9f3f17b,ACC-PHONE-FORMAT,account,A0097,account,A0097,low,R02,2026-10-17,2026-10-17,2026-11-08,1,closed,2026-11-09,owner,phone 'n/a'
+F363eb52c21,DEAL-CLOSE-DATE-PAST,deal,D00633,deal,D00633,high,R10,2026-10-17,2026-10-17,2026-11-30,1,open,,,close date 2026-10-08 is 53 days ago
+F36ab437177,DEAL-CLOSE-DATE-PAST,deal,D00768,deal,D00768,high,R06,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,close date 2026-08-29 is 55 days ago
+F36da44c68e,DEAL-NO-CLOSE-DATE,deal,D00328,deal,D00328,high,R05,2026-10-17,2026-10-17,2026-10-24,1,closed,2026-10-25,owner,no close date
+F37bb2bb9db,CON-EMAIL-FORMAT,contact,K01889,contact,K01889,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Noor.A@Glenmoor-Bay-Logistics.Example'
+F37cef8c68e,CON-EMAIL-FORMAT,contact,K00249,contact,K00249,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Hana.I@Greywater-Distribution.Example'
+F386f4c6c01,ACC-COUNTRY-VARIANT,account,A0443,account,A0443,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"country 'Irelad', not in the map"
+F38d202a8fc,ACC-COUNTRY-VARIANT,account,A0554,account,A0554,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'france'
+F38fb5dcc11,CON-COUNTRY-VARIANT,contact,K00580,contact,K00580,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'francia'
+F3941a9b13f,ACC-DUP-POSSIBLE,account,A0359|A0631,accounts_pair,A0359|A0631,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.75 (name 0.63, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F39a162731b,CON-DNC-IN-SEQUENCE,enrolment,E00244,contact,K01553,critical,R12,2026-10-17,2026-10-17,2026-11-30,1,open,,,K01553 in SEQ-A is do-not-contact
+F3a113bf71e,ACC-CITY-FORMAT,account,A0562,account,A0562,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'BERLIN'
+F3b73f90507,ACC-INDUSTRY-VARIANT,account,A0549,account,A0549,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'electrical contractor'
+F3b88644e75,DEAL-STALE,deal,D00737,deal,D00737,medium,R07,2026-10-17,2026-11-22,2026-11-30,2,open,,,last activity 39 days ago
+F3da4814116,CON-EMAIL-FORMAT,contact,K01881,contact,K01881,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'VERA.W@WINDRUSH-VALE-LOGISTICS.EXAMPLE'
+F40080bbcc2,CON-COUNTRY-VARIANT,contact,K01276,contact,K01276,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'u k'
+F404c45fb59,DEAL-CLOSE-DATE-PAST,deal,D00817,deal,D00817,high,R10,2026-10-17,2026-10-17,2026-10-24,1,closed,2026-10-25,owner,close date 2026-09-16 is 38 days ago
+F4159fb2422,ACC-INDUSTRY-VARIANT,account,A0074,account,A0074,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'freight and transport'
+F4274217539,CON-EMAIL-FORMAT,contact,K01888,contact,K01888,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Lena.T@Alder-Logistics.Example'
+F42c2e39592,CON-PHONE-FORMAT,contact,K00447,contact,K00447,low,R07,2026-10-17,2026-10-17,2026-11-08,1,closed,2026-11-09,owner,phone 'call office'
+F42d3bfe905,CON-COUNTRY-VARIANT,contact,K00966,contact,K00966,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'se'
+F431fbd3856,DEAL-NO-NEXT-STEP,deal,D00811,deal,D00811,medium,R05,2026-10-17,2026-10-17,2026-10-24,1,closed,2026-10-25,owner,no next step at Solution Fit
+F43b5c9179d,ACC-DUP-LIKELY,account,A0293|A0616,accounts_pair,A0293|A0616,high,R17,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,merge,"score 1.00 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+F445517fcbe,ACC-CITY-FORMAT,account,A0221,account,A0221,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'Lille '
+F44b2ddd3f0,DEAL-AMOUNT-ABSURD,deal,D00854,deal,D00854,high,R04,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,owner,"amount 250,000,000"
+F453a61bf15,CON-EMAIL-FORMAT,contact,K01886,contact,K01886,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Katja.T@Copperfield-Gate-Retail.Example'
+F45543499c2,CON-EMAIL-MALFORMED,contact,K01777,contact,K01777,medium,R05,2026-10-17,2026-10-17,2026-10-26,1,closed,2026-10-27,owner,email 'hedda n@ashgrove-line-cargo.example'
+F45dccf3d39,ACC-INDUSTRY-VARIANT,account,A0007,account,A0007,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'Warehousing and Distribution '
+F465d5757d0,CON-EMAIL-FORMAT,contact,K00503,contact,K00503,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'GUS.D@BELLWETHER-COURIER.EXAMPLE'
+F4663a3295a,CON-EMAIL-FORMAT,contact,K01055,contact,K01055,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'PIOTR.V@WINDRUSH-VALE-LOGISTICS.EXAMPLE'
+F47fc203186,ACC-COUNTRY-VARIANT,account,A0309,account,A0309,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'portugal'
+F485733db32,DEAL-STALE,deal,D00284,deal,D00284,medium,R08,2026-10-17,2026-11-23,2026-11-30,2,open,,,last activity 38 days ago
+F48773ed1ea,ACC-DUP-POSSIBLE,account,A0328|A0637,accounts_pair,A0328|A0637,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.65 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F48b28b048b,DEAL-CLOSE-DATE-PAST,deal,D00391,deal,D00391,high,R08,2026-10-17,2026-10-17,2026-10-24,1,closed,2026-10-25,owner,close date 2026-09-07 is 47 days ago
+F48bdf30300,ACC-DUP-POSSIBLE,account,A0069|A0082,accounts_pair,A0069|A0082,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.57 (name 0.79, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F48f00f9d79,ACC-NAME-FORMAT,account,A0615,account,A0615,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name 'Foxhollow  Reach  Home  Care'
+F49365a08df,ACC-INDUSTRY-VARIANT,account,A0351,account,A0351,low,R17,2026-10-17,2026-10-17,2026-11-02,1,closed,2026-11-03,owner,"industry 'Field operations', not in the map"
+F4937e59d19,ACC-DUP-POSSIBLE,account,A0327|A0571,accounts_pair,A0327|A0571,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F494ef78888,ACC-DUP-POSSIBLE,account,A0001|A0452,accounts_pair,A0001|A0452,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.78, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F49d907cc2d,DEAL-NO-DECISION-MAKER,deal,D00461,deal,D00461,high,R11,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,owner,no contact on the account is a decision maker
+F4a283c0c5a,CON-DUP-LIKELY,contact,K01256|K01886,contacts_pair,K01256|K01886,medium,R17,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F4a2c396032,ACC-DUP-POSSIBLE,account,A0039|A0536,accounts_pair,A0039|A0536,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.78, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F4b7b969587,ACC-COUNTRY-VARIANT,account,A0136,account,A0136,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Poland '
+F4bb767f17e,CON-DUP-LIKELY,contact,K00220|K01877,contacts_pair,K00220|K01877,medium,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-18,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F4d0c768441,CON-PHONE-FORMAT,contact,K01499,contact,K01499,low,R10,2026-10-17,2026-10-17,2026-11-30,1,open,,,phone 'n/a'
+F4ec26e93af,CON-NO-ACCOUNT,contact,K00141,contact,K00141,medium,R17,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,owner,no account
+F4fa764e72e,CON-EMAIL-MALFORMED,contact,K01736,contact,K01736,medium,R04,2026-10-17,2026-10-17,2026-11-30,1,open,,,email 'enzo a@cobalt-ridge-distribution.example'
+F50b6fc4637,ACC-DUP-POSSIBLE,account,A0032|A0614,accounts_pair,A0032|A0614,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.75 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 1.00)"
+F5100ab1f7d,ACC-CUSTOMER-NO-WON,account,A0355,account,A0355,medium,R04,2026-10-17,2026-10-17,2026-10-30,1,closed,2026-10-31,owner,"marked customer, no closed-won deal"
+F51039f050f,ACC-INDUSTRY-VARIANT,account,A0151,account,A0151,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'warehousing and distribution'
+F51ba8fbad7,ACC-INDUSTRY-VARIANT,account,A0560,account,A0560,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'diagnostic labs'
+F521554832d,DEAL-OWNER-INACTIVE,deal,D00222,deal,D00222,critical,R03,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,owner,owner R09 is deactivated
+F54919a4098,CON-EMAIL-FORMAT,contact,K00591,contact,K00591,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'rui.d@birchfield-cargo.example '
+F54b649edbb,DEAL-NO-NEXT-STEP,deal,D00654,deal,D00654,medium,R07,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,owner,no next step at Solution Fit
+F54b7081892,ACC-WON-NOT-CUSTOMER,account,A0402,account,A0402,medium,R05,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,"closed-won deal, not marked customer"
+F555530d7ba,CON-DNC-IN-SEQUENCE,enrolment,E00243,contact,K01454,critical,R14,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,owner,K01454 in SEQ-B is do-not-contact
+F569caf47ee,CON-EMAIL-MALFORMED,contact,K01210,contact,K01210,medium,R07,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,owner,email 'ivo.d.thornbury-cross-medical-transport.example'
+F56c63b3b65,ACC-DUP-POSSIBLE,account,A0143|A0630,accounts_pair,A0143|A0630,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.72 (name 0.55, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F57c1ec9256,DEAL-AMOUNT-ZERO,deal,D00556,deal,D00556,high,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,amount -500
+F57de7f44b8,CON-EMAIL-MALFORMED,contact,K00968,contact,K00968,medium,R04,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,owner,email 'vera.s.bellwether-gate-distribution.example'
+F59be279fb1,ACC-INDUSTRY-VARIANT,account,A0252,account,A0252,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'courier services'
+F5b0f21bf2f,ACC-COUNTRY-VARIANT,account,A0546,account,A0546,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Netherlands '
+F5b3fb157e6,ACC-DUP-POSSIBLE,account,A0112|A0282,accounts_pair,A0112|A0282,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.58 (name 0.81, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F5ba1e36d6d,ACC-CUSTOMER-NO-WON,account,A0480,account,A0480,medium,R07,2026-10-17,2026-10-17,2026-10-31,1,closed,2026-11-01,owner,"marked customer, no closed-won deal"
+F5c76d466af,CON-DUP-LIKELY,contact,K01057|K01881,contacts_pair,K01057|K01881,medium,R17,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F5dde24ab72,ACC-DUP-LIKELY,account,A0521|A0608,accounts_pair,A0521|A0608,high,R17,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,merge,"score 0.90 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F5dece0a3ad,ACC-COUNTRY-VARIANT,account,A0223,account,A0223,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' France '
+F5df877a905,ACC-NAME-FORMAT,account,A0612,account,A0612,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name 'Heronsgate  Bay  Health  Services'
+F5e42d65019,CON-NO-ACCOUNT,contact,K01097,contact,K01097,medium,R17,2026-10-17,2026-10-17,2026-10-29,1,closed,2026-10-30,owner,no account
+F5ef685c5f2,DEAL-NO-AMOUNT,deal,D00622,deal,D00622,high,R11,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,owner,no amount at Proposal
+F5f2d0c528c,CON-COUNTRY-VARIANT,contact,K00525,contact,K00525,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'espana'
+F5f327cb4e2,CON-COUNTRY-VARIANT,contact,K00139,contact,K00139,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Sweden '
+F5fe7a4ca51,DEAL-STALE,deal,D00970,deal,D00970,medium,R10,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 137 days ago
+F603e107731,CON-EMAIL-MALFORMED,contact,K00318,contact,K00318,medium,R04,2026-10-17,2026-10-17,2026-10-31,1,closed,2026-11-01,owner,email 'hana.g.greywater-freight.example'
+F6084bd8a55,ACC-CUSTOMER-NO-WON,account,A0179,account,A0179,medium,R04,2026-10-17,2026-10-17,2026-11-30,1,open,,,"marked customer, no closed-won deal"
+F62236be07b,CON-EMAIL-FORMAT,contact,K01878,contact,K01878,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Zora.H@Pinecrest-Bay-Market.Example'
+F6279bf2593,CON-COUNTRY-VARIANT,contact,K00760,contact,K00760,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'eire'
+F62d7129236,ACC-DUP-LIKELY,account,A0532|A0624,accounts_pair,A0532|A0624,high,R17,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,merge,"score 0.89 (name 0.97, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F658b40c96f,CON-EMAIL-MALFORMED,contact,K00102,contact,K00102,medium,R04,2026-10-17,2026-10-17,2026-10-24,1,closed,2026-10-25,owner,email 'teo.s.kingsmead-cross-logistics.example'
+F66d7339d0b,ACC-COUNTRY-VARIANT,account,A0486,account,A0486,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'de'
+F671dbd47f1,ACC-DUP-POSSIBLE,account,A0025|A0026,accounts_pair,A0025|A0026,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F676e198f96,CON-EMAIL-FORMAT,contact,K00957,contact,K00957,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Aino.L@Drummond-Haulage.Example'
+F688c530854,DEAL-CLOSE-DATE-PAST,deal,D00353,deal,D00353,high,R05,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,owner,close date 2026-10-11 is 9 days ago
+F698961c0b9,DEAL-NO-CLOSE-DATE,deal,D00870,deal,D00870,high,R06,2026-10-17,2026-10-17,2026-11-30,1,open,,,no close date
+F6c0341dabe,CON-PHONE-FORMAT,contact,K01106,contact,K01106,low,R04,2026-10-17,2026-10-17,2026-11-10,1,closed,2026-11-11,owner,phone 'call office'
+F6c72ec835a,CON-NO-ACCOUNT,contact,K01259,contact,K01259,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,no account
+F6dc790668c,ACC-COUNTRY-VARIANT,account,A0484,account,A0484,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'belgium'
+F6ddb6053d2,CON-EMAIL-FORMAT,contact,K01877,contact,K01877,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'MATTEO.D@LOCKWOOD-FIELD-SERVICES.EXAMPLE'
+F6ece429048,CON-PHONE-FORMAT,contact,K01189,contact,K01189,low,R04,2026-10-17,2026-10-17,2026-11-13,1,closed,2026-11-14,owner,phone 'call office'
+F6fb026d816,ACC-WON-NOT-CUSTOMER,account,A0345,account,A0345,medium,R06,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,"closed-won deal, not marked customer"
+F71cdc1cc9f,DEAL-NO-DECISION-MAKER,deal,D00741,deal,D00741,high,R11,2026-10-17,2026-10-17,2026-10-31,1,closed,2026-11-01,other change,no contact on the account is a decision maker
+F71febc99b5,ACC-DUP-POSSIBLE,account,A0282|A0636,accounts_pair,A0282|A0636,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.65 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F721f0db207,ACC-DUP-POSSIBLE,account,A0148|A0603,accounts_pair,A0148|A0603,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.65 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F73b200402d,CON-DUP-LIKELY,contact,K01239|K01885,contacts_pair,K01239|K01885,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F74160bac20,CON-EMAIL-MALFORMED,contact,K01270,contact,K01270,medium,R05,2026-10-17,2026-10-17,2026-10-29,1,closed,2026-10-30,owner,email 'alma.g@@everley-point-courier.example'
+F747851e7cd,DEAL-OWNER-INACTIVE,deal,D00598,deal,D00598,critical,R03,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-18,owner,owner R09 is deactivated
+F74fe21a933,ACC-CITY-FORMAT,account,A0268,account,A0268,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'ROME'
+F76994f1de3,ACC-DUP-POSSIBLE,account,A0380|A0463,accounts_pair,A0380|A0463,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F76b50c5d44,CON-EMAIL-FORMAT,contact,K00511,contact,K00511,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Milan.D@Marlow-Stores.Example'
+F774d7d56e0,ACC-COUNTRY-VARIANT,account,A0181,account,A0181,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' United Kingdom '
+F775792a353,CON-COUNTRY-VARIANT,contact,K00248,contact,K00248,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Spain '
+F77cb0e26d7,CON-COUNTRY-VARIANT,contact,K01607,contact,K01607,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'pt'
+F781e659656,ACC-OWNER-INACTIVE,account,A0005,account,A0005,high,R03,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,owner,owner R09 is deactivated
+F78638f4a2a,ACC-DUP-POSSIBLE,account,A0150|A0492,accounts_pair,A0150|A0492,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.58 (name 0.82, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F78a9220e3f,DEAL-CLOSE-DATE-PAST,deal,D00224,deal,D00224,high,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,close date 2026-05-25 is 189 days ago
+F79e58813ae,ACC-CITY-FORMAT,account,A0587,account,A0587,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'Milan '
+F79fb2befbb,ACC-DUP-POSSIBLE,account,A0286|A0605,accounts_pair,A0286|A0605,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.75 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 1.00)"
+F7a840f2b53,DEAL-NO-DECISION-MAKER,deal,D00774,deal,D00774,high,R08,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,no contact on the account is a decision maker
+F7bec2c27fe,CON-DUP-LIKELY,contact,K01032|K01880,contacts_pair,K01032|K01880,medium,R17,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F7c9a820ac1,DEAL-NO-AMOUNT,deal,D00593,deal,D00593,high,R07,2026-10-17,2026-10-17,2026-11-30,1,open,,,no amount at Proposal
+F7dfcec6cda,ACC-COUNTRY-VARIANT,account,A0021,account,A0021,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'nl'
+F7f0bf30c9a,CON-DUP-LIKELY,contact,K01434|K01888,contacts_pair,K01434|K01888,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F7fe1a003f5,DEAL-STALE,deal,D00825,deal,D00825,medium,R02,2026-10-17,2026-11-30,2026-11-30,2,open,,,last activity 31 days ago
+F80e7ba9be0,DEAL-NO-AMOUNT,deal,D00345,deal,D00345,high,R11,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,owner,no amount at Proposal
+F833fd51878,ACC-OWNER-INACTIVE,account,A0003,account,A0003,high,R03,2026-10-17,2026-10-17,2026-11-30,1,open,,,owner R09 is deactivated
+F83915ad0d3,ACC-DUP-POSSIBLE,account,A0474|A0622,accounts_pair,A0474|A0622,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.64 (name 0.98, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F83c39b2fee,ACC-DUP-POSSIBLE,account,A0102|A0621,accounts_pair,A0102|A0621,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.74 (name 0.97, domain 0.00, city 1.00, country 1.00, phone 1.00)"
+F8430c86ca4,ACC-DUP-POSSIBLE,account,A0228|A0364,accounts_pair,A0228|A0364,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.57 (name 0.79, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F85a815c6b3,CON-EMAIL-FORMAT,contact,K01247,contact,K01247,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'SELMA.T@ALDER-STORES.EXAMPLE'
+F85c8ee964d,ACC-INDUSTRY-VARIANT,account,A0013,account,A0013,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'consumer electronics retail'
+F8667ef1ac0,ACC-DUP-POSSIBLE,account,A0018|A0613,accounts_pair,A0018|A0613,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.75 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 1.00)"
+F87acd5da7c,ACC-DUP-LIKELY,account,A0492|A0623,accounts_pair,A0492|A0623,high,R17,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,merge,"score 0.89 (name 0.98, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F881b261513,ACC-COUNTRY-VARIANT,account,A0106,account,A0106,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Poland '
+F893b716bd1,ACC-OWNER-INACTIVE,account,A0009,account,A0009,high,R02,2026-10-17,2026-11-07,2026-11-30,2,open,,,owner R05 is deactivated
+F89846520f9,CON-DUP-POSSIBLE,contact,K00262|K01900,contacts_pair,K00262|K01900,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.57 (email 0.00, name 1.00, account 1.00, phone 1.00, email_local 0.75)"
+F8988c51d3c,ACC-NAME-FORMAT,account,A0614,account,A0614,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name 'KINGSMEAD TECHNICAL SERVICES'
+F8a06ba3561,CON-EMAIL-MALFORMED,contact,K00790,contact,K00790,medium,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,email 'mads.s'
+F8a40256e88,ACC-DUP-POSSIBLE,account,A0377|A0509,accounts_pair,A0377|A0509,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.77, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F8b1f8868f2,ACC-COUNTRY-VARIANT,account,A0341,account,A0341,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'belgium'
+F8b6e486a94,DEAL-CLOSE-DATE-PAST,deal,D00761,deal,D00761,high,R07,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,close date 2026-09-23 is 30 days ago
+F8b91cc895c,DEAL-STALE,deal,D00581,deal,D00581,medium,R06,2026-10-17,2026-11-21,2026-11-30,2,open,,,last activity 40 days ago
+F8cd0a602b0,DEAL-NO-DECISION-MAKER,deal,D00708,deal,D00708,high,R07,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,owner,no contact on the account is a decision maker
+F8d0d09bf26,CON-EMAIL-FORMAT,contact,K00177,contact,K00177,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'petra.h@ironbridge-quay-logistics.example '
+F8e5fc79f2c,CON-EMAIL-FORMAT,contact,K01328,contact,K01328,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Dalia.T@Clearwell-Installations.Example'
+F8f88cd29d0,ACC-COUNTRY-VARIANT,account,A0015,account,A0015,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Germany '
+F8f97845be9,DEAL-STALE,deal,D00964,deal,D00964,medium,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 97 days ago
+F8fad4ebbf8,CON-DNC-IN-SEQUENCE,enrolment,E00242,contact,K00635,critical,R13,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,owner,K00635 in SEQ-A is do-not-contact
+F8fdd84e78a,ACC-INDUSTRY-VARIANT,account,A0217,account,A0217,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"industry 'Field operations', not in the map"
+F9082dc3148,CON-COUNTRY-VARIANT,contact,K00806,contact,K00806,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Germany '
+F90ec236f12,ACC-COUNTRY-VARIANT,account,A0270,account,A0270,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'germany'
+F90f82582ec,ACC-DUP-POSSIBLE,account,A0089|A0628,accounts_pair,A0089|A0628,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.77 (name 0.67, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F911c2bb277,CON-COUNTRY-VARIANT,contact,K00830,contact,K00830,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'danmark'
+F9174c5b77f,CON-EMAIL-FORMAT,contact,K01883,contact,K01883,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'HEDDA.H@INGLENOOK-RIDGE-FIELD-SERVICES.EXAMPLE'
+F921a6aef27,CON-DNC-IN-SEQUENCE,enrolment,E00245,contact,K01571,critical,R13,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,owner,K01571 in SEQ-C is do-not-contact
+F923ce2de0a,DEAL-CLOSE-DATE-PAST,deal,D00743,deal,D00743,high,R06,2026-10-17,2026-11-18,2026-11-30,2,open,,,close date 2026-11-17 is 13 days ago
+F92a7519442,DEAL-AMOUNT-ZERO,deal,D00129,deal,D00129,high,R06,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,owner,amount 0
+F93f93097af,ACC-DUP-POSSIBLE,account,A0568|A0578,accounts_pair,A0568|A0578,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.75, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F954dbb6308,ACC-DUP-LIKELY,account,A0458|A0607,accounts_pair,A0458|A0607,high,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.90 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F95a0494191,DEAL-STALE,deal,D00959,deal,D00959,medium,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 80 days ago
+F960ca6ff24,ACC-CITY-FORMAT,account,A0266,account,A0266,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'LONDON'
+F9655b4f850,ACC-WON-NOT-CUSTOMER,account,A0210,account,A0210,medium,R04,2026-10-17,2026-10-17,2026-10-31,1,closed,2026-11-01,owner,"closed-won deal, not marked customer"
+F968984304c,CON-DUP-LIKELY,contact,K00304|K01878,contacts_pair,K00304|K01878,medium,R17,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F96f189b52c,DEAL-NO-CLOSE-DATE,deal,D00478,deal,D00478,high,R05,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,owner,no close date
+F97e02ad094,CON-EMAIL-MALFORMED,contact,K00046,contact,K00046,medium,R05,2026-10-17,2026-10-17,2026-10-27,1,closed,2026-10-28,owner,email 'kian.w@@glenmoor-vale-home-and-garden.example'
+F990dc9372e,DEAL-NO-CLOSE-DATE,deal,D00357,deal,D00357,high,R04,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,owner,no close date
+F9b41e1a1f0,CON-DUP-LIKELY,contact,K01133|K01882,contacts_pair,K01133|K01882,medium,R17,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F9b44773f60,DEAL-OWNER-INACTIVE,deal,D00068,deal,D00068,critical,R03,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,owner,owner R09 is deactivated
+F9c25c39583,CON-EMAIL-FORMAT,contact,K00835,contact,K00835,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'MADS.S@RAVENTHORPE-GATE-HAULAGE.EXAMPLE'
+F9ccc8961ed,CON-PHONE-FORMAT,contact,K00569,contact,K00569,low,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,phone 'n/a'
+F9cf6503ab0,DEAL-AMOUNT-ABSURD,deal,D00606,deal,D00606,high,R04,2026-10-17,2026-10-17,2026-11-30,1,open,,,amount 5
+F9cf6bcbd63,CON-EMAIL-MALFORMED,contact,K00647,contact,K00647,medium,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,email 'sana.w@eastvale-field-services'
+F9e0c7ca856,ACC-PHONE-FORMAT,account,A0174,account,A0174,low,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,phone '+49 30 1234 5678 9012 3456'
+F9eb8e2ffe3,CON-COUNTRY-VARIANT,contact,K01611,contact,K01611,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'republique francaise'
+F9f56a1d93a,CON-EMAIL-FORMAT,contact,K00701,contact,K00701,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Marta.J@Garnet-Works-Field-Services.Example'
+Fa0c10e6b29,ACC-DUP-POSSIBLE,account,A0057|A0353,accounts_pair,A0057|A0353,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.77, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fa1c738c775,CON-EMAIL-FORMAT,contact,K00537,contact,K00537,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'enzo.r@glenmoor-vale-stores.example '
+Fa2786b4205,CON-EMAIL-FORMAT,contact,K00083,contact,K00083,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email ' mira.e@larchmoor-line-installations.example'
+Fa31b652435,DEAL-STALE,deal,D00856,deal,D00856,medium,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 91 days ago
+Fa394ed4adc,ACC-DUP-POSSIBLE,account,A0011|A0067,accounts_pair,A0011|A0067,low,R17,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,merge,"score 0.61 (name 0.89, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fa3d61f1631,ACC-COUNTRY-VARIANT,account,A0290,account,A0290,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'fr'
+Fa3e42195d6,CON-NO-ACCOUNT,contact,K00315,contact,K00315,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,no account
+Fa40bf7c546,DEAL-CLOSE-DATE-PAST,deal,D00229,deal,D00229,high,R10,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,owner,close date 2026-05-29 is 144 days ago
+Fa448dae13a,DEAL-STALE,deal,D00966,deal,D00966,medium,R10,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 93 days ago
+Fa49e51b456,ACC-DUP-POSSIBLE,account,A0011|A0620,accounts_pair,A0011|A0620,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.61 (name 0.89, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fa4fc7038f8,ACC-COUNTRY-VARIANT,account,A0307,account,A0307,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Netherlands '
+Fa511124ea5,CON-EMAIL-FORMAT,contact,K01176,contact,K01176,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email ' dario.g@brightwell-home-care.example'
+Fa52c573730,ACC-INDUSTRY-VARIANT,account,A0101,account,A0101,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'hvac building services'
+Fa55c8a4159,CON-DUP-POSSIBLE,contact,K01451|K01908,contacts_pair,K01451|K01908,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.58 (email 0.00, name 1.00, account 1.00, phone 1.00, email_local 0.80)"
+Fa6ff93051e,ACC-DUP-POSSIBLE,account,A0166|A0433,accounts_pair,A0166|A0433,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.78, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fa746832339,ACC-INDUSTRY-VARIANT,account,A0310,account,A0310,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'PRIVATE CLINICS'
+Fa7fc0a98aa,DEAL-NO-NEXT-STEP,deal,D00388,deal,D00388,medium,R07,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,no next step at Solution Fit
+Fa844e801aa,ACC-PHONE-FORMAT,account,A0001,account,A0001,low,R10,2026-10-17,2026-10-17,2026-11-10,1,closed,2026-11-11,owner,phone 'call office'
+Fa88258ff8e,ACC-DUP-POSSIBLE,account,A0537|A0542,accounts_pair,A0537|A0542,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fa8f8c6976c,CON-DUP-LIKELY,contact,K01767|K01891,contacts_pair,K01767|K01891,medium,R17,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,merge,"score 1.00 (email 1.00, name 1.00, account 1.00, phone 1.00, email_local 1.00)"
+Fa986416eb6,ACC-DUP-LIKELY,account,A0044|A0602,accounts_pair,A0044|A0602,high,R17,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,merge,"score 0.90 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+Faa2a38ae0b,DEAL-CLOSE-DATE-PAST,deal,D00344,deal,D00344,high,R04,2026-10-17,2026-11-28,2026-11-30,2,open,,,close date 2026-11-27 is 3 days ago
+Fab064147b4,ACC-CUSTOMER-NO-WON,account,A0233,account,A0233,medium,R07,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,"marked customer, no closed-won deal"
+Fab908f45ac,CON-EMAIL-MALFORMED,contact,K00340,contact,K00340,medium,R06,2026-10-17,2026-10-17,2026-10-28,1,closed,2026-10-29,owner,email 'alma.d.hollin-engineering-services.example'
+Fac5d217e4f,CON-COUNTRY-VARIANT,contact,K01331,contact,K01331,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'republique francaise'
+Fae1c92c010,ACC-INDUSTRY-VARIANT,account,A0354,account,A0354,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'WAREHOUSING AND DISTRIBUTION'
+Fae45a574f3,DEAL-AMOUNT-ABSURD,deal,D00765,deal,D00765,high,R07,2026-10-17,2026-10-17,2026-11-30,1,open,,,amount 30
+Faf7ccefb50,ACC-CUSTOMER-NO-WON,account,A0367,account,A0367,medium,R06,2026-10-17,2026-10-17,2026-11-30,1,open,,,"marked customer, no closed-won deal"
+Faff12c87f4,ACC-NAME-FORMAT,account,A0274,account,A0274,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name ' Foxhollow Ridge Grocers'
+Fb0de43ba62,DEAL-AMOUNT-ZERO,deal,D00224,deal,D00224,high,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,amount 0
+Fb0ee5024c0,DEAL-STALE,deal,D00544,deal,D00544,medium,R06,2026-10-17,2026-11-24,2026-11-30,2,open,,,last activity 37 days ago
+Fb1919178e2,CON-PHONE-FORMAT,contact,K00684,contact,K00684,low,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,phone '0000000'
+Fb3111f1ed8,CON-EMAIL-FORMAT,contact,K00491,contact,K00491,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'RUI.O@QUILLGATE-YARD-LOGISTICS.EXAMPLE'
+Fb3238e8c55,CON-DUP-LIKELY,contact,K01527|K01889,contacts_pair,K01527|K01889,medium,R17,2026-10-17,2026-10-17,2026-10-21,1,closed,2026-10-22,merge,"score 1.00 (email 1.00, name 1.00, account 1.00, phone 1.00, email_local 1.00)"
+Fb39f9f4fe1,ACC-COUNTRY-VARIANT,account,A0025,account,A0025,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'PORTUGAL'
+Fb4999e3de6,CON-DUP-LIKELY,contact,K00317|K01879,contacts_pair,K00317|K01879,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+Fb5ff41d410,ACC-DUP-POSSIBLE,account,A0004|A0011,accounts_pair,A0004|A0011,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fb7e9af25c3,CON-COUNTRY-VARIANT,contact,K01352,contact,K01352,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Italy '
+Fb8069bd1b6,ACC-DUP-POSSIBLE,account,A0342|A0454,accounts_pair,A0342|A0454,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fb8130c64c0,DEAL-STALE,deal,D00868,deal,D00868,medium,R06,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 89 days ago
+Fb890111ab6,CON-COUNTRY-VARIANT,contact,K00097,contact,K00097,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'belgium'
+Fbdfb3fe3d2,CON-PHONE-FORMAT,contact,K00145,contact,K00145,low,R07,2026-10-17,2026-10-17,2026-11-02,1,closed,2026-11-03,owner,phone 'call office'
+Fbe3d4c1949,CON-PHONE-FORMAT,contact,K00041,contact,K00041,low,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,phone '0000000'
+Fbfe5454548,ACC-INDUSTRY-VARIANT,account,A0104,account,A0104,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'FACILITIES MAINTENANCE'
+Fc042cdd481,DEAL-AMOUNT-ZERO,deal,D00639,deal,D00639,high,R06,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,owner,amount 0
+Fc0f9d70899,CON-EMAIL-FORMAT,contact,K01229,contact,K01229,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Cato.T@Oakhurst-Engineering-Services.Example'
+Fc0fad831ba,ACC-DUP-LIKELY,account,A0006|A0612,accounts_pair,A0006|A0612,high,R17,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,merge,"score 0.90 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+Fc17f4a29a0,ACC-WON-NOT-CUSTOMER,account,A0231,account,A0231,medium,R07,2026-10-17,2026-10-17,2026-10-30,1,closed,2026-10-31,owner,"closed-won deal, not marked customer"
+Fc1b59f2c3a,DEAL-NO-CLOSE-DATE,deal,D00560,deal,D00560,high,R07,2026-10-17,2026-10-17,2026-10-24,1,closed,2026-10-25,owner,no close date
+Fc1e42c3d17,ACC-DUP-POSSIBLE,account,A0184|A0333,accounts_pair,A0184|A0333,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.62 (name 0.93, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fc297ef0b32,ACC-DUP-LIKELY,account,A0029|A0601,accounts_pair,A0029|A0601,high,R17,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,merge,"score 1.00 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+Fc33321044c,ACC-COUNTRY-VARIANT,account,A0565,account,A0565,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"country 'United Kingdm', not in the map"
+Fc499052af6,ACC-DUP-POSSIBLE,account,A0265|A0304,accounts_pair,A0265|A0304,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.77, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fc4ccdb2ab4,ACC-COUNTRY-VARIANT,account,A0415,account,A0415,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'polska'
+Fc5416c381d,ACC-DUP-POSSIBLE,account,A0094|A0452,accounts_pair,A0094|A0452,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.57 (name 0.79, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fc608534996,ACC-DUP-POSSIBLE,account,A0463|A0571,accounts_pair,A0463|A0571,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.55 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fc613503b05,CON-EMAIL-FORMAT,contact,K00071,contact,K00071,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'VERA.T@TALLOW-INSTALLATIONS.EXAMPLE'
+Fc6320601d9,CON-NO-ACCOUNT,contact,K01140,contact,K01140,medium,R17,2026-10-17,2026-10-17,2026-10-31,1,closed,2026-11-01,owner,no account
+Fc6a965a92e,ACC-COUNTRY-VARIANT,account,A0072,account,A0072,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'it'
+Fc7137f8cd0,ACC-DUP-POSSIBLE,account,A0110|A0629,accounts_pair,A0110|A0629,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.67 (name 0.43, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+Fc74ccca2da,CON-EMAIL-FORMAT,contact,K01880,contact,K01880,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Petra.N@Eastvale-Clinics.Example'
+Fc90b9286ba,ACC-INDUSTRY-VARIANT,account,A0053,account,A0053,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'utility maintenance'
+Fc9980f223a,ACC-COUNTRY-VARIANT,account,A0280,account,A0280,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'germany'
+Fc9de23ee4a,CON-EMAIL-FORMAT,contact,K01882,contact,K01882,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Hedda.E@Marlow-Installations.Example'
+Fcaa9ce416c,ACC-CUSTOMER-NO-WON,account,A0267,account,A0267,medium,R10,2026-10-17,2026-10-17,2026-10-31,1,closed,2026-11-01,owner,"marked customer, no closed-won deal"
+Fcb0e366c7e,ACC-DUP-POSSIBLE,account,A0236|A0516,accounts_pair,A0236|A0516,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.77, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fcd7a06ba69,DEAL-OWNER-INACTIVE,deal,D00235,deal,D00235,critical,R03,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-18,owner,owner R09 is deactivated
+Fcd9a0bf37d,DEAL-NO-DECISION-MAKER,deal,D00369,deal,D00369,high,R05,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,owner,no contact on the account is a decision maker
+Fcf0e829803,ACC-CUSTOMER-NO-WON,account,A0055,account,A0055,medium,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,"marked customer, no closed-won deal"
+Fcfce565fd4,CON-DUP-POSSIBLE,contact,K00260|K01899,contacts_pair,K00260|K01899,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.57 (email 0.00, name 1.00, account 1.00, phone 1.00, email_local 0.75)"
+Fd095c95da5,CON-COUNTRY-VARIANT,contact,K00455,contact,K00455,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'GERMANY'
+Fd1bfdfbe6b,ACC-INDUSTRY-VARIANT,account,A0159,account,A0159,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'Utilities Maintenance '
+Fd1e628ebc6,CON-DUP-LIKELY,contact,K01158|K01883,contacts_pair,K01158|K01883,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+Fd1f0a6cb0e,CON-COUNTRY-VARIANT,contact,K00452,contact,K00452,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'GERMANY'
+Fd2fe588a04,CON-EMAIL-MALFORMED,contact,K01580,contact,K01580,medium,R10,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,owner,email 'alma.c'
+Fd36d7d0b6b,ACC-DUP-POSSIBLE,account,A0112|A0636,accounts_pair,A0112|A0636,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.58 (name 0.81, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fd37208f3bc,DEAL-NO-CLOSE-DATE,deal,D00693,deal,D00693,high,R03,2026-10-17,2026-10-17,2026-11-30,1,open,,,no close date
+Fd3f9d75028,ACC-DUP-LIKELY,account,A0401|A0606,accounts_pair,A0401|A0606,high,R17,2026-10-17,2026-10-17,2026-10-20,1,closed,2026-10-21,merge,"score 0.90 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+Fd7303afebf,ACC-COUNTRY-VARIANT,account,A0188,account,A0188,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"country 'Austra', not in the map"
+Fd7fbaafff2,CON-COUNTRY-VARIANT,contact,K00216,contact,K00216,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'u k'
+Fd8e8c14597,ACC-DUP-POSSIBLE,account,A0373|A0533,accounts_pair,A0373|A0533,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.61 (name 0.90, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fd94ab55408,ACC-INDUSTRY-VARIANT,account,A0456,account,A0456,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'diagnostic laboratories'
+Fd9acfd7cce,ACC-PHONE-FORMAT,account,A0225,account,A0225,low,R02,2026-10-17,2026-10-17,2026-11-07,1,closed,2026-11-08,owner,phone '+34 6xx 123'
+Fd9affcce50,CON-EMAIL-FORMAT,contact,K01623,contact,K01623,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email ' pia.m@juniper-quay-technical-services.example'
+Fd9df623e79,ACC-COUNTRY-VARIANT,account,A0220,account,A0220,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'fr'
+Fdae5dc36fd,ACC-NAME-FORMAT,account,A0265,account,A0265,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name 'SUMMERFIELD CARE GROUP'
+Fdbac7984a6,CON-EMAIL-FORMAT,contact,K00938,contact,K00938,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'SANA.N@BLACKTHORN-HAULAGE.EXAMPLE'
+Fdbb4ca232d,DEAL-NO-NEXT-STEP,deal,D00850,deal,D00850,medium,R04,2026-10-17,2026-10-17,2026-10-22,1,closed,2026-10-23,owner,no next step at Solution Fit
+Fdd65c112f1,CON-PHONE-FORMAT,contact,K00556,contact,K00556,low,R04,2026-10-17,2026-10-17,2026-11-30,1,open,,,phone '+34 6xx 123'
+Fdd8d572117,ACC-DUP-POSSIBLE,account,A0452|A0546,accounts_pair,A0452|A0546,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.77, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fde2bf8fe12,ACC-INDUSTRY-VARIANT,account,A0375,account,A0375,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'UTILITIES MAINTENANCE'
+Fde4a580ee4,ACC-INDUSTRY-VARIANT,account,A0191,account,A0191,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"industry 'Misc services', not in the map"
+Fdff1ce4462,ACC-INDUSTRY-VARIANT,account,A0564,account,A0564,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'last mile delivery'
+Fe031a4a073,ACC-INDUSTRY-VARIANT,account,A0451,account,A0451,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'Utilities Maintenance '
+Fe07be120eb,DEAL-CLOSE-DATE-PAST,deal,D00617,deal,D00617,high,R04,2026-10-17,2026-10-17,2026-11-30,1,open,,,close date 2026-09-10 is 81 days ago
+Fe15d1aba34,ACC-DUP-LIKELY,account,A0399|A0632,accounts_pair,A0399|A0632,high,R17,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,merge,"score 0.85 (name 0.62, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+Fe216e33f7f,ACC-DUP-POSSIBLE,account,A0002|A0037,accounts_pair,A0002|A0037,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.56 (name 0.76, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fe2517bfa5e,DEAL-STALE,deal,D00961,deal,D00961,medium,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 133 days ago
+Fe32dd95a9e,ACC-INDUSTRY-VARIANT,account,A0391,account,A0391,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'Warehousing & Distribution'
+Fe4f807a9fb,ACC-COUNTRY-VARIANT,account,A0119,account,A0119,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'polska'
+Fe65946450b,CON-NO-ACCOUNT,contact,K01146,contact,K01146,medium,R17,2026-10-17,2026-10-17,2026-10-23,1,closed,2026-10-24,owner,no account
+Fe6860df679,CON-DUP-POSSIBLE,contact,K00287|K01901,contacts_pair,K00287|K01901,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.58 (email 0.00, name 1.00, account 1.00, phone 1.00, email_local 0.83)"
+Fe692aa2123,ACC-CITY-FORMAT,account,A0204,account,A0204,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'Rotterdam '
+Fe7a591e59e,DEAL-STALE,deal,D00835,deal,D00835,medium,R07,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 95 days ago
+Fe7d1277094,DEAL-NO-AMOUNT,deal,D00376,deal,D00376,high,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,no amount at Proposal
+Fe83e059598,ACC-CITY-FORMAT,account,A0335,account,A0335,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,city 'hamburg'
+Feada673a6f,ACC-INDUSTRY-VARIANT,account,A0545,account,A0545,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'patient transport'
+Feba718bc9c,CON-EMAIL-FORMAT,contact,K00532,contact,K00532,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'EMIL.D@QUILLGATE-CARE-GROUP.EXAMPLE'
+Febdf960539,CON-COUNTRY-VARIANT,contact,K00604,contact,K00604,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'españa'
+Febfd4e2813,CON-DUP-LIKELY,contact,K01534|K01890,contacts_pair,K01534|K01890,medium,R17,2026-10-17,2026-10-17,2026-10-18,1,closed,2026-10-19,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+Fec9c5b61fa,CON-COUNTRY-VARIANT,contact,K01720,contact,K01720,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'de'
+Feccead5ca9,DEAL-CLOSE-DATE-PAST,deal,D00593,deal,D00593,high,R07,2026-10-17,2026-10-17,2026-11-30,1,open,,,close date 2026-10-08 is 53 days ago
+Fecd664bfb5,DEAL-STALE,deal,D00872,deal,D00872,medium,R06,2026-10-17,2026-11-26,2026-11-30,2,open,,,last activity 35 days ago
+Fecfd2509c2,CON-EMAIL-FORMAT,contact,K01885,contact,K01885,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'Luca.V@Blackthorn-Maintenance.Example'
+Fed1d8239d7,ACC-DUP-POSSIBLE,account,A0131|A0635,accounts_pair,A0131|A0635,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,"score 0.65 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fed21592c6f,ACC-WON-NOT-CUSTOMER,account,A0432,account,A0432,medium,R08,2026-10-17,2026-10-17,2026-11-30,1,open,,,"closed-won deal, not marked customer"
+Fef00cabd71,ACC-PHONE-FORMAT,account,A0469,account,A0469,low,R06,2026-10-17,2026-10-17,2026-11-30,1,open,,,phone '+49 30 1234 5678 9012 3456'
+Ff05d43b3d1,CON-EMAIL-FORMAT,contact,K00809,contact,K00809,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'CATO.D@COPPERFIELD-POINT-FREIGHT.EXAMPLE'
+Ff0c90a4281,ACC-INDUSTRY-VARIANT,account,A0413,account,A0413,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'patient transport'
+Ff14ba0652a,CON-COUNTRY-VARIANT,contact,K01781,contact,K01781,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'fr'
+Ff1d3a6d691,CON-EMAIL-FORMAT,contact,K01890,contact,K01890,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'ALMA.M@KESTREL-INSTALLATIONS.EXAMPLE'
+Ff301be0340,CON-COUNTRY-VARIANT,contact,K00181,contact,K00181,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'polska'
+Ff3ebeba04a,CON-NO-ACCOUNT,contact,K01124,contact,K01124,medium,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,no account
+Ff46e3f8dd8,CON-EMAIL-FORMAT,contact,K00016,contact,K00016,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email 'ENZO.I@HERONSGATE-BAY-HEALTH-SERVICES.EXAMPLE'
+Ff49c2636f5,CON-PHONE-FORMAT,contact,K00230,contact,K00230,low,R03,2026-10-17,2026-10-17,2026-11-30,1,open,,,phone '+49 30 1234 5678 9012 3456'
+Ff5aed970d0,ACC-COUNTRY-VARIANT,account,A0485,account,A0485,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' United Kingdom '
+Ff94f2a0b58,DEAL-STALE,deal,D00971,deal,D00971,medium,R11,2026-10-17,2026-10-17,2026-11-30,1,open,,,last activity 93 days ago
+Ff98357ca76,DEAL-NO-NEXT-STEP,deal,D00843,deal,D00843,medium,R05,2026-10-17,2026-10-17,2026-10-25,1,closed,2026-10-26,owner,no next step at Proposal
+Ff99a5e8757,DEAL-NO-AMOUNT,deal,D00814,deal,D00814,high,R11,2026-10-17,2026-10-17,2026-10-19,1,closed,2026-10-20,owner,no amount at Proposal
+Ff9a70a0549,ACC-COUNTRY-VARIANT,account,A0026,account,A0026,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country 'PORTUGAL'
+Ff9f96f0e99,DEAL-NO-CLOSE-DATE,deal,D00666,deal,D00666,high,R04,2026-10-17,2026-10-17,2026-11-30,1,open,,,no close date
+Ffa617364d7,CON-EMAIL-MALFORMED,contact,K01699,contact,K01699,medium,R05,2026-10-17,2026-10-17,2026-10-30,1,closed,2026-10-31,owner,email 'kasper.r@pendle-distribution'
+Ffaeca8de64,ACC-NAME-FORMAT,account,A0569,account,A0569,low,R17,2026-10-17,2026-10-17,2026-11-30,1,open,,,name 'Pendle  Courier'
+Ffb9551d548,CON-DNC-IN-SEQUENCE,enrolment,E00246,contact,K01666,critical,R13,2026-10-17,2026-10-17,2026-11-30,1,open,,,K01666 in SEQ-A is do-not-contact
+Ffc98bf296e,CON-NO-ACCOUNT,contact,K00539,contact,K00539,medium,R17,2026-10-17,2026-10-17,2026-10-26,1,closed,2026-10-27,owner,no account
+Ffcd4466b41,ACC-WON-NOT-CUSTOMER,account,A0488,account,A0488,medium,R07,2026-10-17,2026-10-17,2026-11-30,1,open,,,"closed-won deal, not marked customer"
+Ffea96ebf94,CON-EMAIL-FORMAT,contact,K00767,contact,K00767,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,email ' joris.p@farrowdale-quay-stores.example'
+Fff4ddf7105,ACC-INDUSTRY-VARIANT,account,A0250,account,A0250,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,industry 'HVAC AND BUILDING SERVICES'
+Fffd47a5cb9,ACC-COUNTRY-VARIANT,account,A0534,account,A0534,low,R17,2026-10-17,2026-10-17,2026-10-17,1,closed,2026-10-17,auto-fix,country ' Italy '
+F0284d9fada,DEAL-STALE,deal,D00965,deal,D00965,medium,R10,2026-10-18,2026-10-18,2026-11-30,1,open,,,last activity 74 days ago
+F33d97aebf7,CON-DNC-IN-SEQUENCE,enrolment,E00023,contact,K00630,critical,R12,2026-10-18,2026-10-18,2026-11-30,1,open,,,K00630 in SEQ-A is do-not-contact
+F9d73ff4f5c,CON-COUNTRY-VARIANT,contact,K01564,contact,K01564,low,R17,2026-10-18,2026-10-18,2026-10-18,1,closed,2026-10-18,auto-fix,country 'deutschland'
+F6fac6df8c9,CON-PHONE-FORMAT,contact,K01629,contact,K01629,low,R08,2026-10-19,2026-10-19,2026-11-30,1,open,,,phone '+34 6xx 123'
+F8284a2776a,CON-DNC-IN-SEQUENCE,enrolment,E00247,contact,K00013,critical,R14,2026-10-19,2026-10-19,2026-10-20,1,closed,2026-10-21,owner,K00013 in SEQ-A is do-not-contact
+F8958a925da,CON-NO-ACCOUNT,contact,K01026,contact,K01026,medium,R17,2026-10-19,2026-10-19,2026-10-27,1,closed,2026-10-28,owner,no account
+F8ae6320b10,CON-EMAIL-FORMAT,contact,K01205,contact,K01205,low,R17,2026-10-19,2026-10-19,2026-10-19,1,closed,2026-10-19,auto-fix,email 'ANTON.R@COBALT-BAY-TRANSPORT.EXAMPLE'
+Fb8826cf988,ACC-NAME-FORMAT,account,A0317,account,A0317,low,R17,2026-10-19,2026-10-19,2026-11-22,1,closed,2026-11-23,owner,name ' Blackthorn Haulage'
+Ff78c93e0e4,DEAL-STALE,deal,D00131,deal,D00131,medium,R11,2026-10-19,2026-10-19,2026-11-30,1,open,,,last activity 73 days ago
+F5edbd0b749,DEAL-NO-CLOSE-DATE,deal,D00847,deal,D00847,high,R11,2026-10-20,2026-10-20,2026-10-24,1,closed,2026-10-25,owner,no close date
+Fe6429498e0,CON-DNC-IN-SEQUENCE,enrolment,E00041,contact,K00576,critical,R12,2026-10-20,2026-10-20,2026-11-30,1,open,,,K00576 in SEQ-C is do-not-contact
+F69d28ddba3,CON-PHONE-FORMAT,contact,K01049,contact,K01049,low,R04,2026-10-21,2026-10-21,2026-11-12,1,closed,2026-11-13,owner,phone 'n/a'
+Fff2c359e56,ACC-INDUSTRY-VARIANT,account,A0496,account,A0496,low,R17,2026-10-21,2026-10-21,2026-10-21,1,closed,2026-10-21,auto-fix,industry 'LAST-MILE DELIVERY'
+F237ef00223,CON-EMAIL-FORMAT,contact,K01895,contact,K01895,low,R17,2026-10-22,2026-10-22,2026-10-22,1,closed,2026-10-22,auto-fix,email 'DALIA.Z@STONEBROOK-BRIDGE-HAULAGE.EXAMPLE'
+F2b15828649,DEAL-STALE,deal,D00784,deal,D00784,medium,R08,2026-10-22,2026-10-22,2026-11-04,1,closed,2026-11-05,owner,last activity 44 days ago
+F2f615eb218,CON-EMAIL-FORMAT,contact,K01627,contact,K01627,low,R17,2026-10-22,2026-10-22,2026-10-22,1,closed,2026-10-22,auto-fix,email 'Livia.L@Eskdale-Clinics.Example'
+F3604be8f18,CON-EMAIL-FORMAT,contact,K00564,contact,K00564,low,R17,2026-10-22,2026-10-22,2026-10-22,1,closed,2026-10-22,auto-fix,email 'Nika.D@Tidewell-Ridge-Market.Example'
+F3f1cfd737c,CON-NO-ACCOUNT,contact,K00769,contact,K00769,medium,R17,2026-10-22,2026-10-22,2026-11-30,1,open,,,no account
+F55d57e48ca,CON-COUNTRY-VARIANT,contact,K01008,contact,K01008,low,R17,2026-10-22,2026-10-22,2026-10-22,1,closed,2026-10-22,auto-fix,country 'france'
+F5dfdb5a5c6,DEAL-STALE,deal,D00960,deal,D00960,medium,R08,2026-10-22,2026-10-22,2026-11-30,1,open,,,last activity 70 days ago
+F787dd1987e,CON-NO-ACCOUNT,contact,K01373,contact,K01373,medium,R17,2026-10-22,2026-10-22,2026-11-02,1,closed,2026-11-03,owner,no account
+Fa74f7af818,CON-EMAIL-FORMAT,contact,K00731,contact,K00731,low,R17,2026-10-22,2026-10-22,2026-10-22,1,closed,2026-10-22,auto-fix,email 'Anton.P@Copperfield-Cargo-Mail.Example'
+Fc31a4e9fcb,CON-DUP-LIKELY,contact,K01006|K01895,contacts_pair,K01006|K01895,medium,R17,2026-10-22,2026-10-22,2026-11-30,1,open,,,"score 1.00 (email 1.00, name 1.00, account 1.00, phone 1.00, email_local 1.00)"
+Fde7bde8eea,ACC-NAME-FORMAT,account,A0515,account,A0515,low,R17,2026-10-22,2026-10-22,2026-11-03,1,closed,2026-11-04,owner,name 'kelderby quay maintenance'
+F17a092f018,ACC-INDUSTRY-VARIANT,account,A0047,account,A0047,low,R17,2026-10-23,2026-10-23,2026-10-23,1,closed,2026-10-23,auto-fix,industry 'WAREHOUSING AND DISTRIBUTION'
+F252626d192,DEAL-NO-AMOUNT,deal,D00681,deal,D00681,high,R04,2026-10-24,2026-10-24,2026-10-30,1,closed,2026-10-31,owner,no amount at Proposal
+F9387085e69,CON-EMAIL-MALFORMED,contact,K01194,contact,K01194,medium,R11,2026-10-24,2026-10-24,2026-11-30,1,open,,,email 'cato.l.raventhorpe-cross-grocers.example'
+Fc381b8dc50,CON-NO-ACCOUNT,contact,K01054,contact,K01054,medium,R17,2026-10-24,2026-10-24,2026-11-30,1,open,,,no account
+Fd74c3767ac,ACC-INDUSTRY-VARIANT,account,A0581,account,A0581,low,R17,2026-10-24,2026-10-24,2026-10-24,1,closed,2026-10-24,auto-fix,industry 'last mile'
+Ff373ed9208,CON-EMAIL-FORMAT,contact,K00512,contact,K00512,low,R17,2026-10-24,2026-10-24,2026-10-24,1,closed,2026-10-24,auto-fix,email ' vera.t@marlow-stores.example'
+F04e700c98a,DEAL-NO-AMOUNT,deal,D00866,deal,D00866,high,R05,2026-10-25,2026-10-25,2026-10-30,1,closed,2026-10-31,owner,no amount at Proposal
+F27d5573be5,DEAL-CLOSE-DATE-PAST,deal,D00691,deal,D00691,high,R11,2026-10-25,2026-10-25,2026-10-25,1,closed,2026-10-26,owner,close date 2026-10-12 is 13 days ago
+F64f033a4dc,ACC-DUP-POSSIBLE,account,A0333|A0640,accounts_pair,A0333|A0640,low,R17,2026-10-25,2026-10-25,2026-11-30,1,open,,,"score 0.62 (name 0.93, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F70f5382107,ACC-INDUSTRY-VARIANT,account,A0186,account,A0186,low,R17,2026-10-25,2026-10-25,2026-10-25,1,closed,2026-10-25,auto-fix,industry 'Consumer Electronics Retail '
+Faf926c1586,ACC-DUP-POSSIBLE,account,A0184|A0640,accounts_pair,A0184|A0640,low,R17,2026-10-25,2026-10-25,2026-11-30,1,open,,,"score 0.75 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 1.00)"
+Fc322472893,CON-PHONE-FORMAT,contact,K01196,contact,K01196,low,R11,2026-10-25,2026-10-25,2026-11-30,1,open,,,phone '0000000'
+Fdf499f9f72,ACC-INDUSTRY-VARIANT,account,A0509,account,A0509,low,R17,2026-10-25,2026-10-25,2026-10-25,1,closed,2026-10-25,auto-fix,industry 'warehousing and distribution'
+Fe2eb9f93e1,ACC-PHONE-FORMAT,account,A0315,account,A0315,low,R11,2026-10-25,2026-10-25,2026-11-30,1,open,,,phone 'n/a'
+F00d14423a7,CON-NO-ACCOUNT,contact,K01109,contact,K01109,medium,R17,2026-10-26,2026-10-26,2026-11-03,1,closed,2026-11-04,owner,no account
+F04c6f9c3b5,CON-EMAIL-MALFORMED,contact,K00194,contact,K00194,medium,R05,2026-10-26,2026-10-26,2026-11-04,1,closed,2026-11-05,owner,email 'joris.f@zephyr-courier'
+F74137accce,ACC-DUP-LIKELY,account,A0219|A0618,accounts_pair,A0219|A0618,high,R17,2026-10-26,2026-10-26,2026-10-30,1,closed,2026-10-31,merge,"score 1.00 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+F968e890cb6,ACC-NAME-FORMAT,account,A0618,account,A0618,low,R17,2026-10-26,2026-10-26,2026-10-30,1,closed,2026-10-31,merge,name 'ROWANBANK HAULAGE'
+F028688af76,DEAL-STALE,deal,D00874,deal,D00874,medium,R04,2026-10-27,2026-10-27,2026-11-01,1,closed,2026-11-02,other change,last activity 36 days ago
+F0f9a638670,ACC-COUNTRY-VARIANT,account,A0224,account,A0224,low,R17,2026-10-27,2026-10-27,2026-10-27,1,closed,2026-10-27,auto-fix,country 'federal republic of germany'
+F2190cd57cd,CON-COUNTRY-VARIANT,contact,K01481,contact,K01481,low,R17,2026-10-27,2026-10-27,2026-10-27,1,closed,2026-10-27,auto-fix,country ' Denmark '
+F75dae16141,DEAL-STALE,deal,D00344,deal,D00344,medium,R04,2026-10-27,2026-10-27,2026-10-29,1,closed,2026-10-30,other change,last activity 33 days ago
+Fa271338257,DEAL-STALE,deal,D00858,deal,D00858,medium,R04,2026-10-27,2026-10-27,2026-11-02,1,closed,2026-11-03,other change,last activity 37 days ago
+Fdb26054e38,DEAL-CLOSE-DATE-PAST,deal,D00517,deal,D00517,high,R04,2026-10-27,2026-11-28,2026-11-30,2,open,,,close date 2026-11-27 is 3 days ago
+F0c4bcabf96,DEAL-STALE,deal,D00848,deal,D00848,medium,R10,2026-10-28,2026-10-28,2026-10-31,1,closed,2026-11-01,other change,last activity 34 days ago
+Fbc04d9c30c,CON-EMAIL-MALFORMED,contact,K01366,contact,K01366,medium,R07,2026-10-28,2026-10-28,2026-11-03,1,closed,2026-11-04,owner,email 'hana.s'
+Fe8fc34de7c,CON-EMAIL-FORMAT,contact,K01464,contact,K01464,low,R17,2026-10-28,2026-10-28,2026-10-28,1,closed,2026-10-28,auto-fix,email 'MARTA.P@GLENMOOR-TRANSPORT.EXAMPLE'
+F5ee03af027,CON-EMAIL-FORMAT,contact,K01378,contact,K01378,low,R17,2026-10-29,2026-10-29,2026-10-29,1,closed,2026-10-29,auto-fix,email 'Ivo.S@Juniper-Works-Home-Care.Example'
+F6bd8e29ca9,DEAL-NO-CLOSE-DATE,deal,D00532,deal,D00532,high,R04,2026-10-29,2026-10-29,2026-11-01,1,closed,2026-11-02,owner,no close date
+F3b2cda018b,DEAL-STALE,deal,D00967,deal,D00967,medium,R07,2026-10-30,2026-10-30,2026-11-30,1,open,,,last activity 62 days ago
+F537a3935a3,CON-COUNTRY-VARIANT,contact,K00184,contact,K00184,low,R17,2026-10-30,2026-10-30,2026-10-30,1,closed,2026-10-30,auto-fix,country 'ie'
+F549573be95,CON-COUNTRY-VARIANT,contact,K01107,contact,K01107,low,R17,2026-10-30,2026-10-30,2026-10-30,1,closed,2026-10-30,auto-fix,country 'GERMANY'
+F59982920cf,DEAL-STALE,deal,D00736,deal,D00736,medium,R08,2026-10-30,2026-10-30,2026-11-05,1,closed,2026-11-06,other change,last activity 37 days ago
+F954b388b78,DEAL-NO-NEXT-STEP,deal,D00860,deal,D00860,medium,R04,2026-10-30,2026-10-30,2026-11-04,1,closed,2026-11-05,owner,no next step at Solution Fit
+Fa9777842c2,DEAL-AMOUNT-ABSURD,deal,D00875,deal,D00875,high,R11,2026-10-30,2026-10-30,2026-11-06,1,closed,2026-11-07,owner,amount 30
+Fc7baf885fa,DEAL-NO-AMOUNT,deal,D00046,deal,D00046,high,R05,2026-10-30,2026-10-30,2026-11-03,1,closed,2026-11-04,owner,no amount at Proposal
+F327f416063,DEAL-STALE,deal,D00972,deal,D00972,medium,R07,2026-10-31,2026-10-31,2026-11-30,1,open,,,last activity 61 days ago
+F671cc81037,CON-NO-ACCOUNT,contact,K00880,contact,K00880,medium,R17,2026-10-31,2026-10-31,2026-11-03,1,closed,2026-11-04,owner,no account
+F873d446cfd,DEAL-STALE,deal,D00973,deal,D00973,medium,R10,2026-10-31,2026-10-31,2026-11-30,1,open,,,last activity 61 days ago
+F8907643952,ACC-COUNTRY-VARIANT,account,A0388,account,A0388,low,R17,2026-10-31,2026-10-31,2026-10-31,1,closed,2026-10-31,auto-fix,country 'ITALY'
+F95b507d9ba,CON-EMAIL-FORMAT,contact,K01892,contact,K01892,low,R17,2026-10-31,2026-10-31,2026-10-31,1,closed,2026-10-31,auto-fix,email 'JORIS.K@RIDGEWAY-INSTALLATIONS.EXAMPLE'
+Fb08d49db64,DEAL-STALE,deal,D00802,deal,D00802,medium,R11,2026-10-31,2026-10-31,2026-11-03,1,closed,2026-11-04,other change,last activity 34 days ago
+Fdf8e6bc305,DEAL-STALE,deal,D00320,deal,D00320,medium,R07,2026-10-31,2026-10-31,2026-11-06,1,closed,2026-11-07,other change,last activity 37 days ago
+Ff7aa6568e0,CON-DUP-LIKELY,contact,K00136|K01892,contacts_pair,K00136|K01892,medium,R17,2026-10-31,2026-10-31,2026-11-30,1,open,,,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F05ef98b55d,ACC-COUNTRY-VARIANT,account,A0162,account,A0162,low,R17,2026-11-02,2026-11-02,2026-11-02,1,closed,2026-11-02,auto-fix,country ' Spain '
+F2ea8deb943,CON-DNC-IN-SEQUENCE,enrolment,E00149,contact,K01470,critical,R15,2026-11-02,2026-11-02,2026-11-03,1,closed,2026-11-04,owner,K01470 in SEQ-D is do-not-contact
+F54a7da3605,CON-EMAIL-FORMAT,contact,K00918,contact,K00918,low,R17,2026-11-02,2026-11-02,2026-11-02,1,closed,2026-11-02,auto-fix,email 'jana.w@blackthorn-ridge-installations.example '
+Fc4fe5ba02c,ACC-CITY-FORMAT,account,A0258,account,A0258,low,R17,2026-11-02,2026-11-02,2026-11-02,1,closed,2026-11-02,auto-fix,city 'Lille '
+Fcbfac4fd98,ACC-COUNTRY-VARIANT,account,A0468,account,A0468,low,R17,2026-11-02,2026-11-02,2026-11-02,1,closed,2026-11-02,auto-fix,country 'polska'
+F222e8f82b4,DEAL-NO-DECISION-MAKER,deal,D00282,deal,D00282,high,R02,2026-11-03,2026-11-03,2026-11-30,1,open,,,no contact on the account is a decision maker
+F3bd1db31c2,ACC-INDUSTRY-VARIANT,account,A0103,account,A0103,low,R17,2026-11-03,2026-11-03,2026-11-03,1,closed,2026-11-03,auto-fix,industry 'Utilities Maintenance '
+F41f59cc387,ACC-DUP-POSSIBLE,account,A0409|A0641,accounts_pair,A0409|A0641,low,R17,2026-11-03,2026-11-03,2026-11-30,1,open,,,"score 0.75 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 1.00)"
+F48ee20965d,DEAL-NO-DECISION-MAKER,deal,D00848,deal,D00848,high,R10,2026-11-03,2026-11-03,2026-11-09,1,closed,2026-11-10,owner,no contact on the account is a decision maker
+F73ffb498ba,DEAL-NO-CLOSE-DATE,deal,D00819,deal,D00819,high,R07,2026-11-03,2026-11-03,2026-11-04,1,closed,2026-11-05,owner,no close date
+F7cfe4a4c12,DEAL-AMOUNT-ABSURD,deal,D00864,deal,D00864,high,R07,2026-11-03,2026-11-03,2026-11-10,1,closed,2026-11-11,owner,amount 12
+Fc2f43dff31,CON-NO-ACCOUNT,contact,K00696,contact,K00696,medium,R17,2026-11-03,2026-11-03,2026-11-16,1,closed,2026-11-17,owner,no account
+Fcc0c8f051e,DEAL-AMOUNT-ZERO,deal,D00379,deal,D00379,high,R11,2026-11-03,2026-11-03,2026-11-09,1,closed,2026-11-10,owner,amount 0
+Fcc9129a0e8,DEAL-CLOSE-DATE-PAST,deal,D00851,deal,D00851,high,R05,2026-11-03,2026-11-03,2026-11-05,1,closed,2026-11-06,owner,close date 2026-10-29 is 7 days ago
+F38330344a5,DEAL-AMOUNT-ABSURD,deal,D00605,deal,D00605,high,R08,2026-11-04,2026-11-04,2026-11-30,1,open,,,"amount 99,999,999"
+Fe9b45c1d23,CON-EMAIL-FORMAT,contact,K00374,contact,K00374,low,R17,2026-11-04,2026-11-04,2026-11-04,1,closed,2026-11-04,auto-fix,email 'Nils.R@Fallowmere-Clinics.Example'
+Fefb592c500,DEAL-STALE,deal,D00761,deal,D00761,medium,R07,2026-11-04,2026-11-04,2026-11-06,1,closed,2026-11-07,other change,last activity 33 days ago
+Fa398dc9cb7,CON-EMAIL-MALFORMED,contact,K00524,contact,K00524,medium,R08,2026-11-05,2026-11-05,2026-11-17,1,closed,2026-11-18,owner,email 'luca.p.juniper-technical-services.example'
+Fb0c3c85207,ACC-PHONE-FORMAT,account,A0566,account,A0566,low,R03,2026-11-05,2026-11-05,2026-11-14,1,closed,2026-11-15,owner,phone '+49 30 1234 5678 9012 3456'
+Fbb9a565420,CON-DUP-POSSIBLE,contact,K00812|K01915,contacts_pair,K00812|K01915,low,R17,2026-11-05,2026-11-05,2026-11-30,1,open,,,"score 0.58 (email 0.00, name 1.00, account 1.00, phone 1.00, email_local 0.83)"
+F530f3af1ca,CON-EMAIL-MALFORMED,contact,K01074,contact,K01074,medium,R07,2026-11-06,2026-11-06,2026-11-20,1,closed,2026-11-21,owner,email 'dario.e@@millbrook-home-and-garden.example'
+Fd6843aba04,CON-DNC-IN-SEQUENCE,enrolment,E00248,contact,K01386,critical,R13,2026-11-06,2026-11-06,2026-11-07,1,closed,2026-11-08,owner,K01386 in SEQ-B is do-not-contact
+Ff182039b72,CON-EMAIL-FORMAT,contact,K00394,contact,K00394,low,R17,2026-11-06,2026-11-06,2026-11-06,1,closed,2026-11-06,auto-fix,email 'KIAN.Z@NORTHFOLD-MAINTENANCE.EXAMPLE'
+F0052e2bbb7,DEAL-OWNER-INACTIVE,deal,D00825,deal,D00825,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F027c812fc3,ACC-OWNER-INACTIVE,account,A0142,account,A0142,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F040f990c26,ACC-OWNER-INACTIVE,account,A0590,account,A0590,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F080d487f69,ACC-OWNER-INACTIVE,account,A0497,account,A0497,high,R02,2026-11-07,2026-11-07,2026-11-10,1,closed,2026-11-11,owner,owner R05 is deactivated
+F0bc41c7e82,ACC-OWNER-INACTIVE,account,A0350,account,A0350,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+F105299cb2c,ACC-OWNER-INACTIVE,account,A0140,account,A0140,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+F134d749d5f,ACC-OWNER-INACTIVE,account,A0376,account,A0376,high,R02,2026-11-07,2026-11-07,2026-11-14,1,closed,2026-11-15,owner,owner R05 is deactivated
+F15158ac94f,DEAL-OWNER-INACTIVE,deal,D00907,deal,D00907,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F175ca4e66c,ACC-OWNER-INACTIVE,account,A0356,account,A0356,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F19a8d6ecbf,ACC-OWNER-INACTIVE,account,A0373,account,A0373,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F1ec1554efb,ACC-OWNER-INACTIVE,account,A0448,account,A0448,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F1ef3d81074,DEAL-OWNER-INACTIVE,deal,D00773,deal,D00773,critical,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F1fb0826e74,ACC-OWNER-INACTIVE,account,A0230,account,A0230,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+F231a1a609e,ACC-OWNER-INACTIVE,account,A0332,account,A0332,high,R02,2026-11-07,2026-11-07,2026-11-11,1,closed,2026-11-12,owner,owner R05 is deactivated
+F2416392d9b,ACC-OWNER-INACTIVE,account,A0385,account,A0385,high,R02,2026-11-07,2026-11-07,2026-11-10,1,closed,2026-11-11,owner,owner R05 is deactivated
+F24428c7d82,ACC-OWNER-INACTIVE,account,A0568,account,A0568,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F266522e99d,ACC-OWNER-INACTIVE,account,A0119,account,A0119,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+F2795f0e6ee,ACC-OWNER-INACTIVE,account,A0353,account,A0353,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+F27ef3695af,CON-DNC-IN-SEQUENCE,enrolment,E00018,contact,K01595,critical,R12,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,K01595 in SEQ-A is do-not-contact
+F2853475b8f,ACC-OWNER-INACTIVE,account,A0281,account,A0281,high,R02,2026-11-07,2026-11-07,2026-11-10,1,closed,2026-11-11,owner,owner R05 is deactivated
+F2a5a8e2a07,ACC-OWNER-INACTIVE,account,A0241,account,A0241,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F2d29f24914,ACC-OWNER-INACTIVE,account,A0509,account,A0509,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+F311c709e62,ACC-OWNER-INACTIVE,account,A0014,account,A0014,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F31f968de91,ACC-OWNER-INACTIVE,account,A0121,account,A0121,high,R02,2026-11-07,2026-11-07,2026-11-11,1,closed,2026-11-12,owner,owner R05 is deactivated
+F3337a9ecf9,ACC-OWNER-INACTIVE,account,A0287,account,A0287,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+F33efed518c,ACC-OWNER-INACTIVE,account,A0343,account,A0343,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F363b414388,ACC-OWNER-INACTIVE,account,A0071,account,A0071,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F38cb4d6c03,ACC-OWNER-INACTIVE,account,A0575,account,A0575,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F39c1a12f08,ACC-OWNER-INACTIVE,account,A0541,account,A0541,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F3b95d5a6c0,ACC-OWNER-INACTIVE,account,A0141,account,A0141,high,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F3d9008fd5b,ACC-OWNER-INACTIVE,account,A0395,account,A0395,high,R02,2026-11-07,2026-11-07,2026-11-11,1,closed,2026-11-12,owner,owner R05 is deactivated
+F3faad05a06,ACC-OWNER-INACTIVE,account,A0379,account,A0379,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F41848cf9be,ACC-OWNER-INACTIVE,account,A0060,account,A0060,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F43c1a31bd7,ACC-OWNER-INACTIVE,account,A0013,account,A0013,high,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F463840face,ACC-OWNER-INACTIVE,account,A0051,account,A0051,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F494eb5d655,DEAL-OWNER-INACTIVE,deal,D00697,deal,D00697,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F4a0fecb672,DEAL-OWNER-INACTIVE,deal,D00478,deal,D00478,critical,R02,2026-11-07,2026-11-07,2026-11-07,1,closed,2026-11-08,owner,owner R05 is deactivated
+F4a53b482f2,ACC-OWNER-INACTIVE,account,A0507,account,A0507,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+F4ddef259a8,ACC-OWNER-INACTIVE,account,A0117,account,A0117,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+F523397eea4,ACC-OWNER-INACTIVE,account,A0052,account,A0052,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F5317e957df,DEAL-NO-CLOSE-DATE,deal,D00796,deal,D00796,high,R08,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,no close date
+F54f5b91f1d,ACC-OWNER-INACTIVE,account,A0477,account,A0477,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F55f684eaae,DEAL-OWNER-INACTIVE,deal,D00353,deal,D00353,critical,R02,2026-11-07,2026-11-07,2026-11-07,1,closed,2026-11-08,owner,owner R05 is deactivated
+F5a3d53ef1d,DEAL-OWNER-INACTIVE,deal,D00896,deal,D00896,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F5a7757b97d,DEAL-OWNER-INACTIVE,deal,D00866,deal,D00866,critical,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F5c6ef8015a,DEAL-OWNER-INACTIVE,deal,D00103,deal,D00103,critical,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F6138c22cd3,ACC-OWNER-INACTIVE,account,A0149,account,A0149,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F61d2a8c6d0,DEAL-OWNER-INACTIVE,deal,D00800,deal,D00800,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F64479509eb,DEAL-OWNER-INACTIVE,deal,D00851,deal,D00851,critical,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F64e8b7aac7,ACC-OWNER-INACTIVE,account,A0050,account,A0050,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+F6604aeb6b2,ACC-OWNER-INACTIVE,account,A0244,account,A0244,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+F6bb8e33bfe,ACC-OWNER-INACTIVE,account,A0421,account,A0421,high,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F6c22a13ae1,ACC-OWNER-INACTIVE,account,A0298,account,A0298,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F6dc9fb2da9,ACC-OWNER-INACTIVE,account,A0223,account,A0223,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F701989b303,ACC-OWNER-INACTIVE,account,A0561,account,A0561,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+F731efc2caa,ACC-OWNER-INACTIVE,account,A0444,account,A0444,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+F73d04d60d1,ACC-OWNER-INACTIVE,account,A0180,account,A0180,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F73ee2ddd2e,ACC-OWNER-INACTIVE,account,A0183,account,A0183,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F74d11d489f,ACC-OWNER-INACTIVE,account,A0256,account,A0256,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F7585b4a0f9,DEAL-OWNER-INACTIVE,deal,D00928,deal,D00928,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F75c857988c,DEAL-OWNER-INACTIVE,deal,D00879,deal,D00879,critical,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F764c279105,ACC-OWNER-INACTIVE,account,A0426,account,A0426,high,R02,2026-11-07,2026-11-07,2026-11-10,1,closed,2026-11-11,owner,owner R05 is deactivated
+F76752d7de3,ACC-OWNER-INACTIVE,account,A0499,account,A0499,high,R02,2026-11-07,2026-11-07,2026-11-11,1,closed,2026-11-12,owner,owner R05 is deactivated
+F770b344b0a,DEAL-OWNER-INACTIVE,deal,D00046,deal,D00046,critical,R02,2026-11-07,2026-11-07,2026-11-08,1,closed,2026-11-09,owner,owner R05 is deactivated
+F77b39ec2f6,ACC-OWNER-INACTIVE,account,A0508,account,A0508,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F786cc6ea71,ACC-OWNER-INACTIVE,account,A0186,account,A0186,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+F7939055022,ACC-OWNER-INACTIVE,account,A0056,account,A0056,high,R02,2026-11-07,2026-11-07,2026-11-10,1,closed,2026-11-11,owner,owner R05 is deactivated
+F7c29d1b45d,DEAL-OWNER-INACTIVE,deal,D00892,deal,D00892,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F7e97baa641,ACC-OWNER-INACTIVE,account,A0200,account,A0200,high,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F7f24080951,ACC-OWNER-INACTIVE,account,A0479,account,A0479,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F80c80e4a83,DEAL-OWNER-INACTIVE,deal,D00902,deal,D00902,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F81406830d5,ACC-OWNER-INACTIVE,account,A0136,account,A0136,high,R02,2026-11-07,2026-11-07,2026-11-10,1,closed,2026-11-11,owner,owner R05 is deactivated
+F81eba5a348,ACC-OWNER-INACTIVE,account,A0283,account,A0283,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F82304d1806,DEAL-OWNER-INACTIVE,deal,D00925,deal,D00925,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F89f17545f1,ACC-OWNER-INACTIVE,account,A0097,account,A0097,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F8c6b9d1035,ACC-OWNER-INACTIVE,account,A0348,account,A0348,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F8cbd6d4b2b,ACC-OWNER-INACTIVE,account,A0099,account,A0099,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F8dd7310fba,ACC-OWNER-INACTIVE,account,A0459,account,A0459,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F958f07d928,ACC-OWNER-INACTIVE,account,A0007,account,A0007,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F96217d7420,ACC-OWNER-INACTIVE,account,A0257,account,A0257,high,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F971548eb06,DEAL-OWNER-INACTIVE,deal,D00492,deal,D00492,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F9882383493,ACC-OWNER-INACTIVE,account,A0064,account,A0064,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+F998de2f2d9,DEAL-OWNER-INACTIVE,deal,D00531,deal,D00531,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+F9bae73c412,DEAL-OWNER-INACTIVE,deal,D00425,deal,D00425,critical,R02,2026-11-07,2026-11-07,2026-11-07,1,closed,2026-11-08,owner,owner R05 is deactivated
+F9c89b21f6f,ACC-OWNER-INACTIVE,account,A0578,account,A0578,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F9e04af4cd5,ACC-OWNER-INACTIVE,account,A0517,account,A0517,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+F9e8a0f85d6,ACC-OWNER-INACTIVE,account,A0080,account,A0080,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fa137e8cb21,DEAL-OWNER-INACTIVE,deal,D00682,deal,D00682,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fa1f3ced505,ACC-OWNER-INACTIVE,account,A0134,account,A0134,high,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+Fa39980e0a7,ACC-OWNER-INACTIVE,account,A0221,account,A0221,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fa633f6d96e,ACC-OWNER-INACTIVE,account,A0599,account,A0599,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fa91bb5806b,DEAL-OWNER-INACTIVE,deal,D00168,deal,D00168,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fa973291f2b,ACC-OWNER-INACTIVE,account,A0556,account,A0556,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fa9dbc5688f,DEAL-OWNER-INACTIVE,deal,D00915,deal,D00915,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fabbdf745db,DEAL-OWNER-INACTIVE,deal,D00272,deal,D00272,critical,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+Faf4e797166,ACC-OWNER-INACTIVE,account,A0566,account,A0566,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fb057634048,ACC-OWNER-INACTIVE,account,A0021,account,A0021,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+Fb086c4b1ab,DEAL-OWNER-INACTIVE,deal,D00369,deal,D00369,critical,R02,2026-11-07,2026-11-07,2026-11-07,1,closed,2026-11-08,owner,owner R05 is deactivated
+Fb24065449f,ACC-OWNER-INACTIVE,account,A0055,account,A0055,high,R02,2026-11-07,2026-11-07,2026-11-11,1,closed,2026-11-12,owner,owner R05 is deactivated
+Fb32978a1b5,ACC-OWNER-INACTIVE,account,A0307,account,A0307,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fb3e166d32d,DEAL-OWNER-INACTIVE,deal,D00282,deal,D00282,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fb4274851df,ACC-OWNER-INACTIVE,account,A0015,account,A0015,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fb4dfd02cd9,ACC-OWNER-INACTIVE,account,A0585,account,A0585,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fb7fac4deb4,DEAL-OWNER-INACTIVE,deal,D00617,deal,D00617,critical,R02,2026-11-07,2026-11-07,2026-11-07,1,closed,2026-11-08,owner,owner R05 is deactivated
+Fb9529c450d,ACC-OWNER-INACTIVE,account,A0539,account,A0539,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fb9b1bafdaf,DEAL-OWNER-INACTIVE,deal,D00843,deal,D00843,critical,R02,2026-11-07,2026-11-07,2026-11-08,1,closed,2026-11-09,owner,owner R05 is deactivated
+Fbc23b418e0,ACC-OWNER-INACTIVE,account,A0374,account,A0374,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fbd0d847394,ACC-OWNER-INACTIVE,account,A0354,account,A0354,high,R02,2026-11-07,2026-11-07,2026-11-10,1,closed,2026-11-11,owner,owner R05 is deactivated
+Fc1a50f310e,ACC-OWNER-INACTIVE,account,A0076,account,A0076,high,R02,2026-11-07,2026-11-07,2026-11-08,1,closed,2026-11-09,owner,owner R05 is deactivated
+Fc245e88155,ACC-OWNER-INACTIVE,account,A0402,account,A0402,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+Fc53febd99a,ACC-OWNER-INACTIVE,account,A0138,account,A0138,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fc6e34dc0dc,ACC-OWNER-INACTIVE,account,A0558,account,A0558,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+Fc91c7a3a4f,ACC-OWNER-INACTIVE,account,A0471,account,A0471,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fcbc4347f44,ACC-OWNER-INACTIVE,account,A0249,account,A0249,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fcc13debfc6,ACC-OWNER-INACTIVE,account,A0061,account,A0061,high,R02,2026-11-07,2026-11-07,2026-11-11,1,closed,2026-11-12,owner,owner R05 is deactivated
+Fcd22552955,ACC-OWNER-INACTIVE,account,A0179,account,A0179,high,R02,2026-11-07,2026-11-07,2026-11-13,1,closed,2026-11-14,owner,owner R05 is deactivated
+Fcde37b1d5c,ACC-OWNER-INACTIVE,account,A0194,account,A0194,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fd07fb1d488,ACC-OWNER-INACTIVE,account,A0630,account,A0630,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fd34f9b1cd8,ACC-OWNER-INACTIVE,account,A0025,account,A0025,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fd365f90ffb,DEAL-OWNER-INACTIVE,deal,D00666,deal,D00666,critical,R02,2026-11-07,2026-11-07,2026-11-08,1,closed,2026-11-09,owner,owner R05 is deactivated
+Fd5e6b5a68e,DEAL-OWNER-INACTIVE,deal,D00612,deal,D00612,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fd657f3f0a6,ACC-OWNER-INACTIVE,account,A0271,account,A0271,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fd71ebd5a93,ACC-OWNER-INACTIVE,account,A0622,account,A0622,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fd895c87190,ACC-OWNER-INACTIVE,account,A0170,account,A0170,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+Fd8eb681cc7,ACC-OWNER-INACTIVE,account,A0425,account,A0425,high,R02,2026-11-07,2026-11-07,2026-11-10,1,closed,2026-11-11,owner,owner R05 is deactivated
+Fdb8ee458d8,ACC-OWNER-INACTIVE,account,A0139,account,A0139,high,R02,2026-11-07,2026-11-07,2026-11-08,1,closed,2026-11-09,owner,owner R05 is deactivated
+Fdc371e501d,ACC-OWNER-INACTIVE,account,A0163,account,A0163,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+Fdeb9828d50,ACC-OWNER-INACTIVE,account,A0253,account,A0253,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fdef31b0272,DEAL-OWNER-INACTIVE,deal,D00693,deal,D00693,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fdf00aa6193,ACC-OWNER-INACTIVE,account,A0466,account,A0466,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fe143f8a3eb,ACC-OWNER-INACTIVE,account,A0600,account,A0600,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Fe257ea9a47,ACC-OWNER-INACTIVE,account,A0584,account,A0584,high,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fe5d45f3f5b,DEAL-OWNER-INACTIVE,deal,D00727,deal,D00727,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Fecaf8f6ed6,DEAL-OWNER-INACTIVE,deal,D00239,deal,D00239,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Feec604e413,ACC-OWNER-INACTIVE,account,A0225,account,A0225,high,R02,2026-11-07,2026-11-07,2026-11-14,1,closed,2026-11-15,owner,owner R05 is deactivated
+Fef99e37f8a,ACC-OWNER-INACTIVE,account,A0333,account,A0333,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Ff0fadec300,ACC-OWNER-INACTIVE,account,A0506,account,A0506,high,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+Ff372f8e192,ACC-OWNER-INACTIVE,account,A0160,account,A0160,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Ff6dbbfe0ee,DEAL-OWNER-INACTIVE,deal,D00328,deal,D00328,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Ff8d7deb056,ACC-OWNER-INACTIVE,account,A0105,account,A0105,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Ff9c452a2c6,ACC-OWNER-INACTIVE,account,A0378,account,A0378,high,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+Ffb55435f99,DEAL-OWNER-INACTIVE,deal,D00396,deal,D00396,critical,R03,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R09 is deactivated
+Ffbe3bb6c3a,DEAL-OWNER-INACTIVE,deal,D00811,deal,D00811,critical,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Ffbfb4b86c4,ACC-OWNER-INACTIVE,account,A0082,account,A0082,high,R02,2026-11-07,2026-11-07,2026-11-11,1,closed,2026-11-12,owner,owner R05 is deactivated
+Ffcc1753ea8,ACC-OWNER-INACTIVE,account,A0484,account,A0484,high,R02,2026-11-07,2026-11-07,2026-11-30,1,open,,,owner R05 is deactivated
+Ffebcb199f4,ACC-OWNER-INACTIVE,account,A0239,account,A0239,high,R02,2026-11-07,2026-11-07,2026-11-12,1,closed,2026-11-13,owner,owner R05 is deactivated
+Ffec39a2139,DEAL-OWNER-INACTIVE,deal,D00474,deal,D00474,critical,R02,2026-11-07,2026-11-07,2026-11-09,1,closed,2026-11-10,owner,owner R05 is deactivated
+F4dd3db06ed,ACC-COUNTRY-VARIANT,account,A0248,account,A0248,low,R17,2026-11-08,2026-11-08,2026-11-08,1,closed,2026-11-08,auto-fix,country 'it'
+F89d79717e7,ACC-COUNTRY-VARIANT,account,A0255,account,A0255,low,R17,2026-11-08,2026-11-08,2026-11-08,1,closed,2026-11-08,auto-fix,country 'republique francaise'
+Fc3023edc9d,CON-PHONE-FORMAT,contact,K01007,contact,K01007,low,R04,2026-11-08,2026-11-08,2026-11-30,1,open,,,phone '0000000'
+Ff4ac51adb1,DEAL-CLOSE-DATE-PAST,deal,D00792,deal,D00792,high,R10,2026-11-08,2026-11-08,2026-11-30,1,open,,,close date 2026-11-07 is 23 days ago
+F1c74ac1217,CON-EMAIL-FORMAT,contact,K01218,contact,K01218,low,R17,2026-11-09,2026-11-09,2026-11-09,1,closed,2026-11-09,auto-fix,email 'AINO.W@SILVERLAKE-VALE-MAINTENANCE.EXAMPLE'
+F2279a353af,CON-DUP-LIKELY,contact,K01369|K01897,contacts_pair,K01369|K01897,medium,R17,2026-11-09,2026-11-09,2026-11-13,1,closed,2026-11-14,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F2ae5403ae6,CON-EMAIL-FORMAT,contact,K01897,contact,K01897,low,R17,2026-11-09,2026-11-09,2026-11-09,1,closed,2026-11-09,auto-fix,email 'DALIA.Z@BLACKTHORN-BAY-FIELD-SERVICES.EXAMPLE'
+F71b2116c86,DEAL-NO-NEXT-STEP,deal,D00628,deal,D00628,medium,R04,2026-11-09,2026-11-09,2026-11-30,1,open,,,no next step at Solution Fit
+F0f452d27d6,DEAL-NO-CLOSE-DATE,deal,D00853,deal,D00853,high,R08,2026-11-10,2026-11-10,2026-11-15,1,closed,2026-11-16,owner,no close date
+F28b998709c,DEAL-OWNER-INACTIVE,deal,D00936,deal,D00936,critical,R02,2026-11-10,2026-11-10,2026-11-30,1,open,,,owner R05 is deactivated
+F6174f1f833,CON-EMAIL-MALFORMED,contact,K00776,contact,K00776,medium,R11,2026-11-10,2026-11-10,2026-11-30,1,open,,,email 'mira.d@@fallowmere-logistics.example'
+Fa820ffcca6,ACC-CITY-FORMAT,account,A0316,account,A0316,low,R17,2026-11-10,2026-11-10,2026-11-10,1,closed,2026-11-10,auto-fix,city '  Gothenburg'
+Fd5ef996c74,CON-EMAIL-FORMAT,contact,K00109,contact,K00109,low,R17,2026-11-10,2026-11-10,2026-11-10,1,closed,2026-11-10,auto-fix,email ' jana.o@larchmoor-freight-mail.example'
+F10b6a1b7a3,ACC-DUP-LIKELY,account,A0128|A0626,accounts_pair,A0128|A0626,high,R17,2026-11-11,2026-11-11,2026-11-11,1,closed,2026-11-12,merge,"score 0.99 (name 0.98, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+F6219b7833e,DEAL-NO-DECISION-MAKER,deal,D00777,deal,D00777,high,R04,2026-11-11,2026-11-11,2026-11-30,1,open,,,no contact on the account is a decision maker
+Fc6ddd38b85,ACC-DUP-POSSIBLE,account,A0270|A0626,accounts_pair,A0270|A0626,low,R17,2026-11-11,2026-11-11,2026-11-30,1,open,,,"score 0.59 (name 0.85, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F567778fc86,CON-DUP-LIKELY,contact,K01301|K01896,contacts_pair,K01301|K01896,medium,R17,2026-11-12,2026-11-12,2026-11-30,1,open,,,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F8b7ac3db19,CON-EMAIL-FORMAT,contact,K01896,contact,K01896,low,R17,2026-11-12,2026-11-12,2026-11-12,1,closed,2026-11-12,auto-fix,email 'OSKAR.T@SALTMARSH-CROSS-CARGO.EXAMPLE'
+Fa50efc09c2,DEAL-CLOSE-DATE-PAST,deal,D00478,deal,D00478,high,R04,2026-11-12,2026-11-12,2026-11-30,1,open,,,close date 2026-11-11 is 19 days ago
+F62b37ab427,CON-COUNTRY-VARIANT,contact,K01604,contact,K01604,low,R17,2026-11-13,2026-11-13,2026-11-13,1,closed,2026-11-13,auto-fix,country 'es'
+F96de421237,DEAL-CLOSE-DATE-PAST,deal,D00168,deal,D00168,high,R03,2026-11-13,2026-11-13,2026-11-30,1,open,,,close date 2026-10-26 is 35 days ago
+Fc03cc05a38,ACC-COUNTRY-VARIANT,account,A0348,account,A0348,low,R17,2026-11-13,2026-11-13,2026-11-13,1,closed,2026-11-13,auto-fix,country 'es'
+F91443acaac,ACC-INDUSTRY-VARIANT,account,A0146,account,A0146,low,R17,2026-11-14,2026-11-14,2026-11-14,1,closed,2026-11-14,auto-fix,industry 'GROCERY RETAIL'
+Fa1f639cedf,ACC-DUP-LIKELY,account,A0478|A0611,accounts_pair,A0478|A0611,high,R17,2026-11-14,2026-11-14,2026-11-17,1,closed,2026-11-18,merge,"score 1.00 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+F0649e3d67d,ACC-COUNTRY-VARIANT,account,A0031,account,A0031,low,R17,2026-11-15,2026-11-15,2026-11-15,1,closed,2026-11-15,auto-fix,country 'great britain'
+F3b6d428ae3,ACC-DUP-POSSIBLE,account,A0339|A0627,accounts_pair,A0339|A0627,low,R17,2026-11-15,2026-11-15,2026-11-30,1,open,,,"score 0.64 (name 0.97, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+F747ea34f73,CON-EMAIL-MALFORMED,contact,K00022,contact,K00022,medium,R03,2026-11-15,2026-11-15,2026-11-24,1,closed,2026-11-25,owner,email 'piotr.d.dunmore-ridge-logistics.example'
+F74d3603312,CON-EMAIL-FORMAT,contact,K01012,contact,K01012,low,R17,2026-11-15,2026-11-15,2026-11-15,1,closed,2026-11-15,auto-fix,email 'DALIA.T@ALDER-MAINTENANCE.EXAMPLE'
+Fcccf7e6b15,ACC-INDUSTRY-VARIANT,account,A0557,account,A0557,low,R17,2026-11-15,2026-11-15,2026-11-15,1,closed,2026-11-15,auto-fix,industry 'Warehousing & Distribution'
+Fcf601330bf,ACC-INDUSTRY-VARIANT,account,A0304,account,A0304,low,R17,2026-11-15,2026-11-15,2026-11-15,1,closed,2026-11-15,auto-fix,industry 'fashion retail'
+Fe689984233,CON-NO-ACCOUNT,contact,K01365,contact,K01365,medium,R17,2026-11-15,2026-11-15,2026-11-26,1,closed,2026-11-27,owner,no account
+F1261597e71,ACC-NAME-FORMAT,account,A0617,account,A0617,low,R17,2026-11-16,2026-11-16,2026-11-21,1,closed,2026-11-22,merge,name 'LARCHMOOR MAINTENANCE'
+Fd839d8c2b8,DEAL-NO-NEXT-STEP,deal,D00852,deal,D00852,medium,R06,2026-11-16,2026-11-16,2026-11-22,1,closed,2026-11-23,owner,no next step at Proposal
+Feb7d0c1ac1,ACC-DUP-LIKELY,account,A0216|A0617,accounts_pair,A0216|A0617,high,R17,2026-11-16,2026-11-16,2026-11-21,1,closed,2026-11-22,merge,"score 1.00 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+F0aba598a47,CON-PHONE-FORMAT,contact,K00566,contact,K00566,low,R11,2026-11-17,2026-11-17,2026-11-30,1,open,,,phone 'n/a'
+F5d042eab4c,ACC-PHONE-FORMAT,account,A0057,account,A0057,low,R10,2026-11-17,2026-11-17,2026-11-30,1,open,,,phone '0000000'
+F8570175590,DEAL-OWNER-INACTIVE,deal,D00944,deal,D00944,critical,R02,2026-11-17,2026-11-17,2026-11-30,1,open,,,owner R05 is deactivated
+F917ee5c7db,ACC-NAME-FORMAT,account,A0552,account,A0552,low,R17,2026-11-17,2026-11-17,2026-11-30,1,open,,,name ' Pinecrest Health Services'
+F2c13ea9b41,ACC-INDUSTRY-VARIANT,account,A0575,account,A0575,low,R17,2026-11-18,2026-11-18,2026-11-18,1,closed,2026-11-18,auto-fix,industry 'FACILITIES MAINTENANCE'
+F64c5bfd18e,DEAL-NO-NEXT-STEP,deal,D00624,deal,D00624,medium,R08,2026-11-18,2026-11-18,2026-11-23,1,closed,2026-11-24,owner,no next step at Proposal
+F56c2f0ddd8,CON-COUNTRY-VARIANT,contact,K01453,contact,K01453,low,R17,2026-11-19,2026-11-19,2026-11-19,1,closed,2026-11-19,auto-fix,country 'belgique'
+F5a7fa96199,ACC-CITY-FORMAT,account,A0418,account,A0418,low,R17,2026-11-19,2026-11-19,2026-11-19,1,closed,2026-11-19,auto-fix,city '  London'
+Feae119b52e,DEAL-CLOSE-DATE-PAST,deal,D00799,deal,D00799,high,R10,2026-11-19,2026-11-19,2026-11-21,1,closed,2026-11-22,owner,close date 2026-11-18 is 3 days ago
+F4b440c9438,ACC-COUNTRY-VARIANT,account,A0125,account,A0125,low,R17,2026-11-20,2026-11-20,2026-11-20,1,closed,2026-11-20,auto-fix,country 'the netherlands'
+F7100e49a2c,CON-EMAIL-MALFORMED,contact,K00350,contact,K00350,medium,R11,2026-11-20,2026-11-20,2026-11-27,1,closed,2026-11-28,owner,email 'nika.b@@stonebrook-logistics-mail.example'
+Fb89af5c43c,ACC-CUSTOMER-NO-WON,account,A0584,account,A0584,medium,R03,2026-11-20,2026-11-20,2026-11-30,1,open,,,"marked customer, no closed-won deal"
+Fcb2116a300,CON-PHONE-FORMAT,contact,K01759,contact,K01759,low,R08,2026-11-20,2026-11-20,2026-11-30,1,open,,,phone '+34 6xx 123'
+Fd8b0f9bf19,DEAL-NO-NEXT-STEP,deal,D00713,deal,D00713,medium,R04,2026-11-20,2026-11-20,2026-11-30,1,open,,,no next step at Proposal
+F05eaeb95f6,CON-DNC-IN-SEQUENCE,enrolment,E00086,contact,K01462,critical,R12,2026-11-21,2026-11-21,2026-11-23,1,closed,2026-11-24,owner,K01462 in SEQ-C is do-not-contact
+F76daaadb62,CON-EMAIL-FORMAT,contact,K00507,contact,K00507,low,R17,2026-11-21,2026-11-21,2026-11-21,1,closed,2026-11-21,auto-fix,email 'anton.v@kestrel-market.example '
+Fb9dd6a74bd,DEAL-CLOSE-DATE-PAST,deal,D00661,deal,D00661,high,R08,2026-11-21,2026-11-21,2026-11-21,1,closed,2026-11-22,owner,close date 2026-11-15 is 6 days ago
+Fbcf507dd78,DEAL-AMOUNT-ZERO,deal,D00883,deal,D00883,high,R04,2026-11-21,2026-11-21,2026-11-30,1,open,,,amount 0
+F06fcd56f5c,CON-DUP-LIKELY,contact,K00413|K01894,contacts_pair,K00413|K01894,medium,R17,2026-11-22,2026-11-22,2026-11-26,1,closed,2026-11-27,merge,"score 0.90 (email 1.00, name 1.00, account 1.00, phone 0.00, email_local 1.00)"
+F481c7a8faf,CON-EMAIL-FORMAT,contact,K01894,contact,K01894,low,R17,2026-11-22,2026-11-22,2026-11-22,1,closed,2026-11-22,auto-fix,email 'Olek.H@Foxhollow-Cross-Cargo.Example'
+Fadd2ada743,DEAL-NO-NEXT-STEP,deal,D00788,deal,D00788,medium,R04,2026-11-22,2026-11-22,2026-11-30,1,open,,,no next step at Negotiation
+F53230eee05,DEAL-CLOSE-DATE-PAST,deal,D00357,deal,D00357,high,R04,2026-11-23,2026-11-23,2026-11-30,1,open,,,close date 2026-11-22 is 8 days ago
+F5fe53f5027,CON-DUP-LIKELY,contact,K00223|K01893,contacts_pair,K00223|K01893,medium,R17,2026-11-23,2026-11-23,2026-11-27,1,closed,2026-11-28,merge,"score 1.00 (email 1.00, name 1.00, account 1.00, phone 1.00, email_local 1.00)"
+F655e7c936d,CON-EMAIL-FORMAT,contact,K01893,contact,K01893,low,R17,2026-11-23,2026-11-23,2026-11-23,1,closed,2026-11-23,auto-fix,email 'Jana.N@Heronsgate-Gate-Medical-Transport.Example'
+Fb7f72154d1,ACC-DUP-LIKELY,account,A0084|A0625,accounts_pair,A0084|A0625,high,R17,2026-11-23,2026-11-23,2026-11-28,1,closed,2026-11-29,merge,"score 0.89 (name 0.97, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+Ff2024c3633,ACC-WON-NOT-CUSTOMER,account,A0533,account,A0533,medium,R06,2026-11-23,2026-11-23,2026-11-30,1,open,,,"closed-won deal, not marked customer"
+F1c8ec54591,DEAL-STALE,deal,D00974,deal,D00974,medium,R08,2026-11-24,2026-11-24,2026-11-30,1,open,,,last activity 37 days ago
+F20f7849f9b,ACC-CITY-FORMAT,account,A0139,account,A0139,low,R17,2026-11-24,2026-11-24,2026-11-24,1,closed,2026-11-24,auto-fix,city 'LILLE'
+F5531bebae3,ACC-WON-NOT-CUSTOMER,account,A0518,account,A0518,medium,R06,2026-11-24,2026-11-24,2026-11-30,1,open,,,"closed-won deal, not marked customer"
+Fab02358f47,ACC-CUSTOMER-NO-WON,account,A0117,account,A0117,medium,R10,2026-11-24,2026-11-24,2026-11-30,1,open,,,"marked customer, no closed-won deal"
+Ff6db241d14,DEAL-AMOUNT-ZERO,deal,D00564,deal,D00564,high,R06,2026-11-24,2026-11-24,2026-11-27,1,closed,2026-11-28,owner,amount 0
+F50c0c64a4d,ACC-CUSTOMER-NO-WON,account,A0398,account,A0398,medium,R11,2026-11-25,2026-11-25,2026-11-30,1,open,,,"marked customer, no closed-won deal"
+F8a5afad56c,ACC-DUP-LIKELY,account,A0227|A0610,accounts_pair,A0227|A0610,high,R17,2026-11-26,2026-11-26,2026-11-30,1,open,,,"score 1.00 (name 1.00, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+F66f471aacb,ACC-DUP-LIKELY,account,A0242|A0633,accounts_pair,A0242|A0633,high,R17,2026-11-27,2026-11-27,2026-11-30,1,open,,,"score 0.81 (name 0.78, domain 1.00, city 1.00, country 1.00, phone 0.00)"
+F0d4c88b91e,DEAL-NO-AMOUNT,deal,D00340,deal,D00340,high,R11,2026-11-28,2026-11-28,2026-11-30,1,open,,,no amount at Proposal
+F8a80a9b9b3,CON-COUNTRY-VARIANT,contact,K00464,contact,K00464,low,R17,2026-11-28,2026-11-28,2026-11-28,1,closed,2026-11-28,auto-fix,country 'fr'
+F0d70fa7520,ACC-COUNTRY-VARIANT,account,A0504,account,A0504,low,R17,2026-11-29,2026-11-29,2026-11-29,1,closed,2026-11-29,auto-fix,country 'germany'
+F99f7e1ce5b,ACC-DUP-POSSIBLE,account,A0118|A0609,accounts_pair,A0118|A0609,low,R17,2026-11-29,2026-11-29,2026-11-30,1,open,,,"score 0.65 (name 1.00, domain 0.00, city 1.00, country 1.00, phone 0.00)"
+Fc5847e7324,CON-DUP-POSSIBLE,contact,K00271|K01913,contacts_pair,K00271|K01913,low,R17,2026-11-29,2026-11-29,2026-11-30,1,open,,,"score 0.58 (email 0.00, name 1.00, account 1.00, phone 1.00, email_local 0.80)"
+F0cff7fd461,ACC-DUP-LIKELY,account,A0416|A0634,accounts_pair,A0416|A0634,high,R17,2026-11-30,2026-11-30,2026-11-30,1,open,,,"score 0.83 (name 0.57, domain 1.00, city 1.00, country 1.00, phone 1.00)"
+F37ff95a026,CON-EMAIL-FORMAT,contact,K00129,contact,K00129,low,R17,2026-11-30,2026-11-30,2026-11-30,1,closed,2026-11-30,auto-fix,email ' ines.z@linden-reach-transport.example'
+Fbcecd4ab44,DEAL-CLOSE-DATE-PAST,deal,D00676,deal,D00676,high,R07,2026-11-30,2026-11-30,2026-11-30,1,open,,,close date 2026-11-22 is 8 days ago

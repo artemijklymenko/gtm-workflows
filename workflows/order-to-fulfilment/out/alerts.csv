@@ -1,0 +1,9 @@
+signal,started_at,cleared_at,detail
+vendor_error_rate,2026-10-08T16:00:00,2026-10-10T00:00:00,0.26 against a limit of 0.25
+exceptions_waiting,2026-10-17T15:00:00,2026-11-06T13:00:00,10.00 against a limit of 10
+exceptions_waiting,2026-11-07T08:00:00,2026-11-08T21:00:00,10.00 against a limit of 10
+exceptions_waiting,2026-11-09T17:00:00,2026-11-10T01:00:00,10.00 against a limit of 10
+exceptions_waiting,2026-11-10T19:00:00,2026-11-14T10:00:00,10.00 against a limit of 10
+vendor_error_rate,2026-11-12T15:00:00,2026-11-15T06:00:00,0.31 against a limit of 0.25
+queue_age_hours,2026-11-13T17:00:00,2026-11-14T14:00:00,27.00 against a limit of 26
+exceptions_waiting,2026-11-19T19:00:00,,10.00 against a limit of 10

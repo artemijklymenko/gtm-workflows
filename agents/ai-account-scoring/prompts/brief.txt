@@ -1,0 +1,19 @@
+Write a pre-meeting brief for this account.
+
+FACTS
+{facts_block}
+
+OUTPUT SCHEMA (JSON, all keys required)
+{schema}
+
+How to fill each field:
+- headline: one line, at most 15 words. Name the account.
+- summary: 2 to 3 sentences. Who the company is and what its situation is, from the facts only. Do not say how good a fit it is.
+- questions_for_first_call: 2 to 3 questions a rep could ask. Base them on the facts (for example the current tooling, the number of sites, or whether the account is hiring field staff). Do not assume the answers.
+- signal_to_consider: null, unless you notice something in the facts that deserves a human look. If so, one sentence phrased as a question for a human to check.
+- missing_facts: the facts you would need but were not given. Use an empty list if nothing is missing.
+
+Length: {min_words} to {max_words} words in total across all fields.
+
+If a fact is missing or marked "not provided", say so in missing_facts and do not guess. A short, honest brief is better than a full one with a guess in it.
+{retry_note}

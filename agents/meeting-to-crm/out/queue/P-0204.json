@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "9ccb10a23dc0d0afb87220dea3d6ee616576560bb4718ac91ec8cbaa291a9363",
+  "created_at": "2026-11-18T09:00:00",
+  "decided_at": "2026-11-18T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Next step: the customer will review the proposal internally December 16."
+  ],
+  "executed_at": "2026-11-18T09:00:00",
+  "expires_at": "2026-11-25T09:00:00",
+  "fingerprint": "9ccb10a23dc0d0afb87220dea3d6ee616576560bb4718ac91ec8cbaa291a9363",
+  "id": "P-0204",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-12-16",
+    "deal_id": "D00814",
+    "flagged_note": false,
+    "meeting_date": "2026-11-17",
+    "new": "the customer will review the proposal internally 2026-12-16",
+    "note_id": "N-081",
+    "old": "So the next step: Nethbrook will send the integration spec 2026-10-27",
+    "quote": "Next step: the customer will review the proposal internally December 16.",
+    "text": "the customer will review the proposal internally"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00814",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00814"
+}

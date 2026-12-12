@@ -1,0 +1,12 @@
+name: contract-redline-review
+title: Contract redline review
+group: agents
+theme: Quote to cash
+ai_step: true
+question: "Which of a customer's contract changes are routine, which have a pre-approved fallback, and which must go to Legal, Finance or Security?"
+summary: "Reads a returned customer contract against the standard template and a written playbook, then gives the deal owner a one-page review that routes each change."
+headline_result: "98 of the 98 planted changes that needed an approver reached one; 0 passed as routine, at the cost of 6 of 6 planted harmless rewordings sent to Legal."
+teams: [Sales, Legal, Finance, Security]
+systems: [CRM, Contract repository]
+run: python agents/contract-redline-review/run.py
+test: python -m pytest agents/contract-redline-review -q

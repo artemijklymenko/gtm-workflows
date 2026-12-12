@@ -1,0 +1,60 @@
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+
+
+def test_readme_quotes_only_numbers_the_code_produced(built):
+    _, s, _ = built
+    readme = (HERE / "README.md").read_text(encoding="utf-8") + (HERE / "FINDINGS.md").read_text(encoding="utf-8")
+    for key in ("closed-won deals in the window (all enter the pipeline)", "deals with an accepted quote", "deals with no accepted quote", "ready at close", "ready at close, percent of the window deals", "in the fix queue at close", "fix-queue rows",
+                "deal amount against quote total: differs by more than 1 EUR", "deal amount against quote total: differs by more than 10 percent",
+                "deal amount against quote annual recurring: differs by more than 1 EUR",
+                "longest window in which a key must stay valid in finance (days from first attempt to last possible attempt)", "chaos runs", "chaos runs with invariants held", "retry waits between attempts, minutes, from config", "retry wait cap, minutes, from config",
+                "chaos duplicate deliveries that made an extra invoice, finance ignores keys", "chaos duplicates reported by reconciliation, finance ignores keys", "shortest billed period, net EUR", "invoices in finance at the end of the default run", "of which dated in the future (scheduled)", "most invoices created in finance for one deal",
+                "worked stub: days in the first invoice", "worked stub: net EUR of the first invoice",
+                "gate: caught", "gate: missed", "gate: false alarms", "reconciliation: injected errors", "reconciliation: caught", "reconciliation: false alarms"):
+        assert str(s[key]) in readme, key
+    for key in ("ready: invoiced in the tick of the close (zero by construction), one seed", "ready: delayed by a fault, one seed", "ready: not issued by the end (finance rejection), one seed", "ready: deal runs delayed by a fault, pooled seeds",
+                "ready: deal runs, pooled seeds", "waited: pipeline median days (one seed)", "waited: pipeline p90 days (one seed)", "all with a quote: assumed baseline median days",
+                "all with a quote: assumed baseline p90 days",
+                "outage: monitor first alert, hours after the outage started", "outage: reconciliation first finding, hours after the outage started",
+                "outage: first affected invoice ready, hours after the outage started",
+                "outage: monitor first alert, hours after first affected invoice ready", "outage: reconciliation first finding, hours after first affected invoice ready",
+                "worker stopped: monitor first alert, hours after first affected invoice ready", "worker stopped: reconciliation first finding, hours after first affected invoice ready"):
+        assert str(s[key]) in readme, key
+
+
+def test_readme_has_the_required_parts():
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    for h in ("## What breaks, and how it was found", "## What was cut", "## Decisions a team would need to make"):
+        assert h in readme
+    head = "\n".join(readme.split("\n")[:30]).lower()
+    assert "synthetic" in head and "stand-in" in head and "not tax advice" in head and "## limits" in head
+    lines = readme.split("\n")
+    first30 = "\n".join(lines[:30])
+    assert "## What this does for a revenue team" in readme and "## The workflow on one page" in readme and "## What it found" in readme
+    assert "Limits in short" not in readme
+    assert readme.index("## What this does for a revenue team") < readme.index("## Limits") < readme.index("```mermaid") < readme.index("## What it found") < readme.index("## How the parts work")
+    assert "injected by the same build that detects them" in first30
+    assert "[glossary](../../docs/GLOSSARY.md)" in readme.split("```mermaid")[0]
+    assert "same-day alert" not in readme and "cannot make a second invoice" not in readme
+    assert "honoring the keys" in readme.split("## What it found")[1].split("## How the parts work")[0]
+    assert "reports/RUNBOOK.md" in "\n".join(readme.split("\n")[:12]) and "FINDINGS.md" in readme
+    assert readme.index("```mermaid") < readme.index("## What breaks")
+    assert "Built with an AI coding assistant" not in readme
+    assert "stand-in" in readme and "not tax advice" in readme.lower() and "synthetic" in readme.split("##")[0].lower() + readme[:1500].lower()
+
+
+def test_no_first_person_in_the_documents():
+    for name in ("README.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md"):
+        text = (HERE / name).read_text(encoding="utf-8")
+        assert not re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", re.sub(r"`[^`]*`", "", text)), name
+
+
+def test_readme_has_the_hand_off_section_and_the_ci_note():
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    assert "## What a real hand-off has that this does not" in readme
+    assert "has a job for this folder" in readme and "not in the repo's CI file yet" not in readme
+    summary = (HERE / "reports" / "SUMMARY.md").read_text(encoding="utf-8")
+    assert "not accuracy figures" in summary

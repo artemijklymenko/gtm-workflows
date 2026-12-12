@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "f2072517900e1827c18c172edbfe11ab6d0817370611fa13d539d3f72e748c4b",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The consultancy guarantees a 30% reduction in scheduling costs within the first year."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "f2072517900e1827c18c172edbfe11ab6d0817370611fa13d539d3f72e748c4b",
+  "id": "P-0006",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-98ba306eab",
+    "page": "home",
+    "partner": "P-053",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-053 home",
+  "result": {
+    "finding": "F-98ba306eab",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-98ba306eab"
+}

@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "09a5e69731ac525b70ec5ab297b2b2c3b08a2d7bc3e4e0614c71ed7e55581e38",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "09a5e69731ac525b70ec5ab297b2b2c3b08a2d7bc3e4e0614c71ed7e55581e38",
+  "id": "P-0046",
+  "note": "",
+  "payload": {
+    "account_id": "A0102",
+    "map_file": "out/maps/A0102.md",
+    "text": "Org map for Greywater Freight: 7 contacts, 7 in a purchase role, no gap. 2 planned touches. Details in out/maps/A0102.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0046"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0102/note"
+}

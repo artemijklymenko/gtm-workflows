@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "84eec0dba5039ce9c69dc99cd3b90350fa8748567737d7898e4bb45f296461ec",
+  "created_at": "2026-10-22T09:00:00",
+  "decided_at": "2026-10-22T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "The team will name a technical contact in 4 weeks."
+  ],
+  "executed_at": "2026-10-22T09:00:00",
+  "expires_at": "2026-10-29T09:00:00",
+  "fingerprint": "84eec0dba5039ce9c69dc99cd3b90350fa8748567737d7898e4bb45f296461ec",
+  "id": "P-0114",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-18",
+    "deal_id": "D00131",
+    "flagged_note": false,
+    "meeting_date": "2026-10-21",
+    "new": "The team will name a technical contact 2026-11-18",
+    "note_id": "N-046",
+    "old": "Follow-up call 2026-10-15",
+    "quote": "The team will name a technical contact in 4 weeks.",
+    "text": "The team will name a technical contact"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00131",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00131"
+}

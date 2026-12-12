@@ -1,0 +1,61 @@
+account_id,name,segment_id,country,employees,field_workers,number_of_sites,current_tooling,hiring_field_staff,owner_ae_id,fit_score
+A0006,Heronsgate Bay Health Services,HC_MM,Netherlands,272,101,3,spreadsheets,yes,R11,6
+A0007,Dunmore Ridge Logistics,LOG_ENT,France,10689,6972,245,spreadsheets,yes,R05,6
+A0013,Glenmoor Vale Home & Garden,RET_MM,Ireland,297,158,4,competitor_tool,yes,R09,6
+A0014,Valewood Quay Engineering Services,FS_MM,Belgium,368,256,4,spreadsheets,yes,R05,6
+A0035,Juniper Clinics,HC_MM,Belgium,573,290,11,legacy_scheduling_software,yes,R11,6
+A0036,Oakhurst Works Stores,RET_MM,United Kingdom,783,381,14,spreadsheets,yes,R11,6
+A0041,Yarrow Haulage,LOG_ENT,Poland,3697,1660,70,competitor_tool,yes,R09,6
+A0047,Umber Yard Haulage,LOG_ENT,Sweden,1968,1088,19,legacy_scheduling_software,yes,R09,6
+A0062,Drummond Yard Home & Garden,RET_MM,Ireland,1000,463,20,competitor_tool,yes,R07,6
+A0068,Heronsgate Gate Medical Transport,HC_MM,Spain,539,310,7,spreadsheets,yes,R07,6
+A0084,Summerfield Quay Health Services,HC_MM,Spain,557,284,7,spreadsheets,yes,R07,6
+A0088,Larchmoor Point Haulage,LOG_ENT,Sweden,2415,1713,32,spreadsheets,yes,R04,6
+A0091,Blackthorn Logistics,LOG_MM,Sweden,101,72,2,spreadsheets,yes,R04,5
+A0093,Orchard Logistics,LOG_MM,France,436,251,8,legacy_scheduling_software,yes,R04,6
+A0102,Greywater Freight,LOG_MM,United Kingdom,693,362,8,competitor_tool,yes,R04,6
+A0110,Tallow Home & Garden,RET_MM,Netherlands,396,133,4,legacy_scheduling_software,yes,R11,6
+A0118,Gresham Field Services,FS_MM,Netherlands,290,207,3,competitor_tool,yes,R08,6
+A0140,Merrow Ridge Cargo,LOG_ENT,Netherlands,3650,1994,75,legacy_scheduling_software,yes,R09,6
+A0142,Halcyon Haulage,LOG_ENT,Portugal,1315,809,13,spreadsheets,yes,R05,6
+A0145,Dunmore Cargo,LOG_MM,Germany,421,223,4,spreadsheets,yes,R11,6
+A0154,Farrowdale Distribution,LOG_MM,United Kingdom,499,356,10,spreadsheets,yes,R04,6
+A0162,Millbrook Freight,LOG_MM,Spain,186,130,2,competitor_tool,yes,R04,5
+A0178,Blackthorn Engineering Services,FS_MM,Germany,324,262,7,spreadsheets,yes,R10,6
+A0191,Ambergate Ridge Transport,LOG_MM,Denmark,426,229,5,legacy_scheduling_software,yes,R11,6
+A0193,Northfold Works Field Services,FS_MM,Spain,635,454,15,competitor_tool,yes,R10,6
+A0203,Kingsmead Haulage,LOG_ENT,Italy,1610,881,24,spreadsheets,yes,R09,6
+A0221,Willowmere Courier,LOG_ENT,France,2249,1468,19,spreadsheets,yes,R05,6
+A0230,Whitlock Line Engineering Services,FS_MM,France,480,392,10,spreadsheets,yes,R05,6
+A0234,Halcyon Distribution,LOG_MM,Germany,568,332,5,competitor_tool,yes,R04,6
+A0241,Tidewell Cargo,LOG_ENT,Spain,4286,2493,90,legacy_scheduling_software,yes,R09,6
+A0250,Whitlock Gate Engineering Services,FS_MM,France,272,161,3,spreadsheets,yes,R06,6
+A0254,Everley Gate Courier,LOG_MM,Ireland,281,152,5,spreadsheets,yes,R04,6
+A0263,Otterburn Field Services,FS_MM,Netherlands,753,546,10,legacy_scheduling_software,yes,R10,6
+A0266,Ashgrove Gate Cargo,LOG_ENT,United Kingdom,2263,1422,45,competitor_tool,yes,R09,6
+A0280,Raventhorpe Gate Haulage,LOG_MM,Germany,690,393,11,legacy_scheduling_software,yes,R08,6
+A0288,Oakhurst Point Field Services,FS_MM,France,136,94,3,spreadsheets,yes,R10,6
+A0300,Saltmarsh Logistics,LOG_ENT,Netherlands,1791,1034,31,competitor_tool,yes,R04,6
+A0312,Otterburn Maintenance,FS_MM,Germany,413,226,4,spreadsheets,yes,R10,6
+A0313,Raventhorpe Technical Services,FS_MM,Poland,288,168,3,legacy_scheduling_software,yes,R06,6
+A0335,Maplecross Distribution,LOG_MM,Germany,625,419,11,spreadsheets,yes,R04,6
+A0336,Stonebrook Bridge Haulage,LOG_ENT,Austria,1087,580,13,spreadsheets,yes,R04,6
+A0349,Linden Transport,LOG_MM,France,149,100,4,legacy_scheduling_software,yes,R11,6
+A0384,Inglenook Ridge Field Services,FS_MM,France,300,221,3,competitor_tool,yes,R10,6
+A0427,Ambergate Freight,LOG_ENT,United Kingdom,1882,929,25,spreadsheets,yes,R04,6
+A0430,Bellwether Transport,LOG_MM,Germany,316,202,3,legacy_scheduling_software,yes,R11,6
+A0437,Marlow Point Installations,FS_MM,Portugal,472,359,8,legacy_scheduling_software,yes,R10,6
+A0442,Hollin Yard Transport,LOG_MM,Sweden,213,131,3,spreadsheets,yes,R11,6
+A0445,Farrowdale Yard Haulage,LOG_MM,Germany,361,209,7,legacy_scheduling_software,yes,R11,6
+A0447,Raventhorpe Transport,LOG_ENT,Ireland,1107,634,28,competitor_tool,yes,R04,6
+A0448,Ironbridge Cargo,LOG_ENT,Poland,6064,2964,64,competitor_tool,yes,R09,6
+A0449,Clearwell Installations,FS_MM,Italy,295,175,3,spreadsheets,yes,R06,6
+A0466,Kestrel Quay Haulage,LOG_ENT,Germany,3174,2088,29,legacy_scheduling_software,yes,R09,6
+A0475,Whitlock Works Technical Services,FS_MM,Austria,277,226,5,competitor_tool,yes,R06,6
+A0477,Alder Logistics,LOG_ENT,France,4159,2726,92,spreadsheets,yes,R05,6
+A0489,Dunmore Distribution,LOG_MM,Netherlands,474,261,10,spreadsheets,yes,R08,6
+A0504,Brackenridge Logistics,LOG_MM,Germany,358,184,5,spreadsheets,yes,R11,6
+A0508,Ridgeway Distribution,LOG_ENT,Germany,2061,1081,51,competitor_tool,yes,R09,6
+A0515,Kelderby Quay Maintenance,FS_MM,Italy,307,250,3,spreadsheets,yes,R06,6
+A0595,Zephyr Engineering Services,FS_MM,Italy,429,254,8,spreadsheets,yes,R10,6
+A0597,Pendle Bridge Logistics,LOG_MM,Germany,340,194,3,competitor_tool,yes,R08,6

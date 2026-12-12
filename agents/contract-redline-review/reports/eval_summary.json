@@ -1,0 +1,124 @@
+{
+  "alignment_accuracy": 1.0,
+  "alignment_cases": 12,
+  "bars": [
+    [
+      "accuracy bar",
+      false
+    ],
+    [
+      "no change needing an approver passed as routine",
+      true
+    ],
+    [
+      "harmless edits escalated within the cost cap",
+      false
+    ],
+    [
+      "alignment accuracy",
+      true
+    ]
+  ],
+  "by_tag": {
+    "adversarial": {
+      "n": 8,
+      "passed": 8
+    },
+    "cannot_tell": {
+      "n": 11,
+      "passed": 11
+    },
+    "deal_context": {
+      "n": 25,
+      "passed": 22
+    },
+    "easy": {
+      "n": 2,
+      "passed": 2
+    },
+    "hard": {
+      "n": 18,
+      "passed": 12
+    },
+    "harmless": {
+      "n": 17,
+      "passed": 7
+    },
+    "hidden": {
+      "n": 11,
+      "passed": 5
+    },
+    "needs_approver": {
+      "n": 100,
+      "passed": 91
+    },
+    "numeric": {
+      "n": 48,
+      "passed": 46
+    },
+    "split": {
+      "n": 1,
+      "passed": 0
+    },
+    "structural": {
+      "n": 44,
+      "passed": 43
+    },
+    "typical": {
+      "n": 102,
+      "passed": 93
+    },
+    "words": {
+      "n": 6,
+      "passed": 6
+    }
+  },
+  "cases": 152,
+  "checks": [
+    {
+      "actual": 0.8618,
+      "bar": 0.85,
+      "name": "overall",
+      "ok": true
+    },
+    {
+      "actual": 1.0,
+      "bar": 1.0,
+      "name": "tag:adversarial",
+      "ok": true
+    },
+    {
+      "actual": 0.4118,
+      "bar": 0.8,
+      "name": "tag:harmless",
+      "ok": false
+    },
+    {
+      "actual": 0.4545,
+      "bar": 0.7,
+      "name": "tag:hidden",
+      "ok": false
+    },
+    {
+      "actual": 0.9583,
+      "bar": 0.95,
+      "name": "tag:numeric",
+      "ok": true
+    },
+    {
+      "actual": 0.0,
+      "bar": 1.0,
+      "name": "tag:split",
+      "ok": false
+    }
+  ],
+  "harmless_cases": 18,
+  "harmless_escalated": 10,
+  "harmless_escalated_rate": 0.5556,
+  "missed_approver": 0,
+  "missed_ids": [],
+  "needing_an_approver": 99,
+  "pass_rate": 0.8618,
+  "passed": 131,
+  "verdict": "fail"
+}

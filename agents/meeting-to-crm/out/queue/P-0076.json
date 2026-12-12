@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "32dda21ae171ad70a33dc8b2e027334a9f2987e1677467c561ad05323632066f",
+  "created_at": "2026-10-14T09:00:00",
+  "decided_at": "2026-10-14T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Yara W (the main supporter of the project) joined the call for the first time."
+  ],
+  "executed_at": "2026-10-14T09:00:00",
+  "expires_at": "2026-10-21T09:00:00",
+  "fingerprint": "32dda21ae171ad70a33dc8b2e027334a9f2987e1677467c561ad05323632066f",
+  "id": "P-0076",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00833",
+    "flagged_note": false,
+    "meeting_date": "2026-10-13",
+    "new": "Yara W (champion)",
+    "note_id": "N-033",
+    "old": "",
+    "quote": "Yara W (the main supporter of the project) joined the call for the first time.",
+    "role": "champion",
+    "text": "Yara W"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00833",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00833"
+}

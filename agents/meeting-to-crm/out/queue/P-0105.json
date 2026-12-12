@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "1ad0da220e20f1046a769fd42717a496904c672b62881939fb26de0f6be22372",
+  "created_at": "2026-10-21T09:00:00",
+  "decided_at": "2026-10-21T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-10-21T09:00:00",
+  "expires_at": "2026-10-28T09:00:00",
+  "fingerprint": "1ad0da220e20f1046a769fd42717a496904c672b62881939fb26de0f6be22372",
+  "id": "P-0105",
+  "note": "",
+  "payload": {
+    "deal_id": "D00736",
+    "meeting_date": "2026-10-20",
+    "note_id": "N-044",
+    "summary": "Call with Windrush Ridge Technical Services on 2026-10-20. The notes mention: close date, next step."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00736",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00736"
+}

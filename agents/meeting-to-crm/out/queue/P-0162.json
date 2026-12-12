@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "41f749abe804296d80f08ddfb7ba67411f0aab2a6c8af63790ef4ac016a5e2c3",
+  "created_at": "2026-11-06T09:00:00",
+  "decided_at": "2026-11-06T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Next step: the customer will review the proposal internally next Thursday."
+  ],
+  "executed_at": "2026-11-06T09:00:00",
+  "expires_at": "2026-11-13T09:00:00",
+  "fingerprint": "41f749abe804296d80f08ddfb7ba67411f0aab2a6c8af63790ef4ac016a5e2c3",
+  "id": "P-0162",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-12",
+    "deal_id": "D00235",
+    "flagged_note": false,
+    "meeting_date": "2026-11-05",
+    "new": "the customer will review the proposal internally 2026-11-12",
+    "note_id": "N-066",
+    "old": "",
+    "quote": "Next step: the customer will review the proposal internally next Thursday.",
+    "text": "the customer will review the proposal internally"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00235",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00235"
+}

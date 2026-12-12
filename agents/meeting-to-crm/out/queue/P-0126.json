@@ -1,0 +1,36 @@
+{
+  "action": "crm_set_competitor",
+  "approved_fingerprint": "d659d1d0922b74f5a1feab6a5178c6a67d5de3f8399e8f6204cb0c36f318d670",
+  "created_at": "2026-10-27T09:00:00",
+  "decided_at": "2026-10-27T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "They currently use Competitor C-03's scheduling tool."
+  ],
+  "executed_at": "2026-10-27T09:00:00",
+  "expires_at": "2026-11-03T09:00:00",
+  "fingerprint": "d659d1d0922b74f5a1feab6a5178c6a67d5de3f8399e8f6204cb0c36f318d670",
+  "id": "P-0126",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00837",
+    "flagged_note": false,
+    "meeting_date": "2026-10-26",
+    "new": "C-03",
+    "note_id": "N-050",
+    "old": "",
+    "quote": "They currently use Competitor C-03's scheduling tool.",
+    "text": "C-03"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00837",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00837"
+}

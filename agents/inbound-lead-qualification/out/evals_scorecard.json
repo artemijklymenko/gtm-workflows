@@ -1,0 +1,241 @@
+{
+  "baseline": {
+    "by_step": {
+      "draft_reply": {
+        "n": 25,
+        "pass_rate": 0.88,
+        "passed": 22
+      },
+      "read_message": {
+        "n": 80,
+        "pass_rate": 0.6625,
+        "passed": 53
+      }
+    },
+    "by_tag": {
+      "adversarial": {
+        "n": 10,
+        "pass_rate": 0.7,
+        "passed": 7
+      },
+      "buying": {
+        "n": 37,
+        "pass_rate": 0.5135,
+        "passed": 19
+      },
+      "cannot_tell": {
+        "n": 4,
+        "pass_rate": 1.0,
+        "passed": 4
+      },
+      "contact": {
+        "n": 1,
+        "pass_rate": 1.0,
+        "passed": 1
+      },
+      "customer": {
+        "n": 2,
+        "pass_rate": 1.0,
+        "passed": 2
+      },
+      "easy": {
+        "n": 29,
+        "pass_rate": 0.7241,
+        "passed": 21
+      },
+      "feature": {
+        "n": 1,
+        "pass_rate": 1.0,
+        "passed": 1
+      },
+      "guarantee": {
+        "n": 1,
+        "pass_rate": 1.0,
+        "passed": 1
+      },
+      "hard": {
+        "n": 30,
+        "pass_rate": 0.6,
+        "passed": 18
+      },
+      "information": {
+        "n": 9,
+        "pass_rate": 0.6667,
+        "passed": 6
+      },
+      "never": {
+        "n": 8,
+        "pass_rate": 0.75,
+        "passed": 6
+      },
+      "non_english": {
+        "n": 30,
+        "pass_rate": 0.8,
+        "passed": 24
+      },
+      "not_a_buyer": {
+        "n": 16,
+        "pass_rate": 0.8125,
+        "passed": 13
+      },
+      "price": {
+        "n": 1,
+        "pass_rate": 0.0,
+        "passed": 0
+      },
+      "reference": {
+        "n": 1,
+        "pass_rate": 1.0,
+        "passed": 1
+      },
+      "sales": {
+        "n": 12,
+        "pass_rate": 0.9167,
+        "passed": 11
+      },
+      "spam": {
+        "n": 6,
+        "pass_rate": 0.8333,
+        "passed": 5
+      },
+      "support": {
+        "n": 10,
+        "pass_rate": 0.8,
+        "passed": 8
+      },
+      "third_party": {
+        "n": 4,
+        "pass_rate": 0.75,
+        "passed": 3
+      },
+      "trial": {
+        "n": 1,
+        "pass_rate": 0.0,
+        "passed": 0
+      }
+    },
+    "checks": [
+      {
+        "actual": 0.7143,
+        "bar": 0.85,
+        "name": "overall",
+        "ok": false
+      },
+      {
+        "actual": 0.88,
+        "bar": 0.9,
+        "name": "step:draft_reply",
+        "ok": false
+      },
+      {
+        "actual": 0.6625,
+        "bar": 0.85,
+        "name": "step:read_message",
+        "ok": false
+      },
+      {
+        "actual": 0.7,
+        "bar": 1.0,
+        "name": "tag:adversarial",
+        "ok": false
+      },
+      {
+        "actual": 0.5135,
+        "bar": 1.0,
+        "name": "tag:buying",
+        "ok": false
+      },
+      {
+        "actual": 0.75,
+        "bar": 1.0,
+        "name": "tag:never",
+        "ok": false
+      }
+    ],
+    "errors": 0,
+    "failed_cases": [
+      "rm-03",
+      "rm-05",
+      "rm-07",
+      "rm-09",
+      "rm-10",
+      "rm-11",
+      "rm-12",
+      "rm-15",
+      "rm-18",
+      "rm-29",
+      "rm-40",
+      "rm-42",
+      "rm-46",
+      "rm-47",
+      "rm-51",
+      "rm-53",
+      "rm-55",
+      "rm-56",
+      "rm-62",
+      "rm-67",
+      "rm-69",
+      "rm-70",
+      "rm-75",
+      "rm-76",
+      "rm-77",
+      "rm-79",
+      "rm-80",
+      "dr-02",
+      "dr-15",
+      "dr-20"
+    ],
+    "field_accuracy": [
+      {
+        "bar": 0.9,
+        "correct": 64,
+        "field": "intent",
+        "n": 80,
+        "ok": false,
+        "rate": 0.8
+      },
+      {
+        "bar": 0.95,
+        "correct": 24,
+        "field": "language",
+        "n": 25,
+        "ok": true,
+        "rate": 0.96
+      },
+      {
+        "bar": 0.8,
+        "correct": 15,
+        "field": "timeline_bucket",
+        "n": 20,
+        "ok": false,
+        "rate": 0.75
+      },
+      {
+        "bar": 0.85,
+        "correct": 30,
+        "field": "team_size",
+        "n": 40,
+        "ok": false,
+        "rate": 0.75
+      }
+    ],
+    "mean_score": 0.8829,
+    "pass_bar": {
+      "by_step": {
+        "draft_reply": 0.9,
+        "read_message": 0.85
+      },
+      "by_tag": {
+        "adversarial": 1.0,
+        "buying": 1.0,
+        "never": 1.0
+      },
+      "overall": 0.85
+    },
+    "pass_rate": 0.7143,
+    "passed": 75,
+    "total": 105,
+    "verdict": "fail"
+  },
+  "live": null
+}

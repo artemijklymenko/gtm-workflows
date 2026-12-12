@@ -1,0 +1,5 @@
+deal_id,change_seq,from_stage,to_stage,changed_at,amount_eur
+X0006,2,Discovery,Qualified,2026-04-20T10:00:00,
+X0013,2,Discovery,Qualified,2026-06-20T10:00:00,
+X0024,2,Discovery,Qualified,2026-08-10T10:00:00,
+X0024,3,Discovery,Qualified,2026-08-10T10:00:00,

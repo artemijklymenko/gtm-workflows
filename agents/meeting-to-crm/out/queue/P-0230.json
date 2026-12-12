@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "c0d0fd6284674b52ea20bd06a2810829b8d31a9fede32b18320d036cf33ad1eb",
+  "created_at": "2026-11-24T09:00:00",
+  "decided_at": "2026-11-24T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-24T09:00:00",
+  "expires_at": "2026-12-01T09:00:00",
+  "fingerprint": "c0d0fd6284674b52ea20bd06a2810829b8d31a9fede32b18320d036cf33ad1eb",
+  "id": "P-0230",
+  "note": "",
+  "payload": {
+    "deal_id": "D00752",
+    "meeting_date": "2026-11-23",
+    "note_id": "N-089",
+    "summary": "Call with Cairnholt Cargo on 2026-11-23. The notes mention: competitor."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00752",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00752"
+}

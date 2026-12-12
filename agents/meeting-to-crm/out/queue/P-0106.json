@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "db4d8d0be36cbaa20f80e286b0d3aee59e0acb22ccb972880c8dc1f5782388be",
+  "created_at": "2026-10-21T09:00:00",
+  "decided_at": "2026-10-21T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Action for the rep: send three customer references 23 October."
+  ],
+  "executed_at": "2026-10-21T09:00:00",
+  "expires_at": "2026-10-28T09:00:00",
+  "fingerprint": "db4d8d0be36cbaa20f80e286b0d3aee59e0acb22ccb972880c8dc1f5782388be",
+  "id": "P-0106",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-10-23",
+    "deal_id": "D00736",
+    "flagged_note": false,
+    "meeting_date": "2026-10-20",
+    "new": "send three customer references 2026-10-23",
+    "note_id": "N-044",
+    "old": "",
+    "quote": "Action for the rep: send three customer references 23 October.",
+    "text": "send three customer references"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00736",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00736"
+}

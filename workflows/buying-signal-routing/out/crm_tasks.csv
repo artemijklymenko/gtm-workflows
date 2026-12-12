@@ -1,0 +1,1257 @@
+task_id,alert_id,account_id,assigned_to,created_at,due_date,subject,status,state,simulated
+T000001,A000001,A0314,R10,2025-12-01T16:44:54,2025-12-03,new_hire: Valewood Installations,completed,acted,true
+T000002,A000002,A0479,R05,2025-12-01T19:47:38,2025-12-03,new_hire: Silverlake Logistics,completed,acted,true
+T000003,A000003,A0464,R11,2025-12-02T08:55:59,2025-12-04,web_visit: Juniper Works Home Care,completed,acted,true
+T000004,A000004,A0396,R10,2025-12-03T13:39:49,2025-12-05,web_visit: Cairnholt Technical Services,cancelled,dismissed,true
+T000005,A000005,A0142,R05,2025-12-03T18:45:38,2025-12-05,new_hire: Halcyon Haulage,cancelled,expired,true
+T000006,A000006,A0591,R06,2025-12-04T09:24:20,2025-12-06,web_visit: Bellwether Line Installations,completed,acted,true
+T000007,A000007,A0134,R05,2025-12-04T14:43:07,2025-12-06,new_hire: Bellwether Reach Installations,completed,acted,true
+T000008,A000008,A0433,R10,2025-12-05T08:08:13,2025-12-07,web_visit: Merrow Technical Services,cancelled,expired,true
+T000009,A000009,A0241,R09,2025-12-05T10:22:36,2025-12-07,new_hire: Tidewell Cargo,cancelled,expired,true
+T000010,A000010,A0564,R04,2025-12-05T11:10:59,2025-12-07,partner_post: Copperfield Haulage,cancelled,expired,true
+T000011,A000011,A0334,R11,2025-12-05T12:59:21,2025-12-07,new_hire: Stonebrook Line Health Services,cancelled,expired,true
+T000012,A000012,A0128,R10,2025-12-05T14:26:25,2025-12-07,new_hire: Eastvale Technical Services,cancelled,expired,true
+T000013,A000013,A0460,R11,2025-12-06T17:18:12,2025-12-08,new_hire: Windrush Retail,cancelled,expired,true
+T000014,A000014,A0383,R07,2025-12-07T11:01:29,2025-12-09,job_advert: Linden Bridge Home & Garden,completed,acted,true
+T000015,A000015,A0279,R08,2025-12-08T06:49:30,2025-12-10,new_hire: Rowanbank Bay Cargo,cancelled,expired,true
+T000016,A000016,A0428,R07,2025-12-08T07:57:50,2025-12-10,web_visit: Silverlake Bridge Medical Transport,cancelled,expired,true
+T000017,A000017,A0517,R05,2025-12-08T17:26:53,2025-12-10,new_hire: Hazelwick Bridge Freight,cancelled,dismissed,true
+T000018,A000018,A0390,R07,2025-12-09T07:18:34,2025-12-11,web_visit: Lowmoor Yard Market,cancelled,expired,true
+T000019,A000019,A0556,R05,2025-12-09T15:43:48,2025-12-11,new_hire: Umber Works Courier,cancelled,dismissed,true
+T000020,A000020,A0209,R07,2025-12-10T11:15:03,2025-12-12,web_visit: Willowmere Gate Grocers,completed,acted,true
+T000021,A000021,A0305,R08,2025-12-10T16:39:53,2025-12-12,new_hire: Kelderby Technical Services,cancelled,expired,true
+T000022,A000022,A0013,R09,2025-12-11T11:23:20,2025-12-13,new_hire: Glenmoor Vale Home & Garden,cancelled,dismissed,true
+T000023,A000023,A0177,R09,2025-12-11T13:39:53,2025-12-13,web_visit: Glenmoor Vale Stores,completed,acted,true
+T000024,A000024,A0441,R07,2025-12-14T06:12:32,2025-12-16,new_hire: Pendle Cross Installations,cancelled,expired,true
+T000025,A000025,A0294,R11,2025-12-14T12:21:24,2025-12-16,web_visit: Kingsmead Grocers,cancelled,expired,true
+T000026,A000026,A0282,R06,2025-12-15T14:47:51,2025-12-17,new_hire: Garnet Engineering Services,cancelled,expired,true
+T000027,A000027,A0080,R09,2025-12-16T08:52:21,2025-12-18,web_visit: Greywater Distribution,cancelled,expired,true
+T000028,A000028,A0544,R07,2025-12-16T18:27:42,2025-12-18,web_visit: Whitlock Yard Clinics,cancelled,dismissed,true
+T000029,A000029,A0206,R11,2025-12-17T06:49:52,2025-12-19,web_visit: Foxhollow Reach Home Care,cancelled,dismissed,true
+T000030,A000030,A0042,R10,2025-12-17T18:09:26,2025-12-19,web_visit: Marlow Medical Transport,completed,acted,true
+T000031,A000031,A0064,R05,2025-12-18T07:19:18,2025-12-20,web_visit: Juniper Bridge Haulage,completed,acted,true
+T000032,A000032,A0110,R11,2025-12-18T19:54:45,2025-12-20,web_visit: Tallow Home & Garden,completed,acted,true
+T000033,A000033,A0464,R11,2025-12-19T06:22:49,2025-12-21,web_visit: Juniper Works Home Care,cancelled,dismissed,true
+T000034,A000034,A0074,R11,2025-12-19T11:40:57,2025-12-21,new_hire: Ashgrove Line Distribution,cancelled,expired,true
+T000035,A000035,A0213,R08,2025-12-19T14:00:59,2025-12-21,job_advert: Eastvale Field Services,cancelled,dismissed,true
+T000036,A000036,A0016,R07,2025-12-19T14:11:56,2025-12-21,web_visit: Yarrow Clinics,cancelled,dismissed,true
+T000037,A000037,A0128,R10,2025-12-20T18:28:09,2025-12-22,company_news: Eastvale Technical Services,completed,acted,true
+T000038,A000038,A0096,R09,2025-12-22T16:26:51,2025-12-24,web_visit: Pinecrest Bay Market,cancelled,expired,true
+T000039,A000039,A0333,R05,2025-12-22T16:53:42,2025-12-24,web_visit: Redwater Maintenance,cancelled,expired,true
+T000040,A000040,A0062,R07,2025-12-22T19:01:17,2025-12-24,web_visit: Drummond Yard Home & Garden,completed,acted,true
+T000041,A000041,A0410,R08,2025-12-23T10:10:16,2025-12-25,web_visit: Dunmore Transport,completed,acted,true
+T000042,A000042,A0417,R07,2025-12-23T10:30:29,2025-12-25,new_hire: Windrush Quay Installations,cancelled,expired,true
+T000043,A000043,A0115,R10,2025-12-23T19:25:30,2025-12-25,web_visit: Fallowmere Health Services,cancelled,dismissed,true
+T000044,A000044,A0199,R08,2025-12-24T11:30:30,2025-12-26,new_hire: Sandford Gate Installations,cancelled,dismissed,true
+T000045,A000045,A0229,R10,2025-12-24T15:10:29,2025-12-26,web_visit: Cobalt Installations,completed,acted,true
+T000046,A000046,A0152,R11,2025-12-25T06:29:59,2025-12-27,web_visit: Glenmoor Quay Stores,completed,acted,true
+T000047,A000047,A0156,R11,2025-12-25T17:05:35,2025-12-27,web_visit: Ashgrove Home Care,cancelled,expired,true
+T000048,A000048,A0013,R09,2025-12-26T06:25:16,2025-12-28,partner_post: Glenmoor Vale Home & Garden,completed,acted,true
+T000049,A000049,A0218,R10,2025-12-26T17:00:24,2025-12-28,web_visit: Summerfield Reach Installations,cancelled,expired,true
+T000050,A000050,A0408,R06,2025-12-28T06:41:44,2025-12-30,new_hire: Silverlake Works Maintenance,cancelled,expired,true
+T000051,A000051,A0387,R07,2025-12-28T16:29:08,2025-12-30,web_visit: Hollin Vale Grocers,cancelled,dismissed,true
+T000052,A000052,A0412,R07,2025-12-29T11:13:21,2025-12-31,web_visit: Ridgeway Home Care,cancelled,expired,true
+T000053,A000053,A0428,R07,2025-12-29T15:29:20,2025-12-31,partner_post: Silverlake Bridge Medical Transport,cancelled,dismissed,true
+T000054,A000054,A0403,R11,2025-12-29T17:40:01,2025-12-31,job_advert: Ambergate Home & Garden,completed,acted,true
+T000055,A000055,A0266,R09,2025-12-30T11:46:55,2026-01-01,new_hire: Ashgrove Gate Cargo,completed,acted,true
+T000056,A000056,A0154,R04,2025-12-30T14:10:58,2026-01-01,new_hire: Farrowdale Distribution,cancelled,expired,true
+T000057,A000057,A0072,R06,2025-12-30T16:48:36,2026-01-01,partner_post: Foxhollow Installations,cancelled,dismissed,true
+T000058,A000058,A0299,R07,2025-12-31T07:51:41,2026-01-02,job_advert: Copperfield Yard Field Services,cancelled,expired,true
+T000059,A000059,A0595,R10,2025-12-31T17:16:40,2026-01-02,new_hire: Zephyr Engineering Services,completed,acted,true
+T000060,A000060,A0252,R04,2025-12-31T17:37:00,2026-01-02,new_hire: Summerfield Cargo,cancelled,dismissed,true
+T000061,A000061,A0478,R06,2026-01-01T09:16:24,2026-01-03,web_visit: Tallow Field Services,cancelled,expired,true
+T000062,A000062,A0176,R10,2026-01-01T13:32:14,2026-01-03,job_advert: Quillgate Care Group,cancelled,expired,true
+T000063,A000063,A0256,R05,2026-01-01T14:14:44,2026-01-03,new_hire: Willowmere Vale Stores,cancelled,dismissed,true
+T000064,A000064,A0328,R11,2026-01-02T07:36:10,2026-01-04,new_hire: Stonebrook Works Distribution,cancelled,dismissed,true
+T000065,A000065,A0382,R07,2026-01-02T11:33:04,2026-01-04,partner_post: Raventhorpe Clinics,cancelled,expired,true
+T000066,A000066,A0499,R05,2026-01-03T10:17:12,2026-01-05,new_hire: Wexcombe Technical Services,cancelled,expired,true
+T000067,A000067,A0180,R05,2026-01-03T13:14:04,2026-01-05,web_visit: Harbor Quay Home & Garden,cancelled,expired,true
+T000068,A000068,A0321,R04,2026-01-03T13:55:44,2026-01-05,new_hire: Cairnholt Freight,cancelled,expired,true
+T000069,A000069,A0137,R06,2026-01-04T18:46:11,2026-01-06,web_visit: Harbor Yard Technical Services,completed,acted,true
+T000070,A000070,A0445,R11,2026-01-05T09:00:35,2026-01-07,new_hire: Farrowdale Yard Haulage,cancelled,expired,true
+T000071,A000071,A0561,R05,2026-01-05T11:26:48,2026-01-07,new_hire: Fernhill Gate Stores,cancelled,dismissed,true
+T000072,A000072,A0520,R08,2026-01-05T11:44:37,2026-01-07,job_advert: Whitlock Maintenance,cancelled,expired,true
+T000073,A000073,A0466,R09,2026-01-06T06:45:27,2026-01-08,job_advert: Kestrel Quay Haulage,cancelled,dismissed,true
+T000074,A000074,A0451,R06,2026-01-06T10:02:36,2026-01-08,web_visit: Brackenridge Point Technical Services,cancelled,expired,true
+T000075,A000075,A0482,R10,2026-01-06T14:58:49,2026-01-08,web_visit: Pendle Technical Services,cancelled,dismissed,true
+T000076,A000076,A0043,R04,2026-01-07T09:07:37,2026-01-09,job_advert: Brackenridge Cross Transport,cancelled,expired,true
+T000077,A000077,A0192,R10,2026-01-07T12:20:49,2026-01-09,web_visit: Whitlock Line Technical Services,cancelled,dismissed,true
+T000078,A000078,A0576,R11,2026-01-08T06:07:21,2026-01-10,new_hire: Heronsgate Retail,completed,acted,true
+T000079,A000079,A0257,R09,2026-01-08T08:44:29,2026-01-10,web_visit: Farrowdale Quay Stores,cancelled,expired,true
+T000080,A000080,A0225,R05,2026-01-08T17:58:10,2026-01-10,web_visit: Fernhill Maintenance,cancelled,dismissed,true
+T000081,A000081,A0392,R11,2026-01-09T07:21:02,2026-01-11,new_hire: Marlow Works Distribution,cancelled,dismissed,true
+T000082,A000082,A0501,R10,2026-01-09T07:45:39,2026-01-11,new_hire: Merrow Care Group,cancelled,expired,true
+T000083,A000083,A0062,R07,2026-01-10T13:15:53,2026-01-12,company_news: Drummond Yard Home & Garden,cancelled,expired,true
+T000084,A000084,A0410,R08,2026-01-10T14:54:51,2026-01-12,job_advert: Dunmore Transport,completed,acted,true
+T000085,A000085,A0492,R10,2026-01-11T09:43:05,2026-01-13,web_visit: Silverlake Field Services,cancelled,expired,true
+T000086,A000086,A0028,R07,2026-01-11T10:29:12,2026-01-13,web_visit: Merrow Bay Home & Garden,cancelled,expired,true
+T000087,A000087,A0114,R08,2026-01-11T10:59:36,2026-01-13,company_news: Ridgeway Engineering Services,cancelled,dismissed,true
+T000088,A000088,A0030,R08,2026-01-11T19:56:32,2026-01-13,new_hire: Hollin Reach Installations,cancelled,dismissed,true
+T000089,A000089,A0183,R05,2026-01-12T17:00:20,2026-01-14,job_advert: Sandford Market,completed,acted,true
+T000090,A000090,A0023,R08,2026-01-12T18:10:12,2026-01-14,new_hire: Merrow Yard Engineering Services,cancelled,dismissed,true
+T000091,A000091,A0600,R05,2026-01-13T10:16:05,2026-01-15,new_hire: Eastvale Bridge Maintenance,cancelled,dismissed,true
+T000092,A000092,A0230,R05,2026-01-13T15:21:17,2026-01-15,web_visit: Whitlock Line Engineering Services,cancelled,dismissed,true
+T000093,A000093,A0528,R10,2026-01-13T16:23:47,2026-01-15,web_visit: Fernhill Gate Engineering Services,cancelled,expired,true
+T000094,A000094,A0351,R11,2026-01-14T06:42:49,2026-01-16,web_visit: Inglenook Quay Retail,completed,acted,true
+T000095,A000095,A0412,R07,2026-01-14T13:58:06,2026-01-16,job_advert: Ridgeway Home Care,cancelled,expired,true
+T000096,A000096,A0299,R07,2026-01-15T08:15:34,2026-01-17,web_visit: Copperfield Yard Field Services,completed,acted,true
+T000097,A000097,A0220,R06,2026-01-15T09:17:55,2026-01-17,web_visit: Kelderby Bay Installations,cancelled,dismissed,true
+T000098,A000098,A0093,R04,2026-01-15T10:09:41,2026-01-17,web_visit: Orchard Logistics,cancelled,expired,true
+T000099,A000099,A0029,R08,2026-01-16T06:21:30,2026-01-18,job_advert: Larchmoor Line Installations,cancelled,expired,true
+T000100,A000100,A0333,R05,2026-01-16T09:01:19,2026-01-18,new_hire: Redwater Maintenance,cancelled,expired,true
+T000101,A000101,A0588,R10,2026-01-16T10:51:04,2026-01-18,new_hire: Ambergate Line Installations,completed,acted,true
+T000102,A000102,A0001,R10,2026-01-17T15:15:41,2026-01-19,web_visit: Clearwell Technical Services,cancelled,expired,true
+T000103,A000103,A0473,R07,2026-01-18T09:02:55,2026-01-20,web_visit: Millbrook Maintenance,completed,acted,true
+T000104,A000104,A0020,R10,2026-01-18T15:42:18,2026-01-20,web_visit: Harbor Installations,cancelled,dismissed,true
+T000105,A000105,A0493,R10,2026-01-19T09:13:40,2026-01-21,new_hire: Quillgate Maintenance,cancelled,dismissed,true
+T000106,A000106,A0397,R09,2026-01-19T12:22:11,2026-01-21,web_visit: Willowmere Stores,cancelled,expired,true
+T000107,A000107,A0213,R08,2026-01-19T13:03:29,2026-01-21,web_visit: Eastvale Field Services,cancelled,expired,true
+T000108,A000108,A0150,R10,2026-01-19T13:29:54,2026-01-21,new_hire: Quillgate Field Services,cancelled,expired,true
+T000109,A000109,A0100,R10,2026-01-19T18:32:51,2026-01-21,web_visit: Windrush Ridge Engineering Services,cancelled,expired,true
+T000110,A000110,A0476,R08,2026-01-20T12:48:54,2026-01-22,new_hire: Kelderby Freight,cancelled,expired,true
+T000111,A000111,A0544,R07,2026-01-20T16:13:47,2026-01-22,web_visit: Whitlock Yard Clinics,cancelled,expired,true
+T000112,A000112,A0405,R07,2026-01-21T08:14:14,2026-01-23,web_visit: Thornbury Cross Medical Transport,cancelled,expired,true
+T000113,A000113,A0417,R07,2026-01-21T08:47:11,2026-01-23,partner_post: Windrush Quay Installations,cancelled,expired,true
+T000114,A000114,A0126,R07,2026-01-21T12:49:27,2026-01-23,web_visit: Fernhill Cross Home Care,cancelled,expired,true
+T000115,A000115,A0580,R11,2026-01-21T14:59:55,2026-01-23,new_hire: Farrowdale Line Care Group,cancelled,expired,true
+T000116,A000116,A0236,R10,2026-01-21T15:14:11,2026-01-23,web_visit: Maplecross Technical Services,cancelled,expired,true
+T000117,A000117,A0301,R07,2026-01-22T08:00:00,2026-01-24,web_visit: Valewood Technical Services,completed,acted,true
+T000118,A000118,A0194,R09,2026-01-22T09:08:00,2026-01-24,web_visit: Gresham Grocers,cancelled,dismissed,true
+T000119,A000119,A0180,R05,2026-01-23T06:08:24,2026-01-25,new_hire: Harbor Quay Home & Garden,cancelled,expired,true
+T000120,A000120,A0229,R10,2026-01-23T06:43:32,2026-01-25,job_advert: Cobalt Installations,cancelled,expired,true
+T000121,A000121,A0598,R06,2026-01-23T13:08:49,2026-01-25,web_visit: Sandford Bay Maintenance,cancelled,dismissed,true
+T000122,A000122,A0085,R06,2026-01-23T18:13:34,2026-01-25,web_visit: Windrush Reach Maintenance,cancelled,dismissed,true
+T000123,A000123,A0303,R06,2026-01-24T10:06:49,2026-01-26,web_visit: Windrush Gate Technical Services,cancelled,expired,true
+T000124,A000124,A0019,R06,2026-01-24T13:41:05,2026-01-26,job_advert: Stonebrook Works Installations,cancelled,expired,true
+T000125,A000125,A0503,R06,2026-01-24T19:23:49,2026-01-26,web_visit: Kestrel Technical Services,cancelled,expired,true
+T000126,A000126,A0445,R11,2026-01-25T06:01:46,2026-01-27,web_visit: Farrowdale Yard Haulage,cancelled,dismissed,true
+T000127,A000127,A0209,R07,2026-01-25T07:04:45,2026-01-27,company_news: Willowmere Gate Grocers,completed,acted,true
+T000128,A000128,A0210,R04,2026-01-25T09:38:58,2026-01-27,new_hire: Willowmere Ridge Transport,completed,acted,true
+T000129,A000129,A0431,R10,2026-01-25T09:47:43,2026-01-27,web_visit: Linden Works Field Services,cancelled,dismissed,true
+T000130,A000130,A0256,R05,2026-01-25T17:12:48,2026-01-27,new_hire: Willowmere Vale Stores,cancelled,expired,true
+T000131,A000131,A0482,R10,2026-01-26T13:59:22,2026-01-28,job_advert: Pendle Technical Services,cancelled,expired,true
+T000132,A000132,A0201,R09,2026-01-26T15:38:28,2026-01-28,new_hire: Kingsmead Courier,cancelled,dismissed,true
+T000133,A000133,A0508,R09,2026-01-26T19:30:08,2026-01-28,web_visit: Ridgeway Distribution,cancelled,expired,true
+T000134,A000134,A0581,R04,2026-01-27T08:44:25,2026-01-29,new_hire: Whitlock Bay Logistics,cancelled,dismissed,true
+T000135,A000135,A0516,R10,2026-01-27T10:05:02,2026-01-29,web_visit: Ambergate Technical Services,cancelled,dismissed,true
+T000136,A000136,A0387,R07,2026-01-29T09:24:40,2026-01-31,web_visit: Hollin Vale Grocers,completed,acted,true
+T000137,A000137,A0293,R07,2026-01-29T18:19:33,2026-01-31,web_visit: Eskdale Technical Services,cancelled,expired,true
+T000138,A000138,A0008,R06,2026-01-30T11:01:26,2026-02-01,job_advert: Whitlock Vale Technical Services,cancelled,expired,true
+T000139,A000139,A0216,R10,2026-01-30T14:00:31,2026-02-01,new_hire: Larchmoor Maintenance,cancelled,expired,true
+T000140,A000140,A0111,R06,2026-01-30T15:47:22,2026-02-01,web_visit: Linden Ridge Maintenance,cancelled,expired,true
+T000141,A000141,A0189,R11,2026-01-31T09:59:21,2026-02-02,web_visit: Eastvale Line Transport,completed,acted,true
+T000142,A000142,A0539,R05,2026-02-01T08:20:44,2026-02-03,partner_post: Marlow Yard Grocers,cancelled,dismissed,true
+T000143,A000143,A0364,R10,2026-02-01T13:05:40,2026-02-03,web_visit: Larchmoor Bridge Technical Services,completed,acted,true
+T000144,A000144,A0114,R08,2026-02-01T14:29:50,2026-02-03,web_visit: Ridgeway Engineering Services,completed,acted,true
+T000145,A000145,A0257,R09,2026-02-02T07:41:04,2026-02-04,company_news: Farrowdale Quay Stores,completed,acted,true
+T000146,A000146,A0599,R05,2026-02-02T13:36:11,2026-02-04,web_visit: Redwater Freight,cancelled,expired,true
+T000147,A000147,A0540,R06,2026-02-03T10:14:30,2026-02-05,new_hire: Clearwell Yard Installations,completed,acted,true
+T000148,A000148,A0117,R05,2026-02-04T09:19:04,2026-02-06,web_visit: Tallow Reach Technical Services,cancelled,dismissed,true
+T000149,A000149,A0390,R07,2026-02-04T12:30:35,2026-02-06,company_news: Lowmoor Yard Market,cancelled,expired,true
+T000150,A000150,A0206,R11,2026-02-04T12:33:00,2026-02-06,web_visit: Foxhollow Reach Home Care,cancelled,dismissed,true
+T000151,A000151,A0396,R10,2026-02-05T08:37:24,2026-02-07,web_visit: Cairnholt Technical Services,completed,acted,true
+T000152,A000152,A0137,R06,2026-02-05T10:48:58,2026-02-07,web_visit: Harbor Yard Technical Services,cancelled,dismissed,true
+T000153,A000153,A0106,R11,2026-02-05T11:42:41,2026-02-07,web_visit: Harbor Ridge Courier,completed,acted,true
+T000154,A000154,A0452,R07,2026-02-05T11:57:52,2026-02-07,new_hire: Everley Technical Services,cancelled,dismissed,true
+T000155,A000155,A0412,R07,2026-02-05T13:16:16,2026-02-07,partner_post: Ridgeway Home Care,completed,acted,true
+T000156,A000156,A0446,R11,2026-02-05T14:31:03,2026-02-07,web_visit: Whitlock Yard Health Services,cancelled,expired,true
+T000157,A000157,A0042,R10,2026-02-05T16:55:35,2026-02-07,web_visit: Marlow Medical Transport,cancelled,expired,true
+T000158,A000158,A0471,R09,2026-02-05T17:57:58,2026-02-07,web_visit: Lockwood Distribution,cancelled,expired,true
+T000159,A000159,A0236,R10,2026-02-06T09:28:26,2026-02-08,new_hire: Maplecross Technical Services,cancelled,expired,true
+T000160,A000160,A0192,R10,2026-02-06T18:44:06,2026-02-08,new_hire: Whitlock Line Technical Services,cancelled,expired,true
+T000161,A000161,A0526,R07,2026-02-07T07:10:17,2026-02-09,web_visit: Eskdale Cross Engineering Services,cancelled,expired,true
+T000162,A000162,A0185,R07,2026-02-07T13:23:57,2026-02-09,web_visit: Brackenridge Ridge Field Services,cancelled,dismissed,true
+T000163,A000163,A0405,R07,2026-02-07T16:51:36,2026-02-09,web_visit: Thornbury Cross Medical Transport,cancelled,expired,true
+T000164,A000164,A0512,R07,2026-02-09T08:00:00,2026-02-11,web_visit: Silverlake Health Services,cancelled,dismissed,true
+T000165,A000165,A0016,R07,2026-02-09T08:00:00,2026-02-11,web_visit: Yarrow Clinics,completed,acted,true
+T000166,A000166,A0287,R05,2026-02-08T07:52:18,2026-02-10,web_visit: Kelderby Bridge Engineering Services,cancelled,expired,true
+T000167,A000167,A0019,R06,2026-02-08T08:07:38,2026-02-10,web_visit: Stonebrook Works Installations,completed,acted,true
+T000168,A000168,A0166,R06,2026-02-08T10:12:54,2026-02-10,new_hire: Gresham Technical Services,cancelled,expired,true
+T000169,A000169,A0248,R10,2026-02-08T13:19:44,2026-02-10,web_visit: Northfold Line Home Care,cancelled,expired,true
+T000170,A000170,A0528,R10,2026-02-08T21:55:32,2026-02-10,company_news: Fernhill Gate Engineering Services,cancelled,expired,true
+T000171,A000171,A0389,R09,2026-02-09T12:23:37,2026-02-11,new_hire: Yarrow Yard Market,completed,acted,true
+T000172,A000172,A0212,R08,2026-02-09T16:10:56,2026-02-11,web_visit: Halcyon Reach Field Services,completed,acted,true
+T000173,A000173,A0562,R04,2026-02-09T17:03:16,2026-02-11,partner_post: Clearwell Works Freight,cancelled,dismissed,true
+T000174,A000174,A0183,R05,2026-02-09T17:37:10,2026-02-11,new_hire: Sandford Market,cancelled,expired,true
+T000175,A000175,A0409,R07,2026-02-09T19:43:36,2026-02-11,new_hire: Silverlake Vale Maintenance,cancelled,expired,true
+T000176,A000176,A0510,R07,2026-02-10T09:45:52,2026-02-12,job_advert: Kestrel Installations,completed,acted,true
+T000177,A000177,A0201,R09,2026-02-10T16:51:33,2026-02-12,web_visit: Kingsmead Courier,cancelled,dismissed,true
+T000178,A000178,A0239,R05,2026-02-12T12:15:07,2026-02-14,new_hire: Halcyon Retail,completed,acted,true
+T000179,A000179,A0478,R06,2026-02-12T12:16:15,2026-02-14,job_advert: Tallow Field Services,cancelled,dismissed,true
+T000180,A000180,A0482,R10,2026-02-12T12:38:16,2026-02-14,web_visit: Pendle Technical Services,completed,acted,true
+T000181,A000181,A0058,R11,2026-02-13T07:28:52,2026-02-15,job_advert: Kestrel Gate Cargo,cancelled,expired,true
+T000182,A000182,A0260,R11,2026-02-13T07:31:06,2026-02-15,new_hire: Fallowmere Logistics,cancelled,expired,true
+T000183,A000183,A0094,R07,2026-02-13T17:52:34,2026-02-15,web_visit: Wexcombe Line Technical Services,cancelled,dismissed,true
+T000184,A000184,A0573,R10,2026-02-14T07:04:34,2026-02-16,web_visit: Ironbridge Works Installations,completed,acted,true
+T000185,A000185,A0571,R07,2026-02-14T09:42:41,2026-02-16,new_hire: Marlow Maintenance,completed,acted,true
+T000186,A000186,A0007,R05,2026-02-14T14:37:59,2026-02-16,web_visit: Dunmore Ridge Logistics,completed,acted,true
+T000187,A000187,A0453,R11,2026-02-14T16:09:48,2026-02-16,web_visit: Ironbridge Distribution,cancelled,expired,true
+T000188,A000188,A0072,R06,2026-02-15T09:23:23,2026-02-17,job_advert: Foxhollow Installations,completed,acted,true
+T000189,A000189,A0062,R07,2026-02-15T19:18:29,2026-02-17,new_hire: Drummond Yard Home & Garden,cancelled,expired,true
+T000190,A000190,A0561,R05,2026-02-16T09:24:46,2026-02-18,web_visit: Fernhill Gate Stores,completed,acted,true
+T000191,A000191,A0216,R10,2026-02-17T10:34:12,2026-02-19,new_hire: Larchmoor Maintenance,completed,acted,true
+T000192,A000192,A0503,R06,2026-02-17T16:55:43,2026-02-19,new_hire: Kestrel Technical Services,completed,acted,true
+T000193,A000193,A0581,R04,2026-02-18T13:07:26,2026-02-20,web_visit: Whitlock Bay Logistics,cancelled,expired,true
+T000194,A000194,A0226,R08,2026-02-18T15:38:46,2026-02-20,web_visit: Yarrow Quay Cargo,completed,acted,true
+T000195,A000195,A0053,R10,2026-02-18T17:14:29,2026-02-20,new_hire: Brightwell Works Installations,cancelled,dismissed,true
+T000196,A000196,A0085,R06,2026-02-19T06:57:02,2026-02-21,new_hire: Windrush Reach Maintenance,cancelled,expired,true
+T000197,A000197,A0028,R07,2026-02-19T11:52:07,2026-02-21,new_hire: Merrow Bay Home & Garden,completed,acted,true
+T000198,A000198,A0332,R05,2026-02-19T16:13:56,2026-02-21,web_visit: Stonebrook Line Maintenance,cancelled,expired,true
+T000199,A000199,A0106,R11,2026-02-20T14:34:59,2026-02-22,web_visit: Harbor Ridge Courier,cancelled,expired,true
+T000200,A000200,A0498,R10,2026-02-20T17:24:23,2026-02-22,web_visit: Rowanbank Field Services,cancelled,dismissed,true
+T000201,A000201,A0456,R11,2026-02-20T17:54:35,2026-02-22,web_visit: Kestrel Bridge Medical Transport,completed,acted,true
+T000202,A000202,A0504,R11,2026-02-21T07:36:40,2026-02-23,web_visit: Brackenridge Logistics,completed,acted,true
+T000203,A000203,A0209,R07,2026-02-21T07:37:14,2026-02-23,web_visit: Willowmere Gate Grocers,cancelled,expired,true
+T000204,A000204,A0008,R06,2026-02-22T06:41:08,2026-02-24,web_visit: Whitlock Vale Technical Services,cancelled,expired,true
+T000205,A000205,A0137,R06,2026-02-22T14:25:11,2026-02-24,job_advert: Harbor Yard Technical Services,cancelled,expired,true
+T000206,A000206,A0522,R06,2026-02-22T15:11:50,2026-02-24,web_visit: Whitlock Installations,cancelled,expired,true
+T000207,A000207,A0146,R07,2026-02-22T16:39:51,2026-02-24,new_hire: Otterburn Bridge Stores,cancelled,expired,true
+T000208,A000208,A0461,R07,2026-02-23T07:08:08,2026-02-25,web_visit: Otterburn Market,cancelled,dismissed,true
+T000209,A000209,A0156,R11,2026-02-23T14:55:33,2026-02-25,web_visit: Ashgrove Home Care,cancelled,dismissed,true
+T000210,A000210,A0415,R04,2026-02-24T10:37:40,2026-02-26,web_visit: Rowanbank Freight,completed,acted,true
+T000211,A000211,A0267,R10,2026-02-24T10:43:11,2026-02-26,web_visit: Harbor Line Maintenance,cancelled,expired,true
+T000212,A000212,A0382,R07,2026-02-24T19:46:36,2026-02-26,web_visit: Raventhorpe Clinics,cancelled,dismissed,true
+T000213,A000213,A0168,R08,2026-02-26T09:39:52,2026-02-28,new_hire: Merrow Yard Logistics,cancelled,dismissed,true
+T000214,A000214,A0413,R11,2026-02-26T10:01:36,2026-02-28,web_visit: Oakhurst Yard Care Group,cancelled,dismissed,true
+T000215,A000215,A0369,R11,2026-02-28T10:58:22,2026-03-02,web_visit: Valewood Yard Clinics,completed,acted,true
+T000216,A000216,A0239,R05,2026-02-28T11:07:35,2026-03-02,web_visit: Halcyon Retail,cancelled,expired,true
+T000217,A000217,A0164,R06,2026-02-28T17:23:18,2026-03-02,web_visit: Cobalt Vale Maintenance,cancelled,dismissed,true
+T000218,A000218,A0016,R07,2026-02-28T18:17:47,2026-03-02,new_hire: Yarrow Clinics,completed,acted,true
+T000219,A000219,A0322,R09,2026-03-01T06:38:15,2026-03-03,web_visit: Drummond Haulage,cancelled,dismissed,true
+T000220,A000220,A0080,R09,2026-03-01T08:10:48,2026-03-03,web_visit: Greywater Distribution,completed,acted,true
+T000221,A000221,A0396,R10,2026-03-01T12:28:47,2026-03-03,job_advert: Cairnholt Technical Services,cancelled,expired,true
+T000222,A000222,A0022,R07,2026-03-01T13:43:10,2026-03-03,web_visit: Ironbridge Line Medical Transport,cancelled,dismissed,true
+T000223,A000223,A0376,R07,2026-03-02T06:47:56,2026-03-04,web_visit: Raventhorpe Stores,cancelled,dismissed,true
+T000224,A000224,A0018,R11,2026-03-03T06:03:50,2026-03-05,web_visit: Thornbury Gate Home Care,cancelled,dismissed,true
+T000225,A000225,A0439,R10,2026-03-03T07:57:18,2026-03-05,web_visit: Hazelwick Maintenance,cancelled,expired,true
+T000226,A000226,A0526,R07,2026-03-03T13:29:01,2026-03-05,web_visit: Eskdale Cross Engineering Services,completed,acted,true
+T000227,A000227,A0383,R07,2026-03-04T06:15:38,2026-03-06,web_visit: Linden Bridge Home & Garden,cancelled,expired,true
+T000228,A000228,A0441,R07,2026-03-04T09:01:05,2026-03-06,web_visit: Pendle Cross Installations,completed,acted,true
+T000229,A000229,A0058,R11,2026-03-04T11:49:07,2026-03-06,web_visit: Kestrel Gate Cargo,cancelled,expired,true
+T000230,A000230,A0494,R09,2026-03-05T08:10:54,2026-03-07,web_visit: Harbor Stores,cancelled,expired,true
+T000231,A000231,A0017,R04,2026-03-05T09:58:22,2026-03-07,new_hire: Linden Freight,cancelled,dismissed,true
+T000232,A000232,A0212,R08,2026-03-05T11:57:48,2026-03-07,web_visit: Halcyon Reach Field Services,cancelled,expired,true
+T000233,A000233,A0405,R07,2026-03-05T12:12:28,2026-03-07,new_hire: Thornbury Cross Medical Transport,cancelled,dismissed,true
+T000234,A000234,A0411,R08,2026-03-05T17:38:17,2026-03-07,new_hire: Sandford Freight,completed,acted,true
+T000235,A000235,A0226,R08,2026-03-06T07:19:19,2026-03-08,new_hire: Yarrow Quay Cargo,cancelled,expired,true
+T000236,A000236,A0181,R10,2026-03-06T13:15:46,2026-03-08,web_visit: Fernhill Bay Clinics,completed,acted,true
+T000237,A000237,A0412,R07,2026-03-06T15:45:26,2026-03-08,new_hire: Ridgeway Home Care,cancelled,expired,true
+T000238,A000238,A0453,R11,2026-03-07T09:10:28,2026-03-09,partner_post: Ironbridge Distribution,completed,acted,true
+T000239,A000239,A0352,R07,2026-03-07T12:37:10,2026-03-09,web_visit: Ashgrove Market,cancelled,expired,true
+T000240,A000240,A0342,R07,2026-03-07T15:30:06,2026-03-09,job_advert: Willowmere Yard Installations,cancelled,expired,true
+T000241,A000241,A0125,R10,2026-03-07T15:55:50,2026-03-09,web_visit: Fallowmere Clinics,cancelled,dismissed,true
+T000242,A000242,A0561,R09,2026-03-07T17:03:41,2026-03-09,web_visit: Fernhill Gate Stores,cancelled,expired,true
+T000243,A000243,A0244,R09,2026-03-07T17:28:30,2026-03-09,web_visit: Oakhurst Stores,cancelled,dismissed,true
+T000244,A000244,A0554,R07,2026-03-07T18:37:44,2026-03-09,company_news: Dunmore Point Installations,cancelled,dismissed,true
+T000245,A000245,A0417,R07,2026-03-08T09:48:28,2026-03-10,web_visit: Windrush Quay Installations,completed,acted,true
+T000246,A000246,A0535,R10,2026-03-08T11:28:34,2026-03-10,new_hire: Quillgate Works Home Care,cancelled,expired,true
+T000247,A000247,A0019,R06,2026-03-08T11:28:44,2026-03-10,partner_post: Stonebrook Works Installations,cancelled,expired,true
+T000248,A000248,A0249,R04,2026-03-08T11:50:01,2026-03-10,web_visit: Copperfield Cargo,completed,acted,true
+T000249,A000249,A0551,R09,2026-03-08T13:00:28,2026-03-10,new_hire: Ashgrove Quay Stores,completed,acted,true
+T000250,A000250,A0387,R07,2026-03-09T09:48:52,2026-03-11,web_visit: Hollin Vale Grocers,completed,acted,true
+T000251,A000251,A0127,R11,2026-03-10T17:48:27,2026-03-12,web_visit: Greywater Quay Transport,cancelled,expired,true
+T000252,A000252,A0100,R10,2026-03-12T10:43:54,2026-03-14,web_visit: Windrush Ridge Engineering Services,cancelled,dismissed,true
+T000253,A000253,A0496,R04,2026-03-12T11:07:15,2026-03-14,web_visit: Redwater Transport,cancelled,dismissed,true
+T000254,A000254,A0129,R06,2026-03-12T11:14:02,2026-03-14,web_visit: Hollin Quay Technical Services,cancelled,expired,true
+T000255,A000255,A0548,R10,2026-03-12T13:38:01,2026-03-14,web_visit: Eskdale Clinics,completed,acted,true
+T000256,A000256,A0287,R08,2026-03-12T15:28:16,2026-03-14,new_hire: Kelderby Bridge Engineering Services,cancelled,dismissed,true
+T000257,A000257,A0137,R06,2026-03-13T09:13:07,2026-03-15,web_visit: Harbor Yard Technical Services,cancelled,expired,true
+T000258,A000258,A0045,R11,2026-03-13T13:45:19,2026-03-15,web_visit: Cairnholt Cargo,completed,acted,true
+T000259,A000259,A0555,R07,2026-03-13T16:34:54,2026-03-15,web_visit: Gresham Point Retail,completed,acted,true
+T000260,A000260,A0085,R06,2026-03-14T09:26:38,2026-03-16,new_hire: Windrush Reach Maintenance,cancelled,expired,true
+T000261,A000261,A0049,R04,2026-03-14T19:41:17,2026-03-16,new_hire: Harbor Transport,cancelled,expired,true
+T000262,A000262,A0364,R10,2026-03-15T09:56:20,2026-03-17,web_visit: Larchmoor Bridge Technical Services,cancelled,dismissed,true
+T000263,A000263,A0471,R09,2026-03-15T16:31:11,2026-03-17,web_visit: Lockwood Distribution,cancelled,dismissed,true
+T000264,A000264,A0361,R10,2026-03-15T19:11:01,2026-03-17,new_hire: Kingsmead Maintenance,cancelled,dismissed,true
+T000265,A000265,A0151,R04,2026-03-16T10:45:19,2026-03-18,web_visit: Zephyr Distribution,cancelled,expired,true
+T000266,A000266,A0522,R06,2026-03-16T14:22:39,2026-03-18,job_advert: Whitlock Installations,cancelled,expired,true
+T000267,A000267,A0271,R09,2026-03-16T15:40:30,2026-03-18,new_hire: Copperfield Point Freight,cancelled,expired,true
+T000268,A000268,A0185,R07,2026-03-16T15:53:25,2026-03-18,new_hire: Brackenridge Ridge Field Services,completed,acted,true
+T000269,A000269,A0208,R08,2026-03-17T06:21:49,2026-03-19,web_visit: Bellwether Haulage,completed,acted,true
+T000270,A000270,A0582,R04,2026-03-17T08:39:53,2026-03-19,new_hire: Cobalt Ridge Distribution,cancelled,expired,true
+T000271,A000271,A0503,R06,2026-03-17T09:44:35,2026-03-19,web_visit: Kestrel Technical Services,cancelled,expired,true
+T000272,A000272,A0542,R04,2026-03-18T16:19:03,2026-03-20,web_visit: Pinecrest Distribution,completed,acted,true
+T000273,A000273,A0461,R07,2026-03-19T09:44:00,2026-03-21,job_advert: Otterburn Market,cancelled,expired,true
+T000274,A000274,A0537,R06,2026-03-21T07:18:41,2026-03-23,web_visit: Pinecrest Installations,cancelled,expired,true
+T000275,A000275,A0095,R07,2026-03-21T14:21:05,2026-03-23,partner_post: Harbor Engineering Services,cancelled,expired,true
+T000276,A000276,A0163,R04,2026-03-21T15:08:00,2026-03-23,new_hire: Quillgate Yard Logistics,completed,acted,true
+T000277,A000277,A0322,R09,2026-03-22T07:04:00,2026-03-24,job_advert: Drummond Haulage,completed,acted,true
+T000278,A000278,A0247,R10,2026-03-22T13:01:51,2026-03-24,web_visit: Juniper Bridge Field Services,cancelled,dismissed,true
+T000279,A000279,A0082,R04,2026-03-22T15:04:35,2026-03-24,web_visit: Maplecross Line Transport,cancelled,expired,true
+T000280,A000280,A0430,R11,2026-03-22T16:48:18,2026-03-24,web_visit: Bellwether Transport,cancelled,expired,true
+T000281,A000281,A0485,R08,2026-03-22T17:38:10,2026-03-24,web_visit: Quillgate Gate Engineering Services,cancelled,dismissed,true
+T000282,A000282,A0157,R11,2026-03-23T16:04:53,2026-03-25,web_visit: Garnet Transport,completed,acted,true
+T000283,A000283,A0441,R07,2026-03-23T18:29:28,2026-03-25,job_advert: Pendle Cross Installations,cancelled,expired,true
+T000284,A000284,A0073,R04,2026-03-24T08:04:11,2026-03-26,new_hire: Millbrook Cargo,cancelled,expired,true
+T000285,A000285,A0363,R08,2026-03-24T08:14:25,2026-03-26,web_visit: Eastvale Reach Cargo,completed,acted,true
+T000286,A000286,A0236,R10,2026-03-24T11:38:06,2026-03-26,web_visit: Maplecross Technical Services,cancelled,expired,true
+T000287,A000287,A0594,R11,2026-03-24T17:10:04,2026-03-26,new_hire: Glenmoor Home Care,completed,acted,true
+T000288,A000288,A0175,R11,2026-03-24T18:21:55,2026-03-26,new_hire: Yarrow Logistics,cancelled,expired,true
+T000289,A000289,A0342,R07,2026-03-24T19:11:14,2026-03-26,new_hire: Willowmere Yard Installations,cancelled,dismissed,true
+T000290,A000290,A0534,R09,2026-03-25T16:09:13,2026-03-27,web_visit: Larchmoor Yard Home & Garden,completed,acted,true
+T000291,A000291,A0414,R06,2026-03-25T18:46:05,2026-03-27,new_hire: Oakhurst Engineering Services,cancelled,dismissed,true
+T000292,A000292,A0426,R09,2026-03-26T15:02:15,2026-03-28,web_visit: Everley Point Courier,cancelled,expired,true
+T000293,A000293,A0415,R04,2026-03-26T16:29:27,2026-03-28,web_visit: Rowanbank Freight,cancelled,expired,true
+T000294,A000294,A0041,R09,2026-03-27T10:21:27,2026-03-29,web_visit: Yarrow Haulage,cancelled,expired,true
+T000295,A000295,A0481,R07,2026-03-27T18:44:39,2026-03-29,new_hire: Ridgeway Medical Transport,completed,acted,true
+T000296,A000296,A0555,R07,2026-03-28T15:02:43,2026-03-30,web_visit: Gresham Point Retail,cancelled,expired,true
+T000297,A000297,A0536,R10,2026-03-28T19:03:46,2026-03-30,web_visit: Inglenook Technical Services,cancelled,dismissed,true
+T000298,A000298,A0246,R07,2026-03-29T13:47:38,2026-03-31,partner_post: Yarrow Technical Services,cancelled,expired,true
+T000299,A000299,A0494,R09,2026-03-29T18:08:12,2026-03-31,web_visit: Harbor Stores,cancelled,expired,true
+T000300,A000300,A0596,R10,2026-03-30T06:24:38,2026-04-01,job_advert: Quillgate Gate Medical Transport,completed,acted,true
+T000301,A000301,A0016,R07,2026-03-30T09:56:53,2026-04-01,company_news: Yarrow Clinics,cancelled,expired,true
+T000302,A000302,A0394,R04,2026-03-30T10:59:32,2026-04-01,new_hire: Brackenridge Ridge Freight,completed,acted,true
+T000303,A000303,A0088,R04,2026-03-31T06:04:13,2026-04-02,new_hire: Larchmoor Point Haulage,completed,acted,true
+T000304,A000304,A0548,R10,2026-03-31T07:34:36,2026-04-02,new_hire: Eskdale Clinics,cancelled,dismissed,true
+T000305,A000305,A0399,R04,2026-03-31T11:46:20,2026-04-02,web_visit: Marlow Cargo,cancelled,expired,true
+T000306,A000306,A0065,R08,2026-04-02T08:17:24,2026-04-04,web_visit: Rowanbank Transport,cancelled,expired,true
+T000307,A000307,A0212,R08,2026-04-02T11:37:25,2026-04-04,partner_post: Halcyon Reach Field Services,cancelled,dismissed,true
+T000308,A000308,A0259,R07,2026-04-02T18:25:06,2026-04-04,web_visit: Halcyon Point Installations,cancelled,dismissed,true
+T000309,A000309,A0433,R10,2026-04-03T06:06:21,2026-04-05,web_visit: Merrow Technical Services,cancelled,dismissed,true
+T000310,A000310,A0529,R08,2026-04-03T08:18:15,2026-04-05,new_hire: Marlow Point Freight,cancelled,expired,true
+T000311,A000311,A0254,R04,2026-04-03T08:25:24,2026-04-05,web_visit: Everley Gate Courier,cancelled,dismissed,true
+T000312,A000312,A0462,R06,2026-04-04T08:10:43,2026-04-06,web_visit: Blackthorn Bay Field Services,completed,acted,true
+T000313,A000313,A0208,R08,2026-04-04T15:13:38,2026-04-06,web_visit: Bellwether Haulage,completed,acted,true
+T000314,A000314,A0521,R11,2026-04-04T17:33:33,2026-04-06,web_visit: Birchfield Clinics,cancelled,expired,true
+T000315,A000315,A0042,R10,2026-04-04T18:00:43,2026-04-06,web_visit: Marlow Medical Transport,cancelled,expired,true
+T000316,A000316,A0413,R11,2026-04-04T18:56:14,2026-04-06,web_visit: Oakhurst Yard Care Group,cancelled,dismissed,true
+T000317,A000317,A0442,R11,2026-04-05T09:46:56,2026-04-07,job_advert: Hollin Yard Transport,cancelled,expired,true
+T000318,A000318,A0456,R11,2026-04-05T17:33:20,2026-04-07,web_visit: Kestrel Bridge Medical Transport,cancelled,expired,true
+T000319,A000319,A0205,R08,2026-04-05T19:12:57,2026-04-07,web_visit: Oakhurst Cargo,cancelled,expired,true
+T000320,A000320,A0526,R07,2026-04-06T07:09:51,2026-04-08,web_visit: Eskdale Cross Engineering Services,completed,acted,true
+T000321,A000321,A0156,R11,2026-04-06T12:23:27,2026-04-08,web_visit: Ashgrove Home Care,completed,acted,true
+T000322,A000322,A0269,R11,2026-04-06T13:29:32,2026-04-08,web_visit: Pendle Logistics,cancelled,expired,true
+T000323,A000323,A0106,R11,2026-04-07T15:04:26,2026-04-09,new_hire: Harbor Ridge Courier,cancelled,expired,true
+T000324,A000324,A0031,R06,2026-04-07T18:26:56,2026-04-09,new_hire: Cairnholt Line Engineering Services,cancelled,expired,true
+T000325,A000325,A0189,R11,2026-04-08T12:55:10,2026-04-10,web_visit: Eastvale Line Transport,cancelled,expired,true
+T000326,A000326,A0582,R04,2026-04-09T10:16:27,2026-04-11,web_visit: Cobalt Ridge Distribution,completed,acted,true
+T000327,A000327,A0157,R11,2026-04-10T11:33:04,2026-04-12,job_advert: Garnet Transport,cancelled,expired,true
+T000328,A000328,A0191,R11,2026-04-10T15:00:37,2026-04-12,web_visit: Ambergate Ridge Transport,completed,acted,true
+T000329,A000329,A0313,R06,2026-04-10T15:42:46,2026-04-12,partner_post: Raventhorpe Technical Services,completed,acted,true
+T000330,A000330,A0550,R10,2026-04-10T16:28:18,2026-04-12,new_hire: Silverlake Yard Technical Services,completed,acted,true
+T000331,A000331,A0089,R04,2026-04-10T18:09:08,2026-04-12,web_visit: Brightwell Courier,cancelled,expired,true
+T000332,A000332,A0464,R11,2026-04-11T06:58:54,2026-04-13,web_visit: Juniper Works Home Care,cancelled,dismissed,true
+T000333,A000333,A0041,R09,2026-04-11T13:34:29,2026-04-13,web_visit: Yarrow Haulage,cancelled,expired,true
+T000334,A000334,A0249,R05,2026-04-11T15:02:35,2026-04-13,partner_post: Copperfield Cargo,cancelled,dismissed,true
+T000335,A000335,A0209,R07,2026-04-12T11:31:45,2026-04-14,new_hire: Willowmere Gate Grocers,cancelled,dismissed,true
+T000336,A000336,A0398,R11,2026-04-12T13:21:09,2026-04-14,new_hire: Raventhorpe Cross Grocers,cancelled,dismissed,true
+T000337,A000337,A0272,R11,2026-04-12T14:34:59,2026-04-14,web_visit: Ironbridge Bridge Stores,cancelled,expired,true
+T000338,A000338,A0551,R09,2026-04-12T18:51:58,2026-04-14,job_advert: Ashgrove Quay Stores,cancelled,dismissed,true
+T000339,A000339,A0401,R11,2026-04-12T19:12:27,2026-04-14,job_advert: Heronsgate Home & Garden,completed,acted,true
+T000340,A000340,A0440,R08,2026-04-13T09:57:45,2026-04-15,web_visit: Saltmarsh Cross Cargo,cancelled,expired,true
+T000341,A000341,A0201,R09,2026-04-13T11:00:57,2026-04-15,web_visit: Kingsmead Courier,cancelled,dismissed,true
+T000342,A000342,A0546,R07,2026-04-13T11:09:46,2026-04-15,new_hire: Juniper Quay Technical Services,cancelled,expired,true
+T000343,A000343,A0070,R04,2026-04-13T16:58:05,2026-04-15,new_hire: Brightwell Distribution,cancelled,dismissed,true
+T000344,A000344,A0036,R11,2026-04-13T18:13:29,2026-04-15,web_visit: Oakhurst Works Stores,completed,acted,true
+T000345,A000345,A0248,R10,2026-04-14T06:47:28,2026-04-16,web_visit: Northfold Line Home Care,cancelled,dismissed,true
+T000346,A000346,A0568,R09,2026-04-14T09:14:09,2026-04-16,job_advert: Pendle Distribution,cancelled,expired,true
+T000347,A000347,A0261,R08,2026-04-14T11:23:48,2026-04-16,web_visit: Clearwell Distribution,cancelled,expired,true
+T000348,A000348,A0264,R11,2026-04-14T13:06:28,2026-04-16,job_advert: Linden Home & Garden,cancelled,expired,true
+T000349,A000349,A0115,R10,2026-04-14T15:48:10,2026-04-16,web_visit: Fallowmere Health Services,completed,acted,true
+T000350,A000350,A0012,R11,2026-04-14T17:07:20,2026-04-16,web_visit: Valewood Courier,cancelled,expired,true
+T000351,A000351,A0361,R10,2026-04-15T08:39:24,2026-04-17,web_visit: Kingsmead Maintenance,cancelled,dismissed,true
+T000352,A000352,A0449,R06,2026-04-15T09:07:48,2026-04-17,web_visit: Clearwell Installations,completed,acted,true
+T000353,A000353,A0498,R10,2026-04-15T09:29:35,2026-04-17,web_visit: Rowanbank Field Services,cancelled,expired,true
+T000354,A000354,A0357,R11,2026-04-15T18:54:57,2026-04-17,new_hire: Thornbury Quay Cargo,cancelled,expired,true
+T000355,A000355,A0122,R10,2026-04-16T07:54:23,2026-04-18,web_visit: Harbor Point Installations,cancelled,expired,true
+T000356,A000356,A0396,R10,2026-04-16T08:14:10,2026-04-18,job_advert: Cairnholt Technical Services,cancelled,expired,true
+T000357,A000357,A0334,R11,2026-04-16T13:20:25,2026-04-18,web_visit: Stonebrook Line Health Services,completed,acted,true
+T000358,A000358,A0118,R08,2026-04-16T13:32:42,2026-04-18,new_hire: Gresham Field Services,cancelled,expired,true
+T000359,A000359,A0144,R04,2026-04-16T17:34:26,2026-04-18,new_hire: Millbrook Reach Logistics,completed,acted,true
+T000360,A000360,A0065,R08,2026-04-17T07:36:12,2026-04-19,company_news: Rowanbank Transport,cancelled,expired,true
+T000361,A000361,A0311,R10,2026-04-17T08:01:56,2026-04-19,web_visit: Blackthorn Ridge Installations,cancelled,expired,true
+T000362,A000362,A0176,R10,2026-04-17T08:03:26,2026-04-19,web_visit: Quillgate Care Group,completed,acted,true
+T000363,A000363,A0486,R06,2026-04-17T10:37:34,2026-04-19,web_visit: Drummond Ridge Maintenance,completed,acted,true
+T000364,A000364,A0166,R06,2026-04-18T09:01:26,2026-04-20,partner_post: Gresham Technical Services,cancelled,dismissed,true
+T000365,A000365,A0565,R07,2026-04-18T19:38:24,2026-04-20,web_visit: Umber Health Services,cancelled,dismissed,true
+T000366,A000366,A0509,R09,2026-04-19T07:54:14,2026-04-21,web_visit: Glenmoor Bay Logistics,completed,acted,true
+T000367,A000367,A0443,R10,2026-04-19T12:26:14,2026-04-21,new_hire: Ambergate Care Group,cancelled,expired,true
+T000368,A000368,A0295,R11,2026-04-19T14:36:35,2026-04-21,job_advert: Harbor Cargo,cancelled,expired,true
+T000369,A000369,A0327,R10,2026-04-19T18:59:25,2026-04-21,web_visit: Orchard Maintenance,completed,acted,true
+T000370,A000370,A0535,R10,2026-04-19T19:43:16,2026-04-21,web_visit: Quillgate Works Home Care,completed,acted,true
+T000371,A000371,A0563,R08,2026-04-20T10:02:42,2026-04-22,web_visit: Halcyon Yard Distribution,cancelled,expired,true
+T000372,A000372,A0206,R11,2026-04-20T11:30:19,2026-04-22,new_hire: Foxhollow Reach Home Care,cancelled,dismissed,true
+T000373,A000373,A0342,R07,2026-04-20T13:27:39,2026-04-22,web_visit: Willowmere Yard Installations,cancelled,expired,true
+T000374,A000374,A0325,R07,2026-04-20T19:44:57,2026-04-22,new_hire: Hollin Installations,cancelled,dismissed,true
+T000375,A000375,A0462,R06,2026-04-21T14:17:22,2026-04-23,web_visit: Blackthorn Bay Field Services,completed,acted,true
+T000376,A000376,A0382,R07,2026-04-21T19:15:51,2026-04-23,web_visit: Raventhorpe Clinics,cancelled,expired,true
+T000377,A000377,A0434,R08,2026-04-22T07:10:51,2026-04-24,partner_post: Kingsmead Installations,cancelled,expired,true
+T000378,A000378,A0355,R04,2026-04-23T07:28:39,2026-04-25,new_hire: Windrush Vale Logistics,completed,acted,true
+T000379,A000379,A0126,R07,2026-04-23T13:23:03,2026-04-25,job_advert: Fernhill Cross Home Care,cancelled,dismissed,true
+T000380,A000380,A0594,R11,2026-04-24T13:01:02,2026-04-26,company_news: Glenmoor Home Care,cancelled,expired,true
+T000381,A000381,A0035,R11,2026-04-24T14:16:26,2026-04-26,web_visit: Juniper Clinics,cancelled,dismissed,true
+T000382,A000382,A0042,R10,2026-04-24T14:35:55,2026-04-26,web_visit: Marlow Medical Transport,completed,acted,true
+T000383,A000383,A0379,R05,2026-04-25T12:35:00,2026-04-27,web_visit: Willowmere Works Courier,cancelled,dismissed,true
+T000384,A000384,A0084,R07,2026-04-25T15:54:14,2026-04-27,web_visit: Summerfield Quay Health Services,completed,acted,true
+T000385,A000385,A0367,R06,2026-04-25T17:29:06,2026-04-27,web_visit: Willowmere Yard Technical Services,completed,acted,true
+T000386,A000386,A0018,R11,2026-04-26T14:31:16,2026-04-28,web_visit: Thornbury Gate Home Care,completed,acted,true
+T000387,A000387,A0451,R06,2026-04-26T15:38:34,2026-04-28,job_advert: Brackenridge Point Technical Services,cancelled,expired,true
+T000388,A000388,A0579,R04,2026-04-26T17:17:43,2026-04-28,web_visit: Brightwell Transport,cancelled,dismissed,true
+T000389,A000389,A0101,R08,2026-04-26T19:54:23,2026-04-28,web_visit: Marlow Gate Technical Services,cancelled,dismissed,true
+T000390,A000390,A0522,R06,2026-04-27T07:21:17,2026-04-29,web_visit: Whitlock Installations,cancelled,expired,true
+T000391,A000391,A0316,R07,2026-04-27T13:19:51,2026-04-29,web_visit: Fallowmere Line Home & Garden,cancelled,dismissed,true
+T000392,A000392,A0191,R11,2026-04-28T06:07:52,2026-04-30,web_visit: Ambergate Ridge Transport,cancelled,dismissed,true
+T000393,A000393,A0100,R10,2026-04-28T06:18:54,2026-04-30,web_visit: Windrush Ridge Engineering Services,cancelled,expired,true
+T000394,A000394,A0275,R10,2026-04-28T08:35:13,2026-04-30,new_hire: Northfold Works Installations,cancelled,expired,true
+T000395,A000395,A0600,R05,2026-04-28T13:25:23,2026-04-30,web_visit: Eastvale Bridge Maintenance,cancelled,expired,true
+T000396,A000396,A0521,R11,2026-04-28T15:00:58,2026-04-30,web_visit: Birchfield Clinics,cancelled,expired,true
+T000397,A000397,A0020,R10,2026-04-28T15:23:31,2026-04-30,web_visit: Harbor Installations,cancelled,dismissed,true
+T000398,A000398,A0025,R05,2026-04-28T17:37:30,2026-04-30,new_hire: Copperfield Grocers,completed,acted,true
+T000399,A000399,A0107,R11,2026-04-28T19:39:48,2026-04-30,job_advert: Garnet Medical Transport,completed,acted,true
+T000400,A000400,A0440,R08,2026-04-28T19:46:17,2026-04-30,job_advert: Saltmarsh Cross Cargo,completed,acted,true
+T000401,A000401,A0552,R07,2026-04-29T11:56:39,2026-05-01,partner_post: Pinecrest Health Services,cancelled,expired,true
+T000402,A000402,A0117,R05,2026-04-30T07:50:13,2026-05-02,new_hire: Tallow Reach Technical Services,cancelled,expired,true
+T000403,A000403,A0082,R05,2026-04-30T10:18:42,2026-05-02,job_advert: Maplecross Line Transport,cancelled,expired,true
+T000404,A000404,A0428,R07,2026-04-30T15:16:53,2026-05-02,web_visit: Silverlake Bridge Medical Transport,cancelled,expired,true
+T000405,A000405,A0220,R06,2026-04-30T17:37:22,2026-05-02,job_advert: Kelderby Bay Installations,cancelled,dismissed,true
+T000406,A000406,A0291,R06,2026-05-01T10:51:38,2026-05-03,new_hire: Glenmoor Vale Field Services,cancelled,expired,true
+T000407,A000407,A0553,R10,2026-05-01T14:02:06,2026-05-03,new_hire: Summerfield Clinics,cancelled,expired,true
+T000408,A000408,A0404,R08,2026-05-01T16:04:26,2026-05-03,new_hire: Redwater Logistics,completed,acted,true
+T000409,A000409,A0524,R04,2026-05-01T17:01:27,2026-05-03,new_hire: Tidewell Transport,completed,acted,true
+T000410,A000410,A0085,R06,2026-05-01T18:38:44,2026-05-03,web_visit: Windrush Reach Maintenance,cancelled,expired,true
+T000411,A000411,A0405,R07,2026-05-02T06:07:04,2026-05-04,web_visit: Thornbury Cross Medical Transport,cancelled,expired,true
+T000412,A000412,A0254,R04,2026-05-02T09:50:01,2026-05-04,new_hire: Everley Gate Courier,cancelled,expired,true
+T000413,A000413,A0551,R09,2026-05-02T11:44:18,2026-05-04,company_news: Ashgrove Quay Stores,cancelled,dismissed,true
+T000414,A000414,A0534,R09,2026-05-02T17:45:05,2026-05-04,partner_post: Larchmoor Yard Home & Garden,cancelled,dismissed,true
+T000415,A000415,A0460,R11,2026-05-03T07:09:04,2026-05-05,new_hire: Windrush Retail,completed,acted,true
+T000416,A000416,A0226,R08,2026-05-03T07:33:01,2026-05-05,company_news: Yarrow Quay Cargo,completed,acted,true
+T000417,A000417,A0012,R11,2026-05-03T14:34:56,2026-05-05,web_visit: Valewood Courier,cancelled,expired,true
+T000418,A000418,A0338,R07,2026-05-03T19:26:00,2026-05-05,new_hire: Summerfield Yard Engineering Services,cancelled,expired,true
+T000419,A000419,A0298,R05,2026-05-04T07:17:17,2026-05-06,new_hire: Millbrook Courier,completed,acted,true
+T000420,A000420,A0067,R10,2026-05-04T09:26:24,2026-05-06,new_hire: Lockwood Field Services,completed,acted,true
+T000421,A000421,A0557,R04,2026-05-04T13:07:51,2026-05-06,web_visit: Orchard Freight,completed,acted,true
+T000422,A000422,A0348,R05,2026-05-05T13:24:45,2026-05-07,web_visit: Rowanbank Line Maintenance,completed,acted,true
+T000423,A000423,A0005,R09,2026-05-05T18:15:14,2026-05-07,new_hire: Rowanbank Point Home & Garden,completed,acted,true
+T000424,A000424,A0554,R07,2026-05-06T12:56:56,2026-05-08,web_visit: Dunmore Point Installations,completed,acted,true
+T000425,A000425,A0401,R11,2026-05-06T16:02:23,2026-05-08,job_advert: Heronsgate Home & Garden,cancelled,dismissed,true
+T000426,A000426,A0413,R11,2026-05-07T06:36:48,2026-05-09,web_visit: Oakhurst Yard Care Group,cancelled,dismissed,true
+T000427,A000427,A0209,R07,2026-05-07T08:20:40,2026-05-09,web_visit: Willowmere Gate Grocers,cancelled,dismissed,true
+T000428,A000428,A0156,R11,2026-05-07T08:39:19,2026-05-09,web_visit: Ashgrove Home Care,completed,acted,true
+T000429,A000429,A0591,R06,2026-05-07T11:05:27,2026-05-09,web_visit: Bellwether Line Installations,completed,acted,true
+T000430,A000430,A0147,R07,2026-05-07T13:07:44,2026-05-09,web_visit: Lockwood Yard Stores,cancelled,dismissed,true
+T000431,A000431,A0055,R05,2026-05-07T14:20:57,2026-05-09,web_visit: Juniper Installations,cancelled,dismissed,true
+T000432,A000432,A0434,R08,2026-05-08T10:35:58,2026-05-10,web_visit: Kingsmead Installations,completed,acted,true
+T000433,A000433,A0263,R10,2026-05-08T14:13:36,2026-05-10,new_hire: Otterburn Field Services,completed,acted,true
+T000434,A000434,A0565,R07,2026-05-08T19:07:44,2026-05-10,web_visit: Umber Health Services,completed,acted,true
+T000435,A000435,A0376,R05,2026-05-09T08:53:04,2026-05-11,web_visit: Raventhorpe Stores,cancelled,expired,true
+T000436,A000436,A0071,R09,2026-05-09T09:17:57,2026-05-11,web_visit: Hollin Stores,cancelled,expired,true
+T000437,A000437,A0192,R10,2026-05-09T09:44:32,2026-05-11,web_visit: Whitlock Line Technical Services,cancelled,dismissed,true
+T000438,A000438,A0090,R10,2026-05-09T16:13:59,2026-05-11,web_visit: Tidewell Reach Care Group,cancelled,dismissed,true
+T000439,A000439,A0462,R06,2026-05-10T08:18:36,2026-05-12,partner_post: Blackthorn Bay Field Services,completed,acted,true
+T000440,A000440,A0129,R06,2026-05-10T13:15:59,2026-05-12,web_visit: Hollin Quay Technical Services,cancelled,expired,true
+T000441,A000441,A0449,R06,2026-05-10T13:35:19,2026-05-12,web_visit: Clearwell Installations,cancelled,expired,true
+T000442,A000442,A0537,R06,2026-05-11T08:00:00,2026-05-13,web_visit: Pinecrest Installations,completed,acted,true
+T000443,A000443,A0412,R07,2026-05-11T08:04:36,2026-05-13,job_advert: Ridgeway Home Care,completed,acted,true
+T000444,A000444,A0585,R05,2026-05-12T11:23:42,2026-05-14,new_hire: Alder Bridge Haulage,cancelled,dismissed,true
+T000445,A000445,A0302,R07,2026-05-12T15:51:33,2026-05-14,web_visit: Raventhorpe Grocers,cancelled,dismissed,true
+T000446,A000446,A0568,R09,2026-05-12T18:30:41,2026-05-14,company_news: Pendle Distribution,cancelled,expired,true
+T000447,A000447,A0125,R10,2026-05-13T06:26:47,2026-05-15,web_visit: Fallowmere Clinics,cancelled,expired,true
+T000448,A000448,A0485,R08,2026-05-13T07:45:11,2026-05-15,new_hire: Quillgate Gate Engineering Services,cancelled,expired,true
+T000449,A000449,A0517,R05,2026-05-13T08:14:31,2026-05-15,web_visit: Hazelwick Bridge Freight,cancelled,expired,true
+T000450,A000450,A0206,R11,2026-05-13T12:08:03,2026-05-15,web_visit: Foxhollow Reach Home Care,completed,acted,true
+T000451,A000451,A0153,R04,2026-05-13T14:16:00,2026-05-15,web_visit: Northfold Cross Courier,cancelled,expired,true
+T000452,A000452,A0563,R08,2026-05-13T14:54:59,2026-05-15,web_visit: Halcyon Yard Distribution,cancelled,expired,true
+T000453,A000453,A0433,R10,2026-05-13T15:36:06,2026-05-15,web_visit: Merrow Technical Services,cancelled,expired,true
+T000454,A000454,A0415,R04,2026-05-13T15:50:10,2026-05-15,web_visit: Rowanbank Freight,completed,acted,true
+T000455,A000455,A0417,R07,2026-05-14T06:50:36,2026-05-16,web_visit: Windrush Quay Installations,cancelled,expired,true
+T000456,A000456,A0327,R10,2026-05-14T10:25:07,2026-05-16,web_visit: Orchard Maintenance,completed,acted,true
+T000457,A000457,A0287,R05,2026-05-14T10:52:46,2026-05-16,web_visit: Kelderby Bridge Engineering Services,cancelled,dismissed,true
+T000458,A000458,A0569,R04,2026-05-15T06:57:37,2026-05-17,new_hire: Pendle Courier,cancelled,expired,true
+T000459,A000459,A0115,R10,2026-05-15T15:30:02,2026-05-17,web_visit: Fallowmere Health Services,cancelled,dismissed,true
+T000460,A000460,A0217,R10,2026-05-16T09:16:46,2026-05-18,web_visit: Garnet Point Engineering Services,cancelled,expired,true
+T000461,A000461,A0212,R08,2026-05-16T11:30:00,2026-05-18,web_visit: Halcyon Reach Field Services,cancelled,expired,true
+T000462,A000462,A0248,R10,2026-05-16T12:42:28,2026-05-18,web_visit: Northfold Line Home Care,completed,acted,true
+T000463,A000463,A0020,R10,2026-05-17T07:44:32,2026-05-19,job_advert: Harbor Installations,completed,acted,true
+T000464,A000464,A0232,R11,2026-05-17T14:17:00,2026-05-19,web_visit: Pinecrest Medical Transport,completed,acted,true
+T000465,A000465,A0515,R06,2026-05-17T15:28:54,2026-05-19,web_visit: Kelderby Quay Maintenance,completed,acted,true
+T000466,A000466,A0213,R08,2026-05-18T06:41:20,2026-05-20,web_visit: Eastvale Field Services,cancelled,expired,true
+T000467,A000467,A0182,R04,2026-05-18T08:42:45,2026-05-20,web_visit: Valewood Freight,cancelled,expired,true
+T000468,A000468,A0148,R04,2026-05-18T12:12:18,2026-05-20,partner_post: Millbrook Transport,cancelled,dismissed,true
+T000469,A000469,A0384,R10,2026-05-19T08:59:49,2026-05-21,web_visit: Inglenook Ridge Field Services,cancelled,dismissed,true
+T000470,A000470,A0303,R06,2026-05-19T14:45:30,2026-05-21,web_visit: Windrush Gate Technical Services,completed,acted,true
+T000471,A000471,A0093,R04,2026-05-19T17:20:12,2026-05-21,web_visit: Orchard Logistics,completed,acted,true
+T000472,A000472,A0193,R10,2026-05-20T06:38:49,2026-05-22,web_visit: Northfold Works Field Services,cancelled,dismissed,true
+T000473,A000473,A0557,R04,2026-05-20T10:00:14,2026-05-22,web_visit: Orchard Freight,cancelled,expired,true
+T000474,A000474,A0546,R07,2026-05-20T11:17:16,2026-05-22,web_visit: Juniper Quay Technical Services,cancelled,dismissed,true
+T000475,A000475,A0393,R07,2026-05-20T17:22:30,2026-05-22,web_visit: Brightwell Home Care,cancelled,expired,true
+T000476,A000476,A0163,R05,2026-05-20T18:27:14,2026-05-22,job_advert: Quillgate Yard Logistics,cancelled,expired,true
+T000477,A000477,A0004,R06,2026-05-21T11:48:22,2026-05-23,web_visit: Elmstead Field Services,cancelled,expired,true
+T000478,A000478,A0236,R10,2026-05-21T12:04:29,2026-05-23,web_visit: Maplecross Technical Services,cancelled,expired,true
+T000479,A000479,A0019,R06,2026-05-22T10:45:42,2026-05-24,web_visit: Stonebrook Works Installations,cancelled,expired,true
+T000480,A000480,A0002,R07,2026-05-22T15:06:37,2026-05-24,web_visit: Kingsmead Cross Field Services,cancelled,expired,true
+T000481,A000481,A0005,R09,2026-05-22T15:30:46,2026-05-24,web_visit: Rowanbank Point Home & Garden,cancelled,expired,true
+T000482,A000482,A0041,R09,2026-05-22T16:15:20,2026-05-24,web_visit: Yarrow Haulage,completed,acted,true
+T000483,A000483,A0201,R09,2026-05-23T07:39:18,2026-05-25,new_hire: Kingsmead Courier,cancelled,dismissed,true
+T000484,A000484,A0542,R04,2026-05-23T08:25:26,2026-05-25,web_visit: Pinecrest Distribution,completed,acted,true
+T000485,A000485,A0408,R06,2026-05-23T09:52:22,2026-05-25,web_visit: Silverlake Works Maintenance,completed,acted,true
+T000486,A000486,A0118,R08,2026-05-23T12:57:48,2026-05-25,web_visit: Gresham Field Services,completed,acted,true
+T000487,A000487,A0338,R07,2026-05-23T14:42:20,2026-05-25,partner_post: Summerfield Yard Engineering Services,cancelled,expired,true
+T000488,A000488,A0084,R07,2026-05-23T17:09:27,2026-05-25,job_advert: Summerfield Quay Health Services,cancelled,expired,true
+T000489,A000489,A0075,R11,2026-05-24T11:43:13,2026-05-26,web_visit: Valewood Reach Stores,cancelled,expired,true
+T000490,A000490,A0038,R04,2026-05-24T11:53:28,2026-05-26,new_hire: Larchmoor Freight,cancelled,expired,true
+T000491,A000491,A0077,R09,2026-05-24T14:22:33,2026-05-26,job_advert: Halcyon Grocers,cancelled,dismissed,true
+T000492,A000492,A0176,R10,2026-05-24T16:36:28,2026-05-26,web_visit: Quillgate Care Group,cancelled,expired,true
+T000493,A000493,A0434,R08,2026-05-24T17:30:31,2026-05-26,web_visit: Kingsmead Installations,completed,acted,true
+T000494,A000494,A0537,R06,2026-05-25T11:56:51,2026-05-27,job_advert: Pinecrest Installations,cancelled,expired,true
+T000495,A000495,A0098,R10,2026-05-25T11:59:29,2026-05-27,web_visit: Ironbridge Point Installations,completed,acted,true
+T000496,A000496,A0220,R06,2026-05-25T14:26:52,2026-05-27,partner_post: Kelderby Bay Installations,completed,acted,true
+T000497,A000497,A0129,R06,2026-05-26T06:15:15,2026-05-28,web_visit: Hollin Quay Technical Services,cancelled,dismissed,true
+T000498,A000498,A0156,R11,2026-05-26T07:53:38,2026-05-28,web_visit: Ashgrove Home Care,completed,acted,true
+T000499,A000499,A0519,R06,2026-05-26T13:31:11,2026-05-28,web_visit: Quillgate Bridge Engineering Services,cancelled,expired,true
+T000500,A000500,A0107,R11,2026-05-26T15:23:08,2026-05-28,web_visit: Garnet Medical Transport,cancelled,dismissed,true
+T000501,A000501,A0498,R10,2026-05-26T15:46:10,2026-05-28,web_visit: Rowanbank Field Services,cancelled,dismissed,true
+T000502,A000502,A0468,R10,2026-05-26T17:07:10,2026-05-28,web_visit: Larchmoor Care Group,cancelled,expired,true
+T000503,A000503,A0493,R10,2026-05-26T18:08:21,2026-05-28,web_visit: Quillgate Maintenance,cancelled,dismissed,true
+T000504,A000504,A0239,R05,2026-05-27T07:11:59,2026-05-29,web_visit: Halcyon Retail,cancelled,expired,true
+T000505,A000505,A0117,R05,2026-05-27T10:34:05,2026-05-29,web_visit: Tallow Reach Technical Services,completed,acted,true
+T000506,A000506,A0270,R06,2026-05-27T15:48:32,2026-05-29,web_visit: Alder Technical Services,completed,acted,true
+T000507,A000507,A0440,R08,2026-05-27T16:19:24,2026-05-29,web_visit: Saltmarsh Cross Cargo,cancelled,dismissed,true
+T000508,A000508,A0277,R07,2026-05-27T17:49:53,2026-05-29,web_visit: Brightwell Quay Engineering Services,cancelled,dismissed,true
+T000509,A000509,A0263,R10,2026-05-27T18:49:18,2026-05-29,company_news: Otterburn Field Services,completed,acted,true
+T000510,A000510,A0517,R05,2026-05-28T12:01:06,2026-05-30,web_visit: Hazelwick Bridge Freight,cancelled,expired,true
+T000511,A000511,A0541,R05,2026-05-28T13:11:21,2026-05-30,web_visit: Brightwell Market,cancelled,expired,true
+T000512,A000512,A0109,R06,2026-05-28T14:04:20,2026-05-30,job_advert: Stonebrook Field Services,cancelled,expired,true
+T000513,A000513,A0226,R08,2026-05-28T14:14:43,2026-05-30,web_visit: Yarrow Quay Cargo,completed,acted,true
+T000514,A000514,A0151,R04,2026-05-28T14:46:53,2026-05-30,partner_post: Zephyr Distribution,cancelled,dismissed,true
+T000515,A000515,A0409,R07,2026-05-28T15:03:22,2026-05-30,web_visit: Silverlake Vale Maintenance,cancelled,expired,true
+T000516,A000516,A0491,R06,2026-05-28T15:37:00,2026-05-30,new_hire: Ambergate Cross Technical Services,cancelled,expired,true
+T000517,A000517,A0186,R05,2026-05-29T07:02:27,2026-05-31,web_visit: Tidewell Ridge Market,cancelled,expired,true
+T000518,A000518,A0149,R05,2026-05-29T08:35:45,2026-05-31,new_hire: Hazelwick Stores,cancelled,expired,true
+T000519,A000519,A0454,R06,2026-05-29T11:26:14,2026-05-31,new_hire: Tallow Reach Installations,completed,acted,true
+T000520,A000520,A0246,R07,2026-05-29T12:26:49,2026-05-31,web_visit: Yarrow Technical Services,cancelled,expired,true
+T000521,A000521,A0034,R10,2026-05-29T19:56:11,2026-05-31,web_visit: Cairnholt Health Services,completed,acted,true
+T000522,A000522,A0309,R06,2026-05-30T06:02:58,2026-06-01,web_visit: Brightwell Reach Maintenance,completed,acted,true
+T000523,A000523,A0594,R11,2026-05-30T06:56:17,2026-06-01,job_advert: Glenmoor Home Care,cancelled,expired,true
+T000524,A000524,A0571,R07,2026-05-30T08:49:36,2026-06-01,web_visit: Marlow Maintenance,cancelled,expired,true
+T000525,A000525,A0503,R06,2026-05-30T09:19:53,2026-06-01,new_hire: Kestrel Technical Services,cancelled,expired,true
+T000526,A000526,A0335,R04,2026-05-30T10:11:16,2026-06-01,web_visit: Maplecross Distribution,cancelled,expired,true
+T000527,A000527,A0376,R05,2026-05-30T11:59:09,2026-06-01,job_advert: Raventhorpe Stores,cancelled,expired,true
+T000528,A000528,A0462,R06,2026-05-31T06:38:58,2026-06-02,company_news: Blackthorn Bay Field Services,completed,acted,true
+T000529,A000529,A0597,R08,2026-05-31T09:21:55,2026-06-02,new_hire: Pendle Bridge Logistics,cancelled,dismissed,true
+T000530,A000530,A0061,R09,2026-06-01T07:32:25,2026-06-03,web_visit: Zephyr Courier,cancelled,dismissed,true
+T000531,A000531,A0343,R05,2026-06-01T14:23:48,2026-06-03,web_visit: Kestrel Ridge Market,completed,acted,true
+T000532,A000532,A0197,R10,2026-06-01T19:56:39,2026-06-03,web_visit: Stonebrook Care Group,cancelled,expired,true
+T000533,A000533,A0020,R10,2026-06-02T09:17:48,2026-06-04,job_advert: Harbor Installations,cancelled,expired,true
+T000534,A000534,A0288,R10,2026-06-02T13:38:32,2026-06-04,web_visit: Oakhurst Point Field Services,cancelled,expired,true
+T000535,A000535,A0435,R04,2026-06-02T16:26:08,2026-06-04,web_visit: Greywater Vale Logistics,cancelled,dismissed,true
+T000536,A000536,A0133,R10,2026-06-03T11:42:10,2026-06-05,web_visit: Thornbury Yard Field Services,completed,acted,true
+T000537,A000537,A0042,R10,2026-06-03T13:49:08,2026-06-05,job_advert: Marlow Medical Transport,completed,acted,true
+T000538,A000538,A0055,R05,2026-06-03T15:20:34,2026-06-05,partner_post: Juniper Installations,completed,acted,true
+T000539,A000539,A0509,R09,2026-06-03T17:07:45,2026-06-05,new_hire: Glenmoor Bay Logistics,cancelled,expired,true
+T000540,A000540,A0555,R07,2026-06-04T10:07:31,2026-06-06,new_hire: Gresham Point Retail,cancelled,expired,true
+T000541,A000541,A0083,R11,2026-06-04T10:49:43,2026-06-06,web_visit: Redwater Stores,cancelled,expired,true
+T000542,A000542,A0595,R10,2026-06-04T19:20:38,2026-06-06,new_hire: Zephyr Engineering Services,cancelled,dismissed,true
+T000543,A000543,A0377,R08,2026-06-04T19:59:45,2026-06-06,web_visit: Lowmoor Logistics,cancelled,dismissed,true
+T000544,A000544,A0515,R06,2026-06-05T06:22:11,2026-06-07,new_hire: Kelderby Quay Maintenance,cancelled,dismissed,true
+T000545,A000545,A0047,R09,2026-06-05T10:51:10,2026-06-07,web_visit: Umber Yard Haulage,completed,acted,true
+T000546,A000546,A0311,R10,2026-06-05T13:06:57,2026-06-07,web_visit: Blackthorn Ridge Installations,completed,acted,true
+T000547,A000547,A0209,R07,2026-06-05T14:47:22,2026-06-07,job_advert: Willowmere Gate Grocers,completed,acted,true
+T000548,A000548,A0591,R06,2026-06-05T15:57:56,2026-06-07,web_visit: Bellwether Line Installations,cancelled,dismissed,true
+T000549,A000549,A0405,R07,2026-06-06T09:01:04,2026-06-08,web_visit: Thornbury Cross Medical Transport,cancelled,expired,true
+T000550,A000550,A0446,R11,2026-06-06T17:51:25,2026-06-08,web_visit: Whitlock Yard Health Services,cancelled,expired,true
+T000551,A000551,A0165,R07,2026-06-06T19:15:19,2026-06-08,web_visit: Zephyr Health Services,completed,acted,true
+T000552,A000552,A0413,R11,2026-06-07T08:24:33,2026-06-09,web_visit: Oakhurst Yard Care Group,cancelled,expired,true
+T000553,A000553,A0408,R06,2026-06-07T09:23:57,2026-06-09,partner_post: Silverlake Works Maintenance,cancelled,expired,true
+T000554,A000554,A0030,R08,2026-06-07T10:33:48,2026-06-09,web_visit: Hollin Reach Installations,cancelled,dismissed,true
+T000555,A000555,A0247,R10,2026-06-07T13:18:28,2026-06-09,web_visit: Juniper Bridge Field Services,completed,acted,true
+T000556,A000556,A0097,R05,2026-06-08T16:30:14,2026-06-10,web_visit: Foxhollow Gate Retail,cancelled,expired,true
+T000557,A000557,A0018,R11,2026-06-08T17:26:42,2026-06-10,new_hire: Thornbury Gate Home Care,cancelled,expired,true
+T000558,A000558,A0318,R08,2026-06-08T19:28:53,2026-06-10,company_news: Linden Cross Freight,completed,acted,true
+T000559,A000559,A0423,R11,2026-06-09T08:00:44,2026-06-11,job_advert: Blackthorn Point Market,completed,acted,true
+T000560,A000560,A0098,R10,2026-06-09T13:25:46,2026-06-11,web_visit: Ironbridge Point Installations,cancelled,expired,true
+T000561,A000561,A0041,R09,2026-06-09T16:01:37,2026-06-11,web_visit: Yarrow Haulage,cancelled,dismissed,true
+T000562,A000562,A0563,R08,2026-06-10T08:25:21,2026-06-12,company_news: Halcyon Yard Distribution,completed,acted,true
+T000563,A000563,A0522,R06,2026-06-10T15:02:17,2026-06-12,web_visit: Whitlock Installations,completed,acted,true
+T000564,A000564,A0002,R07,2026-06-10T15:51:31,2026-06-12,company_news: Kingsmead Cross Field Services,completed,acted,true
+T000565,A000565,A0225,R05,2026-06-10T15:57:01,2026-06-12,web_visit: Fernhill Maintenance,completed,acted,true
+T000566,A000566,A0163,R05,2026-06-11T06:56:43,2026-06-13,partner_post: Quillgate Yard Logistics,completed,acted,true
+T000567,A000567,A0303,R06,2026-06-11T10:06:43,2026-06-13,web_visit: Windrush Gate Technical Services,cancelled,expired,true
+T000568,A000568,A0277,R07,2026-06-11T10:48:21,2026-06-13,job_advert: Brightwell Quay Engineering Services,cancelled,expired,true
+T000569,A000569,A0523,R09,2026-06-11T14:04:14,2026-06-13,web_visit: Halcyon Stores,cancelled,expired,true
+T000570,A000570,A0434,R08,2026-06-12T10:35:00,2026-06-14,new_hire: Kingsmead Installations,cancelled,expired,true
+T000571,A000571,A0493,R10,2026-06-12T13:32:04,2026-06-14,web_visit: Quillgate Maintenance,cancelled,dismissed,true
+T000572,A000572,A0579,R04,2026-06-12T17:26:13,2026-06-14,web_visit: Brightwell Transport,cancelled,expired,true
+T000573,A000573,A0039,R06,2026-06-13T11:57:24,2026-06-15,new_hire: Halcyon Technical Services,completed,acted,true
+T000574,A000574,A0028,R07,2026-06-13T12:12:08,2026-06-15,job_advert: Merrow Bay Home & Garden,completed,acted,true
+T000575,A000575,A0046,R10,2026-06-14T06:38:35,2026-06-16,web_visit: Ridgeway Installations,cancelled,expired,true
+T000576,A000576,A0117,R05,2026-06-14T07:11:00,2026-06-16,new_hire: Tallow Reach Technical Services,cancelled,dismissed,true
+T000577,A000577,A0032,R10,2026-06-14T10:20:31,2026-06-16,web_visit: Kingsmead Technical Services,completed,acted,true
+T000578,A000578,A0577,R11,2026-06-15T06:40:09,2026-06-17,web_visit: Redwater Yard Health Services,cancelled,expired,true
+T000579,A000579,A0204,R06,2026-06-15T09:54:48,2026-06-17,web_visit: Hazelwick Point Engineering Services,completed,acted,true
+T000580,A000580,A0038,R04,2026-06-15T13:31:01,2026-06-17,company_news: Larchmoor Freight,completed,acted,true
+T000581,A000581,A0075,R11,2026-06-15T14:25:33,2026-06-17,web_visit: Valewood Reach Stores,cancelled,expired,true
+T000582,A000582,A0498,R10,2026-06-15T15:09:36,2026-06-17,job_advert: Rowanbank Field Services,cancelled,dismissed,true
+T000583,A000583,A0019,R06,2026-06-16T06:24:45,2026-06-18,new_hire: Stonebrook Works Installations,cancelled,expired,true
+T000584,A000584,A0571,R07,2026-06-16T11:56:02,2026-06-18,web_visit: Marlow Maintenance,cancelled,dismissed,true
+T000585,A000585,A0357,R11,2026-06-16T12:03:38,2026-06-18,web_visit: Thornbury Quay Cargo,cancelled,expired,true
+T000586,A000586,A0118,R08,2026-06-17T11:33:03,2026-06-19,partner_post: Gresham Field Services,cancelled,expired,true
+T000587,A000587,A0430,R11,2026-06-17T11:53:33,2026-06-19,web_visit: Bellwether Transport,cancelled,expired,true
+T000588,A000588,A0372,R07,2026-06-17T12:13:07,2026-06-19,web_visit: Gresham Health Services,cancelled,expired,true
+T000589,A000589,A0070,R04,2026-06-18T09:47:50,2026-06-20,web_visit: Brightwell Distribution,cancelled,dismissed,true
+T000590,A000590,A0214,R07,2026-06-18T09:52:06,2026-06-20,web_visit: Eastvale Works Engineering Services,cancelled,expired,true
+T000591,A000591,A0156,R11,2026-06-18T11:16:43,2026-06-20,partner_post: Ashgrove Home Care,completed,acted,true
+T000592,A000592,A0256,R05,2026-06-18T13:33:35,2026-06-20,web_visit: Willowmere Vale Stores,cancelled,expired,true
+T000593,A000593,A0376,R05,2026-06-18T18:07:52,2026-06-20,new_hire: Raventhorpe Stores,cancelled,expired,true
+T000594,A000594,A0004,R06,2026-06-18T18:59:07,2026-06-20,new_hire: Elmstead Field Services,cancelled,expired,true
+T000595,A000595,A0545,R07,2026-06-19T08:53:07,2026-06-21,new_hire: Linden Clinics,cancelled,expired,true
+T000596,A000596,A0482,R10,2026-06-19T10:25:56,2026-06-21,new_hire: Pendle Technical Services,cancelled,expired,true
+T000597,A000597,A0509,R09,2026-06-19T10:37:38,2026-06-21,company_news: Glenmoor Bay Logistics,cancelled,expired,true
+T000598,A000598,A0119,R09,2026-06-19T13:34:08,2026-06-21,web_visit: Windrush Cargo,cancelled,expired,true
+T000599,A000599,A0164,R06,2026-06-19T15:41:27,2026-06-21,web_visit: Cobalt Vale Maintenance,completed,acted,true
+T000600,A000600,A0468,R10,2026-06-20T12:56:57,2026-06-22,web_visit: Larchmoor Care Group,completed,acted,true
+T000601,A000601,A0061,R09,2026-06-21T06:37:25,2026-06-23,new_hire: Zephyr Courier,completed,acted,true
+T000602,A000602,A0600,R05,2026-06-21T07:23:53,2026-06-23,web_visit: Eastvale Bridge Maintenance,completed,acted,true
+T000603,A000603,A0107,R11,2026-06-21T09:47:39,2026-06-23,new_hire: Garnet Medical Transport,cancelled,expired,true
+T000604,A000604,A0342,R07,2026-06-21T14:25:50,2026-06-23,web_visit: Willowmere Yard Installations,cancelled,expired,true
+T000605,A000605,A0008,R06,2026-06-22T12:48:03,2026-06-24,web_visit: Whitlock Vale Technical Services,cancelled,expired,true
+T000606,A000606,A0186,R05,2026-06-22T15:53:55,2026-06-24,new_hire: Tidewell Ridge Market,completed,acted,true
+T000607,A000607,A0047,R09,2026-06-23T07:23:16,2026-06-25,web_visit: Umber Yard Haulage,cancelled,dismissed,true
+T000608,A000608,A0534,R09,2026-06-23T14:21:58,2026-06-25,new_hire: Larchmoor Yard Home & Garden,completed,acted,true
+T000609,A000609,A0496,R04,2026-06-23T14:26:15,2026-06-25,web_visit: Redwater Transport,cancelled,expired,true
+T000610,A000610,A0180,R05,2026-06-23T17:56:28,2026-06-25,web_visit: Harbor Quay Home & Garden,cancelled,dismissed,true
+T000611,A000611,A0074,R11,2026-06-23T18:29:16,2026-06-25,web_visit: Ashgrove Line Distribution,cancelled,expired,true
+T000612,A000612,A0597,R08,2026-06-24T06:12:09,2026-06-26,job_advert: Pendle Bridge Logistics,cancelled,expired,true
+T000613,A000613,A0446,R11,2026-06-24T07:46:38,2026-06-26,partner_post: Whitlock Yard Health Services,cancelled,expired,true
+T000614,A000614,A0524,R04,2026-06-24T08:42:39,2026-06-26,job_advert: Tidewell Transport,cancelled,dismissed,true
+T000615,A000615,A0454,R06,2026-06-24T09:17:11,2026-06-26,partner_post: Tallow Reach Installations,completed,acted,true
+T000616,A000616,A0500,R07,2026-06-24T09:40:33,2026-06-26,web_visit: Sandford Bay Health Services,completed,acted,true
+T000617,A000617,A0470,R04,2026-06-26T07:09:40,2026-06-28,web_visit: Ambergate Cargo,completed,acted,true
+T000618,A000618,A0462,R06,2026-06-26T09:24:37,2026-06-28,new_hire: Blackthorn Bay Field Services,cancelled,expired,true
+T000619,A000619,A0508,R09,2026-06-26T15:02:58,2026-06-28,web_visit: Ridgeway Distribution,cancelled,dismissed,true
+T000620,A000620,A0151,R04,2026-06-27T13:14:30,2026-06-29,new_hire: Zephyr Distribution,cancelled,expired,true
+T000621,A000621,A0072,R06,2026-06-28T11:11:30,2026-06-30,job_advert: Foxhollow Installations,cancelled,dismissed,true
+T000622,A000622,A0129,R06,2026-06-28T12:39:12,2026-06-30,new_hire: Hollin Quay Technical Services,completed,acted,true
+T000623,A000623,A0206,R11,2026-06-28T14:41:47,2026-06-30,web_visit: Foxhollow Reach Home Care,cancelled,expired,true
+T000624,A000624,A0492,R10,2026-06-28T14:43:40,2026-06-30,web_visit: Silverlake Field Services,completed,acted,true
+T000625,A000625,A0219,R08,2026-06-28T15:01:08,2026-06-30,job_advert: Rowanbank Haulage,cancelled,expired,true
+T000626,A000626,A0085,R06,2026-06-29T07:17:47,2026-07-01,web_visit: Windrush Reach Maintenance,cancelled,expired,true
+T000627,A000627,A0591,R06,2026-06-29T08:21:36,2026-07-01,web_visit: Bellwether Line Installations,cancelled,expired,true
+T000628,A000628,A0422,R11,2026-06-29T11:39:54,2026-07-01,web_visit: Alder Stores,cancelled,dismissed,true
+T000629,A000629,A0586,R10,2026-06-29T17:28:41,2026-07-01,web_visit: Northfold Works Maintenance,completed,acted,true
+T000630,A000630,A0220,R06,2026-06-29T18:17:38,2026-07-01,partner_post: Kelderby Bay Installations,cancelled,dismissed,true
+T000631,A000631,A0178,R10,2026-06-30T09:49:31,2026-07-02,new_hire: Blackthorn Engineering Services,completed,acted,true
+T000632,A000632,A0596,R10,2026-06-30T10:39:03,2026-07-02,web_visit: Quillgate Gate Medical Transport,completed,acted,true
+T000633,A000633,A0271,R05,2026-06-30T12:32:05,2026-07-02,web_visit: Copperfield Point Freight,completed,acted,true
+T000634,A000634,A0423,R11,2026-06-30T13:41:36,2026-07-02,web_visit: Blackthorn Point Market,cancelled,expired,true
+T000635,A000635,A0434,R08,2026-06-30T14:56:12,2026-07-02,company_news: Kingsmead Installations,cancelled,expired,true
+T000636,A000636,A0281,R05,2026-06-30T16:17:46,2026-07-02,web_visit: Merrow Gate Field Services,cancelled,expired,true
+T000637,A000637,A0550,R10,2026-06-30T18:19:50,2026-07-02,web_visit: Silverlake Yard Technical Services,completed,acted,true
+T000638,A000638,A0018,R11,2026-06-30T19:15:35,2026-07-02,company_news: Thornbury Gate Home Care,cancelled,dismissed,true
+T000639,A000639,A0212,R08,2026-06-30T19:30:21,2026-07-02,web_visit: Halcyon Reach Field Services,cancelled,expired,true
+T000640,A000640,A0077,R09,2026-07-01T07:23:06,2026-07-03,web_visit: Halcyon Grocers,completed,acted,true
+T000641,A000641,A0311,R10,2026-07-01T10:12:51,2026-07-03,web_visit: Blackthorn Ridge Installations,cancelled,expired,true
+T000642,A000642,A0176,R10,2026-07-02T15:24:28,2026-07-04,web_visit: Quillgate Care Group,cancelled,expired,true
+T000643,A000643,A0136,R05,2026-07-03T08:04:39,2026-07-05,web_visit: Alder Bay Installations,completed,acted,true
+T000644,A000644,A0204,R06,2026-07-03T11:22:41,2026-07-05,job_advert: Hazelwick Point Engineering Services,cancelled,expired,true
+T000645,A000645,A0020,R10,2026-07-03T11:58:50,2026-07-05,web_visit: Harbor Installations,completed,acted,true
+T000646,A000646,A0295,R11,2026-07-03T15:27:18,2026-07-05,web_visit: Harbor Cargo,completed,acted,true
+T000647,A000647,A0379,R05,2026-07-04T09:47:40,2026-07-06,new_hire: Willowmere Works Courier,cancelled,expired,true
+T000648,A000648,A0021,R05,2026-07-04T12:14:37,2026-07-06,web_visit: Tallow Installations,cancelled,expired,true
+T000649,A000649,A0413,R11,2026-07-04T14:43:35,2026-07-06,web_visit: Oakhurst Yard Care Group,completed,acted,true
+T000650,A000650,A0473,R07,2026-07-04T18:02:37,2026-07-06,web_visit: Millbrook Maintenance,cancelled,dismissed,true
+T000651,A000651,A0353,R05,2026-07-04T19:26:34,2026-07-06,web_visit: Halcyon Cross Field Services,completed,acted,true
+T000652,A000652,A0400,R07,2026-07-05T07:21:00,2026-07-07,web_visit: Thornbury Installations,cancelled,dismissed,true
+T000653,A000653,A0318,R08,2026-07-05T12:56:11,2026-07-07,web_visit: Linden Cross Freight,completed,acted,true
+T000654,A000654,A0049,R04,2026-07-05T15:41:12,2026-07-07,web_visit: Harbor Transport,cancelled,dismissed,true
+T000655,A000655,A0275,R10,2026-07-06T06:55:46,2026-07-08,web_visit: Northfold Works Installations,cancelled,expired,true
+T000656,A000656,A0482,R10,2026-07-06T08:45:53,2026-07-08,web_visit: Pendle Technical Services,cancelled,expired,true
+T000657,A000657,A0096,R09,2026-07-06T11:14:29,2026-07-08,web_visit: Pinecrest Bay Market,cancelled,expired,true
+T000658,A000658,A0156,R11,2026-07-06T15:45:53,2026-07-08,job_advert: Ashgrove Home Care,cancelled,expired,true
+T000659,A000659,A0356,R05,2026-07-06T17:19:57,2026-07-08,company_news: Windrush Market,completed,acted,true
+T000660,A000660,A0361,R10,2026-07-06T17:27:14,2026-07-08,web_visit: Kingsmead Maintenance,cancelled,dismissed,true
+T000661,A000661,A0217,R10,2026-07-07T08:00:00,2026-07-09,web_visit: Garnet Point Engineering Services,completed,acted,true
+T000662,A000662,A0118,R08,2026-07-07T07:14:28,2026-07-09,web_visit: Gresham Field Services,completed,acted,true
+T000663,A000663,A0070,R04,2026-07-07T08:16:00,2026-07-09,web_visit: Brightwell Distribution,cancelled,expired,true
+T000664,A000664,A0084,R07,2026-07-07T09:31:46,2026-07-09,web_visit: Summerfield Quay Health Services,completed,acted,true
+T000665,A000665,A0514,R07,2026-07-07T11:18:19,2026-07-09,web_visit: Tidewell Bridge Health Services,cancelled,expired,true
+T000666,A000666,A0600,R05,2026-07-07T14:24:30,2026-07-09,web_visit: Eastvale Bridge Maintenance,cancelled,expired,true
+T000667,A000667,A0239,R05,2026-07-07T14:52:48,2026-07-09,job_advert: Halcyon Retail,completed,acted,true
+T000668,A000668,A0327,R10,2026-07-08T12:21:42,2026-07-10,web_visit: Orchard Maintenance,completed,acted,true
+T000669,A000669,A0039,R06,2026-07-08T17:13:51,2026-07-10,web_visit: Halcyon Technical Services,completed,acted,true
+T000670,A000670,A0339,R08,2026-07-08T19:22:20,2026-07-10,new_hire: Alder Maintenance,cancelled,expired,true
+T000671,A000671,A0493,R10,2026-07-09T10:54:37,2026-07-11,job_advert: Quillgate Maintenance,completed,acted,true
+T000672,A000672,A0321,R04,2026-07-09T11:00:01,2026-07-11,new_hire: Cairnholt Freight,cancelled,expired,true
+T000673,A000673,A0161,R10,2026-07-09T12:32:18,2026-07-11,web_visit: Copperfield Home Care,cancelled,expired,true
+T000674,A000674,A0546,R07,2026-07-09T15:25:50,2026-07-11,web_visit: Juniper Quay Technical Services,completed,acted,true
+T000675,A000675,A0033,R11,2026-07-09T15:36:28,2026-07-11,new_hire: Redwater Cross Clinics,completed,acted,true
+T000676,A000676,A0333,R05,2026-07-09T15:57:37,2026-07-11,web_visit: Redwater Maintenance,cancelled,expired,true
+T000677,A000677,A0315,R09,2026-07-09T16:26:29,2026-07-11,web_visit: Windrush Works Home & Garden,cancelled,expired,true
+T000678,A000678,A0494,R09,2026-07-10T07:45:08,2026-07-12,web_visit: Harbor Stores,cancelled,expired,true
+T000679,A000679,A0015,R05,2026-07-10T17:51:06,2026-07-12,job_advert: Pendle Yard Retail,completed,acted,true
+T000680,A000680,A0472,R11,2026-07-11T07:11:24,2026-07-13,web_visit: Copperfield Gate Care Group,completed,acted,true
+T000681,A000681,A0046,R10,2026-07-11T09:47:38,2026-07-13,job_advert: Ridgeway Installations,cancelled,expired,true
+T000682,A000682,A0335,R04,2026-07-11T11:11:30,2026-07-13,new_hire: Maplecross Distribution,cancelled,expired,true
+T000683,A000683,A0579,R04,2026-07-11T13:46:48,2026-07-13,new_hire: Brightwell Transport,cancelled,expired,true
+T000684,A000684,A0399,R04,2026-07-11T14:16:13,2026-07-13,new_hire: Marlow Cargo,completed,acted,true
+T000685,A000685,A0557,R04,2026-07-13T08:00:00,2026-07-15,web_visit: Orchard Freight,cancelled,dismissed,true
+T000686,A000686,A0074,R11,2026-07-11T19:05:44,2026-07-13,web_visit: Ashgrove Line Distribution,cancelled,dismissed,true
+T000687,A000687,A0188,R10,2026-07-11T19:56:02,2026-07-13,web_visit: Tallow Care Group,completed,acted,true
+T000688,A000688,A0294,R11,2026-07-12T06:25:42,2026-07-14,partner_post: Kingsmead Grocers,cancelled,dismissed,true
+T000689,A000689,A0372,R07,2026-07-12T07:13:20,2026-07-14,job_advert: Gresham Health Services,cancelled,expired,true
+T000690,A000690,A0466,R09,2026-07-12T14:14:49,2026-07-14,job_advert: Kestrel Quay Haulage,completed,acted,true
+T000691,A000691,A0470,R04,2026-07-13T06:45:09,2026-07-15,web_visit: Ambergate Cargo,completed,acted,true
+T000692,A000692,A0151,R04,2026-07-13T13:42:07,2026-07-15,job_advert: Zephyr Distribution,cancelled,expired,true
+T000693,A000693,A0464,R11,2026-07-13T14:55:41,2026-07-15,web_visit: Juniper Works Home Care,completed,acted,true
+T000694,A000694,A0478,R06,2026-07-13T18:35:20,2026-07-15,company_news: Tallow Field Services,cancelled,expired,true
+T000695,A000695,A0061,R05,2026-07-13T19:30:18,2026-07-15,job_advert: Zephyr Courier,cancelled,dismissed,true
+T000696,A000696,A0213,R08,2026-07-14T06:56:39,2026-07-16,web_visit: Eastvale Field Services,completed,acted,true
+T000697,A000697,A0225,R05,2026-07-14T12:22:22,2026-07-16,new_hire: Fernhill Maintenance,cancelled,dismissed,true
+T000698,A000698,A0128,R10,2026-07-14T12:27:31,2026-07-16,web_visit: Eastvale Technical Services,cancelled,dismissed,true
+T000699,A000699,A0098,R10,2026-07-14T14:55:06,2026-07-16,web_visit: Ironbridge Point Installations,cancelled,dismissed,true
+T000700,A000700,A0457,R08,2026-07-14T17:18:46,2026-07-16,web_visit: Pendle Haulage,completed,acted,true
+T000701,A000701,A0412,R07,2026-07-14T18:29:06,2026-07-16,web_visit: Ridgeway Home Care,cancelled,dismissed,true
+T000702,A000702,A0519,R06,2026-07-15T07:59:42,2026-07-17,web_visit: Quillgate Bridge Engineering Services,cancelled,expired,true
+T000703,A000703,A0197,R10,2026-07-15T19:57:42,2026-07-17,web_visit: Stonebrook Care Group,cancelled,expired,true
+T000704,A000704,A0508,R04,2026-07-16T07:57:38,2026-07-18,web_visit: Ridgeway Distribution,completed,acted,true
+T000705,A000705,A0591,R06,2026-07-16T15:30:54,2026-07-18,new_hire: Bellwether Line Installations,completed,acted,true
+T000706,A000706,A0397,R05,2026-07-16T19:12:40,2026-07-18,new_hire: Willowmere Stores,completed,acted,true
+T000707,A000707,A0409,R07,2026-07-17T13:52:52,2026-07-19,web_visit: Silverlake Vale Maintenance,completed,acted,true
+T000708,A000708,A0538,R10,2026-07-17T14:34:13,2026-07-19,web_visit: Summerfield Cross Field Services,cancelled,expired,true
+T000709,A000709,A0371,R10,2026-07-17T16:13:45,2026-07-19,job_advert: Summerfield Health Services,completed,acted,true
+T000710,A000710,A0435,R04,2026-07-17T19:57:33,2026-07-19,job_advert: Greywater Vale Logistics,cancelled,expired,true
+T000711,A000711,A0414,R06,2026-07-18T12:42:13,2026-07-20,web_visit: Oakhurst Engineering Services,cancelled,expired,true
+T000712,A000712,A0507,R05,2026-07-19T08:18:16,2026-07-21,company_news: Rowanbank Installations,cancelled,expired,true
+T000713,A000713,A0030,R08,2026-07-19T10:07:28,2026-07-21,web_visit: Hollin Reach Installations,cancelled,expired,true
+T000714,A000714,A0348,R05,2026-07-19T11:00:36,2026-07-21,new_hire: Rowanbank Line Maintenance,cancelled,dismissed,true
+T000715,A000715,A0548,R10,2026-07-19T15:04:05,2026-07-21,web_visit: Eskdale Clinics,cancelled,dismissed,true
+T000716,A000716,A0342,R07,2026-07-19T16:19:31,2026-07-21,web_visit: Willowmere Yard Installations,cancelled,dismissed,true
+T000717,A000717,A0473,R07,2026-07-19T17:10:20,2026-07-21,web_visit: Millbrook Maintenance,cancelled,expired,true
+T000718,A000718,A0496,R04,2026-07-19T17:48:29,2026-07-21,web_visit: Redwater Transport,completed,acted,true
+T000719,A000719,A0210,R04,2026-07-20T16:41:25,2026-07-22,company_news: Willowmere Ridge Transport,cancelled,expired,true
+T000720,A000720,A0447,R04,2026-07-20T19:21:49,2026-07-22,web_visit: Raventhorpe Transport,cancelled,dismissed,true
+T000721,A000721,A0182,R04,2026-07-21T13:28:51,2026-07-23,web_visit: Valewood Freight,cancelled,expired,true
+T000722,A000722,A0071,R05,2026-07-21T17:51:22,2026-07-23,web_visit: Hollin Stores,cancelled,dismissed,true
+T000723,A000723,A0271,R05,2026-07-22T06:36:49,2026-07-24,company_news: Copperfield Point Freight,cancelled,expired,true
+T000724,A000724,A0083,R11,2026-07-22T07:38:53,2026-07-24,web_visit: Redwater Stores,cancelled,expired,true
+T000725,A000725,A0219,R08,2026-07-22T11:32:09,2026-07-24,job_advert: Rowanbank Haulage,cancelled,dismissed,true
+T000726,A000726,A0120,R11,2026-07-22T16:10:12,2026-07-24,web_visit: Stonebrook Vale Distribution,cancelled,dismissed,true
+T000727,A000727,A0248,R10,2026-07-22T16:26:22,2026-07-24,web_visit: Northfold Line Home Care,completed,acted,true
+T000728,A000728,A0492,R10,2026-07-22T17:26:22,2026-07-24,job_advert: Silverlake Field Services,cancelled,dismissed,true
+T000729,A000729,A0453,R11,2026-07-22T17:32:10,2026-07-24,company_news: Ironbridge Distribution,cancelled,expired,true
+T000730,A000730,A0180,R05,2026-07-23T11:25:52,2026-07-25,web_visit: Harbor Quay Home & Garden,cancelled,expired,true
+T000731,A000731,A0452,R07,2026-07-23T13:50:06,2026-07-25,web_visit: Everley Technical Services,completed,acted,true
+T000732,A000732,A0361,R10,2026-07-24T12:10:28,2026-07-26,web_visit: Kingsmead Maintenance,cancelled,expired,true
+T000733,A000733,A0005,R05,2026-07-24T13:20:20,2026-07-26,web_visit: Rowanbank Point Home & Garden,cancelled,expired,true
+T000734,A000734,A0405,R07,2026-07-24T16:31:05,2026-07-26,web_visit: Thornbury Cross Medical Transport,cancelled,dismissed,true
+T000735,A000735,A0497,R05,2026-07-24T19:05:18,2026-07-26,web_visit: Brackenridge Ridge Grocers,completed,acted,true
+T000736,A000736,A0351,R11,2026-07-25T10:56:55,2026-07-27,web_visit: Inglenook Quay Retail,cancelled,expired,true
+T000737,A000737,A0118,R08,2026-07-25T15:25:43,2026-07-27,web_visit: Gresham Field Services,cancelled,expired,true
+T000738,A000738,A0023,R08,2026-07-25T16:57:26,2026-07-27,web_visit: Merrow Yard Engineering Services,completed,acted,true
+T000739,A000739,A0246,R07,2026-07-25T16:58:32,2026-07-27,web_visit: Yarrow Technical Services,cancelled,expired,true
+T000740,A000740,A0353,R05,2026-07-25T19:21:36,2026-07-27,web_visit: Halcyon Cross Field Services,cancelled,expired,true
+T000741,A000741,A0209,R07,2026-07-26T08:43:33,2026-07-28,company_news: Willowmere Gate Grocers,cancelled,dismissed,true
+T000742,A000742,A0136,R05,2026-07-26T13:08:18,2026-07-28,web_visit: Alder Bay Installations,cancelled,dismissed,true
+T000743,A000743,A0586,R10,2026-07-26T15:33:57,2026-07-28,company_news: Northfold Works Maintenance,cancelled,expired,true
+T000744,A000744,A0534,R11,2026-07-26T17:01:28,2026-07-28,web_visit: Larchmoor Yard Home & Garden,cancelled,dismissed,true
+T000745,A000745,A0494,R05,2026-07-26T17:49:10,2026-07-28,new_hire: Harbor Stores,cancelled,expired,true
+T000746,A000746,A0377,R08,2026-07-26T18:52:23,2026-07-28,new_hire: Lowmoor Logistics,cancelled,dismissed,true
+T000747,A000747,A0419,R11,2026-07-27T13:21:06,2026-07-29,new_hire: Larchmoor Retail,cancelled,expired,true
+T000748,A000748,A0524,R04,2026-07-27T15:05:29,2026-07-29,web_visit: Tidewell Transport,cancelled,dismissed,true
+T000749,A000749,A0206,R11,2026-07-27T17:43:48,2026-07-29,company_news: Foxhollow Reach Home Care,cancelled,expired,true
+T000750,A000750,A0039,R06,2026-07-28T06:34:24,2026-07-30,company_news: Halcyon Technical Services,cancelled,expired,true
+T000751,A000751,A0272,R11,2026-07-28T09:13:09,2026-07-30,web_visit: Ironbridge Bridge Stores,completed,acted,true
+T000752,A000752,A0498,R10,2026-07-28T14:51:01,2026-07-30,job_advert: Rowanbank Field Services,cancelled,expired,true
+T000753,A000753,A0033,R11,2026-07-28T17:18:56,2026-07-30,web_visit: Redwater Cross Clinics,cancelled,expired,true
+T000754,A000754,A0038,R04,2026-07-28T18:18:53,2026-07-30,job_advert: Larchmoor Freight,cancelled,expired,true
+T000755,A000755,A0356,R05,2026-07-28T19:00:05,2026-07-30,company_news: Windrush Market,cancelled,expired,true
+T000756,A000756,A0470,R04,2026-07-29T07:33:33,2026-07-31,job_advert: Ambergate Cargo,cancelled,expired,true
+T000757,A000757,A0505,R11,2026-07-29T15:18:15,2026-07-31,web_visit: Stonebrook Distribution,cancelled,expired,true
+T000758,A000758,A0478,R06,2026-07-30T08:16:48,2026-08-01,web_visit: Tallow Field Services,cancelled,expired,true
+T000759,A000759,A0096,R05,2026-07-30T09:01:31,2026-08-01,web_visit: Pinecrest Bay Market,cancelled,expired,true
+T000760,A000760,A0129,R06,2026-07-30T10:24:27,2026-08-01,web_visit: Hollin Quay Technical Services,cancelled,dismissed,true
+T000761,A000761,A0472,R11,2026-07-30T13:56:23,2026-08-01,job_advert: Copperfield Gate Care Group,cancelled,expired,true
+T000762,A000762,A0321,R04,2026-07-30T16:17:49,2026-08-01,job_advert: Cairnholt Freight,completed,acted,true
+T000763,A000763,A0041,R04,2026-07-30T18:12:13,2026-08-01,web_visit: Yarrow Haulage,cancelled,expired,true
+T000764,A000764,A0125,R10,2026-07-31T08:34:14,2026-08-02,job_advert: Fallowmere Clinics,cancelled,dismissed,true
+T000765,A000765,A0084,R07,2026-07-31T10:02:01,2026-08-02,company_news: Summerfield Quay Health Services,completed,acted,true
+T000766,A000766,A0563,R08,2026-07-31T13:04:02,2026-08-02,web_visit: Halcyon Yard Distribution,cancelled,expired,true
+T000767,A000767,A0396,R10,2026-07-31T13:37:44,2026-08-02,new_hire: Cairnholt Technical Services,cancelled,expired,true
+T000768,A000768,A0055,R05,2026-07-31T17:15:36,2026-08-02,web_visit: Juniper Installations,cancelled,dismissed,true
+T000769,A000769,A0561,R05,2026-08-01T08:24:55,2026-08-03,web_visit: Fernhill Gate Stores,cancelled,expired,true
+T000770,A000770,A0430,R11,2026-08-01T10:36:02,2026-08-03,web_visit: Bellwether Transport,cancelled,expired,true
+T000771,A000771,A0042,R10,2026-08-01T16:20:18,2026-08-03,web_visit: Marlow Medical Transport,cancelled,expired,true
+T000772,A000772,A0295,R11,2026-08-02T13:09:45,2026-08-04,web_visit: Harbor Cargo,completed,acted,true
+T000773,A000773,A0412,R07,2026-08-02T13:29:45,2026-08-04,partner_post: Ridgeway Home Care,cancelled,expired,true
+T000774,A000774,A0439,R10,2026-08-02T13:59:37,2026-08-04,job_advert: Hazelwick Maintenance,cancelled,expired,true
+T000775,A000775,A0188,R10,2026-08-03T10:24:21,2026-08-05,web_visit: Tallow Care Group,cancelled,dismissed,true
+T000776,A000776,A0346,R04,2026-08-03T12:39:26,2026-08-05,job_advert: Glenmoor Courier,completed,acted,true
+T000777,A000777,A0008,R06,2026-08-03T12:46:46,2026-08-05,web_visit: Whitlock Vale Technical Services,cancelled,dismissed,true
+T000778,A000778,A0186,R05,2026-08-03T14:14:52,2026-08-05,new_hire: Tidewell Ridge Market,completed,acted,true
+T000779,A000779,A0203,R04,2026-08-04T06:32:03,2026-08-06,new_hire: Kingsmead Haulage,cancelled,expired,true
+T000780,A000780,A0275,R10,2026-08-04T09:07:23,2026-08-06,web_visit: Northfold Works Installations,completed,acted,true
+T000781,A000781,A0423,R11,2026-08-04T11:23:48,2026-08-06,web_visit: Blackthorn Point Market,completed,acted,true
+T000782,A000782,A0333,R05,2026-08-04T14:03:37,2026-08-06,new_hire: Redwater Maintenance,cancelled,expired,true
+T000783,A000783,A0117,R05,2026-08-04T14:44:30,2026-08-06,job_advert: Tallow Reach Technical Services,cancelled,expired,true
+T000784,A000784,A0481,R07,2026-08-04T16:46:16,2026-08-06,web_visit: Ridgeway Medical Transport,completed,acted,true
+T000785,A000785,A0435,R04,2026-08-04T19:00:00,2026-08-06,company_news: Greywater Vale Logistics,completed,acted,true
+T000786,A000786,A0538,R10,2026-08-05T08:57:01,2026-08-07,web_visit: Summerfield Cross Field Services,completed,acted,true
+T000787,A000787,A0049,R04,2026-08-05T09:30:35,2026-08-07,web_visit: Harbor Transport,cancelled,expired,true
+T000788,A000788,A0271,R05,2026-08-06T07:56:35,2026-08-08,web_visit: Copperfield Point Freight,completed,acted,true
+T000789,A000789,A0507,R05,2026-08-06T10:30:07,2026-08-08,web_visit: Rowanbank Installations,cancelled,expired,true
+T000790,A000790,A0503,R06,2026-08-06T14:41:53,2026-08-08,web_visit: Kestrel Technical Services,cancelled,expired,true
+T000791,A000791,A0496,R04,2026-08-07T17:27:58,2026-08-09,web_visit: Redwater Transport,completed,acted,true
+T000792,A000792,A0339,R08,2026-08-08T10:18:47,2026-08-10,web_visit: Alder Maintenance,cancelled,dismissed,true
+T000793,A000793,A0519,R06,2026-08-08T11:40:56,2026-08-10,web_visit: Quillgate Bridge Engineering Services,cancelled,expired,true
+T000794,A000794,A0219,R08,2026-08-08T13:39:46,2026-08-10,new_hire: Rowanbank Haulage,cancelled,expired,true
+T000795,A000795,A0508,R09,2026-08-09T06:17:25,2026-08-11,new_hire: Ridgeway Distribution,completed,acted,true
+T000796,A000796,A0551,R09,2026-08-09T10:21:22,2026-08-11,web_visit: Ashgrove Quay Stores,cancelled,expired,true
+T000797,A000797,A0493,R10,2026-08-09T12:50:59,2026-08-11,web_visit: Quillgate Maintenance,cancelled,expired,true
+T000798,A000798,A0100,R10,2026-08-09T14:01:41,2026-08-11,web_visit: Windrush Ridge Engineering Services,completed,acted,true
+T000799,A000799,A0171,R11,2026-08-09T18:20:37,2026-08-11,web_visit: Tallow Grocers,completed,acted,true
+T000800,A000800,A0288,R10,2026-08-10T06:57:09,2026-08-12,new_hire: Oakhurst Point Field Services,cancelled,expired,true
+T000801,A000801,A0400,R07,2026-08-10T08:45:58,2026-08-12,new_hire: Thornbury Installations,cancelled,dismissed,true
+T000802,A000802,A0281,R05,2026-08-10T16:23:32,2026-08-12,web_visit: Merrow Gate Field Services,completed,acted,true
+T000803,A000803,A0225,R05,2026-08-10T18:52:44,2026-08-12,new_hire: Fernhill Maintenance,cancelled,expired,true
+T000804,A000804,A0344,R06,2026-08-11T08:48:14,2026-08-13,web_visit: Birchfield Field Services,completed,acted,true
+T000805,A000805,A0544,R07,2026-08-11T13:52:39,2026-08-13,web_visit: Whitlock Yard Clinics,cancelled,expired,true
+T000806,A000806,A0389,R09,2026-08-11T16:41:20,2026-08-13,web_visit: Yarrow Yard Market,completed,acted,true
+T000807,A000807,A0428,R07,2026-08-11T18:42:56,2026-08-13,web_visit: Silverlake Bridge Medical Transport,cancelled,expired,true
+T000808,A000808,A0457,R08,2026-08-12T09:37:59,2026-08-14,new_hire: Pendle Haulage,cancelled,dismissed,true
+T000809,A000809,A0053,R10,2026-08-12T12:26:50,2026-08-14,web_visit: Brightwell Works Installations,completed,acted,true
+T000810,A000810,A0068,R07,2026-08-12T13:57:26,2026-08-14,job_advert: Heronsgate Gate Medical Transport,cancelled,expired,true
+T000811,A000811,A0356,R05,2026-08-12T19:37:53,2026-08-14,web_visit: Windrush Market,cancelled,dismissed,true
+T000812,A000812,A0577,R11,2026-08-13T10:08:30,2026-08-15,web_visit: Redwater Yard Health Services,completed,acted,true
+T000813,A000813,A0090,R10,2026-08-13T14:19:26,2026-08-15,web_visit: Tidewell Reach Care Group,cancelled,expired,true
+T000814,A000814,A0166,R06,2026-08-13T15:40:51,2026-08-15,new_hire: Gresham Technical Services,cancelled,expired,true
+T000815,A000815,A0098,R10,2026-08-14T10:44:22,2026-08-16,partner_post: Ironbridge Point Installations,completed,acted,true
+T000816,A000816,A0077,R09,2026-08-14T12:56:46,2026-08-16,web_visit: Halcyon Grocers,cancelled,expired,true
+T000817,A000817,A0535,R10,2026-08-15T07:03:55,2026-08-17,web_visit: Quillgate Works Home Care,cancelled,expired,true
+T000818,A000818,A0353,R05,2026-08-15T09:13:18,2026-08-17,web_visit: Halcyon Cross Field Services,cancelled,expired,true
+T000819,A000819,A0452,R07,2026-08-15T12:56:32,2026-08-17,web_visit: Everley Technical Services,completed,acted,true
+T000820,A000820,A0212,R08,2026-08-15T13:31:36,2026-08-17,web_visit: Halcyon Reach Field Services,cancelled,expired,true
+T000821,A000821,A0178,R10,2026-08-15T14:14:08,2026-08-17,web_visit: Blackthorn Engineering Services,cancelled,expired,true
+T000822,A000822,A0136,R05,2026-08-15T15:47:02,2026-08-17,web_visit: Alder Bay Installations,cancelled,expired,true
+T000823,A000823,A0233,R07,2026-08-15T15:48:27,2026-08-17,web_visit: Glenmoor Field Services,completed,acted,true
+T000824,A000824,A0074,R11,2026-08-15T15:58:18,2026-08-17,web_visit: Ashgrove Line Distribution,cancelled,dismissed,true
+T000825,A000825,A0061,R09,2026-08-15T16:26:01,2026-08-17,web_visit: Zephyr Courier,cancelled,expired,true
+T000826,A000826,A0191,R11,2026-08-15T19:33:17,2026-08-17,partner_post: Ambergate Ridge Transport,cancelled,dismissed,true
+T000827,A000827,A0422,R11,2026-08-16T06:59:43,2026-08-18,web_visit: Alder Stores,cancelled,expired,true
+T000828,A000828,A0361,R10,2026-08-16T14:42:23,2026-08-18,web_visit: Kingsmead Maintenance,cancelled,dismissed,true
+T000829,A000829,A0114,R08,2026-08-16T17:32:50,2026-08-18,web_visit: Ridgeway Engineering Services,completed,acted,true
+T000830,A000830,A0180,R05,2026-08-16T19:09:25,2026-08-18,web_visit: Harbor Quay Home & Garden,cancelled,expired,true
+T000831,A000831,A0147,R07,2026-08-17T11:23:05,2026-08-19,job_advert: Lockwood Yard Stores,cancelled,expired,true
+T000832,A000832,A0439,R10,2026-08-17T17:52:34,2026-08-19,web_visit: Hazelwick Maintenance,cancelled,expired,true
+T000833,A000833,A0267,R10,2026-08-18T08:04:25,2026-08-20,web_visit: Harbor Line Maintenance,completed,acted,true
+T000834,A000834,A0030,R08,2026-08-18T09:10:37,2026-08-20,job_advert: Hollin Reach Installations,cancelled,dismissed,true
+T000835,A000835,A0316,R07,2026-08-18T11:46:54,2026-08-20,web_visit: Fallowmere Line Home & Garden,cancelled,expired,true
+T000836,A000836,A0119,R09,2026-08-18T13:45:41,2026-08-20,web_visit: Windrush Cargo,cancelled,expired,true
+T000837,A000837,A0594,R11,2026-08-18T14:45:12,2026-08-20,web_visit: Glenmoor Home Care,cancelled,expired,true
+T000838,A000838,A0015,R05,2026-08-18T19:40:44,2026-08-20,web_visit: Pendle Yard Retail,completed,acted,true
+T000839,A000839,A0287,R05,2026-08-19T07:14:11,2026-08-21,web_visit: Kelderby Bridge Engineering Services,cancelled,dismissed,true
+T000840,A000840,A0129,R06,2026-08-19T11:25:01,2026-08-21,job_advert: Hollin Quay Technical Services,cancelled,expired,true
+T000841,A000841,A0549,R08,2026-08-19T13:35:54,2026-08-21,new_hire: Larchmoor Vale Maintenance,cancelled,dismissed,true
+T000842,A000842,A0591,R06,2026-08-19T15:47:12,2026-08-21,web_visit: Bellwether Line Installations,cancelled,dismissed,true
+T000843,A000843,A0472,R11,2026-08-20T09:15:59,2026-08-22,job_advert: Copperfield Gate Care Group,cancelled,dismissed,true
+T000844,A000844,A0384,R10,2026-08-20T11:46:24,2026-08-22,web_visit: Inglenook Ridge Field Services,cancelled,expired,true
+T000845,A000845,A0412,R07,2026-08-20T14:42:37,2026-08-22,company_news: Ridgeway Home Care,cancelled,expired,true
+T000846,A000846,A0475,R06,2026-08-20T18:33:17,2026-08-22,web_visit: Whitlock Works Technical Services,cancelled,expired,true
+T000847,A000847,A0561,R05,2026-08-21T06:58:36,2026-08-23,job_advert: Fernhill Gate Stores,completed,acted,true
+T000848,A000848,A0272,R11,2026-08-21T09:34:00,2026-08-23,partner_post: Ironbridge Bridge Stores,cancelled,expired,true
+T000849,A000849,A0204,R06,2026-08-22T15:49:19,2026-08-24,new_hire: Hazelwick Point Engineering Services,cancelled,dismissed,true
+T000850,A000850,A0182,R04,2026-08-22T16:50:26,2026-08-24,web_visit: Valewood Freight,completed,acted,true
+T000851,A000851,A0333,R05,2026-08-22T19:38:57,2026-08-24,new_hire: Redwater Maintenance,cancelled,expired,true
+T000852,A000852,A0037,R09,2026-08-22T19:51:46,2026-08-24,web_visit: Kingsmead Cross Logistics,completed,acted,true
+T000853,A000853,A0187,R11,2026-08-23T10:48:00,2026-08-25,web_visit: Thornbury Cargo,completed,acted,true
+T000854,A000854,A0278,R07,2026-08-23T14:55:56,2026-08-25,web_visit: Heronsgate Point Care Group,cancelled,expired,true
+T000855,A000855,A0596,R10,2026-08-23T18:12:25,2026-08-25,web_visit: Quillgate Gate Medical Transport,cancelled,dismissed,true
+T000856,A000856,A0189,R11,2026-08-23T18:58:12,2026-08-25,job_advert: Eastvale Line Transport,completed,acted,true
+T000857,A000857,A0194,R09,2026-08-24T07:44:21,2026-08-26,job_advert: Gresham Grocers,cancelled,expired,true
+T000858,A000858,A0154,R04,2026-08-24T09:09:07,2026-08-26,web_visit: Farrowdale Distribution,cancelled,expired,true
+T000859,A000859,A0423,R11,2026-08-24T17:38:25,2026-08-26,new_hire: Blackthorn Point Market,cancelled,expired,true
+T000860,A000860,A0219,R08,2026-08-25T12:10:19,2026-08-27,job_advert: Rowanbank Haulage,completed,acted,true
+T000861,A000861,A0408,R06,2026-08-25T18:34:27,2026-08-27,web_visit: Silverlake Works Maintenance,cancelled,expired,true
+T000862,A000862,A0492,R10,2026-08-26T06:27:01,2026-08-28,web_visit: Silverlake Field Services,cancelled,expired,true
+T000863,A000863,A0542,R04,2026-08-26T07:22:14,2026-08-28,web_visit: Pinecrest Distribution,cancelled,expired,true
+T000864,A000864,A0085,R06,2026-08-26T16:52:59,2026-08-28,web_visit: Windrush Reach Maintenance,cancelled,dismissed,true
+T000865,A000865,A0517,R05,2026-08-27T09:01:36,2026-08-29,web_visit: Hazelwick Bridge Freight,completed,acted,true
+T000866,A000866,A0537,R06,2026-08-27T14:15:20,2026-08-29,job_advert: Pinecrest Installations,cancelled,expired,true
+T000867,A000867,A0038,R04,2026-08-27T14:36:44,2026-08-29,web_visit: Larchmoor Freight,cancelled,expired,true
+T000868,A000868,A0213,R08,2026-08-27T14:47:11,2026-08-29,new_hire: Eastvale Field Services,completed,acted,true
+T000869,A000869,A0581,R04,2026-08-27T16:20:28,2026-08-29,job_advert: Whitlock Bay Logistics,cancelled,expired,true
+T000870,A000870,A0360,R09,2026-08-28T10:42:42,2026-08-30,web_visit: Millbrook Home & Garden,cancelled,expired,true
+T000871,A000871,A0202,R11,2026-08-28T16:18:50,2026-08-30,job_advert: Rowanbank Care Group,cancelled,expired,true
+T000872,A000872,A0023,R08,2026-08-29T06:57:50,2026-08-31,web_visit: Merrow Yard Engineering Services,completed,acted,true
+T000873,A000873,A0176,R10,2026-08-29T09:13:39,2026-08-31,new_hire: Quillgate Care Group,cancelled,dismissed,true
+T000874,A000874,A0033,R11,2026-08-29T12:15:15,2026-08-31,web_visit: Redwater Cross Clinics,cancelled,expired,true
+T000875,A000875,A0203,R09,2026-08-29T12:41:21,2026-08-31,web_visit: Kingsmead Haulage,cancelled,dismissed,true
+T000876,A000876,A0161,R10,2026-08-29T12:46:30,2026-08-31,web_visit: Copperfield Home Care,cancelled,expired,true
+T000877,A000877,A0240,R04,2026-08-29T12:46:54,2026-08-31,web_visit: Ironbridge Courier,completed,acted,true
+T000878,A000878,A0565,R07,2026-08-30T06:11:09,2026-09-01,web_visit: Umber Health Services,completed,acted,true
+T000879,A000879,A0456,R11,2026-08-30T06:40:45,2026-09-01,job_advert: Kestrel Bridge Medical Transport,cancelled,dismissed,true
+T000880,A000880,A0309,R06,2026-08-30T15:41:05,2026-09-01,web_visit: Brightwell Reach Maintenance,completed,acted,true
+T000881,A000881,A0548,R10,2026-08-31T06:57:26,2026-09-02,web_visit: Eskdale Clinics,cancelled,dismissed,true
+T000882,A000882,A0046,R10,2026-08-31T09:40:07,2026-09-02,new_hire: Ridgeway Installations,completed,acted,true
+T000883,A000883,A0233,R07,2026-08-31T18:35:21,2026-09-02,web_visit: Glenmoor Field Services,cancelled,expired,true
+T000884,A000884,A0042,R10,2026-09-01T08:38:50,2026-09-03,company_news: Marlow Medical Transport,cancelled,dismissed,true
+T000885,A000885,A0178,R10,2026-09-01T14:07:22,2026-09-03,job_advert: Blackthorn Engineering Services,completed,acted,true
+T000886,A000886,A0163,R05,2026-09-01T16:57:50,2026-09-03,web_visit: Quillgate Yard Logistics,cancelled,expired,true
+T000887,A000887,A0507,R05,2026-09-01T19:28:20,2026-09-03,partner_post: Rowanbank Installations,cancelled,expired,true
+T000888,A000888,A0382,R07,2026-09-02T12:14:05,2026-09-04,web_visit: Raventhorpe Clinics,cancelled,expired,true
+T000889,A000889,A0356,R05,2026-09-02T17:06:42,2026-09-04,company_news: Windrush Market,cancelled,expired,true
+T000890,A000890,A0191,R11,2026-09-03T13:18:35,2026-09-05,new_hire: Ambergate Ridge Transport,completed,acted,true
+T000891,A000891,A0051,R09,2026-09-03T13:53:47,2026-09-05,web_visit: Thornbury Retail,completed,acted,true
+T000892,A000892,A0119,R09,2026-09-03T14:48:24,2026-09-05,partner_post: Windrush Cargo,cancelled,expired,true
+T000893,A000893,A0405,R07,2026-09-03T15:05:46,2026-09-05,web_visit: Thornbury Cross Medical Transport,completed,acted,true
+T000894,A000894,A0508,R09,2026-09-03T15:36:44,2026-09-05,web_visit: Ridgeway Distribution,cancelled,expired,true
+T000895,A000895,A0541,R05,2026-09-03T17:01:47,2026-09-05,web_visit: Brightwell Market,cancelled,expired,true
+T000896,A000896,A0563,R08,2026-09-04T06:33:05,2026-09-06,new_hire: Halcyon Yard Distribution,cancelled,expired,true
+T000897,A000897,A0472,R11,2026-09-04T09:27:09,2026-09-06,web_visit: Copperfield Gate Care Group,completed,acted,true
+T000898,A000898,A0430,R11,2026-09-04T10:35:50,2026-09-06,job_advert: Bellwether Transport,cancelled,dismissed,true
+T000899,A000899,A0303,R07,2026-09-04T12:45:59,2026-09-06,web_visit: Windrush Gate Technical Services,completed,acted,true
+T000900,A000900,A0049,R04,2026-09-04T15:49:56,2026-09-06,web_visit: Harbor Transport,completed,acted,true
+T000901,A000901,A0250,R05,2026-09-04T18:12:17,2026-09-06,web_visit: Whitlock Gate Engineering Services,cancelled,dismissed,true
+T000902,A000902,A0260,R11,2026-09-05T18:35:35,2026-09-07,web_visit: Fallowmere Logistics,completed,acted,true
+T000903,A000903,A0121,R09,2026-09-05T18:47:21,2026-09-07,web_visit: Birchfield Yard Home & Garden,cancelled,dismissed,true
+T000904,A000904,A0571,R07,2026-09-06T06:38:04,2026-09-08,web_visit: Marlow Maintenance,cancelled,dismissed,true
+T000905,A000905,A0150,R10,2026-09-06T12:39:04,2026-09-08,web_visit: Quillgate Field Services,completed,acted,true
+T000906,A000906,A0505,R11,2026-09-06T18:39:57,2026-09-08,web_visit: Stonebrook Distribution,cancelled,expired,true
+T000907,A000907,A0041,R09,2026-09-06T18:48:38,2026-09-08,company_news: Yarrow Haulage,completed,acted,true
+T000908,A000908,A0021,R05,2026-09-07T07:58:38,2026-09-09,web_visit: Tallow Installations,completed,acted,true
+T000909,A000909,A0182,R04,2026-09-07T09:01:10,2026-09-09,web_visit: Valewood Freight,cancelled,expired,true
+T000910,A000910,A0267,R10,2026-09-07T11:49:55,2026-09-09,company_news: Harbor Line Maintenance,cancelled,expired,true
+T000911,A000911,A0019,R07,2026-09-07T12:17:11,2026-09-09,job_advert: Stonebrook Works Installations,completed,acted,true
+T000912,A000912,A0257,R09,2026-09-07T12:30:55,2026-09-09,web_visit: Farrowdale Quay Stores,completed,acted,true
+T000913,A000913,A0496,R04,2026-09-07T18:05:14,2026-09-09,web_visit: Redwater Transport,completed,acted,true
+T000914,A000914,A0443,R10,2026-09-07T18:58:59,2026-09-09,partner_post: Ambergate Care Group,cancelled,expired,true
+T000915,A000915,A0348,R05,2026-09-08T07:48:09,2026-09-10,web_visit: Rowanbank Line Maintenance,completed,acted,true
+T000916,A000916,A0212,R08,2026-09-08T08:43:28,2026-09-10,web_visit: Halcyon Reach Field Services,completed,acted,true
+T000917,A000917,A0074,R11,2026-09-08T13:03:43,2026-09-10,new_hire: Ashgrove Line Distribution,cancelled,expired,true
+T000918,A000918,A0188,R10,2026-09-08T13:30:47,2026-09-10,web_visit: Tallow Care Group,cancelled,expired,true
+T000919,A000919,A0219,R08,2026-09-09T07:17:28,2026-09-11,web_visit: Rowanbank Haulage,cancelled,expired,true
+T000920,A000920,A0162,R04,2026-09-09T12:20:34,2026-09-11,new_hire: Millbrook Freight,cancelled,dismissed,true
+T000921,A000921,A0090,R10,2026-09-09T18:56:10,2026-09-11,web_visit: Tidewell Reach Care Group,cancelled,dismissed,true
+T000922,A000922,A0446,R11,2026-09-10T08:10:01,2026-09-12,web_visit: Whitlock Yard Health Services,cancelled,expired,true
+T000923,A000923,A0454,R05,2026-09-10T12:15:05,2026-09-12,new_hire: Tallow Reach Installations,cancelled,expired,true
+T000924,A000924,A0379,R05,2026-09-10T12:57:49,2026-09-12,web_visit: Willowmere Works Courier,cancelled,dismissed,true
+T000925,A000925,A0353,R05,2026-09-11T07:15:39,2026-09-13,web_visit: Halcyon Cross Field Services,cancelled,dismissed,true
+T000926,A000926,A0007,R05,2026-09-11T12:08:40,2026-09-13,company_news: Dunmore Ridge Logistics,cancelled,dismissed,true
+T000927,A000927,A0125,R10,2026-09-11T18:07:16,2026-09-13,new_hire: Fallowmere Clinics,completed,acted,true
+T000928,A000928,A0062,R07,2026-09-12T06:45:21,2026-09-14,web_visit: Drummond Yard Home & Garden,cancelled,expired,true
+T000929,A000929,A0452,R07,2026-09-12T08:08:47,2026-09-14,new_hire: Everley Technical Services,cancelled,dismissed,true
+T000930,A000930,A0333,R05,2026-09-12T11:18:22,2026-09-14,partner_post: Redwater Maintenance,cancelled,expired,true
+T000931,A000931,A0351,R11,2026-09-12T12:10:43,2026-09-14,web_visit: Inglenook Quay Retail,cancelled,expired,true
+T000932,A000932,A0236,R10,2026-09-12T19:17:58,2026-09-14,new_hire: Maplecross Technical Services,cancelled,expired,true
+T000933,A000933,A0092,R10,2026-09-13T06:55:43,2026-09-15,web_visit: Inglenook Care Group,cancelled,expired,true
+T000934,A000934,A0129,R05,2026-09-13T07:07:22,2026-09-15,web_visit: Hollin Quay Technical Services,cancelled,expired,true
+T000935,A000935,A0590,R05,2026-09-13T10:04:06,2026-09-15,web_visit: Ashgrove Line Cargo,cancelled,expired,true
+T000936,A000936,A0503,R07,2026-09-13T12:44:03,2026-09-15,web_visit: Kestrel Technical Services,cancelled,dismissed,true
+T000937,A000937,A0136,R05,2026-09-15T10:19:18,2026-09-17,web_visit: Alder Bay Installations,cancelled,dismissed,true
+T000938,A000938,A0548,R10,2026-09-15T13:39:25,2026-09-17,job_advert: Eskdale Clinics,completed,acted,true
+T000939,A000939,A0409,R07,2026-09-16T06:19:17,2026-09-18,new_hire: Silverlake Vale Maintenance,completed,acted,true
+T000940,A000940,A0507,R05,2026-09-16T12:03:04,2026-09-18,company_news: Rowanbank Installations,cancelled,expired,true
+T000941,A000941,A0464,R11,2026-09-17T06:38:58,2026-09-19,web_visit: Juniper Works Home Care,cancelled,expired,true
+T000942,A000942,A0342,R07,2026-09-17T06:41:55,2026-09-19,web_visit: Willowmere Yard Installations,cancelled,dismissed,true
+T000943,A000943,A0408,R05,2026-09-17T10:45:08,2026-09-19,web_visit: Silverlake Works Maintenance,cancelled,expired,true
+T000944,A000944,A0300,R04,2026-09-17T11:25:25,2026-09-19,new_hire: Saltmarsh Logistics,cancelled,dismissed,true
+T000945,A000945,A0071,R09,2026-09-17T11:58:07,2026-09-19,new_hire: Hollin Stores,completed,acted,true
+T000946,A000946,A0046,R10,2026-09-17T13:03:56,2026-09-19,web_visit: Ridgeway Installations,completed,acted,true
+T000947,A000947,A0033,R11,2026-09-17T17:02:15,2026-09-19,web_visit: Redwater Cross Clinics,completed,acted,true
+T000948,A000948,A0596,R10,2026-09-17T18:52:30,2026-09-19,company_news: Quillgate Gate Medical Transport,cancelled,expired,true
+T000949,A000949,A0390,R07,2026-09-17T19:11:01,2026-09-19,job_advert: Lowmoor Yard Market,cancelled,expired,true
+T000950,A000950,A0453,R11,2026-09-17T19:46:56,2026-09-19,web_visit: Ironbridge Distribution,completed,acted,true
+T000951,A000951,A0405,R07,2026-09-18T06:51:01,2026-09-20,web_visit: Thornbury Cross Medical Transport,completed,acted,true
+T000952,A000952,A0295,R11,2026-09-18T09:26:52,2026-09-20,web_visit: Harbor Cargo,completed,acted,true
+T000953,A000953,A0311,R10,2026-09-18T18:02:38,2026-09-20,partner_post: Blackthorn Ridge Installations,completed,acted,true
+T000954,A000954,A0265,R07,2026-09-19T11:08:20,2026-09-21,web_visit: Summerfield Care Group,cancelled,expired,true
+T000955,A000955,A0291,R10,2026-09-19T14:55:00,2026-09-21,web_visit: Glenmoor Vale Field Services,cancelled,expired,true
+T000956,A000956,A0185,R07,2026-09-19T16:20:00,2026-09-21,web_visit: Brackenridge Ridge Field Services,cancelled,expired,true
+T000957,A000957,A0256,R05,2026-09-20T06:42:42,2026-09-22,job_advert: Willowmere Vale Stores,completed,acted,true
+T000958,A000958,A0386,R11,2026-09-20T12:04:21,2026-09-22,company_news: Quillgate Courier,completed,acted,true
+T000959,A000959,A0343,R05,2026-09-20T12:32:56,2026-09-22,web_visit: Kestrel Ridge Market,cancelled,expired,true
+T000960,A000960,A0263,R10,2026-09-20T13:33:04,2026-09-22,new_hire: Otterburn Field Services,cancelled,expired,true
+T000961,A000961,A0315,R09,2026-09-20T14:45:59,2026-09-22,web_visit: Windrush Works Home & Garden,completed,acted,true
+T000962,A000962,A0500,R07,2026-09-20T15:45:21,2026-09-22,partner_post: Sandford Bay Health Services,cancelled,expired,true
+T000963,A000963,A0475,R08,2026-09-20T18:47:54,2026-09-22,new_hire: Whitlock Works Technical Services,cancelled,expired,true
+T000964,A000964,A0508,R09,2026-09-21T17:45:19,2026-09-23,web_visit: Ridgeway Distribution,cancelled,expired,true
+T000965,A000965,A0316,R07,2026-09-22T07:29:47,2026-09-24,web_visit: Fallowmere Line Home & Garden,cancelled,dismissed,true
+T000966,A000966,A0338,R07,2026-09-22T12:34:54,2026-09-24,web_visit: Summerfield Yard Engineering Services,completed,acted,true
+T000967,A000967,A0571,R07,2026-09-22T19:19:16,2026-09-24,partner_post: Marlow Maintenance,cancelled,dismissed,true
+T000968,A000968,A0065,R08,2026-09-23T07:28:17,2026-09-25,web_visit: Rowanbank Transport,cancelled,expired,true
+T000969,A000969,A0032,R10,2026-09-23T10:35:04,2026-09-25,web_visit: Kingsmead Technical Services,cancelled,expired,true
+T000970,A000970,A0423,R11,2026-09-23T11:37:12,2026-09-25,web_visit: Blackthorn Point Market,completed,acted,true
+T000971,A000971,A0356,R05,2026-09-24T14:09:38,2026-09-26,web_visit: Windrush Market,completed,acted,true
+T000972,A000972,A0248,R10,2026-09-24T17:09:54,2026-09-26,web_visit: Northfold Line Home Care,cancelled,expired,true
+T000973,A000973,A0085,R07,2026-09-24T18:14:34,2026-09-26,new_hire: Windrush Reach Maintenance,cancelled,expired,true
+T000974,A000974,A0178,R10,2026-09-25T06:24:46,2026-09-27,partner_post: Blackthorn Engineering Services,cancelled,expired,true
+T000975,A000975,A0554,R07,2026-09-25T07:20:30,2026-09-27,web_visit: Dunmore Point Installations,cancelled,expired,true
+T000976,A000976,A0494,R09,2026-09-25T07:27:12,2026-09-27,web_visit: Harbor Stores,cancelled,expired,true
+T000977,A000977,A0187,R11,2026-09-25T09:43:14,2026-09-27,web_visit: Thornbury Cargo,cancelled,expired,true
+T000978,A000978,A0470,R04,2026-09-25T11:45:10,2026-09-27,web_visit: Ambergate Cargo,cancelled,expired,true
+T000979,A000979,A0162,R04,2026-09-26T15:56:52,2026-09-28,job_advert: Millbrook Freight,completed,acted,true
+T000980,A000980,A0577,R11,2026-09-27T07:48:57,2026-09-29,web_visit: Redwater Yard Health Services,completed,acted,true
+T000981,A000981,A0156,R11,2026-09-27T08:44:43,2026-09-29,job_advert: Ashgrove Home Care,cancelled,dismissed,true
+T000982,A000982,A0057,R10,2026-09-28T06:48:37,2026-09-30,web_visit: Tidewell Cross Field Services,cancelled,dismissed,true
+T000983,A000983,A0143,R04,2026-09-28T09:57:33,2026-09-30,web_visit: Harbor Distribution,completed,acted,true
+T000984,A000984,A0444,R05,2026-09-28T14:50:09,2026-09-30,web_visit: Dunmore Retail,cancelled,expired,true
+T000985,A000985,A0370,R07,2026-09-29T06:49:52,2026-10-01,new_hire: Redwater Grocers,completed,acted,true
+T000986,A000986,A0002,R07,2026-09-29T07:42:14,2026-10-01,web_visit: Kingsmead Cross Field Services,cancelled,dismissed,true
+T000987,A000987,A0446,R11,2026-09-29T13:21:29,2026-10-01,new_hire: Whitlock Yard Health Services,completed,acted,true
+T000988,A000988,A0424,R11,2026-09-29T14:57:12,2026-10-01,web_visit: Copperfield Gate Retail,completed,acted,true
+T000989,A000989,A0335,R04,2026-09-29T16:11:34,2026-10-01,web_visit: Maplecross Distribution,cancelled,dismissed,true
+T000990,A000990,A0427,R04,2026-09-29T17:31:20,2026-10-01,partner_post: Ambergate Freight,cancelled,dismissed,true
+T000991,A000991,A0199,R08,2026-09-29T17:40:33,2026-10-01,web_visit: Sandford Gate Installations,cancelled,dismissed,true
+T000992,A000992,A0491,R10,2026-09-29T18:53:09,2026-10-01,web_visit: Ambergate Cross Technical Services,cancelled,dismissed,true
+T000993,A000993,A0330,R11,2026-09-30T08:48:42,2026-10-02,web_visit: Zephyr Works Medical Transport,cancelled,dismissed,true
+T000994,A000994,A0150,R10,2026-09-30T16:17:25,2026-10-02,web_visit: Quillgate Field Services,cancelled,expired,true
+T000995,A000995,A0439,R10,2026-09-30T18:13:30,2026-10-02,web_visit: Hazelwick Maintenance,completed,acted,true
+T000996,A000996,A0069,R11,2026-09-30T19:45:48,2026-10-02,web_visit: Maplecross Line Grocers,completed,acted,true
+T000997,A000997,A0078,R10,2026-10-01T16:36:37,2026-10-03,web_visit: Blackthorn Field Services,cancelled,expired,true
+T000998,A000998,A0541,R05,2026-10-02T06:37:26,2026-10-04,web_visit: Brightwell Market,cancelled,expired,true
+T000999,A000999,A0371,R10,2026-10-02T08:11:57,2026-10-04,web_visit: Summerfield Health Services,cancelled,expired,true
+T001000,A001000,A0402,R05,2026-10-02T12:31:47,2026-10-04,new_hire: Cobalt Bay Transport,completed,acted,true
+T001001,A001001,A0120,R11,2026-10-02T15:14:07,2026-10-04,new_hire: Stonebrook Vale Distribution,completed,acted,true
+T001002,A001002,A0564,R04,2026-10-02T17:41:33,2026-10-04,web_visit: Copperfield Haulage,completed,acted,true
+T001003,A001003,A0266,R09,2026-10-03T06:56:48,2026-10-05,web_visit: Ashgrove Gate Cargo,cancelled,dismissed,true
+T001004,A001004,A0260,R11,2026-10-03T08:11:13,2026-10-05,job_advert: Fallowmere Logistics,cancelled,expired,true
+T001005,A001005,A0007,R05,2026-10-03T10:13:32,2026-10-05,web_visit: Dunmore Ridge Logistics,cancelled,dismissed,true
+T001006,A001006,A0549,R08,2026-10-04T13:48:31,2026-10-06,web_visit: Larchmoor Vale Maintenance,cancelled,expired,true
+T001007,A001007,A0194,R09,2026-10-04T14:49:17,2026-10-06,new_hire: Gresham Grocers,cancelled,dismissed,true
+T001008,A001008,A0030,R08,2026-10-04T14:51:56,2026-10-06,partner_post: Hollin Reach Installations,cancelled,expired,true
+T001009,A001009,A0517,R05,2026-10-04T18:42:36,2026-10-06,web_visit: Hazelwick Bridge Freight,cancelled,expired,true
+T001010,A001010,A0570,R07,2026-10-04T19:31:54,2026-10-06,web_visit: Kingsmead Line Maintenance,cancelled,expired,true
+T001011,A001011,A0256,R05,2026-10-05T06:32:46,2026-10-07,web_visit: Willowmere Vale Stores,cancelled,dismissed,true
+T001012,A001012,A0503,R07,2026-10-05T08:14:29,2026-10-07,web_visit: Kestrel Technical Services,completed,acted,true
+T001013,A001013,A0544,R07,2026-10-05T08:15:41,2026-10-07,web_visit: Whitlock Yard Clinics,cancelled,expired,true
+T001014,A001014,A0480,R07,2026-10-05T11:03:01,2026-10-07,web_visit: Lowmoor Reach Home Care,cancelled,dismissed,true
+T001015,A001015,A0379,R05,2026-10-06T06:02:07,2026-10-08,web_visit: Willowmere Works Courier,cancelled,expired,true
+T001016,A001016,A0102,R04,2026-10-06T07:33:09,2026-10-08,partner_post: Greywater Freight,completed,acted,true
+T001017,A001017,A0381,R07,2026-10-06T11:25:56,2026-10-08,web_visit: Silverlake Installations,cancelled,expired,true
+T001018,A001018,A0097,R05,2026-10-06T14:58:11,2026-10-08,web_visit: Foxhollow Gate Retail,cancelled,expired,true
+T001019,A001019,A0263,R10,2026-10-07T07:11:57,2026-10-09,web_visit: Otterburn Field Services,completed,acted,true
+T001020,A001020,A0583,R10,2026-10-07T08:23:34,2026-10-09,company_news: Saltmarsh Line Clinics,cancelled,expired,true
+T001021,A001021,A0258,R07,2026-10-07T12:27:34,2026-10-09,new_hire: Greywater Home Care,cancelled,expired,true
+T001022,A001022,A0234,R04,2026-10-07T19:06:31,2026-10-09,web_visit: Halcyon Distribution,cancelled,expired,true
+T001023,A001023,A0386,R11,2026-10-08T08:24:33,2026-10-10,web_visit: Quillgate Courier,completed,acted,true
+T001024,A001024,A0442,R11,2026-10-08T13:38:16,2026-10-10,new_hire: Hollin Yard Transport,completed,acted,true
+T001025,A001025,A0287,R05,2026-10-08T18:33:09,2026-10-10,web_visit: Kelderby Bridge Engineering Services,cancelled,dismissed,true
+T001026,A001026,A0449,R05,2026-10-09T08:27:23,2026-10-11,web_visit: Clearwell Installations,cancelled,expired,true
+T001027,A001027,A0119,R09,2026-10-09T09:04:48,2026-10-11,new_hire: Windrush Cargo,cancelled,expired,true
+T001028,A001028,A0579,R04,2026-10-09T16:25:37,2026-10-11,web_visit: Brightwell Transport,cancelled,dismissed,true
+T001029,A001029,A0071,R09,2026-10-10T08:12:01,2026-10-12,web_visit: Hollin Stores,cancelled,expired,true
+T001030,A001030,A0327,R10,2026-10-10T13:13:39,2026-10-12,web_visit: Orchard Maintenance,cancelled,expired,true
+T001031,A001031,A0452,R07,2026-10-10T14:58:44,2026-10-12,new_hire: Everley Technical Services,completed,acted,true
+T001032,A001032,A0468,R10,2026-10-10T16:03:01,2026-10-12,partner_post: Larchmoor Care Group,completed,acted,true
+T001033,A001033,A0430,R11,2026-10-10T17:41:46,2026-10-12,web_visit: Bellwether Transport,cancelled,expired,true
+T001034,A001034,A0310,R10,2026-10-10T19:18:02,2026-10-12,web_visit: Yarrow Ridge Home Care,cancelled,expired,true
+T001035,A001035,A0208,R08,2026-10-11T10:51:23,2026-10-13,web_visit: Bellwether Haulage,cancelled,dismissed,true
+T001036,A001036,A0548,R10,2026-10-12T06:08:06,2026-10-14,web_visit: Eskdale Clinics,completed,acted,true
+T001037,A001037,A0511,R08,2026-10-12T06:19:35,2026-10-14,web_visit: Zephyr Point Distribution,cancelled,dismissed,true
+T001038,A001038,A0590,R05,2026-10-12T07:53:33,2026-10-14,job_advert: Ashgrove Line Cargo,cancelled,expired,true
+T001039,A001039,A0586,R10,2026-10-12T10:13:55,2026-10-14,web_visit: Northfold Works Maintenance,cancelled,dismissed,true
+T001040,A001040,A0046,R10,2026-10-12T11:28:10,2026-10-14,web_visit: Ridgeway Installations,cancelled,expired,true
+T001041,A001041,A0333,R05,2026-10-12T14:57:30,2026-10-14,new_hire: Redwater Maintenance,cancelled,dismissed,true
+T001042,A001042,A0197,R10,2026-10-13T08:00:00,2026-10-15,web_visit: Stonebrook Care Group,cancelled,expired,true
+T001043,A001043,A0265,R07,2026-10-13T07:17:04,2026-10-15,job_advert: Summerfield Care Group,cancelled,expired,true
+T001044,A001044,A0167,R04,2026-10-13T10:02:26,2026-10-15,new_hire: Bellwether Courier,cancelled,expired,true
+T001045,A001045,A0342,R07,2026-10-14T14:32:47,2026-10-16,web_visit: Willowmere Yard Installations,cancelled,expired,true
+T001046,A001046,A0472,R11,2026-10-14T18:55:51,2026-10-16,web_visit: Copperfield Gate Care Group,cancelled,expired,true
+T001047,A001047,A0042,R10,2026-10-14T18:59:23,2026-10-16,web_visit: Marlow Medical Transport,completed,acted,true
+T001048,A001048,A0508,R09,2026-10-15T07:47:02,2026-10-17,partner_post: Ridgeway Distribution,cancelled,expired,true
+T001049,A001049,A0499,R05,2026-10-15T07:53:19,2026-10-17,new_hire: Wexcombe Technical Services,cancelled,dismissed,true
+T001050,A001050,A0232,R11,2026-10-15T10:24:09,2026-10-17,job_advert: Pinecrest Medical Transport,cancelled,dismissed,true
+T001051,A001051,A0577,R11,2026-10-16T08:13:48,2026-10-18,company_news: Redwater Yard Health Services,completed,acted,true
+T001052,A001052,A0594,R11,2026-10-16T10:13:49,2026-10-18,new_hire: Glenmoor Home Care,cancelled,expired,true
+T001053,A001053,A0181,R10,2026-10-16T10:18:18,2026-10-18,job_advert: Fernhill Bay Clinics,completed,acted,true
+T001054,A001054,A0189,R11,2026-10-16T11:57:42,2026-10-18,job_advert: Eastvale Line Transport,cancelled,expired,true
+T001055,A001055,A0347,R10,2026-10-16T12:49:05,2026-10-18,web_visit: Eastvale Clinics,cancelled,expired,true
+T001056,A001056,A0242,R10,2026-10-16T13:19:46,2026-10-18,job_advert: Ironbridge Yard Care Group,completed,acted,true
+T001057,A001057,A0382,R07,2026-10-16T19:04:22,2026-10-18,new_hire: Raventhorpe Clinics,cancelled,expired,true
+T001058,A001058,A0153,R04,2026-10-17T09:49:22,2026-10-19,partner_post: Northfold Cross Courier,cancelled,dismissed,true
+T001059,A001059,A0247,R10,2026-10-17T12:36:47,2026-10-19,web_visit: Juniper Bridge Field Services,completed,acted,true
+T001060,A001060,A0553,R10,2026-10-18T06:33:22,2026-10-20,job_advert: Summerfield Clinics,cancelled,expired,true
+T001061,A001061,A0209,R07,2026-10-18T07:53:54,2026-10-20,new_hire: Willowmere Gate Grocers,cancelled,expired,true
+T001062,A001062,A0444,R05,2026-10-18T08:19:32,2026-10-20,web_visit: Dunmore Retail,completed,acted,true
+T001063,A001063,A0306,R11,2026-10-18T09:45:51,2026-10-20,web_visit: Maplecross Care Group,cancelled,expired,true
+T001064,A001064,A0133,R10,2026-10-18T13:06:35,2026-10-20,web_visit: Thornbury Yard Field Services,completed,acted,true
+T001065,A001065,A0143,R04,2026-10-18T15:14:44,2026-10-20,company_news: Harbor Distribution,cancelled,expired,true
+T001066,A001066,A0439,R10,2026-10-18T17:16:39,2026-10-20,job_advert: Hazelwick Maintenance,completed,acted,true
+T001067,A001067,A0051,R09,2026-10-18T18:44:23,2026-10-20,new_hire: Thornbury Retail,cancelled,expired,true
+T001068,A001068,A0007,R05,2026-10-19T06:18:22,2026-10-21,web_visit: Dunmore Ridge Logistics,cancelled,expired,true
+T001069,A001069,A0149,R05,2026-10-19T09:16:56,2026-10-21,web_visit: Hazelwick Stores,completed,acted,true
+T001070,A001070,A0338,R07,2026-10-19T13:18:21,2026-10-21,web_visit: Summerfield Yard Engineering Services,cancelled,expired,true
+T001071,A001071,A0150,R10,2026-10-19T14:42:42,2026-10-21,web_visit: Quillgate Field Services,cancelled,dismissed,true
+T001072,A001072,A0507,R05,2026-10-19T15:49:44,2026-10-21,web_visit: Rowanbank Installations,cancelled,expired,true
+T001073,A001073,A0273,R07,2026-10-20T06:40:38,2026-10-22,web_visit: Windrush Clinics,completed,acted,true
+T001074,A001074,A0030,R08,2026-10-20T12:57:28,2026-10-22,web_visit: Hollin Reach Installations,cancelled,expired,true
+T001075,A001075,A0256,R05,2026-10-20T14:03:24,2026-10-22,job_advert: Willowmere Vale Stores,completed,acted,true
+T001076,A001076,A0092,R10,2026-10-20T15:50:46,2026-10-22,partner_post: Inglenook Care Group,completed,acted,true
+T001077,A001077,A0413,R11,2026-10-20T18:49:45,2026-10-22,web_visit: Oakhurst Yard Care Group,cancelled,expired,true
+T001078,A001078,A0535,R10,2026-10-21T06:35:16,2026-10-23,web_visit: Quillgate Works Home Care,cancelled,expired,true
+T001079,A001079,A0085,R07,2026-10-21T08:25:39,2026-10-23,web_visit: Windrush Reach Maintenance,completed,acted,true
+T001080,A001080,A0015,R05,2026-10-21T15:20:57,2026-10-23,web_visit: Pendle Yard Retail,completed,acted,true
+T001081,A001081,A0480,R07,2026-10-21T16:13:12,2026-10-23,company_news: Lowmoor Reach Home Care,completed,acted,true
+T001082,A001082,A0002,R07,2026-10-21T17:49:50,2026-10-23,web_visit: Kingsmead Cross Field Services,cancelled,expired,true
+T001083,A001083,A0379,R05,2026-10-22T06:56:16,2026-10-24,company_news: Willowmere Works Courier,cancelled,dismissed,true
+T001084,A001084,A0424,R11,2026-10-22T07:11:13,2026-10-24,web_visit: Copperfield Gate Retail,cancelled,expired,true
+T001085,A001085,A0057,R10,2026-10-22T15:07:22,2026-10-24,web_visit: Tidewell Cross Field Services,completed,acted,true
+T001086,A001086,A0259,R07,2026-10-23T09:16:35,2026-10-25,web_visit: Halcyon Point Installations,cancelled,dismissed,true
+T001087,A001087,A0348,R05,2026-10-23T09:23:41,2026-10-25,web_visit: Rowanbank Line Maintenance,completed,acted,true
+T001088,A001088,A0246,R07,2026-10-23T12:08:01,2026-10-25,web_visit: Yarrow Technical Services,cancelled,expired,true
+T001089,A001089,A0195,R04,2026-10-23T18:14:47,2026-10-25,new_hire: Birchfield Cargo,cancelled,expired,true
+T001090,A001090,A0365,R10,2026-10-24T07:53:46,2026-10-26,web_visit: Ashgrove Works Home Care,completed,acted,true
+T001091,A001091,A0204,R07,2026-10-24T10:13:46,2026-10-26,job_advert: Hazelwick Point Engineering Services,cancelled,expired,true
+T001092,A001092,A0295,R11,2026-10-24T10:34:57,2026-10-26,web_visit: Harbor Cargo,completed,acted,true
+T001093,A001093,A0481,R07,2026-10-24T10:36:33,2026-10-26,new_hire: Ridgeway Medical Transport,cancelled,expired,true
+T001094,A001094,A0168,R08,2026-10-24T11:42:10,2026-10-26,web_visit: Merrow Yard Logistics,completed,acted,true
+T001095,A001095,A0351,R11,2026-10-24T13:27:15,2026-10-26,web_visit: Inglenook Quay Retail,cancelled,expired,true
+T001096,A001096,A0304,R11,2026-10-24T16:01:35,2026-10-26,web_visit: Summerfield Cross Grocers,cancelled,dismissed,true
+T001097,A001097,A0260,R11,2026-10-26T08:00:00,2026-10-28,job_advert: Fallowmere Logistics,cancelled,expired,true
+T001098,A001098,A0258,R07,2026-10-24T16:04:51,2026-10-26,web_visit: Greywater Home Care,cancelled,dismissed,true
+T001099,A001099,A0233,R07,2026-10-26T08:00:00,2026-10-28,web_visit: Glenmoor Field Services,cancelled,expired,true
+T001100,A001100,A0101,R08,2026-10-25T13:32:16,2026-10-27,new_hire: Marlow Gate Technical Services,cancelled,dismissed,true
+T001101,A001101,A0203,R09,2026-10-25T16:31:26,2026-10-27,job_advert: Kingsmead Haulage,completed,acted,true
+T001102,A001102,A0069,R11,2026-10-26T06:51:00,2026-10-28,web_visit: Maplecross Line Grocers,cancelled,dismissed,true
+T001103,A001103,A0500,R07,2026-10-26T07:28:00,2026-10-28,web_visit: Sandford Bay Health Services,cancelled,expired,true
+T001104,A001104,A0596,R10,2026-10-26T09:11:08,2026-10-28,web_visit: Quillgate Gate Medical Transport,cancelled,expired,true
+T001105,A001105,A0428,R07,2026-10-26T09:44:10,2026-10-28,web_visit: Silverlake Bridge Medical Transport,cancelled,expired,true
+T001106,A001106,A0353,R05,2026-10-26T10:26:35,2026-10-28,job_advert: Halcyon Cross Field Services,completed,acted,true
+T001107,A001107,A0316,R07,2026-10-27T10:58:44,2026-10-29,new_hire: Fallowmere Line Home & Garden,cancelled,expired,true
+T001108,A001108,A0330,R11,2026-10-27T11:59:52,2026-10-29,job_advert: Zephyr Works Medical Transport,cancelled,expired,true
+T001109,A001109,A0449,R05,2026-10-27T14:59:01,2026-10-29,web_visit: Clearwell Installations,completed,acted,true
+T001110,A001110,A0118,R08,2026-10-27T15:38:25,2026-10-29,web_visit: Gresham Field Services,completed,acted,true
+T001111,A001111,A0447,R04,2026-10-27T16:13:14,2026-10-29,web_visit: Raventhorpe Transport,cancelled,expired,true
+T001112,A001112,A0598,R05,2026-10-28T10:18:14,2026-10-30,job_advert: Sandford Bay Maintenance,cancelled,dismissed,true
+T001113,A001113,A0371,R10,2026-10-28T14:26:31,2026-10-30,web_visit: Summerfield Health Services,cancelled,expired,true
+T001114,A001114,A0597,R08,2026-10-29T08:40:17,2026-10-31,new_hire: Pendle Bridge Logistics,cancelled,expired,true
+T001115,A001115,A0453,R11,2026-10-29T12:03:58,2026-10-31,web_visit: Ironbridge Distribution,cancelled,dismissed,true
+T001116,A001116,A0207,R07,2026-10-29T12:07:04,2026-10-31,new_hire: Eskdale Field Services,completed,acted,true
+T001117,A001117,A0548,R10,2026-10-30T06:13:24,2026-11-01,web_visit: Eskdale Clinics,cancelled,expired,true
+T001118,A001118,A0155,R11,2026-10-30T15:55:45,2026-11-01,new_hire: Fernhill Health Services,cancelled,dismissed,true
+T001119,A001119,A0361,R10,2026-10-31T09:07:13,2026-11-02,web_visit: Kingsmead Maintenance,cancelled,dismissed,true
+T001120,A001120,A0232,R11,2026-10-31T15:25:58,2026-11-02,new_hire: Pinecrest Medical Transport,cancelled,dismissed,true
+T001121,A001121,A0075,R11,2026-10-31T16:53:22,2026-11-02,new_hire: Valewood Reach Stores,cancelled,expired,true
+T001122,A001122,A0423,R11,2026-11-01T06:38:24,2026-11-03,web_visit: Blackthorn Point Market,cancelled,dismissed,true
+T001123,A001123,A0570,R07,2026-11-01T13:46:17,2026-11-03,web_visit: Kingsmead Line Maintenance,cancelled,dismissed,true
+T001124,A001124,A0152,R11,2026-11-02T07:57:22,2026-11-04,web_visit: Glenmoor Quay Stores,cancelled,dismissed,true
+T001125,A001125,A0508,R09,2026-11-02T11:43:57,2026-11-04,web_visit: Ridgeway Distribution,cancelled,dismissed,true
+T001126,A001126,A0181,R10,2026-11-02T13:09:08,2026-11-04,web_visit: Fernhill Bay Clinics,cancelled,expired,true
+T001127,A001127,A0254,R04,2026-11-02T14:12:54,2026-11-04,web_visit: Everley Gate Courier,cancelled,expired,true
+T001128,A001128,A0486,R07,2026-11-02T15:38:06,2026-11-04,new_hire: Drummond Ridge Maintenance,cancelled,expired,true
+T001129,A001129,A0357,R11,2026-11-03T10:26:20,2026-11-05,web_visit: Thornbury Quay Cargo,completed,acted,true
+T001130,A001130,A0517,R05,2026-11-03T11:40:44,2026-11-05,company_news: Hazelwick Bridge Freight,cancelled,dismissed,true
+T001131,A001131,A0544,R07,2026-11-03T12:21:08,2026-11-05,job_advert: Whitlock Yard Clinics,completed,acted,true
+T001132,A001132,A0587,R08,2026-11-03T18:22:30,2026-11-05,web_visit: Fallowmere Haulage,cancelled,expired,true
+T001133,A001133,A0116,R11,2026-11-03T19:22:55,2026-11-05,web_visit: Stonebrook Logistics,cancelled,expired,true
+T001134,A001134,A0042,R10,2026-11-04T08:21:38,2026-11-06,web_visit: Marlow Medical Transport,completed,acted,true
+T001135,A001135,A0400,R07,2026-11-04T08:51:43,2026-11-06,web_visit: Thornbury Installations,cancelled,expired,true
+T001136,A001136,A0557,R04,2026-11-04T10:03:06,2026-11-06,new_hire: Orchard Freight,completed,acted,true
+T001137,A001137,A0577,R11,2026-11-04T14:15:57,2026-11-06,partner_post: Redwater Yard Health Services,cancelled,expired,true
+T001138,A001138,A0438,R08,2026-11-04T15:37:19,2026-11-06,web_visit: Fallowmere Transport,cancelled,expired,true
+T001139,A001139,A0265,R07,2026-11-04T16:02:33,2026-11-06,partner_post: Summerfield Care Group,cancelled,dismissed,true
+T001140,A001140,A0470,R04,2026-11-05T15:54:35,2026-11-07,web_visit: Ambergate Cargo,cancelled,expired,true
+T001141,A001141,A0293,R07,2026-11-05T19:38:13,2026-11-07,partner_post: Eskdale Technical Services,completed,acted,true
+T001142,A001142,A0150,R10,2026-11-06T10:08:49,2026-11-08,partner_post: Quillgate Field Services,cancelled,expired,true
+T001143,A001143,A0331,R07,2026-11-06T18:07:20,2026-11-08,web_visit: Kelderby Health Services,completed,acted,true
+T001144,A001144,A0100,R10,2026-11-06T19:33:20,2026-11-08,web_visit: Windrush Ridge Engineering Services,completed,acted,true
+T001145,A001145,A0281,R05,2026-11-07T13:37:12,2026-11-09,web_visit: Merrow Gate Field Services,cancelled,dismissed,true
+T001146,A001146,A0287,R05,2026-11-07T15:37:29,2026-11-09,web_visit: Kelderby Bridge Engineering Services,cancelled,expired,true
+T001147,A001147,A0272,R11,2026-11-07T16:50:46,2026-11-09,web_visit: Ironbridge Bridge Stores,cancelled,expired,true
+T001148,A001148,A0084,R07,2026-11-07T16:53:50,2026-11-09,web_visit: Summerfield Quay Health Services,cancelled,expired,true
+T001149,A001149,A0312,R10,2026-11-07T17:31:37,2026-11-09,web_visit: Otterburn Maintenance,cancelled,dismissed,true
+T001150,A001150,A0446,R11,2026-11-07T19:09:18,2026-11-09,web_visit: Whitlock Yard Health Services,cancelled,dismissed,true
+T001151,A001151,A0599,R05,2026-11-08T12:05:50,2026-11-10,web_visit: Redwater Freight,cancelled,expired,true
+T001152,A001152,A0258,R07,2026-11-08T15:02:54,2026-11-10,web_visit: Greywater Home Care,completed,acted,true
+T001153,A001153,A0186,R05,2026-11-09T07:02:16,2026-11-11,web_visit: Tidewell Ridge Market,cancelled,expired,true
+T001154,A001154,A0133,R10,2026-11-09T07:46:40,2026-11-11,web_visit: Thornbury Yard Field Services,cancelled,expired,true
+T001155,A001155,A0214,R07,2026-11-09T11:37:24,2026-11-11,web_visit: Eastvale Works Engineering Services,cancelled,expired,true
+T001156,A001156,A0169,R11,2026-11-09T11:50:07,2026-11-11,job_advert: Kestrel Market,completed,acted,true
+T001157,A001157,A0102,R04,2026-11-09T13:14:05,2026-11-11,web_visit: Greywater Freight,cancelled,expired,true
+T001158,A001158,A0136,R05,2026-11-09T15:24:27,2026-11-11,job_advert: Alder Bay Installations,cancelled,expired,true
+T001159,A001159,A0212,R08,2026-11-09T18:33:06,2026-11-11,web_visit: Halcyon Reach Field Services,cancelled,expired,true
+T001160,A001160,A0498,R10,2026-11-10T13:18:51,2026-11-12,web_visit: Rowanbank Field Services,cancelled,expired,true
+T001161,A001161,A0431,R10,2026-11-10T17:12:14,2026-11-12,web_visit: Linden Works Field Services,cancelled,dismissed,true
+T001162,A001162,A0414,R05,2026-11-11T15:12:56,2026-11-13,new_hire: Oakhurst Engineering Services,cancelled,expired,true
+T001163,A001163,A0323,R10,2026-11-11T17:03:30,2026-11-13,web_visit: Garnet Ridge Medical Transport,completed,acted,true
+T001164,A001164,A0005,R09,2026-11-12T11:03:40,2026-11-14,web_visit: Rowanbank Point Home & Garden,cancelled,expired,true
+T001165,A001165,A0266,R09,2026-11-12T11:20:58,2026-11-14,new_hire: Ashgrove Gate Cargo,cancelled,expired,true
+T001166,A001166,A0558,R09,2026-11-12T11:45:23,2026-11-14,web_visit: Gresham Retail,completed,acted,true
+T001167,A001167,A0538,R10,2026-11-12T12:20:06,2026-11-14,web_visit: Summerfield Cross Field Services,cancelled,expired,true
+T001168,A001168,A0353,R05,2026-11-12T12:21:27,2026-11-14,web_visit: Halcyon Cross Field Services,completed,acted,true
+T001169,A001169,A0196,R11,2026-11-12T13:25:37,2026-11-14,web_visit: Fernhill Home Care,completed,acted,true
+T001170,A001170,A0512,R07,2026-11-12T16:44:56,2026-11-14,job_advert: Silverlake Health Services,completed,acted,true
+T001171,A001171,A0412,R07,2026-11-12T18:14:55,2026-11-14,new_hire: Ridgeway Home Care,cancelled,expired,true
+T001172,A001172,A0427,R04,2026-11-12T18:27:07,2026-11-14,web_visit: Ambergate Freight,cancelled,expired,true
+T001173,A001173,A0341,R07,2026-11-12T19:00:53,2026-11-14,partner_post: Northfold Engineering Services,cancelled,dismissed,true
+T001174,A001174,A0007,R05,2026-11-13T09:46:48,2026-11-15,company_news: Dunmore Ridge Logistics,cancelled,expired,true
+T001175,A001175,A0041,R09,2026-11-13T11:11:39,2026-11-15,web_visit: Yarrow Haulage,cancelled,expired,true
+T001176,A001176,A0233,R07,2026-11-13T11:42:38,2026-11-15,job_advert: Glenmoor Field Services,completed,acted,true
+T001177,A001177,A0178,R10,2026-11-13T11:48:49,2026-11-15,web_visit: Blackthorn Engineering Services,cancelled,dismissed,true
+T001178,A001178,A0015,R05,2026-11-13T12:53:28,2026-11-15,company_news: Pendle Yard Retail,cancelled,dismissed,true
+T001179,A001179,A0085,R07,2026-11-13T13:53:53,2026-11-15,web_visit: Windrush Reach Maintenance,cancelled,expired,true
+T001180,A001180,A0506,R09,2026-11-13T18:44:49,2026-11-15,partner_post: Cobalt Courier,cancelled,dismissed,true
+T001181,A001181,A0578,R05,2026-11-14T12:25:49,2026-11-16,web_visit: Elmstead Distribution,completed,acted,true
+T001182,A001182,A0030,R08,2026-11-14T16:35:53,2026-11-16,web_visit: Hollin Reach Installations,cancelled,expired,true
+T001183,A001183,A0424,R11,2026-11-14T18:24:35,2026-11-16,web_visit: Copperfield Gate Retail,cancelled,dismissed,true
+T001184,A001184,A0092,R10,2026-11-15T07:04:26,2026-11-17,web_visit: Inglenook Care Group,completed,acted,true
+T001185,A001185,A0393,R07,2026-11-15T08:25:21,2026-11-17,company_news: Brightwell Home Care,cancelled,expired,true
+T001186,A001186,A0197,R10,2026-11-15T08:40:28,2026-11-17,web_visit: Stonebrook Care Group,cancelled,expired,true
+T001187,A001187,A0386,R11,2026-11-15T09:30:18,2026-11-17,web_visit: Quillgate Courier,cancelled,expired,true
+T001188,A001188,A0013,R09,2026-11-15T12:27:05,2026-11-17,web_visit: Glenmoor Vale Home & Garden,completed,acted,true
+T001189,A001189,A0335,R04,2026-11-15T15:28:28,2026-11-17,web_visit: Maplecross Distribution,cancelled,dismissed,true
+T001190,A001190,A0003,R09,2026-11-15T16:09:16,2026-11-17,web_visit: Ridgeway Works Transport,cancelled,expired,true
+T001191,A001191,A0596,R10,2026-11-15T16:45:03,2026-11-17,web_visit: Quillgate Gate Medical Transport,completed,acted,true
+T001192,A001192,A0176,R10,2026-11-16T08:00:00,2026-11-18,web_visit: Quillgate Care Group,completed,acted,true
+T001193,A001193,A0568,R09,2026-11-16T10:00:05,2026-11-18,web_visit: Pendle Distribution,cancelled,expired,true
+T001194,A001194,A0369,R11,2026-11-16T12:49:38,2026-11-18,job_advert: Valewood Yard Clinics,cancelled,expired,true
+T001195,A001195,A0204,R07,2026-11-16T14:25:50,2026-11-18,new_hire: Hazelwick Point Engineering Services,cancelled,dismissed,true
+T001196,A001196,A0419,R11,2026-11-16T16:12:59,2026-11-18,new_hire: Larchmoor Retail,completed,acted,true
+T001197,A001197,A0590,R05,2026-11-16T18:46:50,2026-11-18,web_visit: Ashgrove Line Cargo,completed,acted,true
+T001198,A001198,A0478,R05,2026-11-17T08:39:56,2026-11-19,web_visit: Tallow Field Services,cancelled,expired,true
+T001199,A001199,A0370,R07,2026-11-17T12:32:21,2026-11-19,web_visit: Redwater Grocers,cancelled,expired,true
+T001200,A001200,A0390,R07,2026-11-17T17:40:20,2026-11-19,web_visit: Lowmoor Yard Market,cancelled,expired,true
+T001201,A001201,A0580,R11,2026-11-18T07:03:09,2026-11-20,web_visit: Farrowdale Line Care Group,cancelled,dismissed,true
+T001202,A001202,A0443,R10,2026-11-18T07:49:55,2026-11-20,web_visit: Ambergate Care Group,cancelled,dismissed,true
+T001203,A001203,A0526,R07,2026-11-18T10:13:50,2026-11-20,web_visit: Eskdale Cross Engineering Services,cancelled,dismissed,true
+T001204,A001204,A0280,R08,2026-11-18T11:26:38,2026-11-20,new_hire: Raventhorpe Gate Haulage,cancelled,expired,true
+T001205,A001205,A0075,R11,2026-11-18T11:52:05,2026-11-20,web_visit: Valewood Reach Stores,cancelled,expired,true
+T001206,A001206,A0404,R08,2026-11-18T16:15:12,2026-11-20,partner_post: Redwater Logistics,cancelled,dismissed,true
+T001207,A001207,A0447,R04,2026-11-18T16:38:27,2026-11-20,web_visit: Raventhorpe Transport,cancelled,dismissed,true
+T001208,A001208,A0253,R05,2026-11-18T17:55:06,2026-11-20,job_advert: Merrow Cargo,cancelled,expired,true
+T001209,A001209,A0002,R07,2026-11-19T06:17:04,2026-11-21,web_visit: Kingsmead Cross Field Services,cancelled,expired,true
+T001210,A001210,A0061,R09,2026-11-19T06:57:24,2026-11-21,job_advert: Zephyr Courier,cancelled,dismissed,true
+T001211,A001211,A0072,R05,2026-11-19T08:41:37,2026-11-21,new_hire: Foxhollow Installations,cancelled,dismissed,true
+T001212,A001212,A0012,R11,2026-11-19T09:15:37,2026-11-21,web_visit: Valewood Courier,cancelled,expired,true
+T001213,A001213,A0278,R07,2026-11-19T09:53:52,2026-11-21,web_visit: Heronsgate Point Care Group,cancelled,expired,true
+T001214,A001214,A0059,R08,2026-11-19T13:43:42,2026-11-21,web_visit: Greywater Cross Courier,completed,acted,true
+T001215,A001215,A0499,R05,2026-11-19T18:01:19,2026-11-21,web_visit: Wexcombe Technical Services,cancelled,dismissed,true
+T001216,A001216,A0291,R07,2026-11-20T08:21:09,2026-11-22,web_visit: Glenmoor Vale Field Services,cancelled,dismissed,true
+T001217,A001217,A0265,R07,2026-11-20T09:01:05,2026-11-22,job_advert: Summerfield Care Group,cancelled,expired,true
+T001218,A001218,A0091,R04,2026-11-20T10:29:03,2026-11-22,new_hire: Blackthorn Logistics,completed,acted,true
+T001219,A001219,A0188,R10,2026-11-20T16:38:19,2026-11-22,web_visit: Tallow Care Group,cancelled,dismissed,true
+T001220,A001220,A0121,R09,2026-11-21T08:06:04,2026-11-23,web_visit: Birchfield Yard Home & Garden,completed,acted,true
+T001221,A001221,A0308,R10,2026-11-21T08:13:41,2026-11-23,web_visit: Pendle Vale Field Services,cancelled,dismissed,true
+T001222,A001222,A0156,R11,2026-11-21T09:02:52,2026-11-23,web_visit: Ashgrove Home Care,cancelled,expired,true
+T001223,A001223,A0232,R11,2026-11-21T10:04:04,2026-11-23,partner_post: Pinecrest Medical Transport,cancelled,dismissed,true
+T001224,A001224,A0491,R07,2026-11-21T11:30:50,2026-11-23,job_advert: Ambergate Cross Technical Services,cancelled,expired,true
+T001225,A001225,A0365,R10,2026-11-21T11:49:41,2026-11-23,web_visit: Ashgrove Works Home Care,cancelled,dismissed,true
+T001226,A001226,A0343,R05,2026-11-22T07:31:42,2026-11-24,web_visit: Kestrel Ridge Market,cancelled,expired,true
+T001227,A001227,A0036,R11,2026-11-22T09:31:25,2026-11-24,web_visit: Oakhurst Works Stores,cancelled,dismissed,true
+T001228,A001228,A0199,R08,2026-11-22T18:42:31,2026-11-24,web_visit: Sandford Gate Installations,completed,acted,true
+T001229,A001229,A0570,R07,2026-11-23T11:35:44,2026-11-25,web_visit: Kingsmead Line Maintenance,completed,acted,true
+T001230,A001230,A0093,R04,2026-11-23T13:34:57,2026-11-25,new_hire: Orchard Logistics,cancelled,expired,true
+T001231,A001231,A0260,R11,2026-11-23T15:47:27,2026-11-25,web_visit: Fallowmere Logistics,cancelled,dismissed,true
+T001232,A001232,A0182,R04,2026-11-23T18:15:28,2026-11-25,job_advert: Valewood Freight,completed,acted,true
+T001233,A001233,A0144,R04,2026-11-23T19:07:17,2026-11-25,job_advert: Millbrook Reach Logistics,completed,acted,true
+T001234,A001234,A0408,R05,2026-11-23T19:26:38,2026-11-25,job_advert: Silverlake Works Maintenance,completed,acted,true
+T001235,A001235,A0502,R08,2026-11-24T15:37:16,2026-11-26,new_hire: Kelderby Bridge Haulage,completed,acted,true
+T001236,A001236,A0460,R11,2026-11-25T07:43:03,2026-11-27,web_visit: Windrush Retail,cancelled,dismissed,true
+T001237,A001237,A0438,R08,2026-11-25T08:09:24,2026-11-27,job_advert: Fallowmere Transport,cancelled,dismissed,true
+T001238,A001238,A0294,R11,2026-11-25T10:52:30,2026-11-27,job_advert: Kingsmead Grocers,completed,acted,true
+T001239,A001239,A0292,R07,2026-11-25T11:25:39,2026-11-27,web_visit: Birchfield Engineering Services,cancelled,dismissed,true
+T001240,A001240,A0166,R10,2026-11-25T18:02:52,2026-11-27,job_advert: Gresham Technical Services,completed,acted,true
+T001241,A001241,A0127,R11,2026-11-27T07:47:37,2026-11-29,web_visit: Greywater Quay Transport,completed,acted,true
+T001242,A001242,A0323,R10,2026-11-27T09:03:42,2026-11-29,web_visit: Garnet Ridge Medical Transport,completed,acted,true
+T001243,A001243,A0089,R04,2026-11-27T10:44:30,2026-11-29,web_visit: Brightwell Courier,cancelled,expired,true
+T001244,A001244,A0548,R10,2026-11-27T17:11:40,2026-11-29,job_advert: Eskdale Clinics,cancelled,expired,true
+T001245,A001245,A0347,R10,2026-11-27T17:58:23,2026-11-29,web_visit: Eastvale Clinics,open,acknowledged,true
+T001246,A001246,A0357,R11,2026-11-27T18:22:51,2026-11-29,web_visit: Thornbury Quay Cargo,cancelled,dismissed,true
+T001247,A001247,A0587,R08,2026-11-28T07:08:51,2026-11-30,job_advert: Fallowmere Haulage,cancelled,dismissed,true
+T001248,A001248,A0473,R07,2026-11-28T08:55:33,2026-11-30,web_visit: Millbrook Maintenance,open,sent,true
+T001249,A001249,A0599,R05,2026-11-28T11:25:05,2026-11-30,web_visit: Redwater Freight,open,sent,true
+T001250,A001250,A0597,R08,2026-11-28T18:04:56,2026-11-30,web_visit: Pendle Bridge Logistics,open,sent,true
+T001251,A001251,A0258,R07,2026-11-28T18:34:28,2026-11-30,web_visit: Greywater Home Care,open,acknowledged,true
+T001252,A001252,A0349,R11,2026-11-29T07:08:51,2026-12-01,job_advert: Linden Transport,completed,acted,true
+T001253,A001253,A0125,R10,2026-11-30T06:59:31,2026-12-02,web_visit: Fallowmere Clinics,open,sent,true
+T001254,A001254,A0233,R07,2026-11-30T09:59:55,2026-12-02,web_visit: Glenmoor Field Services,open,sent,true
+T001255,A001255,A0197,R10,2026-11-30T13:08:40,2026-12-02,job_advert: Stonebrook Care Group,open,sent,true
+T001256,A001256,A0331,R07,2026-11-30T18:35:56,2026-12-02,web_visit: Kelderby Health Services,open,sent,true

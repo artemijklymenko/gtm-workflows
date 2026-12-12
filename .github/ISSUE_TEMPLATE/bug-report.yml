@@ -1,0 +1,33 @@
+name: Bug report
+description: A build fails, or its output disagrees with its own documentation.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Which build
+      placeholder: "workflows/deal-to-invoice"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command run
+      description: The exact command, from the repo root, and the Python version.
+      placeholder: "python workflows/deal-to-invoice/run.py (Python 3.12)"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: The output or the line of a report that is wrong. Do not paste secrets.
+    validations:
+      required: true

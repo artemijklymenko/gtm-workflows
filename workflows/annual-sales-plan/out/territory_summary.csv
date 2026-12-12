@@ -1,0 +1,11 @@
+slot,name,segments,accounts_before,accounts_after,potential_before_eur,potential_after_eur,fair_share_eur,after_as_share_of_fair,share_of_book_moved_out,within_tolerance
+H01,New AE H01,LOG_MM,0,11,0,92907,184557,0.50,0.00,no
+H02,New AE H02,LOG_ENT,0,4,0,211533,184557,1.15,0.00,yes
+R04,Jonas Weiler,LOG_ENT;LOG_MM,67,55,738244,641071,461392,1.39,0.13,no
+R05,Lucia Ferrer,FS_MM;LOG_ENT;RET_MM,82,59,864591,754232,461392,1.63,0.13,no
+R06,Mateusz Krol,FS_MM;FS_SMB,63,76,131715,207716,461392,0.45,0.00,no
+R07,Sofie Dahl,FS_SMB;HC_MM;RET_MM,91,113,171795,267780,461392,0.58,0.00,no
+R08,Niamh Gallagher,FS_MM;LOG_MM,63,62,331937,317968,461392,0.69,0.04,no
+R09,Pieter van Dalen,LOG_ENT;RET_MM,55,37,1318006,1050711,461392,2.28,0.20,no
+R10,Alina Rusu,FS_MM;FS_SMB;HC_MM,90,93,202207,210310,461392,0.46,0.00,no
+R11,Hugo Lambert,HC_MM;LOG_MM;RET_MM,89,90,301757,306022,461392,0.66,0.00,no

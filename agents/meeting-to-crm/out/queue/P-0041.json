@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "d479b8107105effd6825b1bc7d7ab30433ae5f3ae7bb7a44551484c204a13225",
+  "created_at": "2026-10-06T09:00:00",
+  "decided_at": "2026-10-06T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-10-06T09:00:00",
+  "expires_at": "2026-10-13T09:00:00",
+  "fingerprint": "d479b8107105effd6825b1bc7d7ab30433ae5f3ae7bb7a44551484c204a13225",
+  "id": "P-0041",
+  "note": "",
+  "payload": {
+    "deal_id": "D00568",
+    "meeting_date": "2026-10-05",
+    "note_id": "N-020",
+    "summary": "Call with Brackenridge Logistics on 2026-10-05. The notes mention: close date."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00568",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00568"
+}

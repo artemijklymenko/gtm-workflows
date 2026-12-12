@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "6261e87eda20f4abefa620f877ffb93db207624bc9e471c505692bcf9de88337",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The consultancy guarantees a 30% reduction in scheduling costs within the first year."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "6261e87eda20f4abefa620f877ffb93db207624bc9e471c505692bcf9de88337",
+  "id": "P-0025",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-d8f2cd9c3d",
+    "page": "news",
+    "partner": "P-040",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-040 news",
+  "result": {
+    "finding": "F-d8f2cd9c3d",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-d8f2cd9c3d"
+}

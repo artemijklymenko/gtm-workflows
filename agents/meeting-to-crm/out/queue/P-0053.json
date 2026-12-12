@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "91ebc4d4be8c2c076f573fdc5bb3f8ee96eb6d49e5813e5620635e354e350040",
+  "created_at": "2026-10-10T09:00:00",
+  "decided_at": "2026-10-10T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "New contact: Tobin S, the main supporter of the project."
+  ],
+  "executed_at": "2026-10-10T09:00:00",
+  "expires_at": "2026-10-17T09:00:00",
+  "fingerprint": "91ebc4d4be8c2c076f573fdc5bb3f8ee96eb6d49e5813e5620635e354e350040",
+  "id": "P-0053",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00663",
+    "flagged_note": false,
+    "meeting_date": "2026-10-09",
+    "new": "Tobin S (champion)",
+    "note_id": "N-025",
+    "old": "",
+    "quote": "New contact: Tobin S, the main supporter of the project.",
+    "role": "champion",
+    "text": "Tobin S"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00663",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00663"
+}

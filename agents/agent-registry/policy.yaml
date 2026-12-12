@@ -1,0 +1,81 @@
+# The policy every agent is checked against. Each rule has a reason. Thresholds live here, not in code.
+as_of: 2026-11-30
+
+rules:
+  manifest-valid:
+    requires: "The manifest loads and validates: owner role, purpose, risk tier, model steps, tools, budget, eval set and pass bar."
+    why: "Without a declaration there is nothing to govern."
+  eval-declared:
+    requires: "An eval case file, a pass bar and a scorecard path are declared. A scorecard that carries its own bar carries the declared one."
+    why: "A bar changed after the results are in is not a bar."
+  write-approval:
+    requires: "Every write tool has approval 'required' or 'auto-logged'."
+    why: "A write with no approval setting is a write nobody decided on."
+  high-tier-approval:
+    requires: "A high tier agent has approval 'required' on every write tool."
+    why: "The agents that can do the most damage get a person on every write."
+  budget-set:
+    requires: "Calls and output tokens per run are set, and a live config cap does not exceed them."
+    why: "A run needs a ceiling, and the two ceilings must agree."
+  never-read-declared:
+    requires: "data_never_read names the folder of the eval cases and the answer folder when the agent has one."
+    why: "The declaration is what a reviewer reads first."
+  no-forbidden-reads:
+    requires: "No run-time module names an answer folder or an eval folder."
+    why: "An agent that reads its own answers scores itself."
+  status-live:
+    requires: "Status live-with-approval only with a recorded live scorecard that meets the declared bar."
+    why: "No live evidence, no live status."
+  status-assisted:
+    requires: "Status assisted or live-with-approval only when the run shows people deciding proposals."
+    why: "An approval queue that was never used is not a control."
+  status-evidence:
+    requires: "Any declared status needs a recorded baseline scorecard. Assisted and above also need adversarial cases in the eval set."
+    why: "Shadow means the outputs were scored against a bar before anyone relies on them. A status declared with no scorecard behind it is a claim, not a state."
+  prompts-fenced:
+    requires: "Every model step has a prompt file, the code uses a fence function, and no model request is built from an f-string or a joined string."
+    why: "Untrusted text goes inside a fence, never into the instructions."
+  audit-chain:
+    requires: "Every hash-chained audit log verifies end to end."
+    why: "Tamper evidence is only worth something if it is checked."
+
+# Folder names no run-time module may name. Matched on the folder of the declared eval cases as well.
+forbidden_folders: [answer, evals, eval]
+
+# Modules whose job is to generate inputs, validate, score evals or report accuracy may read the folders above, and so may run.py,
+# which orchestrates a whole build. Matched on the file name without its suffix. The exemption ends where a run-time module
+# imports one of them: an exempt module that a scanned module imports, directly or through another, is scanned as well.
+# cut is the one analysis module (which step changes a plan least) that is only called from run.py after the pipeline.
+key_reader_patterns: ["gen*", "*validat*", "*eval*", "*accura*", "grading", "simreview", "reports", "charts", "build", "build_report", "live", "live_*", "*liverun", "demo", "derive_*", "check_*", "run", "run_*", "cut"]
+
+# Directories never scanned as run-time code.
+skip_dirs: [tests, __pycache__, answer, evals, eval, live, prompts, inputs, out, reports]
+
+# A model request is fenced when the code uses a function or a tag pair with one of these markers.
+fence_markers: ["fence", "<facts>"]
+
+# What counts as the step where a person decides.
+human_decision_events: [approved, edited_and_approved, rejected]
+
+# Promotion conditions that depend on a number.
+promotion:
+  min_decisions_for_quality_signal: 20
+  max_edit_or_reject_share: 0.30
+
+# Violations that are real and known. The CI step tolerates only these, each with a reason.
+# Format: {agent: <folder name>, rule: <rule id>, reason: <why it stands>}
+known_violations:
+  - agent: ai-account-scoring
+    rule: status-evidence
+    reason: "The manifest declares shadow and names reports/EVAL_SCORECARD.md as its scorecard, but no scorecard is committed. Found by the registry once the rule was added. The agent is left as it is. Its owner either commits the scorecard from the offline run or lowers the declared status."
+
+
+# Which system a tool touches, found by the first matching keyword in the tool target. Order matters.
+systems:
+  - {name: Outbound messages, keywords: [outbox, outbound, reply to the customer, "sent to", "send to", internal send, notice, result sent]}
+  - {name: Chat reply, keywords: [reply shown]}
+  - {name: Approval queue, keywords: [overlay, pending proposal, marks a proposal, proposals waiting]}
+  - {name: Findings register, keywords: [findings register, certification register]}
+  - {name: Shared data files, keywords: [shared, data/out, csv, directory, target list, enrichment]}
+  - {name: CRM, keywords: [crm, lead record, deal, account, customers, pipeline, renewal, task for, link of the lead]}
+  - {name: Documents and notes, keywords: [contract, note, document, playbook, rubric, page, application, form submissions, library, snapshot]}

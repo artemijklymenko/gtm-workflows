@@ -1,0 +1,14 @@
+rep_id,name,role,manager_id,segments,start,accounts_before,accounts_after,potential_before_eur,potential_after_eur,fy2026_bookings_eur,last_year_quota_eur,unclamped_quota_eur,quota_fy2027_eur,change_vs_last_year_pct,productive_share,note
+R01,Ingrid Solheim,VP Sales,,,2022-03-01,600,600,4060251,4060251,4603277,4400000,6329506,6329506,,,sum of both teams
+R02,Tomas Brandt,Sales Manager,R01,,2022-09-05,303,314,1906344,1963707,2429351,2350000,3101415,3036725,,,sum of 5 AEs including new hires
+R03,Elena Marchetti,Sales Manager,R01,,2023-02-06,297,286,2153906,2096544,2173926,2050000,3228091,3292781,,,sum of 5 AEs including new hires
+H01,New AE H01,Account Executive (new hire),R02,LOG_MM,2027-03,0,11,0,92907,0,,81243,112596,,0.54,new hire: quota ramped to 54% of a full year
+R04,Jonas Weiler,Account Executive,R02,LOG_MM;LOG_ENT,2023-04-03,67,55,738244,641071,639176,700000,1034929,1050000,50.0,1.00,clamped to the ceiling of +/-50% around last year's quota (unclamped EUR 1034929)
+R05,Lucia Ferrer,Account Executive,R02,LOG_ENT;FS_MM;RET_MM,2023-09-04,82,59,864591,754232,605775,650000,1217614,975000,50.0,1.00,clamped to the ceiling of +/-50% around last year's quota (unclamped EUR 1217614)
+R06,Mateusz Krol,Account Executive,R02,FS_SMB;FS_MM,2024-01-08,63,76,131715,207716,101297,200000,335331,300000,50.0,1.00,clamped to the ceiling of +/-50% around last year's quota (unclamped EUR 335331)
+R07,Sofie Dahl,Account Executive,R02,RET_MM;HC_MM;FS_SMB,2024-05-06,91,113,171795,267780,1083103,800000,432298,599129,-25.1,1.00,
+H02,New AE H02,Account Executive (new hire),R03,LOG_ENT,2027-03,0,4,0,211533,0,,184976,256362,,0.54,new hire: quota ramped to 54% of a full year
+R08,Niamh Gallagher,Account Executive,R03,LOG_MM;FS_MM,2023-06-05,63,62,331937,317968,419457,500000,513320,711419,42.3,1.00,
+R09,Pieter van Dalen,Account Executive,R03,LOG_ENT;RET_MM,2023-11-06,55,37,1318006,1050711,1415988,900000,1696241,1350000,50.0,1.00,clamped to the ceiling of +/-50% around last year's quota (unclamped EUR 1696241)
+R10,Alina Rusu,Account Executive,R03,FS_SMB;HC_MM;FS_MM,2024-03-04,90,93,202207,210310,91679,250000,339519,375000,50.0,1.00,clamped to the ceiling of +/-50% around last year's quota (unclamped EUR 339519)
+R11,Hugo Lambert,Account Executive,R03,RET_MM;LOG_MM;HC_MM,2025-02-03,89,90,301757,306022,246802,400000,494035,600000,50.0,1.00,clamped to the ceiling of +/-50% around last year's quota (unclamped EUR 494035)

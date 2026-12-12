@@ -1,0 +1,367 @@
+quote_id,line_number,name,kind,unit,list_unit_price,unit_price,quantity,line_discount_pct,billing_frequency,term_months,auto_renew,line_value_eur
+Q0001,1,Platform Business,recurring,seat_month,24.0,21.6,61,10.0,annually,1,true,15811.2
+Q0001,2,Advanced Analytics,recurring,year,6000.0,5400.0,1,10.0,annually,1,true,5400.0
+Q0001,3,Premium Support,recurring,seat_month,3.0,2.7,61,10.0,annually,1,true,1976.4
+Q0001,4,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0002,1,Platform Business,recurring,seat_month,24.0,20.4,644,15.0,annually,12,false,157651.2
+Q0002,2,Premium Support,recurring,seat_month,3.0,2.55,644,15.0,annually,12,false,19706.4
+Q0002,3,Onboarding Package Enterprise,one_time,once,15000.0,12750.0,1,15.0,,,,12750.0
+Q0003,1,Platform Business,recurring,seat_month,24.0,22.8,45,5.0,annually,12,true,12312.0
+Q0003,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0004,1,Platform Business,recurring,seat_month,24.0,20.4,69,15.0,monthly,12,true,16891.2
+Q0004,2,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0005,1,Platform Enterprise,recurring,seat_month,38.0,32.3,700,15.0,quarterly,24,true,271320.0
+Q0005,2,Premium Support,recurring,seat_month,3.0,2.55,700,15.0,quarterly,24,true,21420.0
+Q0005,3,Onboarding Package Enterprise,one_time,once,15000.0,12750.0,1,15.0,,,,12750.0
+Q0006,1,Platform Business,recurring,seat_month,24.0,15.6,120,35.0,annually,12,true,22464.0
+Q0006,2,Advanced Analytics,recurring,year,6000.0,3900.0,1,35.0,annually,12,true,3900.0
+Q0006,3,Premium Support,recurring,seat_month,3.0,1.95,120,35.0,annually,12,true,2808.0
+Q0006,4,Onboarding Package Standard,one_time,once,4500.0,2925.0,1,35.0,,,,2925.0
+Q0007,1,Platform Enterprise,recurring,seat_month,38.0,38.0,64,0.0,monthly,12,true,29184.0
+Q0007,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0008,1,Platform Team,recurring,seat_month,14.0,14.0,50,0.0,annually,24,false,8400.0
+Q0008,2,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,annually,24,false,6000.0
+Q0008,3,Premium Support,recurring,seat_month,3.0,3.0,50,0.0,annually,24,false,1800.0
+Q0008,4,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0009,1,Platform Enterprise,recurring,seat_month,38.0,34.2,675,10.0,annually,12,true,277020.0
+Q0009,2,Advanced Analytics,recurring,year,6000.0,5400.0,1,10.0,annually,12,true,5400.0
+Q0009,3,Premium Support,recurring,seat_month,3.0,2.7,675,10.0,annually,12,true,21870.0
+Q0009,4,Onboarding Package Enterprise,one_time,once,15000.0,13500.0,1,10.0,,,,13500.0
+Q0010,1,Platform Enterprise,recurring,seat_month,38.0,35.64,96,6.2,quarterly,12,true,41057.28
+Q0010,2,API Access,recurring,year,4800.0,4502.4,1,6.2,quarterly,12,true,4502.4
+Q0010,3,Onboarding Package Standard,one_time,once,4500.0,4221.0,1,6.2,,,,4221.0
+Q0011,1,Platform Business,recurring,seat_month,24.0,20.4,37,15.0,annually,12,true,9057.6
+Q0011,2,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0012,1,Platform Enterprise,recurring,seat_month,38.0,36.1,97,5.0,quarterly,12,true,42020.4
+Q0012,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0013,1,Platform Enterprise,recurring,seat_month,38.0,38.0,22,0.0,annually,12,true,10032.0
+Q0013,2,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,annually,12,true,6000.0
+Q0013,3,Premium Support,recurring,seat_month,3.0,3.0,22,0.0,annually,12,true,792.0
+Q0013,4,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0014,1,Platform Business,recurring,seat_month,24.0,22.8,81,5.0,annually,12,true,22161.6
+Q0014,2,Premium Support,recurring,seat_month,3.0,2.85,81,5.0,annually,12,true,2770.2
+Q0014,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0015,1,Platform Enterprise,recurring,seat_month,38.0,34.2,129,10.0,annually,12,true,52941.6
+Q0015,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0016,1,Platform Enterprise,recurring,seat_month,38.0,34.2,109,10.0,annually,12,true,44733.6
+Q0016,2,Premium Support,recurring,seat_month,3.0,2.7,109,10.0,annually,12,true,3531.6
+Q0016,3,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0017,1,Platform Business,recurring,seat_month,24.0,21.6,34,10.0,monthly,12,true,8812.8
+Q0017,2,Advanced Analytics,recurring,year,6000.0,5400.0,1,10.0,monthly,12,true,5400.0
+Q0018,1,Platform Team,recurring,seat_month,14.0,11.9,107,15.0,quarterly,24,true,15279.6
+Q0018,2,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0019,1,Platform Business,recurring,seat_month,24.0,24.0,146,0.0,annually,12,true,42048.0
+Q0019,2,Premium Support,recurring,seat_month,3.0,3.0,146,0.0,annually,12,true,5256.0
+Q0019,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0020,1,Platform Business,recurring,seat_month,24.0,24.0,132,0.0,annually,12,true,38016.0
+Q0020,2,Premium Support,recurring,seat_month,3.0,3.0,132,0.0,annually,12,true,4752.0
+Q0020,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0021,1,Platform Team,recurring,seat_month,14.0,12.6,92,10.0,annually,12,true,13910.4
+Q0021,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0022,1,Platform Business,recurring,seat_month,24.0,22.8,95,5.0,annually,12,true,25992.0
+Q0022,2,API Access,recurring,year,4800.0,4560.0,1,5.0,annually,12,true,4560.0
+Q0023,1,Platform Business,recurring,seat_month,24.0,19.2,103,20.0,annually,12,true,23731.2
+Q0023,2,Advanced Analytics,recurring,year,6000.0,4800.0,1,20.0,annually,12,true,4800.0
+Q0023,3,API Access,recurring,year,4800.0,3840.0,1,20.0,annually,12,true,3840.0
+Q0023,4,Premium Support,recurring,seat_month,3.0,2.4,103,20.0,annually,12,true,2966.4
+Q0023,5,Onboarding Package Standard,one_time,once,4500.0,3600.0,1,20.0,,,,3600.0
+Q0024,1,Platform Enterprise,recurring,seat_month,38.0,30.4,700,20.0,annually,12,true,255360.0
+Q0024,2,Advanced Analytics,recurring,year,6000.0,4800.0,1,20.0,annually,12,true,4800.0
+Q0024,3,Premium Support,recurring,seat_month,3.0,2.4,700,20.0,annually,12,true,20160.0
+Q0024,4,Onboarding Package Enterprise,one_time,once,15000.0,12000.0,1,20.0,,,,12000.0
+Q0025,1,Platform Business,recurring,seat_month,24.0,21.6,256,10.0,annually,1,true,66355.2
+Q0025,2,Premium Support,recurring,seat_month,3.0,2.7,256,10.0,annually,1,true,8294.4
+Q0025,3,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0026,1,Platform Enterprise,recurring,seat_month,38.0,28.5,503,25.0,annually,12,true,172026.0
+Q0026,2,Advanced Analytics,recurring,year,6000.0,4500.0,1,25.0,annually,12,true,4500.0
+Q0026,3,Onboarding Package Enterprise,one_time,once,15000.0,11250.0,1,25.0,,,,11250.0
+Q0027,1,Platform Enterprise,recurring,seat_month,38.0,34.2,64,10.0,annually,12,false,26265.6
+Q0028,1,Platform Business,recurring,seat_month,24.0,21.6,221,10.0,annually,12,true,57283.2
+Q0029,1,Platform Business,recurring,seat_month,24.0,22.8,394,5.0,annually,12,false,107798.4
+Q0029,2,API Access,recurring,year,4800.0,4560.0,1,5.0,annually,12,false,4560.0
+Q0029,3,Onboarding Package Enterprise,one_time,once,15000.0,14250.0,1,5.0,,,,14250.0
+Q0030,1,Platform Enterprise,recurring,seat_month,38.0,34.2,47,10.0,quarterly,12,true,19288.8
+Q0030,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0031,1,Platform Enterprise,recurring,seat_month,38.0,38.0,700,0.0,annually,12,false,319200.0
+Q0031,2,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,annually,12,false,6000.0
+Q0031,3,API Access,recurring,year,4800.0,4800.0,1,0.0,annually,12,false,4800.0
+Q0031,4,Premium Support,recurring,seat_month,3.0,3.0,700,0.0,annually,12,false,25200.0
+Q0032,1,Platform Business,recurring,seat_month,24.0,19.2,124,20.0,monthly,12,true,28569.6
+Q0032,2,Onboarding Package Standard,one_time,once,4500.0,3600.0,1,20.0,,,,3600.0
+Q0033,1,Platform Business,recurring,seat_month,24.0,21.6,10,10.0,annually,12,true,2592.0
+Q0033,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0034,1,Platform Business,recurring,seat_month,24.0,21.6,29,10.0,annually,12,true,7516.8
+Q0034,2,Premium Support,recurring,seat_month,3.0,2.7,29,10.0,annually,12,true,939.6
+Q0034,3,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0035,1,Platform Business,recurring,seat_month,24.0,21.6,15,10.0,annually,12,true,3888.0
+Q0035,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0036,1,Platform Team,recurring,seat_month,14.0,14.0,7,0.0,annually,12,true,1176.0
+Q0036,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0037,1,Platform Team,recurring,seat_month,14.0,11.9,36,15.0,quarterly,12,true,5140.8
+Q0037,2,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0038,1,Platform Enterprise,recurring,seat_month,38.0,26.6,57,30.0,annually,12,false,18194.4
+Q0039,1,Platform Team,recurring,seat_month,14.0,14.0,17,0.0,annually,12,false,2856.0
+Q0039,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0040,1,Platform Business,recurring,seat_month,24.0,22.8,82,5.0,annually,12,true,22435.2
+Q0040,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,annually,12,true,5700.0
+Q0040,3,Premium Support,recurring,seat_month,3.0,2.85,82,5.0,annually,12,true,2804.4
+Q0040,4,Service credit,recurring,year,-409.89,-409.89,1,0.0,annually,12,true,-409.89
+Q0041,1,Platform Team,recurring,seat_month,14.0,13.3,12,5.0,monthly,12,false,1915.2
+Q0041,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0042,1,Platform Team,recurring,seat_month,14.0,12.6,15,10.0,annually,12,true,2268.0
+Q0042,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0043,1,Platform Enterprise,recurring,seat_month,38.0,28.5,700,25.0,quarterly,36,true,239400.0
+Q0043,2,Advanced Analytics,recurring,year,6000.0,4500.0,1,25.0,quarterly,36,true,4500.0
+Q0043,3,API Access,recurring,year,4800.0,3600.0,1,25.0,quarterly,36,true,3600.0
+Q0043,4,Premium Support,recurring,seat_month,3.0,2.25,700,25.0,quarterly,36,true,18900.0
+Q0043,5,Onboarding Package Enterprise,one_time,once,15000.0,11250.0,1,25.0,,,,11250.0
+Q0044,1,Platform Business,recurring,seat_month,24.0,21.6,171,10.0,annually,12,true,44323.2
+Q0044,2,Advanced Analytics,recurring,year,6000.0,5400.0,1,10.0,annually,12,true,5400.0
+Q0044,3,API Access,recurring,year,4800.0,4320.0,1,10.0,annually,12,true,4320.0
+Q0044,4,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0045,1,Platform Enterprise,recurring,seat_month,38.0,36.1,85,5.0,annually,12,true,36822.0
+Q0045,2,Premium Support,recurring,seat_month,3.0,2.85,85,5.0,annually,12,true,2907.0
+Q0045,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0046,1,Platform Business,recurring,seat_month,24.0,16.8,115,30.0,monthly,1,true,23184.0
+Q0046,2,Onboarding Package Standard,one_time,once,4500.0,3150.0,1,30.0,,,,3150.0
+Q0047,1,Platform Business,recurring,seat_month,24.0,22.8,60,5.0,quarterly,12,true,16416.0
+Q0047,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0048,1,Platform Business,recurring,seat_month,24.0,24.0,12,0.0,annually,12,true,3456.0
+Q0048,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0049,1,Platform Business,recurring,seat_month,24.0,24.0,232,0.0,annually,12,true,66816.0
+Q0049,2,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,annually,12,true,6000.0
+Q0049,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0050,1,Platform Business,recurring,seat_month,24.0,22.8,38,5.0,quarterly,12,true,10396.8
+Q0050,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,quarterly,12,true,5700.0
+Q0050,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0051,1,Platform Enterprise,recurring,seat_month,38.0,30.4,533,20.0,monthly,12,true,194438.4
+Q0051,2,Advanced Analytics,recurring,year,6000.0,4800.0,1,20.0,monthly,12,true,4800.0
+Q0051,3,Onboarding Package Enterprise,one_time,once,15000.0,12000.0,1,20.0,,,,12000.0
+Q0051,4,Service credit,recurring,year,-4656.34,-4656.34,1,0.0,monthly,12,true,-4656.34
+Q0052,1,Platform Business,recurring,seat_month,24.0,20.4,80,15.0,annually,12,true,19584.0
+Q0052,2,Premium Support,recurring,seat_month,3.0,2.55,80,15.0,annually,12,true,2448.0
+Q0052,3,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0053,1,Platform Business,recurring,seat_month,24.0,21.6,21,10.0,quarterly,12,true,5443.2
+Q0053,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0054,1,Platform Business,recurring,seat_month,24.0,24.0,97,0.0,quarterly,12,true,27936.0
+Q0054,2,API Access,recurring,year,4800.0,4800.0,1,0.0,quarterly,12,true,4800.0
+Q0054,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0055,1,Platform Business,recurring,seat_month,24.0,24.0,112,0.0,annually,12,true,32256.0
+Q0056,1,Platform Business,recurring,seat_month,24.0,20.4,77,15.0,annually,12,true,18849.6
+Q0056,2,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0057,1,Platform Business,recurring,seat_month,24.0,24.0,21,0.0,annually,12,true,6048.0
+Q0057,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0058,1,Platform Business,recurring,seat_month,24.0,22.8,52,5.0,annually,12,true,14227.2
+Q0058,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,annually,12,true,5700.0
+Q0058,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0059,1,Platform Enterprise,recurring,seat_month,38.0,32.3,238,15.0,annually,1,true,92248.8
+Q0059,2,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0060,1,Platform Enterprise,recurring,seat_month,38.0,38.0,111,0.0,quarterly,12,false,50616.0
+Q0060,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0061,1,Platform Enterprise,recurring,seat_month,38.0,32.3,48,15.0,annually,12,true,18604.8
+Q0061,2,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0062,1,Platform Business,recurring,seat_month,24.0,22.8,55,5.0,quarterly,12,false,15048.0
+Q0062,2,API Access,recurring,year,4800.0,4560.0,1,5.0,quarterly,12,false,4560.0
+Q0062,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0063,1,Platform Enterprise,recurring,seat_month,38.0,34.2,112,10.0,monthly,12,false,45964.8
+Q0063,2,API Access,recurring,year,4800.0,4320.0,1,10.0,monthly,12,false,4320.0
+Q0063,3,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0064,1,Platform Business,recurring,seat_month,24.0,19.2,239,20.0,annually,36,false,55065.6
+Q0064,2,Advanced Analytics,recurring,year,6000.0,4800.0,1,20.0,annually,36,false,4800.0
+Q0064,3,API Access,recurring,year,4800.0,3840.0,1,20.0,annually,36,false,3840.0
+Q0064,4,Onboarding Package Enterprise,one_time,once,15000.0,12000.0,1,20.0,,,,12000.0
+Q0065,1,Platform Business,recurring,seat_month,24.0,22.8,230,5.0,quarterly,12,true,62928.0
+Q0065,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0066,1,Platform Business,recurring,seat_month,24.0,14.4,672,40.0,quarterly,24,false,116121.6
+Q0066,2,Advanced Analytics,recurring,year,6000.0,3600.0,1,40.0,quarterly,24,false,3600.0
+Q0066,3,API Access,recurring,year,4800.0,2880.0,1,40.0,quarterly,24,false,2880.0
+Q0066,4,Premium Support,recurring,seat_month,3.0,1.8,672,40.0,quarterly,24,false,14515.2
+Q0066,5,Onboarding Package Enterprise,one_time,once,15000.0,9000.0,1,40.0,,,,9000.0
+Q0067,1,Platform Team,recurring,seat_month,14.0,12.6,62,10.0,monthly,12,true,9374.4
+Q0067,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0068,1,Platform Enterprise,recurring,seat_month,38.0,34.2,102,10.0,quarterly,12,true,41860.8
+Q0068,2,Premium Support,recurring,seat_month,3.0,2.7,102,10.0,quarterly,12,true,3304.8
+Q0068,3,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0069,1,Platform Enterprise,recurring,seat_month,38.0,36.1,700,5.0,annually,24,true,303240.0
+Q0069,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,annually,24,true,5700.0
+Q0069,3,Premium Support,recurring,seat_month,3.0,2.85,700,5.0,annually,24,true,23940.0
+Q0069,4,Onboarding Package Enterprise,one_time,once,15000.0,14250.0,1,5.0,,,,14250.0
+Q0070,1,Platform Team,recurring,seat_month,14.0,14.0,14,0.0,quarterly,12,true,2352.0
+Q0070,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0071,1,Platform Business,recurring,seat_month,24.0,19.2,122,20.0,quarterly,12,true,28108.8
+Q0071,2,Premium Support,recurring,seat_month,3.0,2.4,122,20.0,quarterly,12,true,3513.6
+Q0071,3,Onboarding Package Standard,one_time,once,4500.0,3600.0,1,20.0,,,,3600.0
+Q0072,1,Platform Business,recurring,seat_month,24.0,22.8,280,5.0,monthly,12,true,76608.0
+Q0072,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,monthly,12,true,5700.0
+Q0072,3,API Access,recurring,year,4800.0,4560.0,1,5.0,monthly,12,true,4560.0
+Q0072,4,Premium Support,recurring,seat_month,3.0,2.85,280,5.0,monthly,12,true,9576.0
+Q0072,5,Onboarding Package Enterprise,one_time,once,15000.0,14250.0,1,5.0,,,,14250.0
+Q0073,1,Platform Enterprise,recurring,seat_month,38.0,22.8,50,40.0,annually,12,true,13680.0
+Q0073,2,Advanced Analytics,recurring,year,6000.0,3600.0,1,40.0,annually,12,true,3600.0
+Q0073,3,Premium Support,recurring,seat_month,3.0,1.8,50,40.0,annually,12,true,1080.0
+Q0073,4,Onboarding Package Standard,one_time,once,4500.0,2700.0,1,40.0,,,,2700.0
+Q0074,1,Platform Business,recurring,seat_month,24.0,24.0,79,0.0,annually,1,true,22752.0
+Q0074,2,Premium Support,recurring,seat_month,3.0,3.0,79,0.0,annually,1,true,2844.0
+Q0074,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0075,1,Platform Business,recurring,seat_month,24.0,21.6,93,10.0,annually,12,true,24105.6
+Q0075,2,API Access,recurring,year,4800.0,4320.0,1,10.0,annually,12,true,4320.0
+Q0076,1,Platform Team,recurring,seat_month,14.0,9.1,22,35.0,annually,12,true,2402.4
+Q0077,1,Platform Team,recurring,seat_month,14.0,14.0,19,0.0,monthly,12,false,3192.0
+Q0077,2,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,monthly,12,false,6000.0
+Q0077,3,Premium Support,recurring,seat_month,3.0,3.0,19,0.0,monthly,12,false,684.0
+Q0077,4,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0078,1,Platform Team,recurring,seat_month,14.0,14.0,3,0.0,quarterly,12,true,504.0
+Q0079,1,Platform Team,recurring,seat_month,14.0,13.3,37,5.0,annually,12,true,5905.2
+Q0080,1,Platform Business,recurring,seat_month,24.0,24.0,49,0.0,annually,12,true,14112.0
+Q0080,2,Premium Support,recurring,seat_month,3.0,3.0,49,0.0,annually,12,true,1764.0
+Q0081,1,Platform Business,recurring,seat_month,24.0,24.0,91,0.0,monthly,12,true,26208.0
+Q0081,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0082,1,Platform Team,recurring,seat_month,14.0,13.3,37,5.0,quarterly,12,false,5905.2
+Q0082,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0083,1,Platform Team,recurring,seat_month,14.0,14.0,25,0.0,annually,1,true,4200.0
+Q0084,1,Platform Team,recurring,seat_month,14.0,12.6,83,10.0,quarterly,12,true,12549.6
+Q0085,1,Platform Business,recurring,seat_month,24.0,24.0,83,0.0,monthly,12,true,23904.0
+Q0086,1,Platform Business,recurring,seat_month,24.0,22.8,208,5.0,annually,24,true,56908.8
+Q0086,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0086,3,Service credit,recurring,year,-1055.62,-1055.62,1,0.0,annually,24,true,-1055.62
+Q0087,1,Platform Enterprise,recurring,seat_month,38.0,36.1,188,5.0,annually,12,true,81441.6
+Q0087,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,annually,12,true,5700.0
+Q0087,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0088,1,Platform Enterprise,recurring,seat_month,38.0,38.0,111,0.0,quarterly,12,false,50616.0
+Q0088,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0089,1,Platform Team,recurring,seat_month,14.0,13.3,14,5.0,annually,12,false,2234.4
+Q0089,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0090,1,Platform Team,recurring,seat_month,14.0,11.2,190,20.0,annually,12,true,25536.0
+Q0090,2,Onboarding Package Standard,one_time,once,4500.0,3600.0,1,20.0,,,,3600.0
+Q0091,1,Platform Business,recurring,seat_month,24.0,19.2,98,20.0,annually,12,false,22579.2
+Q0091,2,Premium Support,recurring,seat_month,3.0,2.4,98,20.0,annually,12,false,2822.4
+Q0091,3,Onboarding Package Standard,one_time,once,4500.0,3600.0,1,20.0,,,,3600.0
+Q0092,1,Platform Business,recurring,seat_month,24.0,22.8,31,5.0,annually,12,true,8481.6
+Q0092,2,API Access,recurring,year,4800.0,4560.0,1,5.0,annually,12,true,4560.0
+Q0092,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0093,1,Advanced Analytics,recurring,year,6000.0,5628.0,1,6.2,annually,12,false,5628.0
+Q0094,1,Platform Business,recurring,seat_month,24.0,21.6,23,10.0,annually,12,true,5961.6
+Q0094,2,Premium Support,recurring,seat_month,3.0,2.7,23,10.0,annually,12,true,745.2
+Q0094,3,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0095,1,Platform Team,recurring,seat_month,14.0,10.54,13,24.7,annually,24,true,1644.24
+Q0095,2,Onboarding Package Standard,one_time,once,4500.0,3388.5,1,24.7,,,,3388.5
+Q0096,1,Platform Enterprise,recurring,seat_month,38.0,36.1,700,5.0,annually,12,true,303240.0
+Q0096,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,annually,12,true,5700.0
+Q0096,3,Premium Support,recurring,seat_month,3.0,2.85,700,5.0,annually,12,true,23940.0
+Q0096,4,Onboarding Package Enterprise,one_time,once,15000.0,14250.0,1,5.0,,,,14250.0
+Q0097,1,Platform Enterprise,recurring,seat_month,38.0,38.0,165,0.0,annually,12,true,75240.0
+Q0097,2,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,annually,12,true,6000.0
+Q0097,3,Premium Support,recurring,seat_month,3.0,3.0,165,0.0,annually,12,true,5940.0
+Q0097,4,Onboarding Package Enterprise,one_time,once,15000.0,15000.0,1,0.0,,,,15000.0
+Q0098,1,Platform Business,recurring,seat_month,24.0,21.6,131,10.0,quarterly,12,true,33955.2
+Q0098,2,API Access,recurring,year,4800.0,4320.0,1,10.0,quarterly,12,true,4320.0
+Q0098,3,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0099,1,Platform Enterprise,recurring,seat_month,38.0,34.73,49,8.6,annually,12,true,20421.24
+Q0099,2,Onboarding Package Standard,one_time,once,4500.0,4113.0,1,8.6,,,,4113.0
+Q0100,1,Platform Business,recurring,seat_month,24.0,21.34,117,11.1,annually,12,true,29961.36
+Q0100,2,Premium Support,recurring,seat_month,3.0,2.67,117,11.1,annually,12,true,3748.68
+Q0100,3,Onboarding Package Standard,one_time,once,4500.0,4000.5,1,11.1,,,,4000.5
+Q0101,1,Platform Business,recurring,seat_month,24.0,22.8,100,5.0,annually,12,true,27360.0
+Q0101,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0102,1,Platform Business,recurring,seat_month,24.0,15.6,132,35.0,annually,12,true,24710.4
+Q0102,2,Onboarding Package Standard,one_time,once,4500.0,2925.0,1,35.0,,,,2925.0
+Q0103,1,Platform Business,recurring,seat_month,24.0,24.0,51,0.0,annually,12,true,14688.0
+Q0103,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0104,1,Platform Enterprise,recurring,seat_month,38.0,32.3,656,15.0,quarterly,24,true,254265.6
+Q0104,2,Advanced Analytics,recurring,year,6000.0,5100.0,1,15.0,quarterly,24,true,5100.0
+Q0104,3,Premium Support,recurring,seat_month,3.0,2.55,656,15.0,quarterly,24,true,20073.6
+Q0104,4,Onboarding Package Enterprise,one_time,once,15000.0,12750.0,1,15.0,,,,12750.0
+Q0105,1,Platform Enterprise,recurring,seat_month,38.0,34.2,292,10.0,annually,12,true,119836.8
+Q0105,2,API Access,recurring,year,4800.0,4320.0,1,10.0,annually,12,true,4320.0
+Q0105,3,Premium Support,recurring,seat_month,3.0,2.7,292,10.0,annually,12,true,9460.8
+Q0105,4,Onboarding Package Enterprise,one_time,once,15000.0,13500.0,1,10.0,,,,13500.0
+Q0106,1,Platform Enterprise,recurring,seat_month,38.0,34.2,700,10.0,annually,12,true,287280.0
+Q0106,2,Premium Support,recurring,seat_month,3.0,2.7,700,10.0,annually,12,true,22680.0
+Q0106,3,Onboarding Package Enterprise,one_time,once,15000.0,13500.0,1,10.0,,,,13500.0
+Q0107,1,Platform Enterprise,recurring,seat_month,38.0,30.4,57,20.0,annually,12,false,20793.6
+Q0107,2,Onboarding Package Standard,one_time,once,4500.0,3600.0,1,20.0,,,,3600.0
+Q0108,1,Platform Team,recurring,seat_month,14.0,14.0,152,0.0,annually,12,false,25536.0
+Q0108,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0108,3,Service credit,recurring,year,-532.98,-532.98,1,0.0,annually,12,false,-532.98
+Q0109,1,API Access,recurring,year,4800.0,4560.0,1,5.0,annually,1,true,4560.0
+Q0110,1,Platform Business,recurring,seat_month,24.0,20.4,81,15.0,quarterly,12,true,19828.8
+Q0110,2,Premium Support,recurring,seat_month,3.0,2.55,81,15.0,quarterly,12,true,2478.6
+Q0111,1,Platform Business,recurring,seat_month,24.0,24.0,34,0.0,annually,12,false,9792.0
+Q0111,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0112,1,API Access,recurring,year,4800.0,4800.0,1,0.0,quarterly,36,true,4800.0
+Q0113,1,Platform Team,recurring,seat_month,14.0,14.0,8,0.0,annually,12,true,1344.0
+Q0114,1,Platform Business,recurring,seat_month,24.0,24.0,86,0.0,annually,12,true,24768.0
+Q0114,2,Premium Support,recurring,seat_month,3.0,3.0,86,0.0,annually,12,true,3096.0
+Q0114,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0115,1,Platform Business,recurring,seat_month,24.0,21.6,46,10.0,quarterly,12,false,11923.2
+Q0115,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0116,1,Platform Enterprise,recurring,seat_month,38.0,30.4,251,20.0,annually,24,true,91564.8
+Q0116,2,Advanced Analytics,recurring,year,6000.0,4800.0,1,20.0,annually,24,true,4800.0
+Q0116,3,Premium Support,recurring,seat_month,3.0,2.4,251,20.0,annually,24,true,7228.8
+Q0116,4,Onboarding Package Enterprise,one_time,once,15000.0,12000.0,1,20.0,,,,12000.0
+Q0117,1,Platform Business,recurring,seat_month,24.0,24.0,43,0.0,annually,12,true,12384.0
+Q0117,2,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,annually,12,true,6000.0
+Q0117,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0118,1,Platform Business,recurring,seat_month,24.0,16.8,63,30.0,annually,12,true,12700.8
+Q0118,2,Advanced Analytics,recurring,year,6000.0,4200.0,1,30.0,annually,12,true,4200.0
+Q0118,3,Onboarding Package Standard,one_time,once,4500.0,3150.0,1,30.0,,,,3150.0
+Q0118,4,Service credit,recurring,year,-294.35,-294.35,1,0.0,annually,12,true,-294.35
+Q0119,1,Platform Business,recurring,seat_month,24.0,14.4,101,40.0,annually,12,true,17452.8
+Q0119,2,Onboarding Package Standard,one_time,once,4500.0,2700.0,1,40.0,,,,2700.0
+Q0120,1,Platform Enterprise,recurring,seat_month,38.0,26.6,352,30.0,annually,12,false,112358.4
+Q0120,2,Advanced Analytics,recurring,year,6000.0,4200.0,1,30.0,annually,12,false,4200.0
+Q0120,3,API Access,recurring,year,4800.0,3360.0,1,30.0,annually,12,false,3360.0
+Q0120,4,Premium Support,recurring,seat_month,3.0,2.1,352,30.0,annually,12,false,8870.4
+Q0121,1,Platform Business,recurring,seat_month,24.0,24.0,137,0.0,monthly,12,true,39456.0
+Q0121,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0122,1,Platform Enterprise,recurring,seat_month,38.0,36.1,87,5.0,annually,12,true,37688.4
+Q0122,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,annually,12,true,5700.0
+Q0122,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0123,1,Platform Business,recurring,seat_month,24.0,22.8,84,5.0,annually,12,true,22982.4
+Q0123,2,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0124,1,Platform Team,recurring,seat_month,14.0,12.6,14,10.0,annually,12,false,2116.8
+Q0124,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0125,1,API Access,recurring,year,4800.0,4320.0,1,10.0,quarterly,12,true,4320.0
+Q0126,1,Platform Team,recurring,seat_month,14.0,14.0,26,0.0,annually,12,true,4368.0
+Q0126,2,API Access,recurring,year,4800.0,4800.0,1,0.0,annually,12,true,4800.0
+Q0126,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0127,1,Platform Business,recurring,seat_month,24.0,19.2,66,20.0,quarterly,12,true,15206.4
+Q0128,1,Platform Business,recurring,seat_month,24.0,20.4,287,15.0,annually,12,true,70257.6
+Q0128,2,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0129,1,API Access,recurring,year,4800.0,3360.0,1,30.0,annually,12,true,3360.0
+Q0130,1,Platform Business,recurring,seat_month,24.0,19.2,25,20.0,monthly,12,true,5760.0
+Q0131,1,Advanced Analytics,recurring,year,6000.0,5400.0,1,10.0,annually,12,true,5400.0
+Q0132,1,Platform Team,recurring,seat_month,14.0,12.6,73,10.0,annually,12,true,11037.6
+Q0132,2,Onboarding Package Standard,one_time,once,4500.0,4050.0,1,10.0,,,,4050.0
+Q0133,1,Platform Enterprise,recurring,seat_month,38.0,32.3,9,15.0,annually,12,true,3488.4
+Q0134,1,Platform Business,recurring,seat_month,24.0,24.0,6,0.0,annually,12,true,1728.0
+Q0135,1,Platform Team,recurring,seat_month,14.0,12.6,5,10.0,annually,12,false,756.0
+Q0136,1,Advanced Analytics,recurring,year,6000.0,5100.0,1,15.0,annually,12,true,5100.0
+Q0137,1,Platform Team,recurring,seat_month,14.0,11.9,3,15.0,annually,12,true,428.4
+Q0138,1,Platform Business,recurring,seat_month,24.0,21.6,47,10.0,annually,12,true,12182.4
+Q0138,2,Advanced Analytics,recurring,year,6000.0,5400.0,1,10.0,annually,12,true,5400.0
+Q0138,3,API Access,recurring,year,4800.0,4320.0,1,10.0,annually,12,true,4320.0
+Q0139,1,Platform Business,recurring,seat_month,24.0,20.4,84,15.0,annually,12,true,20563.2
+Q0139,2,Premium Support,recurring,seat_month,3.0,2.55,84,15.0,annually,12,true,2570.4
+Q0139,3,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0140,1,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,annually,12,true,6000.0
+Q0141,1,Platform Business,recurring,seat_month,24.0,24.0,76,0.0,quarterly,12,true,21888.0
+Q0141,2,Advanced Analytics,recurring,year,6000.0,6000.0,1,0.0,quarterly,12,true,6000.0
+Q0141,3,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0142,1,Platform Business,recurring,seat_month,24.0,20.4,48,15.0,annually,12,true,11750.4
+Q0142,2,Advanced Analytics,recurring,year,6000.0,5100.0,1,15.0,annually,12,true,5100.0
+Q0142,3,Onboarding Package Standard,one_time,once,4500.0,3825.0,1,15.0,,,,3825.0
+Q0143,1,Premium Support,recurring,seat_month,3.0,2.87,16,4.3,annually,12,true,551.04
+Q0144,1,Platform Team,recurring,seat_month,14.0,14.0,6,0.0,annually,12,true,1008.0
+Q0145,1,Platform Team,recurring,seat_month,14.0,13.3,40,5.0,annually,12,false,6384.0
+Q0145,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,annually,12,false,5700.0
+Q0145,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0146,1,Platform Team,recurring,seat_month,14.0,14.0,12,0.0,annually,12,true,2016.0
+Q0146,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0147,1,Platform Business,recurring,seat_month,24.0,24.0,9,0.0,quarterly,12,true,2592.0
+Q0147,2,Onboarding Package Standard,one_time,once,4500.0,4500.0,1,0.0,,,,4500.0
+Q0148,1,Platform Enterprise,recurring,seat_month,38.0,36.1,101,5.0,annually,12,true,43753.2
+Q0148,2,Advanced Analytics,recurring,year,6000.0,5700.0,1,5.0,annually,12,true,5700.0
+Q0148,3,Onboarding Package Standard,one_time,once,4500.0,4275.0,1,5.0,,,,4275.0
+Q0149,1,Platform Business,recurring,seat_month,24.0,22.8,159,5.0,annually,12,false,43502.4
+Q0150,1,Premium Support,recurring,seat_month,3.0,2.9,34,3.2,annually,12,true,1183.2
