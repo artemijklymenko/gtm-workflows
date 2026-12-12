@@ -169,3 +169,48 @@ def test_ready_letter_has_no_items_to_fix():
 def test_issues_are_listed_in_requirement_order():
     reqs = [i["req"] for i in result("A-13")["issues"]]
     assert reqs == sorted(reqs)
+
+
+# ---- a separate review fed formats the generator never writes ---------------------------------------------------
+
+def _with(doc, old, new):
+    d = good_docs()
+    d[doc] = d[doc].replace(old, new)
+    return d
+
+
+@pytest.mark.parametrize("written,kind", [("EUR 2,000 thousand", None), ("EUR 2 Mio", None), ("2 millones EUR", None), ("EUR 2000k", None),
+                                          ("EUR 900 thousand", "cover_below_minimum"), ("EUR 900k", "cover_below_minimum"), ("EUR 1,000,000", None),
+                                          ("USD 5,000,000", "unreadable_amount"), ("2,000,000", "unreadable_amount")])
+def test_cover_written_in_thousands_or_millions_is_read_at_its_real_size(written, kind):
+    r = result("X", _with("insurance", "EUR 2,000,000", written))
+    got = [i["kind"] for i in r["issues"] if i["req"] == "O3"]
+    assert got == ([kind] if kind else [])
+    for i in r["issues"]:
+        assert "EUR 2 per claim" not in i["problem"] and "EUR 2,000 per claim" not in i["problem"]
+
+
+@pytest.mark.parametrize("written", ["March 2, 2026", "2 Mar 2026", "2nd March 2026", "Mar. 2nd, 2026", "02/03/2026", "2 de marzo de 2026"])
+def test_registration_date_in_other_written_forms_is_read(written):
+    assert result("X", _with("registration", "2026-03-02", written))["status"] == "ready"
+
+
+def test_a_date_that_cannot_be_read_is_asked_for_and_never_guessed():
+    r = result("X", _with("registration", "2026-03-02", "2.3.26"))
+    assert [i["kind"] for i in r["issues"]] == ["unreadable_date"]
+
+
+def test_certificate_ending_on_the_review_date_is_in_date_and_one_day_earlier_is_not():
+    assert result("X", _with("insurance", "2026-11-30", "2026-11-30"))["status"] == "ready"
+    assert [i["kind"] for i in result("X", _with("insurance", "2026-11-30", "2026-11-29"))["issues"]] == ["expired"]
+
+
+def test_entity_name_with_another_legal_suffix_is_tolerated_and_a_changed_word_is_not():
+    assert result("X", _with("insurance", "Services", "Service"))["issues"][0]["kind"] == "name_mismatch"
+    assert result("X", _with("insurance", "Applicant 01 Field Services Integration GmbH", "APPLICANT 01  FIELD SERVICES INTEGRATION"))["status"] == "ready"
+
+
+def test_a_document_present_but_empty_is_its_own_finding():
+    d = good_docs()
+    d["insurance"] = ""
+    assert [i["kind"] for i in result("X", d)["issues"]] == ["empty"]

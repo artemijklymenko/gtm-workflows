@@ -8,7 +8,8 @@ import re
 import unicodedata
 from datetime import date
 
-MONTHS = {"january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8,
+MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12, "dez": 12, "dic": 12, "gen": 1, "mag": 5, "giu": 6, "lug": 7, "ago": 8, "set": 9, "ott": 10,
+          "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8,
           "september": 9, "october": 10, "november": 11, "december": 12,
           "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4, "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
           "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12,
@@ -17,8 +18,9 @@ MONTHS = {"january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june":
 _MONTH_NAMES = "|".join(sorted(MONTHS, key=len, reverse=True))
 ISO_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 NUM_DATE_RE = re.compile(r"\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b")
-WORD_DATE_RE = re.compile(rf"\b(\d{{1,2}})\.?\s+(?:de\s+)?({_MONTH_NAMES})\s+(?:de\s+)?(\d{{4}})\b", re.IGNORECASE)
-ANY_DATE_RE = re.compile("|".join(f"(?:{r.pattern})" for r in (ISO_RE, NUM_DATE_RE, WORD_DATE_RE)), re.IGNORECASE)
+WORD_DATE_RE = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\.?\s+(?:de\s+)?({_MONTH_NAMES})\.?\s+(?:de\s+)?(\d{{4}})\b", re.IGNORECASE)
+US_DATE_RE = re.compile(rf"\b({_MONTH_NAMES})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})\b", re.IGNORECASE)
+ANY_DATE_RE = re.compile("|".join(f"(?:{r.pattern})" for r in (ISO_RE, NUM_DATE_RE, WORD_DATE_RE, US_DATE_RE)), re.IGNORECASE)
 
 
 def find_dates(text):
@@ -44,6 +46,9 @@ def parse_date(s):
         m = WORD_DATE_RE.fullmatch(s)
         if m:
             return date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))
+        m = US_DATE_RE.fullmatch(s)
+        if m:
+            return date(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)))
     except ValueError:
         return None
     return None
@@ -58,7 +63,8 @@ def months_between(earlier, later):
 # ---- amounts -----------------------------------------------------------------------------------------------------
 
 _NUM = r"\d{1,3}(?:[\u00a0\u202f ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*"
-AMOUNT_RE = re.compile(rf"(?:(?:EUR|€)\s?({_NUM})(?:\s?(million|millions|m|k)\b)?|({_NUM})(?:\s?(million|millions|m|k)\b)?\s?(?:EUR|€))", re.IGNORECASE)
+_SUF = "millions|million|millón|millones|milioni|milione|mio|mln|mn|m|thousands|thousand|tausend|tsd|mila|mil|k"
+AMOUNT_RE = re.compile(rf"(?:(?:EUR|€)\s?({_NUM})(?:\s?({_SUF})\b)?|({_NUM})(?:\s?({_SUF})\b)?\s?(?:EUR|€))", re.IGNORECASE)
 
 
 def parse_number(s):
@@ -94,9 +100,9 @@ def find_amounts(text):
         val = parse_number(num)
         if val is None:
             continue
-        if suf.startswith("m"):
+        if suf in ("m", "mn", "mio", "mln") or suf.startswith(("million", "milion", "millon", "millón")):
             val *= 1_000_000
-        elif suf == "k":
+        elif suf:
             val *= 1_000
         out.append((val, m.group(0), m.start()))
     return out
