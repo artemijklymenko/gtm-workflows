@@ -402,7 +402,7 @@ class World:
                     pg.ws.add(m)
 
     def render(self, pg, m):
-        p, lang = pg.partner, pg.partner.lang
+        lang = pg.partner.lang
         body = [it for it in sorted(pg.items, key=lambda x: x.order) if it.active(m)]
         texts = []
         for it in body:

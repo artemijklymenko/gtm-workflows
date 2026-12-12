@@ -103,7 +103,7 @@ class Auditor:
         return {"partner_id": partner, "page": page, "rule_id": rule, "kind": kind, "reason": reason[:200], "excerpt": text[:160]}
 
     def detect(self, month, snapshot):
-        a, st = self.cfg["audit"], Counter()
+        st = Counter()
         cur, questions, page_fps = {}, [], {}
         self.page_rows = []
         day = month_end(month)
