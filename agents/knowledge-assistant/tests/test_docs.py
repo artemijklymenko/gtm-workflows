@@ -44,7 +44,8 @@ def rel(p):
 def test_readme_shape_and_section_order():
     assert 120 <= len(README.splitlines()) <= 160
     assert re.findall(r"^## (.+)$", README, re.M) == SECTIONS
-    assert README.rstrip().endswith("What broke while building it\n\nFilled in after the independent review.") or README.rstrip().endswith("Filled in after the independent review.")
+    broke = section("What broke while building it")
+    assert 3 <= len(re.findall(r"^- ", broke, re.M)) <= 6 and "Filled in after" not in broke and "separate review" in broke
     assert len(section("What this does for a revenue team").split()) <= 120
     limits = section("Limits")
     assert len(re.findall(r"^- ", limits, re.M)) <= 6 and "synthetic" in limits and "invented" in limits and "real-world" in limits

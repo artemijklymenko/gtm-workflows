@@ -131,9 +131,9 @@ The standalone citation-format check. On 402 corrupted copies of good answers it
 - The data is synthetic and the company invented. Nothing here is a real-world result.
 - No live model run has been recorded. The baseline scores are not model scores.
 - The graders match text, so a model that words an answer differently could fail a case it got right.
-- The 80 answer cases were written by one person from the documents, so they share that person's blind spots.
-- Matching uses segment, tier and requests only. Deal size and timing are not weighed.
-- Approvals are a file-based demonstration. A real send needs the mail or chat system.
+- The 80 answer cases reuse the documents' wording and share their writer's blind spots. The 14 paraphrased cases are too few to give more than a direction.
+- Matching uses segment, tier and requests only. The deal list is not tied to what a deal contains, so the same large open deals recur under several changes, and a webhook item lists deals that may not include the add-on it needs.
+- Approvals are a file-based demonstration run by a scripted editor. A real send needs the mail or chat system and a person.
 
 ## Decisions a team would need to make
 
@@ -146,4 +146,9 @@ The standalone citation-format check. On 402 corrupted copies of good answers it
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review found that the 60 of 60 retrieval score came from questions that reuse the documents' words. 14 paraphrased questions scored 5 of 13 in the top 5. They are kept in `evals/cases_review.yaml` and scored apart.
+- The pass rule was loosened after the first scores. Re-scoring both ways gave 35 of 80 on the strict rule and 51 of 80 on the looser one, so the strict count now comes first.
+- Two questions answered only by a superseded guide were added. The baseline did not state the old value as current, but one of its answers was off topic.
+- A sent note still read "draft, waiting for the editor". It now carries who approved it and when.
+- A release metadata line ("Available on") was being extracted as an answer sentence. It is skipped now.
+- Each answer check was removed in turn in a scratch copy and a test failed every time. The citation-format check is shown to add nothing the retrieved check does not.
