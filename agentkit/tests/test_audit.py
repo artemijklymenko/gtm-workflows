@@ -329,3 +329,22 @@ def test_a_line_appended_by_hand_is_found_unless_its_hash_is_right(log):
     write(log, lines(log)[:-1] + [json.dumps(dict(forged, hash=entry_hash(forged)))])
     assert verify(log.path).ok                              # a correct hash needs no key: only the stored head catches it
     assert not verify(log.path, expected_head=head).ok
+
+
+def _append_many(args):
+    folder, worker = args
+    lg = AuditLog(folder / "audit.jsonl", FixedClock("2026-11-30"))
+    for k in range(25):
+        lg.append(f"w{worker}", "event", f"S-{worker}-{k}", {"k": k})
+
+
+def test_four_processes_appending_at_once_keep_one_unbroken_chain(tmp_path):
+    import multiprocessing
+    try:
+        ctx = multiprocessing.get_context("fork")
+    except ValueError:
+        pytest.skip("needs fork")
+    with ctx.Pool(4) as pool:
+        pool.map(_append_many, [(tmp_path, w) for w in range(4)])
+    v = verify(tmp_path / "audit.jsonl")
+    assert v.ok and v.entries == 100

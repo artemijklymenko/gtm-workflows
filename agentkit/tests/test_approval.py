@@ -569,3 +569,59 @@ def test_approval_duplicates_and_input_checks(tmp_path):
             check_propose_input_validation,
     ):
         check(new_env(sub(tmp_path, check)))
+
+
+# ---- review fixes: fields outside the fingerprint, and two processes at once ----------------------------------------
+
+def test_expiry_edited_in_the_file_does_not_extend_an_approval(env):
+    q, audit, clock, qdir = env
+    p = proposal(q)
+    q.approve(p["id"], "revops_lead")
+    clock.advance(days=6)
+    edit_file(qdir, p["id"], expires_at="2099-01-01T00:00:00")
+    clock.advance(days=30)
+    w = Writer()
+    with pytest.raises(ApprovalError, match="older than the policy allows"):
+        q.execute(p["id"], w)
+    assert w.calls == [] and "execute_refused" in events(audit)
+
+
+def test_proposer_edited_in_the_file_does_not_allow_self_approval(env):
+    q, audit, _, qdir = env
+    p = proposal(q, by="agent")
+    edit_file(qdir, p["id"], proposed_by="someone_else")
+    with pytest.raises(ApprovalError, match="forbids self approval"):
+        q.approve(p["id"], "agent")
+    with pytest.raises(ApprovalError, match="forbids self approval"):
+        q.edit_and_approve(p["id"], "agent", {"note": "x"})
+    assert q.get(p["id"])["status"] == "pending"
+
+
+def test_self_approval_still_works_when_the_policy_allows_it(tmp_path):
+    clock = FixedClock("2026-11-30")
+    q = ApprovalQueue(tmp_path / "q", AuditLog(tmp_path / "a.jsonl", clock), clock, policy={"allow_self_approval": True})
+    p = proposal(q, by="agent")
+    edit_file(tmp_path / "q", p["id"], proposed_by="someone_else")
+    assert q.approve(p["id"], "agent")["status"] == "approved"
+
+
+def _propose_many(args):
+    folder, worker = args
+    clock = FixedClock("2026-11-30")
+    queue = ApprovalQueue(folder / "queue", AuditLog(folder / "audit.jsonl", clock), clock, policy={})
+    return [queue.propose("add_note", f"crm:account/A-{worker}-{k}", {"n": worker * 100 + k}, "r", [], "agent")["id"] for k in range(12)]
+
+
+def test_four_processes_proposing_at_once_get_distinct_ids_and_one_valid_chain(tmp_path):
+    import multiprocessing
+    try:
+        ctx = multiprocessing.get_context("fork")
+    except ValueError:
+        pytest.skip("needs fork")
+    with ctx.Pool(4) as pool:
+        got = pool.map(_propose_many, [(tmp_path, w) for w in range(4)])
+    ids = [i for ids in got for i in ids]
+    assert len(ids) == 48 and len(set(ids)) == 48
+    assert len(list((tmp_path / "queue").glob("P-*.json"))) == 48
+    v = verify(tmp_path / "audit.jsonl")
+    assert v.ok and v.entries == 48

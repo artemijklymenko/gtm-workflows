@@ -10,9 +10,15 @@ anyone who can read this code can do it), or who cuts lines off the end, or who 
 `verify(path)` alone accepts all three. A cut or extended tail is found only by `verify(path, expected_head=...)`,
 where the head hash (`AuditLog.head()`) was stored somewhere the editor cannot reach, after the last write that
 mattered. This is a tamper-evidence aid, not a security boundary.
+Several processes may append to one file on a POSIX system: each append takes a lock on the file. Without `fcntl` the
+log is for one writer at a time.
 """
 import hashlib
 import json
+try:
+    import fcntl
+except ImportError:                                  # not a POSIX system: appends are then not safe against a second writer
+    fcntl = None
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -78,12 +84,14 @@ class AuditLog:
 
     def append(self, actor, event, subject, details=None):
         """Add one entry and return it. Key-shaped strings in `details` are scrubbed."""
-        seq, prev = self._last()
-        entry = {"seq": seq + 1, "ts": self.clock.iso(), "actor": str(actor), "event": str(event),
-                 "subject": str(subject), "details": _scrub_obj(details if details is not None else {}), "prev": prev}
-        entry["hash"] = entry_hash(entry)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.path, "a") as f:
+            if fcntl is not None:
+                fcntl.flock(f, fcntl.LOCK_EX)         # one writer at a time: read the last hash and append as one step
+            seq, prev = self._last()
+            entry = {"seq": seq + 1, "ts": self.clock.iso(), "actor": str(actor), "event": str(event),
+                     "subject": str(subject), "details": _scrub_obj(details if details is not None else {}), "prev": prev}
+            entry["hash"] = entry_hash(entry)
             f.write(json.dumps(entry, sort_keys=True, ensure_ascii=True) + "\n")
         return entry
 

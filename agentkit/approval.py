@@ -12,6 +12,15 @@ proposal that is not executed in time becomes expired. Nothing moves backward.
 fingerprint (sha256 of action, target and payload) still matches the one recorded at approval. It also checks that
 the audit log has an approval event for that exact fingerprint and that the audit chain verifies.
 
+The fingerprint covers action, target and payload only. Who proposed it, the risk, the reason, the evidence and the
+expiry are not in it. The audit log is what holds the proposer and the proposal time: `approve` refuses a person the
+log shows as the proposer, and `execute` refuses a proposal older than the policy allows from the log's time, so a
+file edited to change either is still refused. Ids are never reused while the file exists; if a proposal file is
+deleted its id can be handed out again, and the audit log then shows two lives for one id.
+
+Several processes may propose at once on a POSIX system: `propose` takes a lock on the queue folder for the id
+allocation and the write. Without `fcntl` the queue is for one process at a time.
+
 Protects against: executing something no one approved, executing something edited after approval, executing twice,
 acting on a stale approval, approving your own proposal (unless the policy allows it).
 Does NOT protect against: a person who can edit these files AND the audit log and recompute the hash chain. This
@@ -19,12 +28,18 @@ is a workflow control, not a security boundary. Anyone who can edit the files ca
 approvals in the CRM or an identity-backed tool. The writer should be safe to run twice, keyed on the proposal id:
 a crash between the write and the status change cannot be undone here.
 """
+import contextlib
 import hashlib
 import json
 import os
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:                                  # not a POSIX system: proposing is then for one process at a time
+    fcntl = None
 
 from .audit import verify as verify_audit
 from .model import canonical, scrub
@@ -87,6 +102,28 @@ class ApprovalQueue:
         tmp.write_text(json.dumps(proposal, sort_keys=True, indent=2, ensure_ascii=True) + "\n")
         os.replace(tmp, path)
 
+    @contextlib.contextmanager
+    def _lock(self):
+        """Hold an exclusive lock on the queue folder (POSIX). The folder itself is locked, so no file is created."""
+        self.dir.mkdir(parents=True, exist_ok=True)
+        if fcntl is None:
+            yield
+            return
+        fd = os.open(self.dir, os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            yield
+        finally:
+            os.close(fd)
+
+    def _proposed_entry(self, pid):
+        """The last 'proposed' entry the audit log holds for this id, or None."""
+        found = None
+        for e in self.audit.entries():
+            if e.get("event") == "proposed" and e.get("subject") == pid:
+                found = e
+        return found
+
     def _next_id(self):
         nums = [int(p.stem[2:]) for p in self.dir.glob("P-*.json") if valid_id(p.stem)] if self.dir.is_dir() else []
         return f"P-{(max(nums) + 1) if nums else 1:04d}"
@@ -137,6 +174,10 @@ class ApprovalQueue:
             fp = fingerprint(action, target, payload)
         except (TypeError, ValueError):
             raise ApprovalError("payload must be JSON-serialisable")
+        with self._lock():
+            return self._propose_locked(action, target, payload, reason, evidence, proposed_by, risk, fp)
+
+    def _propose_locked(self, action, target, payload, reason, evidence, proposed_by, risk, fp):
         for existing in self.list():
             if existing["fingerprint"] == fp and existing["status"] in ("pending", "approved"):
                 self.audit.append(proposed_by, "duplicate_proposal", existing["id"], {"fingerprint": fp})
@@ -168,7 +209,10 @@ class ApprovalQueue:
         return prop
 
     def _check_self(self, prop, by, verb):
-        if by == prop["proposed_by"] and not self.policy["allow_self_approval"]:
+        if self.policy["allow_self_approval"]:
+            return
+        logged = self._proposed_entry(prop["id"])
+        if by == prop["proposed_by"] or (logged is not None and by == logged.get("actor")):
             raise ApprovalError(f"cannot {verb} {prop['id']}: {by} proposed it and the policy forbids self approval")
 
     def approve(self, pid, by, note=""):
@@ -234,6 +278,14 @@ class ApprovalQueue:
         if fingerprint(prop["action"], prop["target"], prop["payload"]) != prop["approved_fingerprint"] \
                 or prop["fingerprint"] != prop["approved_fingerprint"]:
             return "the file changed after approval (fingerprint mismatch)"
+        logged = self._proposed_entry(prop["id"])
+        if logged is not None:
+            try:
+                limit = datetime.fromisoformat(logged["ts"]) + timedelta(days=self.policy["expiry_days"])
+            except (KeyError, ValueError, TypeError):
+                return "the audit log has no readable proposal time for it"
+            if self.clock.now() >= limit:
+                return "it is older than the policy allows from the time the audit log recorded (expires_at in the file was changed)"
         verdict = verify_audit(self.audit.path)
         if not verdict.ok:
             return f"the audit log failed verification at line {verdict.line}: {verdict.reason}"
