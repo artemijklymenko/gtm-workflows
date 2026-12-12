@@ -109,8 +109,9 @@ def test_nothing_is_written_for_a_pending_proposal(built):
     assert demo["pending"] >= 36 and demo["audit_chain"] == "ok"
 
 
-def test_the_writer_refuses_wording_the_playbook_does_not_hold(built, tmp_path):
-    from agentkit.approval import ApprovalError, ApprovalQueue
+def _gate(built, tmp_path, role, items, approver):
+    """A queue and writer, one reply proposal for the first deal, approved by `approver`. Returns (queue, proposal id, writer, deal)."""
+    from agentkit.approval import ApprovalQueue
     from agentkit.audit import AuditLog
     from agentkit.clock import FixedClock
     from redline.approvals import ResponseWriter
@@ -118,12 +119,51 @@ def test_the_writer_refuses_wording_the_playbook_does_not_hold(built, tmp_path):
     clock = FixedClock("2026-11-30")
     q = ApprovalQueue(tmp_path / "q", AuditLog(tmp_path / "a.jsonl", clock), clock)
     deal = next(iter(built["result"]["reviews"]))["deal"]
-    p = q.propose("send_customer_response", "crm:x", {"deal_id": deal["deal_id"], "items": [{"change_id": "C1", "wording": "The Supplier shall pay the Customer a bonus."}]}, "t", ["x"], "agent", "high")
-    q.approve(p["id"], by="Legal reviewer L1")
-    w = ResponseWriter(tmp_path / "crm.jsonl", built["result"]["playbook"], load_deal_table(ROOT), built["result"]["template"])
+    p = q.propose("send_customer_response", "crm:x", {"deal_id": deal["deal_id"], "approver_role": role, "items": items}, "t", ["x"], "agent", "high")
+    q.approve(p["id"], by=approver)
+    w = ResponseWriter(tmp_path / "crm.jsonl", built["result"]["playbook"], load_deal_table(ROOT), built["result"]["template"],
+                       {"Legal": "Legal reviewer L1", "Finance": "Finance approver F1", "Security": "Security approver S1"})
+    return q, p["id"], w, deal
+
+
+def test_the_writer_refuses_wording_the_playbook_does_not_hold(built, tmp_path):
+    from agentkit.approval import ApprovalError
+    q, pid, w, deal = _gate(built, tmp_path, "Legal", [{"change_id": "C1", "wording": "The Supplier shall pay the Customer a bonus.", "approver": "Legal"}], "Legal reviewer L1")
     with pytest.raises(ApprovalError, match="not playbook text"):
-        q.execute(p["id"], w)
+        q.execute(pid, w)
     assert not (tmp_path / "crm.jsonl").exists()
+
+
+def test_a_reply_is_refused_when_someone_other_than_the_named_approver_approved_it(built, tmp_path):
+    from agentkit.approval import ApprovalError
+    good = "Each invoice is payable within 45 days of the invoice date."
+    first = next(iter(built["result"]["reviews"]))["deal"]
+    for who in ("Finance approver F1", first["owner"], "Somebody else"):          # the playbook names Legal for this reply
+        q, pid, w, deal = _gate(built, tmp_path / who.replace(" ", "_"), "Legal", [{"change_id": "C1", "wording": good, "approver": "Legal"}], who)
+        with pytest.raises(ApprovalError, match="named approver"):
+            q.execute(pid, w)
+        assert not (tmp_path / who.replace(" ", "_") / "crm.jsonl").exists()
+
+
+def test_a_reply_that_mixes_in_a_change_for_a_stricter_approver_is_refused(built, tmp_path):
+    from agentkit.approval import ApprovalError
+    good = "Each invoice is payable within 45 days of the invoice date."
+    first = next(iter(built["result"]["reviews"]))["deal"]
+    q, pid, w, deal = _gate(built, tmp_path, "Deal owner", [{"change_id": "C1", "wording": good, "approver": "Deal owner"}, {"change_id": "C2", "wording": good, "approver": "Legal"}], first["owner"])
+    with pytest.raises(ApprovalError, match="needs Legal"):
+        q.execute(pid, w)
+
+
+def test_the_named_approver_can_send_and_calling_the_writer_directly_without_approval_is_refused(built, tmp_path):
+    good = "Each invoice is payable within 45 days of the invoice date."
+    q, pid, w, deal = _gate(built, tmp_path, "Legal", [{"change_id": "C1", "wording": good, "approver": "Legal"}], "Legal reviewer L1")
+    assert q.execute(pid, w)["status"] == "executed"
+    pending = {"id": "P-9", "status": "pending", "action": "send_customer_response", "decided_by": None, "proposed_by": "agent",
+               "payload": {"deal_id": deal["deal_id"], "approver_role": "Deal owner", "items": [{"change_id": "C1", "wording": good, "approver": "Deal owner"}]}}
+    with pytest.raises(ValueError, match="no approval by a person"):
+        w(pending)
+    with pytest.raises(ValueError, match="no approval by a person"):
+        w({**pending, "status": "approved", "decided_by": "auto"})
 
 
 def test_proposer_cannot_approve_its_own_proposal(built, tmp_path):

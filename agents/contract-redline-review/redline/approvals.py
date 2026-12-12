@@ -30,11 +30,31 @@ def allowed_wordings(pb, deal, template):
 class ResponseWriter:
     """The simulated CRM. Appends one line per approved write. Refuses wording that is not playbook text."""
 
-    def __init__(self, path, pb, deals, template):
+    def __init__(self, path, pb, deals, template, approvers=None):
         self.path, self.pb, self.deals, self.template = Path(path), pb, deals, template
+        self.approvers = dict(approvers or {})              # role -> the named person, for Legal, Finance and Security
+
+    def _check_approver(self, proposal):
+        """The write needs an approval by the person the playbook names for the outcome. Calling the writer directly gets no further."""
+        payload = proposal["payload"]
+        who = proposal.get("decided_by")
+        if proposal.get("status") != "approved" or not who or who in ("auto", proposal.get("proposed_by")):
+            raise ValueError("the proposal has no approval by a person")
+        role = "Deal owner" if proposal["action"] == "post_review_note" else payload.get("approver_role")
+        deal = self.deals.get(payload.get("deal_id"))
+        if deal is None:
+            raise ValueError("the deal is not in the deal data")
+        expected = deal["owner"] if role == "Deal owner" else self.approvers.get(role)
+        if expected is None or who != expected:
+            raise ValueError(f"the named approver for this reply is {role}, and {who} is not that person")
+        if proposal["action"] == "send_customer_response":
+            for item in payload["items"]:
+                if item.get("approver") != role:
+                    raise ValueError(f"{item.get('change_id')} needs {item.get('approver')} and the reply is approved by {role}")
 
     def __call__(self, proposal):
         payload = proposal["payload"]
+        self._check_approver(proposal)
         if proposal["action"] == "send_customer_response":
             allowed = allowed_wordings(self.pb, self.deals[payload["deal_id"]], self.template)
             for item in payload["items"]:
@@ -47,12 +67,13 @@ class ResponseWriter:
 
 
 def _items(review, outcomes):
-    return [{"change_id": c["change_id"], "clause": c["clause_heading"], "response": "offer the playbook wording", "wording": c["wording"]}
+    return [{"change_id": c["change_id"], "clause": c["clause_heading"], "response": "offer the playbook wording", "wording": c["wording"], "approver": "Deal owner"}
             for c in review["changes"] if c["outcome"] in outcomes and c["wording"]]
 
 
 def _counter_items(change):
-    return [{"change_id": change["change_id"], "clause": change["clause_heading"], "response": "counter with a pre-approved position", "wording": change["counter_offers"][0][1]}]
+    return [{"change_id": change["change_id"], "clause": change["clause_heading"], "response": "counter with a pre-approved position", "wording": change["counter_offers"][0][1],
+             "approver": change["approver"]}]
 
 
 def run_approvals(out_dir, reviews, pb, deals, cfg, template):
@@ -65,7 +86,8 @@ def run_approvals(out_dir, reviews, pb, deals, cfg, template):
     clock = FixedClock(cfg["as_of"])
     audit = AuditLog(out / "audit.jsonl", clock)
     queue = ApprovalQueue(out / "approvals", audit, clock, policy={"expiry_days": cfg["approvals"]["expiry_days"]})
-    writer = ResponseWriter(out / "crm_writes.jsonl", pb, deals, template)
+    ap = cfg["approvals"]
+    writer = ResponseWriter(out / "crm_writes.jsonl", pb, deals, template, {"Legal": ap["legal_approver"], "Finance": ap["finance_approver"], "Security": ap["security_approver"]})
     agent = cfg["approvals"]["proposed_by"]
     for rv in reviews:
         d = rv["deal"]
@@ -102,7 +124,7 @@ def run_approvals(out_dir, reviews, pb, deals, cfg, template):
         rv, c = next(((r, x) for r, x in with_counter[1:] if r["deal"]["deal_id"] != with_counter[0][0]["deal"]["deal_id"]), with_counter[1])
         p = propose_reply(rv, _counter_items(c), c["approver"], "Counter-offer for a change that needs an approver")
         standard = next(cl for cl in template.clauses if pb.clause_for_heading(cl.heading) == c["clause_id"])
-        restate = [{"change_id": c["change_id"], "clause": c["clause_heading"], "response": "restate the standard clause", "wording": standard.lines[0]}]
+        restate = [{"change_id": c["change_id"], "clause": c["clause_heading"], "response": "restate the standard clause", "wording": standard.lines[0], "approver": c["approver"]}]
         queue.edit_and_approve(p["id"], by=role_name[c["approver"]], new_payload={**p["payload"], "items": restate}, note="Restate the standard clause instead")
         done = queue.execute(p["id"], writer)
         demo.append({"case": "edited by the approver, then approved", "proposal": done["id"], "deal_id": rv["deal"]["deal_id"], "approver": role_name[c["approver"]],
