@@ -14,3 +14,8 @@
 - 2026-12-11 Run script, reports, charts and committed outputs.
 - 2026-12-11 Tests for the pipeline, isolation, evals, controls and documents.
 - 2026-12-11 README and design page updated with the choices made.
+- 2026-12-12 Review: approval queue wrapper keeps ids unique and closed proposals on disk, tamper tests run on kit and wrappers.
+- 2026-12-12 Review: the send writer re-checks the approval, tests for direct calls and self approval.
+- 2026-12-12 Review: reply templates without first person, real-name list removed from a test.
+- 2026-12-12 Review: simulated timings labelled as assumptions in reports and README.
+- 2026-12-12 Review: README and validation explain why no buyer is lost and what it costs; tripwire, wrapper and risk tier stated.

@@ -146,4 +146,10 @@ Enrichment lookups for leads that already match a CRM account. With them the run
 
 ## What broke while building it
 
-Filled in after the independent review.
+A separate review ran the build, broke it on purpose and read it as a sceptical operator would.
+
+- The build's own approval queue reused proposal ids when started on an old folder and deleted closed proposals. Found by running the kit's tamper moves on both classes. Fixed: ids come from the folder, `closed/` and the audit log, and the same moves now run in the tests on the kit's classes and the wrappers.
+- The send writer could be called directly with no approval. Found by calling it. Fixed: it checks the queue again. Self approval had no test, found because a mutation survived. Now tested.
+- Reply templates and the rep edit line spoke in the first person, and a test listed real mail provider names. Reworded, and the list is gone.
+- The 18-second draft time and the 197 of 212 in-time figure were worded as findings. Both come from configured assumptions and are now labelled that way.
+- The zero lost buyers had no explanation. Validation now shows the mechanism and the price: 48 non-buyers reached a rep.

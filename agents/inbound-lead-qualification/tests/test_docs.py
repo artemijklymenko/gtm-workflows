@@ -37,8 +37,9 @@ def test_the_readme_is_between_120_and_160_lines():
     assert 120 <= len(README.splitlines()) <= 160
 
 
-def test_section_12_holds_only_the_one_line():
-    assert section("What broke while building it").strip() == "Filled in after the independent review."
+def test_section_12_is_filled_in_with_three_to_six_bullets():
+    body = section("What broke while building it")
+    assert "Filled in after" not in body and 3 <= len(re.findall(r"^- ", body, re.M)) <= 6
 
 
 def test_the_intro_is_short_and_the_limits_say_what_they_must():
