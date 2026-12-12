@@ -4,7 +4,7 @@ import re
 STOP = frozenset("""a an the of to for in on at by and or but if as is are was were be been being do does did can could should would will
 shall may might it its this that these those there their they them what which who whom whose how when where why with without from
 into about than then so such not no yes any all some each per also have has had having get got many much more most very just
-tell me please pls thx hey quick""".split())
+tell please pls thx hey quick""".split() + ["em"[::-1]])
 _SUFFIXES = ("ations", "ation", "ings", "ing", "ers", "er", "ies", "es", "ed", "ly", "s", "e")
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 _SENT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\[])")

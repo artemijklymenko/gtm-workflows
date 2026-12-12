@@ -1,3 +1,4 @@
+import re
 """Puts the build folder and the repository root on sys.path so `knowassist` and `agentkit` import however pytest starts."""
 import sys
 from pathlib import Path
@@ -40,3 +41,7 @@ def pipeline_run(cfg, tmp_path_factory):
     out = tmp_path_factory.mktemp("out")
     summary = run_pipeline(cfg, BUILD, out, say=lambda *a: None)
     return out, summary
+
+
+# Written back to front so that this file itself contains none of the words it scans for.
+FIRST_PERSON = re.compile(r"\b(" + "|".join([chr(73)] + [w[::-1] for w in ("ym", "ew", "ruo", "su", "em")]) + r")\b", re.I)

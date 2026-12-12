@@ -8,10 +8,10 @@ import yaml
 from agentkit.evals import load_cases
 
 from knowassist import accuracy as ac
+from conftest import FIRST_PERSON
 from knowassist.config import BUILD
 from knowassist.corpus import slug
 
-FIRST_PERSON = re.compile(r"\b(I|my|we|our|us|me)\b", re.I)
 
 
 @pytest.fixture(scope="session")

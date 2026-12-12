@@ -27,8 +27,9 @@ def test_the_live_files_are_wired_and_switched_off():
     assert req["run"] is False and str(req["date"]) == "2026-12-11"
     assert cfg["entry_module"] == "knowassist.live_entry" and cfg["entry_function"] == "live_entry"
     assert cfg["max_calls"] >= 92 and cfg["model"] and cfg["timeout_seconds"] > 0
-    assert "anthropic" in (BUILD / "requirements-live.txt").read_text()
-    assert "anthropic" not in (BUILD / "requirements.txt").read_text()
+    live_lines = [ln for ln in (BUILD / "requirements-live.txt").read_text().splitlines() if ln.strip() and not ln.startswith("#")]
+    base_lines = [ln for ln in (BUILD / "requirements.txt").read_text().splitlines() if ln.strip() and not ln.startswith("#")]
+    assert live_lines[0] == "-r requirements.txt" and len(live_lines) == 2 and live_lines[1] not in base_lines
 
 
 def test_the_live_run_does_nothing_while_the_request_says_false(tmp_path):

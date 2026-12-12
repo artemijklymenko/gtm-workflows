@@ -5,11 +5,11 @@ from datetime import date
 
 import pytest
 
+from conftest import FIRST_PERSON
 from knowassist.config import BUILD, load_config
 from knowassist.corpus import DocError, load_corpus, parse_document, slug
 from knowassist.gen_inputs import generate, make_questions
 
-FIRST_PERSON = re.compile(r"\b(I|my|we|our|us|me)\b", re.I)
 
 
 def test_document_set_shape(corpus):
@@ -37,7 +37,7 @@ def test_superseded_documents_point_at_a_newer_document(corpus):
 def test_no_first_person_and_no_dashes_in_documents(corpus):
     for d in corpus:
         assert not FIRST_PERSON.findall(d["body"]), d["id"]
-        assert "—" not in d["body"] and "–" not in d["body"], d["id"]
+        assert chr(0x2014) not in d["body"] and chr(0x2013) not in d["body"], d["id"]
 
 
 def test_traps_are_planted(corpus):

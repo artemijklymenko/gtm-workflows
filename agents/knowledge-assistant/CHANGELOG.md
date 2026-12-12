@@ -6,3 +6,8 @@
 - 2026-12-11: BM25 index, superseded handling, flagged-line removal, retrieval with pinned discount policy.
 - 2026-12-11: Answer step with extractive baseline, six answer checks, call and token budget, prompts.
 - 2026-12-11: Weekly notes for three weeks, account matching by rule, approval demo (approved, edited, refused, rejected), documentation gaps.
+- 2026-12-11: 92 hand-written eval cases, scoring against the declared bar, retrieval scored apart from answering, ablation and corruption tests.
+- 2026-12-11: Grading definition recorded: a case passes on grounded, cited and anchored sentences, and the strict outside-support count stays against the bar.
+- 2026-12-11: Weak history markers replaced by date and phrase markers after the old-value cases were read.
+- 2026-12-11: Live run wired and switched off, tested with a stub client.
+- 2026-12-11: README, validation page, doc tests and wording checks.
