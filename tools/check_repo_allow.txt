@@ -3,3 +3,6 @@ first-person README.md                                          # front page is 
 secrets agents/ai-account-scoring/tests/test_live_run.py        # fake key strings that test the key scrubber
 secrets tools/tests/test_check_repo.py                          # fake keys that test the scanner
 secrets agentkit/tests/*.py                                     # fake key strings that test the key scrubber and the stub client
+secrets agents/*/tests/*.py                                     # fake key strings that test the key scrubber and the stub client
+first-person agents/inbound-lead-qualification/out/discard_digest.md   # quotes the inbound messages as the prospects typed them
+secrets agents/inbound-lead-qualification/out/budget.json           # heads of the audit hash chains, not keys

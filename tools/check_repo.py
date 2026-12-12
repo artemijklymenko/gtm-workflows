@@ -31,7 +31,7 @@ KEY_PATTERNS = (
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "a cloud access key"),
     (re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{40,}(?![0-9A-Za-z])"), "a long hex string"),
 )
-DIGEST_WORDS = re.compile(r"sha|hash|digest|checksum|commit", re.IGNORECASE)
+DIGEST_WORDS = re.compile(r"sha|hash|digest|checksum|commit|fingerprint|prev", re.IGNORECASE)
 JUNK_PARTS = ("__pycache__", ".ipynb_checkpoints")
 JUNK_NAMES = (".DS_Store",)
 REQUIRED_FILES = ("README.md", "DESIGN.md", "CHANGELOG.md", "build.yaml")

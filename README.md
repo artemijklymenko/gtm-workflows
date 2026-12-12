@@ -36,6 +36,9 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 | --- | --- | --- |
 | [AI account scoring](agents/ai-account-scoring/) | Can rules and a model write a checked pre-meeting brief? | The fit score missed its promotion bar and is shown to nobody: its AUC on later deals was 0.45, where 0.50 is chance. |
 | [Buying signal routing](workflows/buying-signal-routing/) | Which buying signals deserve a rep's time, and who gets the alert? | Suppression removed 5,368 of 7,469 alerts (71.9%), and the score threshold added nothing measurable. |
+| [Inbound lead qualification](agents/inbound-lead-qualification/) | Can every inbound lead be qualified, routed and answered inside the response target without a person reading it first? | On 429 synthetic leads the rules baseline sent 311 to a person and discarded 90, with 0 buying-intent leads left without a person; in the simulation, with an assumed rep delay, 197 of 212 in-hours leads reached a rep decision inside the target, and the baseline passed 75 of 105 eval cases, verdict fail against the declared bar. |
+| [Meeting notes to CRM updates](agents/meeting-to-crm/) | What changed on each deal after the customer call, and which deals have gone quiet? | The rules baseline passes 61 of 85 labelled notes, 1 of the 15 written by hand, and misses its adversarial bar, and all 38 close date, amount and seats writes went through a deal owner's approval. |
+| [Outbound org maps](agents/outbound-org-maps/) | Who is on the buying committee at each target account, who is missing, and who should be contacted first? | Full buying committee found at 15 of 60 target accounts, technical evaluator missing at 27, and the rules baseline reaches 82.2% role accuracy against a bar of 85%. |
 | [Webinar follow-up](workflows/webinar-follow-up/) | Who should follow up with each webinar registrant, how fast, and did it matter? | 134 of 177 AE and SDR tasks (75.7%) were queued within 4 working hours of the event end (115 in clock hours or 65.0%) and 191 of 875 registrants reached a named person with a task. |
 
 ### Quote to cash
@@ -43,6 +46,7 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 | Build | The question | Headline result (synthetic data) |
 | --- | --- | --- |
 | [Deal to invoice](workflows/deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had an accepted quote and 13 were ready at close. |
+| [Order to fulfilment](workflows/order-to-fulfilment/) | Can paid shop orders reach the print vendor and ship with a person involved only when an order is wrong? | 77.5% of 600 orders needed no person, 121 went to the exceptions queue, and the vendor held one job per key (1) even with keys ignored (1). |
 | [Quote approval routing](workflows/quote-approval-routing/) | Who must approve a sales quote, and why? | The approval policy became one tested decision, and its CRM formulas matched it on all 44 seeded test quotes. |
 | [Weekly cash forecast](workflows/weekly-cash-forecast/) | How much cash will arrive over the next 13 weeks, what changed since last week, and who needs chasing? | On synthetic data the 4-week forecast was out by 25% and ran 20% high across 41 Mondays, and the 8-week forecast was out by 13%. |
 
