@@ -1,6 +1,6 @@
 # What shipped: week of 2026-04-13
 
-Status: draft, waiting for the editor. For the sales team, internal only.
+Status: approved by revops_editor on 2026-11-30, sent. For the sales team, internal only.
 
 Every statement cites the document passage it came from. Matched accounts come from the shared data, by rule.
 

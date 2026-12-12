@@ -178,7 +178,9 @@ def run_approvals(notes_out, gaps, queue, audit, out, cfg):
         p = prop["payload"]
         path = out / "sent" / f"{p['file']}"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(p["body_md"], encoding="utf-8")
+        stamp = f"Status: approved by {prop['decided_by']} on {str(prop['decided_at'])[:10]}, sent"
+        body = p["body_md"].replace("Status: draft, waiting for the editor", stamp, 1)
+        path.write_text(body, encoding="utf-8")
         return {"sent_file": f"sent/{p['file']}"}
 
     def row(prop, outcome):

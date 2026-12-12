@@ -235,7 +235,16 @@ def test_one_proposal_is_approved_and_sent(pipeline_run):
     out, _ = pipeline_run
     r = rows(out)["P-0001"]
     assert r["status"] == "executed" and r["outcome"] == "sent" and (out / "sent" / "weekly-note-2026-04-13.md").is_file()
-    assert (out / "sent" / "weekly-note-2026-04-13.md").read_text() == (out / "notes" / "weekly-note-2026-04-13.md").read_text()
+    sent = (out / "sent" / "weekly-note-2026-04-13.md").read_text()
+    drafted = (out / "notes" / "weekly-note-2026-04-13.md").read_text()
+    assert sent.replace("Status: approved by revops_editor on 2026-11-30, sent", "Status: draft, waiting for the editor") == drafted
+
+
+def test_a_sent_note_says_who_approved_it_and_no_sent_note_still_reads_as_a_draft(pipeline_run):
+    out, _ = pipeline_run
+    for f in sorted((out / "sent").glob("weekly-note-*.md")):
+        text = f.read_text()
+        assert "Status: approved by revops_editor on" in text and "waiting for the editor" not in text, f.name
 
 
 def test_one_proposal_is_edited_then_approved_and_the_edit_is_what_goes_out(pipeline_run):
@@ -243,7 +252,8 @@ def test_one_proposal_is_edited_then_approved_and_the_edit_is_what_goes_out(pipe
     prop = json.loads((out / "queue" / "P-0002.json").read_text())
     assert prop["status"] == "executed" and len(prop["edits"]) == 1 and prop["decided_by"] == "revops_editor"
     sent = (out / "sent" / "weekly-note-2026-06-15.md").read_text()
-    assert "Trimmed to two deals per rep by the editor" in sent or sent == prop["payload"]["body_md"]
+    stamp = "Status: approved by revops_editor on 2026-11-30, sent"
+    assert "Trimmed to two deals per rep by the editor" in sent or sent.replace(stamp, "Status: draft, waiting for the editor") == prop["payload"]["body_md"]
     drafted = (out / "notes" / "weekly-note-2026-06-15.md").read_text()
     assert sent != drafted and sent.count("Deal D") <= drafted.count("Deal D")
 
