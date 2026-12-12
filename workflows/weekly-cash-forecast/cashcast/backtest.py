@@ -34,7 +34,6 @@ def backtest_mondays(cfg):
 def run(ledger, world, cfg):
     """Returns rows (monday, horizon, variant, forecast, actual) for every Monday whose horizon ends before as_of."""
     daily = weekly_actuals(ledger)
-    hz = cfg["horizon_weeks"]
     rr_weeks = cfg["report"]["run_rate_weeks"]
     rows = []
     for m in backtest_mondays(cfg):

@@ -236,8 +236,6 @@ def backtest_md(ctx):
     L.append("")
     L.append("![Error by horizon](charts/error_by_horizon.png)")
     L.append("")
-    w4 = winners[4]
-    h13 = met[(method, 13)]
     facts = {
         "chart1_title": f"Four-week forecasts ran {pct(abs(met[(method, 4)]['bias']))} {'high' if met[(method, 4)]['bias'] > 0 else 'low'} on average",
         "chart2_title": "Error shrinks, then grows again at 13 weeks" if met[("B", 13)]["wape"] > met[("B", 8)]["wape"] else "Error falls as the horizon grows",

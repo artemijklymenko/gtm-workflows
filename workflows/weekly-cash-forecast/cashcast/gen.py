@@ -89,7 +89,7 @@ def generate(cfg, inputs_dir, answer_dir):
     contract_rows = build_contracts(cfg)
     contracts = [contract_from_row(dict(zip(["customer_id", "account_id", "segment_id", "csm_id", "start_date", "term_months",
                                              "billing_frequency", "payment_terms_days", "annual_amount_eur"], r))) for r in contract_rows]
-    invoices, payments, disputes, writeoffs, profiles, disputed_ans = [], [], [], [], [], []
+    invoices, _payments, _disputes, _writeoffs, profiles, disputed_ans = [], [], [], [], [], []
     plan = []
     for c in contracts:
         cu = customers[c.customer_id]

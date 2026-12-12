@@ -100,7 +100,6 @@ def run(cfg, inputs_dir, out_dir, reports_dir, world, write_charts=True):
         facts = {"summary": {"backtest_mondays": 0}}
     (reports_dir / "BACKTEST.md").write_text(bmd, encoding="utf-8")
     if write_charts and has_record:
-        h4 = met[(method, 4)]
         charts.forecast_vs_actual(rows, reports_dir / "charts/forecast_vs_actual.png", facts["chart1_title"])
         charts.error_by_horizon(met, cfg["horizons"], reports_dir / "charts/error_by_horizon.png", facts["chart2_title"])
         charts.stacked_view(cur, reports_dir / "charts/thirteen_week_view.png", facts["chart3_title"])
