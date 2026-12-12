@@ -39,10 +39,11 @@ rules:
 # Folder names no run-time module may name. Matched on the folder of the declared eval cases as well.
 forbidden_folders: [answer, evals, eval]
 
-# run.py is the orchestrator of a whole build (generate, run, validate, report), so the isolation is checked on the modules it calls.
-# Modules whose job is to generate inputs, validate, score evals or report accuracy. They may read the folders above.
-# Matched on the file name without its suffix.
-key_reader_patterns: ["gen*", "*validat*", "*eval*", "*accura*", "grading", "simreview", "reports", "charts", "build", "build_report", "live", "live_*", "*liverun", "demo", "derive_*", "check_*", "run", "run_*"]
+# Modules whose job is to generate inputs, validate, score evals or report accuracy may read the folders above, and so may run.py,
+# which orchestrates a whole build. Matched on the file name without its suffix. The exemption ends where a run-time module
+# imports one of them: an exempt module that a scanned module imports, directly or through another, is scanned as well.
+# cut is the one analysis module (which step changes a plan least) that is only called from run.py after the pipeline.
+key_reader_patterns: ["gen*", "*validat*", "*eval*", "*accura*", "grading", "simreview", "reports", "charts", "build", "build_report", "live", "live_*", "*liverun", "demo", "derive_*", "check_*", "run", "run_*", "cut"]
 
 # Directories never scanned as run-time code.
 skip_dirs: [tests, __pycache__, answer, evals, eval, live, prompts, inputs, out, reports]

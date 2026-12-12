@@ -104,18 +104,50 @@ def _imports_shared(tree, library="agentkit"):
     return False
 
 
+def _imported_names(tree):
+    """The last part of every module and every imported name, so 'from .validate import x' and 'from . import validate' both give 'validate'."""
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            if node.module:
+                names.add(node.module.split(".")[-1])
+            names |= {a.name.split(".")[-1] for a in node.names}
+        elif isinstance(node, ast.Import):
+            names |= {a.name.split(".")[-1] for a in node.names}
+    return names
+
+
+def _modules_to_scan(parsed, patterns):
+    """The files whose reads count: every file not exempt by name, plus any exempt file that a file already in the set imports.
+
+    run.py and the modules that generate, validate or report may read the answer folders, but a pipeline module that
+    imports one of them pulls it into run time, so it is scanned too. This repeats until nothing new is pulled in.
+    """
+    chosen = {p for p in parsed if not _exempt(p, patterns)}
+    while True:
+        imported = set()
+        for p in chosen:
+            imported |= _imported_names(parsed[p])
+        pulled = {p for p in parsed if p not in chosen and p.stem in imported}
+        if not pulled:
+            return chosen
+        chosen |= pulled
+
+
 def scan_agent(folder, policy, extra_folders=()):
     """Return a dict: forbidden_reads, unparseable, fence_used, joined_requests, shared_library, files_scanned."""
     folder = Path(folder)
     folders = sorted(set(policy["forbidden_folders"]) | {f.strip("/") for f in extra_folders if f.strip("/")})
     res = {"forbidden_reads": [], "unparseable": [], "fence_used": False, "joined_requests": [], "shared_library": False, "files_scanned": 0}
+    parsed = {}
     for p in _py_files(folder, set(policy["skip_dirs"])):
-        rel = p.relative_to(folder).as_posix()
         try:
-            tree = ast.parse(p.read_text(encoding="utf-8"))
+            parsed[p] = ast.parse(p.read_text(encoding="utf-8"))
         except (SyntaxError, UnicodeDecodeError, ValueError) as e:
-            res["unparseable"].append(f"{rel}: {type(e).__name__}")
-            continue
+            res["unparseable"].append(f"{p.relative_to(folder).as_posix()}: {type(e).__name__}")
+    scanned = _modules_to_scan(parsed, policy["key_reader_patterns"])
+    for p, tree in parsed.items():
+        rel = p.relative_to(folder).as_posix()
         res["files_scanned"] += 1
         if _imports_shared(tree):
             res["shared_library"] = True
@@ -123,7 +155,7 @@ def scan_agent(folder, policy, extra_folders=()):
             res["fence_used"] = True
         for line in _joined_requests(tree):
             res["joined_requests"].append(f"{rel}:{line}")
-        if not _exempt(p, policy["key_reader_patterns"]):
+        if p in scanned:
             for line, text in _folder_reads(tree, folders):
                 res["forbidden_reads"].append(f"{rel}:{line}: {text}")
     return res

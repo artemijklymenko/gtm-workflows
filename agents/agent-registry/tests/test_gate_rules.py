@@ -140,6 +140,32 @@ def test_a_key_reader_module_may_read_the_answer_folder(repo, policy):
     assert violations_for(repo, policy) == []
 
 
+READ_ANSWER = 'from pathlib import Path\nK = Path(".") / "answer"\n\n\ndef validate(x):\n    return K\n'
+
+
+def test_a_pipeline_module_that_imports_an_exempt_module_that_reads_the_answer_folder_is_rejected(repo, policy):
+    make_agent(repo, code="from .validate import validate\n" + GOOD_CODE, extra_files={"fixpkg/validate.py": READ_ANSWER})
+    vs = violations_for(repo, policy)
+    assert rules(vs) == ["no-forbidden-reads"] and "validate.py" in vs[0].message
+
+
+def test_the_import_is_followed_through_a_second_exempt_module(repo, policy):
+    make_agent(repo, code="from .gen_inputs import make\n" + GOOD_CODE,
+               extra_files={"fixpkg/gen_inputs.py": "from . import validate\n\n\ndef make():\n    return validate\n", "fixpkg/validate.py": READ_ANSWER})
+    assert rules(violations_for(repo, policy)) == ["no-forbidden-reads"]
+
+
+def test_a_read_planted_in_a_pipeline_module_is_rejected_even_when_run_py_reads_the_key(repo, policy):
+    make_agent(repo, code=GOOD_CODE + 'import yaml\nCASES = yaml.safe_load(open("evals/cases.yaml"))\n', extra_files={"run.py": READ_ANSWER})
+    vs = violations_for(repo, policy)
+    assert rules(vs) == ["no-forbidden-reads"] and "pipeline.py" in vs[0].message
+
+
+def test_an_exempt_module_nothing_imports_may_still_read_the_answer_folder(repo, policy):
+    make_agent(repo, extra_files={"fixpkg/validate.py": READ_ANSWER, "run.py": "from fixpkg.validate import validate\n"})
+    assert violations_for(repo, policy) == []
+
+
 def test_the_declared_cases_folder_is_forbidden_even_with_another_name(repo, policy):
     m = {"evals": {"cases_path": "cases_dir/cases.yaml", "pass_bar": {"overall": 0.8}, "scorecard_path": "reports/scorecard.md"}, "data_never_read": ["cases_dir/"]}
     d = make_agent(repo, manifest=m, code=GOOD_CODE + 'from pathlib import Path\nP = Path(".") / "cases_dir"\n')
