@@ -305,7 +305,7 @@ class Gen:
         return p
 
     def new_unknown(self, p, cat, f, ini, wcfg):
-        rng, g = self.rng, self.g
+        rng, _g = self.rng, self.g
         healthcare = wcfg["topic"] == "healthcare"
         if cat == "new_company_in_profile":
             vert = rng.choice(["Logistics", "Logistics", "Field Services", "Retail", "Healthcare"] if not healthcare else ["Healthcare", "Healthcare", "Healthcare", "Logistics", "Field Services"])

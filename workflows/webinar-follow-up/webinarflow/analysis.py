@@ -100,7 +100,7 @@ def counterfactual(result, cfg, inputs_dir=None, only=None):
     c2["score"]["engaged_rule"] = "attended"
     alt = run_all(c2, inputs_dir=inputs_dir, only=only)
     base = {rec["person_key"]: rec for b in result["webinars"].values() for rec in b["recs"]}
-    changed, to_sdr, outcomes_changed = [], 0, []
+    changed, to_sdr, _outcomes_changed = [], 0, []
     for b in alt["webinars"].values():
         for rec in b["recs"]:
             o = base[rec["person_key"]]

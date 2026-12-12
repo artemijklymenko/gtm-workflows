@@ -34,7 +34,6 @@ def event_report(wid, R):
     m = R["events"][wid]
     w = m["webinar"]
     recs_t = [r for r in R["timing_rows"] if r["webinar_id"] == wid]
-    tsum = None
     grp = [r for r in recs_t if r["target_group"] == "yes"]
     L = [f"# Event report: {w['title']}", "",
          f"Webinar `{wid}`, {w['start'][:10]}, {w['start'][11:16]} to {w['end'][11:16]}. {SYN}", "",
@@ -208,7 +207,6 @@ def key_figures(R):
 def worked_example(R, inputs_dir, out_dir):
     """Follows one attendee on an open deal from the export row to the task and the timing row."""
     import csv
-    result = R["result"]
     regs = {r["person_key"]: r for r in csv.DictReader(open(out_dir / "registrants.csv", encoding="utf-8"))}
     tasks = [t for t in csv.DictReader(open(out_dir / "crm_tasks.csv", encoding="utf-8")) if t["kind"] == "ae_task" and t["status"] == "open"]
     cands = [(float(regs[t["person_key"]]["score"]), t["task_key"], t) for t in tasks
