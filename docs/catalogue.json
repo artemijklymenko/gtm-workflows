@@ -1,6 +1,49 @@
 {
   "builds": [
     {
+      "name": "annual-sales-plan",
+      "title": "Annual sales plan",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/annual-sales-plan",
+      "question": "What is next year's bookings target, how many reps does it take and by when, what quota does each carry, and which accounts does each own?",
+      "summary": "Builds one FY2027 plan from the shared data: target, month by month capacity, hiring plan, territory rebalance and quotas, with scenarios and a sensitivity table.",
+      "headline_result": "Two planned hires still leave capacity EUR 793,761 short of the EUR 5,754,096 target, and the territory rebalance moves 54 of 600 accounts.",
+      "teams": [
+        "Sales",
+        "RevOps",
+        "Finance"
+      ],
+      "systems": [
+        "CRM",
+        "Planning spreadsheet"
+      ],
+      "run": "python workflows/annual-sales-plan/run.py",
+      "test": "python -m pytest workflows/annual-sales-plan -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "commission-calculator",
+      "title": "Commission calculator",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/commission-calculator",
+      "question": "What is each rep owed this month, and can they check it themselves?",
+      "summary": "Turns a written compensation plan into config, calculates monthly statements from closed deals, locks closed months, and gives finance payroll and accrual files that agree to the cent.",
+      "headline_result": "The plan cost 8.95% of bookings at 110.9% team attainment, and a second implementation agreed with the main code on all 576 compared lines.",
+      "teams": [
+        "Sales",
+        "Finance"
+      ],
+      "systems": [
+        "CRM",
+        "Payroll export"
+      ],
+      "run": "python workflows/commission-calculator/run.py",
+      "test": "python -m pytest workflows/commission-calculator -q",
+      "has_ai_step": false
+    },
+    {
       "name": "forecast-and-pipeline",
       "title": "Forecast and pipeline",
       "group": "workflows",
@@ -19,6 +62,29 @@
       ],
       "run": "python workflows/forecast-and-pipeline/run.py",
       "test": "python -m pytest workflows/forecast-and-pipeline -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "funnel-reporting",
+      "title": "Funnel reporting pack",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/funnel-reporting",
+      "question": "Which funnel numbers can sales and finance both sign, and which changes are real?",
+      "summary": "A weekly funnel pack built on a metric dictionary where every metric has one definition in code, immature cohorts are held back, and small samples cannot raise false alarms.",
+      "headline_result": "Win rate on mature cohorts is 11.2% (39 of 348 deals), against 1.8% for the last three months read naively.",
+      "teams": [
+        "Sales",
+        "Marketing",
+        "Finance",
+        "RevOps"
+      ],
+      "systems": [
+        "CRM",
+        "Spend ledger"
+      ],
+      "run": "python workflows/funnel-reporting/run.py",
+      "test": "python -m pytest workflows/funnel-reporting -q",
       "has_ai_step": false
     },
     {
@@ -86,6 +152,29 @@
       "has_ai_step": false
     },
     {
+      "name": "webinar-follow-up",
+      "title": "Webinar follow-up",
+      "group": "workflows",
+      "theme": "Leads and pipeline",
+      "path": "workflows/webinar-follow-up",
+      "question": "Who should follow up with each webinar registrant, how fast, and did it matter?",
+      "summary": "Matches webinar registrants to accounts, classifies and scores them, and queues the right follow-up for the right person on the day of the event.",
+      "headline_result": "134 of 177 AE and SDR tasks (75.7%) were queued within 4 working hours of the event end (115 in clock hours or 65.0%) and 191 of 875 registrants reached a named person with a task.",
+      "teams": [
+        "Marketing",
+        "Sales",
+        "Customer Success"
+      ],
+      "systems": [
+        "Webinar platform",
+        "CRM",
+        "Enrichment provider"
+      ],
+      "run": "python workflows/webinar-follow-up/run.py",
+      "test": "python -m pytest workflows/webinar-follow-up -q",
+      "has_ai_step": false
+    },
+    {
       "name": "deal-to-invoice",
       "title": "Deal to invoice",
       "group": "workflows",
@@ -130,6 +219,29 @@
       "has_ai_step": false
     },
     {
+      "name": "weekly-cash-forecast",
+      "title": "Weekly cash forecast",
+      "group": "workflows",
+      "theme": "Quote to cash",
+      "path": "workflows/weekly-cash-forecast",
+      "question": "How much cash will arrive over the next 13 weeks, what changed since last week, and who needs chasing?",
+      "summary": "Builds a 13-week collections forecast from contracts and each customer's own payment history, backtests it every Monday, and ranks whom to chase.",
+      "headline_result": "On synthetic data the 4-week forecast was out by 25% and ran 20% high across 41 Mondays, and the 8-week forecast was out by 13%.",
+      "teams": [
+        "Finance",
+        "Customer Success",
+        "RevOps"
+      ],
+      "systems": [
+        "Billing system",
+        "CRM",
+        "Contract data"
+      ],
+      "run": "python workflows/weekly-cash-forecast/run.py",
+      "test": "python -m pytest workflows/weekly-cash-forecast -q",
+      "has_ai_step": false
+    },
+    {
       "name": "customer-health-and-solution-priority",
       "title": "Customer health and solution priority",
       "group": "workflows",
@@ -150,6 +262,75 @@
       ],
       "run": "python workflows/customer-health-and-solution-priority/run.py",
       "test": "python -m pytest workflows/customer-health-and-solution-priority -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "agentkit",
+      "title": "Agent controls kit",
+      "group": "library",
+      "theme": "Systems and governance",
+      "path": "agentkit",
+      "question": "What stops an AI agent from writing to the CRM without a person, a log and a test behind it?",
+      "summary": "Shared controls for every agent build: one model contract, a guard for untrusted text, an approval queue, a hash-chained audit log, an eval harness and a manifest.",
+      "headline_result": "A toy agent runs end to end on the kit, writes only after approval, and its audit chain verifies.",
+      "teams": [
+        "Revenue Operations",
+        "Sales",
+        "Security"
+      ],
+      "systems": [
+        "CRM",
+        "Model provider"
+      ],
+      "run": "python -m agentkit.examples.minimal_agent",
+      "test": "python -m pytest agentkit -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "crm-data-quality-monitor",
+      "title": "CRM data quality monitor",
+      "group": "workflows",
+      "theme": "Systems and governance",
+      "path": "workflows/crm-data-quality-monitor",
+      "question": "Which CRM records are wrong today, who fixes each one, and is the data getting better or worse?",
+      "summary": "Scans the CRM daily against 27 rules, applies safe fixes, writes merge plans for approval and sends each owner a ranked digest, with a quality score over time.",
+      "headline_result": "At the likely line the duplicate check flags 21 account pairs, all true, but finds only 48% of the 44 planted pairs. 31 merges were applied, each from an approved plan.",
+      "teams": [
+        "RevOps",
+        "Sales",
+        "Sales management"
+      ],
+      "systems": [
+        "CRM",
+        "Email sequence tool",
+        "User directory"
+      ],
+      "run": "python workflows/crm-data-quality-monitor/run.py",
+      "test": "python -m pytest workflows/crm-data-quality-monitor -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "gtm-stack-audit",
+      "title": "GTM stack audit",
+      "group": "workflows",
+      "theme": "Systems and governance",
+      "path": "workflows/gtm-stack-audit",
+      "question": "What do the revenue tools cost, who uses them, and what can be cut before each renewal?",
+      "summary": "Audits an invented 22-tool revenue stack for cost, seat use, overlap and renewal dates, then writes a consolidation plan and a renewal calendar with savings dated at renewal.",
+      "headline_result": "The plan saves €31,728 to €46,644 a year (14.2% to 20.9% of the €222,720 spend), but only €21,895 to €30,983 of it lands in the next 12 months because savings start at renewal.",
+      "teams": [
+        "RevOps",
+        "Finance",
+        "Sales",
+        "Marketing"
+      ],
+      "systems": [
+        "CRM",
+        "Contract register",
+        "Usage exports"
+      ],
+      "run": "python workflows/gtm-stack-audit/run.py",
+      "test": "python -m pytest workflows/gtm-stack-audit -q",
       "has_ai_step": false
     }
   ]

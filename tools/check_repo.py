@@ -147,6 +147,7 @@ def check_prose(root: Path, files: list[str], report: Report) -> None:
         for number, line in strip_code(text):
             line = re.sub(r"\]\([^)]*\)", "]", line)
             line = re.sub(r"https?://\S+", " ", line)
+            line = re.sub(r"\b[A-Z][a-z]+ I\.(?=[\s,;:)|]|$)", " ", line)  # a first name and the initial I, as in the generated contact names
             match = FIRST_PERSON.search(line)
             if match:
                 report.add("first-person", name, f"first-person word '{match.group(0)}'", number)

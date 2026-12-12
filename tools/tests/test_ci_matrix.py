@@ -74,7 +74,8 @@ def test_the_real_matrix_lists_every_build_folder():
     names = {e["name"] for e in include}
     root = ci_matrix.find_repo_root()
     folders = {p.parent.name for g in ("workflows", "agents") for p in (root / g).glob("*/build.yaml")}
-    assert names == folders and len(include) == len(folders)
+    libraries = {p.parent.name for p in root.glob("*/build.yaml") if p.parent.name not in ("workflows", "agents")}
+    assert names == folders | libraries and len(include) == len(folders | libraries)
 
 
 def test_the_real_quote_approval_entry_runs_from_its_folder():

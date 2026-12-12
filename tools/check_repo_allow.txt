@@ -2,3 +2,4 @@
 first-person README.md                                          # front page is rewritten in a later pass
 secrets agents/ai-account-scoring/tests/test_live_run.py        # fake key strings that test the key scrubber
 secrets tools/tests/test_check_repo.py                          # fake keys that test the scanner
+secrets agentkit/tests/*.py                                     # fake key strings that test the key scrubber and the stub client

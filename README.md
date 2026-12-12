@@ -24,7 +24,10 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 
 | Build | The question | Headline result (synthetic data) |
 | --- | --- | --- |
+| [Annual sales plan](workflows/annual-sales-plan/) | What is next year's bookings target, how many reps does it take and by when, what quota does each carry, and which accounts does each own? | Two planned hires still leave capacity EUR 793,761 short of the EUR 5,754,096 target, and the territory rebalance moves 54 of 600 accounts. |
+| [Commission calculator](workflows/commission-calculator/) | What is each rep owed this month, and can they check it themselves? | The plan cost 8.95% of bookings at 110.9% team attainment, and a second implementation agreed with the main code on all 576 compared lines. |
 | [Forecast and pipeline](workflows/forecast-and-pipeline/) | What should the quarter forecast say, and which deals need review? | No weighted method beat the reps' own Commit forecast over three finished quarters. |
+| [Funnel reporting pack](workflows/funnel-reporting/) | Which funnel numbers can sales and finance both sign, and which changes are real? | Win rate on mature cohorts is 11.2% (39 of 348 deals), against 1.8% for the last three months read naively. |
 | [Segment coverage](workflows/segment-coverage/) | Which segments earn their rep coverage, and who should cover what? | No rep move and no segment cut is recommended, because the weakest segment is 94% likely below its expected rate against a 95% bar. |
 
 ### Leads and pipeline
@@ -33,6 +36,7 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 | --- | --- | --- |
 | [AI account scoring](agents/ai-account-scoring/) | Can rules and a model write a checked pre-meeting brief? | The fit score missed its promotion bar and is shown to nobody: its AUC on later deals was 0.45, where 0.50 is chance. |
 | [Buying signal routing](workflows/buying-signal-routing/) | Which buying signals deserve a rep's time, and who gets the alert? | Suppression removed 5,368 of 7,469 alerts (71.9%), and the score threshold added nothing measurable. |
+| [Webinar follow-up](workflows/webinar-follow-up/) | Who should follow up with each webinar registrant, how fast, and did it matter? | 134 of 177 AE and SDR tasks (75.7%) were queued within 4 working hours of the event end (115 in clock hours or 65.0%) and 191 of 875 registrants reached a named person with a task. |
 
 ### Quote to cash
 
@@ -40,12 +44,21 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 | --- | --- | --- |
 | [Deal to invoice](workflows/deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had an accepted quote and 13 were ready at close. |
 | [Quote approval routing](workflows/quote-approval-routing/) | Who must approve a sales quote, and why? | The approval policy became one tested decision, and its CRM formulas matched it on all 44 seeded test quotes. |
+| [Weekly cash forecast](workflows/weekly-cash-forecast/) | How much cash will arrive over the next 13 weeks, what changed since last week, and who needs chasing? | On synthetic data the 4-week forecast was out by 25% and ran 20% high across 41 Mondays, and the 8-week forecast was out by 13%. |
 
 ### Customers and partners
 
 | Build | The question | Headline result (synthetic data) |
 | --- | --- | --- |
 | [Customer health and solution priority](workflows/customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions get built? | The red health band flagged all 15 churns or downgrades one month ahead, on an easy test. |
+
+### Systems and governance
+
+| Build | The question | Headline result (synthetic data) |
+| --- | --- | --- |
+| [Agent controls kit](agentkit/) | What stops an AI agent from writing to the CRM without a person, a log and a test behind it? | A toy agent runs end to end on the kit, writes only after approval, and its audit chain verifies. |
+| [CRM data quality monitor](workflows/crm-data-quality-monitor/) | Which CRM records are wrong today, who fixes each one, and is the data getting better or worse? | At the likely line the duplicate check flags 21 account pairs, all true, but finds only 48% of the 44 planted pairs. 31 merges were applied, each from an approved plan. |
+| [GTM stack audit](workflows/gtm-stack-audit/) | What do the revenue tools cost, who uses them, and what can be cut before each renewal? | The plan saves €31,728 to €46,644 a year (14.2% to 20.9% of the €222,720 spend), but only €21,895 to €30,983 of it lands in the next 12 months because savings start at renewal. |
 
 <!-- catalogue:end -->
 

@@ -7,6 +7,7 @@ from pathlib import Path
 import yaml
 
 GROUPS = ("workflows", "agents")
+LIBRARY_GROUP = "library"  # a shared package at the repo root, such as agentkit/
 THEMES = (
     "Planning and pay",
     "Leads and pipeline",
@@ -29,12 +30,15 @@ def find_repo_root(start: Path | str | None = None) -> Path:
 
 
 def find_build_files(root: Path) -> list[Path]:
-    """Every <group>/<name>/build.yaml under the repo root, sorted by path."""
+    """Every <group>/<name>/build.yaml under the repo root, plus a shared library's <name>/build.yaml at the root."""
     found = []
     for group in GROUPS:
         base = root / group
         if base.is_dir():
             found.extend(sorted(base.glob("*/build.yaml")))
+    for candidate in sorted(root.glob("*/build.yaml")):
+        if candidate.parent.name not in GROUPS and not candidate.parent.name.startswith("."):
+            found.append(candidate)
     return sorted(found)
 
 
@@ -54,7 +58,7 @@ def validate(meta: object, folder: Path, root: Path) -> list[str]:
     for key in REQUIRED:
         if key not in meta:
             errors.append(f"missing key '{key}'")
-    allowed = set(REQUIRED) | {"ci"}
+    allowed = set(REQUIRED) | {"ci", "ai_step"}
     for key in meta:
         if key not in allowed:
             errors.append(f"unknown key '{key}'")
@@ -69,7 +73,10 @@ def validate(meta: object, folder: Path, root: Path) -> list[str]:
         errors.append(f"name '{meta['name']}' must equal the folder name '{folder.name}'")
     if not NAME_RE.match(meta["name"]):
         errors.append(f"name '{meta['name']}' must be lower-case words joined by hyphens")
-    if meta["group"] not in GROUPS:
+    if folder.parent == root:
+        if meta["group"] != LIBRARY_GROUP:
+            errors.append(f"a build at the repo root must have group '{LIBRARY_GROUP}'")
+    elif meta["group"] not in GROUPS:
         errors.append(f"group '{meta['group']}' must be one of {', '.join(GROUPS)}")
     elif folder.parent.name != meta["group"]:
         errors.append(f"group '{meta['group']}' does not match the parent folder '{folder.parent.name}'")
@@ -97,6 +104,8 @@ def validate(meta: object, folder: Path, root: Path) -> list[str]:
     script = _command_script(meta["run"])
     if script and not (root / script).is_file():
         errors.append(f"run command refers to a script that does not exist: {script}")
+    if "ai_step" in meta and not isinstance(meta["ai_step"], bool):
+        errors.append("'ai_step' must be true or false")
     ci = meta.get("ci")
     if ci is not None:
         if not isinstance(ci, dict):
@@ -140,5 +149,5 @@ def load_builds(root: Path) -> list[dict]:
 
 
 def has_ai_step(build: dict) -> bool:
-    """A build in the agents group has a model step; a workflow has none."""
-    return build["group"] == "agents"
+    """True when the build has a model step. `ai_step` in build.yaml wins; otherwise agents have one and the rest do not."""
+    return bool(build.get("ai_step", build["group"] == "agents"))
