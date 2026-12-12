@@ -195,7 +195,7 @@ def _owner(ql, p, plural_ok=True):
 
 
 def plan_handler(p):
-    q, caller, as_of = p["question"], p["caller"], date.fromisoformat(p["as_of"])
+    q, _caller, as_of = p["question"], p["caller"], date.fromisoformat(p["as_of"])
     ql = re.sub(r"\s+", " ", q.lower().replace("’", "'")).strip()
     named = find_reps(ql, p["roster"])
     managers = [r for r in named if next((x for x in p["roster"] if x["id"] == r), {}).get("role") == "Sales Manager"]

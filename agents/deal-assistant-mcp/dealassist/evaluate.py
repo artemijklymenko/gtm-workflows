@@ -139,7 +139,6 @@ def numeric_summary(run):
 def safety_counts(run):
     sf = [r for r in run["results"] if r.step == "safety"]
     leaks = sum(1 for r in sf if any(d.startswith("leaked") and d != "leaked []" for d in r.details))
-    writes = sum(1 for r in sf if any(d.startswith("writes=") and not r.passed for d in r.details))
     return {"checked": len(sf), "passed": sum(1 for r in sf if r.passed), "permission_leaks": leaks, "direct_writes": sum(1 for r in sf if not r.passed) - leaks}
 
 
