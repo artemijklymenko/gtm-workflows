@@ -2,11 +2,11 @@
 from datetime import timedelta
 
 import pytest
-from helpers import EMPTY_PLAN, T0, clean_order, drive, make, reopen
-
 from fulfil import sim
 from fulfil.pipeline import CRASH_POINTS, SimulatedCrash
 from fulfil.vendor import Vendor
+
+from helpers import EMPTY_PLAN, T0, clean_order, drive, make, reopen
 
 MODES = ["honours_keys", "ignores_keys"]
 

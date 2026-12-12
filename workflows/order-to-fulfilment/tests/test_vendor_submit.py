@@ -3,10 +3,10 @@ import json
 from datetime import datetime, timedelta
 
 import pytest
-from helpers import EMPTY_PLAN, T0, cfg, clean_order, drive, ev, make, paid, payload
-
 from fulfil.printspec import build_payload, payload_hash
 from fulfil.vendor import Vendor, VendorTimeout, VendorUnavailable
+
+from helpers import EMPTY_PLAN, T0, cfg, clean_order, drive, ev, make, paid, payload
 
 
 def plan(**kw):

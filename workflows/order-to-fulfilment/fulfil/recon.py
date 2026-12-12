@@ -1,7 +1,6 @@
 """Daily reconciliation between the shop (raw events), the pipeline (its tables) and the vendor (its API).
 
 Six checks. The shop side is read straight from the stored events, not from the pipeline's order table, so a lost order shows up."""
-import json
 
 from .config import dt, hours, iso
 from .vendor import VendorTimeout, VendorUnavailable

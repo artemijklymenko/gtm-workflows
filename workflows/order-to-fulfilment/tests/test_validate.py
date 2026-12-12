@@ -1,11 +1,10 @@
 import copy
-from datetime import timedelta
 
 import pytest
-from helpers import T0, cfg, drive, ev, make, paid, payload, people
-
 from fulfil.printspec import build_payload
 from fulfil.validate import apply_fixes, name_case_is_safe, title_case_name, validate
+
+from helpers import T0, cfg, drive, ev, make, paid, payload, people
 
 C = cfg()
 
@@ -271,6 +270,7 @@ def test_postcodes_of_the_wrong_shape_are_caught_for_each_country():
 
 def test_the_postcodes_the_generator_makes_pass_the_shape_for_every_country():
     import random
+
     from fulfil.gen_inputs import postcode
     rng = random.Random(7)
     for country in cfg()["validation"]["ship_countries"]:

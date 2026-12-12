@@ -1,5 +1,4 @@
 import pytest
-
 from fulfil import sim
 from fulfil.config import load_config
 from fulfil.inputs import InputError, load, read_lines

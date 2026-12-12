@@ -1,6 +1,6 @@
-from helpers import cfg, payload
-
 from fulfil.printspec import COLUMNS, build_payload, line_key, payload_hash, rows_for
+
+from helpers import cfg, payload
 
 C = cfg()
 

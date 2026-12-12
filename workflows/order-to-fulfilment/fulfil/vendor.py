@@ -4,7 +4,6 @@ Modes: `honours_keys` (a repeated idempotency key gets the first answer back) an
 Faults come from a plan file: unreachable windows, unreadable photos, a rejected file, a lost response, part shipments,
 shipping more than ordered, a repeated tracking number, a repeated update and a job for an order that does not exist."""
 import hashlib
-import json
 import math
 import random
 import sqlite3

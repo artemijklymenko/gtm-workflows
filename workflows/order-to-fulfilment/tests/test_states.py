@@ -1,9 +1,9 @@
 import itertools
 
 import pytest
-from helpers import cfg, make
-
 from fulfil.states import StateMachine, TransitionRefused
+
+from helpers import cfg, make
 
 C = cfg()
 SM = StateMachine(C)

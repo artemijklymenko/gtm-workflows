@@ -1,10 +1,8 @@
 """Checks on one full run (built once for the session). Also the regression tests on the committed files."""
 import csv
-import json
 from pathlib import Path
 
 from conftest import GENERATED
-
 from fulfil.config import load_config
 
 BUILD = Path(__file__).resolve().parent.parent

@@ -1,10 +1,9 @@
 """Write the files in out/ from the store. Deterministic order everywhere."""
 import csv
-import json
 from pathlib import Path
 
 from .analysis import order_facts
-from .config import dt, hours, iso
+from .config import dt, hours
 
 
 def _write(path, header, rows):

@@ -1,9 +1,9 @@
 from datetime import timedelta
 
-from helpers import EMPTY_PLAN, T0, clean_order, drive, make
-
 from fulfil import monitor
 from fulfil.config import iso
+
+from helpers import EMPTY_PLAN, T0, clean_order, drive, make
 
 OUTAGE = {**EMPTY_PLAN, "unreachable": [["2026-09-01T13:00:00", "2026-09-02T09:00:00"]]}
 

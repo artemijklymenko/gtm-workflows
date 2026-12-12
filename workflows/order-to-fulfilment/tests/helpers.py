@@ -3,7 +3,7 @@ import json
 from datetime import datetime, timedelta
 
 from fulfil import sim
-from fulfil.config import FMT, iso, load_config
+from fulfil.config import iso, load_config
 from fulfil.pipeline import Pipeline
 from fulfil.store import Store
 from fulfil.vendor import Vendor

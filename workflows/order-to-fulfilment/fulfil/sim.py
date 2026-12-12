@@ -5,7 +5,7 @@ from pathlib import Path
 
 from . import monitor, recon
 from .config import FMT, dt
-from .inputs import InputError, load, read_lines
+from .inputs import load, read_lines
 from .pipeline import Pipeline
 from .store import Store
 from .vendor import Vendor

@@ -8,10 +8,10 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-from helpers import cfg
-
 from fulfil import sim
 from fulfil.gen_inputs import generate
+
+from helpers import cfg
 
 BUILD = Path(__file__).resolve().parent.parent
 

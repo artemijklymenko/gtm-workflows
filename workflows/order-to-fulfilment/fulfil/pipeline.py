@@ -1,17 +1,16 @@
 """The pipeline: intake, order state, validation, queueing, vendor batches, tracking, notifications and exceptions.
 
 All state is in SQLite (store.py). One method, `tick(now)`, does the work that is due at that simulated time."""
-import copy
 import csv
 import hashlib
 import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .config import FMT, dt, hours, iso
-from .printspec import COLUMNS, build_payload, line_key, payload_hash, rows_for
+from .config import dt, hours, iso
+from .printspec import COLUMNS, build_payload, payload_hash, rows_for
 from .states import StateMachine
-from .validate import Failure, apply_fixes, validate
+from .validate import apply_fixes, validate
 from .vendor import VendorTimeout, VendorUnavailable
 
 # Codes that validate() produces. Only these clear themselves when the condition goes away.
@@ -456,7 +455,7 @@ class Pipeline:
                 self.s.x("UPDATE lines SET status='pending', redrives=redrives+1, attempts=0 WHERE key=?", (l["key"],))
                 self.s.x("INSERT INTO holding_log(key,at,reason,event) VALUES(?,?,?,?)", (l["key"], iso(self.now), l["hold_reason"], "redriven"))
             else:
-                self._open_exc(l["order_id"], "VENDOR_SUBMIT_FAILED", l["key"], {"key": l["key"], "attempts": l["attempts"] + l["redrives"] * 6}, f"holding since redrives ran out")
+                self._open_exc(l["order_id"], "VENDOR_SUBMIT_FAILED", l["key"], {"key": l["key"], "attempts": l["attempts"] + l["redrives"] * 6}, "holding since redrives ran out")
                 self._to_held(l["order_id"])
         lines = self.s.q("SELECT * FROM lines WHERE status='pending' ORDER BY key")
         self.s.x("UPDATE lines SET status='batched', batch_day=?, next_at=?, first_due_at=COALESCE(first_due_at, ?) WHERE status='pending'", (d, iso(self.now), iso(self.now)))

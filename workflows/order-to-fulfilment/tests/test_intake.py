@@ -2,9 +2,9 @@ import json
 from datetime import timedelta
 
 import pytest
-from helpers import T0, drive, ev, make, paid, payload
-
 from fulfil.config import iso
+
+from helpers import T0, drive, ev, make, paid, payload
 
 
 def test_duplicate_event_id_has_one_effect(tmp_path):
@@ -123,7 +123,7 @@ def test_garbage_in_a_valid_envelope_never_crashes_the_feed(tmp_path):
 
 def test_an_order_with_a_text_ship_to_is_held_with_a_reason_not_left_silent(tmp_path):
     """A malformed order used to raise again inside the error handler: the order sat in awaiting_payment with a payment and no queue row."""
-    from helpers import drive, ev, make, paid, T0
+    from helpers import T0, drive, ev, make, paid
     pipe, store, _ = make(tmp_path)
     bad = {"customer_ref": None, "ship_to": "somewhere", "lines": "none", "total_eur": "n/a", "rev": 1}
     drive(pipe, [ev("O1", "order_created", T0, bad), paid("O1", T0, 5.0)], days=1)
