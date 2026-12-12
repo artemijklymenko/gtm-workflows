@@ -2,7 +2,7 @@
 
 Generated from every `agents/*/agent.yaml` and the evidence each agent committed. State as of 2026-11-30. Do not edit by hand: `python agents/agent-registry/run.py` rewrites it.
 
-8 agents. 0 qualify for live-with-approval on the evidence. 0 policy violations and 0 known violations (named in `policy.yaml`).
+8 agents. 0 qualify for live-with-approval on the evidence. 0 policy violations and 1 known violations (named in `policy.yaml`).
 
 ## One row per agent
 
@@ -61,4 +61,6 @@ The baseline is the rules back end. A blank bar means the manifest declares none
 
 ## Policy violations
 
-None.
+| Agent | Rule | What the gate found | Known |
+| --- | --- | --- | --- |
+| ai-account-scoring | status-evidence | status is shadow but the condition S2 is not met: Baseline scorecard recorded (no scorecard found). | yes |

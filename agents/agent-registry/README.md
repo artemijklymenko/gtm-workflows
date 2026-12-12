@@ -42,7 +42,7 @@ The command exits with code 1 and prints `VIOLATION:` before that line.
 
 The data is synthetic and the company is invented. The agents are the eight builds in this repository.
 
-- The gate reads 8 agents against 11 rules. It finds 0 unknown violations and 0 known ones. The `known_violations` list in the policy is empty.
+- The gate reads 8 agents against 12 rules. It finds 0 unknown violations and 1 known one: ai-account-scoring declares shadow and names a scorecard that is not committed.
 - 0 of 8 agents qualify for live-with-approval. No live run is recorded for any of them, and the promotion page shows that as the result.
 - 7 agents earn assisted on the evidence and 1 earn nothing: it has no scorecard. 1 agent declares a status ahead of what the evidence supports.
 - The rules baseline met its declared bar on 3 of 11 measured steps.
@@ -59,7 +59,7 @@ The data is synthetic and the company is invented. The agents are the eight buil
 
 | Part | What it does | Where |
 | --- | --- | --- |
-| Policy | Eleven rules, each with a reason, and the named known violations | `policy.yaml` |
+| Policy | Twelve rules, each with a reason, and the named known violations | `policy.yaml` |
 | Evidence | Finds scorecards, audit logs, queue files, live results and run dates by folder convention | `agentreg/evidence.py` |
 | Source scan | Syntax tree scan for forbidden folder reads, fence use and requests built by joining strings | `agentreg/scan.py` |
 | Gate | Checks each agent against the rules and prints agent, rule and fix | `agentreg/gate.py`, `check.py` |

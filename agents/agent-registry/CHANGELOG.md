@@ -11,3 +11,6 @@
 - 2026-12-11: Promotion page shows agents declared ahead of their evidence.
 - 2026-12-11: README, build metadata and doc tests.
 - 2026-12-12: Known violations removed after both agents were corrected at the source. The gate's first run on the real agents had found two live caps above their declared budget.
+- 2026-12-12: Live status needs a completed run record and the declared bar, not only a scorecard.
+- 2026-12-12: The folder-read scan follows imports from run-time modules into exempt modules.
+- 2026-12-12: New rule status-evidence, so a declared status needs a scorecard behind it. One agent is named as a known violation.

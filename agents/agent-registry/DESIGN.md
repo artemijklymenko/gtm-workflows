@@ -61,6 +61,7 @@ All in `policy.yaml`, each with a reason. The gate reads them from there.
 | `no-forbidden-reads` | No run-time module names an `answer` or eval folder. Modules that generate inputs, validate, score evals or report accuracy are exempt (name patterns in the policy) | An agent that reads its own answers scores itself |
 | `status-live` | `live-with-approval` only with a recorded live scorecard that meets the declared bar | No live evidence, no live status |
 | `status-assisted` | `assisted` or `live-with-approval` only when the run shows people deciding proposals | A queue that was never used is not a control |
+| `status-evidence` | Any declared status needs a recorded baseline scorecard. `assisted` and above also need adversarial cases in the scorecard | Shadow means outputs were scored against a bar. A status with no scorecard behind it is a claim |
 | `prompts-fenced` | Each model step has a prompt file. The code references the fence function and never builds a model request from an f-string or a `+` join | Untrusted text goes inside a fence |
 | `audit-chain` | Every audit log from a shared-library agent verifies end to end | Tamper evidence is only worth something if it is checked |
 

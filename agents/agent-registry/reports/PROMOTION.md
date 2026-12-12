@@ -16,7 +16,7 @@ The quality signal in the last tier uses the policy limits: at most 30% edited o
 
 | Agent | Declared status | Earned on the evidence | Declared ahead of evidence | First condition not met |
 | --- | --- | --- | --- | --- |
-| ai-account-scoring | shadow | none | yes | S2: Baseline scorecard recorded |
+| ai-account-scoring | shadow | none | yes | S1: Manifest valid and no policy violation |
 | contract-redline-review | assisted | assisted | no | L1: A live scorecard is recorded |
 | deal-assistant-mcp | assisted | assisted | no | L1: A live scorecard is recorded |
 | inbound-lead-qualification | shadow | assisted | no | L1: A live scorecard is recorded |
@@ -33,7 +33,7 @@ Declared ahead of evidence: ai-account-scoring.
 
 | Id | Status it counts toward | Condition | Met | Evidence |
 | --- | --- | --- | --- | --- |
-| S1 | shadow | Manifest valid and no policy violation | yes | none |
+| S1 | shadow | Manifest valid and no policy violation | no | 1 violation(s) |
 | S2 | shadow | Baseline scorecard recorded | no | no scorecard found |
 | A1 | assisted | Audit logs recorded and verified | no | no audit log committed |
 | A2 | assisted | A person decided at least one proposal in the run | no | 0 decision(s) in the logs |

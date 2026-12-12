@@ -68,9 +68,9 @@
       "promotion": {
         "conditions": [
           {
-            "evidence": "none",
+            "evidence": "1 violation(s)",
             "id": "S1",
-            "met": true,
+            "met": false,
             "text": "Manifest valid and no policy violation",
             "tier": "shadow"
           },
@@ -169,7 +169,13 @@
         "rejected": 0
       },
       "status": "shadow",
-      "violations": [],
+      "violations": [
+        {
+          "known": true,
+          "message": "status is shadow but the condition S2 is not met: Baseline scorecard recorded (no scorecard found).",
+          "rule": "status-evidence"
+        }
+      ],
       "writes": [
         {
           "approval": "required",
@@ -1734,7 +1740,7 @@
   ],
   "summary": {
     "agents": 8,
-    "known_violations": 0,
+    "known_violations": 1,
     "qualify_for_live": 0,
     "violations": 0
   },

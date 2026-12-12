@@ -29,6 +29,9 @@ rules:
   status-assisted:
     requires: "Status assisted or live-with-approval only when the run shows people deciding proposals."
     why: "An approval queue that was never used is not a control."
+  status-evidence:
+    requires: "Any declared status needs a recorded baseline scorecard. Assisted and above also need adversarial cases in the eval set."
+    why: "Shadow means the outputs were scored against a bar before anyone relies on them. A status declared with no scorecard behind it is a claim, not a state."
   prompts-fenced:
     requires: "Every model step has a prompt file, the code uses a fence function, and no model request is built from an f-string or a joined string."
     why: "Untrusted text goes inside a fence, never into the instructions."
@@ -61,7 +64,11 @@ promotion:
 
 # Violations that are real and known. The CI step tolerates only these, each with a reason.
 # Format: {agent: <folder name>, rule: <rule id>, reason: <why it stands>}
-known_violations: []
+known_violations:
+  - agent: ai-account-scoring
+    rule: status-evidence
+    reason: "The manifest declares shadow and names reports/EVAL_SCORECARD.md as its scorecard, but no scorecard is committed. Found by the registry once the rule was added. The agent is left as it is. Its owner either commits the scorecard from the offline run or lowers the declared status."
+
 
 # Which system a tool touches, found by the first matching keyword in the tool target. Order matters.
 systems:

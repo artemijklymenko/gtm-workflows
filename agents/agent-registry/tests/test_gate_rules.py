@@ -265,6 +265,21 @@ def test_shadow_status_needs_no_queue(repo, policy):
     assert violations_for(repo, policy) == []
 
 
+def test_a_declared_status_with_no_scorecard_is_rejected(repo, policy):
+    make_agent(repo, manifest={"status": "shadow"}, scorecard=None)
+    vs = violations_for(repo, policy)
+    assert "status-evidence" in rules(vs) and "condition S2 is not met" in vs[0].message
+
+
+def test_assisted_status_with_no_adversarial_case_in_the_scorecard_is_rejected(repo, policy):
+    d = make_agent(repo)
+    card = scorecard_dict()
+    card["by_tag"] = {"typical": {"n": 10, "passed": 9, "pass_rate": 0.9}}
+    (d / "reports" / "scorecard.json").write_text(json.dumps({"baseline": card, "live": None}))
+    vs = violations_for(repo, policy)
+    assert rules(vs) == ["status-evidence"] and "condition A3" in vs[0].message
+
+
 def test_a_model_step_without_a_prompt_file_is_rejected(repo, policy):
     d = make_agent(repo)
     (d / "prompts" / "classify.txt").unlink()

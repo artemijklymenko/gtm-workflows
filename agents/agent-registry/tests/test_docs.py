@@ -47,7 +47,7 @@ def test_the_gate_message_in_the_readme_is_the_message_the_fixture_produces(repo
 def test_readme_numbers_match_the_registry():
     s = REG["summary"]
     assert f"reads {s['agents']} agents against {len(yaml.safe_load((HERE / 'policy.yaml').read_text())['rules'])} rules" in README
-    assert f"{s['violations']} unknown violations and {s['known_violations']} known ones" in README
+    assert f"{s['violations']} unknown violations and {s['known_violations']} known {'one' if s['known_violations'] == 1 else 'ones'}" in README
     assert f"{s['qualify_for_live']} of {s['agents']} agents qualify for live-with-approval" in README
     earned = [a["promotion"]["earned"] for a in REG["agents"]]
     assert f"{earned.count('assisted')} agents earn assisted on the evidence and {earned.count('none')} earn nothing" in README
@@ -79,7 +79,7 @@ def test_build_yaml_is_valid_and_its_headline_numbers_are_in_the_files():
     assert meta["ci"]["extra_steps"] == ["python agents/agent-registry/check.py"]
     s = REG["summary"]
     head = meta["headline_result"]
-    assert f"checks {s['agents']} agents" in head and f"finds {s['violations']} unknown violations and {s['known_violations']} known ones" in head
+    assert f"checks {s['agents']} agents" in head and f"finds {s['violations']} unknown violations and {s['known_violations']} known {'one' if s['known_violations'] == 1 else 'ones'}" in head
     assert f"{s['qualify_for_live']} of the {s['agents']} agents qualify" in head
     assert f"against {len(yaml.safe_load((HERE / 'policy.yaml').read_text())['rules'])} rules" in head
     assert len(meta["summary"].split()) <= 30

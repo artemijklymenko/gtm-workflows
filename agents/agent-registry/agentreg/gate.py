@@ -25,6 +25,7 @@ FIX = {
     "no-forbidden-reads": "Move the read into a module that generates inputs, validates or reports accuracy, or remove it.",
     "status-live": "Record a live scorecard that meets the declared bar, or set the status back to assisted.",
     "status-assisted": "Run the agent so that a person decides at least one proposal and commit the log, or set the status to shadow.",
+    "status-evidence": "Record the missing evidence (a baseline scorecard, and for assisted the adversarial cases in it), or lower the declared status.",
     "prompts-fenced": "Add the prompt file for the step, and put untrusted text through the fence function.",
     "audit-chain": "Find the first broken line in version control and re-run from there.",
 }
@@ -168,6 +169,14 @@ def check_agent(ev, policy):
         add("status-live", f"status is live-with-approval but {live_problem(ev)}.")
     if status in ("assisted", "live-with-approval") and human_decisions(ev, policy) == 0:
         add("status-assisted", f"status is {status} but no run shows a person deciding a proposal.")
+
+    # a declared status needs the evidence of the tiers up to it that the rules above do not already check
+    if status in ("shadow", "assisted", "live-with-approval"):
+        from agentreg import promotion
+        need = {"S2"} if status == "shadow" else {"S2", "A3"}
+        for c in promotion.conditions(ev, [], policy):
+            if c["id"] in need and not c["met"]:
+                add("status-evidence", f"status is {status} but the condition {c['id']} is not met: {c['text']} ({c['evidence']}).")
 
     # prompts
     steps = [s.get("step") for s in raw.get("model_steps") or [] if isinstance(s, dict)]
