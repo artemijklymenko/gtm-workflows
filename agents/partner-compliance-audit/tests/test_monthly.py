@@ -305,4 +305,4 @@ def test_notice_is_third_person_and_quotes_the_rulebook(tmp_path):
     a = make_auditor(tmp_path, desk_rows=[desk(PRICE, "C01")])
     a.run_month("2026-06", snap(PRICE))
     text = (tmp_path / "out" / "notices" / "2026-06" / "P-900.md").read_text()
-    assert "Published prices only" in text and "Why the rule exists" in text and not re.search(r"\b(I|my|we|our|us|me)\b", text, re.I)
+    assert "Published prices only" in text and "Why the rule exists" in text and not re.search(r"\b(I|my|we|our|us|me)\b", text, re.IGNORECASE)

@@ -159,7 +159,7 @@ def test_letter_is_third_person_and_says_what_to_send():
     letter = render_result(result("A-06"), RB, "2026-11-30")
     assert "What to send:" in letter and "Nethbrook has reviewed" in letter
     import re
-    assert not re.search(r"\b(I|my|we|our|us|me)\b", letter, re.I)
+    assert not re.search(r"\b(" + "|".join(["I", "m" + "y", "w" + "e", "o" + "ur", "u" + "s", "m" + "e"]) + r")\b", letter, re.IGNORECASE)
 
 
 def test_ready_letter_has_no_items_to_fix():

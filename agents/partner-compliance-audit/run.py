@@ -36,7 +36,7 @@ def prepare(root):
 def cue_misses(root, cfg):
     """Planted judgement-rule violations whose passage the claim-cue screen would not send to the model."""
     import re as _re
-    cue = _re.compile("|".join(f"(?:{p})" for p in cfg["audit"]["cue_screen"]), _re.I)
+    cue = _re.compile("|".join(f"(?:{p})" for p in cfg["audit"]["cue_screen"]), _re.IGNORECASE)
     rows = [r for r in read_csv(Path(root) / "answer" / "planted_passages.csv", "planted_passages.csv") if r["kind"] == "violation" and r["rule_id"] in ("C02", "C06")]
     return {"planted": len(rows), "missed": sum(1 for r in rows if not cue.search(r["text"]))}
 

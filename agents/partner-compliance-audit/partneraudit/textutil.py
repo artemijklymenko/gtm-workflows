@@ -17,8 +17,8 @@ MONTHS = {"january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june":
 _MONTH_NAMES = "|".join(sorted(MONTHS, key=len, reverse=True))
 ISO_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 NUM_DATE_RE = re.compile(r"\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b")
-WORD_DATE_RE = re.compile(rf"\b(\d{{1,2}})\.?\s+(?:de\s+)?({_MONTH_NAMES})\s+(?:de\s+)?(\d{{4}})\b", re.I)
-ANY_DATE_RE = re.compile("|".join(f"(?:{r.pattern})" for r in (ISO_RE, NUM_DATE_RE, WORD_DATE_RE)), re.I)
+WORD_DATE_RE = re.compile(rf"\b(\d{{1,2}})\.?\s+(?:de\s+)?({_MONTH_NAMES})\s+(?:de\s+)?(\d{{4}})\b", re.IGNORECASE)
+ANY_DATE_RE = re.compile("|".join(f"(?:{r.pattern})" for r in (ISO_RE, NUM_DATE_RE, WORD_DATE_RE)), re.IGNORECASE)
 
 
 def find_dates(text):
@@ -58,7 +58,7 @@ def months_between(earlier, later):
 # ---- amounts -----------------------------------------------------------------------------------------------------
 
 _NUM = r"\d{1,3}(?:[\u00a0\u202f ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*"
-AMOUNT_RE = re.compile(rf"(?:(?:EUR|€)\s?({_NUM})(?:\s?(million|millions|m|k)\b)?|({_NUM})(?:\s?(million|millions|m|k)\b)?\s?(?:EUR|€))", re.I)
+AMOUNT_RE = re.compile(rf"(?:(?:EUR|€)\s?({_NUM})(?:\s?(million|millions|m|k)\b)?|({_NUM})(?:\s?(million|millions|m|k)\b)?\s?(?:EUR|€))", re.IGNORECASE)
 
 
 def parse_number(s):

@@ -13,7 +13,7 @@ from pathlib import Path
 from .textutil import entity_key, find_amounts, find_dates
 
 DOCS = ("registration", "insurance", "data_protection", "code_of_conduct", "consultants", "references")
-NOT_A_PERSON = re.compile(r"mailbox|team|department|office|privacy|info\b|support|generic|shared|dpo@|admin", re.I)
+NOT_A_PERSON = re.compile(r"mailbox|team|department|office|privacy|info\b|support|generic|shared|dpo@|admin", re.IGNORECASE)
 
 
 def load_application(folder):
@@ -34,7 +34,7 @@ def load_application(folder):
 def _field(text, label):
     """The first line that starts with `label:` and its value, or (None, None)."""
     for line in (text or "").splitlines():
-        m = re.match(rf"\s*{re.escape(label)}\s*:\s*(.*)$", line, re.I)
+        m = re.match(rf"\s*{re.escape(label)}\s*:\s*(.*)$", line, re.IGNORECASE)
         if m:
             return line.strip(), m.group(1).strip()
     return None, None
@@ -186,7 +186,7 @@ def check_application(applicant, docs, rulebook, cfg, as_of):
     if st != "ok":
         issues.append(_doc_problem("O7", "customer references", st))
     else:
-        good = [ln.strip() for ln in docs["references"].splitlines() if re.match(r"\s*\d+\.", ln) and re.search(r"role:", ln, re.I) and re.search(r"project year:", ln, re.I)]
+        good = [ln.strip() for ln in docs["references"].splitlines() if re.match(r"\s*\d+\.", ln) and re.search(r"role:", ln, re.IGNORECASE) and re.search(r"project year:", ln, re.IGNORECASE)]
         if len(good) >= on["min_references"]:
             passed.append(("O7", good[0]))
         else:

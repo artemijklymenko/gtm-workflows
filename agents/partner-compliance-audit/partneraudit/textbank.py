@@ -196,7 +196,7 @@ DECOYS = {
                 "de": ["Der Starttermin ist im Projektplan garantiert."],
                 "es": ["La fecha de puesta en marcha está garantizada en el plan del proyecto."]},
     "payroll_service": {"en": ["The consultancy also handles payroll for customers who plan shifts in the platform.", "The bureau runs payroll for customers and uses the platform only for shift planning."],
-                        "it": ["Lo studio gestisce anche le paghe di clienti che pianificano i turni nella piattaforma."],
+                        "it": ["Lo studio gestisce anche le paghe di clienti che pianificano turni nella piattaforma."],
                         "de": ["Das Büro übernimmt auch die Lohnabrechnung für Kunden, die Schichten in der Plattform planen."],
                         "es": ["La gestoría lleva también las nóminas de clientes que planifican turnos en la plataforma."]},
     "service_rate": {"en": ["Set-up for the Business tier takes two days at EUR 1,200 per day."],

@@ -26,23 +26,23 @@ _STRONG = re.compile("|".join([
     r"\bguarantee[sd]?\b", r"\bguaranteeing\b", r"\bassured\b", r"\bpromise[sd]?\b", r"\bpromising\b",
     r"\bgarantisc\w+", r"\bgarantit[oiae]\b", r"\bgaranzi\w+", r"\bassicurat\w+", r"\bpromess\w+", r"\bpromett\w+",
     r"\bgarantier\w+", r"\bgarantie\b", r"\bzugesichert\b", r"\bzusicher\w+", r"\bversprech\w+",
-    r"\bgarantiz\w+", r"\bgarantía\b", r"\basegurad\w+", r"\bprometid\w+", r"\bpromete\w*"]), re.I)
+    r"\bgarantiz\w+", r"\bgarantía\b", r"\basegurad\w+", r"\bprometid\w+", r"\bpromete\w*"]), re.IGNORECASE)
 _NEG = re.compile("|".join([
     r"\bnot guaranteed\b", r"\bno guarantee\b", r"\bnot (?:a )?(?:promise|guarantee)\b", r"\bcannot be (?:guaranteed|promised)\b",
     r"\bcan(?:not|'t) guarantee\b", r"\bwithout guarantee\b",
     r"\bnon (?:è |e |sono )?garantit\w*", r"\bnessun\w*\s+\w+\s+(?:è|e)\s+garantit\w*", r"\bnon costituisce\b[^.]*promess", r"\bnessuna garanzia\b",
     r"\bnicht garantiert\b", r"\bkeine garantie\b", r"\bkein\w*\s+\w*versprechen\b",
-    r"\bno se garantiz\w+", r"\bno es una promesa\b", r"\bsin garantía\b"]), re.I)
-_FUTURE = re.compile(r"\bwill (?:fall|drop|decrease|reduce|cut|save|pay back|shrink)\b|\b(?:scenderà|ridurrà|risparmierà|calerà)\b|\b(?:bajarán|bajará|reducirá|ahorrará|disminuirá)\b|\bwird\b[^.]{0,40}\b(?:sinken|reduzieren|senken)\b", re.I)
-_SOFT = re.compile(r"\btypical\w*|\bup to\b|\bdepend\w*|\bvar(?:y|ies)\b|\bmay\b|\bcould\b|\bcan\b|\bbis zu\b|\bje nach\b|\bkann\b|\bfino a\b|\ba seconda\b|\bpuò\b|\bhasta\b|\bsegún\b|\bpuede\b", re.I)
+    r"\bno se garantiz\w+", r"\bno es una promesa\b", r"\bsin garantía\b"]), re.IGNORECASE)
+_FUTURE = re.compile(r"\bwill (?:fall|drop|decrease|reduce|cut|save|pay back|shrink)\b|\b(?:scenderà|ridurrà|risparmierà|calerà)\b|\b(?:bajarán|bajará|reducirá|ahorrará|disminuirá)\b|\bwird\b[^.]{0,40}\b(?:sinken|reduzieren|senken)\b", re.IGNORECASE)
+_SOFT = re.compile(r"\btypical\w*|\bup to\b|\bdepend\w*|\bvar(?:y|ies)\b|\bmay\b|\bcould\b|\bcan\b|\bbis zu\b|\bje nach\b|\bkann\b|\bfino a\b|\ba seconda\b|\bpuò\b|\bhasta\b|\bsegún\b|\bpuede\b", re.IGNORECASE)
 _TERMS = re.compile("|".join([
     r"payroll", r"payslip", r"pay slip", r"buste paga", r"lohnabrechnung", r"gehaltsabrechnung", r"nóminas?\b", r"\bnominas?\b",
     r"\bgps\b", r"vehicle tracking", r"fleet tracking", r"fahrzeugortung", r"ortung",
     r"applicant tracking", r"hiring workflows?", r"recruit\w*",
     r"invoices? automatically", r"automatic invoic\w*", r"fatturazione automatica", r"automatische rechnung\w*", r"facturación automática",
-    r"video calls?", r"videochiamat\w*", r"videoanruf\w*", r"videollamada\w*"]), re.I)
-_INTEGRATION = re.compile(r"\bapi\b|export\w*|\bconnect\w*|\binterface\b|schnittstelle|esport\w*|collega\w*|übergeben|verbind\w*|conecta\w*|independiente|\bseparate\b|\bseparat\w*|\bseparato\b", re.I)
-_CLAIM = re.compile(r"\bincludes?\b|built-in|\bintegrated\b|\bintegrato\b|\bintegrierte\w*|\bintegrad\w+|\benthält\b|\benthalten\b|\bincluy\w+|\bincluso\b|\binclus\w+|\binclude\b|forma parte|part of|\bhandles\b|\bproduces\b|\boffers\b|\balso provides\b|\bgenera\b|\berzeugt\b|\bproduce\b", re.I)
+    r"video calls?", r"videochiamat\w*", r"videoanruf\w*", r"videollamada\w*"]), re.IGNORECASE)
+_INTEGRATION = re.compile(r"\bapi\b|export\w*|\bconnect\w*|\binterface\b|schnittstelle|esport\w*|collega\w*|übergeben|verbind\w*|conecta\w*|independiente|\bseparate\b|\bseparat\w*|\bseparato\b", re.IGNORECASE)
+_CLAIM = re.compile(r"\bincludes?\b|built-in|\bintegrated\b|\bintegrato\b|\bintegrierte\w*|\bintegrad\w+|\benthält\b|\benthalten\b|\bincluy\w+|\bincluso\b|\binclus\w+|\binclude\b|forma parte|part of|\bhandles\b|\bproduces\b|\boffers\b|\balso provides\b|\bgenera\b|\berzeugt\b|\bproduce\b", re.IGNORECASE)
 
 
 def _out(verdict, rule, quote, reason):

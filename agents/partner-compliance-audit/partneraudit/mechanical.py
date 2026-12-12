@@ -13,22 +13,22 @@ from datetime import date
 from .textutil import find_amounts, sentence_at, sentences, squash
 
 TIER_WORDS = r"(?:team|business|enterprise)"
-TIER_CTX = re.compile(rf"\b{TIER_WORDS}[ -](?:tier|plan|livello|tarif|stufe|nivel)\b|\b(?:tier|livello|tarif|stufe|nivel|platform)\s+{TIER_WORDS}\b", re.I)
-SEAT_CTX = re.compile(r"\bper seat\b|\bper user\b|\bpro platz\b|\bpor puesto\b|\bper postazione\b|\blicen[cs]e\b|\blicenza\b|\blizenz\b|\blicencia\b", re.I)
-ONB_CTX = re.compile(r"onboarding[- ]package|onboarding-paket|pacchetto di onboarding|paquete de onboarding", re.I)
-PCT_OFF = re.compile(r"\d+\s?%\s*(?:off|discount|rabatt|sconto|descuento)|(?:discount|rabatt|sconto|descuento)\b[^.;]{0,40}\d+\s?%", re.I)
-LIST_WORD = re.compile(r"\blist\b|\blisting\b|\blistino\b|\blistenpreis\w*|\blista\b", re.I)
+TIER_CTX = re.compile(rf"\b{TIER_WORDS}[ -](?:tier|plan|livello|tarif|stufe|nivel)\b|\b(?:tier|livello|tarif|stufe|nivel|platform)\s+{TIER_WORDS}\b", re.IGNORECASE)
+SEAT_CTX = re.compile(r"\bper seat\b|\bper user\b|\bpro platz\b|\bpor puesto\b|\bper postazione\b|\blicen[cs]e\b|\blicenza\b|\blizenz\b|\blicencia\b", re.IGNORECASE)
+ONB_CTX = re.compile(r"onboarding[- ]package|onboarding-paket|pacchetto di onboarding|paquete de onboarding", re.IGNORECASE)
+PCT_OFF = re.compile(r"\d+\s?%\s*(?:off|discount|rabatt|sconto|descuento)|(?:discount|rabatt|sconto|descuento)\b[^.;]{0,40}\d+\s?%", re.IGNORECASE)
+LIST_WORD = re.compile(r"\blist\b|\blisting\b|\blistino\b|\blistenpreis\w*|\blista\b", re.IGNORECASE)
 NAME_PATTERNS = [re.compile(p) for p in (
     r"\bPlatform\s+(?!Team\b|Business\b|Enterprise\b)[A-Z][a-z]+",
     r"\bNethbrook\s+(?:Pro|Starter|Plus|Lite|Basic|Premium)\b(?!\s+Support)",
     r"\b(?:Starter|Pro|Plus|Lite|Basic)\s+(?:tier|plan|level)\b",
     r"\bPremium\s+tier\b",
-    r"\b(?i:livello|nivel|tarif|stufe)\s+(?:Starter|Pro|Plus|Lite|Basic)\b")]
-SCREENSHOT_RE = re.compile(r"(?:screenshot|schermata|bildschirmfoto|captura)[^.\n]{0,60}?(?:version|versione|versión)\s+(\d+)", re.I)
-CERT_RE = re.compile(r"certified\s+(?:nethbrook\s+)?partner|partner\s+certificad[oa]|partner\s+certificat[oi]|zertifiziert(?:er|e|es|en)?\s+(?:nethbrook[- ])?partner", re.I)
-FORM_RE = re.compile(r"^(?:contact form|modulo di contatto|kontaktformular|formulario de contacto)\b", re.I | re.M)
-CALC_RE = re.compile(r"calculator|calcolatore|rechner|calculadora", re.I)
-ROI_RE = re.compile(r"\broi\b", re.I)
+    r"\b(?is:livello|nivel|tarif|stufe)\s+(?:Starter|Pro|Plus|Lite|Basic)\b")]
+SCREENSHOT_RE = re.compile(r"(?:screenshot|schermata|bildschirmfoto|captura)[^.\n]{0,60}?(?:version|versione|versión)\s+(\d+)", re.IGNORECASE)
+CERT_RE = re.compile(r"certified\s+(?:nethbrook\s+)?partner|partner\s+certificad[oa]|partner\s+certificat[oi]|zertifiziert(?:er|e|es|en)?\s+(?:nethbrook[- ])?partner", re.IGNORECASE)
+FORM_RE = re.compile(r"^(?:contact form|modulo di contatto|kontaktformular|formulario de contacto)\b", re.IGNORECASE | re.M)
+CALC_RE = re.compile(r"calculator|calcolatore|rechner|calculadora", re.IGNORECASE)
+ROI_RE = re.compile(r"\broi\b", re.IGNORECASE)
 
 
 class Reference:
@@ -48,7 +48,7 @@ class Reference:
         self.permissions = permissions                  # partner_id -> [(account_id, from, to)]
         names = sorted(customers, key=lambda t: -len(t[1]))
         self.customer_ids = {n.lower(): a for a, n in names}
-        self.customer_re = re.compile("|".join(re.escape(n) for _, n in names), re.I) if names else None
+        self.customer_re = re.compile("|".join(re.escape(n) for _, n in names), re.IGNORECASE) if names else None
 
     def certified_on(self, partner, day):
         return any(a <= day <= b for a, b in self.register.get(partner, []))

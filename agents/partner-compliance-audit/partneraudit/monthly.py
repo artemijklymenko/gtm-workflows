@@ -59,7 +59,7 @@ class Auditor:
         self.cfg, self.rb, self.ref, self.partners = cfg, rulebook, ref, partners
         self.client, self.system, self.desk, self.out = client, system, desk, Path(out_dir)
         self.rules = {r["id"]: r for r in rulebook["content_rules"]}
-        self.cue = re.compile("|".join(f"(?:{p})" for p in cfg["audit"]["cue_screen"]), re.I)
+        self.cue = re.compile("|".join(f"(?:{p})" for p in cfg["audit"]["cue_screen"]), re.IGNORECASE)
         self.state = {"open": {}, "allow": {}}
         self.prev_snapshot = None
         self.summaries = []
