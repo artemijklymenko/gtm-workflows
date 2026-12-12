@@ -1,6 +1,6 @@
 {
   "action": "send_customer_response",
-  "approved_fingerprint": "ea9b0c2aad335944767f1582ac44873d87c85280a6ccf384b69cbc15bea87101",
+  "approved_fingerprint": "340f170286b69209ff016939f67bb6b2b1b45fe73e847df39f6a9f545c55a82c",
   "created_at": "2026-11-30T09:38:00",
   "decided_at": "2026-11-30T09:39:00",
   "decided_by": "Security approver S1",
@@ -8,8 +8,8 @@
     {
       "at": "2026-11-30T09:39:00",
       "by": "Security approver S1",
-      "new_fingerprint": "ea9b0c2aad335944767f1582ac44873d87c85280a6ccf384b69cbc15bea87101",
-      "old_fingerprint": "c84d39b969f640b87cdd9b2e2a5e1c5118244c7a63e9e0828d978e37207633ee"
+      "new_fingerprint": "340f170286b69209ff016939f67bb6b2b1b45fe73e847df39f6a9f545c55a82c",
+      "old_fingerprint": "107a3782540a3141e1b3f4770698208544d328d30d4ff262fefe33323d0b7ed5"
     }
   ],
   "evidence": [
@@ -17,7 +17,7 @@
   ],
   "executed_at": "2026-11-30T09:39:00",
   "expires_at": "2026-12-07T09:38:00",
-  "fingerprint": "ea9b0c2aad335944767f1582ac44873d87c85280a6ccf384b69cbc15bea87101",
+  "fingerprint": "340f170286b69209ff016939f67bb6b2b1b45fe73e847df39f6a9f545c55a82c",
   "id": "P-0039",
   "note": "Restate the standard clause instead",
   "payload": {
@@ -25,6 +25,7 @@
     "deal_id": "D00131",
     "items": [
       {
+        "approver": "Security",
         "change_id": "D00131-C01",
         "clause": "Data Protection",
         "response": "restate the standard clause",

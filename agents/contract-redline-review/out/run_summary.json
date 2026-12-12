@@ -7,18 +7,18 @@
   ],
   "budget_stops": 0,
   "by_approver": {
-    "Deal owner": 26,
+    "Deal owner": 25,
     "Finance": 22,
-    "Legal": 73,
+    "Legal": 77,
     "Security": 7,
-    "none": 5
+    "none": 2
   },
   "by_outcome": {
-    "cannot_tell": 11,
-    "fallback": 26,
+    "cannot_tell": 15,
+    "fallback": 25,
     "needs_approval": 67,
     "never_accepted": 24,
-    "standard": 5
+    "standard": 2
   },
   "changes": 133,
   "changes_settled_by_numeric_rule_alone": 53,

@@ -7,10 +7,10 @@
 | Clause | Changes | Contracts | Share of contracts | Accepted without an approver | Sent to an approver |
 | --- | --- | --- | --- | --- | --- |
 | Fees and Payment | 20 | 19 | 53% | 3 | 17 |
-| Limitation of Liability | 17 | 16 | 44% | 3 | 14 |
+| Limitation of Liability | 17 | 16 | 44% | 0 | 17 |
 | Service Levels | 12 | 12 | 33% | 3 | 9 |
 | Governing Law and Jurisdiction | 10 | 5 | 14% | 2 | 8 |
-| Data Protection | 9 | 9 | 25% | 6 | 3 |
+| Data Protection | 9 | 9 | 25% | 5 | 4 |
 | Audit Rights | 8 | 8 | 22% | 1 | 7 |
 | Term and Renewal | 8 | 8 | 22% | 1 | 7 |
 | Changes to the Service | 6 | 6 | 17% | 2 | 4 |
@@ -35,8 +35,8 @@ Share of a clause's changes that were routine or had a pre-approved fallback. A 
 
 | Clause | Changes | Routine or fallback | Share |
 | --- | --- | --- | --- |
-| Data Protection | 9 | 6 | 67% |
 | Subcontractors | 3 | 2 | 67% |
+| Data Protection | 9 | 5 | 56% |
 | Assignment | 4 | 2 | 50% |
 | Notices | 4 | 2 | 50% |
 | Security | 5 | 2 | 40% |
@@ -65,14 +65,14 @@ Changes the baseline could not place. Each is a place where the playbook is sile
 
 | Clause | Changes not placed |
 | --- | --- |
+| Limitation of Liability | 5 |
 | Fees and Payment | 2 |
 | Indemnities | 2 |
-| Limitation of Liability | 2 |
 | Changes to the Service | 1 |
 | Confidentiality | 1 |
+| Data Protection | 1 |
 | Intellectual Property | 1 |
 | Notices | 1 |
-| Publicity | 1 |
 
 ## Cosmetic edits set aside
 

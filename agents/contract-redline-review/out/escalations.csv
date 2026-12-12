@@ -41,9 +41,11 @@ Legal,D00718,70258,Mateusz Krol,Germany,D00718-C01,Data Protection,never_accepte
 Legal,D00718,70258,Mateusz Krol,Germany,D00718-C02,Insurance,needs_approval,,"The whole clause ""Insurance"" is missing from the returned contract, with no comment."
 Legal,D00369,63706,Lucia Ferrer,United Kingdom,D00369-C02,Governing Law and Jurisdiction,needs_approval,law_customer_eu,"Changed text matches the position: The law and courts of the customer's own country, where that country is listed in eu_governing_law."
 Legal,D00369,63706,Lucia Ferrer,United Kingdom,D00369-C03,Governing Law and Jurisdiction,needs_approval,law_customer_eu,"Changed text matches the position: The law and courts of the customer's own country, where that country is listed in eu_governing_law."
+Legal,D00235,54043,Pieter van Dalen,France,D00235-C02,Limitation of Liability,cannot_tell,,"The number reads as cap of one times the annual fees, but the sentence changed in other ways too. Sent to Legal."
 Legal,D00235,54043,Pieter van Dalen,France,D00235-C03,Publicity,cannot_tell,,The change could not be matched to a playbook position.
 Legal,D00328,48017,Lucia Ferrer,Portugal,D00328-C01,Fees and Payment,cannot_tell,,The change could not be matched to a playbook position.
 Legal,D00328,48017,Lucia Ferrer,Portugal,D00328-C02,Limitation of Liability,needs_approval,cap_2x,Changed text matches the position: Cap above 1.5 and up to 2 times the annual Fees.
+Legal,D00328,48017,Lucia Ferrer,Portugal,D00328-C03,Data Protection,cannot_tell,,"The number reads as breach notice within 48 hours, but the sentence changed in other ways too. Sent to Legal."
 Legal,D00737,45737,Sofie Dahl,Italy,D00737-C02,Limitation of Liability,needs_approval,cap_1_5x,"Changed text matches the position: Cap of up to one and a half times the annual Fees for a deal of at least 60,000 EUR."
 Legal,D00131,36780,Hugo Lambert,Netherlands,D00131-C03,Changes to the Service,needs_approval,changes_consent,Changed text matches the position: The customer's consent for any change to the Services.
 Legal,D00774,36263,Niamh Gallagher,Ireland,D00774-C01,Fees and Payment,never_accepted,pay_over_60,Changed text matches the position: Payment terms beyond 60 days.
@@ -52,6 +54,7 @@ Legal,D00774,36263,Niamh Gallagher,Ireland,D00774-C03,Termination,never_accepted
 Legal,D00774,36263,Niamh Gallagher,Ireland,D00774-C04,Limitation of Liability,needs_approval,cap_carve_out,"Added text matches the position: Amounts or claims excluded from the cap, or counted outside it."
 Legal,D00633,32232,Alina Rusu,Spain,D00633-C02,Limitation of Liability,never_accepted,cap_unlimited,"Changed text matches the position: No cap, or a cap removed."
 Legal,D00799,27888,Alina Rusu,Germany,D00799-C02,Term and Renewal,never_accepted,price_notice_over_120,Changed text matches the position: Notice of a fee increase more than 120 days before renewal.
+Legal,D00566,27360,Alina Rusu,France,D00566-C01,Limitation of Liability,cannot_tell,,"The number reads as cap of one times the annual fees, but the sentence changed in other ways too. Sent to Legal."
 Legal,D00566,27360,Alina Rusu,France,D00566-C03,Intellectual Property,needs_approval,ip_custom_work,Added text matches the position: The customer owns work built specially for it.
 Legal,D00741,23069,Hugo Lambert,Germany,D00741-C03,Service Levels,never_accepted,uptime_over_99_9,Changed text matches the position: Availability above 99.9 percent.
 Legal,D00741,23069,Hugo Lambert,Germany,D00741-C04,Exclusivity (new clause),never_accepted,new_exclusivity,Added text matches the position: Exclusivity or non-compete on the Supplier.
@@ -87,6 +90,7 @@ Legal,D00866,5700,Lucia Ferrer,France,D00866-C03,Confidentiality,cannot_tell,,Th
 Legal,D00866,5700,Lucia Ferrer,France,D00866-C04,Audit Rights,never_accepted,audit_notice_under_10,"Changed text matches the position: Audit notice of under 10 days, or an audit at any time."
 Legal,D00788,4637,Jonas Weiler,Denmark,D00788-C03,Limitation of Liability,needs_approval,cap_2x,Changed text matches the position: Cap above 1.5 and up to 2 times the annual Fees.
 Legal,D00788,4637,Jonas Weiler,Denmark,D00788-C04,Changes to the Service,needs_approval,,"The whole clause ""Changes to the Service"" is missing from the returned contract, with no comment."
+Legal,D00836,2592,Hugo Lambert,France,D00836-C02,Limitation of Liability,cannot_tell,,"The number reads as cap of one times the annual fees, but the sentence changed in other ways too. Sent to Legal."
 Legal,D00836,2592,Hugo Lambert,France,D00836-C03,Indemnities,cannot_tell,,The change could not be matched to a playbook position.
 Legal,D00836,2592,Hugo Lambert,France,D00836-C05,Audit Rights,never_accepted,audit_notice_under_10,"Changed text matches the position: Audit notice of under 10 days, or an audit at any time."
 Legal,D00890,1102,Mateusz Krol,Belgium,D00890-C02,Limitation of Liability,needs_approval,cap_1_5x,"Changed text matches the position: Cap of up to one and a half times the annual Fees for a deal of at least 60,000 EUR."

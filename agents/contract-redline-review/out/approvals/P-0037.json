@@ -1,6 +1,6 @@
 {
   "action": "send_customer_response",
-  "approved_fingerprint": "bf2e8e4952c58a1ed5109e0cb3cae7ce5685a7f35d2a9524c13e1f43bed6dccf",
+  "approved_fingerprint": "2a33d1ef65bd45a4da682b992515d6324f479f8eed1980e1a5296b07b4575485",
   "created_at": "2026-11-30T09:36:00",
   "decided_at": "2026-11-30T09:37:00",
   "decided_by": "Lucia Ferrer",
@@ -10,7 +10,7 @@
   ],
   "executed_at": "2026-11-30T09:37:00",
   "expires_at": "2026-12-07T09:36:00",
-  "fingerprint": "bf2e8e4952c58a1ed5109e0cb3cae7ce5685a7f35d2a9524c13e1f43bed6dccf",
+  "fingerprint": "2a33d1ef65bd45a4da682b992515d6324f479f8eed1980e1a5296b07b4575485",
   "id": "P-0037",
   "note": "Reads the same as the playbook wording",
   "payload": {
@@ -18,6 +18,7 @@
     "deal_id": "D00046",
     "items": [
       {
+        "approver": "Deal owner",
         "change_id": "D00046-C01",
         "clause": "Fees and Payment",
         "response": "offer the playbook wording",

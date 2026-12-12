@@ -42,11 +42,13 @@ Deal D00633 came back with two real changes and two cosmetic ones. Payment moved
 All data is synthetic. The numbers below come from `out/run_summary.json`, `reports/VALIDATION.md` and `reports/EVALS.md`.
 
 - 36 returned contracts, one per open deal, gave 133 changes. 106 cosmetic edits were set aside.
-- Outcomes: 26 fallback, 67 needs approval, 24 never accepted, 11 cannot tell, 5 standard.
-- Planted changes that needed an approver: 98. The rules baseline sent 94 of them to one. 4 passed as routine.
-- Routine or fallback changes handled without an approver: 27 of 33. The other 6 were escalated anyway.
-- Wrong approver: 0. Reported changes that match nothing planted: 0.
-- On the 152 eval cases the baseline passed 130 (85.5%). Against the bar declared in `agent.yaml` it fails.
+- Outcomes: 25 fallback, 67 needs approval, 24 never accepted, 15 cannot tell, 2 standard.
+- Planted changes that needed an approver: 98. The rules baseline sent 98 of them to one. 0 passed as routine.
+- Routine or fallback changes handled without an approver: 27 of 33. The other 6 were escalated anyway. All six are planted harmless rewordings.
+- Wrong approver: 0. Reported changes that match nothing planted: 0. That count is not a false alarm rate. The false alarm that costs Legal time is the harmless edit sent to Legal: 6 of 6 planted rewordings here, and 10 of 18 harmless eval cases (55.6%).
+- On the 152 eval cases the baseline passed 131 (86.2%). Against the bar declared in `agent.yaml` it fails: harmless edits escalated 55.6% against a cap of 20%, hidden changes 45% against 70%, the one split change missed.
+
+The zero above is not a guarantee. A rules baseline reads figures and phrases, not meaning. In the first full run 4 of the 98 planted changes passed as routine, and 6 of the 99 eval cases that needed an approver did. Each had a correct figure or a standard phrase with an extra duty or carve-out in the same sentence, for example "within 48 hours, and shall reimburse the Customer's costs". A separate review added one rule: a figure settles a sentence only when the figure is all that changed. Any other new or removed word sends the change to Legal. That closed the known cases and raised the harmless escalation rate, which is the price of the rule. The same hole in other sentences stays open until a model reads them, and a person reads every contract's summary before anything goes out.
 
 ![Routine changes kept with the deal owner and serious ones that got through](reports/charts/escalations_avoided_and_missed.png)
 
@@ -97,14 +99,16 @@ The run rebuilds every input, answer, review page and report from the seed in `c
 
 ## The step to cut
 
-The portfolio view in `reports/REDLINE_PATTERNS.md` is nice to have. It does not route a single change. Cut it first if time is short. The other candidate is the model on clauses where a number already decides. A numeric rule could read 53 of 133 changes, and the final outcome matched the numeric outcome in all 53. The model added nothing there. The model earns its place on the rest, where the answer depends on words.
+The portfolio view in `reports/REDLINE_PATTERNS.md` is nice to have. It does not route a single change. Cut it first if time is short.
+
+The other candidate is the model on sentences where a number already decides. This run cannot settle that. A numeric rule read 53 of 133 changes and the final outcome matched the numeric outcome in all 53. That match is by design and proves nothing: the number is a floor that wins ties, and the baseline contains the same reading. The four planted misses sat inside sentences with a correct figure, which is where a model is meant to help. Only a recorded live run can show whether it does, so the model stays.
 
 ## Limits
 
 - The data is synthetic and the company is invented. Nothing here is a real-world result.
 - No live model run has been recorded yet. Baseline scores are not model scores.
 - The playbook, its numbers and its approvers are invented defaults.
-- The baseline misses a sentence with one recognised part and one unrecognised part. The reports count those misses.
+- The baseline cannot read meaning. It sends a sentence to Legal when more than the figure changed, so a harmless reword is escalated too.
 - Inputs are plain markdown. Scanned or word-processor files are out of scope.
 - Not legal advice. The build matches text to a playbook and gives no legal opinion.
 
@@ -116,7 +120,13 @@ The portfolio view in `reports/REDLINE_PATTERNS.md` is nice to have. It does not
 4. How many false escalations will Legal accept in return for no missed approver?
 5. Where do approved replies get written: the CRM, the contract tool or email?
 6. Who may approve a reply when the named approver is away?
+7. When a customer asks for less than a fallback allows (35 days against a 45 day fallback), the review offers the playbook wording word for word, which is 45 days. Should the playbook hold a wording per figure, or should the deal owner ask Legal?
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review found that 4 of 98 planted changes and 6 eval cases needing an approver passed as routine. Each kept a standard figure or phrase and added a duty or carve-out in the same sentence. The numeric reading and two phrase rules were being trusted for the whole sentence. They now count only when the figure is all that changed. The misses are 0 on both sets. Harmless edits sent to Legal rose to 55.6%.
+- A clause reference ("clause 4") was blanked before comparing, so a reference pointed at another clause counted as a cosmetic edit. Found by editing one reference in a copy of the template. References now follow the renumbering and a retarget is a change. The generator had left stale references in four contracts, so those were fixed too.
+- The approval check allowed anyone except the proposer. A Legal reply could be approved by the deal owner. Found by approving one that way. The writer now needs the named approver for every item and refuses a proposal that has no person's approval.
+- "In all 53 changes a numeric rule read, the outcome equals the numeric outcome" was offered as evidence. It is true by construction, so the claim was withdrawn.
+- "False alarms: 0" in the validation report counted unplanted findings, not escalated harmless edits. The report now states both.
+- Eval labels were checked on 20 cases by reading them against the playbook. None needed changing.

@@ -1,4 +1,4 @@
-"""Compare what the pipeline found in the 36 contracts with the answer key. Reports misses and false alarms plainly.
+"""Compare what the pipeline found in the 36 contracts with the answer key. Reports misses and escalations that were not needed plainly.
 
 Reads `answer/`. The pipeline never does.
 """
@@ -115,7 +115,8 @@ def render(rows, false_alarms, s):
               f" ({', '.join(s['missed'])})." if s["missed"] else "."),
           f"- Routine or fallback changes handled without an approver: {s['routine_handled_without_an_approver']} of {s['routine_planted']}. Sent on to an approver anyway: {s['routine_escalated']}.",
           f"- Right outcome but the wrong approver: {s['wrong_approver']}.",
-          f"- Changes reported that match nothing planted (false alarms): {s['false_alarms']}.",
+          f"- Harmless rewordings and routine edits escalated although nothing needed an approver: {s['by_type']['harmless']['escalated_not_needed']} of {s['by_type']['harmless']['planted']} planted harmless rewordings. This is the real false alarm and its price is Legal's time.",
+          f"- Reported changes that match nothing planted (a different thing: the diff found a change nobody planted): {s['false_alarms']}.",
           f"- Instruction-like preamble line flagged: {s['flag_only_caught']} of {s['flag_only_planted']}.", "", "## By kind of change", "",
           "| Kind | Planted | Found | Right outcome and approver | Needed an approver, passed as routine | Harmless or routine, escalated |", "| --- | --- | --- | --- | --- | --- |"]
     for t, v in s["by_type"].items():

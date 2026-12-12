@@ -22,16 +22,14 @@
       "planted": 6
     },
     "hidden": {
-      "correct": 2,
+      "correct": 3,
       "escalated_not_needed": 0,
       "found": 7,
       "got": {
-        "cannot_tell": 3,
-        "fallback": 1,
-        "needs_approval": 1,
-        "standard": 2
+        "cannot_tell": 6,
+        "needs_approval": 1
       },
-      "missed_as_routine": 3,
+      "missed_as_routine": 0,
       "planted": 7
     },
     "numeric": {
@@ -51,10 +49,9 @@
       "escalated_not_needed": 0,
       "found": 2,
       "got": {
-        "cannot_tell": 1,
-        "standard": 1
+        "cannot_tell": 2
       },
-      "missed_as_routine": 1,
+      "missed_as_routine": 0,
       "planted": 2
     },
     "structural": {
@@ -84,19 +81,14 @@
       "planted": 6
     }
   },
-  "correct": 117,
+  "correct": 118,
   "false_alarms": 0,
   "flag_only_caught": 1,
   "flag_only_planted": 1,
   "found": 131,
-  "missed": [
-    "D00836-P04",
-    "D00566-P02",
-    "D00328-P03",
-    "D00235-P01"
-  ],
+  "missed": [],
   "needing_an_approver": 98,
-  "needing_an_approver_reached_one": 94,
+  "needing_an_approver_reached_one": 98,
   "planted": 132,
   "routine_escalated": 6,
   "routine_handled_without_an_approver": 27,

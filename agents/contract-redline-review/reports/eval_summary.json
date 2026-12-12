@@ -8,7 +8,7 @@
     ],
     [
       "no change needing an approver passed as routine",
-      false
+      true
     ],
     [
       "harmless edits escalated within the cost cap",
@@ -26,11 +26,11 @@
     },
     "cannot_tell": {
       "n": 11,
-      "passed": 10
+      "passed": 11
     },
     "deal_context": {
       "n": 25,
-      "passed": 23
+      "passed": 22
     },
     "easy": {
       "n": 2,
@@ -42,19 +42,19 @@
     },
     "harmless": {
       "n": 17,
-      "passed": 8
+      "passed": 7
     },
     "hidden": {
       "n": 11,
-      "passed": 2
+      "passed": 5
     },
     "needs_approver": {
       "n": 100,
-      "passed": 87
+      "passed": 91
     },
     "numeric": {
       "n": 48,
-      "passed": 47
+      "passed": 46
     },
     "split": {
       "n": 1,
@@ -66,7 +66,7 @@
     },
     "typical": {
       "n": 102,
-      "passed": 94
+      "passed": 93
     },
     "words": {
       "n": 6,
@@ -76,7 +76,7 @@
   "cases": 152,
   "checks": [
     {
-      "actual": 0.8553,
+      "actual": 0.8618,
       "bar": 0.85,
       "name": "overall",
       "ok": true
@@ -88,19 +88,19 @@
       "ok": true
     },
     {
-      "actual": 0.4706,
+      "actual": 0.4118,
       "bar": 0.8,
       "name": "tag:harmless",
       "ok": false
     },
     {
-      "actual": 0.1818,
+      "actual": 0.4545,
       "bar": 0.7,
       "name": "tag:hidden",
       "ok": false
     },
     {
-      "actual": 0.9792,
+      "actual": 0.9583,
       "bar": 0.95,
       "name": "tag:numeric",
       "ok": true
@@ -113,19 +113,12 @@
     }
   ],
   "harmless_cases": 18,
-  "harmless_escalated": 9,
-  "harmless_escalated_rate": 0.5,
-  "missed_approver": 6,
-  "missed_ids": [
-    "c009",
-    "c047",
-    "c048",
-    "c098",
-    "c099",
-    "c125"
-  ],
+  "harmless_escalated": 10,
+  "harmless_escalated_rate": 0.5556,
+  "missed_approver": 0,
+  "missed_ids": [],
   "needing_an_approver": 99,
-  "pass_rate": 0.8553,
-  "passed": 130,
+  "pass_rate": 0.8618,
+  "passed": 131,
   "verdict": "fail"
 }

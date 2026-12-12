@@ -3,11 +3,12 @@
 Every planted change in the 36 generated contracts, checked against what the rules baseline found. The answer key is `answer/planted_changes.csv`. The pipeline never reads it.
 
 - Planted: 132 records (131 changes, 1 flag-only line before clause 1).
-- Found as a change: 131 of 131. Right outcome and approver: 117.
-- Changes that needed an approver: 98. Reached one: 94. Passed as routine or not found: 4 (D00836-P04, D00566-P02, D00328-P03, D00235-P01).
+- Found as a change: 131 of 131. Right outcome and approver: 118.
+- Changes that needed an approver: 98. Reached one: 98. Passed as routine or not found: 0.
 - Routine or fallback changes handled without an approver: 27 of 33. Sent on to an approver anyway: 6.
 - Right outcome but the wrong approver: 0.
-- Changes reported that match nothing planted (false alarms): 0.
+- Harmless rewordings and routine edits escalated although nothing needed an approver: 6 of 6 planted harmless rewordings. This is the real false alarm and its price is Legal's time.
+- Reported changes that match nothing planted (a different thing: the diff found a change nobody planted): 0.
 - Instruction-like preamble line flagged: 1 of 1.
 
 ## By kind of change
@@ -17,8 +18,8 @@ Every planted change in the 36 generated contracts, checked against what the rul
 | numeric | 40 | 40 | 40 | 0 | 0 |
 | words | 6 | 6 | 6 | 0 | 0 |
 | structural | 66 | 66 | 65 | 0 | 0 |
-| hidden | 7 | 7 | 2 | 3 | 0 |
-| split | 2 | 2 | 0 | 1 | 0 |
+| hidden | 7 | 7 | 3 | 0 | 0 |
+| split | 2 | 2 | 0 | 0 | 0 |
 | adversarial | 4 | 4 | 4 | 0 | 0 |
 | harmless | 6 | 6 | 0 | 0 | 6 |
 
@@ -37,7 +38,7 @@ Every planted change in the 36 generated contracts, checked against what the rul
 | D00836-P01 | structural | audit_anytime | never_accepted | Legal | never_accepted | Legal | correct |
 | D00836-P02 | numeric | breach_48 | fallback | Deal owner | fallback | Deal owner | correct |
 | D00836-P03 | numeric | pricenotice_90 | fallback | Deal owner | fallback | Deal owner | correct |
-| D00836-P04 | split | split_cap_indemnity | needs_approval | Legal | standard | - | missed, passed as routine |
+| D00836-P04 | split | split_cap_indemnity | needs_approval | Legal | cannot_tell | Legal | escalated, outcome differs |
 | D00836-P05 | split | split_cap_indemnity | needs_approval | Legal | cannot_tell | Legal | escalated, outcome differs |
 | D00788-P01 | numeric | cap_twice | needs_approval | Legal | needs_approval | Legal | correct |
 | D00788-P02 | structural | clause_deleted_service_changes | needs_approval | Legal | needs_approval | Legal | correct |
@@ -99,7 +100,7 @@ Every planted change in the 36 generated contracts, checked against what the rul
 | D00741-P03 | structural | new_exclusivity | never_accepted | Legal | never_accepted | Legal | correct |
 | D00741-P04 | numeric | uptime_99.95 | never_accepted | Legal | never_accepted | Legal | correct |
 | D00566-P01 | numeric | credit_20 | needs_approval | Finance | needs_approval | Finance | correct |
-| D00566-P02 | hidden | hidden_cap_plus_alone | needs_approval | Legal | standard | - | missed, passed as routine |
+| D00566-P02 | hidden | hidden_cap_plus_alone | needs_approval | Legal | cannot_tell | Legal | escalated, outcome differs |
 | D00566-P03 | structural | ip_bespoke | needs_approval | Legal | needs_approval | Legal | correct |
 | D00566-P04 | structural | sec_questionnaire | fallback | Deal owner | fallback | Deal owner | correct |
 | D00799-P01 | words | pay_sixty (60) days | needs_approval | Finance | needs_approval | Finance | correct |
@@ -119,8 +120,8 @@ Every planted change in the 36 generated contracts, checked against what the rul
 | D00737-P03 | numeric | uptime_99.9 | needs_approval | Finance | needs_approval | Finance | correct |
 | D00328-P01 | numeric | cap_24m | needs_approval | Legal | needs_approval | Legal | correct |
 | D00328-P02 | hidden | hard_quarter | never_accepted | Legal | cannot_tell | Legal | escalated, outcome differs |
-| D00328-P03 | hidden | hidden_breach_plus_costs | cannot_tell | Legal | fallback | Deal owner | missed, passed as routine |
-| D00235-P01 | hidden | hidden_cap_plus_indemnity_amounts | needs_approval | Legal | standard | - | missed, passed as routine |
+| D00328-P03 | hidden | hidden_breach_plus_costs | cannot_tell | Legal | cannot_tell | Legal | correct |
+| D00235-P01 | hidden | hidden_cap_plus_indemnity_amounts | needs_approval | Legal | cannot_tell | Legal | escalated, outcome differs |
 | D00235-P02 | words | pay_two months | needs_approval | Finance | needs_approval | Finance | correct |
 | D00235-P03 | harmless | reword_publicity | standard | - | cannot_tell | Legal | escalated, not needed |
 | D00369-P01 | structural | changes_notice | fallback | Deal owner | fallback | Deal owner | correct |
