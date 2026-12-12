@@ -71,6 +71,7 @@ Every rule is in `config.yaml`, with its owner role, whether it blocks, and the 
 
 | Code | Blocks | Owner | Default | Reason for the default |
 |---|---|---|---|---|
+| `ADDR_POSTCODE_FORMAT` | yes | customer | the postcode does not match the shape for the destination country (config) | The vendor ships to fifteen countries and a wrong-length code is returned by the carrier. Shape only, no postcode database. |
 | `ADDR_POSTCODE_MISSING` | yes | customer | blank, `n/a`, `-`, `tbc` count as missing | A parcel without a postcode is returned. Placeholders are the common way to skip the field. |
 | `COUNTRY_NOT_SHIPPED` | yes | support | vendor ships to the EU, the United Kingdom, Switzerland and Norway | The vendor contract covers these. |
 | `NAME_TOO_LONG` | yes | customer | 28 characters after trimming | The badge template cuts text at 28. The suggested fix proposes a shortened name, a person approves it. |
@@ -180,5 +181,5 @@ Calls made without anyone to ask, each with its reason.
 - Queue age and the unacknowledged check count from the first cut-off a line was in, not from the latest redrive. A line stuck for 50 hours must look 50 hours old.
 - Reconciliation measures an order's wait from the later of payment and its last state change, so time spent with a person does not count against the pipeline.
 - Fixes run when an order is validated, after payment. An order that is cancelled or never paid is never fixed.
-- The step to cut is chosen by firing per line that mentions the rule. A guard that stops a value the batch builder cannot read is never offered as the cut.
+- The step to cut is a stated judgement. The report lists, for each rule, the rows raised, whether it blocks the order and how many rows ended by acknowledgement alone. Only rules that do not block are candidates.
 - A stock level is a count from a date. Reservations are made when an order is queued and returned when it is cancelled.

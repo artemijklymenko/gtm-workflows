@@ -60,8 +60,11 @@ def test_limits_has_at_most_six_bullets_and_the_required_statement():
     assert "synthetic" in s and "invented" in s and "real-world" in s
 
 
-def test_what_broke_is_left_for_the_reviewer():
-    assert section(SECTIONS[-1]).strip().splitlines()[-1] == "Filled in after the independent review."
+def test_what_broke_is_filled_in_with_three_to_six_bullets():
+    s = section(SECTIONS[-1])
+    assert "Filled in after" not in s
+    assert 3 <= len(re.findall(r"^- ", s, flags=re.M)) <= 6
+    assert "separate review" in s
 
 
 def test_style_rules_on_every_written_page(built):

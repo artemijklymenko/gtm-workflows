@@ -83,7 +83,7 @@ python workflows/order-to-fulfilment/run.py
 python -m pytest workflows/order-to-fulfilment -q
 ```
 
-A run takes about a minute. See [RUNNING](../../docs/RUNNING.md), [GLOSSARY](../../docs/GLOSSARY.md) and [the company brief](../../company/README.md).
+A run takes about 15 seconds and the tests about 30 on a quiet two-core machine. See [RUNNING](../../docs/RUNNING.md), [GLOSSARY](../../docs/GLOSSARY.md) and [the company brief](../../company/README.md).
 
 ## When it stops working
 
@@ -109,8 +109,8 @@ The unknown-account check (`ACCOUNT_NOT_FOUND`). This is a judgement, not a scor
 - People are simulated by answer delays in `inputs/resolutions.jsonl`. The waits describe those delays, not a support team.
 - State lives in SQLite. If that file were lost while the vendor kept its jobs, a vendor that ignores keys would receive the lines again.
 - Reconciliation reads the vendor through the same connection, so it is blind during an outage. The monitor does not read the vendor and covers that gap.
-- There is no business calendar and one time zone. The cut-off runs seven days a week.
-- Address checks look at presence, country and the shape of the postcode. No postcode database is checked.
+- There is no business calendar and one time zone. The cut-off runs seven days a week. Address checks look at presence, country and postcode shape only, with no postcode database.
+- Refunds are out of scope. A paid order that the buyer cancels before the vendor has it, or a payment that arrives after a cancellation, raises no queue row. Finance would have to find the refund elsewhere.
 
 ## Decisions a team would need to make
 
@@ -124,7 +124,12 @@ The unknown-account check (`ACCOUNT_NOT_FOUND`). This is a judgement, not a scor
 8. The customs fields needed outside the EU, and who collects them.
 9. The quantity bounds (1 to 500) and the amount tolerance (one cent).
 10. Which messages go to the customer, and in which language.
+11. Who owns the refund when a paid order is cancelled before the vendor has it, and whether the pipeline should raise a finance row for it.
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review found that the suite took about 135 seconds and the run about 45 seconds of processor time, mostly full table scans on every 15-minute tick and a second full simulation with observers nobody read. Indexes, an early exit when an exception row exists and a keys-ignored run without observers brought the run to about 15 seconds and the suite to about 30, with every output file unchanged.
+- The one-job-per-key claim was tested by removing the pipeline's own protection in a scratch copy and by killing the process for real (not only by a raised exception) at each of five points, in both vendor modes. Removing the lookup, or the persisted attempting marker, failed tests, so the stand-in was not doing the work. The run now also reports a negative control: with the lookup blind, the keys-ignoring vendor holds 2 jobs for 18 keys.
+- The review found no rule for postcode shape, so three planted wrong postcodes passed and the headline counted only planted problems that had a rule. A shape rule for all fifteen destinations was added and the wrong-shape plants now vary by country.
+- A malformed order (text where the address block belongs) raised a second error inside the error handler and sat in awaiting payment with no queue row. It is now held with a reason. A payment on a cancelled order, or a cancelled paid order, still raises no refund row. That gap is listed under Limits.
+- The time figures were reworded: the median 16.5 hours to submission is almost all waiting for the 14:00 cut-off (16.0 hours), the chart title says so, and exception waits are labelled as scripted delays. The step to cut was a count of firings per line of code, and is now a stated judgement with its facts. A list of real vendor names in a doc test was removed.
