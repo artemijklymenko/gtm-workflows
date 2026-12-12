@@ -24,7 +24,7 @@ COMMON = {"what", "which", "show", "tell", "give", "list", "how", "who", "where"
           "approve", "reject", "has", "have", "did", "will", "would", "could", "should", "and", "or", "a", "an", "it", "its", "that", "these", "those",
           "deal", "deals", "account", "renewals", "renewal", "customer", "customers"} | set(MONTHS)
 
-ATTENTION_RE = re.compile(r"\b(slip\w*|stuck|stall\w*|overdue|past (?:their |its |the )?close|need\w* attention|chase|pushed|pushing|no (?:stage )?movement|not moved|gone quiet|at risk deals?|risky deals?|behind)\b")
+ATTENTION_RE = re.compile(r"\b(slip\w*|stuck|stall\w*|overdue|past (?:their |its |the )?close|need\w* attention|chase|pushed|pushing|no (?:stage )?movement|not moved|gone quiet|at risk deals?|risky deals?|behind(?! (?:on |against |vs\.? )?(?:quota|target|plan)))\b")
 CHANGES_RE = re.compile(r"\b(changed|what.s new|anything new|new this week|moved since|since last week|since monday|last week|movement)\b")
 RENEWAL_RE = re.compile(r"\b(renew\w*|churn\w*)\b")
 SUMMARY_RE = re.compile(r"\b(pipeline|pipe|forecast|quota|attainment|coverage|target|weighted|quarter|how (?:am i|are we|is \w+) doing|gap to)\b")
@@ -283,7 +283,7 @@ def plan_handler(p):
     if (SUMMARY_RE.search(ql) or ((reps or managers) and re.search(r"\b(doing|performance|attainment|quota|compare|versus|vs)\b", ql))) and not deal_filters and not (DEAL_WORD_RE.search(ql) and LIST_RE.search(ql)):
         qtr = parse_quarter(ql, as_of)
         group = "team" if managers and not reps else "segment" if re.search(r"\bby segment\b|\bper segment\b", ql) else "team" if re.search(r"\bby team\b|\bper (?:team|manager)\b|\bteams\b", ql) \
-            else "owner" if re.search(r"\bby (?:rep|owner|ae)\b|\bper (?:rep|ae|owner)\b|\beach (?:rep|ae)\b|\bcompare\b|\bvs\.?\b|\bversus\b", ql) else "total"
+            else "owner" if re.search(r"\bby (?:rep|owner|ae)\b|\bper (?:rep|ae|owner)\b|\beach (?:rep|ae)\b|\bwhich (?:of (?:my |the )?)?(?:reps|aes)\b|\bcompare\b|\bvs\.?\b|\bversus\b", ql) else "total"
         if len(reps) >= 2:
             return done([call("pipeline_summary", quarter=qtr, group_by="owner", owner=r) for r in reps[:4]])
         if reps:

@@ -25,6 +25,8 @@ def tools(rec):
     ("R05", "what is waiting for me to approve", "list_my_pending_approvals"),
     ("R04", "show deals in negotiation", "find_deals"),
     ("R04", "tell me about D00756", "get_deal"),
+    ("R02", "which of my reps is furthest behind quota", "pipeline_summary"),
+    ("R04", "anything stuck for over 60 days?", "deals_needing_attention"),
 ])
 def test_common_phrasings_pick_the_expected_first_tool(caller, question, tool):
     rec = run(caller, question)
