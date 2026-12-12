@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "c130f0a06894662b7ea48d84272dd8a5efe6ee9a13cea441dbc40a13abd22d57",
+  "approved_fingerprint": "60ea7b89171494852349eb88cdd5596f7f4d6dac8129e183e49806d7554b348d",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "c130f0a06894662b7ea48d84272dd8a5efe6ee9a13cea441dbc40a13abd22d57",
+  "fingerprint": "60ea7b89171494852349eb88cdd5596f7f4d6dac8129e183e49806d7554b348d",
   "id": "P-0104",
   "note": "",
   "payload": {
     "account_id": "A0266",
     "map_file": "out/maps/A0266.md",
-    "text": "Org map for Ashgrove Gate Cargo: 18 contacts, 11 in a purchase role, missing executive sponsor, procurement legal. 3 planned touches. Details in out/maps/A0266.md."
+    "text": "Org map for Ashgrove Gate Cargo: 18 contacts, 11 in a purchase role, missing executive sponsor, procurement legal. 3 planned touches. Details in out/maps/A0266.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

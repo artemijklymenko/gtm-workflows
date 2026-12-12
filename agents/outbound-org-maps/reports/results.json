@@ -175,6 +175,7 @@
     "audit_ok": true,
     "audit_reason": "ok",
     "backend": "baseline",
+    "backend_note": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
     "cache_hits": 290,
     "classification_status": {
       "ok": 784

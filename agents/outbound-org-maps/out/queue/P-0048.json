@@ -11,11 +11,12 @@
   ],
   "executed_at": null,
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "5dcce60a2d7ddbaa69aac160dea5f290c7c8f6e945ae8695ea92218edd3a0cfc",
+  "fingerprint": "5d4ac8a5aa9125b9f311e93745def7cd01df12b47b059c9dcce7d184c5195bd4",
   "id": "P-0048",
   "note": "",
   "payload": {
     "account_id": "A0110",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
     "contact_id": "K0221",
     "opener": "A public post about overtime and roster changes caught the eye. That is usually when store shift rosters get hard to hold together by hand. Nethbrook builds scheduling software for retail teams. Worth a short call?",
     "planned_date": "2026-11-30",

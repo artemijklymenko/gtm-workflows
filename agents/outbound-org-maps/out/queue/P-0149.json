@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "e5306d144b443a9e852fa94c328adc606b8294a9ef4f81e901b6157e5aeae11b",
+  "approved_fingerprint": "5baff9d047b29165e3fde229c146a9afff99ca3e9153a2d11f2617b6ece17571",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "e5306d144b443a9e852fa94c328adc606b8294a9ef4f81e901b6157e5aeae11b",
+  "fingerprint": "5baff9d047b29165e3fde229c146a9afff99ca3e9153a2d11f2617b6ece17571",
   "id": "P-0149",
   "note": "",
   "payload": {
     "account_id": "A0447",
     "map_file": "out/maps/A0447.md",
-    "text": "Org map for Raventhorpe Transport: 20 contacts, 15 in a purchase role, missing budget owner. 3 planned touches. Details in out/maps/A0447.md."
+    "text": "Org map for Raventhorpe Transport: 20 contacts, 15 in a purchase role, missing budget owner. 3 planned touches. Details in out/maps/A0447.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

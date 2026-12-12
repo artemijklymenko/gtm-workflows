@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "ee48f08f9bec8a14e097e69fbcd5d9fbe2f0e81b6446010567c83b061840db4a",
+  "approved_fingerprint": "a3b3951d2813b828d7f4421f2eea9c90bebec452826d49cda055db311b87a736",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "ee48f08f9bec8a14e097e69fbcd5d9fbe2f0e81b6446010567c83b061840db4a",
+  "fingerprint": "a3b3951d2813b828d7f4421f2eea9c90bebec452826d49cda055db311b87a736",
   "id": "P-0073",
   "note": "",
   "payload": {
     "account_id": "A0191",
     "map_file": "out/maps/A0191.md",
-    "text": "Org map for Ambergate Ridge Transport: 9 contacts, 9 in a purchase role, missing technical evaluator. 3 planned touches. Details in out/maps/A0191.md."
+    "text": "Org map for Ambergate Ridge Transport: 9 contacts, 9 in a purchase role, missing technical evaluator. 3 planned touches. Details in out/maps/A0191.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

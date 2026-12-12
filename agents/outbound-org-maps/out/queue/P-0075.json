@@ -11,11 +11,12 @@
   ],
   "executed_at": null,
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "548416e5844bc03130d1047e504e0eea42a59aa8cf5cb9b88fc694b615c5ac69",
+  "fingerprint": "78a92bb7e28e1107d6ac689387d31693130deebac423e927e1fe81eb95e6dcf8",
   "id": "P-0075",
   "note": "",
   "payload": {
     "account_id": "A0193",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
     "contact_id": "K0342",
     "opener": "Hiring field staff puts pressure on rosters. That is usually when technician rosters and job dispatch get hard to hold together by hand. Nethbrook builds scheduling software for field services teams. Worth a short call?",
     "planned_date": "2026-11-30",

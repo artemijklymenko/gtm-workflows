@@ -275,3 +275,26 @@ def test_account_with_every_contact_suppressed_gets_an_empty_plan(tmp_path):
     r = run_pipeline(w, root=ROOT)
     assert not [t for t in r["touches"] if t["account_id"] == acct and t["status"] == "planned"]
     assert "No plan" in (w / "out" / "maps" / f"{acct}.md").read_text()
+
+
+def test_every_output_built_on_a_back_end_that_missed_its_bar_says_so(run):
+    _, run = run
+    from orgmap.agent import BASELINE_NOTE
+    assert run["summary"]["backend_note"] == BASELINE_NOTE
+    assert all(n["text"].endswith(BASELINE_NOTE) for n in run["notes"].values())
+    assert all(t["built_on"] == BASELINE_NOTE for t in run["tasks"].values())
+    assert all(r["backend_status"] for r in run["coverage"] + run["touches"])
+    for p in run["queue"].list():
+        if p["action"] == "release_outreach_draft":
+            assert p["payload"]["built_on"] == BASELINE_NOTE
+    for f in sorted((BUILD / "out" / "maps").glob("*.md")):
+        assert f"> {BASELINE_NOTE}" in f.read_text()
+    assert all(r["backend_status"] for r in read_csv(BUILD / "out" / "touch_plan.csv"))
+    assert BASELINE_NOTE in (BUILD / "reports" / "COVERAGE.md").read_text()
+
+
+def test_the_label_matches_the_recorded_score():
+    """The label may only be there while the baseline really misses its bar. If a rescore passes, this fails and the label must go."""
+    import json
+    card = json.loads((BUILD / "reports" / "results.json").read_text())
+    assert card["evals"]["step_verdict"]["classify_title"] == "fail"

@@ -1,6 +1,6 @@
 {
   "action": "create_plan_task",
-  "approved_fingerprint": "fe05f913574ed839de51000a00428e376a6ca848b24cb539da896dc6221ac923",
+  "approved_fingerprint": "39accb2593a9ac4ddae6653eb451f19cb15fedb0b4ee72ef8da1ce45ed3ae588",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,11 +8,12 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "fe05f913574ed839de51000a00428e376a6ca848b24cb539da896dc6221ac923",
+  "fingerprint": "39accb2593a9ac4ddae6653eb451f19cb15fedb0b4ee72ef8da1ce45ed3ae588",
   "id": "P-0087",
   "note": "",
   "payload": {
     "account_id": "A0230",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
     "manual_drafts": [],
     "signal_touches": [],
     "skipped_roles": [],

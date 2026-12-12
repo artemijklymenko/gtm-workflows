@@ -25,10 +25,19 @@ from .plan import entry_plan, signal_touches
 from .render import render_map
 
 COVERAGE_FIELDS = ["account_id", "segment_id", "contacts", "relevant_contacts", "threads", "found", "missing", "substituted", "full_committee", "single_threaded",
-                   "unclear_contacts", "assistants"]
+                   "unclear_contacts", "assistants", "backend_status"]
 TOUCH_FIELDS = ["touch_id", "account_id", "kind", "seq", "contact_id", "target_contact_id", "target_role", "via_assistant", "planned_date", "signal_id",
-                "uses_inferred_line", "status", "hold_reason", "draft_status", "proposal_id", "draft", "reason"]
+                "uses_inferred_line", "status", "hold_reason", "draft_status", "proposal_id", "draft", "reason", "backend_status"]
 CLASS_FIELDS = ["contact_id", "account_id", "title", "department", "function", "seniority", "role", "confidence", "status", "flagged", "reason"]
+
+
+BASELINE_NOTE = ("Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), "
+                 "so the roles, gaps and plans here are not validated and a person checks them before use.")
+
+
+def backend_note(backend):
+    """The label every output carries. Only a back end that has not been scored against the bar is labelled as such."""
+    return BASELINE_NOTE if backend == "baseline" else ""
 
 
 def default_client():
@@ -64,7 +73,8 @@ def run_pipeline(build=None, client=None, cfg=None, root=None, demo=True, use_in
     budget = BudgetedClient(client or default_client(), cfg["budget"]["max_calls_per_run"], cfg["budget"]["max_output_tokens_per_run"])
     classifier = Classifier(budget, cfg["rules"]["confidence_floor"], cfg["rules"]["title_max_chars"])
     drafter = Drafter(budget, cfg["rules"]["draft_max_words"])
-    audit.append("agent", "run_started", "outbound-org-maps", {"as_of": cfg["as_of"], "contacts_loaded": len(data["contacts"]), "removed": len(data["removed"]),
+    note_on_backend = backend_note(budget.backend)
+    audit.append("agent", "run_started", "outbound-org-maps", {"backend": budget.backend, "backend_note": note_on_backend, "as_of": cfg["as_of"], "contacts_loaded": len(data["contacts"]), "removed": len(data["removed"]),
                                                               "quarantined": len(data["quarantine"])})
     stopped = None
     cls_rows, by_acct = [], {}
@@ -154,7 +164,7 @@ def run_pipeline(build=None, client=None, cfg=None, root=None, demo=True, use_in
                     evidence = [q for q, src in cands if q and grounded(q, src)]
                     evidence_dropped += sum(1 for q, src in cands if q and not grounded(q, src))
                     payload = {"account_id": aid, "touch_id": row["touch_id"], "contact_id": t["contact_id"], "target_role": t["target_role"], "via_assistant": t["via_assistant"],
-                               "planned_date": t["planned_date"], "signal_id": t["signal_id"], "opener": res["opener"]}
+                               "planned_date": t["planned_date"], "signal_id": t["signal_id"], "opener": res["opener"], "built_on": note_on_backend}
                     prop = queue.propose("release_outreach_draft", f"outbox:{aid}/{row['touch_id']}", payload, t["reason"], evidence, ap["proposed_by"], "high")
                     row["proposal_id"] = prop["id"]
                     draft_proposals.append(prop["id"])
@@ -177,21 +187,21 @@ def run_pipeline(build=None, client=None, cfg=None, root=None, demo=True, use_in
         map_file = f"out/maps/{aid}.md"
         if write:
             (out / "maps").mkdir(exist_ok=True)
-            (out / "maps" / f"{aid}.md").write_text(render_map(acct, amap, cov, steps, skipped, outcomes, rc, cfg, flags))
+            (out / "maps" / f"{aid}.md").write_text(render_map(acct, amap, cov, steps, skipped, outcomes, rc, cfg, flags, note_on_backend))
         cov_rows.append({"account_id": aid, "segment_id": acct["segment_id"], "contacts": cov["contacts"], "relevant_contacts": cov["relevant_contacts"], "threads": cov["threads"], "found": ";".join(cov["found"]),
                          "missing": ";".join(cov["missing"]), "substituted": ";".join(f"{k}<-{v}" for k, v in cov["substituted"].items()),
                          "full_committee": "true" if cov["full"] else "false", "single_threaded": "true" if cov["single_threaded"] else "false",
                          "unclear_contacts": cov["unclear_contacts"], "assistants": cov["assistants"]})
         gap = ("missing " + ", ".join(r.replace("_", " ") for r in cov["missing"])) if cov["missing"] else "no gap"
         text = (f"Org map for {acct['name']}: {cov['contacts']} contacts, {cov['relevant_contacts']} in a purchase role, {gap}"
-                + (", single-threaded" if cov["single_threaded"] else "") + f". {len(steps)} planned touches. Details in {map_file}.")
+                + (", single-threaded" if cov["single_threaded"] else "") + f". {len(steps)} planned touches. Details in {map_file}." + (f" {note_on_backend}" if note_on_backend else ""))
         n = queue.propose("write_account_note", f"crm:account/{aid}/note", {"account_id": aid, "text": text, "map_file": map_file}, "map and coverage written for the account",
                           [], ap["proposed_by"], "low")
         queue.execute(n["id"], note_writer)
         task = {"account_id": aid, "title": f"Outbound plan: {len(steps)} planned touches" + (f", {len(sig_touches)} signal touches" if sig_touches else ""),
                 "steps": [{"seq": s["seq"], "date": s["planned_date"], "contact_id": s["contact_id"], "role": s["target_role"]} for s in steps],
                 "signal_touches": [{"date": s["planned_date"], "contact_id": s["contact_id"], "signal_id": s["signal_id"]} for s in sig_touches],
-                "manual_drafts": manual, "skipped_roles": skipped}
+                "manual_drafts": manual, "skipped_roles": skipped, "built_on": note_on_backend}
         tk = queue.propose("create_plan_task", f"crm:account/{aid}/task", task, "plan written for the account", [], ap["proposed_by"], "low")
         queue.execute(tk["id"], task_writer)
 
@@ -200,7 +210,7 @@ def run_pipeline(build=None, client=None, cfg=None, root=None, demo=True, use_in
         demo_lines = _approval_demo(queue, audit, draft_proposals, ap, outbox_writer, work)
     chain = verify(audit.path)
     statuses = Counter(p["status"] for p in queue.list())
-    summary = {"as_of": cfg["as_of"], "backend": budget.backend, "accounts": len(data["targets"]), "contact_rows": data["counts"]["contact_rows"], "contacts_mapped": len(data["contacts"]),
+    summary = {"as_of": cfg["as_of"], "backend": budget.backend, "backend_note": note_on_backend, "accounts": len(data["targets"]), "contact_rows": data["counts"]["contact_rows"], "contacts_mapped": len(data["contacts"]),
                "removed": dict(sorted(Counter(r["reason"] for r in data["removed"]).items())), "quarantined": len(data["quarantine"]),
                "model_calls": budget.calls, "cache_hits": classifier.cache_hits, "output_tokens": budget.output_tokens, "stopped": stopped or "",
                "classification_status": dict(sorted(Counter(r["status"] for r in cls_rows).items())),
@@ -212,6 +222,8 @@ def run_pipeline(build=None, client=None, cfg=None, root=None, demo=True, use_in
                "signal_outcomes": dict(sorted(Counter(o["outcome"] for o in sig_outcomes).items()))}
     result = {"summary": summary, "maps": maps, "coverage": cov_rows, "touches": touch_rows, "classifications": cls_rows, "data": data, "demo": demo_lines,
               "notes": notes, "tasks": tasks, "outbox": outbox, "queue": queue, "audit": audit, "sig_outcomes": sig_outcomes}
+    for row in cov_rows + touch_rows:
+        row["backend_status"] = "rules baseline, below declared bar, unvalidated" if note_on_backend else ""
     if write:
         write_csv(out / "coverage.csv", COVERAGE_FIELDS, cov_rows)
         write_csv(out / "touch_plan.csv", TOUCH_FIELDS, touch_rows)

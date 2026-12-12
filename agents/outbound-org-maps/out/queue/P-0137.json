@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "d4c43554ea38990b1a6e649a9812ef15143a2b932b6a98a74433deb7a1b0add1",
+  "approved_fingerprint": "40b3455a2eb565ca1c8f1bd5f85134acb327ee1a2d66c9818b979a621a0178d1",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "d4c43554ea38990b1a6e649a9812ef15143a2b932b6a98a74433deb7a1b0add1",
+  "fingerprint": "40b3455a2eb565ca1c8f1bd5f85134acb327ee1a2d66c9818b979a621a0178d1",
   "id": "P-0137",
   "note": "",
   "payload": {
     "account_id": "A0430",
     "map_file": "out/maps/A0430.md",
-    "text": "Org map for Bellwether Transport: 13 contacts, 11 in a purchase role, missing technical evaluator. 3 planned touches. Details in out/maps/A0430.md."
+    "text": "Org map for Bellwether Transport: 13 contacts, 11 in a purchase role, missing technical evaluator. 3 planned touches. Details in out/maps/A0430.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

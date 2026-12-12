@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "fc84556a17f2ff2c67c1c7b6a0bab0457eb355495efd7ba11cfed2a5be1f8a5f",
+  "approved_fingerprint": "38f0bba01b7ab5719f2b5097223eb5b218d29b10db966aefab575c14ab6a6abc",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "fc84556a17f2ff2c67c1c7b6a0bab0457eb355495efd7ba11cfed2a5be1f8a5f",
+  "fingerprint": "38f0bba01b7ab5719f2b5097223eb5b218d29b10db966aefab575c14ab6a6abc",
   "id": "P-0025",
   "note": "",
   "payload": {
     "account_id": "A0047",
     "map_file": "out/maps/A0047.md",
-    "text": "Org map for Umber Yard Haulage: 22 contacts, 14 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0047.md."
+    "text": "Org map for Umber Yard Haulage: 22 contacts, 14 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0047.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

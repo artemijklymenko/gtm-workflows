@@ -66,6 +66,7 @@ That is usually when driver rosters and dispatch get hard to hold together by ha
 
 The data is synthetic and the company invented. Scores are for the rules baseline, not a model.
 
+- Every map, plan and note in `out/` was built on the rules baseline, which missed its bar below. Each carries a label saying so. Treat them as unvalidated.
 - Full committee found at 15 of 60 accounts. The role missing most often is technical evaluator, missing at 27 of 60 (`reports/COVERAGE.md`).
 - 38 accounts get a three-step plan and 22 get fewer, because a role is missing. 9 plan steps go through an assistant.
 - Title classification reaches 81.7% role accuracy on 180 titles against a bar of 85%, so it fails. One assistant was classed as a budget owner, against a bar of zero (`reports/EVALS.md`).

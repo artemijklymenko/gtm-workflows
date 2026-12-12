@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "97e67bd33a63e6616f2de2102f6b4132452a6777586c4bb069881f49c2de02d2",
+  "approved_fingerprint": "1cc52c7404b2a22155fd62a2c24686b3e3b1bbb2e494b17ddd21bbe0f368abd0",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "97e67bd33a63e6616f2de2102f6b4132452a6777586c4bb069881f49c2de02d2",
+  "fingerprint": "1cc52c7404b2a22155fd62a2c24686b3e3b1bbb2e494b17ddd21bbe0f368abd0",
   "id": "P-0122",
   "note": "",
   "payload": {
     "account_id": "A0335",
     "map_file": "out/maps/A0335.md",
-    "text": "Org map for Maplecross Distribution: 10 contacts, 7 in a purchase role, missing problem owner. 3 planned touches. Details in out/maps/A0335.md."
+    "text": "Org map for Maplecross Distribution: 10 contacts, 7 in a purchase role, missing problem owner. 3 planned touches. Details in out/maps/A0335.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

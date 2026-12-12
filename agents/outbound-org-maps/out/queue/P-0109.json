@@ -10,11 +10,12 @@
   ],
   "executed_at": null,
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "7e924d14b90517d7a7410a837d4095c0fabba0397d8715360a1371de5122e5e2",
+  "fingerprint": "6eeec7b2c7d1812199e8b2a33c6de6a4e7dfdfd7ba04bb126ca1c4fae65b16f0",
   "id": "P-0109",
   "note": "",
   "payload": {
     "account_id": "A0288",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
     "contact_id": "K0519",
     "opener": "That is usually when technician rosters and job dispatch get hard to hold together by hand. Nethbrook builds scheduling software for field services teams. Worth a short call?",
     "planned_date": "2026-11-30",

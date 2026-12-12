@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "a511bc6dbd86ff7d537a8e098ca6f5d576268952c37a2610d3306aaa69a8c97a",
+  "approved_fingerprint": "e2594c17d80a7eac0c43fb18149bbaaa2f62d3e0b48891904095011c9a7e5f53",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "a511bc6dbd86ff7d537a8e098ca6f5d576268952c37a2610d3306aaa69a8c97a",
+  "fingerprint": "e2594c17d80a7eac0c43fb18149bbaaa2f62d3e0b48891904095011c9a7e5f53",
   "id": "P-0140",
   "note": "",
   "payload": {
     "account_id": "A0437",
     "map_file": "out/maps/A0437.md",
-    "text": "Org map for Marlow Point Installations: 7 contacts, 4 in a purchase role, missing technical evaluator, single-threaded. 3 planned touches. Details in out/maps/A0437.md."
+    "text": "Org map for Marlow Point Installations: 7 contacts, 4 in a purchase role, missing technical evaluator, single-threaded. 3 planned touches. Details in out/maps/A0437.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

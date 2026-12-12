@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "2cf48c7aa8028139bf78b5cc325d38913657dc7cfbb1e8d2801addd0490e002e",
+  "approved_fingerprint": "ef2e918dc2478473e62949b7456c7ae228ad1b477e1316da127b2c5347f9634d",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "2cf48c7aa8028139bf78b5cc325d38913657dc7cfbb1e8d2801addd0490e002e",
+  "fingerprint": "ef2e918dc2478473e62949b7456c7ae228ad1b477e1316da127b2c5347f9634d",
   "id": "P-0043",
   "note": "",
   "payload": {
     "account_id": "A0093",
     "map_file": "out/maps/A0093.md",
-    "text": "Org map for Orchard Logistics: 10 contacts, 8 in a purchase role, missing technical evaluator. 2 planned touches. Details in out/maps/A0093.md."
+    "text": "Org map for Orchard Logistics: 10 contacts, 8 in a purchase role, missing technical evaluator. 2 planned touches. Details in out/maps/A0093.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

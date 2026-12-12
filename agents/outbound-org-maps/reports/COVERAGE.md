@@ -2,6 +2,8 @@
 
 The data is synthetic and the company invented. Nothing here is a real-world result.
 
+> Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.
+
 Committee found against the roles a deal of this size needs, for 60 target accounts as of 2026-11-30.
 
 | Result | Accounts | Share |

@@ -30,11 +30,12 @@ def mermaid(amap):
     return "\n".join(lines)
 
 
-def render_map(account, amap, cov, steps, skipped, outcomes, removed_counts, cfg, flags):
+def render_map(account, amap, cov, steps, skipped, outcomes, removed_counts, cfg, flags, backend_note=""):
     needs = cov["needs"]
     out = [f"# {account['name']} ({account['account_id']})", "",
            f"Segment {account['segment_id']}. {account['country']}. {account['employees']} employees. Account executive {account['owner_ae_id']}.",
            f"Directory after cleaning: {cov['contacts']} contacts, {cov['relevant_contacts']} in a purchase role.", "",
+           *([f"> {backend_note}", ""] if backend_note else []),
            "## Org chart", "", "Solid lines are reporting lines given by the directory. Dashed lines are inferred from seniority and function and may be wrong.", "",
            "```mermaid", mermaid(amap), "```", "", "Role key: " + ", ".join(ROLE_LABELS[r] for r in FILL) + ".", ""]
     if amap["unplaced"]:

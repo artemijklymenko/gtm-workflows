@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "d085b34ded1d8e3fa9881696b3f407bf8e9447b79ccebef1d9fe8c79bd67ab43",
+  "approved_fingerprint": "a29df99a2d8f4090d54aabbb93efc8cbb78884864f80ae7a655d4d74505f3da9",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "d085b34ded1d8e3fa9881696b3f407bf8e9447b79ccebef1d9fe8c79bd67ab43",
+  "fingerprint": "a29df99a2d8f4090d54aabbb93efc8cbb78884864f80ae7a655d4d74505f3da9",
   "id": "P-0016",
   "note": "",
   "payload": {
     "account_id": "A0035",
     "map_file": "out/maps/A0035.md",
-    "text": "Org map for Juniper Clinics: 12 contacts, 9 in a purchase role, missing technical evaluator. 3 planned touches. Details in out/maps/A0035.md."
+    "text": "Org map for Juniper Clinics: 12 contacts, 9 in a purchase role, missing technical evaluator. 3 planned touches. Details in out/maps/A0035.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

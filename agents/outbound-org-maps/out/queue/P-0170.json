@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "b73305f594bbce64d9fb7adf1a255af1dcc9befd01ee08d7261e45c487c19d39",
+  "approved_fingerprint": "c9f434020d4dd83604dd34ae71561cf62018f3a5d1ddc8a9c5d4cd07b3b272e1",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "b73305f594bbce64d9fb7adf1a255af1dcc9befd01ee08d7261e45c487c19d39",
+  "fingerprint": "c9f434020d4dd83604dd34ae71561cf62018f3a5d1ddc8a9c5d4cd07b3b272e1",
   "id": "P-0170",
   "note": "",
   "payload": {
     "account_id": "A0504",
     "map_file": "out/maps/A0504.md",
-    "text": "Org map for Brackenridge Logistics: 6 contacts, 4 in a purchase role, missing budget owner, executive sponsor, technical evaluator, single-threaded. 1 planned touches. Details in out/maps/A0504.md."
+    "text": "Org map for Brackenridge Logistics: 6 contacts, 4 in a purchase role, missing budget owner, executive sponsor, technical evaluator, single-threaded. 1 planned touches. Details in out/maps/A0504.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

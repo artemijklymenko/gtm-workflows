@@ -63,6 +63,7 @@ def plan_stats(result):
 def write_coverage_report(build, result, cfg, cs, ps):
     s = result["summary"]
     L = ["# Coverage of the target list", "", "The data is synthetic and the company invented. Nothing here is a real-world result.", "",
+         *([f"> {s['backend_note']}", ""] if s.get("backend_note") else []),
          f"Committee found against the roles a deal of this size needs, for {cs['accounts']} target accounts as of {cfg['as_of']}.", "",
          "| Result | Accounts | Share |", "| --- | --- | --- |",
          f"| Full committee found | {cs['full']} | {pct(cs['full'] / cs['accounts'])} |",

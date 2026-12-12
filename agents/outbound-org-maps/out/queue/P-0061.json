@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "f6792d2952543e28e363a7521ae2df23a7b2609578e39b6de689536900be1ec4",
+  "approved_fingerprint": "3ba8d9041b791228fb300bcbca46d9d55a7cc82bd73130a95554d3cd72096943",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "f6792d2952543e28e363a7521ae2df23a7b2609578e39b6de689536900be1ec4",
+  "fingerprint": "3ba8d9041b791228fb300bcbca46d9d55a7cc82bd73130a95554d3cd72096943",
   "id": "P-0061",
   "note": "",
   "payload": {
     "account_id": "A0145",
     "map_file": "out/maps/A0145.md",
-    "text": "Org map for Dunmore Cargo: 8 contacts, 6 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0145.md."
+    "text": "Org map for Dunmore Cargo: 8 contacts, 6 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0145.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

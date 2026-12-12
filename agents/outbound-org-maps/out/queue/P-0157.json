@@ -10,11 +10,12 @@
   ],
   "executed_at": null,
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "792995eb510ece6fab2bd0ed86fdb98d4deabe49eb2d36880423624034f1643b",
+  "fingerprint": "70a61bd05b4a1cd130d7b0be10d623d37d17551ea0d7f2b7474ac15f5d966927",
   "id": "P-0157",
   "note": "",
   "payload": {
     "account_id": "A0466",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
     "contact_id": "K0752",
     "opener": "That is usually when driver rosters and dispatch get hard to hold together by hand. Nethbrook builds scheduling software for logistics teams. Worth a short call?",
     "planned_date": "2026-11-30",

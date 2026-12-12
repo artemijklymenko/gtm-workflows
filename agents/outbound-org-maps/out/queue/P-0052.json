@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "8716e5c9742ca7bcedd5e5d9c4efe99576d4bbf4094f78faa571ce64bc9ced43",
+  "approved_fingerprint": "4738cf400e77f17f51955c43a9c0c20ccb574cc5e939fdcff28ff6ce6173b6f9",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "8716e5c9742ca7bcedd5e5d9c4efe99576d4bbf4094f78faa571ce64bc9ced43",
+  "fingerprint": "4738cf400e77f17f51955c43a9c0c20ccb574cc5e939fdcff28ff6ce6173b6f9",
   "id": "P-0052",
   "note": "",
   "payload": {
     "account_id": "A0118",
     "map_file": "out/maps/A0118.md",
-    "text": "Org map for Gresham Field Services: 12 contacts, 9 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0118.md."
+    "text": "Org map for Gresham Field Services: 12 contacts, 9 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0118.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",

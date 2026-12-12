@@ -1,6 +1,6 @@
 {
   "action": "write_account_note",
-  "approved_fingerprint": "b5ed9ba06f5a7919d262387c674e2c88187592c5f220286470baf89ec92c3699",
+  "approved_fingerprint": "cc2c121b76737ca1c1706274b6e6e204131fd28d5d115e90fea48a9be4b927ee",
   "created_at": "2026-11-30T09:00:00",
   "decided_at": "2026-11-30T09:00:00",
   "decided_by": "auto",
@@ -8,13 +8,13 @@
   "evidence": [],
   "executed_at": "2026-11-30T09:00:00",
   "expires_at": "2026-12-07T09:00:00",
-  "fingerprint": "b5ed9ba06f5a7919d262387c674e2c88187592c5f220286470baf89ec92c3699",
+  "fingerprint": "cc2c121b76737ca1c1706274b6e6e204131fd28d5d115e90fea48a9be4b927ee",
   "id": "P-0022",
   "note": "",
   "payload": {
     "account_id": "A0041",
     "map_file": "out/maps/A0041.md",
-    "text": "Org map for Yarrow Haulage: 21 contacts, 14 in a purchase role, missing technical evaluator, procurement legal. 2 planned touches. Details in out/maps/A0041.md."
+    "text": "Org map for Yarrow Haulage: 21 contacts, 14 in a purchase role, missing technical evaluator, procurement legal. 2 planned touches. Details in out/maps/A0041.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
   },
   "proposed_by": "outreach_agent",
   "reason": "map and coverage written for the account",
