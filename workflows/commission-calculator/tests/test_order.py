@@ -4,10 +4,8 @@ import random
 import shutil
 
 import pytest
-
 from commcalc.common import BUILD, load_config, repo_root
 from commcalc.inputs import build_context
-from commcalc.plancost import run_lines
 
 
 def shuffled_context(tmp_path, seed):
@@ -34,8 +32,8 @@ def shuffled_context(tmp_path, seed):
 
 @pytest.mark.parametrize("seed", [1, 2])
 def test_shuffling_every_input_file_changes_nothing(built, tmp_path, seed):
-    from commcalc.engine import Ledger, compute_month
     from commcalc.common import months_between
+    from commcalc.engine import Ledger, compute_month
     ctx = shuffled_context(tmp_path, seed)
     ledger, state = Ledger(), {}
     for m in months_between(ctx.cfg["first_attainment_month"], ctx.cfg["last_month"]):

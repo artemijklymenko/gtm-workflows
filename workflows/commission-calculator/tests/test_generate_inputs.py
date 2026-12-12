@@ -1,5 +1,4 @@
 import csv
-from pathlib import Path
 
 from commcalc.common import BUILD
 from commcalc.generate_inputs import generate

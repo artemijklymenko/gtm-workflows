@@ -2,7 +2,6 @@
 import shutil
 
 import pytest
-
 from commcalc.common import BUILD, InputError, load_config, repo_root
 from commcalc.inputs import build_context
 

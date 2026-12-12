@@ -1,9 +1,8 @@
 """Compare every line of every rep and month with the second implementation."""
 from decimal import Decimal
 
-from oracle import compute
-
 from commcalc.common import BUILD, repo_root
+from oracle import compute
 
 
 def main_keys(res):

@@ -1,7 +1,7 @@
 import random
 from decimal import Decimal
 
-from helpers import REPS, amounts, deal, run, total, world
+from helpers import REPS, deal, run, total, world
 
 D = Decimal
 

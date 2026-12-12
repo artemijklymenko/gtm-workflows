@@ -1,12 +1,11 @@
 """Build the inputs the shared data does not have, and the answer key that says what was planted.
 
 The pipeline never reads the answer key. Only validation does."""
-import csv
 import random
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from .common import add_months, month_of, parse_date, read_csv, write_csv
+from .common import add_months, parse_date, read_csv, write_csv
 from .crediting import DEAL_FIELDS
 
 REP_FIELDS = ["rep_id", "name", "role", "manager_id", "start_date", "segments_covered", "annual_quota_eur"]

@@ -1,11 +1,11 @@
 from datetime import date
 from decimal import Decimal
 
-from helpers import REPS, deal, run, total, world
-
 from commcalc.common import BUILD, load_config
 from commcalc.crediting import clean_deals, load_reps
 from commcalc.plan import load_plan
+
+from helpers import REPS, deal, run, total, world
 
 D = Decimal
 R07 = {"rep_id": "R07", "name": "Ae Seven", "role": "Account Executive", "manager_id": "R02", "start_date": "2024-01-01", "annual_quota_eur": "400000"}

@@ -4,7 +4,6 @@ import re
 from decimal import Decimal
 
 import yaml
-
 from commcalc.common import BUILD
 
 README = (BUILD / "README.md").read_text(encoding="utf-8")

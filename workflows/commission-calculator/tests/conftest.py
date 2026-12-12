@@ -6,7 +6,6 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "tests"))
 
 import pytest  # noqa: E402
-
 from commcalc.common import load_config  # noqa: E402
 
 

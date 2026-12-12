@@ -3,13 +3,13 @@ import json
 import shutil
 from decimal import Decimal
 
-from .common import InputError, months_between, read_csv, sha256_bytes, write_csv
+from .common import InputError, months_between, read_csv, sha256_bytes
 from .engine import LINE_FIELDS, Ledger, compute_month
 
 
 def lines_to_bytes(lines):
-    import io
     import csv
+    import io
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=LINE_FIELDS, lineterminator="\n")
     w.writeheader()

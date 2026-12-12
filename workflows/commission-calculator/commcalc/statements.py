@@ -1,8 +1,7 @@
 """One markdown statement per rep per month."""
 from decimal import Decimal
 
-from .common import dec, fmt, pct1, write_csv
-from .engine import LINE_FIELDS
+from .common import dec, fmt, pct1
 
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 

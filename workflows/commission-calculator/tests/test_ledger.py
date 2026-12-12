@@ -1,13 +1,12 @@
 import json
 import shutil
-from copy import deepcopy
 from decimal import Decimal
 
 import pytest
-from helpers import deal, world
-
 from commcalc.common import InputError
 from commcalc.ledger import run_months
+
+from helpers import deal, world
 
 
 def ctx_for(rows, rate=None, **kw):

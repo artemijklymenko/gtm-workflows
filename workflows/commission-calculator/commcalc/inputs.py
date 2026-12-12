@@ -2,7 +2,7 @@
 from decimal import InvalidOperation
 
 from .common import InputError, dec, month_of, parse_date, read_csv
-from .crediting import DEAL_FIELDS, clean_deals, exc, load_reps
+from .crediting import clean_deals, exc, load_reps
 from .engine import Ctx
 from .plan import load_plan
 

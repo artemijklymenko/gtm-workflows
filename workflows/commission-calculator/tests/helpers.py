@@ -1,9 +1,8 @@
 """Small hand-built worlds for rule tests. No files are read except plan.yaml and config.yaml."""
-from datetime import date
 from decimal import Decimal
 
 from commcalc.common import BUILD, load_config
-from commcalc.crediting import DEAL_FIELDS, Rep, clean_deals, load_reps
+from commcalc.crediting import DEAL_FIELDS, clean_deals, load_reps
 from commcalc.engine import Ctx, Ledger, compute_month
 from commcalc.plan import load_plan
 

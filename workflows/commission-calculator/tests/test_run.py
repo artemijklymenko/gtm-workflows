@@ -5,7 +5,6 @@ import sys
 from pathlib import Path
 
 import pytest
-
 from commcalc.common import BUILD
 
 SKIP_DIRS = {"__pycache__", ".pytest_cache"}

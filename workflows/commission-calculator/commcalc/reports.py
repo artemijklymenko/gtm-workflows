@@ -2,8 +2,7 @@
 from decimal import Decimal
 
 from . import charts, plancost
-from .common import dec, fmt, month_of, quarter_of, write_csv
-from .engine import GROUP
+from .common import dec, fmt, month_of, write_csv
 
 GROUP_LABEL = {"base": "Base rate and lower tiers", "accelerator": "Accelerators", "bonus": "Bonuses (multi-year, Qualified, ramp)",
                "sdr_share": "SDR share of sourced deals", "manager": "Manager team rate", "clawback": "Clawbacks", "dispute": "Resolved disputes"}

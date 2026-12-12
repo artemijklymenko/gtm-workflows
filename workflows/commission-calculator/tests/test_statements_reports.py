@@ -73,7 +73,6 @@ def test_component_value_names_the_lowest_euros_per_parameter(built):
 
 def test_the_step_to_cut_does_not_depend_on_test_names(built):
     import csv
-    from commcalc.common import BUILD
     head = next(csv.reader(open(BUILD / "reports" / "component_value.csv")))
     assert head == ["component", "rules", "euros_moved", "euros_per_parameter"]
     assert "component_test_keywords" not in (BUILD / "config.yaml").read_text()

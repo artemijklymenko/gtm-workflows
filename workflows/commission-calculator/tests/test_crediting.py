@@ -1,11 +1,10 @@
-from datetime import date
 from decimal import Decimal
 
-from helpers import REPS, deal, run, total, world
-
-from commcalc.crediting import quota_for
 from commcalc.common import BUILD
+from commcalc.crediting import quota_for
 from commcalc.plan import load_plan
+
+from helpers import REPS, deal, run, total, world
 
 
 def reasons(ctx, key):

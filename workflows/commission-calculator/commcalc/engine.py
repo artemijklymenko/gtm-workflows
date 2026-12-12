@@ -2,8 +2,7 @@
 from dataclasses import replace
 from decimal import Decimal
 
-from .common import (add_months, cents, dec, fmt, month_of, next_month, parse_date, pct1, quarter_months,
-                     quarter_of)
+from .common import add_months, cents, dec, fmt, month_of, next_month, parse_date, pct1, quarter_of
 from .crediting import exc, quota_for
 
 LINE_FIELDS = ["line_id", "period", "rep_id", "rep_name", "role", "kind", "token", "component", "group", "deal_id", "account_id",

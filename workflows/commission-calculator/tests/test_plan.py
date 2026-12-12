@@ -2,10 +2,20 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
-
-from commcalc.common import (InputError, add_months, cents, load_yaml, month_of, next_month, parse_date, quarter_of, read_csv, repo_root)
+from commcalc.common import (
+    BUILD,
+    InputError,
+    add_months,
+    cents,
+    load_yaml,
+    month_of,
+    next_month,
+    parse_date,
+    quarter_of,
+    read_csv,
+    repo_root,
+)
 from commcalc.plan import Plan, load_plan
-from commcalc.common import BUILD
 
 
 def test_rounding_is_half_up_to_the_cent():

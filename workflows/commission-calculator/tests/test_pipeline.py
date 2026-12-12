@@ -2,8 +2,6 @@ import csv
 import re
 from decimal import Decimal
 
-from commcalc.common import BUILD
-
 D = Decimal
 
 

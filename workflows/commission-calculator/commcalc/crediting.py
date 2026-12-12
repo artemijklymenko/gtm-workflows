@@ -1,5 +1,5 @@
 """Crediting: turn raw rows into clean deals, reps and credit facts. Bad rows are quarantined with a reason."""
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
