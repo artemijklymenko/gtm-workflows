@@ -93,9 +93,29 @@ def human_decisions(ev, policy):
     return sum(1 for p in ev["queue"] if p["status"] in ("approved", "executed", "rejected") and p["decided_by"] not in (None, "", "auto", "system"))
 
 
-def live_meets_bar(ev):
+def live_problem(ev):
+    """Why the live evidence does not earn live-with-approval, or None when it does.
+
+    A scorecard alone proves nothing, since anyone can type one. It must sit beside the record of a completed run
+    (recording.jsonl and run_summary.json, which only the shared live runner writes) and carry the declared bar.
+    """
     sc = ev["live"]["scorecard"]
-    return bool(sc) and sc.get("verdict") == "pass" and all(c.get("ok") for c in sc.get("checks") or [])
+    if not sc:
+        return "no recorded live scorecard"
+    if not ev["live"]["run_record"]:
+        return "the live scorecard has no record of a completed run beside it (recording.jsonl and run_summary.json)"
+    declared = (ev["raw"].get("evals") or {}).get("pass_bar") if isinstance(ev["raw"].get("evals"), dict) else None
+    if isinstance(declared, dict) and (not isinstance(sc.get("pass_bar"), dict) or not _same_bar(declared, sc.get("pass_bar"))):
+        return "the live scorecard was scored against a different bar than the one declared in agent.yaml"
+    if sc.get("verdict") != "pass":
+        return f"the live scorecard verdict is {sc.get('verdict')}"
+    if not all(c.get("ok") for c in sc.get("checks") or []):
+        return "a check in the live scorecard failed"
+    return None
+
+
+def live_meets_bar(ev):
+    return live_problem(ev) is None
 
 
 def check_agent(ev, policy):
@@ -144,10 +164,8 @@ def check_agent(ev, policy):
 
     # status
     status = raw.get("status")
-    if status == "live-with-approval" and not live_meets_bar(ev):
-        sc = ev["live"]["scorecard"]
-        why = "no recorded live scorecard" if not sc else f"the live scorecard verdict is {sc.get('verdict')}"
-        add("status-live", f"status is live-with-approval but {why}.")
+    if status == "live-with-approval" and live_problem(ev):
+        add("status-live", f"status is live-with-approval but {live_problem(ev)}.")
     if status in ("assisted", "live-with-approval") and human_decisions(ev, policy) == 0:
         add("status-assisted", f"status is {status} but no run shows a person deciding a proposal.")
 

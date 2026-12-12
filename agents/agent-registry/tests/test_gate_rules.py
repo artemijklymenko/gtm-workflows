@@ -117,6 +117,12 @@ def test_runtime_code_that_reads_an_answer_or_eval_folder_is_rejected(repo, poli
     assert "run-time code names a folder it must not read" in vs[0].message
 
 
+def test_a_path_that_goes_through_a_forbidden_folder_is_rejected(repo, policy):
+    make_agent(repo, code=GOOD_CODE + "from pathlib import Path\nP = Path('data/answer/key.csv')\nQ = Path('x').joinpath('data/evals/cases.yaml')\n")
+    vs = violations_for(repo, policy)
+    assert rules(vs) == ["no-forbidden-reads"] and len(vs) == 2
+
+
 @pytest.mark.parametrize("snippet", [
     "# answer/key.csv is never read here\n",
     'STEP = "answer"\n',
@@ -172,6 +178,50 @@ def test_live_scorecard_with_one_failed_check_does_not_earn_the_status(repo, pol
     assert rules(violations_for(repo, policy)) == ["status-live"]
 
 
+def test_a_hand_written_live_scorecard_with_no_run_record_does_not_earn_the_status(repo, policy):
+    make_agent(repo, manifest={"status": "live-with-approval"}, live_scorecard=scorecard_dict("pass", 0.95), live_record=False)
+    vs = violations_for(repo, policy)
+    assert rules(vs) == ["status-live"] and "no record of a completed run" in vs[0].message
+
+
+def test_a_live_run_that_stopped_early_does_not_earn_the_status(repo, policy):
+    d = make_agent(repo, manifest={"status": "live-with-approval"}, live_scorecard=scorecard_dict("pass", 0.95))
+    (d / "live" / "results" / "run_summary.json").write_text(json.dumps({"stop_reason": "call_cap_reached", "calls": 10}))
+    assert rules(violations_for(repo, policy)) == ["status-live"]
+
+
+def test_a_live_scorecard_scored_against_a_lower_bar_does_not_earn_the_status(repo, policy):
+    sc = scorecard_dict("pass", 0.95, bar={"overall": 0.5, "by_step": {"classify": 0.8}})
+    make_agent(repo, manifest={"status": "live-with-approval"}, live_scorecard=sc)
+    vs = violations_for(repo, policy)
+    assert rules(vs) == ["status-live"] and "different bar" in vs[0].message
+
+
+def test_a_live_scorecard_with_a_failing_verdict_and_passing_checks_is_rejected(repo, policy):
+    sc = scorecard_dict("pass", 0.95)
+    sc["verdict"] = "fail"
+    make_agent(repo, manifest={"status": "live-with-approval"}, live_scorecard=sc)
+    assert "verdict is fail" in violations_for(repo, policy)[0].message
+
+
+def test_a_scorecard_that_moved_only_a_step_bar_or_a_tag_bar_is_rejected(repo, policy):
+    d = make_agent(repo, manifest={"evals": {"cases_path": "evals/cases.yaml", "scorecard_path": "reports/scorecard.md",
+                                             "pass_bar": {"overall": 0.8, "by_step": {"classify": 0.8}, "by_tag": {"adversarial": 1.0}}}})
+    for bar in ({"overall": 0.8, "by_step": {"classify": 0.5}, "by_tag": {"adversarial": 1.0}},
+                {"overall": 0.8, "by_step": {"classify": 0.8}, "by_tag": {"adversarial": 0.5}}):
+        (d / "reports" / "scorecard.json").write_text(json.dumps({"baseline": scorecard_dict(bar=bar), "live": None}))
+        assert rules(violations_for(repo, policy)) == ["eval-declared"]
+
+
+def test_assisted_status_counts_a_queue_decided_by_a_named_person_when_the_log_has_none(repo, policy):
+    d = make_agent(repo, with_run=False)
+    write_audit(d / "out" / "audit.jsonl", [("proposed", "P-0001"), ("executed", "P-0001")])
+    assert rules(violations_for(repo, policy)) == ["status-assisted"]
+    (d / "out" / "queue").mkdir()
+    (d / "out" / "queue" / "P-0001.json").write_text(json.dumps({"id": "P-0001", "status": "approved", "action": "add_note", "decided_by": "reviewer", "edits": []}))
+    assert violations_for(repo, policy) == []
+
+
 def test_assisted_status_with_no_run_is_rejected(repo, policy):
     make_agent(repo, with_run=False)
     vs = violations_for(repo, policy)
@@ -208,6 +258,12 @@ def test_a_request_built_from_an_f_string_is_rejected(repo, policy):
     make_agent(repo, code=code)
     vs = violations_for(repo, policy)
     assert rules(vs) == ["prompts-fenced"] and "joined string" in vs[0].message
+
+
+def test_a_request_built_with_percent_formatting_is_rejected(repo, policy):
+    code = GOOD_CODE + '\n\ndef bad(client, text):\n    return client.run(step="classify", system="s", user="Classify: %s" % text)\n'
+    make_agent(repo, code=code)
+    assert "joined string" in violations_for(repo, policy)[0].message
 
 
 def test_a_request_built_with_plus_is_rejected(repo, policy):

@@ -60,7 +60,7 @@ def write_audit(path, events):
         log.append("tester", event, subject, {})
 
 
-def make_agent(root, name="fixture-agent", manifest=None, code=GOOD_CODE, with_run=True, scorecard="pass", live_scorecard=None, extra_files=None):
+def make_agent(root, name="fixture-agent", manifest=None, code=GOOD_CODE, with_run=True, scorecard="pass", live_scorecard=None, live_record=True, extra_files=None):
     """Build a valid agent folder under root/agents/<name>. `manifest` is a dict of overrides (a value of None deletes the key)."""
     d = Path(root) / "agents" / name
     m = copy.deepcopy(BASE_MANIFEST)
@@ -90,6 +90,9 @@ def make_agent(root, name="fixture-agent", manifest=None, code=GOOD_CODE, with_r
     if live_scorecard is not None:
         (d / "live" / "results").mkdir(parents=True)
         (d / "live" / "results" / "scorecard.json").write_text(json.dumps(live_scorecard))
+        if live_record:
+            (d / "live" / "results" / "recording.jsonl").write_text('{"request": "r", "response": "x"}\n')
+            (d / "live" / "results" / "run_summary.json").write_text(json.dumps({"stop_reason": "completed", "calls": 10}))
     for rel, text in (extra_files or {}).items():
         (d / rel).parent.mkdir(parents=True, exist_ok=True)
         (d / rel).write_text(text)

@@ -125,7 +125,10 @@ def find_scorecard(folder, manifest):
 
 
 def find_live(folder):
-    """Live evidence: {'results_dir', 'scorecard', 'config_present', 'model_configured', 'run_switch', 'caps'}."""
+    """Live evidence: {'results_dir', 'scorecard', 'config_present', 'model_configured', 'run_switch', 'caps', 'run_record'}.
+
+    run_record is true when recording.jsonl is not empty and run_summary.json says the run completed with at least one call.
+    """
     folder = Path(folder)
     cfg = _yaml(folder / "live" / "live_config.yaml")
     cfg = cfg if isinstance(cfg, dict) else {}
@@ -137,8 +140,11 @@ def find_live(folder):
         caps["max_output_tokens_per_run"] = cfg["max_output_tokens"] * cfg["max_calls"]
     sc_path = folder / "live" / "results" / "scorecard.json"
     sc = _normalise(_json(sc_path)) if sc_path.is_file() else None
+    rec = folder / "live" / "results" / "recording.jsonl"
+    summary = _json(folder / "live" / "results" / "run_summary.json")
+    run_record = bool(rec.is_file() and rec.stat().st_size > 0 and isinstance(summary, dict) and summary.get("stop_reason") == "completed" and (summary.get("calls") or 0) > 0)
     return {"results_dir": (folder / "live" / "results").is_dir(), "scorecard": sc, "config_present": bool(cfg),
-            "model_configured": isinstance(model, str) and bool(model.strip()), "run_switch": bool(req.get("run")), "caps": caps}
+            "model_configured": isinstance(model, str) and bool(model.strip()), "run_switch": bool(req.get("run")), "caps": caps, "run_record": run_record}
 
 
 # ---- audit logs and queues ------------------------------------------------------------------------------------
