@@ -10,3 +10,4 @@
 - 2026-12-11 Eval runner, live wiring with a stub client, isolation tests.
 - 2026-12-11 Reports, charts, validation against the answer key and the build regression test.
 - 2026-12-11 README, build metadata and documentation tests.
+- 2026-12-11 The CRM stand-in refuses close date, amount and seats writes unless a stored proposal approved by a person matches the content, so the gate no longer depends on the caller.

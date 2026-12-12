@@ -251,7 +251,7 @@ def run_pipeline(cfg, inputs_dir, out_dir, client, reviewer=None, data_dir=None)
     """Run every note through the workflow and return the Run. Raises PipelineInputError only when a whole input is missing."""
     meetings, crm_rows = load_inputs(inputs_dir)
     run = Run(cfg, out_dir, client, reviewer, data_dir or REPO_ROOT / cfg["data_dir"])
-    run.crm = CrmStandIn(crm_rows, run.clock)
+    run.crm = CrmStandIn(crm_rows, run.clock, run.queue)
     notes_dir = Path(inputs_dir) / "notes"
     start, end = date.fromisoformat(str(cfg["notes"]["window_start"])), run.as_of
     have_meta = set()

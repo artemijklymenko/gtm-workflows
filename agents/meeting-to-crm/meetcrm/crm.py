@@ -8,6 +8,8 @@ approval was given.
 import csv
 from pathlib import Path
 
+from agentkit.approval import ApprovalError, fingerprint
+
 FINAL_COLS = ["deal_id", "account_id", "account_name", "owner_ae_id", "stage", "forecast_category", "amount_eur", "seats", "close_date", "next_step",
               "next_step_date", "last_meeting_date", "last_meeting_summary", "stakeholders", "competitor", "risks", "meetings_logged"]
 HISTORY_COLS = ["seq", "ts", "deal_id", "field", "old", "new", "source_note", "proposal_id", "applied_by"]
@@ -21,13 +23,22 @@ class CrmError(Exception):
     """A write that cannot be applied (unknown deal, unknown action)."""
 
 
+class NotApproved(CrmError):
+    """A forecast field write with no matching approved proposal behind it. The writer itself refuses, so the gate
+    does not rest on the caller going through the queue."""
+
+
+FORECAST_ACTIONS = ("crm_update_close_date", "crm_update_amount", "crm_update_seats")
+NOT_A_PERSON = ("auto", "system", "")
+
+
 def _split(s):
     return [x for x in (s or "").split(";") if x]
 
 
 class CrmStandIn:
-    def __init__(self, rows, clock):
-        self.clock = clock
+    def __init__(self, rows, clock, queue=None):
+        self.clock, self.queue = clock, queue
         self.deals = {}
         for r in rows:
             d = dict(r)
@@ -51,6 +62,21 @@ class CrmStandIn:
     def open_deals(self):
         return {k: {"account_id": v["account_id"], "status": "open"} for k, v in self.deals.items()}
 
+    def _require_approval(self, prop):
+        """Close date, amount and seats (and any change that was sent to a person for review) move only for a stored proposal that a named person approved, with this exact content."""
+        if self.queue is None:
+            raise NotApproved("no approval queue is attached, so a forecast field cannot be written")
+        try:
+            stored = self.queue.get(prop.get("id"))
+        except ApprovalError as e:
+            raise NotApproved(f"no stored proposal behind this write: {e}")
+        now = fingerprint(prop.get("action"), prop.get("target"), prop.get("payload"))
+        if stored["status"] != "approved" or stored["approved_fingerprint"] != now or stored["fingerprint"] != now:
+            raise NotApproved(f"proposal {stored['id']} is {stored['status']} and does not match the content being written")
+        who = stored.get("decided_by") or ""
+        if who in NOT_A_PERSON or who == stored.get("proposed_by") or who.startswith("agent:"):
+            raise NotApproved(f"proposal {stored['id']} was not approved by a person")
+
     # ---- writing --------------------------------------------------------------------------------------------------
 
     def _set(self, d, field, new, prop):
@@ -72,6 +98,8 @@ class CrmStandIn:
         if d is None:
             raise CrmError(f"unknown deal {p.get('deal_id')!r}")
         base = prop["action"].removesuffix("_review")
+        if base in FORECAST_ACTIONS or prop["action"].endswith("_review"):
+            self._require_approval(prop)
         n0 = len(self.history)
         if base == "crm_log_meeting":
             if p["meeting_date"] > d["last_meeting_date"]:

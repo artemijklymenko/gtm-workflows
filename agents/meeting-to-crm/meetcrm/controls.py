@@ -26,7 +26,7 @@ def run_controls_demo(work_dir, as_of):
     clock = FixedClock(as_of)
     audit = AuditLog(work / "audit.jsonl", clock)
     queue = ApprovalQueue(work / "queue", audit, clock, policy={"expiry_days": 7})
-    crm = CrmStandIn(ROWS, clock)
+    crm = CrmStandIn(ROWS, clock, queue)
     ids = []
     for i, r in enumerate(ROWS, start=1):
         p = {"deal_id": r["deal_id"], "note_id": f"N-9{i}", "old": "2026-12-15", "new": "2027-01-29", "basis": "stated", "quote": "They expect to sign by 29 January."}
