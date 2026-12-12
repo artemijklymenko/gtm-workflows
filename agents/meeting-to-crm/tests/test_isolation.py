@@ -80,3 +80,29 @@ def test_no_network_or_provider_import_outside_the_live_path():
 def test_python_312_syntax_only():
     for f in list(PKG.glob("*.py")) + [HERE / "run.py"]:
         ast.parse(f.read_text(), feature_version=(3, 12))
+
+
+def test_importing_and_running_the_pipeline_loads_no_key_reader_and_opens_no_key_file(tmp_path):
+    """The check by import graph and by file opens, in a fresh process, so shared helpers are covered too."""
+    import subprocess
+    code = f"""
+import sys
+sys.path[:0] = [{str(HERE)!r}, {str(HERE.parent.parent)!r}]
+opened = []
+sys.addaudithook(lambda e, a: opened.append(str(a[0])) if e == "open" else None)
+from agentkit.model import BaselineClient
+from meetcrm.config import load_config
+from meetcrm.extract import baseline_extract
+from meetcrm.pipeline import run_pipeline
+import pathlib
+cfg = load_config()
+cfg["budget"]["max_calls_per_run"] = 6
+run_pipeline(cfg, pathlib.Path({str(HERE / "inputs")!r}), pathlib.Path({str(tmp_path / "o")!r}), BaselineClient({{"extract_update": baseline_extract}}), None)
+loaded = sorted(m for m in sys.modules if m.startswith("meetcrm."))
+bad_mod = [m for m in loaded if any(k in m for k in ("simreview", "validation", "gen_", "evals_run", "build", "live_entry"))]
+bad_open = [o for o in opened if any(k in o for k in ("answer", "evals", "truth.json", "cases.yaml", "hygiene_plants"))]
+print(bad_mod, bad_open)
+"""
+    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr[-500:]
+    assert out.stdout.strip().splitlines()[-1] == "[] []", out.stdout
