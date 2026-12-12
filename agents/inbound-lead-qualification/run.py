@@ -94,7 +94,7 @@ def main():
             "wrong_discard": v["wrong_discard"], "in_hours_within": st["in_hours_within"], "in_hours_n": st["in_hours_n"], "eval_cases": sc["total"], "eval_passed": sc["passed"],
             "eval_verdict": sc["verdict"], "chains_ok": all(bool(c) for c in run.chains.values()), "calls": run.calls, "discard_digest_total": total_discards}
     head["sentence"] = (f"On {head['leads']} synthetic leads the rules baseline sent {head['to_a_person']} to a person and discarded {head['discarded']}, with {head['buying_not_to_person']} buying-intent leads "
-                        f"left without a person; {head['in_hours_within']} of {head['in_hours_n']} in-hours leads reached a rep decision inside the target, and the baseline passed {sc['passed']} of {sc['total']} eval cases, verdict {sc['verdict']} against the declared bar.")
+                        f"left without a person; in the simulation, with an assumed rep delay, {head['in_hours_within']} of {head['in_hours_n']} in-hours leads reached a rep decision inside the target, and the baseline passed {sc['passed']} of {sc['total']} eval cases, verdict {sc['verdict']} against the declared bar.")
     (rep / "headline.json").write_text(json.dumps(head, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     text = (BUILD / "build.yaml").read_text(encoding="utf-8").splitlines()
     text = [f'headline_result: "{head["sentence"]}"' if ln.startswith("headline_result:") else ln for ln in text]

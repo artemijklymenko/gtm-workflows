@@ -141,3 +141,11 @@ def test_the_discard_digest_lists_every_discarded_lead():
     total = int(re.search(r"Total discarded: (\d+)", digest).group(1))
     rows = [ln for ln in (BUILD / "out" / "decisions.csv").read_text(encoding="utf-8").splitlines() if ",discard," in ln]
     assert total == len(rows) == json.loads((BUILD / "reports" / "headline.json").read_text())["discarded"]
+
+
+def test_simulated_timings_are_worded_as_properties_of_the_simulation():
+    flow = (BUILD / "reports" / "LEAD_FLOW.md").read_text(encoding="utf-8")
+    assert "property of the simulation" in flow and "not a measured latency" in flow
+    results = section("Results on the test data")
+    assert "In the simulation" in results and "not a measurement" in results
+    assert "in the simulation" in yaml.safe_load((BUILD / "build.yaml").read_text(encoding="utf-8"))["headline_result"]

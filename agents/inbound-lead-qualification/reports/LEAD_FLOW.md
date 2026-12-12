@@ -44,8 +44,8 @@ The clock runs in working minutes (09:00 to 17:30, Monday to Friday, two company
 | support_redirect (120 min) | no | 41 | 7.8 | 29.4 | 41 | 100.0% |
 | support_redirect (120 min) | yes | 9 | 7.9 | 12.3 | 9 | 100.0% |
 
-In hours, 197 of 212 leads (92.9%) had a rep decision inside the target. Out of hours, 64 of 70 (91.4%).
-The approval-ready draft itself took a median of 18 seconds from the form (282 drafts, 90th percentile 18 seconds, longest 18 seconds). The time to first touch is almost all the rep, not the build.
+In hours, 197 of 212 leads (92.9%) had a rep decision inside the target. This is a property of the simulation: the rep delay is drawn from the assumed distribution above and no rep behaviour was measured. Out of hours, 64 of 70 (91.4%).
+The approval-ready draft is ready 18 seconds after the form (282 drafts, longest 18 seconds). These are the configured step times added up (an assumption in `config.yaml`, not a measured latency), so every draft has the same figure. What varies is the simulated rep delay.
 
 ![Time to first touch against target](charts/time_to_reply.png)
 

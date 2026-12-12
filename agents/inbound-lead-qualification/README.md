@@ -38,7 +38,7 @@ The model step returns intent buying, a need and a team size, each with a quote 
 L-0324,S-0314,eb25aa0e87cfffd8,2026-11-05T16:56:29,Prospect P-0046 (freight forwarder),,none,,,none,found,,buying,prospect,es,,strong,LOG_MM,ae_handoff,R22,coverage,segment coverage LOG_MM,"buying intent, strong fit",,no,band_blank,proposed,P-0216,yes,2026-11-05T16:56:47,no,15,11.49,11.79,approved,2026-11-05T17:08:16,2026-11-05T17:08:16,
 ```
 
-The draft was ready 18 seconds after the form. The rep approved it 11.79 working minutes after submission, against a target of 15. The sent text is in `out/sent_replies.jsonl`:
+The draft was ready 18 seconds after the form (the configured step times added up, not a measured latency). In the simulation the rep approved it 11.79 working minutes after submission, against a target of 15. The sent text is in `out/sent_replies.jsonl`:
 
 ```
 "body": "Hola Elena,\n\nGracias por su mensaje.\nSu mensaje: \"Buenos días, Estamos evaluando herramientas para planificar y despachar a nuestros conductores.\"\nMencionó 488 personas.\nEl siguiente paso más rápido es una breve llamada con Ravi. ¿Le vendría bien esta semana?\n\nUn saludo,\nRavi"
@@ -62,7 +62,7 @@ All data here is synthetic and the company is invented. The model steps ran as a
 
 - 449 form lines came in. 12 were the same form sent again and were dropped, 8 were malformed and were quarantined with a reason, and 429 leads were processed.
 - 311 leads went to a person, 28 to nurture (kept warm by marketing, no rep time) and 90 were discarded, each with a reason. 0 buying-intent leads were discarded or left without a person.
-- In hours, 197 of 212 leads had a rep decision inside their target. The approval-ready draft took 18 seconds. The wait is the rep.
+- In the simulation, 197 of 212 in-hours leads had a rep decision inside their target. That is a property of the assumed rep delay (log-normal, median 7 working minutes), not a measurement. The draft is ready 18 seconds after the form because the step times in `config.yaml` add up to 18.
 - The guard flagged 10 of 10 instruction-like messages. The baseline read intent correctly for 362 of 414 leads (87.4%), and the routes match the answer key for 369 of 427 (86.4%).
 - On the 105 hand-labelled eval cases the baseline passed 75 and missed its declared bar. Intent accuracy is 80.0% against a bar of 90%.
 

@@ -145,7 +145,7 @@ def chart_response(st, path):
     ax.set_yscale("log")
     ax.set_ylim(1, 400)
     ax.set_ylabel("Working minutes from form to first touch (log scale)")
-    ax.set_title(f"{pct(st['in_hours_within'], st['in_hours_n'])} of in-hours leads reached a rep decision inside their target", loc="left", fontsize=10.5)
+    ax.set_title(f"{pct(st['in_hours_within'], st['in_hours_n'])} of in-hours leads inside target (simulated rep delay)", loc="left", fontsize=10.5)
     ax.legend(frameon=False, fontsize=8)
     _style(ax)
     fig.tight_layout()
@@ -192,10 +192,10 @@ def write_lead_flow(st, demo, path):
     rows = [[x["label"], "no" if x["out_of_hours"] == "no" else "yes", x["n"], _f(x["median"]), _f(x["p90"]), x["within"], pct(x["within"], x["n"])] for x in st["response"]]
     L += table(["Group (target)", "Out of hours", "Leads", "Median min", "90th pct min", "Within target", "Share"], rows)
     d = st["draft_ready"]
-    L += ["", f"In hours, {st['in_hours_within']} of {st['in_hours_n']} leads ({pct(st['in_hours_within'], st['in_hours_n'])}) had a rep decision inside the target. "
+    L += ["", f"In hours, {st['in_hours_within']} of {st['in_hours_n']} leads ({pct(st['in_hours_within'], st['in_hours_n'])}) had a rep decision inside the target. This is a property of the simulation: the rep delay is drawn from the assumed distribution above and no rep behaviour was measured. "
           f"Out of hours, {st['ooh_within']} of {st['ooh_n']} ({pct(st['ooh_within'], st['ooh_n'])}).",
-          f"The approval-ready draft itself took a median of {_f(d['median_s'], 0)} seconds from the form ({d['n']} drafts, 90th percentile {_f(d['p90_s'], 0)} seconds, longest {_f(d['max_s'], 0)} seconds). "
-          "The time to first touch is almost all the rep, not the build.", "", "![Time to first touch against target](charts/time_to_reply.png)", "", "## Why leads were discarded", ""]
+          f"The approval-ready draft is ready {_f(d['median_s'], 0)} seconds after the form ({d['n']} drafts, longest {_f(d['max_s'], 0)} seconds). These are the configured step times added up (an assumption in `config.yaml`, not a measured latency), so every draft has the same figure. "
+          "What varies is the simulated rep delay.", "", "![Time to first touch against target](charts/time_to_reply.png)", "", "## Why leads were discarded", ""]
     L += table(["Reason", "Leads"], [[k, v] for k, v in st["discard_reasons"].most_common()]) if st["discard_reasons"] else ["No leads were discarded."]
     L += ["", "## Data gaps", "",
           f"{st['no_gap_but_personal']} of {st['leads']} leads ({pct(st['no_gap_but_personal'], st['leads'])}) were handled with no gap in the data other than a personal email address, which has nothing to enrich. "
