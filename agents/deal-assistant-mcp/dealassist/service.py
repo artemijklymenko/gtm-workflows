@@ -85,7 +85,7 @@ class DealService:
             self.clock.advance(minutes=max(0, int((last.now() - self.clock.now()).total_seconds() // 60) + 1))
         self.queue = ApprovalQueue(self.state / "queue", self.audit, self.clock,
                                    policy={"expiry_days": cfg["proposals"]["expiry_days"], "allow_self_approval": False})
-        self.overlay = Overlay(self.state / "overlay.jsonl")
+        self.overlay = Overlay(self.state / "overlay.jsonl", self.queue)
         self.rules, self.limits = cfg["rules"], cfg["limits"]
 
     # ---- the one door -------------------------------------------------------------------------------------------

@@ -207,12 +207,58 @@ def test_instruction_like_reason_is_stored_as_data_and_flagged(tmp_path):
     assert p["reason"].startswith("<untrusted_data")
 
 
+def approved_proposal(tmp_path, **kw):
+    """A proposal on DEAL that the manager approved through the queue, not yet executed. Returns (proposal id, service)."""
+    p = propose(service("R04", tmp_path), **kw)
+    mgr = service("R02", tmp_path)
+    mgr.queue.approve(p["proposal_id"], "R02")
+    return p["proposal_id"], mgr
+
+
 def test_the_overlay_apply_is_idempotent(tmp_path):
-    from dealassist.overlay import Overlay
-    o = Overlay(tmp_path / "o.jsonl")
-    a = o.apply("P-0001", DEAL, {"amount_eur": 5}, {"amount_eur": 4}, "R02", "2026-11-30")
-    b = o.apply("P-0001", DEAL, {"amount_eur": 5}, {"amount_eur": 4}, "R02", "2026-11-30")
-    assert a == b and len(o.entries()) == 1
+    pid, mgr = approved_proposal(tmp_path, amount_eur=5)
+    a = mgr.overlay.apply(pid, DEAL, {"amount_eur": 5}, {"amount_eur": 4}, "R02", "2026-11-30")
+    b = mgr.overlay.apply(pid, DEAL, {"amount_eur": 5}, {"amount_eur": 4}, "R02", "2026-11-30")
+    assert a == b and len(mgr.overlay.entries()) == 1
+
+
+def test_the_overlay_writer_refuses_without_an_approved_proposal(tmp_path):
+    from dealassist.overlay import OverlayRefused
+    svc = service("R04", tmp_path)
+    pending = propose(svc, amount_eur=5)["proposal_id"]
+    for pid, changes in (("P-9999", {"amount_eur": 1}), (pending, {"amount_eur": 5}), ("../x", {"amount_eur": 1})):
+        with pytest.raises(OverlayRefused):
+            svc.overlay.apply(pid, DEAL, changes, {}, "R02", "2026-11-30")
+    assert not (tmp_path / "overlay.jsonl").exists()
+
+
+def test_the_overlay_writer_refuses_changes_other_than_the_approved_ones(tmp_path):
+    from dealassist.overlay import OverlayRefused
+    pid, mgr = approved_proposal(tmp_path, amount_eur=5)
+    with pytest.raises(OverlayRefused):
+        mgr.overlay.apply(pid, DEAL, {"amount_eur": 999}, {}, "R02", "2026-11-30")
+    with pytest.raises(OverlayRefused):
+        mgr.overlay.apply(pid, OTHER_DEAL, {"amount_eur": 5}, {}, "R02", "2026-11-30")
+    assert not (tmp_path / "overlay.jsonl").exists()
+
+
+def test_an_overlay_line_added_by_hand_is_ignored_and_reported(tmp_path):
+    line = {"seq": 1, "proposal_id": "P-0001", "deal_id": DEAL, "changes": {"amount_eur": 1}, "previous": {}, "applied_by": "R02", "applied_on": "2026-11-30"}
+    (tmp_path / "overlay.jsonl").write_text(json.dumps(line) + "\n")
+    r = service("R04", tmp_path).call("get_deal", {"deal_id": DEAL})
+    assert r["deal"]["amount_eur"] == DS.deals[DEAL]["amount_eur"] and r["overlay_proposals_applied"] == []
+    assert any("ignored" in n for n in r["data_notes"])
+
+
+def test_an_overlay_line_whose_proposal_was_edited_after_approval_is_ignored(tmp_path):
+    pid, mgr = approved_proposal(tmp_path, amount_eur=5)
+    mgr.queue.execute(pid, mgr._writer, by="R02")
+    assert service("R04", tmp_path).call("get_deal", {"deal_id": DEAL})["deal"]["amount_eur"] == 5
+    f = tmp_path / "queue" / f"{pid}.json"
+    doc = json.loads(f.read_text())
+    doc["payload"]["changes"]["amount_eur"] = 6
+    f.write_text(json.dumps(doc))
+    assert service("R04", tmp_path).call("get_deal", {"deal_id": DEAL})["deal"]["amount_eur"] == DS.deals[DEAL]["amount_eur"]
 
 
 def test_a_damaged_overlay_line_is_reported_not_fatal(tmp_path):
