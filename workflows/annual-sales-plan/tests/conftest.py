@@ -6,7 +6,6 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
 import pytest  # noqa: E402
-
 from salesplan import config, pipeline  # noqa: E402
 
 

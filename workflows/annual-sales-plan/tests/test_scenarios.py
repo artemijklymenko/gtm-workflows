@@ -1,5 +1,4 @@
 from salesplan import scenarios as S
-from salesplan.config import with_overrides
 
 
 def test_three_named_scenarios(res):

@@ -1,9 +1,8 @@
 """Markdown reports: the plan memo, the assumptions page and the checks page."""
-from . import capacity as C
 
 
 def eur(x):
-    return "EUR {:,.0f}".format(round(x))
+    return f"EUR {round(x):,.0f}"
 
 
 def eurk(x):

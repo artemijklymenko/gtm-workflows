@@ -1,7 +1,7 @@
 import pytest
-
-from salesplan import config, dataio
+from salesplan import dataio
 from salesplan.config import PlanError
+
 from helpers import copy_data, edit
 
 

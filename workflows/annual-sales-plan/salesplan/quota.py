@@ -1,5 +1,5 @@
 """Quotas from territory potential, scaled to target plus over-assignment."""
-from .capacity import largest_remainder, ramp_at, MONTHS
+from .capacity import MONTHS, largest_remainder, ramp_at
 
 
 def productive_share(ramp, start_month):

@@ -1,4 +1,3 @@
-import math
 
 from salesplan import capacity as C
 from salesplan.config import with_overrides

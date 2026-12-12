@@ -2,9 +2,9 @@ import copy
 import os
 
 import pytest
-
 from salesplan import config
 from salesplan.config import PlanError
+
 from helpers import ROOT
 
 

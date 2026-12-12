@@ -1,5 +1,4 @@
 import csv
-import io
 import os
 import re
 
@@ -124,6 +123,7 @@ def test_changing_growth_changes_target_and_hires(cfg, tmp_path):
 
 def test_pipeline_survives_quarantined_rows(tmp_path, cfg):
     from salesplan import pipeline
+
     from helpers import edit
     p = copy_data(tmp_path / "d")
 
@@ -187,8 +187,9 @@ def test_unusable_ae_row_stops_the_plan(tmp_path, capsys):
 
 
 def test_absurd_won_amount_is_quarantined(tmp_path, cfg):
-    from helpers import edit
     from salesplan import dataio
+
+    from helpers import edit
     p = copy_data(tmp_path / "d")
 
     def f(rows):
@@ -206,8 +207,8 @@ def test_run_reports_the_quarantine_count(tmp_path, capsys):
 
 
 def test_readme_builds_when_no_account_moves(cfg, res):
+
     from salesplan import readme
-    import copy
     r = dict(res)
     t = dict(res["territory"])
     t["moves"] = []

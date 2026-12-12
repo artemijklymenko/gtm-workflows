@@ -1,4 +1,3 @@
-import pytest
 
 from salesplan import quota as Q
 from salesplan.config import with_overrides

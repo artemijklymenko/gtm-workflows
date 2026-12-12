@@ -1,8 +1,6 @@
 """Consistency checks. Used by the tests and printed in reports/CHECKS.md."""
 import datetime as dt
 
-from . import capacity as C
-
 
 def run_checks(res):
     cfg, data, terr, q = res["cfg"], res["data"], res["territory"], res["quotas"]
