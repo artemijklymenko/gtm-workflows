@@ -86,4 +86,4 @@ def test_call_cap_stops_the_live_run_cleanly(tmp_path):
 
 def test_requirements_live_points_at_the_kit():
     assert "agentkit/requirements-live.txt" in (HERE / "requirements-live.txt").read_text()
-    assert "anthropic" not in (HERE / "requirements.txt").read_text()
+    assert sorted((HERE / "requirements.txt").read_text().split()) == ["matplotlib>=3.8", "pytest>=8.0", "pyyaml>=6.0"]

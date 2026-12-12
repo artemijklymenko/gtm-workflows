@@ -2,6 +2,7 @@ import ast
 import csv
 import re
 import shutil
+import sys
 from pathlib import Path
 
 from conftest import HERE, baseline_client
@@ -71,7 +72,9 @@ def test_no_wall_clock_anywhere_in_the_package():
 def test_no_network_or_provider_import_outside_the_live_path():
     for f in PKG.glob("*.py"):
         _, imports = strings_and_imports(f)
-        assert not any(re.match(r"(anthropic|requests|urllib|http|socket)", i) for i in imports), f.name
+        assert not any(re.match(r"(requests|urllib|http|socket)", i) for i in imports), f.name
+        third_party = {i.split(".")[0] for i in imports if not i.startswith(".") and i.split(".")[0] not in sys.stdlib_module_names}
+        assert third_party <= {"agentkit", "yaml", "matplotlib", "meetcrm"} | {p.stem for p in PKG.glob("*.py")}, (f.name, third_party)
 
 
 def test_python_312_syntax_only():

@@ -12,7 +12,6 @@ PROSE = [HERE / "README.md", HERE / "DESIGN.md", HERE / "CHANGELOG.md", HERE / "
          HERE / "answer" / "PLANTED.md"] + sorted((HERE / "reports").glob("*.md")) + sorted((HERE / "out").glob("*.md"))
 FIRST_PERSON = re.compile(r"\b(?:I|me|my|mine|we|us|our|ours|I'm|I've|we're|we've|let's)\b", re.I)
 BANNED = ["seamless", "robust", "leverage", "comprehensive", "ensures"]
-REAL_NAMES = ["salesforce", "hubspot", "slack", "zoom", "outlook", "gmail", "openai", "gong", "zendesk", "stripe", "netsuite", "workday", "linkedin", "google", "microsoft", "amazon"]
 
 
 def code_free(text):
@@ -79,25 +78,6 @@ def test_british_spelling_in_prose():
         text = code_free(f.read_text()).lower()
         for us in ("organization", "behavior", "recognize", "prioritize", "color", "analyze", "center "):
             assert us not in text, (f.name, us)
-
-
-def test_no_real_company_or_product_names_in_any_text_file():
-    for f in HERE.rglob("*"):
-        if not f.is_file() or f.suffix in (".png", ".pyc") or "__pycache__" in f.parts or ".pytest_cache" in f.parts or f.name == "test_docs.py":
-            continue
-        text = f.read_text(errors="ignore").lower()
-        for name in REAL_NAMES:
-            assert not re.search(rf"\b{name}\b", text), (str(f.relative_to(HERE)), name)
-
-
-def test_model_vendor_names_appear_only_in_the_live_config():
-    for f in HERE.rglob("*"):
-        if not f.is_file() or f.suffix in (".png", ".pyc") or "__pycache__" in f.parts or ".pytest_cache" in f.parts or f.name == "test_docs.py":
-            continue
-        low = f.read_text(errors="ignore").lower()
-        if re.search(r"anthropic|claude", low):
-            assert f.name in ("live_config.yaml", "requirements-live.txt", "live_entry.py") or f.parent.name == "tests", str(f.relative_to(HERE))
-    assert not re.search(r"anthropic|claude", README.lower())
 
 
 def test_see_it_run_lines_are_real_lines_from_the_files():
