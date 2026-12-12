@@ -6,3 +6,20 @@ secrets agentkit/tests/*.py                                     # fake key strin
 secrets agents/*/tests/*.py                                     # fake key strings that test the key scrubber and the stub client
 first-person agents/inbound-lead-qualification/out/discard_digest.md   # quotes the inbound messages as the prospects typed them
 secrets agents/inbound-lead-qualification/out/budget.json           # heads of the audit hash chains, not keys
+names-integration workflows/quote-approval-routing/*           # the one build whose calculated fields ran in a CRM developer test account
+names-integration .github/workflows/hubspot-sandbox.yml         # the workflow for that test account
+names-integration README.md                                     # says which CRM that test account belongs to
+names-integration SECURITY.md                                   # describes that workflow's guards
+names-integration docs/RUNNING.md                               # run notes for that build
+names-integration docs/GLOSSARY.md                              # one term specific to that CRM
+names-integration tools/tests/test_ci_matrix.py                 # checks that build's CI entry
+names-blocked workflows/quote-approval-routing/hubspot/discovery/quotes_property_names.json   # property names exactly as the CRM's API returned them
+names-model agentkit/*                                          # the live client imports the provider's SDK package
+names-model agents/*/live/live_config.yaml                      # the model id for the live run
+names-model agents/*/requirements-live.txt                      # the provider's SDK package
+names-model agents/*/tests/*                                    # tests that check where the model id and SDK name are allowed
+names-model agents/ai-account-scoring/*                         # the first agent build documents its live run settings
+names-model .github/workflows/*.yml                             # the live-run workflows read the provider's key
+names-model requirements.txt                                    # a comment saying the SDK is not installed by default
+names-social README.md                                          # the owner's profile link
+names-integration tools/check_repo_allow.txt                    # this file names the paths above

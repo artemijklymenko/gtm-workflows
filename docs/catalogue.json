@@ -357,6 +357,54 @@
       "has_ai_step": false
     },
     {
+      "name": "knowledge-assistant",
+      "title": "Knowledge assistant",
+      "group": "agents",
+      "theme": "Customers and partners",
+      "path": "agents/knowledge-assistant",
+      "question": "Can staff get product answers that show their source, and can sales hear each week what shipped and who it matters to?",
+      "summary": "Answers product questions only from current documents with a source for every sentence, logs what they cannot answer, and drafts a weekly sales note for an editor to approve.",
+      "headline_result": "The rules baseline passed 61 of 92 eval cases on the looser pass rule (35 of 80 answer cases on the strict one) against a bar of 85 percent, and found a supporting passage in the top 5 for all 60 questions that reuse the documents' words but only 5 of 13 paraphrased ones.",
+      "teams": [
+        "Customer Success",
+        "Sales",
+        "Revenue Operations",
+        "Product"
+      ],
+      "systems": [
+        "Documentation library",
+        "CRM",
+        "Chat",
+        "Email"
+      ],
+      "run": "python agents/knowledge-assistant/run.py",
+      "test": "python -m pytest agents/knowledge-assistant -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "partner-compliance-audit",
+      "title": "Partner compliance audit",
+      "group": "agents",
+      "theme": "Customers and partners",
+      "path": "agents/partner-compliance-audit",
+      "question": "Is each partner application complete before Legal sees it, and what changed on each partner's pages that breaks a rule this month?",
+      "summary": "Checks partner applications against the onboarding requirements and audits only what changed on partner pages each month, with a person approving every message sent.",
+      "headline_result": "After the first month the diff skipped 97.0% of passages, and the rules baseline passed 78 of 120 eval cases, below its bar.",
+      "teams": [
+        "Partnerships",
+        "Legal",
+        "Sales"
+      ],
+      "systems": [
+        "Partner portal",
+        "CRM",
+        "Document store"
+      ],
+      "run": "python agents/partner-compliance-audit/run.py",
+      "test": "python -m pytest agents/partner-compliance-audit -q",
+      "has_ai_step": true
+    },
+    {
       "name": "agentkit",
       "title": "Agent controls kit",
       "group": "library",

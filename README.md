@@ -55,6 +55,8 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 | Build | The question | Headline result (synthetic data) |
 | --- | --- | --- |
 | [Customer health and solution priority](workflows/customer-health-and-solution-priority/) | Which customers are at risk, and which requested solutions get built? | The red health band flagged all 15 churns or downgrades one month ahead, on an easy test. |
+| [Knowledge assistant](agents/knowledge-assistant/) | Can staff get product answers that show their source, and can sales hear each week what shipped and who it matters to? | The rules baseline passed 61 of 92 eval cases on the looser pass rule (35 of 80 answer cases on the strict one) against a bar of 85 percent, and found a supporting passage in the top 5 for all 60 questions that reuse the documents' words but only 5 of 13 paraphrased ones. |
+| [Partner compliance audit](agents/partner-compliance-audit/) | Is each partner application complete before Legal sees it, and what changed on each partner's pages that breaks a rule this month? | After the first month the diff skipped 97.0% of passages, and the rules baseline passed 78 of 120 eval cases, below its bar. |
 
 ### Systems and governance
 

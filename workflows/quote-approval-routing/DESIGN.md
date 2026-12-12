@@ -62,7 +62,7 @@ Status: Built means it exists in the repo and is tested offline. Planned means i
 ## 5. What was cut and why
 
 - **Python engine in a workflow custom-code action.** It would give one implementation instead of two. Cut because: it needs an extra paid hub tier in a real account; policy hidden in code is harder for a CRM admin to maintain than fields; it needs another secret inside HubSpot; and it adds a runtime that can fail at approval time.
-- **Slack notifications.** HubSpot's own approval notifications are enough for the demo.
+- **Chat notifications.** HubSpot's own approval notifications are enough for the demo.
 - **Multi-user approver mapping.** The sandbox has one user. Every approver role maps to that user with a different message. No users are created or invited.
 
 ## 6. Open questions (not yet verified)

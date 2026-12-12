@@ -2,13 +2,15 @@
 
     python tools/check_repo.py [--root PATH]
 
-Checks: links, first-person, dashes, secrets, structure, headline, size, junk, eol.
+Checks: links, first-person, dashes, secrets, names, structure, headline, size, junk, eol.
 Justified exceptions go in tools/check_repo_allow.txt, one per line: `<check> <path-glob>  # reason`.
 """
 from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
+import json
 import re
 import subprocess
 import sys
@@ -170,6 +172,36 @@ def check_secrets(root: Path, files: list[str], report: Report) -> None:
                     break
 
 
+def name_hash(token: str, salt: str) -> str:
+    return hashlib.sha256(f"{salt}:{token}".encode()).hexdigest()[:16]
+
+
+def check_names(root: Path, files: list[str], report: Report) -> None:
+    """No real company or product names. The list is stored as salted hashes so that the names themselves are not in the repo.
+
+    Groups: `blocked` (never), `integration` (the CRM one build ran in), `model` (the live model provider), `social`.
+    Each group has its own check name (`names-blocked`, `names-integration`, ...) so the allow list can be specific.
+    """
+    path = root / "tools" / "names_hashes.json"
+    if not path.is_file():
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    lookup = {h: group for group, hashes in data["groups"].items() for h in hashes}
+    salt = data["salt"]
+    cache: dict[str, str | None] = {}
+    for name in files:
+        if not is_text(name) or name == "tools/names_hashes.json":
+            continue
+        for number, line in enumerate((root / name).read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            for token in set(re.findall(r"[a-z0-9]+", line.lower())):
+                if len(token) < 3:
+                    continue
+                if token not in cache:
+                    cache[token] = lookup.get(name_hash(token, salt))
+                if cache[token]:
+                    report.add(f"names-{cache[token]}", name, f"real company or product name '{token}'", number)
+
+
 def check_structure(root: Path, report: Report) -> list[dict]:
     builds: list[dict] = []
     try:
@@ -238,6 +270,7 @@ def run_checks(root: Path, allow: list[tuple[str, str]] | None = None) -> list[s
     check_links(root, files, report)
     check_prose(root, files, report)
     check_secrets(root, files, report)
+    check_names(root, files, report)
     builds = check_structure(root, report)
     check_headlines(root, builds, report)
     check_files(root, files, report)
