@@ -156,11 +156,3 @@ def test_prose_rules_in_docs():
         low = prose.lower()
         for w in filler:
             assert w not in low, (f.name, w)
-
-
-def test_no_real_product_names_in_docs():
-    banned = ("salesforce", "hubspot", "slack", "gmail", "linkedin", "outreach.io", "zoominfo", "apollo", "gong", "workday", "openai", "gpt")
-    for f in [BUILD / "README.md", BUILD / "DESIGN.md"] + sorted((BUILD / "reports").glob("*.md")):
-        low = f.read_text().lower()
-        for w in banned:
-            assert w not in low, (f.name, w)

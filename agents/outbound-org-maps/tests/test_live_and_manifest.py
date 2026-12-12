@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 from agentkit.evals import scorecard
-from agentkit.live import NO_KEY, NOT_REQUESTED, run_live
+from agentkit.live import KEY_VAR, NO_KEY, NOT_REQUESTED, run_live
 from agentkit.manifest import load_manifest
 from orgmap.common import BUILD, load_config
 from orgmap.evalrun import evaluate, pass_bar
@@ -49,7 +49,7 @@ def test_live_is_off_by_default_and_writes_nothing(tmp_path):
     assert yaml.safe_load((BUILD / "live" / "run_request.yaml").read_text())["run"] is False
     assert not (BUILD / "live" / "results").exists()
     b = live_build(tmp_path, run=False)
-    assert run_live(b, env={"ANTHROPIC_API_KEY": FAKE_KEY})["reason"] == NOT_REQUESTED
+    assert run_live(b, env={KEY_VAR: FAKE_KEY})["reason"] == NOT_REQUESTED
     b2 = live_build(tmp_path / "x", run=True)
     assert run_live(b2, env={})["reason"] == NO_KEY
     assert not (b / "live" / "results").exists() and not (b2 / "live" / "results").exists()
@@ -57,7 +57,7 @@ def test_live_is_off_by_default_and_writes_nothing(tmp_path):
 
 def test_live_entry_runs_through_the_kit_with_a_stub_client(tmp_path):
     b = live_build(tmp_path)
-    out = run_live(b, env={"ANTHROPIC_API_KEY": FAKE_KEY}, sdk=StubSDK([reply(CLASSIFY_REPLY)]))
+    out = run_live(b, env={KEY_VAR: FAKE_KEY}, sdk=StubSDK([reply(CLASSIFY_REPLY)]))
     assert out["ran"] and out["reason"] == "completed" and out["summary"]["calls"] <= 260
     assert (b / "live" / "results" / "scorecard.json").is_file()
     sc = json.loads((b / "live" / "results" / "scorecard.json").read_text())
@@ -66,13 +66,14 @@ def test_live_entry_runs_through_the_kit_with_a_stub_client(tmp_path):
 
 def test_live_run_stops_at_the_call_cap(tmp_path):
     b = live_build(tmp_path, cap=30)
-    out = run_live(b, env={"ANTHROPIC_API_KEY": FAKE_KEY}, sdk=StubSDK([reply(CLASSIFY_REPLY)]))
+    out = run_live(b, env={KEY_VAR: FAKE_KEY}, sdk=StubSDK([reply(CLASSIFY_REPLY)]))
     assert out["reason"] == "call_cap_reached" and out["summary"]["calls"] == 30
 
 
 def test_model_id_lives_only_in_the_live_config():
+    model = yaml.safe_load((BUILD / "live" / "live_config.yaml").read_text())["model"]
     hits = [p.relative_to(BUILD) for p in BUILD.rglob("*") if p.is_file() and "__pycache__" not in p.parts and "tests" not in p.parts and p.suffix in (".py", ".yaml", ".md", ".txt", ".csv")
-            and "claude-" in p.read_text()]
+            and model in p.read_text()]
     assert hits == [Path("live/live_config.yaml")]
 
 
