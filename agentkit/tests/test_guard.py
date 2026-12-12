@@ -194,4 +194,4 @@ def test_grounded_differences_that_are_and_are_not_forgiven():
     assert grounded("It’s fine", "it's fine.")               # apostrophe, source has the full stop
     assert grounded("it's fine", "It's fine.")                    # quote lacks the trailing full stop: grounded
     assert not grounded("It's fine.", "It's fine and more")      # quote adds a full stop the source lacks: not grounded
-    assert not grounded("a — b", "a - b")                     # dashes are not folded
+    assert not grounded("a \u2014 b", "a - b")                     # dashes are not folded
