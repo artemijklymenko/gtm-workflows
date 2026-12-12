@@ -137,7 +137,7 @@ Signal follow-up changes the plan least. Switching it off changed 0 of 60 entry 
 - No live model run has been recorded. Baseline scores are not model scores. The live run is wired and not run: see `live/live_config.yaml`.
 - The classifier baseline misses its own bar. The eval set was made harder after a first scoring and is a stress set, not a sample of real directories. EVALS.md says so.
 - Inferred lines are often wrong when several people tie. Every one is marked in the map.
-- Contacts are personal data. A real run needs a lawful basis, the suppression list and a retention rule.
+- Contacts are personal data. A real run needs a lawful basis, the suppression list and a retention rule. Suppression matches on contact id and on account plus name, so two real people with the same name and initial at one account are both removed.
 - Steps 2 and 3 are not drafted. They should use what step 1 learns.
 
 ## Decisions a team would need to make
@@ -153,4 +153,7 @@ Signal follow-up changes the plan least. Switching it off changed 0 of 60 entry 
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review found two ways a do-not-contact person could still reach a map. A suppression row with an unreadable reason was quarantined and the person kept, and a second directory row for a suppressed person survived. Both were found by editing the inputs in a scratch copy. Suppression now fails closed and follows the person.
+- The draft checks passed invented facts written in lowercase prose ("cut roster time by half at similar firms", "lost two planners"). Seven such drafts were fed in. The checks now cover number words, results, social proof, events and statements about the recipient. Openers were rewritten as questions to the reader.
+- The outputs in `out/` carried no sign that the back end behind them had missed its bar. Maps, notes, tasks, drafts and both CSVs now say so, and a test ties the label to the recorded score. The risk tier reasoning is written in `agent.yaml`, and a config cannot make the draft release automatic.
+- One eval label needed context the classifier is never given and was changed. A test that listed real product names and test text naming the model provider were removed.

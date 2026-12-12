@@ -13,3 +13,10 @@
 - 2026-12-11 Baseline fix: operations keyword is now a stem, so Chief Operating Officer is read as operations.
 - 2026-12-11 Draft prompt reworded to avoid listing first-person words; step wording fix for skipped roles.
 - 2026-12-11 README, headline result and doc tests added.
+- 2026-12-11 Review: suppression fails closed, ignores id case and spaces, and follows a person to a second directory row.
+- 2026-12-11 Review: a signal touch that picks an owner by inferred lines says so.
+- 2026-12-11 Review: outputs built on the baseline that missed its bar carry a label, tied to the recorded score.
+- 2026-12-11 Review: risk tier reasoning written in the manifest, config cannot make the draft release automatic.
+- 2026-12-11 Review: draft checks catch lowercase invented facts, openers rewritten as questions, grader shown to fail bad drafts.
+- 2026-12-11 Review: eval label t170 relabelled, stress-set caveat added, scores regenerated (role accuracy 0.822).
+- 2026-12-11 Review: list of real product names removed from a test, provider name removed from tests.

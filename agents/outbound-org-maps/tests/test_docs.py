@@ -73,8 +73,10 @@ def test_limits_has_at_most_six_bullets_and_required_points():
         assert needle in body
 
 
-def test_broke_section_is_the_single_line():
-    assert section(README, SECTIONS[-1]).strip() == "Filled in after the independent review."
+def test_broke_section_lists_what_the_review_found():
+    body = section(README, SECTIONS[-1]).strip()
+    bullets = [x for x in body.splitlines() if x.startswith("- ")]
+    assert 3 <= len(bullets) <= 6 and "separate review" in body and "Filled in after" not in body
 
 
 def test_pasted_example_lines_exist_in_files():
