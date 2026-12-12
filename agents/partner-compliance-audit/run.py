@@ -5,7 +5,6 @@ rules baseline, scores the judge step on the eval set, and rewrites out/, report
 The audit itself (partneraudit.pipeline) never reads answer/ or evals/. The scoring and validation steps do.
 """
 import json
-import re
 import shutil
 import sys
 from pathlib import Path

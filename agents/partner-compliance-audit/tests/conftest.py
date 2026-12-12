@@ -1,6 +1,5 @@
 """Puts the build folder and the repository root on sys.path and runs the whole build once for the tests that need it."""
 import csv
-import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -36,11 +35,12 @@ def committed_inputs():
 
 def make_auditor(tmp_path, snapshot_months=None, client=None, desk_rows=(), register=None, permissions=None, cfg_audit=None, approvals=None):
     """A small Auditor on the real rulebook and real list prices, for one-off scenarios."""
-    from agentkit.model import BaselineClient
     from partneraudit.config import customer_accounts, load_config, load_products, load_yaml
     from partneraudit.judge import STEP, baseline_judge, build_system
     from partneraudit.mechanical import Reference
     from partneraudit.monthly import Auditor, Desk
+
+    from agentkit.model import BaselineClient
 
     cfg = load_config()
     if cfg_audit:

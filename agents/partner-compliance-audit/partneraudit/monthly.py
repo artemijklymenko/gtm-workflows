@@ -8,13 +8,12 @@ text in the answer. Anything the build cannot settle becomes a question for the 
 Does not protect against: a rule that is never written down in the rulebook, or a reviewer who confirms without reading.
 """
 import csv
-import json
 import re
 from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from agentkit.approval import ApprovalError, ApprovalQueue
+from agentkit.approval import ApprovalQueue
 from agentkit.audit import AuditLog, verify
 from agentkit.clock import FixedClock
 from agentkit.guard import find_instruction_like, grounded, scan_output
@@ -22,10 +21,10 @@ from agentkit.model import RunStopped
 
 from . import findings as fd
 from .judge import judge_passage
-from .mechanical import PASSAGE_RULES as MECH_PASSAGE_RULES, check_state
+from .mechanical import PASSAGE_RULES as MECH_PASSAGE_RULES
+from .mechanical import check_state
 from .notices import render_notice
 from .snapshots import diff_page
-from .textutil import fingerprint
 
 JUDGED_RULES = ("C02", "C06")
 LEVEL = {"high": 0, "medium": 1, "low": 2}

@@ -1,11 +1,12 @@
 import pytest
-from agentkit.guard import grounded
-from agentkit.model import BaselineClient
-from agentkit.schema import validate
 from conftest import HERE
 from partneraudit import textbank as tb
 from partneraudit.config import load_yaml
 from partneraudit.judge import JUDGE_SCHEMA, STEP, baseline_judge, build_system, judge_passage
+
+from agentkit.guard import grounded
+from agentkit.model import BaselineClient
+from agentkit.schema import validate
 
 RB = load_yaml(HERE / "inputs" / "rulebook.yaml", "rulebook.yaml")
 CLIENT = BaselineClient({STEP: baseline_judge})

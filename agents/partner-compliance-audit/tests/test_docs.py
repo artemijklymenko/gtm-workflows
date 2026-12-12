@@ -4,7 +4,6 @@ import io
 import json
 import re
 import tokenize
-from pathlib import Path
 
 import yaml
 from conftest import HERE

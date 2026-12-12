@@ -15,7 +15,7 @@ PASSAGE_RULES = ("C01", "C02", "C04", "C06", "C08")
 
 
 def finding_id(partner, page, rule, anchor):
-    return "F-" + hashlib.sha1(f"{partner}|{page}|{rule}|{anchor}".encode("utf-8")).hexdigest()[:10]
+    return "F-" + hashlib.sha1(f"{partner}|{page}|{rule}|{anchor}".encode()).hexdigest()[:10]
 
 
 def allow_key(rule, anchor, fid, quote):

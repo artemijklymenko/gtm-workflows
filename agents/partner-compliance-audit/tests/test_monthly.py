@@ -1,13 +1,13 @@
 import json
 from datetime import date
 
-import pytest
-from agentkit.audit import verify
-from agentkit.model import BaselineClient, CallCapReached
 from conftest import make_auditor, page
 from partneraudit.judge import STEP, baseline_judge
 from partneraudit.snapshots import diff_page
 from partneraudit.textutil import fingerprint
+
+from agentkit.audit import verify
+from agentkit.model import BaselineClient, CallCapReached
 
 BODY = "# Home\n\nThe team works with mid-sized companies.\n\nLast updated: 2026-06-14"
 GUARANTEE = "The consultancy guarantees a 30% reduction in scheduling costs."

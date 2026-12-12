@@ -1,13 +1,13 @@
-import csv
 import json
 import shutil
 from pathlib import Path
 
 import pytest
-from agentkit.audit import verify
 from conftest import HERE, rows
 from partneraudit import pipeline
 from partneraudit.config import SetupError, load_config
+
+from agentkit.audit import verify
 
 CFG = load_config()
 MONTHS = CFG["months"]

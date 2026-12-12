@@ -4,9 +4,8 @@ never imports this module and never reads evals/.
 Does not protect against: cases that are too easy or too few. The cases were written to include paraphrases, other
 languages, hedged claims and text that tries to instruct the model, and they are still only 120.
 """
-from pathlib import Path
-
 from functools import lru_cache
+from pathlib import Path
 
 from agentkit.evals import load_cases, run_evals, scorecard
 

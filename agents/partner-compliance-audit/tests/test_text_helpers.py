@@ -1,8 +1,20 @@
 from datetime import date
 
 import pytest
-from partneraudit.textutil import (entity_key, find_amounts, find_dates, fingerprint, months_between, norm_for_diff, parse_date, parse_number, sentence_at,
-                                   sentences, split_passages, squash)
+from partneraudit.textutil import (
+    entity_key,
+    find_amounts,
+    find_dates,
+    fingerprint,
+    months_between,
+    norm_for_diff,
+    parse_date,
+    parse_number,
+    sentence_at,
+    sentences,
+    split_passages,
+    squash,
+)
 
 
 @pytest.mark.parametrize("text,expected", [("2026-03-02", date(2026, 3, 2)), ("02/03/2026", date(2026, 3, 2)), ("2 March 2026", date(2026, 3, 2)),

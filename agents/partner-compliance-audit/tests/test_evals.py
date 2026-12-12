@@ -2,14 +2,14 @@ import json
 import shutil
 import sys
 from collections import Counter
-from pathlib import Path
 
 import pytest
+from conftest import HERE, ROOT
+from partneraudit import evalrun
+
 from agentkit.evals import load_recorded_live, write_scorecard
 from agentkit.live import KEY_VAR, run_live
 from agentkit.manifest import load_manifest
-from conftest import HERE, ROOT
-from partneraudit import evalrun
 
 sys.path.insert(0, str(ROOT / "agentkit" / "tests"))
 from stubs import FAKE_KEY, StubSDK, reply  # noqa: E402

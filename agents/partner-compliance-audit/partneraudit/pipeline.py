@@ -5,7 +5,6 @@ notice) goes through the approval queue and is logged in a hash-chained audit lo
 
 Does not protect against: a person who approves without reading. The queue records who approved what and the exact text.
 """
-import csv
 import json
 import shutil
 from datetime import date
@@ -19,7 +18,7 @@ from agentkit.model import BaselineClient
 from .config import SetupError, customer_accounts, load_products, load_yaml, read_csv, write_csv
 from .judge import STEP, baseline_judge, build_system
 from .mechanical import Reference
-from .monthly import Auditor, Desk, FINDING_FIELDS, QUESTION_FIELDS
+from .monthly import FINDING_FIELDS, Auditor, Desk
 from .onboarding import check_application, load_application, render_result
 from .snapshots import MonthMissing, load_month
 

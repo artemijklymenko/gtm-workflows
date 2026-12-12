@@ -5,7 +5,6 @@ Does not protect against: a planted set that is too easy. Both the planted probl
 written by the same person, so agreement on planted data says less than the eval set does.
 """
 import csv
-import re
 from collections import Counter, defaultdict
 from pathlib import Path
 

@@ -8,7 +8,6 @@ Does not protect against: a price written as words, a name misspelled so badly t
 a language other than the four the patterns cover.
 """
 import re
-from datetime import date
 
 from .textutil import find_amounts, sentence_at, sentences, squash
 
