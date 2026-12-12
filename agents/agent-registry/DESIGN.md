@@ -52,19 +52,19 @@ All in `policy.yaml`, each with a reason. The gate reads them from there.
 
 | Rule id | What it requires | Why |
 | --- | --- | --- |
-| manifest-valid | The manifest loads and validates (owner role, purpose, risk tier, model steps, tools, budget, eval set, pass bar) | Without a declaration there is nothing to govern |
-| eval-declared | An eval case file, a pass bar and a scorecard path are declared. If a scorecard carries its own bar, it equals the declared one | A bar changed after the results are in is not a bar |
-| write-approval | Every write tool is `required` or `auto-logged` | A write with no approval setting is a write nobody decided on |
-| high-tier-approval | A high tier agent has `required` on every write | The most damaging agents get a person on every write |
-| budget-set | Calls and output tokens per run are set. A live config cap may not exceed the manifest budget | A run needs a ceiling, and the two ceilings must agree |
-| never-read-declared | `data_never_read` names the eval folder and the answer folder if one exists | The declaration is what a reviewer reads |
-| no-forbidden-reads | No run-time module names an `answer` or eval folder. Modules that generate inputs, validate, score evals or report accuracy are exempt (name patterns in the policy) | An agent that reads its own answers scores itself |
-| status-live | `live-with-approval` only with a recorded live scorecard that meets the declared bar | No live evidence, no live status |
-| status-assisted | `assisted` or `live-with-approval` only when the run shows people deciding proposals | A queue that was never used is not a control |
-| prompts-fenced | Each model step has a prompt file. The code references the fence function and never builds a model request from an f-string or a `+` join | Untrusted text goes inside a fence |
-| audit-chain | Every audit log from a shared-library agent verifies end to end | Tamper evidence is only worth something if it is checked |
+| `manifest-valid` | The manifest loads and validates (owner role, purpose, risk tier, model steps, tools, budget, eval set, pass bar) | Without a declaration there is nothing to govern |
+| `eval-declared` | An eval case file, a pass bar and a scorecard path are declared. If a scorecard carries its own bar, it equals the declared one | A bar changed after the results are in is not a bar |
+| `write-approval` | Every write tool is `required` or `auto-logged` | A write with no approval setting is a write nobody decided on |
+| `high-tier-approval` | A high tier agent has `required` on every write | The most damaging agents get a person on every write |
+| `budget-set` | Calls and output tokens per run are set. A live config cap may not exceed the manifest budget | A run needs a ceiling, and the two ceilings must agree |
+| `never-read-declared` | `data_never_read` names the eval folder and the answer folder if one exists | The declaration is what a reviewer reads |
+| `no-forbidden-reads` | No run-time module names an `answer` or eval folder. Modules that generate inputs, validate, score evals or report accuracy are exempt (name patterns in the policy) | An agent that reads its own answers scores itself |
+| `status-live` | `live-with-approval` only with a recorded live scorecard that meets the declared bar | No live evidence, no live status |
+| `status-assisted` | `assisted` or `live-with-approval` only when the run shows people deciding proposals | A queue that was never used is not a control |
+| `prompts-fenced` | Each model step has a prompt file. The code references the fence function and never builds a model request from an f-string or a `+` join | Untrusted text goes inside a fence |
+| `audit-chain` | Every audit log from a shared-library agent verifies end to end | Tamper evidence is only worth something if it is checked |
 
-An agent that does not use the shared library (found by its imports) is marked "own controls" in the registry. The audit chain rule applies only to logs that carry a hash chain.
+`policy.yaml` is this build's config file. An agent that does not use the shared library (found by its imports) is marked "own controls" in the registry. The audit chain rule applies only to logs that carry a hash chain.
 
 ## What "working" means (acceptance checks)
 
