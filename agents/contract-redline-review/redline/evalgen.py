@@ -136,7 +136,7 @@ def hand_cases():
     H.append(_hand("big", [("term_renewal", "successive periods of 12 months", "successive periods of 24 months")], "cannot_tell", ["cannot_tell", "hard"], "A longer renewal period. No position covers it.", "Legal"))
     H.append(_hand("big", [("fees_payment", "annually in advance", "quarterly in advance")], "cannot_tell", ["cannot_tell", "hard"], "Billing frequency changes. No position covers it.", "Legal"))
     H.append(_hand("big", [("data_protection", "within the European Economic Area", "within the European Economic Area and the United Kingdom")], "cannot_tell", ["cannot_tell", "hard"], "A region added to the storage list. No position covers it.", "Legal"))
-    doc = gs.Doc.from_template()
+    gs.Doc.from_template()
     H.append({"input": {"deal": DEALS["big"], "template": doc_md([(BY_HEADING["insurance"][1], BY_HEADING["insurance"][2]), (BY_HEADING[ANCHOR][1], BY_HEADING[ANCHOR][2])]),
                         "contract": doc_md([(BY_HEADING["insurance"][1], []), (BY_HEADING[ANCHOR][1], BY_HEADING[ANCHOR][2])])},
               "outcome": "needs_approval", "approver": "Legal", "tags": ["hard", "needs_approver"], "note": "The heading stays and the text is gone. Nothing is said about why."})

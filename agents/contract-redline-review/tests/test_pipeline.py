@@ -45,7 +45,7 @@ def test_escalations_list_every_change_that_needs_someone_other_than_the_deal_ow
 def test_every_wording_on_a_page_is_playbook_or_template_text(built):
     from redline.approvals import allowed_wordings
     from redline.context import load_deal_table
-    deals = load_deal_table(ROOT)
+    load_deal_table(ROOT)
     pb = built["result"]["playbook"]
     shown = 0
     for rv in built["result"]["reviews"]:
