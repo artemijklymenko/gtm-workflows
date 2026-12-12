@@ -87,21 +87,30 @@ Three reasons make up 36.2% of the 127 exceptions. People answer on the delays i
 | queue_age_hours | 2026-11-13T17:00:00 | 2026-11-14T14:00:00 | 27.00 against a limit of 26 |
 | exceptions_waiting | 2026-11-19T19:00:00 | still open | 10.00 against a limit of 10 |
 
-## Which rule earns its place least
+## The step to cut, as a judgement
 
-Complexity here is the number of lines in `fulfil/*.py` and `config.yaml` that mention the rule or fix, or its helpers. Firing is how many exception rows or applied fixes it produced. Lowest firing per line first, and on a tie the one that fired least. A rule marked as a guard is not offered as the cut, because it stops a value that the batch builder cannot read.
+This is a judgement, not a score. Counting how often a rule fires says little about what it protects, so the table gives the facts a reader needs to disagree. Only rules that do not block the order are candidates, because a blocking rule stops a bad order from reaching the vendor.
 
-| Rule or fix | Fired | Lines that mention it | Fired per line |
+| Reason code | Rows raised | Blocks the order | Closed by acknowledgement alone |
 |---|---|---|---|
-| QTY_OUT_OF_RANGE (guard) | 3 | 9 | 0.33 |
-| PAYMENT_AMOUNT_MISMATCH | 3 | 6 | 0.50 |
-| OUT_OF_STOCK | 9 | 18 | 0.50 |
-| STAFF_NO_FORMAT | 3 | 5 | 0.60 |
-| ACCOUNT_NOT_FOUND | 4 | 6 | 0.67 |
-| DUPLICATE_STAFF_NO | 3 | 3 | 1.00 |
-| CUSTOMS_MISSING | 6 | 5 | 1.20 |
-| DOUBLE_PAYMENT | 6 | 4 | 1.50 |
-| title_case_name | 28 | 9 | 3.11 |
-| upper_postcode | 15 | 3 | 5.00 |
-| normalise_country | 25 | 5 | 5.00 |
-| trim_whitespace | 52 | 7 | 7.43 |
+| DOUBLE_PAYMENT | 6 | no | 6 |
+| EDIT_AFTER_SUBMISSION | 6 | no | 6 |
+| ACCOUNT_NOT_FOUND | 4 | no | 4 |
+| CANCEL_TOO_LATE | 2 | no | 2 |
+| TRACKING_CONFLICT | 1 | no | 1 |
+| PAYMENT_NOT_CAPTURED | 17 | no | 0 |
+| ADDR_POSTCODE_FORMAT | 3 | yes | 0 |
+| ADDR_POSTCODE_MISSING | 15 | yes | 0 |
+| COUNTRY_NOT_SHIPPED | 6 | yes | 0 |
+| CUSTOMS_MISSING | 6 | yes | 0 |
+| DUPLICATE_STAFF_NO | 3 | yes | 0 |
+| NAME_TOO_LONG | 14 | yes | 0 |
+| OUT_OF_STOCK | 9 | yes | 0 |
+| PAYMENT_AMOUNT_MISMATCH | 3 | yes | 0 |
+| PERSONALISATION_COUNT | 12 | yes | 0 |
+| PHOTO_REF_MISSING | 10 | yes | 0 |
+| QTY_OUT_OF_RANGE | 3 | yes | 0 |
+| STAFF_NO_FORMAT | 3 | yes | 0 |
+| VENDOR_REJECTED_LINE | 4 | yes | 0 |
+
+Judgement: cut ACCOUNT_NOT_FOUND. It never holds an order, and every row it raised was closed by someone acknowledging it, with nothing changed on the order. The other rules closed by acknowledgement alone each point to money or a vendor follow-up (a refund, a reprint, a return, a tracking number) that someone must act on.

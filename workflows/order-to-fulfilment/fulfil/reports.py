@@ -6,47 +6,18 @@ from pathlib import Path
 from .analysis import distribution, exception_waits, order_facts, pct
 from .config import BUILD
 
-IDENT = {  # unit -> identifiers whose lines count as its complexity
-    "trim_whitespace": ["trim_whitespace", "_walk_strings"],
-    "normalise_country": ["normalise_country", "country_aliases"],
-    "title_case_name": ["title_case_name", "name_case_is_safe", "name_particles"],
-    "upper_postcode": ["upper_postcode"],
-    "PAYMENT_AMOUNT_MISMATCH": ["PAYMENT_AMOUNT_MISMATCH", "add_payment", "amount_tolerance"],
-    "DUPLICATE_STAFF_NO": ["DUPLICATE_STAFF_NO"],
-    "STAFF_NO_FORMAT": ["STAFF_NO_FORMAT", "staff_no_pattern"],
-    "QTY_OUT_OF_RANGE": ["QTY_OUT_OF_RANGE", "qty_min", "qty_max"],
-    "ACCOUNT_NOT_FOUND": ["ACCOUNT_NOT_FOUND", "known_accounts"],
-    "OUT_OF_STOCK": ["OUT_OF_STOCK", "stock_override", "_stock_available", "reservations"],
-    "CUSTOMS_MISSING": ["CUSTOMS_MISSING", "customs_fields"],
-    "DOUBLE_PAYMENT": ["DOUBLE_PAYMENT"],
-}
-
-
-def _source_lines(names):
-    n = 0
-    for p in sorted((BUILD / "fulfil").glob("*.py")) + [BUILD / "config.yaml"]:
-        if p.name in ("gen_inputs.py", "reports.py", "validation.py", "runbook.py"):
-            continue
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if any(x in line for x in names):
-                n += 1
-    return n
-
-
-GUARDS = {"QTY_OUT_OF_RANGE": "stops a value the batch builder cannot read"}
+# A judgement, not a measurement. The table below gives the facts it rests on.
+CUT_JUDGED = "ACCOUNT_NOT_FOUND"
+CUT_REASON = ("It never holds an order, and every row it raised was closed by someone acknowledging it, with nothing changed on the order. "
+              "The other rules closed by acknowledgement alone each point to money or a vendor follow-up (a refund, a reprint, a return, a tracking number) that someone must act on.")
 
 
 def cut_table(store):
-    fires = Counter()
-    for r in store.q("SELECT code, COUNT(*) n FROM exceptions GROUP BY code"):
-        fires[r["code"]] = r["n"]
-    for r in store.q("SELECT rule, COUNT(*) n FROM fixes WHERE applied=1 GROUP BY rule"):
-        fires[r["rule"]] = r["n"]
+    """Per exception rule: rows raised, whether it blocks the order, rows closed by acknowledgement alone."""
     rows = []
-    for unit, names in IDENT.items():
-        lines = _source_lines(names)
-        rows.append((unit, fires.get(unit, 0), lines, fires.get(unit, 0) / lines if lines else 0.0))
-    rows.sort(key=lambda r: (round(r[3], 6), r[1], r[0]))
+    for r in store.q("SELECT code, MAX(blocking) blocking, COUNT(*) n, SUM(CASE WHEN resolution LIKE 'acknowledged by%' THEN 1 ELSE 0 END) ack FROM exceptions GROUP BY code ORDER BY code"):
+        rows.append((r["code"], r["n"], "yes" if r["blocking"] else "no", r["ack"]))
+    rows.sort(key=lambda r: (r[2] == "yes", -r[3], r[0]))
     return rows
 
 
@@ -85,8 +56,7 @@ def build(cfg, store, vendor, facts, res, ignore_mode, as_of):
         "max_jobs_per_key": max(per.values()) if per else 0, "max_jobs_per_key_ignoring_mode": ignore_mode["max_jobs_per_key"], "control_max_jobs_per_key": ignore_mode["control"]["max_jobs_per_key"], "control_keys_doubled": ignore_mode["control"]["keys_with_more_than_one_job"], "control_jobs": ignore_mode["control"]["jobs"], "orders_shipped": states["shipped"],
         "recon_findings": sum(rc.values()), "alerts": store.one("SELECT COUNT(*) n FROM alerts")["n"],
         "refused_transitions": store.one("SELECT COUNT(*) n FROM refused")["n"], "autofix_applied": store.one("SELECT COUNT(*) n FROM fixes WHERE applied=1")["n"], "autofix_skipped": store.one("SELECT COUNT(*) n FROM fixes WHERE applied=0")["n"],
-        "cut_unit": next(c for c in cut if c[0] not in GUARDS)[0], "cut_fires": next(c for c in cut if c[0] not in GUARDS)[1], "cut_lines": next(c for c in cut if c[0] not in GUARDS)[2],
-        "cut_lowest_measured": cut[0][0], "cut_lowest_fires": cut[0][1], "cut_lowest_lines": cut[0][2],
+        "cut_unit": CUT_JUDGED, "cut_fires": next(c for c in cut if c[0] == CUT_JUDGED)[1], "cut_acknowledged": next(c for c in cut if c[0] == CUT_JUDGED)[3],
     }
     L = ["# Flow report", "",
          f"Run on the synthetic data, as of {cfg['as_of']}. All times are on the simulated clock (15-minute ticks, a 14:00 daily cut-off, vendor delays drawn from the ranges in `config.yaml`). They describe the simulation, not a real process.", "",
@@ -120,10 +90,10 @@ def build(cfg, store, vendor, facts, res, ignore_mode, as_of):
     L += ["", "## Monitor alerts", "", "| Signal | Started | Cleared | Detail |", "|---|---|---|---|"]
     for a in store.q("SELECT * FROM alerts ORDER BY id"):
         L.append(f"| {a['signal']} | {a['started_at']} | {a['cleared_at'] or 'still open'} | {a['detail']} |")
-    L += ["", "## Which rule earns its place least", "",
-          "Complexity here is the number of lines in `fulfil/*.py` and `config.yaml` that mention the rule or fix, or its helpers. Firing is how many exception rows or applied fixes it produced. Lowest firing per line first, and on a tie the one that fired least. A rule marked as a guard is not offered as the cut, because it stops a value that the batch builder cannot read.", "",
-          "| Rule or fix | Fired | Lines that mention it | Fired per line |", "|---|---|---|---|"]
-    for u, f_, l_, r_ in cut:
-        L.append(f"| {u}{' (guard)' if u in GUARDS else ''} | {f_} | {l_} | {r_:.2f} |")
-    L.append("")
+    L += ["", "## The step to cut, as a judgement", "",
+          "This is a judgement, not a score. Counting how often a rule fires says little about what it protects, so the table gives the facts a reader needs to disagree. Only rules that do not block the order are candidates, because a blocking rule stops a bad order from reaching the vendor.", "",
+          "| Reason code | Rows raised | Blocks the order | Closed by acknowledgement alone |", "|---|---|---|---|"]
+    for u, f_, b_, a_ in cut:
+        L.append(f"| {u} | {f_} | {b_} | {a_} |")
+    L += ["", f"Judgement: cut {CUT_JUDGED}. {CUT_REASON}", ""]
     return "\n".join(L), s

@@ -97,17 +97,17 @@ def test_the_example_lines_are_lines_of_the_files_in_out():
 
 
 def test_step_to_cut_numbers_match_the_run():
+    import csv
     import json
     s = json.loads((BUILD / "reports" / "summary.json").read_text())
     text = section("The step to cut")
-    assert s["cut_unit"] == "PAYMENT_AMOUNT_MISMATCH" and f"fired {s['cut_fires']} times" in text and f"{s['cut_lines']} lines" in text
-    assert s["cut_lowest_measured"] == "QTY_OUT_OF_RANGE" and "quantity check" in text
-    rows = [l for l in (BUILD / "out" / "exceptions.csv").read_text().splitlines() if ",PAYMENT_AMOUNT_MISMATCH," in l]
-    assert len(rows) == s["cut_fires"] == 3
-    assert all("EUR 30.00" in text and re.search(r"paid (\d+\.\d\d), total (\d+\.\d\d)", l) for l in rows)
-    for l in rows:
-        a, b = re.search(r"paid (\d+\.\d\d), total (\d+\.\d\d)", l).groups()
-        assert round(float(b) - float(a), 2) == 30.0
+    assert s["cut_unit"] == "ACCOUNT_NOT_FOUND" and "judgement" in text
+    rows = [r for r in csv.DictReader(open(BUILD / "out" / "exceptions.csv", encoding="utf-8")) if r["reason_code"] == s["cut_unit"]]
+    assert len(rows) == s["cut_fires"] and f"raised {s['cut_fires']} rows" in text
+    assert all(r["how_it_ended"].startswith("acknowledged by") and r["blocks_order"] == "no" for r in rows)
+    assert s["cut_acknowledged"] == len(rows) and f"all {s['cut_acknowledged']} rows" in text
+    assert yaml.safe_load((BUILD / "config.yaml").read_text())["validation"]["rules"][s["cut_unit"]]["blocking"] is False
+    assert "per line" not in (BUILD / "reports" / "FLOW.md").read_text()
 
 
 def test_build_yaml_follows_the_schema_and_the_headline_is_in_a_run_file():

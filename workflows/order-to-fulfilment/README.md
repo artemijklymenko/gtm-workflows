@@ -101,7 +101,7 @@ The full list, with the test for each row, is in `reports/RUNBOOK.md`.
 
 ## The step to cut
 
-The payment amount check. It fired 3 times in 600 orders, and each time the buyer had paid EUR 30.00 less than the total. It needs a payment top-up path for finance and 6 lines of rule and config. The measured lowest per line is the quantity check, which is kept because it stops a value the batch builder cannot read. Without the amount check, three orders short by EUR 30.00 would ship and finance would chase the gap afterwards.
+The unknown-account check (`ACCOUNT_NOT_FOUND`). This is a judgement, not a score. It raised 4 rows in 600 orders, it never holds an order, and all 4 rows were closed by someone acknowledging them with nothing changed on the order. The other rules that end in an acknowledgement each point to money or a vendor follow-up (a refund, a reprint, a return, a tracking number). Cutting this one removes a queue row and a rule, and the orders ship the same. `reports/FLOW.md` lists every rule with the facts behind the call, so a reader can pick a different one. Firing counts alone were not used, because a rule that fires rarely, such as the payment amount check, can guard the most money.
 
 ## Limits
 
