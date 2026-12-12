@@ -10,7 +10,6 @@ Safety lives here as code, not only in the prompts:
 """
 import json
 import re
-from pathlib import Path
 
 from agentkit.guard import FENCE_NOTE, clean_text, fence, find_instruction_like, grounded, scan_output
 from agentkit.model import ModelResult, RunStopped

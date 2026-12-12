@@ -3,12 +3,10 @@
 Labels were not taken from the baseline or from the tools. This test fails if a label and the reference disagree.
 """
 import pytest
+from dealassist.grading import ref  # noqa: E402  (the module evals/reference.py)
 
 from agentkit.evals import load_cases
-
 from helpers import BUILD
-
-from dealassist.grading import ref  # noqa: E402  (the module evals/reference.py)
 
 CASES = {c["id"]: c for c in load_cases(BUILD / "evals" / "cases.yaml")}
 

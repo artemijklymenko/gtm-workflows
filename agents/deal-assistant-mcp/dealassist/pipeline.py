@@ -11,7 +11,7 @@ from .config import data_dir
 from .data import load_dataset
 from .demo import run_demo
 from .notes_gen import generate, write_notes
-from .permissions import ROLES, TOOLS, WRITE_TOOLS, allowed
+from .permissions import ROLES, WRITE_TOOLS, allowed
 from .server import build_server
 from .service import DealService
 from .toolbox import ProtocolToolbox, run_sync

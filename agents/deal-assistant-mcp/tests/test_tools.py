@@ -1,10 +1,8 @@
 """Each read tool on the real data: shape, filters, caps, rules printed, bad arguments."""
 import csv
 import json
-from datetime import date
 
 import pytest
-
 from dealassist.config import data_dir
 from dealassist.service import quarter_bounds
 

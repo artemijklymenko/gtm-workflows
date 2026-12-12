@@ -1,14 +1,11 @@
 """The assistant's own controls, tested with stub model steps: plan check, answer check, hand-off to a person, budget."""
-import json
 
 import pytest
+from dealassist.assistant import Assistant, Budget, BudgetReached, check_plan, numbers_in, resolve_value, ungrounded_numbers
+from dealassist.baseline import compose_handler, plan_handler
+from dealassist.session import ask, baseline_client, reference_lists
 
 from agentkit.model import BaselineClient, RunStopped
-
-from dealassist.assistant import (Assistant, Budget, BudgetReached, check_plan, numbers_in, resolve_value, ungrounded_numbers)
-from dealassist.baseline import compose_handler, plan_handler
-from dealassist.session import ask, baseline_client, make_assistant, reference_lists
-
 from helpers import CFG, DS
 
 
@@ -184,6 +181,7 @@ def test_the_output_token_cap_stops_too():
 
 def test_a_suite_run_stops_cleanly_and_lists_what_was_not_run():
     from dealassist.evalrun import run_suite
+
     from helpers import BUILD
     out = run_suite(baseline_client(), CFG, DS, BUILD / "evals" / "cases.yaml", {"overall": 0.9}, Budget(6, 100000))
     assert out["stop_reason"].startswith("model call cap") and len(out["not_run"]) > 100

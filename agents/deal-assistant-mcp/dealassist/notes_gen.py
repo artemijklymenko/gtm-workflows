@@ -6,7 +6,7 @@ The key written beside the notes says which is which. Nothing in the pipeline re
 """
 import csv
 import random
-from datetime import date, timedelta
+from datetime import timedelta
 
 PLAIN = [
     "Champion confirmed the pilot results. Waiting on budget sign-off from finance.",

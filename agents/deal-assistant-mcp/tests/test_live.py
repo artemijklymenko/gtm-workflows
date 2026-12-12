@@ -4,13 +4,11 @@ import tempfile
 from pathlib import Path
 
 import yaml
-
-from agentkit.live import KEY_VAR, NO_KEY, NOT_REQUESTED, run_live
-from agentkit.model import LIVE_KEYS
-
 from dealassist.live_entry import live_entry
 from dealassist.session import baseline_client
 
+from agentkit.live import KEY_VAR, NO_KEY, NOT_REQUESTED, run_live
+from agentkit.model import LIVE_KEYS
 from helpers import BUILD
 
 TEXT_SUFFIXES = {".py", ".md", ".yaml", ".yml", ".txt", ".json", ".csv", ".jsonl"}

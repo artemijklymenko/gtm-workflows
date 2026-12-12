@@ -3,14 +3,12 @@ from collections import Counter
 
 import pytest
 import yaml
-
-from agentkit.evals import load_cases
-from agentkit.manifest import load_manifest
-
 from dealassist import evaluate
 from dealassist.evalrun import expand
 from dealassist.grading import custom_graders
 
+from agentkit.evals import load_cases
+from agentkit.manifest import load_manifest
 from helpers import BUILD
 
 CASES = load_cases(BUILD / "evals" / "cases.yaml")

@@ -5,7 +5,7 @@ disagree, one of them is wrong, and the label tests say which cases are affected
 """
 import csv
 from datetime import date, timedelta
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 DATA = None
@@ -18,7 +18,7 @@ SNAP = "2026-11-23"
 WEIGHTS = {"Commit": 0.8, "Best Case": 0.3, "Pipeline": 0.05}
 
 
-@lru_cache(maxsize=None)
+@cache
 def table(name):
     with open(DATA / f"{name}.csv", newline="") as f:
         return tuple(csv.DictReader(f))
@@ -103,7 +103,7 @@ def quarter(caller, q, owner=None):
             "quota": round(quota), "attainment_pct": round(100 * won / quota, 1), "gap": max(round(quota) - won, 0)}
 
 
-@lru_cache(maxsize=None)
+@cache
 def snapshots():
     out = {}
     for r in table("deal_snapshots_weekly"):
@@ -130,7 +130,7 @@ def days_in_stage(deal_id):
     return (AS_OF - date.fromisoformat(last["changed_at"][:10])).days
 
 
-@lru_cache(maxsize=None)
+@cache
 def _days_table():
     last = {}
     for r in table("deal_stage_history"):
@@ -171,7 +171,7 @@ def visible_customers(caller):
     return {c["customer_id"] for c in table("customers") if c["account_id"] in acc}
 
 
-@lru_cache(maxsize=None)
+@cache
 def _health():
     latest = {}
     for r in table("customer_health_inputs_monthly"):

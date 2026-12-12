@@ -3,11 +3,9 @@ import hashlib
 import json
 
 import pytest
-
-from agentkit.approval import ApprovalError
-
 from dealassist.config import data_dir
 
+from agentkit.approval import ApprovalError
 from helpers import CFG, DS, deals_of, refusal, service
 
 DEAL = next(d for d in deals_of({"R04"}, "open") if d["close_date"] > "2027-01-15")["deal_id"]

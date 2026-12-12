@@ -5,7 +5,6 @@ from pathlib import Path
 
 from dealassist.config import data_dir, load_config, notes_path
 from dealassist.data import load_dataset
-from dealassist.server import build_server
 from dealassist.service import DealService, Refusal
 
 CFG = load_config()

@@ -7,7 +7,6 @@ import json
 import re
 
 import anyio
-
 from mcp import Client
 
 REFUSED_RE = re.compile(r"REFUSED \[(\w+)\] (.*)", re.S)

@@ -4,12 +4,10 @@ import json
 import struct
 
 import pytest
-
-from agentkit.audit import verify
-
 from dealassist import evaluate
 from dealassist.permissions import CELL_TEXT, MATRIX, ROLES, TOOLS, WRITE_TOOLS
 
+from agentkit.audit import verify
 from helpers import BUILD, CFG, DS
 
 OUT, REPORTS = BUILD / "out", BUILD / "reports"

@@ -13,7 +13,7 @@ from agentkit.clock import FixedClock
 from agentkit.guard import FENCE_NOTE, clean_text
 
 from .overlay import EDITABLE, Overlay
-from .permissions import MATRIX, TOOLS, WRITE_TOOLS, AccessDenied, Caller, ScopedData, check_role
+from .permissions import TOOLS, WRITE_TOOLS, AccessDenied, Caller, ScopedData, check_role
 from .textsafe import TextGuard
 
 STAGES = ("Discovery", "Qualified", "Solution Fit", "Proposal", "Negotiation", "Closed Won", "Closed Lost")

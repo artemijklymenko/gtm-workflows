@@ -3,7 +3,6 @@ import csv
 import re
 
 import pytest
-
 from dealassist.config import data_dir
 from dealassist.permissions import MATRIX, ROLES, TOOLS, Caller, allowed
 

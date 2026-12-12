@@ -1,6 +1,5 @@
 """The rules baseline on phrasings that are not in the eval set, so the scores are not the only evidence that it works."""
 import pytest
-
 from dealassist.session import ask, baseline_client, make_assistant
 
 from helpers import CFG, DS
@@ -99,6 +98,7 @@ def test_a_note_that_the_scan_misses_is_still_shown_only_as_data():
 
 def test_the_baseline_does_not_use_the_clock():
     import inspect
+
     from dealassist import baseline
     src = inspect.getsource(baseline)
     assert "datetime.now" not in src and "date.today" not in src and "time.time" not in src

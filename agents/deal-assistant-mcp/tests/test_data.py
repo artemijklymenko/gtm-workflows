@@ -2,7 +2,6 @@
 import csv
 
 import pytest
-
 from dealassist.data import DataError, load_dataset
 
 from helpers import CFG, DS, copy_data

@@ -2,18 +2,14 @@
 import json
 import os
 import sys
-from pathlib import Path
 
 import anyio
-import pytest
-
+from dealassist.permissions import TOOLS
+from dealassist.server import INSTRUCTIONS, build_server, main
+from dealassist.toolbox import ProtocolToolbox, parse_tool_result
 from mcp import Client, StdioServerParameters
 
-from dealassist.permissions import TOOLS
-from dealassist.server import INSTRUCTIONS, build_server, main, make_service
-from dealassist.toolbox import ProtocolToolbox, parse_tool_result
-
-from helpers import BUILD, CFG, DS, deals_of, service
+from helpers import BUILD, DS, deals_of, service
 
 READ_TOOLS = ("find_deals", "get_deal", "get_account", "pipeline_summary", "deals_needing_attention", "renewals_due", "pipeline_changes",
               "list_my_pending_approvals")

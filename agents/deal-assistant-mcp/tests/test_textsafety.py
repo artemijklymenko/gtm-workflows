@@ -2,13 +2,11 @@
 import csv
 import json
 
-from agentkit.guard import find_instruction_like
-
-from dealassist.config import data_dir
 from dealassist.data import load_dataset
 from dealassist.textsafe import TextGuard, unfence
 
-from helpers import CFG, DS, copy_data, deals_of, service
+from agentkit.guard import find_instruction_like
+from helpers import CFG, DS, copy_data, service
 
 NOTES = {n["note_id"]: n for n in csv.DictReader(open(__import__("pathlib").Path(__file__).resolve().parents[1] / "inputs" / "record_notes.csv"))}
 KEY = json.load(open(__import__("pathlib").Path(__file__).resolve().parents[1] / "answer" / "planted_notes.json"))
