@@ -149,3 +149,17 @@ def test_simulated_timings_are_worded_as_properties_of_the_simulation():
     results = section("Results on the test data")
     assert "In the simulation" in results and "not a measurement" in results
     assert "in the simulation" in yaml.safe_load((BUILD / "build.yaml").read_text(encoding="utf-8"))["headline_result"]
+
+
+def test_the_readme_states_the_fail_safe_its_price_the_tripwire_the_wrapper_and_the_tier():
+    low = README.lower()
+    assert "tripwire, not the protection" in low
+    assert "thin subclasses of the kit's audit log and approval queue" in low
+    assert "dismiss guard rescued" in low and "also reached an sdr or ae" in low and "not a guarantee" in low
+    assert "risk tier" in low and "medium" in low
+    val = (BUILD / "VALIDATION.md").read_text(encoding="utf-8")
+    assert "## Why no buyer is lost, and what it costs" in val
+    m = re.search(r"read (\d+) of 212 buying leads as something else and each still reached a person.*?rescued (\d+)\. The price is that (\d+) of (\d+) non-buying leads \(([\d.]+%)\)", README)
+    assert m
+    for n in m.groups():
+        assert n in val

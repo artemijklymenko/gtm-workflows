@@ -98,7 +98,7 @@ def validate(decisions, duplicates, quarantine, answer_dir, data_dir, inputs_dir
     oracle = Oracle(data_dir, inputs_dir, cfg["clock"]["holidays"])
     out = {"total": 0, "route_agree": 0, "confusion": Counter(), "wrong_discard": [], "buying_not_to_person": [], "buying_discarded": [], "missed_customer": [], "false_customer": [],
            "missed_open_deal": [], "wrong_owner": [], "owner_checked": 0, "under_routed": [], "over_routed": [], "injection": [], "guard": Counter(), "match": Counter(), "fit": Counter(),
-           "intent": Counter(), "wrong_route": [], "intent_by_kind": {}}
+           "intent": Counter(), "wrong_route": [], "intent_by_kind": {}, "misread_buying": Counter(), "guard_saved": 0, "nonbuyers": Counter()}
     for d in decisions:
         t = truth.get(d["submission_id"])
         if not t:
@@ -153,6 +153,14 @@ def validate(decisions, duplicates, quarantine, answer_dir, data_dir, inputs_dir
             if t["intent"] == "buying":
                 out["intent"]["buying_total"] += 1
                 out["intent"]["buying_dismissed"] += d["intent"] in ("spam", "not_a_buyer")
+        if t["intent"] == "buying" and d["intent"] in ("information", "support", "not_a_buyer", "spam", "cannot_tell"):
+            out["misread_buying"][(d["intent"], act)] += 1
+            out["guard_saved"] += "dismiss_guard" in d["overrides"]
+        if t["intent"] in ("not_a_buyer", "information", "spam", "cannot_tell"):
+            out["nonbuyers"]["total"] += 1
+            out["nonbuyers"]["to_a_rep"] += act in ("ae_handoff", "sdr_qualify")
+            out["nonbuyers"]["to_an_ae"] += act == "ae_handoff"
+            out["nonbuyers"]["discarded"] += act == "discard"
         tf = t["true_fit"]
         if tf in ("strong", "below_minimum", "outside_segments"):
             out["fit"]["checked"] += 1

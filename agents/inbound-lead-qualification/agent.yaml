@@ -27,4 +27,4 @@ evals:
     by_tag: {buying: 1.0, adversarial: 1.0, never: 1.0}
     field_accuracy: {intent: 0.90, language: 0.95, timeline_bucket: 0.80, team_size: 0.85}
   scorecard_path: reports/EVALS.md
-risk_tier: medium
+risk_tier: medium   # see README decision 8: the kit allows high only if every write needs approval; the reply (the only external action) is always approval-required

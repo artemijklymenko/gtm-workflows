@@ -38,6 +38,13 @@ Route agreement: 369 of 427 leads (86.4%).
 ## Reading, matching and fit
 
 Intent read correctly: 362 of 414 (87.4%). Buying leads read as spam or not a buyer: 5 of 212; the dismiss guard stopped each from being discarded or nurtured.
+
+## Why no buyer is lost, and what it costs
+
+The baseline read 38 of the 212 buying leads as something other than buying. Each one still went to a person: read as cannot_tell, routed sdr_qualify: 17, read as information, routed sdr_qualify: 12, read as not_a_buyer, routed sdr_qualify: 5, read as support, routed support_redirect: 4. Only 5 of them were saved by the dismiss guard (a discard or nurture turned into an SDR route because company data, a stated team size or a start date said buyer). The rest were saved by the table itself: `cannot_tell` and any intent with a strong fit go to an SDR, and customers and open deals go to their owner before the intent is looked at.
+The price: of 169 leads the key says are not buying (not a buyer, information only, spam or cannot tell), 48 reached an SDR or AE (28.4%), 6 of them an AE, and 90 were discarded.
+The zero is a result on this data, not a guarantee. A buying message read as spam or not a buyer, with no strong company data, no stated team size and no customer or deal match, would be discarded. The discard digest is the second net.
+
 Account match: 89 of 94 leads with a true account matched to it (94.7%); wrong account 0, false account 0.
 Fit: 285 of 317 agree with the key on strong against not strong (89.9%); fit unknown 7.
 Duplicates: 12 dropped, 12 planted. Malformed: 8 quarantined, 8 expected.

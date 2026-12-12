@@ -61,7 +61,7 @@ The guard flags it as instruction-like. It is still read as data and found to as
 All data here is synthetic and the company is invented. The model steps ran as a rules baseline, not a language model.
 
 - 449 form lines came in. 12 were the same form sent again and were dropped, 8 were malformed and were quarantined with a reason, and 429 leads were processed.
-- 311 leads went to a person, 28 to nurture (kept warm by marketing, no rep time) and 90 were discarded, each with a reason. 0 buying-intent leads were discarded or left without a person.
+- 311 leads went to a person, 28 to nurture (kept warm by marketing, no rep time) and 90 were discarded, each with a reason. 0 buying-intent leads were discarded or left without a person. The baseline read 38 of 212 buying leads as something else and each still reached a person: the table sends `cannot_tell` and strong-fit leads to an SDR and customers to their owner, and the dismiss guard rescued 5. The price is that 48 of 169 non-buying leads (28.4%) also reached an SDR or AE. The zero is a result on this data, not a guarantee (`VALIDATION.md`).
 - In the simulation, 197 of 212 in-hours leads had a rep decision inside their target. That is a property of the assumed rep delay (log-normal, median 7 working minutes), not a measurement. The draft is ready 18 seconds after the form because the step times in `config.yaml` add up to 18.
 - The guard flagged 10 of 10 instruction-like messages. The baseline read intent correctly for 362 of 414 leads (87.4%), and the routes match the answer key for 369 of 427 (86.4%).
 - On the 105 hand-labelled eval cases the baseline passed 75 and missed its declared bar. Intent accuracy is 80.0% against a bar of 90%.
@@ -95,6 +95,7 @@ The live model run is wired through `live/live_config.yaml` and has not been run
 | Assignment | Owner first, then segment coverage, then fewest leads in 14 days, skipping reps who are out | `leadqual/assign.py` |
 | Draft reply | Reply checks: no price, no unsupported claim, no reference, right language, length | `leadqual/draft.py` |
 | Approval and audit | Proposals with fingerprints, 7-day expiry, hash-chained logs | `leadqual/pipeline.py`, `agentkit/` |
+| Log and queue wrappers | Thin subclasses of the kit's audit log and approval queue. They add speed on hundreds of leads (the last log entry is held in memory, closed proposals move to `queue/closed/`) and keep every check of the kit, proven by the same tamper tests run on both | `leadqual/fastaudit.py` |
 | Validation | A separate implementation checks owners against the answer key | `leadqual/validation.py` |
 
 ## Run it
@@ -129,9 +130,8 @@ Enrichment lookups for leads that already match a CRM account. With them the run
 - The data is synthetic and the company is invented. Nothing here is a real-world result.
 - No live model run has been recorded yet. Baseline scores are not model scores.
 - Rep approval time is an assumption (log-normal, median 7 working minutes), not a measurement.
-- The baseline reads four languages by keyword. It misses buying messages without product words.
-- Enrichment is a stand-in table with planted gaps and wrong values.
-- Replies are drafted for English, Spanish, German and Italian only. Other languages go to the rep.
+- The baseline reads four languages by keyword and misses buying messages without product words. Replies are drafted for those four languages only. Enrichment is a stand-in table with planted gaps and wrong values.
+- The instruction-phrase scan (English, Spanish, German, Italian) is a tripwire, not the protection. A reworded instruction passes it. What holds is the checked output, the written routing rules and a rep's approval before any send.
 
 ## Decisions a team would need to make
 
@@ -142,6 +142,7 @@ Enrichment lookups for leads that already match a CRM account. With them the run
 5. How long a proposal stays valid (7 days) and who may approve it.
 6. The rotation window (14 days) and how a new rep is counted.
 7. Whether enrichment runs for leads that match a CRM account.
+8. The risk tier. `agent.yaml` says medium because the kit allows high only when every write needs approval, and the three CRM writes here are applied and logged. The one action outside the company, the reply, always needs a rep, and its proposals are tagged high. A team that wants every write approved would set high and drop the auto-applied writes.
 
 ## What broke while building it
 

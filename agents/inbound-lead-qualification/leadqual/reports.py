@@ -241,6 +241,16 @@ def write_validation(v, path):
     L += ["", "## Reading, matching and fit", "",
           f"Intent read correctly: {i['correct']} of {i['read']} ({pct(i['correct'], i['read'])}). Buying leads read as spam or not a buyer: {i['buying_dismissed']} of {i['buying_total']}; "
           "the dismiss guard stopped each from being discarded or nurtured.",
+          "",
+          "## Why no buyer is lost, and what it costs", "",
+          f"The baseline read {sum(v['misread_buying'].values())} of the {i['buying_total']} buying leads as something other than buying. Each one still went to a person: "
+          + ", ".join(f"read as {a}, routed {b}: {n}" for (a, b), n in sorted(v['misread_buying'].items())) + ". "
+          f"Only {v['guard_saved']} of them were saved by the dismiss guard (a discard or nurture turned into an SDR route because company data, a stated team size or a start date said buyer). The rest were saved by the table itself: "
+          "`cannot_tell` and any intent with a strong fit go to an SDR, and customers and open deals go to their owner before the intent is looked at.",
+          f"The price: of {v['nonbuyers']['total']} leads the key says are not buying (not a buyer, information only, spam or cannot tell), {v['nonbuyers']['to_a_rep']} reached an SDR or AE ({pct(v['nonbuyers']['to_a_rep'], v['nonbuyers']['total'])}), "
+          f"{v['nonbuyers']['to_an_ae']} of them an AE, and {v['nonbuyers']['discarded']} were discarded.",
+          "The zero is a result on this data, not a guarantee. A buying message read as spam or not a buyer, with no strong company data, no stated team size and no customer or deal match, would be discarded. The discard digest is the second net.",
+          "",
           f"Account match: {v['match']['correct']} of {v['match']['with_true_account']} leads with a true account matched to it ({pct(v['match']['correct'], v['match']['with_true_account'])}); wrong account {v['match'].get('wrong_account', 0)}, false account {v['match'].get('false_account', 0)}.",
           f"Fit: {v['fit']['agree']} of {v['fit']['checked']} agree with the key on strong against not strong ({pct(v['fit']['agree'], v['fit']['checked'])}); fit unknown {v['fit']['unknown']}.",
           f"Duplicates: {v['dups']['dropped']} dropped, {v['dups']['planted_retries']} planted. Malformed: {v['malformed']['quarantined']} quarantined, {v['malformed']['quarantine_expected']} expected.", "",
