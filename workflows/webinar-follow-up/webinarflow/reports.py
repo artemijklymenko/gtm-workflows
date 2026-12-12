@@ -1,8 +1,8 @@
 """Markdown reports and the key-figures file. Every number comes from the analysis dict built from the run."""
 import math
 
-from .analysis import CAT_LABEL, CATS, ROUTE_OF_KIND
-from .common import pct, write_csv
+from .analysis import CAT_LABEL, CATS
+from .common import pct
 
 SYN = "All data here is synthetic and the company is invented. Nothing here is a real-world result."
 

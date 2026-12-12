@@ -2,10 +2,8 @@ import builtins
 import csv
 import io
 import shutil
-from pathlib import Path
 
 import pytest
-
 from webinarflow import pipeline
 from webinarflow.common import BUILD_DIR, read_csv
 from webinarflow.crm import CRMStore

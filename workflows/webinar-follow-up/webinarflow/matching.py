@@ -1,7 +1,6 @@
 """Match a registrant to an account and a contact. Domain first, then company name. Personal domains are never attached."""
 import difflib
 import re
-from functools import lru_cache
 from pathlib import Path
 
 from .common import read_csv

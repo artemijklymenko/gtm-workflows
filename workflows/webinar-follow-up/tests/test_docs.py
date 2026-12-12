@@ -1,7 +1,6 @@
 import re
 
 import yaml
-
 from webinarflow.common import BUILD_DIR, read_csv
 
 README = (BUILD_DIR / "README.md").read_text(encoding="utf-8")

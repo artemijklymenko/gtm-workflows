@@ -1,10 +1,9 @@
 """The pipeline: intake, match, enrich, classify, score, route, schedule on the simulated clock, write to the CRM stand-in."""
-import datetime as dt
 from pathlib import Path
 
 from .classify import classify, load_competitors
 from .clock import Clock
-from .common import BUILD_DIR, REPO_ROOT, fmt_dt, parse_dt, read_csv, write_csv
+from .common import REPO_ROOT, fmt_dt, parse_dt
 from .compose import question_topic
 from .crm import CRMStore
 from .crmstate import CRMState

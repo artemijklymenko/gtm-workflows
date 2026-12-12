@@ -3,7 +3,6 @@
 The pipeline never imports this module and never reads generator_config.yaml or the answer folder.
 """
 import datetime as dt
-import math
 import random
 import re
 from pathlib import Path

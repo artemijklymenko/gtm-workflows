@@ -1,11 +1,11 @@
 import pytest
-
-from helpers import CUSTOMER, DEAL, MATCHED, StubCRM, cfg, reg
 from webinarflow.classify import classify, competitor_reason, load_competitors
 from webinarflow.common import BUILD_DIR
 from webinarflow.crmstate import CRMState
 from webinarflow.enrich import Enricher
 from webinarflow.matching import Matcher, norm_name
+
+from helpers import CUSTOMER, DEAL, MATCHED, StubCRM, cfg, reg
 
 C = cfg()
 INPUTS = BUILD_DIR / "inputs"

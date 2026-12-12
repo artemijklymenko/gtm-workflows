@@ -1,7 +1,7 @@
 import pytest
+from webinarflow.intake import InputError, intake, normalise_email, overlay_late, read_rows, validate_row
 
 from helpers import WEBINAR, cfg, raw
-from webinarflow.intake import InputError, intake, normalise_email, overlay_late, read_rows, validate_row
 
 C = cfg()
 

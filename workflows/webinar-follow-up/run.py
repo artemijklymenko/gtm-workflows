@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from webinarflow import analysis, charts, outcomes, reports  # noqa: E402
+from webinarflow import analysis, charts, reports  # noqa: E402
 from webinarflow.common import load_config, write_csv, write_text  # noqa: E402
 from webinarflow.generate import generate  # noqa: E402
 from webinarflow.intake import InputError  # noqa: E402

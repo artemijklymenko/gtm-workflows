@@ -1,13 +1,13 @@
 import datetime as dt
 
 import pytest
-
-from helpers import CUSTOMER, DEAL, MATCHED, WEBINAR, StubCRM, cfg, reg
 from webinarflow.clock import Clock
 from webinarflow.compose import opening_line, question_topic
 from webinarflow.pipeline import allocate_sdr
 from webinarflow.route import plan, sdr_for
 from webinarflow.score import engagement, is_engaged
+
+from helpers import CUSTOMER, DEAL, MATCHED, WEBINAR, StubCRM, cfg, reg
 
 C = cfg()
 LISTS = {"dnc": [], "dnc_emails": set(), "dnc_domains": set(), "escalations": [], "touches": []}

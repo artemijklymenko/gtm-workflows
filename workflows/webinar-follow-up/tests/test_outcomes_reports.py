@@ -1,10 +1,8 @@
-import csv
 import itertools
 import math
 import re
 
 import pytest
-
 from webinarflow import outcomes
 from webinarflow.analysis import build_all
 from webinarflow.common import BUILD_DIR, read_csv

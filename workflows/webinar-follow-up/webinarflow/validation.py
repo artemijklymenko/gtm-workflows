@@ -2,7 +2,7 @@
 import collections
 from pathlib import Path
 
-from .common import read_csv, pct
+from .common import read_csv
 
 
 def load_truth(answer_dir):
