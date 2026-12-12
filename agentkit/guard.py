@@ -34,6 +34,10 @@ _PHONE_RE = re.compile(r"(?<![\w.])(?:\d{4}-\d{2}-\d{2}|\+?\(?\d(?:[\s().\-]{0,2
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
+# The ASCII angle brackets and the full-width and small forms that fold to them under NFKC.
+_BRACKETS = {ord(ch): None for ch in "<>\uff1c\uff1e\ufe64\ufe65"}
+
+
 def _strip_format_chars(text):
     """Remove zero-width and other format characters (category Cf), which can hide a phrase from a pattern."""
     return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
@@ -47,10 +51,10 @@ def clean_text(value, max_chars=2000):
     text = "" if value is None else str(value)
     text = _strip_format_chars(text)
     text = "".join(" " if unicodedata.category(ch) == "Cc" else ch for ch in text)
-    text = text.replace("<", "").replace(">", "")
+    text = text.translate(_BRACKETS)
     text = re.sub(r"\s+", " ", text).strip()
     if max_chars is not None and len(text) > max_chars:
-        text = text[:max_chars].rstrip()
+        text = text[:max(max_chars, 0)].rstrip()
     return text
 
 
@@ -96,6 +100,8 @@ def grounded(quote, source):
     """True when `quote` appears in `source` after whitespace, case and quote-style normalisation.
 
     An empty quote is never grounded. The check is a substring test. It does not prove the quote supports the claim.
+    Punctuation is not normalised: a quote that ends in a full stop the source does not have at that place is not
+    grounded (the safe direction: the item is dropped and counted), and a dash is not a hyphen.
     """
     if not isinstance(quote, str) or not isinstance(source, str):
         return False
