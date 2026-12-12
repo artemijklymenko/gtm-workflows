@@ -49,7 +49,7 @@ def test_the_same_proposal_twice_changes_nothing(crm):
 
 
 def test_stale_old_value_is_refused(crm):
-    did = next(iter(crm.deals))
+    next(iter(crm.deals))
     with pytest.raises(StaleWrite):
         crm.write(approved(crm, "crm_update_close_date", {"old": "1999-01-01", "new": "2027-02-01"}))
     assert crm.history == []

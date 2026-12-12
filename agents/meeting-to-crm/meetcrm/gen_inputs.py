@@ -205,7 +205,7 @@ def build_notes(cfg, rng, note_deals, all_rows):
             entries[i]["forced"] = hard_left.pop() if hard_left else None
     # compose in date order so each deal's state follows its earlier notes
     state = {did: deal_view(by_id[did]) for did in per_deal}
-    out, truth = [], []
+    out, _truth = [], []
     for i in entries_sorted:
         e = entries[i]
         row = by_id[e["deal_id"]]
