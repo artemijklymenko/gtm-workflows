@@ -113,8 +113,10 @@ def test_limits_state_what_the_conventions_require():
         assert needle in low, needle
 
 
-def test_the_last_section_is_the_placeholder_and_nothing_else():
-    assert section("What broke").strip() == "Filled in after the independent review."
+def test_the_last_section_lists_what_the_review_found_in_three_to_six_bullets():
+    sec = section("What broke").strip()
+    bullets = [l for l in sec.splitlines() if l.startswith("- ")]
+    assert 3 <= len(bullets) <= 6 and "separate review" in sec and "Filled in" not in sec
 
 
 def test_model_table_has_the_required_columns_and_the_live_column_says_not_recorded():

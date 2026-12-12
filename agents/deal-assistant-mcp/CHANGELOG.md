@@ -14,3 +14,4 @@
 - 2026-12-11: Reports: scorecard, evals page, permissions page generated from the matrix, validation page and two charts.
 - 2026-12-11: Live run entry point, switched off, with the model id in the live config only.
 - 2026-12-11: Connection guide, README and tests for the docs, isolation, repeatability and the live wiring.
+- 2026-12-11: Separate review: overlay writer gated on an approved proposal, absurd amounts quarantined, quota question routed to the quarter summary, vendor and provider names removed from tests, suite faster.

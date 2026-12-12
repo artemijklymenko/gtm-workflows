@@ -121,7 +121,7 @@ DEALASSIST_CALLER=R04 python agents/deal-assistant-mcp/serve.py
 - No live model run has been recorded. Baseline scores are not model scores.
 - The caller id comes from the environment. It stands in for a chat tool's sign-in.
 - The phrase scan misses 2 of the 6 planted notes. The fence and the order of the steps carry the defence for those.
-- The 60 cases and the second implementation were written by the same builder from the same rules. A shared misreading would not show up.
+- The 60 cases and the second implementation were written by the same builder from the same rules. The baseline fixes were found and checked on those same cases, so 91.7% is a development score, not a held-out one. A shared misreading would not show up.
 - Writes go to an overlay file, not to a CRM. The server runs over stdio only.
 
 ## Decisions a team would need to make
@@ -135,4 +135,9 @@ DEALASSIST_CALLER=R04 python agents/deal-assistant-mcp/serve.py
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review called the overlay writer directly with no proposal behind it. The change landed and every read showed it. The writer now refuses unless the queue holds an approved, unchanged proposal with exactly those changes, and overlay lines added by hand are ignored and reported.
+- The review removed the scope rule for account executives, then for managers, in a scratch copy. Tests for every read tool failed in both cases. Removing the approver list check failed nothing, because scope already limits who can reach a deal. It is kept as a second layer and noted here.
+- An infinite or absurdly large amount in the shared data stopped the server at start. Such rows are now quarantined with a reason.
+- A question about which reps are behind quota went to the attention list. It now goes to the quarter summary by rep. Probing the baseline with new phrasings found a few more misroutes, such as a request to push a date, which falls back to reading the deal. They stay in the baseline and the scores are unchanged.
+- The tests spelled out a list of real vendor names and the provider and model names. Both were removed.
+- The suite took about 35 seconds because the second implementation rebuilt the snapshot table for every deal. It is built once, and all 372 original tests run in about 15 seconds.
