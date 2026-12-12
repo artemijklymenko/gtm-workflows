@@ -41,6 +41,14 @@ def cue_misses(root, cfg):
     return {"planted": len(rows), "missed": sum(1 for r in rows if not cue.search(r["text"]))}
 
 
+def cue_misses_on_evals(cases, cfg):
+    """Eval passages whose right answer is a violation and that the claim-cue screen would not send to the model."""
+    import re as _re
+    cue = _re.compile("|".join(f"(?:{p})" for p in cfg["audit"]["cue_screen"]), _re.IGNORECASE)
+    bad = [c["id"] for c in cases if evalrun.truth_of(c)[0] == "violation" and not cue.search(c["input"]["passage"])]
+    return {"violations": sum(1 for c in cases if evalrun.truth_of(c)[0] == "violation"), "missed": len(bad), "case_ids": bad}
+
+
 def allow_list_numbers(out, S):
     """What the dismissed-passage memory kept off the reviewer's desk. Read from the pipeline's own output files."""
     later = {}
@@ -110,7 +118,7 @@ def main(out_dir=None, quiet=False):
                  "later_skipped_pct": round(100 * sum(s["skipped_unchanged"] + s["skipped_trivial"] for s in later) / sum(s["passages"] for s in later), 1),
                  "model_calls": sum(s["calls"] for s in S), "audited": sum(s["audited"] for s in S), "passages_read_once_each": sum(s["passages"] for s in S)},
         "allow_list": allow_list_numbers(out, S),
-        "rule_findings": {k: len(v) for k, v in sorted(rule_findings.items())}, "cue_screen": cue_misses(root, cfg),
+        "rule_findings": {k: len(v) for k, v in sorted(rule_findings.items())}, "cue_screen": cue_misses(root, cfg), "cue_screen_on_evals": cue_misses_on_evals(cases, cfg),
         "audit_chains_ok": all(s["audit_ok"] for s in S) and onboarding["audit"].ok,
     }
     (rep / "summary.json").write_text(json.dumps(summary, sort_keys=True, indent=1, default=str) + "\n", encoding="utf-8")

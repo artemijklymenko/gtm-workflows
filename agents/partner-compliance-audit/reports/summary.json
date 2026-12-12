@@ -144,6 +144,17 @@
   "missed": 1,
   "planted": 22
  },
+ "cue_screen_on_evals": {
+  "case_ids": [
+   "e004_c02_en_hard",
+   "e039_c06_it_hard",
+   "e040_c06_it_hard",
+   "e043_c06_de_hard",
+   "e048_c06_es_hard"
+  ],
+  "missed": 5,
+  "violations": 53
+ },
  "diff": {
   "audited": 1972,
   "later_passages": 9136,
