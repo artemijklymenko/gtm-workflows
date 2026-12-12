@@ -125,3 +125,18 @@ def test_no_wall_clock_in_the_pipeline_source():
 def test_the_run_writes_nothing_outside_its_root(built, tmp_path):
     root, _ = built
     assert sorted(p.name for p in root.iterdir()) == ["VALIDATION.md", "answer", "inputs", "out", "reports"]
+
+
+def test_time_to_submission_is_split_into_cutoff_wait_and_the_rest(built):
+    root, s = built
+    assert s["sub_clean_wait_for_cutoff_median_h"] + s["sub_clean_after_cutoff_median_h"] <= s["sub_clean_p90_h"]
+    assert s["sub_clean_wait_for_cutoff_median_h"] >= 0.9 * s["sub_clean_median_h"]
+    flow = (root / "reports" / "FLOW.md").read_text()
+    assert "No comparison with any manual process" in flow and "scripted answer delays" in flow
+    assert "median wait from payment to the next 14:00 cut-off" in flow
+
+
+def test_the_time_chart_title_names_the_cutoff_not_a_speed_claim():
+    import run
+    src = open(run.__file__, encoding="utf-8").read()
+    assert "wait for the daily cut-off" in src and "within" not in src.split("hist_chart(")[1].split("\n")[0]

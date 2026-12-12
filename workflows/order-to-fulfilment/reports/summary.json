@@ -36,9 +36,11 @@
  "ship_clean_n": 440,
  "ship_clean_p90_h": 128.8,
  "straight_through": 361,
+ "sub_clean_after_cutoff_median_h": 0.0,
  "sub_clean_median_h": 16.5,
  "sub_clean_n": 462,
  "sub_clean_p90_h": 23.0,
+ "sub_clean_wait_for_cutoff_median_h": 16.0,
  "vendor_call_failures": 94,
  "vendor_calls": 2311
 }

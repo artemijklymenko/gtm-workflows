@@ -1,10 +1,11 @@
 """FLOW.md, the summary numbers, and the step-to-cut table."""
 import re
 from collections import Counter
+from datetime import timedelta
 from pathlib import Path
 
 from .analysis import distribution, exception_waits, order_facts, pct
-from .config import BUILD
+from .config import BUILD, dt, hours
 
 # A judgement, not a measurement. The table below gives the facts it rests on.
 CUT_JUDGED = "ACCOUNT_NOT_FOUND"
@@ -34,6 +35,16 @@ def build(cfg, store, vendor, facts, res, ignore_mode, as_of):
     d_ship_clean = distribution(facts, "paid_at", "shipped_at", clean)
     d_ship_all = distribution(facts, "paid_at", "shipped_at")
     waits = exception_waits(store, as_of)
+    ch, cm = (int(x) for x in cfg["sim"]["cutoff"].split(":"))
+    to_cut, after_cut = [], []
+    for r in facts:
+        if clean(r) and r["paid_at"] and r["first_submitted_at"]:
+            p_, sub = dt(r["paid_at"]), dt(r["first_submitted_at"])
+            cut = p_.replace(hour=ch, minute=cm, second=0)
+            if p_ > cut:
+                cut += timedelta(days=1)
+            to_cut.append(hours(p_, cut))
+            after_cut.append(hours(cut, sub))
     n_exc = sum(v["n"] for v in waits.values())
     top3 = sum(sorted((v["n"] for v in waits.values()), reverse=True)[:3])
     states = Counter(f["state"] for f in facts)
@@ -51,6 +62,7 @@ def build(cfg, store, vendor, facts, res, ignore_mode, as_of):
         "share_straight": round(100 * paths["straight_through"] / n, 1) if n else 0.0,
         "sub_clean_n": d_sub_clean["n"], "sub_clean_median_h": round(d_sub_clean["median"], 1) if d_sub_clean["n"] else None, "sub_clean_p90_h": round(d_sub_clean["p90"], 1) if d_sub_clean["n"] else None,
         "ship_clean_n": d_ship_clean["n"], "ship_clean_median_h": round(d_ship_clean["median"], 1) if d_ship_clean["n"] else None, "ship_clean_p90_h": round(d_ship_clean["p90"], 1) if d_ship_clean["n"] else None,
+        "sub_clean_wait_for_cutoff_median_h": round(pct(to_cut, 50), 1), "sub_clean_after_cutoff_median_h": round(pct(after_cut, 50), 1),
         "exceptions": n_exc, "exceptions_top3_share": round(100 * top3 / n_exc, 1) if n_exc else 0.0, "exceptions_open": sum(v["open"] for v in waits.values()),
         "batch_files": int(batches["files"]), "batch_lines": int(batches["lines"]), "vendor_calls": calls["n"], "vendor_call_failures": int(calls["bad"]), "holding_list_lines": n_hold, "lines_found_by_lookup": n_lookup,
         "max_jobs_per_key": max(per.values()) if per else 0, "max_jobs_per_key_ignoring_mode": ignore_mode["max_jobs_per_key"], "control_max_jobs_per_key": ignore_mode["control"]["max_jobs_per_key"], "control_keys_doubled": ignore_mode["control"]["keys_with_more_than_one_job"], "control_jobs": ignore_mode["control"]["jobs"], "orders_shipped": states["shipped"],
@@ -68,11 +80,13 @@ def build(cfg, store, vendor, facts, res, ignore_mode, as_of):
         L.append(f"| {names[k]} | {paths[k]} | {100 * paths[k] / n:.1f}% |")
     L += ["", f"{s['share_no_person']}% of the {n} orders needed no person (straight through plus auto-fixed). Orders still in flight on {cfg['as_of']} count in their path so far.", "",
           "## Time from payment, on the simulated clock", "",
-          "Orders with no exception only, then all orders. Hours, nearest-rank percentiles. The wait for the 14:00 cut-off is most of the time to submission by design.", "",
+          "Orders with no exception only, then all orders. Hours, nearest-rank percentiles. The wait for the daily cut-off is most of the time to submission, by design: a paid order waits for the next batch. No comparison with any manual process is made or implied. Payment to shipped is mostly the vendor delay ranges in `config.yaml`.", "",
           "| Measure | Orders | Median | 90th percentile | Longest |", "|---|---|---|---|---|"]
     for name, d in (("Payment to vendor submission, no exception", d_sub_clean), ("Payment to vendor submission, all", d_sub_all), ("Payment to shipped, no exception", d_ship_clean), ("Payment to shipped, all", d_ship_all)):
         L.append(f"| {name} | {d['n']} | {f1(d['median'])} | {f1(d['p90'])} | {f1(d['max'])} |")
-    L += ["", "## Exceptions by reason", "", "| Reason code | Owner | Raised | Closed | Open at the end | Median hours waited (closed) | Longest open, hours |", "|---|---|---|---|---|---|---|"]
+    L += ["", f"For orders with no exception, the median wait from payment to the next {cfg['sim']['cutoff']} cut-off is {s['sub_clean_wait_for_cutoff_median_h']} hours. The median from the cut-off to the recorded submission is {s['sub_clean_after_cutoff_median_h']} hours.", "",
+          "## Exceptions by reason", "", "The waits below are set by the scripted answer delays in `inputs/resolutions.jsonl`. They describe the simulation. They are not a result about any support team.", "",
+          "| Reason code | Owner | Raised | Closed | Open at the end | Median hours waited (closed) | Longest open, hours |", "|---|---|---|---|---|---|---|"]
     for c, v in sorted(rows_wait.items(), key=lambda kv: (-kv[1]["n"], kv[0])):
         L.append(f"| {c} | {v['owner']} | {v['n']} | {v['resolved']} | {v['open']} | {f1(pct(v['waits'], 50))} | {f1(max(v['open_waits']) if v['open_waits'] else None)} |")
     L += ["", f"Three reasons make up {s['exceptions_top3_share']}% of the {n_exc} exceptions. People answer on the delays in `inputs/resolutions.jsonl`, which are generated, so the waits describe those delays and not real support teams.", "",

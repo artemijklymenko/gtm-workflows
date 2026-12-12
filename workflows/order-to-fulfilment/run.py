@@ -52,7 +52,7 @@ def main(root=None, quiet=False):
         waits = analysis.exception_waits(store, as_of)
         charts.reasons_chart([(c, v["n"]) for c, v in waits.items()], f"Three reasons make up {summary['exceptions_top3_share']:.0f}% of exceptions", rep / "charts" / "exceptions_by_reason.png")
         vals = analysis.distribution(facts, "paid_at", "first_submitted_at", lambda r: r["path"] in ("straight_through", "auto_fixed"))["values"]
-        charts.hist_chart(vals, f"Half of clean orders reached the vendor within {analysis.pct(vals, 50):.0f} hours of payment", rep / "charts" / "time_to_submission.png", "Hours from payment to vendor submission (simulated clock)")
+        charts.hist_chart(vals, f"Clean orders wait for the daily cut-off: median {analysis.pct(vals, 50):.0f} hours to submission", rep / "charts" / "time_to_submission.png", "Hours from payment to vendor submission (simulated clock)")
         store.close()
         vendor.close()
         s2.close()

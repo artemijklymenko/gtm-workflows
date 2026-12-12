@@ -18,7 +18,7 @@ A path is decided in this order: any exception row (a person had to act) first, 
 
 ## Time from payment, on the simulated clock
 
-Orders with no exception only, then all orders. Hours, nearest-rank percentiles. The wait for the 14:00 cut-off is most of the time to submission by design.
+Orders with no exception only, then all orders. Hours, nearest-rank percentiles. The wait for the daily cut-off is most of the time to submission, by design: a paid order waits for the next batch. No comparison with any manual process is made or implied. Payment to shipped is mostly the vendor delay ranges in `config.yaml`.
 
 | Measure | Orders | Median | 90th percentile | Longest |
 |---|---|---|---|---|
@@ -27,7 +27,11 @@ Orders with no exception only, then all orders. Hours, nearest-rank percentiles.
 | Payment to shipped, no exception | 440 | 97.2 | 128.8 | 183.0 |
 | Payment to shipped, all | 535 | 101.8 | 151.5 | 399.2 |
 
+For orders with no exception, the median wait from payment to the next 14:00 cut-off is 16.0 hours. The median from the cut-off to the recorded submission is 0.0 hours.
+
 ## Exceptions by reason
+
+The waits below are set by the scripted answer delays in `inputs/resolutions.jsonl`. They describe the simulation. They are not a result about any support team.
 
 | Reason code | Owner | Raised | Closed | Open at the end | Median hours waited (closed) | Longest open, hours |
 |---|---|---|---|---|---|---|
