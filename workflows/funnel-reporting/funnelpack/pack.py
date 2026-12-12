@@ -260,7 +260,6 @@ class Pack:
                  "of the rest. It is not expected revenue. The end to end table is closer to revenue. A cell needs at least %d deals reaching the step and a gap of at least %d points. %s cells were too thin and are "
                  "not ranked. %s cells were tested." % (ctx.cfg["leaks"]["min_entered"], round(100 * ctx.cfg["leaks"]["min_gap"]), self.fact("leak_thin", res["thin"], num, S),
                                                        self.fact("leak_tested", res["tested"], num, S)), "")
-        names = {"segment": "Segment", "source": "Source"}
 
         def label(fam, key):
             out = []

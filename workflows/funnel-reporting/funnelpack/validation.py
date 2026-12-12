@@ -31,7 +31,6 @@ def _spend_section(ds, build_dir):
     repeats = {(s, m) for s, m, n in ctx.spend.exact_repeats}
     rows, found = [], 0
     for p in plants:
-        k = (p["source"], p["month"])
         if p["kind"] == "exact_duplicate":
             hit = (p["source"], dt.date.fromisoformat(p["month"])) in repeats
             how = "counted once, listed under repeated rows"

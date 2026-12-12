@@ -21,7 +21,7 @@ def independent_reach_counts(deals):
 
 def run_checks(pack):
     """Return a list of failing check descriptions. Empty means all pass."""
-    ctx, t, f = pack.ctx, pack.t, pack.f
+    ctx, t, _f = pack.ctx, pack.t, pack.f
     fails = []
     pool = ctx.cohort(ctx.mature)
     funnel_rows = t["funnel"]
