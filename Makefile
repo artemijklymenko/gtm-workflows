@@ -14,7 +14,8 @@ install:  ## Install everything needed to run every build offline
 	$(PYTHON) -m pip install -r requirements.txt
 
 test:  ## Test the shared data, the tools and every build (a few minutes)
-	$(PYTHON) -m pytest data/tests tools -q
+	$(PYTHON) -m pytest data/tests -q
+	$(PYTHON) -m pytest tools -q
 	$(PYTHON) tools/ci_matrix.py --commands test | sh -e
 
 run:  ## Rebuild every build's reports with its run command (a few minutes)
