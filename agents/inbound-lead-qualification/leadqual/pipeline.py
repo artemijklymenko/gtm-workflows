@@ -291,8 +291,8 @@ class Pipeline:
         for name in ("audit_approvals.jsonl", "audit_routing.jsonl"):
             (self.work / name).unlink(missing_ok=True)
         qdir = self.work / "queue"
-        if qdir.is_dir():
-            for f in qdir.glob("P-*.json"):
+        for folder in (qdir, qdir / "closed"):
+            for f in folder.glob("P-*.json") if folder.is_dir() else []:
                 f.unlink()
         self.audit = FastAuditLog(self.work / "audit_approvals.jsonl", self.clock)       # proposals, decisions, sends
         self.raudit = FastAuditLog(self.work / "audit_routing.jsonl", self.clock)       # routing decisions, CRM writes, duplicates, quarantine
