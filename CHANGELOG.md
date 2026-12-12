@@ -2,6 +2,30 @@
 
 Changes to the repository as a whole, newest first. Each build keeps its own `CHANGELOG.md` with one entry per change and the before and after numbers. Dates are the day the work was committed.
 
+## 2026-12-12
+
+- Added agentkit: shared controls for every agent build, namely one model contract, a guard for untrusted text, an approval queue, a hash-chained audit log, an eval harness and a manifest check.
+- Added annual-sales-plan: one FY2027 plan from the shared data, with target, monthly capacity, hiring plan, territory rebalance, quotas, scenarios and a sensitivity table.
+- Added commission-calculator: a written compensation plan turned into config, monthly statements, locked months and payroll and accrual files that agree to the cent.
+- Added funnel-reporting: a weekly funnel pack on a metric dictionary, with immature cohorts held back and small samples kept from raising false alarms.
+- Added webinar-follow-up: matches registrants to accounts, scores them and queues the right follow-up for the right person on the day.
+- Added order-to-fulfilment: takes paid shop orders to a print vendor and on to shipped, and sends only broken orders to an exceptions queue with a fix.
+- Added weekly-cash-forecast: a 13-week collections forecast from contracts and payment history, backtested every Monday, with a ranked chase list.
+- Added crm-data-quality-monitor: a daily scan of the CRM against 27 rules, with safe fixes applied, merge plans for approval and a digest for each owner.
+- Added gtm-stack-audit: cost, seat use, overlap and renewal dates for an invented 22-tool revenue stack, with a consolidation plan dated at renewal.
+- Added meeting-to-crm: proposes deal updates from meeting notes with a supporting quote, applies low-risk fields and asks the deal owner to approve forecast fields.
+- Added inbound-lead-qualification: reads each form lead, matches it to the CRM, routes it by a written decision table and drafts a reply that a rep approves.
+- Added outbound-org-maps: maps the buying committee at each target account, lists the gaps and plans the first three contacts, with openers held for approval.
+- Added deal-assistant-mcp: a tool server over the CRM data with row-level permissions, an approval gate on writes, an audit log and a 60-question eval set.
+- Added contract-redline-review: compares a returned customer contract with the standard template and a playbook, and routes each change to the deal owner, Legal, Finance or Security.
+- Added knowledge-assistant: answers product questions only from current documents with a source for every sentence, and drafts a weekly sales note for an editor.
+- Added partner-compliance-audit: checks partner applications against the onboarding requirements and audits only what changed on partner pages each month.
+- Added agent-registry: a registry of every agent built from its manifest and run evidence, a written policy, a gate that fails CI on a violation, and promotion, permissions and run statistics reports.
+- Rewrote the front page: a map of the builds, start-here routes, a section on how the agents are controlled and tables that say what each build does.
+- Added the real-names check to `tools/check_repo.py`. The list is stored as salted hashes, with a per-path allow list for justified exceptions.
+- Ran the lint pass over the new builds and removed the unused variables and imports it found.
+- Refreshed the running guide, architecture page, glossary, contributing guide and security page for the agent builds and the registry.
+
 ## 2026-12-11
 
 - Reorganised the repository. Builds with no model step moved into `workflows/`, the build with a model step into `agents/`, and the run guide and glossary into `docs/`. Each build now finds the shared data by walking up to the folder that holds `data/out/accounts.csv`, so no build depends on how deep it sits. All 1,538 existing tests pass from the new locations.
