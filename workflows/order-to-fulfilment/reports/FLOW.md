@@ -61,6 +61,7 @@ Three reasons make up 36.2% of the 127 exceptions. People answer on the delays i
 - Lines recorded as submitted after a restart or a lost answer, found by looking the key up: 18.
 - Most vendor jobs for one key, with a vendor that honours keys: 1.
 - The same run against a vendor that ignores keys: most jobs for one key 1, orders shipped 535, exceptions 127.
+- Negative control: the same keys-ignored run with the lookup before a resend switched off. Most jobs for one key 2, 18 keys with more than one job, 669 jobs for 651 keys. The pipeline's lookup, not the vendor stand-in, is what keeps the count at one.
 
 ## Reconciliation findings, all days
 

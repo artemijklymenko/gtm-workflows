@@ -32,7 +32,13 @@ def main(root=None, quiet=False):
         # the same run against a vendor that ignores idempotency keys
         p2, s2, v2, _ = sim.run(cfg, inputs, Path(work) / "out_ignore", work_dir=Path(work) / "ignores", vendor_mode="ignores_keys", observe=False)
         per2 = v2.jobs_per_key()
-        ignore_mode = {"max_jobs_per_key": max(per2.values()) if per2 else 0, "orders_shipped": s2.one("SELECT COUNT(*) n FROM orders WHERE state='shipped'")["n"], "exceptions": s2.one("SELECT COUNT(*) n FROM exceptions")["n"]}
+        # negative control: the same run with the lookup before any resend switched off
+        p3, s3, v3, _ = sim.run(cfg, inputs, Path(work) / "out_blind", work_dir=Path(work) / "blind", vendor_mode="ignores_keys", observe=False, blind_lookup=True)
+        per3 = v3.jobs_per_key()
+        control = {"max_jobs_per_key": max(per3.values()) if per3 else 0, "keys_with_more_than_one_job": sum(1 for v in per3.values() if v > 1), "jobs": sum(per3.values()), "keys": len(per3)}
+        s3.close()
+        v3.close()
+        ignore_mode = {"control": control, "max_jobs_per_key": max(per2.values()) if per2 else 0, "orders_shipped": s2.one("SELECT COUNT(*) n FROM orders WHERE state='shipped'")["n"], "exceptions": s2.one("SELECT COUNT(*) n FROM exceptions")["n"]}
         flow, summary = reports.build(cfg, store, vendor, facts, res, ignore_mode, as_of)
         t = validation.totals(res)
         summary.update({"planted_problems": t["planted"], "caught": t["caught"], "missed": t["missed"], "false_alarms": t["false_alarms"]})

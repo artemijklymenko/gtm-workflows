@@ -16,18 +16,21 @@ def end_time(cfg):
     return d + timedelta(hours=23, minutes=45)
 
 
-def build(cfg, inputs_dir, out_dir, work_dir, vendor_mode=None, crash_hook=None, plan_override=None, store_name="state.db", vendor_name="vendor.db"):
+def build(cfg, inputs_dir, out_dir, work_dir, vendor_mode=None, crash_hook=None, plan_override=None, store_name="state.db", vendor_name="vendor.db", blind_lookup=False):
     inp = load(cfg, inputs_dir)
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
     plan = plan_override if plan_override is not None else inp["vendor_plan"]
     vendor = Vendor(work / vendor_name, plan, cfg, vendor_mode, cfg["seed"])
+    if blind_lookup:
+        # negative control only: the vendor answers every "do you have this key" question with no
+        vendor.lookup = lambda keys, now: {}
     store = Store(work / store_name)
     pipe = Pipeline(cfg, store, vendor, inp, out_dir, crash_hook)
     return pipe, store, vendor
 
 
-def run(cfg, inputs_dir, out_dir, work_dir=None, vendor_mode=None, until=None, events=None, pipe=None, start=None, plan_override=None, observe=True):
+def run(cfg, inputs_dir, out_dir, work_dir=None, vendor_mode=None, until=None, events=None, pipe=None, start=None, plan_override=None, observe=True, blind_lookup=False):
     """Runs the whole window. Returns (pipeline, store, vendor, info). `events` can replace the event file (a list of raw lines)."""
     raw = events if events is not None else read_lines(Path(inputs_dir) / "order_events.jsonl")
     raw = [l for l in raw if l.strip()]
@@ -36,7 +39,7 @@ def run(cfg, inputs_dir, out_dir, work_dir=None, vendor_mode=None, until=None, e
         if work_dir is None:
             tmp = tempfile.TemporaryDirectory()
             work_dir = tmp.name
-        pipe, store, vendor = build(cfg, inputs_dir, out_dir, work_dir, vendor_mode, plan_override=plan_override)
+        pipe, store, vendor = build(cfg, inputs_dir, out_dir, work_dir, vendor_mode, plan_override=plan_override, blind_lookup=blind_lookup)
     else:
         store, vendor = pipe.s, pipe.vendor
     # arrival order: by received_at where it parses, otherwise at the start so that bad lines are seen

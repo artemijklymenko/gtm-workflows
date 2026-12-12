@@ -56,7 +56,7 @@ The data is synthetic. Nethbrook is invented, and the shop, the vendor and the p
 - For orders with no exception, the median time from payment to vendor submission was 16.5 hours and the 90th percentile 23.0. Most of that is the wait for the 14:00 cut-off. Median payment to shipped was 97.2 hours. These describe the simulated clock and the configured vendor delays.
 - 127 exceptions were raised. Three reasons make up 36.2% of them. 14 were still open at the end, because nobody in the simulation acted on them.
 - Of 125 planted problems, 125 were caught, 0 missed and 6 false alarms (five late payments flagged at 48 hours, one stock flag). The postcode rule checks the shape for the country only, so a well-formed postcode that does not belong to the city would pass.
-- 94 of 2311 vendor calls failed. 24 lines passed through the holding list and 18 lines were recovered by looking their key up. The vendor held at most 1 job per key with a vendor that honours keys and 1 with one that ignores them.
+- 94 of 2311 vendor calls failed. 24 lines passed through the holding list and 18 lines were recovered by looking their key up. The vendor held at most 1 job per key with a vendor that honours keys and 1 with one that ignores them. With the pipeline's lookup switched off, the keys-ignoring vendor held 2 jobs for 18 keys, so the lookup is what keeps the count at one.
 - Reconciliation raised 70 findings over the run and the monitor opened 8 alerts, including both vendor outages.
 
 ![Orders by final path](reports/charts/orders_by_path.png)

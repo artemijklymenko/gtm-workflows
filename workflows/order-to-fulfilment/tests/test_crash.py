@@ -129,3 +129,20 @@ def test_the_same_events_delivered_again_after_a_restart_create_nothing_new(tmp_
     sim.run(pipe2.cfg, None, pipe2.out, pipe=pipe2, events=evs, start=T0 + timedelta(days=2), until=T0 + timedelta(days=4))
     assert pipe2.vendor.jobs_per_key() == {"O0:1:r1": 1, "O1:1:r1": 1, "O2:1:r1": 1}
     assert pipe2.s.one("SELECT COUNT(*) n FROM orders")["n"] == 3
+
+
+def test_the_negative_control_in_the_run_doubles_jobs_when_the_lookup_is_blind(tmp_path):
+    """The run reports a control: same keys-ignored vendor, lookup answering 'nothing found'. It must show doubled jobs, or the one-job-per-key figure proves nothing."""
+    import json
+    from pathlib import Path
+    s = json.loads((Path(__file__).resolve().parent.parent / "reports" / "summary.json").read_text())
+    assert s["max_jobs_per_key_ignoring_mode"] == 1 and s["max_jobs_per_key"] == 1
+    assert s["control_max_jobs_per_key"] >= 2 and s["control_keys_doubled"] >= 1
+
+
+def test_blind_lookup_option_gives_two_jobs_after_a_lost_response(tmp_path):
+    plan = {**EMPTY_PLAN, "lost_response_days": ["2026-09-01"]}
+    pipe, store, vendor = make(tmp_path, mode="ignores_keys", plan=plan)
+    vendor.lookup = lambda keys, now: {}
+    drive(pipe, orders(), days=9)
+    assert max(vendor.jobs_per_key().values()) == 2

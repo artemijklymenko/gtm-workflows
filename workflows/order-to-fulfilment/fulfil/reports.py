@@ -82,7 +82,7 @@ def build(cfg, store, vendor, facts, res, ignore_mode, as_of):
         "ship_clean_n": d_ship_clean["n"], "ship_clean_median_h": round(d_ship_clean["median"], 1) if d_ship_clean["n"] else None, "ship_clean_p90_h": round(d_ship_clean["p90"], 1) if d_ship_clean["n"] else None,
         "exceptions": n_exc, "exceptions_top3_share": round(100 * top3 / n_exc, 1) if n_exc else 0.0, "exceptions_open": sum(v["open"] for v in waits.values()),
         "batch_files": int(batches["files"]), "batch_lines": int(batches["lines"]), "vendor_calls": calls["n"], "vendor_call_failures": int(calls["bad"]), "holding_list_lines": n_hold, "lines_found_by_lookup": n_lookup,
-        "max_jobs_per_key": max(per.values()) if per else 0, "max_jobs_per_key_ignoring_mode": ignore_mode["max_jobs_per_key"], "orders_shipped": states["shipped"],
+        "max_jobs_per_key": max(per.values()) if per else 0, "max_jobs_per_key_ignoring_mode": ignore_mode["max_jobs_per_key"], "control_max_jobs_per_key": ignore_mode["control"]["max_jobs_per_key"], "control_keys_doubled": ignore_mode["control"]["keys_with_more_than_one_job"], "control_jobs": ignore_mode["control"]["jobs"], "orders_shipped": states["shipped"],
         "recon_findings": sum(rc.values()), "alerts": store.one("SELECT COUNT(*) n FROM alerts")["n"],
         "refused_transitions": store.one("SELECT COUNT(*) n FROM refused")["n"], "autofix_applied": store.one("SELECT COUNT(*) n FROM fixes WHERE applied=1")["n"], "autofix_skipped": store.one("SELECT COUNT(*) n FROM fixes WHERE applied=0")["n"],
         "cut_unit": next(c for c in cut if c[0] not in GUARDS)[0], "cut_fires": next(c for c in cut if c[0] not in GUARDS)[1], "cut_lines": next(c for c in cut if c[0] not in GUARDS)[2],
@@ -112,7 +112,8 @@ def build(cfg, store, vendor, facts, res, ignore_mode, as_of):
           f"- Lines that went to the holding list at some point: {n_hold}.",
           f"- Lines recorded as submitted after a restart or a lost answer, found by looking the key up: {n_lookup}.",
           f"- Most vendor jobs for one key, with a vendor that honours keys: {s['max_jobs_per_key']}.",
-          f"- The same run against a vendor that ignores keys: most jobs for one key {ignore_mode['max_jobs_per_key']}, orders shipped {ignore_mode['orders_shipped']}, exceptions {ignore_mode['exceptions']}.", "",
+          f"- The same run against a vendor that ignores keys: most jobs for one key {ignore_mode['max_jobs_per_key']}, orders shipped {ignore_mode['orders_shipped']}, exceptions {ignore_mode['exceptions']}.",
+          f"- Negative control: the same keys-ignored run with the lookup before a resend switched off. Most jobs for one key {ignore_mode['control']['max_jobs_per_key']}, {ignore_mode['control']['keys_with_more_than_one_job']} keys with more than one job, {ignore_mode['control']['jobs']} jobs for {ignore_mode['control']['keys']} keys. The pipeline's lookup, not the vendor stand-in, is what keeps the count at one.", "",
           "## Reconciliation findings, all days", "", "| Check | Findings | Still open at the end |", "|---|---|---|"]
     for c in sorted(rc):
         L.append(f"| {c} | {rc[c]} | {store.one('SELECT COUNT(*) n FROM recon WHERE check_name=? AND open=1', (c,))['n']} |")
