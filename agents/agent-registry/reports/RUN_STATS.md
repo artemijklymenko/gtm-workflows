@@ -1,6 +1,6 @@
 # Run statistics
 
-Counted from the audit logs and approval queue files each agent committed from its last run. Demo logs in an agent folder are included. A proposal that people edit or reject is a proposal the agent got wrong, so the share of decided proposals that were edited or rejected is the cheapest quality signal here. It is computed only from decisions by people. Writes applied without a person are shown separately.
+Counted from the audit logs and approval queue files each agent committed from its last run. Demo logs in an agent folder are included. Every decision in these logs was made by a simulated reviewer that follows scripted inputs, not by a person, so the figures below describe how the rules baseline and the scripts behave. They are not a measure of real quality. With real reviewers, the share of decided proposals that were edited or rejected is the cheapest quality signal there is, and the same page would show it. It is computed only from decisions recorded as made by a reviewer. Writes applied without a reviewer are shown separately.
 
 | Agent | Proposed | Approved | Edited | Rejected | Expired | Applied without a person | Executed | Edited or rejected | Model step failures sent to a person | Model calls against budget |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

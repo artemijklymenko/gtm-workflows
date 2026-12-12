@@ -46,7 +46,7 @@ The data is synthetic and the company is invented. The agents are the eight buil
 - 0 of 8 agents qualify for live-with-approval. No live run is recorded for any of them, and the promotion page shows that as the result.
 - 7 agents earn assisted on the evidence and 1 earn nothing: it has no scorecard. 1 agent declares a status ahead of what the evidence supports.
 - The rules baseline met its declared bar on 3 of 11 measured steps.
-- People edited or rejected 80 of 498 decided proposals, 16.1%. The share runs from 0% to 50%, and four agents have 1 to 4 decisions, so those shares say little.
+- Reviewers edited or rejected 80 of 498 decided proposals, 16.1%. Every reviewer in these builds is simulated and follows scripted inputs, so this describes the baseline and the scripts, not real quality. The share runs from 0% to 50%, and four agents have 1 to 4 decisions, so those shares say little.
 - One agent, account scoring, has its own controls and not the shared library. It has no scorecard, audit log or approval queue committed, and the registry lists each as missing evidence.
 
 ![Baseline result against the declared bar, per step](reports/charts/baseline_vs_bar.png)
@@ -97,13 +97,31 @@ See also the [glossary](../../docs/GLOSSARY.md), [running notes](../../docs/RUNN
 
 The `never-read-declared` rule. All 8 agents declare their never-read folders, so it found 0 real cases, and it fails only a fixture built to break it. The scan in `no-forbidden-reads` reads the code, which is the evidence. The declaration adds a line a reviewer can read, nothing more. Keep it only if reviewers use the manifest and not the scan result.
 
+### What the gate checks from evidence and what it takes on trust
+
+| Rule | Checked against | Can a manifest that lies get past it |
+| --- | --- | --- |
+| `no-forbidden-reads` | The source text of the run-time modules, following imports | Only by building a path at run time or reading outside the folder |
+| `audit-chain` | The hash chain of each committed log | Only by rewriting the whole log from the edit onward |
+| `status-assisted` | Decisions recorded in the audit log, else queue files | A log written by hand passes if its chain is valid |
+| `status-live` | A live scorecard, the run record beside it and the declared bar | A scorecard and a run record written by hand together |
+| `status-evidence` | The committed scorecard and its tags | A scorecard written by hand |
+| `eval-declared` | The bar stored in the scorecard against the declared bar | Declaring a different bar and rescoring, since no history is read |
+| `budget-set` | The live config caps against the manifest | A manifest that matches a config nobody uses |
+| `prompts-fenced` | A prompt file per step, a fence name in the code, no joined request | A fence function that does not fence |
+| `write-approval`, `high-tier-approval` | The declared approval setting only | Yes. An agent that declares `required` and writes directly passes |
+| `never-read-declared`, `manifest-valid` | The declaration only | Not applicable, they check that it exists |
+
+The approval rules are the weakest: nothing here proves that a write goes through the queue. That is for the agent's own tests, and a gate on the code path would be a different build.
+
 ## Limits
 
 - The data is synthetic and the company is invented. Nothing here is a real-world result.
 - No live model run is recorded for any agent, and the registry shows the rules baseline only. Baseline scores are not model scores.
 - The gate cannot see inside an agent. It reads the declared approval settings, the audit logs and the source text. A writer that skips its own queue is invisible to it.
-- The source scan reads path strings in the syntax tree. A path built from pieces at run time is missed. `run.py` and modules that generate inputs, validate or report accuracy may name the answer and eval folders, because that is their job.
+- The source scan reads path strings in the syntax tree. A path built from pieces at run time is missed. `run.py` and modules that generate inputs, validate or report accuracy may name the answer and eval folders, because that is their job, until a run-time module imports one of them. Then it is scanned too. An import made through `importlib` is missed.
 - Systems in the permissions matrix come from keywords in each tool's declared target. A new wording can land in "Other" until the policy lists it.
+- The decisions behind every statistic and behind the assisted condition are made by simulated reviewers. The page that shows them says so.
 - Statistics include the demo logs kept in an agent folder, and call counts exist only where an agent wrote a run summary.
 
 ## Decisions a team would need to make
@@ -112,10 +130,16 @@ The `never-read-declared` rule. All 8 agents declare their never-read folders, s
 2. Which violations may be named in `known_violations`, who signs them off and when they expire.
 3. The promotion limits: at most 30% of proposals edited or rejected, over at least 20 decisions.
 4. Whether `assisted` should need more than one decided proposal. Today the gate asks for one.
+   On the promotion page, `shadow` and `assisted` mean what the evidence supports today, and the gate now fails a declared status that has no scorecard behind it.
 5. Whether a live cap above the manifest budget is a violation or the manifest budget should follow the live cap.
 6. Which systems count as separate columns in the permissions matrix.
 7. Whether the gate should run on every pull request or only on changes under `agents/`.
 
 ## What broke while building it
 
-- The gate's first run on the real agents found two agents whose live-run caps exceeded the budget declared in their manifest: one allowed more output tokens per run, the other more calls. Both were corrected at the source, in those agents, and the two entries were then removed from `known_violations`, which is now empty.
+- The gate's first run on the real agents found two agents whose live-run caps exceeded the budget declared in their manifest: one allowed more output tokens per run, the other more calls. Both were corrected at the source, in those agents, and the two entries were removed from `known_violations`.
+- A separate review mutated the gate rule by rule. Every rule had a failing test, but five finer behaviours had none: the step and tag parts of the bar comparison, the queue fallback for decisions, `%` joined requests, nested forbidden paths, and a live verdict that fails while its checks pass. Tests were added.
+- The same review found that a hand-written live scorecard earned `live-with-approval`. The gate now also needs the run record that the live runner writes and the declared bar.
+- The review planted a read of the answer folder in a module imported by the pipeline and found it exempt by name. The scan now follows imports from run-time modules into exempt ones.
+- Three agents had been declared ahead of their evidence with the gate silent. Two of them were the already fixed budget cases. The third has no committed scorecard, which led to a twelfth rule, `status-evidence`, and one named known violation.
+- A test spelled out provider names, and a report called edited proposals "wrong" without saying the reviewers are simulated. Both were removed.

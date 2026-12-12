@@ -79,7 +79,7 @@ def promotion_md(reg, policy):
             ahead.append(a["name"])
         out.append(f"| {a['name']} | {a['promotion']['declared']} | {a['promotion']['earned']} | {yn(is_ahead)} | {_cell(first)} |")
     out += ["", "Earned means every condition of that status and of every lower status is met. Declared ahead of evidence means the manifest claims a higher status than the conditions support today. "
-            "The gate only fails the two status rules in `policy.yaml`, so this column is the stricter reading.", "",
+            "The gate fails the status rules in `policy.yaml` for a missing scorecard, missing adversarial cases, no decisions and no live run. A person deciding proposals is read from the logs, and here those are simulated reviewers, so the assisted condition shows that the approval queue is wired and used, not that real people used it.", "",
             f"Declared ahead of evidence: {', '.join(ahead) if ahead else 'none'}.", ""]
     for a in reg["agents"]:
         out += [f"## {a['name']}", "", "| Id | Status it counts toward | Condition | Met | Evidence |", "| --- | --- | --- | --- | --- |"]
@@ -107,8 +107,9 @@ def permissions_md(reg):
 def run_stats_md(reg):
     out = ["# Run statistics", "",
            "Counted from the audit logs and approval queue files each agent committed from its last run. Demo logs in an agent folder are included. "
-           "A proposal that people edit or reject is a proposal the agent got wrong, so the share of decided proposals that were edited or rejected is the cheapest quality signal here. "
-           "It is computed only from decisions by people. Writes applied without a person are shown separately.", "",
+           "Every decision in these logs was made by a simulated reviewer that follows scripted inputs, not by a person, so the figures below describe how the rules baseline and the scripts behave. They are not a measure of real quality. "
+           "With real reviewers, the share of decided proposals that were edited or rejected is the cheapest quality signal there is, and the same page would show it. "
+           "It is computed only from decisions recorded as made by a reviewer. Writes applied without a reviewer are shown separately.", "",
            "| Agent | Proposed | Approved | Edited | Rejected | Expired | Applied without a person | Executed | Edited or rejected | Model step failures sent to a person | Model calls against budget |",
            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     tot = {k: 0 for k in ("proposed", "approved", "edited", "rejected", "expired", "auto_applied", "executed")}

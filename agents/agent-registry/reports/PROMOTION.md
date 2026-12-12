@@ -25,7 +25,7 @@ The quality signal in the last tier uses the policy limits: at most 30% edited o
 | outbound-org-maps | shadow | assisted | no | L1: A live scorecard is recorded |
 | partner-compliance-audit | shadow | assisted | no | L1: A live scorecard is recorded |
 
-Earned means every condition of that status and of every lower status is met. Declared ahead of evidence means the manifest claims a higher status than the conditions support today. The gate only fails the two status rules in `policy.yaml`, so this column is the stricter reading.
+Earned means every condition of that status and of every lower status is met. Declared ahead of evidence means the manifest claims a higher status than the conditions support today. The gate fails the status rules in `policy.yaml` for a missing scorecard, missing adversarial cases, no decisions and no live run. A person deciding proposals is read from the logs, and here those are simulated reviewers, so the assisted condition shows that the approval queue is wired and used, not that real people used it.
 
 Declared ahead of evidence: ai-account-scoring.
 
