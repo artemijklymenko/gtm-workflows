@@ -103,7 +103,7 @@ def signal_touches(account, amap, steps, signals, cfg):
         if any(abs((sig["date"] - d).days) < rl["per_account_days"] for d in accepted_dates):
             outcomes.append({"signal_id": sid, "status": "held", "reason": f"another signal touch for this account is planned within {rl['per_account_days']} days"})
             continue
-        target, role = None, None
+        target, role, choice_uses_inferred = None, None, False
         for r in cfg["signal_targets"][sig["signal_type"]]:
             if r == "signal_contact":
                 c = (sig.get("contact_id") or "").strip()
@@ -111,9 +111,12 @@ def signal_touches(account, amap, steps, signals, cfg):
                     target, role = c, amap["nodes"][c]["cls"]["role"]
                     break
                 continue
-            target, _ = _pick(amap, r, set())
+            target, n_pool = _pick(amap, r, set())
             if target:
                 role = r
+                if n_pool > 1 and r in ("problem_owner", "user"):
+                    alt, _ = _pick(amap, r, set(), given_only=True)
+                    choice_uses_inferred = alt != target
                 break
         if not target:
             outcomes.append({"signal_id": sid, "status": "no_contact", "reason": "no suitable contact in the map"})
@@ -137,9 +140,9 @@ def signal_touches(account, amap, steps, signals, cfg):
         why = (f"Signal on {sig['date'].isoformat()}: {sig['signal_type'].replace('_', ' ')}. Goes to {role.replace('_', ' ')} ({_title(amap, target)}).")
         if contact != target:
             why += " Reached through their assistant."
-        if inferred_route:
+        if inferred_route or choice_uses_inferred:
             why += " This step depends on an inferred line."
         touches.append({"seq": 0, "contact_id": contact, "target_contact_id": target, "target_role": role, "via_assistant": contact != target,
-                        "planned_date": today.isoformat(), "reason": why, "depends_on_inferred_line": inferred_route, "kind": "signal", "signal_id": sid})
+                        "planned_date": today.isoformat(), "reason": why, "depends_on_inferred_line": inferred_route or choice_uses_inferred, "kind": "signal", "signal_id": sid})
         outcomes.append({"signal_id": sid, "status": "planned", "reason": ""})
     return touches, outcomes

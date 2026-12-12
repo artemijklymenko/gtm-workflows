@@ -177,3 +177,18 @@ def test_single_threaded_when_all_relevant_contacts_share_one_function():
     people = [P("K1", "Dispatch Manager", "operations", "manager", "problem_owner"), P("K2", "Dispatcher", "operations", "individual", "user")]
     cov = coverage(acct("LOG_MM"), build_account_map("A1", people), CFG)
     assert cov["single_threaded"] and cov["threads"] == 1
+
+
+def test_signal_touch_that_picks_an_owner_by_inferred_lines_says_so():
+    people = standard() + [P("K9", "Head of Fleet", "operations", "director", "problem_owner"), P("K10", "Dispatcher", "operations", "individual", "user", reports_to="K9")]
+    amap = build_account_map("A0001", people)
+    touches, _ = signal_touches(acct(), amap, [], [sig("G1", "hiring_field_staff", 3)], CFG)
+    assert touches[0]["target_contact_id"] == "K3" and touches[0]["depends_on_inferred_line"] is True
+    assert "depends on an inferred line" in touches[0]["reason"]
+
+
+def test_signal_touch_with_one_owner_does_not_claim_dependence():
+    only = [P("K1", "CEO", "general_management", "c_level", "executive_sponsor"), P("K3", "Head of Ops", "operations", "director", "problem_owner")]
+    amap = build_account_map("A0001", only)
+    touches, _ = signal_touches(acct(), amap, [], [sig("G1", "hiring_field_staff", 3)], CFG)
+    assert touches[0]["depends_on_inferred_line"] is False
