@@ -301,3 +301,58 @@ def test_package_imports_cleanly_and_has_an_entry_point(tmp_path):
             check_python_module_entry_runs_from_the_repo_root,
     ):
         check()
+
+
+# ---- review fixes: the build path, and a key that an entry module lets slip into its own text ----------------------
+
+LEAKY_ENTRY = '''
+from agentkit.evals import EvalResult, scorecard
+
+def live_entry(client):
+    key = "%s"
+    return {"scorecard": scorecard([EvalResult("case-" + key, "s", ["t-" + key], False, 0.0)], {"overall": 0.5}), "notes": "n " + key}
+''' % FAKE_KEY
+
+RAISING_ENTRY = '''
+from agentkit.model import FatalModelError
+
+def live_entry(client):
+    raise FatalModelError("provider said: bad request for %s")
+''' % FAKE_KEY
+
+
+def test_main_refuses_an_existing_folder_outside_the_repo_even_when_asked_to_run(tmp_path, monkeypatch, capsys):
+    b = make_build(tmp_path)
+    monkeypatch.setenv(KEY_VAR, FAKE_KEY)
+    assert main([str(b)]) == 2
+    assert "inside the repository" in capsys.readouterr().out and files(b) == []
+
+
+def test_main_refuses_a_link_inside_the_repo_that_points_outside(tmp_path, monkeypatch, capsys):
+    b = make_build(tmp_path)
+    link = conftest.ROOT / "agentkit" / "tests" / "_tmp_link_for_main"
+    monkeypatch.setenv(KEY_VAR, FAKE_KEY)
+    try:
+        link.symlink_to(b, target_is_directory=True)
+        assert main(["agentkit/tests/_tmp_link_for_main"]) == 2
+    finally:
+        link.unlink()
+    assert "inside the repository" in capsys.readouterr().out and files(b) == []
+
+
+def test_a_key_inside_text_from_the_entry_module_never_reaches_a_result_file(tmp_path):
+    b = make_build(tmp_path, entry=LEAKY_ENTRY)
+    out = run_live(b, env={KEY_VAR: FAKE_KEY}, sdk=ok_sdk())
+    assert out["ran"] and out["reason"] == "completed"
+    for p in (b / "live" / "results").iterdir():
+        assert FAKE_KEY not in p.read_text(), p.name
+    assert "case-[redacted]" in (b / "live" / "results" / "scorecard.md").read_text()
+
+
+def test_a_key_inside_a_stop_reason_never_reaches_the_run_summary(tmp_path):
+    b = make_build(tmp_path, entry=RAISING_ENTRY)
+    out = run_live(b, env={KEY_VAR: FAKE_KEY}, sdk=ok_sdk())
+    assert out["reason"] == "fatal_error"
+    for p in (b / "live" / "results").iterdir():
+        assert FAKE_KEY not in p.read_text(), p.name
+    assert "[redacted]" in (b / "live" / "results" / "run_summary.json").read_text()
