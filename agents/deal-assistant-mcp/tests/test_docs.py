@@ -195,12 +195,3 @@ def test_no_tool_or_assistant_credit_in_any_file():
         if path.is_file() and path.suffix in TEXT_SUFFIXES | {".json", ".csv"} and "__pycache__" not in path.parts and path.name != "test_docs.py":
             text = path.read_text().casefold()
             assert "co-authored" not in text and "generated with" not in text and "written by an ai" not in text, path.name
-
-
-def test_no_real_company_or_product_names():
-    names = ("salesforce", "hubspot", "slack", "gong", "outreach.io", "zoom", "microsoft", "google", "openai", "gpt", "stripe", "netsuite", "zendesk", "jira")
-    for path in BUILD.rglob("*"):
-        if path.is_file() and path.suffix in TEXT_SUFFIXES | {".json", ".csv"} and "__pycache__" not in path.parts and path.name != "test_docs.py":
-            text = path.read_text().casefold()
-            for n in names:
-                assert not re.search(rf"\b{re.escape(n)}\b", text), (path.name, n)

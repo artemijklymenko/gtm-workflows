@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from agentkit.live import NO_KEY, NOT_REQUESTED, run_live
+from agentkit.live import KEY_VAR, NO_KEY, NOT_REQUESTED, run_live
 from agentkit.model import LIVE_KEYS
 
 from dealassist.live_entry import live_entry
@@ -19,7 +19,7 @@ TEXT_SUFFIXES = {".py", ".md", ".yaml", ".yml", ".txt", ".json", ".csv", ".jsonl
 def test_the_live_run_is_switched_off_and_writes_nothing():
     req = yaml.safe_load((BUILD / "live" / "run_request.yaml").read_text())
     assert req["run"] is False and req["date"] == "2026-12-11"
-    res = run_live(BUILD, env={"ANTHROPIC_API_KEY": "x"})
+    res = run_live(BUILD, env={KEY_VAR: "x"})
     assert res["ran"] is False and res["reason"] == NOT_REQUESTED
     assert not (BUILD / "live" / "results").exists()
 
@@ -46,14 +46,15 @@ def test_the_live_call_cap_is_inside_the_budget_declared_in_the_manifest():
     assert cfg["max_calls"] <= manifest["budget"]["max_calls_per_run"]
 
 
-def test_the_model_id_appears_only_in_the_live_config():
+def test_the_model_id_and_provider_appear_only_in_the_live_files():
+    cfg = yaml.safe_load((BUILD / "live" / "live_config.yaml").read_text())
+    needles = [re.escape(cfg["model"].split("-")[0] + "-"), re.escape(cfg["provider"])]
     hits = []
     for path in BUILD.rglob("*"):
         if path.is_file() and path.suffix in TEXT_SUFFIXES and "__pycache__" not in path.parts and path.name != "test_live.py":
-            if re.search(r"claude-|anthropic", path.read_text(), re.I):
+            if any(re.search(n, path.read_text(), re.I) for n in needles):
                 hits.append(path.relative_to(BUILD).as_posix())
     assert sorted(hits) == ["live/live_config.yaml", "requirements-live.txt"], hits
-    assert "claude-" in (BUILD / "live" / "live_config.yaml").read_text()
 
 
 def test_live_entry_runs_the_same_suite_with_any_client_and_returns_a_scorecard():
@@ -63,5 +64,6 @@ def test_live_entry_runs_the_same_suite_with_any_client_and_returns_a_scorecard(
 
 def test_the_live_requirements_are_separate_from_the_base_ones():
     base = (BUILD / "requirements.txt").read_text()
-    assert "anthropic" not in base.lower() and "mcp==" in base
+    extra = [re.split(r"[<>=!~ ]", l.strip())[0].lower() for l in (BUILD / "requirements-live.txt").read_text().splitlines() if l.strip() and not l.startswith(("-", "#"))]
+    assert extra and "mcp==" in base and not [name for name in extra if name in base.lower()]
     assert "-r requirements.txt" in (BUILD / "requirements-live.txt").read_text()
