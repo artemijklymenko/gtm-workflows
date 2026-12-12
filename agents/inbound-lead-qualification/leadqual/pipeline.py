@@ -120,6 +120,10 @@ class Pipeline:
         row.update(decision="edited" if outcome == "edit" else "approved", decided_at=done["executed_at"])
 
     def _send(self, prop, rep):
+        """The writer. It is only called by `queue.execute`, and it checks again that the queue holds this exact content as approved."""
+        held = self.queue.get(prop["id"])
+        if held["status"] != "approved" or held["payload"] != prop["payload"] or held["fingerprint"] != held["approved_fingerprint"]:
+            raise ApprovalError(f"cannot send {prop['id']}: the queue does not hold this content as approved")
         if any(s["proposal_id"] == prop["id"] for s in self.run.sent):
             return {"already_sent": True}
         p = prop["payload"]

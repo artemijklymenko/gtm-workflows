@@ -182,3 +182,50 @@ def test_the_committed_outputs_have_one_row_per_lead_and_a_matching_audit_head()
     assert len(rows) == len({r["submission_id"] for r in rows}) > 400
     assert verify(BUILD / "out" / "audit_routing.jsonl") and verify(BUILD / "out" / "audit_approvals.jsonl")
     assert budget["stopped_at_cap"] is False and budget["calls"] <= CFG["budget"]["max_calls_per_run"]
+
+
+# ---- a reply cannot leave without an approval ------------------------------------------------------------------------
+
+def _small_pipeline(tmp_path):
+    from leadqual.pipeline import Pipeline
+    d = subset(tmp_path, 60)
+    pl = Pipeline(CFG, d, tmp_path / "work")
+    pl.execute()
+    return pl
+
+
+def test_calling_the_writer_directly_cannot_send_an_unapproved_draft(tmp_path):
+    from agentkit.approval import ApprovalError
+    pl = _small_pipeline(tmp_path)
+    prop = pl.queue.propose("send_first_reply", "email:lead/L-9999", {"lead_id": "L-9999", "to": "x@mail-provider-a.example", "subject": "s", "body": "b", "language": "en"}, "r", [], "leadqual-agent", "high")
+    before = len(pl.run.sent)
+    with pytest.raises(ApprovalError):
+        pl._send(prop, pl.crm.reps["R04"])
+    assert len(pl.run.sent) == before
+
+
+def test_the_writer_refuses_content_that_differs_from_what_was_approved(tmp_path):
+    from agentkit.approval import ApprovalError
+    pl = _small_pipeline(tmp_path)
+    prop = pl.queue.propose("send_first_reply", "email:lead/L-9998", {"lead_id": "L-9998", "to": "x@mail-provider-a.example", "subject": "s", "body": "b", "language": "en"}, "r", [], "leadqual-agent", "high")
+    pl.queue.approve(prop["id"], by="rep")
+    forged = dict(prop, payload=dict(prop["payload"], body="a different text"))
+    with pytest.raises(ApprovalError):
+        pl._send(forged, pl.crm.reps["R04"])
+
+
+def test_the_agent_cannot_approve_its_own_draft_in_the_run_queue(tmp_path):
+    from agentkit.approval import ApprovalError
+    pl = _small_pipeline(tmp_path)
+    prop = pl.queue.propose("send_first_reply", "email:lead/L-9997", {"lead_id": "L-9997", "to": "x@mail-provider-a.example", "subject": "s", "body": "b", "language": "en"}, "r", [], "leadqual-agent", "high")
+    with pytest.raises(ApprovalError, match="self approval"):
+        pl.queue.approve(prop["id"], by="leadqual-agent")
+
+
+def test_every_sent_reply_has_a_person_approval_in_the_audit_log(full):
+    run, _ = full
+    from agentkit.audit import read_entries
+    entries = read_entries(run.audit_paths["approvals"])
+    approved = {e["subject"] for e in entries if e["event"] in ("approved", "edited_and_approved")}
+    assert run.sent and all(s["proposal_id"] in approved for s in run.sent)
+    assert not [e for e in entries if e["event"] == "auto_approved"]
