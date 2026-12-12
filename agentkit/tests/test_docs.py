@@ -1,11 +1,11 @@
 """Checks on the repository hygiene rules that apply to this build: docs, source, workflow, metadata."""
 import ast
 import re
-from pathlib import Path
 
 import yaml
-from agentkit.guard import INSTRUCTION_PATTERNS, find_instruction_like
 from conftest import ROOT
+
+from agentkit.guard import INSTRUCTION_PATTERNS, find_instruction_like
 
 KIT = ROOT / "agentkit"
 README = (KIT / "README.md").read_text()

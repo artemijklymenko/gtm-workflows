@@ -2,13 +2,13 @@ import json
 import subprocess
 import sys
 
+import conftest
 import pytest
 import yaml
-from agentkit.evals import run_evals, scorecard
-from agentkit.live import KEY_VAR, NO_KEY, NOT_REQUESTED, LiveSetupError, main, run_live
-from stubs import FAKE_KEY, SCHEMA, FakeStatusError, StubSDK, live_cfg, reply
-import conftest
 from conftest import sub
+from stubs import FAKE_KEY, FakeStatusError, StubSDK, live_cfg, reply
+
+from agentkit.live import KEY_VAR, NO_KEY, NOT_REQUESTED, LiveSetupError, main, run_live
 
 ENTRY = '''
 from agentkit.evals import run_evals, scorecard

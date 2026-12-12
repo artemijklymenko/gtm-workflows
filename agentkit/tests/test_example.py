@@ -5,10 +5,11 @@ import sys
 from contextlib import redirect_stdout
 
 import yaml
+from conftest import ROOT
+
 from agentkit.audit import verify
 from agentkit.examples.minimal_agent.agent import HERE, SCHEMA, baseline_classify, main
 from agentkit.manifest import load_manifest
-from conftest import ROOT
 
 README = (ROOT / "agentkit" / "README.md").read_text()
 

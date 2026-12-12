@@ -1,6 +1,6 @@
 import pytest
-from agentkit.guard import (clean_text, fence, find_instruction_like, grounded, redact_contact_details, scan_output,
-                            FENCE_NOTE)
+
+from agentkit.guard import FENCE_NOTE, clean_text, fence, find_instruction_like, grounded, redact_contact_details, scan_output
 
 
 def check_clean_text_control_chars_become_spaces():

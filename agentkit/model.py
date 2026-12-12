@@ -255,7 +255,7 @@ class LiveClient(ModelClient):
 
     def _sdk(self):
         if self._client is None:
-            import anthropic                          # lazy: only a live run needs the package
+            import anthropic  # lazy: only a live run needs the package
             # max_retries=0: this class does its own single retry, so the request count is exact.
             self._client = anthropic.Anthropic(api_key=self._secret, max_retries=0, timeout=self.cfg["timeout_seconds"])
         return self._client

@@ -2,10 +2,24 @@ import json
 import sys
 
 import pytest
-from agentkit.model import (AuthStop, BaselineClient, BaselineError, CallCapReached, FatalModelError, LiveClient,
-                            ModelError, ReplayClient, ReplayError, classify, extract_json, request_hash, scrub)
-from stubs import FAKE_KEY, SCHEMA, APITimeoutError, FakeStatusError, StubSDK, live_cfg, reply
 from conftest import sub
+from stubs import FAKE_KEY, SCHEMA, APITimeoutError, FakeStatusError, StubSDK, live_cfg, reply
+
+from agentkit.model import (
+    AuthStop,
+    BaselineClient,
+    BaselineError,
+    CallCapReached,
+    FatalModelError,
+    LiveClient,
+    ModelError,
+    ReplayClient,
+    ReplayError,
+    classify,
+    extract_json,
+    request_hash,
+    scrub,
+)
 
 ARGS = dict(step="classify", system="sys", user="usr", schema=SCHEMA, max_output_tokens=100)
 

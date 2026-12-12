@@ -1,10 +1,11 @@
 import json
 
 import pytest
+from conftest import sub
+
 from agentkit.approval import ApprovalError, ApprovalQueue, fingerprint, valid_id
 from agentkit.audit import AuditLog, verify
 from agentkit.clock import FixedClock
-from conftest import sub
 
 PAYLOAD = {"note": "Asked for a quote for 40 seats", "record": "A-0001"}
 

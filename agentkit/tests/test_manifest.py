@@ -2,8 +2,9 @@ import copy
 
 import pytest
 import yaml
-from agentkit.manifest import ManifestError, load_manifest, validate_manifest
 from conftest import sub
+
+from agentkit.manifest import ManifestError, load_manifest, validate_manifest
 
 GOOD = {
     "name": "demo-agent", "purpose": "Classify a support message and propose a CRM note.", "owner_role": "Head of Revenue Operations",

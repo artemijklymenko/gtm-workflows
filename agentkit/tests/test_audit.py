@@ -1,10 +1,11 @@
 import json
 
 import pytest
+from conftest import sub
+
 from agentkit.audit import GENESIS, AuditLog, entry_hash, read_entries, verify
 from agentkit.clock import FixedClock
 from agentkit.paths import repo_root
-from conftest import sub
 
 
 def new_log(folder):
