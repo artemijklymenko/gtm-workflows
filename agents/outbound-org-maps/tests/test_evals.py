@@ -2,11 +2,12 @@ import collections
 
 import pytest
 import yaml
-from agentkit.evals import load_cases
 from orgmap.common import BUILD
 from orgmap.evalrun import evaluate, pass_bar
 from orgmap.taxonomy import FUNCTIONS, ROLES, SENIORITY, role_rule
 from stubs import baseline
+
+from agentkit.evals import load_cases
 
 CASES = load_cases(BUILD / "evals" / "cases.yaml")
 TITLES = [c for c in CASES if c["step"] == "classify_title"]

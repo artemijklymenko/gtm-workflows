@@ -1,16 +1,15 @@
+import json
 import shutil
 from pathlib import Path
 
 import yaml
-from agentkit.evals import scorecard
-from agentkit.live import KEY_VAR, NO_KEY, NOT_REQUESTED, run_live
-from agentkit.manifest import load_manifest
 from orgmap.common import BUILD, load_config
 from orgmap.evalrun import evaluate, pass_bar
 from orgmap.reports import write_evals_report
 from stubs import FAKE_KEY, StubSDK, baseline, reply
 
-import json
+from agentkit.live import KEY_VAR, NO_KEY, NOT_REQUESTED, run_live
+from agentkit.manifest import load_manifest
 
 CLASSIFY_REPLY = json.dumps({"function": "operations", "seniority": "manager", "role": "problem_owner", "confidence": 0.9, "reason": "x", "quote": "Manager"})
 

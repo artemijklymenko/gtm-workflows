@@ -1,7 +1,7 @@
-from agentkit.model import ModelResult
-from agentkit.evals import load_cases
-from orgmap.common import BUILD, load_config
+from orgmap.common import BUILD
 from orgmap.evalrun import draft_grader
+
+from agentkit.evals import load_cases
 
 
 def grade_with(opener, case_id):

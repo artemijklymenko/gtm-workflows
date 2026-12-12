@@ -16,7 +16,7 @@ from agentkit.model import BaselineClient, RunStopped
 
 from .budget import BudgetedClient
 from .classify import Classifier, baseline_classify, strip_instruction
-from .common import BUILD, as_of, load_config, read_csv, repo_root, write_csv, write_json, write_jsonl
+from .common import BUILD, load_config, read_csv, repo_root, write_csv, write_json, write_jsonl
 from .coverage import coverage
 from .draft import Drafter, baseline_draft, safe_signal
 from .load import InputError, load_inputs

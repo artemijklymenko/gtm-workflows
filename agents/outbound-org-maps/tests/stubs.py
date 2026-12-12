@@ -1,6 +1,7 @@
-from agentkit.model import BaselineClient, ModelResult
 from orgmap.classify import baseline_classify
 from orgmap.draft import baseline_draft
+
+from agentkit.model import BaselineClient, ModelResult
 
 
 def baseline():

@@ -1,8 +1,7 @@
 """Markdown reports, charts and results.json, all written from the run's own data."""
 from collections import Counter
-from pathlib import Path
 
-from agentkit.evals import load_recorded_live, render_scorecard_md, write_scorecard
+from agentkit.evals import render_scorecard_md, write_scorecard
 
 from .charts import ROLE_NAMES, accuracy_chart, coverage_chart, removed_chart
 from .common import write_json

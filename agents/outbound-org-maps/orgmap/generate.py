@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .common import BUILD, as_of, load_config, read_csv, repo_root, write_csv
 from .taxonomy import role_rule
-from .titledata import (ARCHETYPES, CITIES, DEPARTMENTS, FIRST_NAMES, INFLATED, LANGUAGE_BY_COUNTRY, T, VAGUE)
+from .titledata import ARCHETYPES, CITIES, DEPARTMENTS, FIRST_NAMES, INFLATED, LANGUAGE_BY_COUNTRY, VAGUE, T
 
 TARGET_FIELDS = ["account_id", "name", "segment_id", "country", "employees", "field_workers", "number_of_sites", "current_tooling",
                  "hiring_field_staff", "owner_ae_id", "fit_score"]

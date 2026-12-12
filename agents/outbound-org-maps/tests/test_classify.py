@@ -1,8 +1,9 @@
 import pytest
-from agentkit.model import CallCapReached
 from orgmap.budget import BudgetedClient
 from orgmap.classify import SYSTEM, Classifier, baseline_classify
 from stubs import FailingClient, FixedClient, baseline
+
+from agentkit.model import CallCapReached
 
 
 def b(title, dept=""):

@@ -2,7 +2,6 @@
 from collections import Counter, defaultdict
 
 from .common import BUILD, read_csv
-from .taxonomy import RELEVANT_ROLES
 
 
 def load_truth(build=None):

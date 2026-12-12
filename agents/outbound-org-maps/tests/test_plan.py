@@ -1,9 +1,10 @@
 from datetime import date
 
-from helpers import CFG, P, acct, standard
 from orgmap.coverage import coverage
 from orgmap.mapping import build_account_map
 from orgmap.plan import entry_plan, signal_touches
+
+from helpers import CFG, P, acct, standard
 
 
 def plan(people, segment="LOG_MM", **kw):

@@ -34,12 +34,13 @@ def main(argv=None):
     print(f"pipeline: {s['accounts']} accounts, {s['contacts_mapped']} contacts mapped, {s['model_calls']} step calls, {s['proposals']}, audit chain {'ok' if s['audit_ok'] else 'BROKEN'}")
     if pipeline_only:
         return 0
-    from agentkit.evals import load_recorded_live
+    from orgmap.common import load_config
     from orgmap.cut import cut_analysis
     from orgmap.evalrun import evaluate
     from orgmap.reports import write_all
     from orgmap.validate import load_truth, validate
-    from orgmap.common import load_config
+
+    from agentkit.evals import load_recorded_live
     cfg = load_config()
     card = evaluate(default_client())
     truth = load_truth()

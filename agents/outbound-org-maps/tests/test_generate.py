@@ -1,7 +1,5 @@
 import collections
-import csv
 import shutil
-from pathlib import Path
 
 import pytest
 from orgmap.common import BUILD, load_config, read_csv
