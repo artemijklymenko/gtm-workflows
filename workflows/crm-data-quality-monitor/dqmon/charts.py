@@ -1,5 +1,4 @@
 """Three charts. matplotlib, Agg backend, house style from the repo conventions."""
-from pathlib import Path
 
 import matplotlib
 

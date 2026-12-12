@@ -1,6 +1,6 @@
 import pytest
-
 from dqmon import dups
+
 from helpers import CFG, RULES, account, contact, state
 
 W = CFG["duplicates"]["accounts"]["weights"]

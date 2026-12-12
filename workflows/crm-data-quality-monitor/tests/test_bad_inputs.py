@@ -1,11 +1,9 @@
 """Missing, empty, malformed, duplicate and out-of-range inputs end in a clear message or a quarantined row."""
 import csv
 import shutil
-from copy import deepcopy
 from pathlib import Path
 
 import pytest
-
 from dqmon import crmio, pipeline, sim
 from dqmon.config import InputError, load_config
 from dqmon.crmio import State, apply_arrival, read_csv
@@ -180,7 +178,8 @@ def test_config_missing_is_a_clear_error(tmp_path):
 
 
 def test_run_py_exits_with_code_2_and_no_traceback_on_a_missing_input(fresh):
-    import subprocess, sys
+    import subprocess
+    import sys
     (fresh / "crm_deals.csv").unlink()
     r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent.parent / "run.py"), "--monitor-only", "--inputs", str(fresh)],
                        capture_output=True, text=True)

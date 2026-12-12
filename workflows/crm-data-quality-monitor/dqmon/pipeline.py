@@ -1,11 +1,9 @@
 """The monitor run (no answer key) and the writers for its outputs."""
-import csv
 import json
 import shutil
 from pathlib import Path
 
 from . import crmio, sim
-from .config import dirs, load_config
 from .rules import load_rules
 
 FINDING_COLS = ["finding_id", "rule_id", "object", "record", "score_object", "score_record", "severity", "owner", "first_seen", "episode_start", "last_seen", "episodes",

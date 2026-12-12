@@ -1,13 +1,9 @@
 import csv
 import json
 import re
-import shutil
-from datetime import date
 from pathlib import Path
 
 import pytest
-
-from dqmon import pipeline
 from dqmon.validate import read_key
 
 BUILD = Path(__file__).resolve().parent.parent

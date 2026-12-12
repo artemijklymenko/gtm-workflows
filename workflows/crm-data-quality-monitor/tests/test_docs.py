@@ -112,7 +112,7 @@ def test_validation_claims_in_the_readme_match_validation_md():
     full, nocity = rows["all five signals"], rows["without city"]
     cut = section("The step to cut")
     assert f"{nocity[2]} true and {nocity[3]} false" in cut and f"{full[2]} true and {full[3]} false" in cut
-    assert f"Two likely pairs fall to possible" in cut and int(full[0]) - int(nocity[0]) == 2
+    assert "Two likely pairs fall to possible" in cut and int(full[0]) - int(nocity[0]) == 2
 
 
 def test_open_findings_without_owner_action_matches_the_report():

@@ -8,7 +8,6 @@ import difflib
 import json
 import math
 import random
-import re
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -17,8 +16,7 @@ import yaml
 from . import textnorm as tn
 from .config import BUILD, repo_root
 from .crmio import write_csv
-from .schema import (ACCOUNT_COLS, ARRIVAL_COLS, CONTACT_COLS, DEAL_COLS, DECISION_COLS, EDIT_COLS, ENROL_COLS,
-                     USER_COLS)
+from .schema import ACCOUNT_COLS, ARRIVAL_COLS, CONTACT_COLS, DEAL_COLS, DECISION_COLS, EDIT_COLS, ENROL_COLS, USER_COLS
 
 FIRST = ["Mira", "Ines", "Karel", "Lena", "Piotr", "Anika", "Joris", "Sana", "Matteo", "Elin", "Bruno", "Hana", "Luca",
          "Freya", "Nils", "Petra", "Davor", "Alma", "Rui", "Katja", "Ilan", "Marta", "Oskar", "Vera", "Dario", "Yara",

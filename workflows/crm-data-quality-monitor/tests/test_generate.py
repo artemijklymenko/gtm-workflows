@@ -1,9 +1,7 @@
 import csv
 import filecmp
-from pathlib import Path
 
 import pytest
-
 from dqmon.config import load_config
 from dqmon.gen_inputs import generate
 from dqmon.rules import load_rules

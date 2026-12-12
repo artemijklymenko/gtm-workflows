@@ -2,8 +2,8 @@
 from datetime import timedelta
 
 import pytest
-
 from dqmon import sim
+
 from helpers import CFG, DAY, RULES, account, contact, state
 
 

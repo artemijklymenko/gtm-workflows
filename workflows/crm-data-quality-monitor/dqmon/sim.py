@@ -1,10 +1,9 @@
 """The 45-day simulation. Three worlds share the same arrivals: A no monitor, B automatic fixes only, C the full monitor."""
 from datetime import date, timedelta
-from pathlib import Path
 
 from . import digest as dg
 from . import dups, fixes, merge, score
-from .crmio import (load_arrivals, load_decisions, load_edits, load_state, apply_arrival)
+from .crmio import apply_arrival, load_arrivals, load_decisions, load_edits, load_state
 from .ledger import Ledger
 from .scan import Router, fid, scan_fields
 

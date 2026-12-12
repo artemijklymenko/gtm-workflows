@@ -1,7 +1,7 @@
-import pytest
 
 from dqmon import fixes
 from dqmon.scan import scan_fields
+
 from helpers import CFG, DAY, RULES, account, contact, deal, state
 
 

@@ -1,7 +1,7 @@
 """Normalisation used by matching and by the safe fixes. Pure functions, no state."""
 import re
 import unicodedata
-from functools import lru_cache
+from functools import cache
 
 import yaml
 
@@ -19,25 +19,25 @@ def maps(path=None):
     return _MAPS
 
 
-@lru_cache(maxsize=None)
+@cache
 def fold(s):
     s = unicodedata.normalize("NFKD", s or "")
     return "".join(c for c in s if not unicodedata.combining(c))
 
 
-@lru_cache(maxsize=None)
+@cache
 def key(s):
     """Lower case, accents folded, & read as and, everything but letters and digits becomes one space."""
     s = fold(s).casefold().replace("&", " and ")
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
-@lru_cache(maxsize=None)
+@cache
 def _suffixes():
     return frozenset(key(x) for x in maps()["legal_suffixes"])
 
 
-@lru_cache(maxsize=None)
+@cache
 def norm_name(name):
     toks = key(name).split()
     suf = _suffixes()
@@ -97,12 +97,12 @@ def _map_lookup(kind):
     return out
 
 
-@lru_cache(maxsize=None)
+@cache
 def _lookup(kind):
     return _map_lookup(kind)
 
 
-@lru_cache(maxsize=None)
+@cache
 def canonical(kind, value):
     """Canonical spelling for a country or industry, or None if the value is not in the map."""
     return _lookup(kind).get(key(value))

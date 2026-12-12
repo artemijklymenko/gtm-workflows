@@ -1,5 +1,4 @@
 """Markdown reports. Every number comes from the worlds or the validation results, so a doc test can recompute it."""
-import json
 from collections import Counter, defaultdict
 from datetime import date
 
@@ -215,6 +214,6 @@ def prevention_md(cfg, worlds, rules):
         both = " (likely and possible tiers together)" if "DUP-LIKELY" in rid else ""
         L += [f"## {i}. {rid} ({n} findings{both})", "", f"- What arrives: {r['description']}",
               f"- Setting that would stop it: {extra[0]}", f"- What still gets through: {extra[1] or 'Not assessed.'}",
-              f"- What it breaks: " + "; ".join(f"{b['build']} ({b['effect']})" for b in r["breaks"]), ""]
+              "- What it breaks: " + "; ".join(f"{b['build']} ({b['effect']})" for b in r["breaks"]), ""]
     L += ["The monitor stays useful after these are in place. Entry rules do not cover imports, integrations and records that were already wrong.", ""]
     return "\n".join(L)

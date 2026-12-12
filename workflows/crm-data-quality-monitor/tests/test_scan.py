@@ -1,8 +1,8 @@
 from datetime import date
 
 import pytest
-
 from dqmon.scan import fid, scan_fields
+
 from helpers import CFG, DAY, RULES, account, contact, deal, enrol, state
 
 

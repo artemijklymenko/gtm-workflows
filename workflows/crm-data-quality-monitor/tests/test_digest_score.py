@@ -1,10 +1,10 @@
-from datetime import date, timedelta
+from datetime import timedelta
 
 import pytest
-
 from dqmon import digest, score
 from dqmon.ledger import Ledger
 from dqmon.scan import fid
+
 from helpers import CFG, DAY, RULES, account, contact, deal, state
 
 

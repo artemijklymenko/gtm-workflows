@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from .config import InputError
-from .schema import (ARRIVAL_COLS, DECISION_COLS, EDIT_COLS, TABLES)
+from .schema import ARRIVAL_COLS, DECISION_COLS, EDIT_COLS, TABLES
 
 BOOL_COLS = {"is_decision_maker", "do_not_contact", "active"}
 DATE_COLS = {"created_date", "last_activity_date", "close_date", "deactivated_on", "date", "earliest_day"}

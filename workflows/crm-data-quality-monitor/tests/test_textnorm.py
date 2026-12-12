@@ -1,5 +1,4 @@
 import pytest
-
 from dqmon import textnorm as tn
 
 

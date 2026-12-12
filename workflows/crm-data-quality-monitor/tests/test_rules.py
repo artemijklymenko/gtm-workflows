@@ -2,7 +2,6 @@ from pathlib import Path
 
 import pytest
 import yaml
-
 from dqmon.config import InputError
 from dqmon.rules import check_rules, load_rules
 

@@ -1,6 +1,6 @@
 import pytest
-
 from dqmon import merge
+
 from helpers import account, contact, deal, enrol, state
 
 
