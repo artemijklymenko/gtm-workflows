@@ -2,7 +2,6 @@ import csv
 from datetime import datetime
 
 import pytest
-
 from leadqual.common import BUILD, load_config
 from leadqual.crm import Crm
 from leadqual.enrich import Enrichment

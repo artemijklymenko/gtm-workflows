@@ -3,15 +3,15 @@ import json
 from datetime import datetime
 
 import pytest
-from agentkit.audit import verify
-
 from leadqual.approval_demo import run_demo
 from leadqual.budget import CappedClient
 from leadqual.fastaudit import ArchivingQueue, FastAuditLog
 from leadqual.injection import find_instruction_like
 from leadqual.read_message import baseline_read_message, system_prompt, user_text
-from agentkit.model import BaselineClient, CallCapReached
+
+from agentkit.audit import verify
 from agentkit.clock import FixedClock
+from agentkit.model import BaselineClient, CallCapReached
 
 DRAFTS = [{"lead_id": f"L-{i}", "to": f"x{i}@mail-provider-a.example", "subject": "Your enquiry", "body": f"Hello,\n\nThanks.\n\nBest regards,\nMarta {i}", "language": "en"} for i in range(4)]
 

@@ -3,7 +3,6 @@ import json
 import re
 
 import yaml
-
 from leadqual.common import BUILD
 
 README = (BUILD / "README.md").read_text(encoding="utf-8")

@@ -1,5 +1,4 @@
 import pytest
-
 from leadqual.common import BUILD, load_config
 from leadqual.crm import Crm
 from leadqual.fit import assess, band_conflict, size_band, vertical_from_text

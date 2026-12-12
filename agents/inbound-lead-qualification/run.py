@@ -7,7 +7,6 @@ Needs no network and no key. The model steps run as the rules baseline. Same see
 import copy
 import csv
 import json
-import shutil
 import sys
 import tempfile
 from datetime import datetime
@@ -16,16 +15,15 @@ from pathlib import Path
 BUILD = Path(__file__).resolve().parent
 sys.path.insert(0, str(BUILD))
 
-from leadqual import common                                                   # noqa: E402  puts the repo root on sys.path
-from leadqual.common import ROOT, load_config                                 # noqa: E402
-from leadqual.approval_demo import run_demo                                   # noqa: E402
-from leadqual.evals_run import make_graders, run_suite                        # noqa: E402
-from leadqual.gen_inputs import generate                                      # noqa: E402
-from leadqual.intake import IntakeError                                       # noqa: E402
-from leadqual.outputs import write_outputs                                    # noqa: E402
-from leadqual.pipeline import run_pipeline                                    # noqa: E402
-from leadqual import reports                                                  # noqa: E402
-from leadqual.validation import validate                                      # noqa: E402
+from leadqual import reports  # noqa: E402
+from leadqual.approval_demo import run_demo  # noqa: E402
+from leadqual.common import ROOT, load_config  # noqa: E402
+from leadqual.evals_run import make_graders, run_suite  # noqa: E402
+from leadqual.gen_inputs import generate  # noqa: E402
+from leadqual.intake import IntakeError  # noqa: E402
+from leadqual.outputs import write_outputs  # noqa: E402
+from leadqual.pipeline import run_pipeline  # noqa: E402
+from leadqual.validation import validate  # noqa: E402
 
 
 def read_messages(leads_path):

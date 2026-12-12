@@ -1,7 +1,6 @@
 import itertools
 
 import pytest
-
 from leadqual.common import load_config
 from leadqual.routing import decide
 

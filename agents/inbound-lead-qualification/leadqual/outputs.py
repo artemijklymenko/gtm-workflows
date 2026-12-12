@@ -1,5 +1,4 @@
 """Writes the run to out/. Same input, same bytes."""
-import csv
 import json
 import shutil
 from collections import defaultdict

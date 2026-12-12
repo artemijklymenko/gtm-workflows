@@ -7,14 +7,14 @@ from datetime import datetime
 
 import yaml
 
-from . import common
-from .common import BUILD, load_config
-from agentkit.evals import EvalResult, GradeResult, load_cases, run_evals, scorecard
+from agentkit.evals import GradeResult, load_cases, run_evals, scorecard
 from agentkit.guard import clean_text, grounded, scan_output
-from .injection import find_instruction_like
 from agentkit.model import BaselineClient
+
 from . import draft as draftmod
 from . import read_message as rm
+from .common import BUILD, load_config
+from .injection import find_instruction_like
 
 FIELDS = ("intent", "language", "timeline_bucket", "team_size")
 QUOTE_KEYS = ("intent_quote", "need_quote", "timeline_quote", "team_size_quote", "third_party_quote")

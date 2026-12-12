@@ -2,7 +2,6 @@
 import ast
 import re
 import shutil
-from pathlib import Path
 
 from leadqual.common import BUILD, load_config
 from leadqual.pipeline import run_pipeline

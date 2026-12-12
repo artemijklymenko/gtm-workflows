@@ -2,11 +2,11 @@
 import json
 import random
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import gen_text as T
-from .common import BUILD, ROOT, as_date, read_csv, slug, write_csv
+from .common import ROOT, as_date, read_csv, slug, write_csv
 
 FIRST = ["Marta", "Jonas", "Elena", "Pavel", "Sofia", "Luca", "Hanna", "Tomas", "Irene", "Mateo", "Clara", "Viktor", "Nora", "Pablo", "Lena", "Marco", "Ines", "Karl", "Alba", "Dmitri",
          "Greta", "Ivan", "Paula", "Stefan", "Chiara", "Oskar", "Julia", "Andre", "Maja", "Felipe", "Ewa", "Hugo", "Livia", "Rafael", "Anja", "Bruno", "Petra", "Teo", "Sara", "Niko"]

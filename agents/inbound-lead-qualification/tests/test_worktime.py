@@ -1,7 +1,6 @@
 from datetime import date, datetime, time
 
 import pytest
-
 from leadqual.common import BUILD, load_config
 from leadqual.crm import Crm
 from leadqual.worktime import WorkCalendar

@@ -1,10 +1,10 @@
 import re
 
 import pytest
-from agentkit.model import BaselineClient, CallCapReached
-
 from leadqual.common import BUILD, load_config
 from leadqual.draft import SCHEMA, baseline_draft_reply, check_draft, draft_reply, load_brief, system_prompt, user_text
+
+from agentkit.model import BaselineClient, CallCapReached
 
 CFG = load_config()
 BRIEF, CLAIMS = load_brief()
@@ -188,7 +188,7 @@ def test_no_reply_template_speaks_in_the_first_person():
 
 def test_the_rep_edit_line_and_the_committed_replies_have_no_first_person_outside_the_leads_own_words():
     import json
-    from leadqual.common import BUILD
+
     from leadqual.pipeline import EDIT_LINE
     for lang, text in EDIT_LINE.items():
         assert not (FIRST_PERSON_EN if lang == "en" else FIRST_PERSON_OTHER).search(text), text

@@ -1,9 +1,7 @@
-import csv
 import json
 from collections import Counter
 
 import pytest
-
 from leadqual.common import BUILD, load_config, read_csv
 from leadqual.gen_inputs import band_of, expected_route, generate, size_band, true_fit
 

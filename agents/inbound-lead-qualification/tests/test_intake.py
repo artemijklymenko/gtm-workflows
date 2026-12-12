@@ -2,7 +2,6 @@ import json
 from datetime import datetime
 
 import pytest
-
 from leadqual.common import BUILD, load_config
 from leadqual.intake import IntakeError, lead_key, read_leads, validate
 

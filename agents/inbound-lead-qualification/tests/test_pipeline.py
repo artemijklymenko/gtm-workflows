@@ -4,14 +4,14 @@ import shutil
 from collections import Counter
 
 import pytest
-from agentkit.audit import verify
-from agentkit.model import ModelResult
-
 from leadqual.common import BUILD, ROOT, load_config, read_csv
 from leadqual.intake import IntakeError
 from leadqual.outputs import write_outputs
 from leadqual.pipeline import default_client, run_pipeline
 from leadqual.validation import validate
+
+from agentkit.audit import verify
+from agentkit.model import ModelResult
 
 CFG = load_config()
 PERSON = {"ae_handoff", "sdr_qualify", "account_owner", "support_redirect"}

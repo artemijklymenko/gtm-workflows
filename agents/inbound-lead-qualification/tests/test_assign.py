@@ -2,7 +2,6 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 
 import pytest
-
 from leadqual.assign import Assigner
 from leadqual.common import BUILD, load_config
 from leadqual.crm import Crm

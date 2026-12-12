@@ -1,13 +1,12 @@
 """Model step 1: read the free text. Schema, prompt, rules baseline and the checks that wrap any back end."""
 import re
 from datetime import date
-from pathlib import Path
 
 from agentkit.guard import FENCE_NOTE, fence, grounded, scan_output
-from .injection import find_instruction_like
 from agentkit.model import RunStopped
 
-from .common import BUILD, fold
+from .common import BUILD
+from .injection import find_instruction_like
 from .langs import detect_language, sentences
 
 INTENTS = ["buying", "information", "support", "not_a_buyer", "spam", "cannot_tell"]

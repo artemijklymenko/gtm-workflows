@@ -1,11 +1,11 @@
-from datetime import date, datetime
+from datetime import datetime
 
 import pytest
-from agentkit.model import BaselineClient, CallCapReached, ModelResult
-from agentkit.schema import validate
-
 from leadqual.langs import detect_language
 from leadqual.read_message import SCHEMA, baseline_read_message, ground, read_message, system_prompt, user_text
+
+from agentkit.model import BaselineClient, CallCapReached
+from agentkit.schema import validate
 
 
 def run(message, **kw):

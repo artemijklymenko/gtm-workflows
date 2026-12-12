@@ -7,22 +7,19 @@ The pipeline never reads answer/ or evals/. Rep behaviour (how long a rep takes,
 edited or rejected) is simulated from the seed and the settings in config.yaml.
 """
 import heapq
-import json
 import math
 import random
-import tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from agentkit.approval import ApprovalError
 from agentkit.audit import verify
 from agentkit.clock import FixedClock
-from agentkit.guard import redact_contact_details
 from agentkit.model import BaselineClient, RunStopped
 
 from .assign import Assigner
 from .budget import CappedClient
-from .common import BUILD, ROOT, as_dt
+from .common import as_dt
 from .crm import Crm
 from .draft import REPLY_KINDS, baseline_draft_reply, draft_reply, load_brief
 from .enrich import Enrichment

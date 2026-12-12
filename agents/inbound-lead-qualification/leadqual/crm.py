@@ -1,5 +1,4 @@
 """The CRM stand-in the pipeline reads: shared accounts, deals, customers, reps, plus the build's own roster changes, absences, domains and contacts."""
-from datetime import date, timedelta
 from pathlib import Path
 
 from .common import ROOT, as_date, read_csv

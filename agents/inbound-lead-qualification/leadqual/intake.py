@@ -10,9 +10,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from agentkit.guard import clean_text, redact_contact_details
-from .injection import find_instruction_like
 
 from .common import as_date, fold
+from .injection import find_instruction_like
 
 EMAIL_RE = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[A-Za-z]{2,}$")
 TEXT_FIELDS = ("name", "company", "job_title", "country", "team_size_band", "message")
