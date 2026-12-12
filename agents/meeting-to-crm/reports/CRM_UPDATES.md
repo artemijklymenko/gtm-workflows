@@ -1,6 +1,6 @@
 # CRM updates from meeting notes
 
-Rules baseline run on synthetic data, as of 2026-11-30. The model step ran 85 times (budget 150).
+Rules baseline run on synthetic data, as of 2026-11-30. The model step ran 85 times (budget 200).
 
 ## What happened to each note
 

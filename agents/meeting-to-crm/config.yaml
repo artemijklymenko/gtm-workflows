@@ -57,7 +57,7 @@ review:                                  # simulated deal owner
   max_delay_days: 3
 
 budget:
-  max_calls_per_run: 150
+  max_calls_per_run: 200
   max_output_tokens_per_run: 120000
   max_output_tokens_per_call: 1200
 

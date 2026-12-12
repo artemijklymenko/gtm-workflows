@@ -73,7 +73,7 @@ One step, `extract_update`. It gets the fenced note and the current deal record.
 | Quiet deal | Open deal, no meeting in 21 days and no next step on record | Three weeks without contact is the review threshold in the sales process |
 | Past next step | Next step date earlier than the as-of date, unless a meeting was logged on or after that date | A later meeting is the likeliest sign that the step happened. |
 | Past close date | Open deal with a close date earlier than the as-of date | The forecast carries a date that cannot come true |
-| Budget | At most 150 model calls and 120,000 output tokens a run | The run stops cleanly and lists the notes it did not reach |
+| Budget | At most 200 model calls and 120,000 output tokens a run | The run stops cleanly and lists the notes it did not reach |
 | Review simulation | A rep approves a correct proposal and rejects a wrong one, with a 3 percent error each way | Shows what the rep is asked to do without inventing a real rep |
 
 ## What working means (acceptance checks)
