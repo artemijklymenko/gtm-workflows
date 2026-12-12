@@ -59,7 +59,7 @@ Skipped: no technical evaluator found in the directory.
 The opener for step 1 is proposal P-0112, pending approval (`out/touch_plan.csv`):
 
 ```
-That is usually when driver rosters and dispatch get hard to hold together by hand. Nethbrook builds scheduling software for logistics teams. Worth a short call?
+Who builds driver rosters and dispatch at the moment, and how much of it is still done by hand? Nethbrook builds scheduling software for logistics teams. Worth a short call?
 ```
 
 ## Results on the test data

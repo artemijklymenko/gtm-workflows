@@ -94,7 +94,7 @@ Seniority scale: c-level, VP, director (includes "Head of"), manager (includes t
 | Drafts only for step 1 and signal touches | steps 2 and 3 are drafted when the earlier step has an outcome | Step 2 is meant to use what step 1 learned. A draft written now would invent it |
 | Signal age | signals older than 45 days before the as-of date are ignored and counted | An old post is not a reason to write today |
 | Rate limit | one signal touch per account per 14 days, no more than two touches of any kind per contact per 30 days | A person must not be chased |
-| Draft length | at most 60 words, impersonal voice, no first-person words | The sender adds a greeting and a name. The voice keeps the claim to what the signal shows |
+| Draft length | at most 60 words, no first-person words, written as a question to the reader or a statement about the signal | The sender adds a greeting and a name. Statements stay on the signal, so nothing is claimed about the person |
 | Budget per run | 1,200 model calls, 150,000 output tokens | A loop must stop. Hitting the cap stops the run cleanly and routes the rest to a person |
 | Approval | every outreach draft needs a person, risk high. Notes and tasks are auto-applied and logged | A draft can reach a real person. A note can be corrected |
 
@@ -115,7 +115,7 @@ The agent manifest carries risk tier `medium`, and the reason is written in `age
 11. The entry plan has at most three steps, in the configured order, each with a reason. A missing role is skipped and the plan says so. Anyone with an assistant is reached through the assistant.
 12. A plan that depends on an inferred line says so in its reason.
 13. A signal produces a touch only for a target account, only within the age limit, and only when the rate limits allow. Held touches are listed with the reason.
-14. Drafts pass these checks: at most 60 words, no number or place that is not in the supplied role, segment or signal, no claim about the person, no first-person words, no instruction text. A failed draft becomes a manual-draft task.
+14. Drafts pass these checks: at most 60 words, no number (digit or word) or place that is not in the supplied role, segment or signal, no result, customer or event claim, no claim about the person or the recipient's situation, no first-person words, no instruction text. A failed draft becomes a manual-draft task.
 15. Every draft is a proposal with risk high. One is approved, one rejected, one edited then approved, and one refused because its content changed after approval. All four are shown in `out/approval_demo.md` and the audit log.
 16. Notes and tasks are auto-applied and logged. Each write is keyed on the proposal id, so a second run writes nothing twice.
 17. The audit log verifies end to end after the run.

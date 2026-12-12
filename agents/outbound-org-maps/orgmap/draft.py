@@ -16,6 +16,16 @@ FIRST_PERSON = re.compile(r"\b(i|me|my|mine|myself|we|our|ours|ourselves|us|i'm|
 PERSON_CLAIMS = [re.compile(p, re.I) for p in (
     r"\byou(?:'ve| have| recently| just| were| joined| moved| started| posted| said| wrote| mentioned)\b", r"\byour (?:recent|new|career|promotion|background|experience|team of|time at|post|work)\b",
     r"\bcongrat\w*", r"\bwelcome to\b", r"\b(?:saw|noticed|read|heard) (?:that )?you\b", r"\bjoined from\b", r"\bhope you\b")]
+NUMBER_WORDS = re.compile(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|hundred|thousand|million|half|double|doubled|triple|quarter|twice|third)\b", re.I)
+RESULT_CLAIMS = re.compile(r"\b(cut|cuts|reduc\w*|sav(?:e|es|ed|ing|ings)|improv\w*|increas\w*|boost\w*|faster|payback|roi|guarant\w*|proven|best|leader|leading|top|award\w*|rated|trusted|"
+                           r"most|every|everyone|everybody|all|other (?:firms|companies|teams)|similar (?:firms|companies|teams)|customers|clients|used by|chosen by|results?)\b", re.I)
+SPECULATION = re.compile(r"\b(struggl\w*|strain\w*|mess|chaos|chaotic|overwhelm\w*|behind|failing|clearly|obviously|surely|probably|undoubtedly|must be|bad terms|unhappy|stuck)\b", re.I)
+EVENT_VERBS = re.compile(r"\b(won|win|lost|lose|left|leaves|raised|acquired|merged|launched|fired|hired|promoted|expanded|grew|funding|layoffs?)\b", re.I)
+ORG_REFERENCE = re.compile(r"\b(you|your|you're|their|the team|the company|the firm|the business|the site|the sites|the operation)\b", re.I)
+STATEMENT_WORDS = {"your", "their", "team", "teams", "that", "this", "with", "from", "have", "been", "will", "would", "could", "about", "what", "when", "where", "which", "while",
+                   "rosters", "roster", "scheduling", "schedule", "scheduled", "dispatch", "shift", "shifts", "planning", "work", "short", "call", "chat", "minutes", "diary", "week", "today",
+                   "company", "firm", "business", "operation", "operations", "sites", "site", "than", "then", "into", "also", "only", "just", "more", "most", "much", "some", "such",
+                   "worth", "usually", "often", "hand", "hold", "together", "hard", "natural", "point", "look", "again", "means", "need", "needs", "pressure", "puts"}
 NO_DRAFT_ROLES = ("not_relevant", "unclear")
 
 
@@ -65,6 +75,20 @@ def check_draft(out, ctx, max_words=60):
         problems.append("number that is not in the signal")
     if "%" in opener:
         problems.append("percentage")
+    if NUMBER_WORDS.search(opener) and any(m.group(0).casefold() not in allowed_tokens for m in NUMBER_WORDS.finditer(opener)):
+        problems.append("number that is not in the signal")
+    if any(m.group(0).casefold() not in allowed_tokens for m in RESULT_CLAIMS.finditer(opener)):
+        problems.append("claim about results or other customers")
+    if SPECULATION.search(opener):
+        problems.append("claim about the recipient's situation")
+    if any(m.group(0).casefold() not in allowed_tokens for m in EVENT_VERBS.finditer(opener)):
+        problems.append("event that is not in the signal")
+    for sentence in re.split(r"(?<=[.!?])\s+", opener.strip()):
+        if not sentence.endswith("?") and ORG_REFERENCE.search(sentence):
+            loose = [t for t in _words(sentence) if len(t) > 3 and t.casefold() not in allowed_tokens and t.casefold() not in STATEMENT_WORDS]
+            if loose:
+                problems.append(f"statement about the recipient that is not in the signal: {loose[0]}")
+                break
     for sentence in re.split(r"(?<=[.!?])\s+", opener.strip()):
         toks = _words(sentence)
         for tok in toks[1:]:
@@ -96,7 +120,7 @@ def _signal_sentence(stype, detail):
         return "A new head of operations is a natural point to look again at how work is scheduled."
     if stype == "relevant_post":
         m = re.search(r"post about (.+)$", safe, re.I)
-        return f"A public post about {m.group(1).strip().lower()} caught the eye." if m else "A recent public post on scheduling caught the eye."
+        return f"A public post about {m.group(1).strip().lower()} points at a problem scheduling software is built for." if m else "A public post on scheduling points at a problem scheduling software is built for."
     return ""
 
 
@@ -109,7 +133,7 @@ def baseline_draft(payload):
     sig = _signal_sentence(payload.get("signal_type", ""), payload.get("signal_detail", ""))
     reason = "role, segment and signal" if sig else "role and segment only"
     if role == "executive_assistant":
-        text = f"{sig} A short slot is needed in the diary of the executive to compare notes on {problem}. Which day this week has a few minutes free?".strip()
+        text = f"{sig} Would a few minutes in the diary this week be possible for a short conversation about {problem}? The topic is worth a look for operations.".strip()
     elif role == "technical_evaluator":
         text = f"{sig} {COMPANY} builds scheduling and dispatch software for {vert} teams. Worth a short look at the security and integration points with the systems already in use?".strip()
     elif role == "budget_owner":
@@ -119,7 +143,7 @@ def baseline_draft(payload):
     elif role == "user":
         text = f"{sig} A quick question on how {problem} are built week to week. Is a spreadsheet still doing the work?".strip()
     else:                                             # problem_owner, executive_sponsor
-        text = f"{sig} That is usually when {problem} get hard to hold together by hand. {COMPANY} builds scheduling software for {vert} teams. Worth a short call?".strip()
+        text = f"{sig} Who builds {problem} at the moment, and how much of it is still done by hand? {COMPANY} builds scheduling software for {vert} teams. Worth a short call?".strip()
     return {"cannot_draft": False, "opener": re.sub(r"\s+", " ", text), "reason": reason}
 
 
