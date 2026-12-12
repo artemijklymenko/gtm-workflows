@@ -10,6 +10,19 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 
 [LinkedIn](https://linkedin.com/in/artemijklymenko)
 
+## Who did what
+
+AI coding agents wrote the code, the tests and the first draft of every page, and a second agent session reviewed each build. That is how I work. This repository shows what it takes to do that with controls.
+
+My part:
+
+- **The problems.** Every build comes from work I have done in revenue and business operations: deal desk and quote approvals, quote to cash and the link to finance, forecasting and pipeline reviews, planning and quotas, lead qualification and routing, customer health, and AI automation with approval boundaries.
+- **The ground rules.** Think before building, with the design on a page. Invented data only, nothing from an employer or a customer. Every page says what the build shows and what it does not.
+- **The bar.** A build is listed once it has a design page, tests and a review by a session that did not build it.
+- **What goes on `main`.** I decide what is listed here.
+
+The thresholds and policies inside the builds are defaults for an invented company, not decisions made for a real team. Each page lists them under "Decisions a team would need to make".
+
 ## The map
 
 Where each build sits in the life of a customer, from the plan to the renewal.
@@ -147,7 +160,7 @@ Every agent is ordinary, tested code with a few marked steps where a language mo
 3. An independent review. A separate reviewer that had not seen the build being made tries to break it: removes a check to see whether a test notices, feeds it bad input, traces every number on the page back to a file.
 4. What the review found goes on the build's page under "What broke while building it".
 
-The method is written up in [CONTRIBUTING.md](CONTRIBUTING.md), and the way the repo fits together in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Built with AI coding agents; the review in step 3 is a second, independent agent session, not a person.
+The method is written up in [CONTRIBUTING.md](CONTRIBUTING.md), and the way the repo fits together in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The review in step 3 is a second, independent agent session, not a person.
 
 ## What this is and is not
 
