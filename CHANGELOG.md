@@ -4,6 +4,9 @@ Changes to the repository as a whole, newest first. Each build keeps its own `CH
 
 ## 2026-12-12
 
+- Front page says who did what: the agents wrote the code and tests, and what the owner's part was.
+- Removed the tests that policed mentions of AI tools and spelled provider names in pieces. The repo-level names check stays.
+- The agent controls kit got its independent review: the approval queue now checks proposer and expiry against the audit log, the audit log refuses fields added outside the hash, and the eval graders refuse empty expectations.
 - Added agentkit: shared controls for every agent build, namely one model contract, a guard for untrusted text, an approval queue, a hash-chained audit log, an eval harness and a manifest check.
 - Added annual-sales-plan: one FY2027 plan from the shared data, with target, monthly capacity, hiring plan, territory rebalance, quotas, scenarios and a sensitivity table.
 - Added commission-calculator: a written compensation plan turned into config, monthly statements, locked months and payroll and accrual files that agree to the cent.
