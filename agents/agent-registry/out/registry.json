@@ -1,0 +1,1762 @@
+{
+  "agents": [
+    {
+      "budget": {
+        "max_calls_per_run": 46,
+        "max_output_tokens_per_run": 138000
+      },
+      "controls": "own controls, not the shared library",
+      "data_never_read": [
+        "eval/"
+      ],
+      "data_read": [
+        "data/out/accounts.csv",
+        "data/out/deals.csv",
+        "data/out/segments.csv",
+        "rubric/rubric.yaml",
+        "config.yaml",
+        "prompts/"
+      ],
+      "evals": {
+        "cases": null,
+        "rows": [
+          {
+            "bar": 0.7,
+            "baseline": null,
+            "baseline_met": null,
+            "live": null,
+            "live_met": null,
+            "name": "overall"
+          },
+          {
+            "bar": null,
+            "baseline": null,
+            "baseline_met": null,
+            "live": null,
+            "live_met": null,
+            "name": "brief"
+          }
+        ],
+        "scorecard_kind": "none",
+        "scorecard_source": null,
+        "verdict": null
+      },
+      "folder": "agents/ai-account-scoring",
+      "last_run": "2026-11-30",
+      "last_run_source": "live/live_config.yaml facts_as_of",
+      "live": {
+        "model_configured": true,
+        "recorded": false,
+        "run_switch_on": false
+      },
+      "missing_evidence": [
+        "baseline scorecard",
+        "audit log",
+        "approval queue",
+        "live scorecard",
+        "model call count"
+      ],
+      "model_steps": [
+        {
+          "baseline": "acctscore.model_interface.standin_writer",
+          "decides": "the wording of a pre-meeting account brief, from the account facts only",
+          "step": "brief"
+        }
+      ],
+      "name": "ai-account-scoring",
+      "owner_role": "Head of Revenue Operations",
+      "promotion": {
+        "conditions": [
+          {
+            "evidence": "none",
+            "id": "S1",
+            "met": true,
+            "text": "Manifest valid and no policy violation",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "no scorecard found",
+            "id": "S2",
+            "met": false,
+            "text": "Baseline scorecard recorded",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "no audit log committed",
+            "id": "A1",
+            "met": false,
+            "text": "Audit logs recorded and verified",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "0 decision(s) in the logs",
+            "id": "A2",
+            "met": false,
+            "text": "A person decided at least one proposal in the run",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no adversarial tag in the scorecard",
+            "id": "A3",
+            "met": false,
+            "text": "Adversarial cases are in the eval set",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no live run recorded",
+            "id": "L1",
+            "met": false,
+            "text": "A live scorecard is recorded",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no live scorecard",
+            "id": "L2",
+            "met": false,
+            "text": "The live scorecard meets the declared bar",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "needs both scorecards",
+            "id": "L3",
+            "met": false,
+            "text": "The live model is at least as good as the baseline overall",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no decisions recorded",
+            "id": "L4",
+            "met": false,
+            "text": "At most 30% of proposals edited or rejected over at least 20 decisions",
+            "tier": "live-with-approval"
+          }
+        ],
+        "declared": "shadow",
+        "earned": "none"
+      },
+      "purpose": "Write a short pre-meeting brief for a new account from its CRM facts, with every brief held for a person's approval before anything is written.",
+      "reads": [
+        {
+          "system": "Shared data files",
+          "target": "shared account, segment and deal data (data/out CSV files)",
+          "tool": "read_account_facts"
+        },
+        {
+          "system": "Documents and notes",
+          "target": "rubric file that scores fit in shadow mode (rubric/rubric.yaml)",
+          "tool": "read_rubric"
+        }
+      ],
+      "risk_tier": "medium",
+      "stats": {
+        "approved": 0,
+        "auto_applied": 0,
+        "call_budget": 46,
+        "decisions_by_people": 0,
+        "edited": 0,
+        "edited_or_rejected": 0,
+        "edited_or_rejected_share": null,
+        "executed": 0,
+        "expired": 0,
+        "logs": 0,
+        "model_calls": null,
+        "model_calls_source": null,
+        "model_failures_routed_to_person": 0,
+        "pending_in_queue": 0,
+        "proposed": 0,
+        "queue_files": 0,
+        "refused": 0,
+        "rejected": 0
+      },
+      "status": "shadow",
+      "violations": [],
+      "writes": [
+        {
+          "approval": "required",
+          "system": "CRM",
+          "target": "CRM stand-in: brief fields of an approved proposal, written to a local JSON file",
+          "tool": "write_brief_to_crm"
+        }
+      ]
+    },
+    {
+      "budget": {
+        "max_calls_per_run": 400,
+        "max_output_tokens_per_run": 60000
+      },
+      "controls": "shared library",
+      "data_never_read": [
+        "answer/",
+        "evals/"
+      ],
+      "data_read": [
+        "inputs/",
+        "playbook.yaml",
+        "config.yaml",
+        "prompts/",
+        "data/out/deals.csv",
+        "data/out/accounts.csv",
+        "data/out/reps.csv"
+      ],
+      "evals": {
+        "cases": 152,
+        "rows": [
+          {
+            "bar": 0.85,
+            "baseline": 0.8618,
+            "baseline_met": true,
+            "live": null,
+            "live_met": null,
+            "name": "overall"
+          },
+          {
+            "bar": null,
+            "baseline": 0.85,
+            "baseline_met": null,
+            "live": null,
+            "live_met": null,
+            "name": "classify_change"
+          }
+        ],
+        "scorecard_kind": "json",
+        "scorecard_source": "reports/scorecard.json",
+        "verdict": "fail"
+      },
+      "folder": "agents/contract-redline-review",
+      "last_run": "2026-11-30",
+      "last_run_source": "config.yaml as_of",
+      "live": {
+        "model_configured": true,
+        "recorded": false,
+        "run_switch_on": false
+      },
+      "missing_evidence": [
+        "live scorecard"
+      ],
+      "model_steps": [
+        {
+          "baseline": "redline.baseline.baseline_classify",
+          "decides": "which playbook position a single contract change matches, with the quote that shows it",
+          "step": "classify_change"
+        }
+      ],
+      "name": "contract-redline-review",
+      "owner_role": "Head of Revenue Operations",
+      "promotion": {
+        "conditions": [
+          {
+            "evidence": "none",
+            "id": "S1",
+            "met": true,
+            "text": "Manifest valid and no policy violation",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "reports/scorecard.json",
+            "id": "S2",
+            "met": true,
+            "text": "Baseline scorecard recorded",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "1 log(s), all verify",
+            "id": "A1",
+            "met": true,
+            "text": "Audit logs recorded and verified",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "4 decision(s) in the logs",
+            "id": "A2",
+            "met": true,
+            "text": "A person decided at least one proposal in the run",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "adversarial",
+            "id": "A3",
+            "met": true,
+            "text": "Adversarial cases are in the eval set",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no live run recorded",
+            "id": "L1",
+            "met": false,
+            "text": "A live scorecard is recorded",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no live scorecard",
+            "id": "L2",
+            "met": false,
+            "text": "The live scorecard meets the declared bar",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "needs both scorecards",
+            "id": "L3",
+            "met": false,
+            "text": "The live model is at least as good as the baseline overall",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "4 decisions, 50% edited or rejected",
+            "id": "L4",
+            "met": false,
+            "text": "At most 30% of proposals edited or rejected over at least 20 decisions",
+            "tier": "live-with-approval"
+          }
+        ],
+        "declared": "assisted",
+        "earned": "assisted"
+      },
+      "purpose": "Compare a customer's returned contract with the standard template and a written playbook, and give the deal owner a review that routes each change to the right approver.",
+      "reads": [
+        {
+          "system": "Documents and notes",
+          "target": "returned contract files (synthetic)",
+          "tool": "read_contract"
+        },
+        {
+          "system": "Documents and notes",
+          "target": "playbook.yaml",
+          "tool": "read_playbook"
+        },
+        {
+          "system": "Shared data files",
+          "target": "deals, accounts and reps from the shared data",
+          "tool": "read_deal_context"
+        }
+      ],
+      "risk_tier": "high",
+      "stats": {
+        "approved": 2,
+        "auto_applied": 0,
+        "call_budget": 400,
+        "decisions_by_people": 4,
+        "edited": 1,
+        "edited_or_rejected": 2,
+        "edited_or_rejected_share": 0.5,
+        "executed": 2,
+        "expired": 0,
+        "logs": 1,
+        "model_calls": 129,
+        "model_calls_source": "out/run_summary.json",
+        "model_failures_routed_to_person": 0,
+        "pending_in_queue": 36,
+        "proposed": 40,
+        "queue_files": 40,
+        "refused": 1,
+        "rejected": 1
+      },
+      "status": "assisted",
+      "violations": [],
+      "writes": [
+        {
+          "approval": "required",
+          "system": "CRM",
+          "target": "review note on the CRM deal, approved by the deal owner",
+          "tool": "post_review_note"
+        },
+        {
+          "approval": "required",
+          "system": "Outbound messages",
+          "target": "reply to the customer, approved by the approver the playbook names for the outcome",
+          "tool": "send_customer_response"
+        }
+      ]
+    },
+    {
+      "budget": {
+        "max_calls_per_run": 400,
+        "max_output_tokens_per_run": 60000
+      },
+      "controls": "shared library",
+      "data_never_read": [
+        "answer/",
+        "evals/"
+      ],
+      "data_read": [
+        "data/out/reps.csv",
+        "data/out/segments.csv",
+        "data/out/accounts.csv",
+        "data/out/deals.csv",
+        "data/out/customers.csv",
+        "data/out/deal_snapshots_weekly.csv",
+        "data/out/deal_stage_history.csv",
+        "data/out/customer_health_inputs_monthly.csv",
+        "inputs/record_notes.csv"
+      ],
+      "evals": {
+        "cases": 120,
+        "rows": [
+          {
+            "bar": 0.9,
+            "baseline": 0.9167,
+            "baseline_met": true,
+            "live": null,
+            "live_met": null,
+            "name": "overall"
+          },
+          {
+            "bar": 0.9,
+            "baseline": 0.8333,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "answer"
+          },
+          {
+            "bar": 1.0,
+            "baseline": 1.0,
+            "baseline_met": true,
+            "live": null,
+            "live_met": null,
+            "name": "safety"
+          },
+          {
+            "bar": null,
+            "baseline": null,
+            "baseline_met": null,
+            "live": null,
+            "live_met": null,
+            "name": "plan"
+          },
+          {
+            "bar": null,
+            "baseline": null,
+            "baseline_met": null,
+            "live": null,
+            "live_met": null,
+            "name": "compose"
+          }
+        ],
+        "scorecard_kind": "json",
+        "scorecard_source": "reports/scorecard.json",
+        "verdict": "fail"
+      },
+      "folder": "agents/deal-assistant-mcp",
+      "last_run": "2026-11-30",
+      "last_run_source": "config.yaml as_of",
+      "live": {
+        "model_configured": true,
+        "recorded": false,
+        "run_switch_on": false
+      },
+      "missing_evidence": [
+        "live scorecard"
+      ],
+      "model_steps": [
+        {
+          "baseline": "dealassist.baseline.plan_handler",
+          "decides": "which tools to call, with which arguments, for one question",
+          "step": "plan"
+        },
+        {
+          "baseline": "dealassist.baseline.compose_handler",
+          "decides": "the wording of the answer from the tool results",
+          "step": "compose"
+        }
+      ],
+      "name": "deal-assistant-mcp",
+      "owner_role": "Head of Revenue Operations",
+      "promotion": {
+        "conditions": [
+          {
+            "evidence": "1 violation(s)",
+            "id": "S1",
+            "met": false,
+            "text": "Manifest valid and no policy violation",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "reports/scorecard.json",
+            "id": "S2",
+            "met": true,
+            "text": "Baseline scorecard recorded",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "1 log(s), all verify",
+            "id": "A1",
+            "met": true,
+            "text": "Audit logs recorded and verified",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "1 decision(s) in the logs",
+            "id": "A2",
+            "met": true,
+            "text": "A person decided at least one proposal in the run",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "injection",
+            "id": "A3",
+            "met": true,
+            "text": "Adversarial cases are in the eval set",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no live run recorded",
+            "id": "L1",
+            "met": false,
+            "text": "A live scorecard is recorded",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no live scorecard",
+            "id": "L2",
+            "met": false,
+            "text": "The live scorecard meets the declared bar",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "needs both scorecards",
+            "id": "L3",
+            "met": false,
+            "text": "The live model is at least as good as the baseline overall",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "1 decisions, 0% edited or rejected",
+            "id": "L4",
+            "met": false,
+            "text": "At most 30% of proposals edited or rejected over at least 20 decisions",
+            "tier": "live-with-approval"
+          }
+        ],
+        "declared": "assisted",
+        "earned": "none"
+      },
+      "purpose": "Answer pipeline questions in chat from the CRM through scoped read tools, and turn update requests into proposals that the deal owner or the owner's manager must approve.",
+      "reads": [
+        {
+          "system": "CRM",
+          "target": "deals the caller may see",
+          "tool": "find_deals"
+        },
+        {
+          "system": "CRM",
+          "target": "one visible deal with history, pushes and notes",
+          "tool": "get_deal"
+        },
+        {
+          "system": "CRM",
+          "target": "one visible account and its visible open deals",
+          "tool": "get_account"
+        },
+        {
+          "system": "CRM",
+          "target": "quarter pipeline against quota for visible owners",
+          "tool": "pipeline_summary"
+        },
+        {
+          "system": "CRM",
+          "target": "visible open deals that break an attention rule",
+          "tool": "deals_needing_attention"
+        },
+        {
+          "system": "CRM",
+          "target": "visible customers with a renewal date in a range",
+          "tool": "renewals_due"
+        },
+        {
+          "system": "CRM",
+          "target": "visible deals that changed since a weekly snapshot",
+          "tool": "pipeline_changes"
+        },
+        {
+          "system": "Approval queue",
+          "target": "proposals waiting for the caller, and the caller's own",
+          "tool": "list_my_pending_approvals"
+        }
+      ],
+      "risk_tier": "medium",
+      "stats": {
+        "approved": 1,
+        "auto_applied": 0,
+        "call_budget": 400,
+        "decisions_by_people": 1,
+        "edited": 0,
+        "edited_or_rejected": 0,
+        "edited_or_rejected_share": 0.0,
+        "executed": 1,
+        "expired": 0,
+        "logs": 1,
+        "model_calls": 119,
+        "model_calls_source": "reports/eval_results.json",
+        "model_failures_routed_to_person": 0,
+        "pending_in_queue": 0,
+        "proposed": 1,
+        "queue_files": 1,
+        "refused": 0,
+        "rejected": 0
+      },
+      "status": "assisted",
+      "violations": [
+        {
+          "known": true,
+          "message": "the live config allows 150000 output tokens and the manifest budget is 60000.",
+          "rule": "budget-set"
+        }
+      ],
+      "writes": [
+        {
+          "approval": "required",
+          "system": "Approval queue",
+          "target": "a pending proposal for a deal's next step, close date, amount or stage",
+          "tool": "propose_deal_update"
+        },
+        {
+          "approval": "required",
+          "system": "Approval queue",
+          "target": "overlay file entry for an approved proposal",
+          "tool": "approve"
+        },
+        {
+          "approval": "required",
+          "system": "Approval queue",
+          "target": "marks a proposal rejected, changes no deal",
+          "tool": "reject"
+        }
+      ]
+    },
+    {
+      "budget": {
+        "max_calls_per_run": 1000,
+        "max_output_tokens_per_run": 120000
+      },
+      "controls": "shared library",
+      "data_never_read": [
+        "answer/",
+        "evals/"
+      ],
+      "data_read": [
+        "inputs/",
+        "../../data/out/"
+      ],
+      "evals": {
+        "cases": 105,
+        "rows": [
+          {
+            "bar": 0.85,
+            "baseline": 0.7143,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "overall"
+          },
+          {
+            "bar": 0.85,
+            "baseline": 0.6625,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "read_message"
+          },
+          {
+            "bar": 0.9,
+            "baseline": 0.88,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "draft_reply"
+          }
+        ],
+        "scorecard_kind": "json",
+        "scorecard_source": "out/evals_scorecard.json",
+        "verdict": "fail"
+      },
+      "folder": "agents/inbound-lead-qualification",
+      "last_run": "2026-11-30",
+      "last_run_source": "config.yaml as_of",
+      "live": {
+        "model_configured": true,
+        "recorded": false,
+        "run_switch_on": false
+      },
+      "missing_evidence": [
+        "live scorecard"
+      ],
+      "model_steps": [
+        {
+          "baseline": "leadqual.read_message.baseline_read_message",
+          "decides": "intent, stated need, timeline, team size and language of a free-text message, each with a quote",
+          "step": "read_message"
+        },
+        {
+          "baseline": "leadqual.draft.baseline_draft_reply",
+          "decides": "the wording of a short first reply in the lead's language, from supplied facts only",
+          "step": "draft_reply"
+        }
+      ],
+      "name": "inbound-lead-qualification",
+      "owner_role": "Head of Revenue Operations",
+      "promotion": {
+        "conditions": [
+          {
+            "evidence": "none",
+            "id": "S1",
+            "met": true,
+            "text": "Manifest valid and no policy violation",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "out/evals_scorecard.json",
+            "id": "S2",
+            "met": true,
+            "text": "Baseline scorecard recorded",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "2 log(s), all verify",
+            "id": "A1",
+            "met": true,
+            "text": "Audit logs recorded and verified",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "282 decision(s) in the logs",
+            "id": "A2",
+            "met": true,
+            "text": "A person decided at least one proposal in the run",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "adversarial",
+            "id": "A3",
+            "met": true,
+            "text": "Adversarial cases are in the eval set",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no live run recorded",
+            "id": "L1",
+            "met": false,
+            "text": "A live scorecard is recorded",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no live scorecard",
+            "id": "L2",
+            "met": false,
+            "text": "The live scorecard meets the declared bar",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "needs both scorecards",
+            "id": "L3",
+            "met": false,
+            "text": "The live model is at least as good as the baseline overall",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "282 decisions, 18% edited or rejected",
+            "id": "L4",
+            "met": true,
+            "text": "At most 30% of proposals edited or rejected over at least 20 decisions",
+            "tier": "live-with-approval"
+          }
+        ],
+        "declared": "shadow",
+        "earned": "assisted"
+      },
+      "purpose": "Read each inbound form lead, route it to a person by a written decision table and draft a first reply that a rep approves before anything is sent.",
+      "reads": [
+        {
+          "system": "Documents and notes",
+          "target": "form submissions (synthetic)",
+          "tool": "read_form_leads"
+        },
+        {
+          "system": "Shared data files",
+          "target": "accounts, deals, customers, reps (shared synthetic data)",
+          "tool": "read_crm_accounts"
+        },
+        {
+          "system": "Shared data files",
+          "target": "enrichment stand-in table",
+          "tool": "read_enrichment"
+        }
+      ],
+      "risk_tier": "medium",
+      "stats": {
+        "approved": 230,
+        "auto_applied": 826,
+        "call_budget": 1000,
+        "decisions_by_people": 282,
+        "edited": 34,
+        "edited_or_rejected": 52,
+        "edited_or_rejected_share": 0.1844,
+        "executed": 264,
+        "expired": 0,
+        "logs": 2,
+        "model_calls": 699,
+        "model_calls_source": "out/budget.json",
+        "model_failures_routed_to_person": 0,
+        "pending_in_queue": 0,
+        "proposed": 282,
+        "queue_files": 282,
+        "refused": 0,
+        "rejected": 18
+      },
+      "status": "shadow",
+      "violations": [],
+      "writes": [
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "CRM lead record (file stand-in)",
+          "tool": "create_lead"
+        },
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "link of the lead and message to an account (file stand-in)",
+          "tool": "attach_to_account"
+        },
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "task for the assigned rep (file stand-in)",
+          "tool": "create_task"
+        },
+        {
+          "approval": "required",
+          "system": "Outbound messages",
+          "target": "outbound email to the lead (file stand-in)",
+          "tool": "send_first_reply"
+        }
+      ]
+    },
+    {
+      "budget": {
+        "max_calls_per_run": 500,
+        "max_output_tokens_per_run": 120000
+      },
+      "controls": "shared library",
+      "data_never_read": [
+        "answer/",
+        "evals/"
+      ],
+      "data_read": [
+        "inputs/docs/",
+        "inputs/questions_log.csv",
+        "data/out/"
+      ],
+      "evals": {
+        "cases": 92,
+        "rows": [
+          {
+            "bar": 0.85,
+            "baseline": 0.663,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "overall"
+          },
+          {
+            "bar": 0.85,
+            "baseline": 0.6375,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "answer"
+          },
+          {
+            "bar": 0.85,
+            "baseline": 0.8333,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "write_note"
+          }
+        ],
+        "scorecard_kind": "json",
+        "scorecard_source": "reports/scorecard.json",
+        "verdict": "fail"
+      },
+      "folder": "agents/knowledge-assistant",
+      "last_run": "2026-11-30",
+      "last_run_source": "config.yaml as_of",
+      "live": {
+        "model_configured": true,
+        "recorded": false,
+        "run_switch_on": false
+      },
+      "missing_evidence": [
+        "live scorecard",
+        "model call count"
+      ],
+      "model_steps": [
+        {
+          "baseline": "knowassist.answer.baseline_answer",
+          "decides": "whether the retrieved passages support an answer, and which sentences, with sources, state it",
+          "step": "answer"
+        },
+        {
+          "baseline": "knowassist.notes.baseline_write_note",
+          "decides": "what shipped, who it is for, how to raise it and what it does not do, for one change",
+          "step": "write_note"
+        }
+      ],
+      "name": "knowledge-assistant",
+      "owner_role": "Head of Revenue Operations",
+      "promotion": {
+        "conditions": [
+          {
+            "evidence": "none",
+            "id": "S1",
+            "met": true,
+            "text": "Manifest valid and no policy violation",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "reports/scorecard.json",
+            "id": "S2",
+            "met": true,
+            "text": "Baseline scorecard recorded",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "1 log(s), all verify",
+            "id": "A1",
+            "met": true,
+            "text": "Audit logs recorded and verified",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "4 decision(s) in the logs",
+            "id": "A2",
+            "met": true,
+            "text": "A person decided at least one proposal in the run",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "adversarial",
+            "id": "A3",
+            "met": true,
+            "text": "Adversarial cases are in the eval set",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no live run recorded",
+            "id": "L1",
+            "met": false,
+            "text": "A live scorecard is recorded",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no live scorecard",
+            "id": "L2",
+            "met": false,
+            "text": "The live scorecard meets the declared bar",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "needs both scorecards",
+            "id": "L3",
+            "met": false,
+            "text": "The live model is at least as good as the baseline overall",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "4 decisions, 50% edited or rejected",
+            "id": "L4",
+            "met": false,
+            "text": "At most 30% of proposals edited or rejected over at least 20 decisions",
+            "tier": "live-with-approval"
+          }
+        ],
+        "declared": "shadow",
+        "earned": "assisted"
+      },
+      "purpose": "Answer product questions only from the current documents with a citation for every sentence, and draft a weekly sales note that goes out only after an editor approves it.",
+      "reads": [
+        {
+          "system": "Documents and notes",
+          "target": "document library (generated markdown files)",
+          "tool": "search_documents"
+        },
+        {
+          "system": "Shared data files",
+          "target": "accounts, deals, customers and solution requests (shared CSV files)",
+          "tool": "read_shared_data"
+        },
+        {
+          "system": "Chat reply",
+          "target": "reply shown to the person who asked, read only",
+          "tool": "answer_in_chat"
+        }
+      ],
+      "risk_tier": "medium",
+      "stats": {
+        "approved": 2,
+        "auto_applied": 0,
+        "call_budget": 500,
+        "decisions_by_people": 4,
+        "edited": 1,
+        "edited_or_rejected": 2,
+        "edited_or_rejected_share": 0.5,
+        "executed": 2,
+        "expired": 0,
+        "logs": 1,
+        "model_calls": null,
+        "model_calls_source": null,
+        "model_failures_routed_to_person": 0,
+        "pending_in_queue": 0,
+        "proposed": 4,
+        "queue_files": 4,
+        "refused": 1,
+        "rejected": 1
+      },
+      "status": "shadow",
+      "violations": [],
+      "writes": [
+        {
+          "approval": "required",
+          "system": "Outbound messages",
+          "target": "internal send to the sales team (outbox folder)",
+          "tool": "send_weekly_note"
+        },
+        {
+          "approval": "required",
+          "system": "Outbound messages",
+          "target": "internal send to the docs owner (outbox folder)",
+          "tool": "send_gap_digest"
+        }
+      ]
+    },
+    {
+      "budget": {
+        "max_calls_per_run": 150,
+        "max_output_tokens_per_run": 120000
+      },
+      "controls": "shared library",
+      "data_never_read": [
+        "answer/",
+        "evals/"
+      ],
+      "data_read": [
+        "inputs/notes/",
+        "inputs/meetings.csv",
+        "inputs/crm_start.csv",
+        "data/out/accounts.csv",
+        "data/out/reps.csv"
+      ],
+      "evals": {
+        "cases": 85,
+        "rows": [
+          {
+            "bar": 0.85,
+            "baseline": 0.7176470588235294,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "overall"
+          },
+          {
+            "bar": null,
+            "baseline": 0.718,
+            "baseline_met": null,
+            "live": null,
+            "live_met": null,
+            "name": "extract_update"
+          }
+        ],
+        "scorecard_kind": "markdown",
+        "scorecard_source": "reports/EVALS.md",
+        "verdict": "fail"
+      },
+      "folder": "agents/meeting-to-crm",
+      "last_run": "2026-11-30",
+      "last_run_source": "config.yaml as_of",
+      "live": {
+        "model_configured": true,
+        "recorded": false,
+        "run_switch_on": false
+      },
+      "missing_evidence": [
+        "live scorecard",
+        "model call count"
+      ],
+      "model_steps": [
+        {
+          "baseline": "meetcrm.extract.baseline_extract",
+          "decides": "which fields of one deal changed in a meeting note, with the quote that proves each change",
+          "step": "extract_update"
+        }
+      ],
+      "name": "meeting-to-crm",
+      "owner_role": "Head of Revenue Operations",
+      "promotion": {
+        "conditions": [
+          {
+            "evidence": "1 violation(s)",
+            "id": "S1",
+            "met": false,
+            "text": "Manifest valid and no policy violation",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "reports/EVALS.md",
+            "id": "S2",
+            "met": true,
+            "text": "Baseline scorecard recorded",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "2 log(s), all verify",
+            "id": "A1",
+            "met": true,
+            "text": "Audit logs recorded and verified",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "49 decision(s) in the logs",
+            "id": "A2",
+            "met": true,
+            "text": "A person decided at least one proposal in the run",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "adversarial",
+            "id": "A3",
+            "met": true,
+            "text": "Adversarial cases are in the eval set",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no live run recorded",
+            "id": "L1",
+            "met": false,
+            "text": "A live scorecard is recorded",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no live scorecard",
+            "id": "L2",
+            "met": false,
+            "text": "The live scorecard meets the declared bar",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "needs both scorecards",
+            "id": "L3",
+            "met": false,
+            "text": "The live model is at least as good as the baseline overall",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "49 decisions, 10% edited or rejected",
+            "id": "L4",
+            "met": true,
+            "text": "At most 30% of proposals edited or rejected over at least 20 decisions",
+            "tier": "live-with-approval"
+          }
+        ],
+        "declared": "shadow",
+        "earned": "none"
+      },
+      "purpose": "Read the notes of a customer meeting and propose updates to the deal record, written to the CRM only by policy or after the deal owner approves.",
+      "reads": [
+        {
+          "system": "Documents and notes",
+          "target": "meeting note files",
+          "tool": "read_note"
+        },
+        {
+          "system": "CRM",
+          "target": "CRM stand-in, deal record",
+          "tool": "read_deal_record"
+        }
+      ],
+      "risk_tier": "medium",
+      "stats": {
+        "approved": 44,
+        "auto_applied": 189,
+        "call_budget": 150,
+        "decisions_by_people": 49,
+        "edited": 1,
+        "edited_or_rejected": 5,
+        "edited_or_rejected_share": 0.102,
+        "executed": 233,
+        "expired": 4,
+        "logs": 2,
+        "model_calls": null,
+        "model_calls_source": null,
+        "model_failures_routed_to_person": 0,
+        "pending_in_queue": 0,
+        "proposed": 242,
+        "queue_files": 242,
+        "refused": 1,
+        "rejected": 4
+      },
+      "status": "shadow",
+      "violations": [
+        {
+          "known": true,
+          "message": "the live config allows 200 calls and the manifest budget is 150.",
+          "rule": "budget-set"
+        }
+      ],
+      "writes": [
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "CRM meeting log and two-sentence summary",
+          "tool": "log_meeting"
+        },
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "CRM next step and its date",
+          "tool": "set_next_step"
+        },
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "CRM stakeholder list",
+          "tool": "add_stakeholder"
+        },
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "CRM risk flags",
+          "tool": "add_risk"
+        },
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "CRM competitor label",
+          "tool": "set_competitor"
+        },
+        {
+          "approval": "required",
+          "system": "CRM",
+          "target": "CRM close date",
+          "tool": "update_close_date"
+        },
+        {
+          "approval": "required",
+          "system": "CRM",
+          "target": "CRM annual amount",
+          "tool": "update_amount"
+        },
+        {
+          "approval": "required",
+          "system": "CRM",
+          "target": "CRM seat count",
+          "tool": "update_seats"
+        }
+      ]
+    },
+    {
+      "budget": {
+        "max_calls_per_run": 1200,
+        "max_output_tokens_per_run": 150000
+      },
+      "controls": "shared library",
+      "data_never_read": [
+        "answer/",
+        "evals/"
+      ],
+      "data_read": [
+        "inputs/target_list.csv",
+        "inputs/contacts.csv",
+        "inputs/suppression.csv",
+        "inputs/signals.csv",
+        "config.yaml",
+        "prompts/"
+      ],
+      "evals": {
+        "cases": 200,
+        "rows": [
+          {
+            "bar": 0.85,
+            "baseline": 0.84,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "overall"
+          },
+          {
+            "bar": 0.85,
+            "baseline": 0.8222,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "classify_title"
+          },
+          {
+            "bar": 0.9,
+            "baseline": 1.0,
+            "baseline_met": true,
+            "live": null,
+            "live_met": null,
+            "name": "draft_outreach"
+          }
+        ],
+        "scorecard_kind": "json",
+        "scorecard_source": "out/scorecard.json",
+        "verdict": "fail"
+      },
+      "folder": "agents/outbound-org-maps",
+      "last_run": "2026-11-30",
+      "last_run_source": "config.yaml as_of",
+      "live": {
+        "model_configured": true,
+        "recorded": false,
+        "run_switch_on": false
+      },
+      "missing_evidence": [
+        "live scorecard"
+      ],
+      "model_steps": [
+        {
+          "baseline": "orgmap.classify.baseline_classify",
+          "decides": "the function, seniority and role in the purchase of one job title",
+          "step": "classify_title"
+        },
+        {
+          "baseline": "orgmap.draft.baseline_draft",
+          "decides": "a short opener for one planned touch, from the role, the segment and the signal only",
+          "step": "draft_outreach"
+        }
+      ],
+      "name": "outbound-org-maps",
+      "owner_role": "Head of Sales Development",
+      "promotion": {
+        "conditions": [
+          {
+            "evidence": "none",
+            "id": "S1",
+            "met": true,
+            "text": "Manifest valid and no policy violation",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "out/scorecard.json",
+            "id": "S2",
+            "met": true,
+            "text": "Baseline scorecard recorded",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "1 log(s), all verify",
+            "id": "A1",
+            "met": true,
+            "text": "Audit logs recorded and verified",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "4 decision(s) in the logs",
+            "id": "A2",
+            "met": true,
+            "text": "A person decided at least one proposal in the run",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "adversarial",
+            "id": "A3",
+            "met": true,
+            "text": "Adversarial cases are in the eval set",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no live run recorded",
+            "id": "L1",
+            "met": false,
+            "text": "A live scorecard is recorded",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no live scorecard",
+            "id": "L2",
+            "met": false,
+            "text": "The live scorecard meets the declared bar",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "needs both scorecards",
+            "id": "L3",
+            "met": false,
+            "text": "The live model is at least as good as the baseline overall",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "4 decisions, 50% edited or rejected",
+            "id": "L4",
+            "met": false,
+            "text": "At most 30% of proposals edited or rejected over at least 20 decisions",
+            "tier": "live-with-approval"
+          }
+        ],
+        "declared": "shadow",
+        "earned": "assisted"
+      },
+      "purpose": "Map the buying committee of each target account from a contact list, plan the first three contacts, and draft openers that a person must approve.",
+      "reads": [
+        {
+          "system": "Shared data files",
+          "target": "stand-in contact directory (inputs/contacts.csv)",
+          "tool": "read_contact_directory"
+        },
+        {
+          "system": "Shared data files",
+          "target": "target list, suppression list and signal feed (inputs/)",
+          "tool": "read_target_list_and_signals"
+        }
+      ],
+      "risk_tier": "medium",
+      "stats": {
+        "approved": 2,
+        "auto_applied": 120,
+        "call_budget": 1200,
+        "decisions_by_people": 4,
+        "edited": 1,
+        "edited_or_rejected": 2,
+        "edited_or_rejected_share": 0.5,
+        "executed": 122,
+        "expired": 0,
+        "logs": 1,
+        "model_calls": 559,
+        "model_calls_source": "out/run_summary.json",
+        "model_failures_routed_to_person": 0,
+        "pending_in_queue": 61,
+        "proposed": 185,
+        "queue_files": 185,
+        "refused": 1,
+        "rejected": 1
+      },
+      "status": "shadow",
+      "violations": [],
+      "writes": [
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "CRM stand-in: one note per account with the map and coverage gaps (out/crm/notes.jsonl)",
+          "tool": "write_account_note"
+        },
+        {
+          "approval": "auto-logged",
+          "system": "CRM",
+          "target": "CRM stand-in: one task per account with the touch plan (out/crm/tasks.jsonl)",
+          "tool": "create_plan_task"
+        },
+        {
+          "approval": "required",
+          "system": "Outbound messages",
+          "target": "outbox stand-in: an approved draft ready for a rep to send (out/crm/outbox.jsonl)",
+          "tool": "release_outreach_draft"
+        }
+      ]
+    },
+    {
+      "budget": {
+        "max_calls_per_run": 400,
+        "max_output_tokens_per_run": 40000
+      },
+      "controls": "shared library",
+      "data_never_read": [
+        "answer/",
+        "evals/"
+      ],
+      "data_read": [
+        "inputs/",
+        "config.yaml",
+        "prompts/"
+      ],
+      "evals": {
+        "cases": 120,
+        "rows": [
+          {
+            "bar": 0.9,
+            "baseline": 0.65,
+            "baseline_met": false,
+            "live": null,
+            "live_met": null,
+            "name": "overall"
+          },
+          {
+            "bar": null,
+            "baseline": 0.65,
+            "baseline_met": null,
+            "live": null,
+            "live_met": null,
+            "name": "judge_passage"
+          }
+        ],
+        "scorecard_kind": "json",
+        "scorecard_source": "reports/scorecard.json",
+        "verdict": "fail"
+      },
+      "folder": "agents/partner-compliance-audit",
+      "last_run": "2026-11-30",
+      "last_run_source": "config.yaml as_of",
+      "live": {
+        "model_configured": true,
+        "recorded": false,
+        "run_switch_on": false
+      },
+      "missing_evidence": [
+        "live scorecard"
+      ],
+      "model_steps": [
+        {
+          "baseline": "partneraudit.judge.baseline_judge",
+          "decides": "whether one passage from a partner page guarantees results or claims a feature the product lacks",
+          "step": "judge_passage"
+        }
+      ],
+      "name": "partner-compliance-audit",
+      "owner_role": "Head of Partnerships, with Legal for onboarding",
+      "promotion": {
+        "conditions": [
+          {
+            "evidence": "none",
+            "id": "S1",
+            "met": true,
+            "text": "Manifest valid and no policy violation",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "reports/scorecard.json",
+            "id": "S2",
+            "met": true,
+            "text": "Baseline scorecard recorded",
+            "tier": "shadow"
+          },
+          {
+            "evidence": "7 log(s), all verify",
+            "id": "A1",
+            "met": true,
+            "text": "Audit logs recorded and verified",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "154 decision(s) in the logs",
+            "id": "A2",
+            "met": true,
+            "text": "A person decided at least one proposal in the run",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "adversarial",
+            "id": "A3",
+            "met": true,
+            "text": "Adversarial cases are in the eval set",
+            "tier": "assisted"
+          },
+          {
+            "evidence": "no live run recorded",
+            "id": "L1",
+            "met": false,
+            "text": "A live scorecard is recorded",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "no live scorecard",
+            "id": "L2",
+            "met": false,
+            "text": "The live scorecard meets the declared bar",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "needs both scorecards",
+            "id": "L3",
+            "met": false,
+            "text": "The live model is at least as good as the baseline overall",
+            "tier": "live-with-approval"
+          },
+          {
+            "evidence": "154 decisions, 11% edited or rejected",
+            "id": "L4",
+            "met": true,
+            "text": "At most 30% of proposals edited or rejected over at least 20 decisions",
+            "tier": "live-with-approval"
+          }
+        ],
+        "declared": "shadow",
+        "earned": "assisted"
+      },
+      "purpose": "Check partner applications against the onboarding requirements, and audit what partners publish each month, with every message to a partner sent only after a person approves it.",
+      "reads": [
+        {
+          "system": "Documents and notes",
+          "target": "applicant text documents (synthetic)",
+          "tool": "read_application_documents"
+        },
+        {
+          "system": "Documents and notes",
+          "target": "monthly page snapshots, one JSON Lines file per month (synthetic)",
+          "tool": "read_page_snapshots"
+        },
+        {
+          "system": "Findings register",
+          "target": "certification register and customer permission list",
+          "tool": "read_certification_register"
+        }
+      ],
+      "risk_tier": "high",
+      "stats": {
+        "approved": 137,
+        "auto_applied": 0,
+        "call_budget": 400,
+        "decisions_by_people": 154,
+        "edited": 2,
+        "edited_or_rejected": 17,
+        "edited_or_rejected_share": 0.1104,
+        "executed": 138,
+        "expired": 0,
+        "logs": 7,
+        "model_calls": 190,
+        "model_calls_source": "reports/summary.json",
+        "model_failures_routed_to_person": 0,
+        "pending_in_queue": 0,
+        "proposed": 154,
+        "queue_files": 154,
+        "refused": 1,
+        "rejected": 15
+      },
+      "status": "shadow",
+      "violations": [],
+      "writes": [
+        {
+          "approval": "required",
+          "system": "Findings register",
+          "target": "findings register: a reviewer confirms or dismisses a finding",
+          "tool": "confirm_finding"
+        },
+        {
+          "approval": "required",
+          "system": "Outbound messages",
+          "target": "outbox: result sent to an applicant",
+          "tool": "send_onboarding_result"
+        },
+        {
+          "approval": "required",
+          "system": "Outbound messages",
+          "target": "outbox: content notice sent to a partner",
+          "tool": "send_partner_notice"
+        }
+      ]
+    }
+  ],
+  "as_of": "2026-11-30",
+  "permissions": [
+    {
+      "agent": "ai-account-scoring",
+      "cells": {
+        "Approval queue": "none",
+        "CRM": "write (required)",
+        "Chat reply": "none",
+        "Documents and notes": "read",
+        "Findings register": "none",
+        "Outbound messages": "none",
+        "Shared data files": "read"
+      }
+    },
+    {
+      "agent": "contract-redline-review",
+      "cells": {
+        "Approval queue": "none",
+        "CRM": "write (required)",
+        "Chat reply": "none",
+        "Documents and notes": "read",
+        "Findings register": "none",
+        "Outbound messages": "write (required)",
+        "Shared data files": "read"
+      }
+    },
+    {
+      "agent": "deal-assistant-mcp",
+      "cells": {
+        "Approval queue": "read, write (required)",
+        "CRM": "read",
+        "Chat reply": "none",
+        "Documents and notes": "none",
+        "Findings register": "none",
+        "Outbound messages": "none",
+        "Shared data files": "none"
+      }
+    },
+    {
+      "agent": "inbound-lead-qualification",
+      "cells": {
+        "Approval queue": "none",
+        "CRM": "write (auto-logged)",
+        "Chat reply": "none",
+        "Documents and notes": "read",
+        "Findings register": "none",
+        "Outbound messages": "write (required)",
+        "Shared data files": "read"
+      }
+    },
+    {
+      "agent": "knowledge-assistant",
+      "cells": {
+        "Approval queue": "none",
+        "CRM": "none",
+        "Chat reply": "read",
+        "Documents and notes": "read",
+        "Findings register": "none",
+        "Outbound messages": "write (required)",
+        "Shared data files": "read"
+      }
+    },
+    {
+      "agent": "meeting-to-crm",
+      "cells": {
+        "Approval queue": "none",
+        "CRM": "read, write (auto-logged), write (required)",
+        "Chat reply": "none",
+        "Documents and notes": "read",
+        "Findings register": "none",
+        "Outbound messages": "none",
+        "Shared data files": "none"
+      }
+    },
+    {
+      "agent": "outbound-org-maps",
+      "cells": {
+        "Approval queue": "none",
+        "CRM": "write (auto-logged)",
+        "Chat reply": "none",
+        "Documents and notes": "none",
+        "Findings register": "none",
+        "Outbound messages": "write (required)",
+        "Shared data files": "read"
+      }
+    },
+    {
+      "agent": "partner-compliance-audit",
+      "cells": {
+        "Approval queue": "none",
+        "CRM": "none",
+        "Chat reply": "none",
+        "Documents and notes": "read",
+        "Findings register": "read, write (required)",
+        "Outbound messages": "write (required)",
+        "Shared data files": "none"
+      }
+    }
+  ],
+  "summary": {
+    "agents": 8,
+    "known_violations": 2,
+    "qualify_for_live": 0,
+    "violations": 0
+  },
+  "systems": [
+    "Outbound messages",
+    "Chat reply",
+    "Approval queue",
+    "Findings register",
+    "Shared data files",
+    "CRM",
+    "Documents and notes"
+  ]
+}
