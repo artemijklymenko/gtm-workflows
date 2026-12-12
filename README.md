@@ -45,6 +45,7 @@ Artem Klymenko. Revenue operations leader with 9+ years in B2B SaaS. I run GTM p
 
 | Build | The question | Headline result (synthetic data) |
 | --- | --- | --- |
+| [Contract redline review](agents/contract-redline-review/) | Which of a customer's contract changes are routine, which have a pre-approved fallback, and which must go to Legal, Finance or Security? | 98 of the 98 planted changes that needed an approver reached one; 0 passed as routine, at the cost of 6 of 6 planted harmless rewordings sent to Legal. |
 | [Deal to invoice](workflows/deal-to-invoice/) | What happens when the link between a closed deal and finance breaks? | Of 126 closed deals, 35 had an accepted quote and 13 were ready at close. |
 | [Order to fulfilment](workflows/order-to-fulfilment/) | Can paid shop orders reach the print vendor and ship with a person involved only when an order is wrong? | 77.5% of 600 orders needed no person, 121 went to the exceptions queue, and the vendor held one job per key (1) even with keys ignored (1). |
 | [Quote approval routing](workflows/quote-approval-routing/) | Who must approve a sales quote, and why? | The approval policy became one tested decision, and its CRM formulas matched it on all 44 seeded test quotes. |
