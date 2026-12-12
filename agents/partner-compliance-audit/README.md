@@ -1,10 +1,12 @@
-# Partner compliance audit: applications checked in minutes, and each month only the changed passages read
+# Partner compliance audit: applications checked against the rules, and each month only the changed passages read
 
 Nethbrook sells partly through about sixty resellers and implementation partners. This build checks a new partner's application against the onboarding requirements before Legal sees it. It then reads what partners publish about the product each month and reports rule breaks, with the quote as evidence, for a person to confirm. Nothing reaches a partner or an applicant until a named person approves the exact text.
 
-## What this does
+## What this does for a revenue team
 
 Part A reads an application's documents (registration extract, insurance, references, certificates) and lists what is missing or out of date. Part B compares each partner's pages with last month's, skips what did not change, and applies nine content rules to the rest. Rules that depend on outside state, such as the certification register, run on every page every month, because a certificate can lapse while the page stays the same. Findings carry a quote, a rule and a severity. A reviewer confirms or dismisses each one, and notices are drafted from the rulebook's own wording.
+
+## The workflow on one page
 
 ```mermaid
 flowchart TD
@@ -55,16 +57,19 @@ F-bc558cb62a,2026-11,P-040,certification,C03,high,resolved,no,2026-09,2,rules,co
 
 It was still open after two months, so it was escalated once (the `yes`). In 2026-11 the certificate was renewed and the finding closed itself.
 
-## Results
+## Results on the test data
 
-All figures come from `reports/summary.json` and the reports beside it. The data is synthetic.
+All figures come from `reports/summary.json` and the reports beside it. The data is synthetic. The eval set comes first because it is the harder measure.
 
-- Onboarding: 14 applications, 4 ready, 10 with named gaps. All 14 matched the planted state, with no false alarms and no misses.
-- After the first month the diff skipped 97.0% of passages (8,863 of 9,136). The model step made 190 calls for 1,972 audited passages.
-- Part B planted 62 violations. The mechanical rules found every one. The model-step rules found C02 at 0.914 recall and C06 at 0.862, and 2 violations were never detected.
+- On the independent eval set (120 labelled passages for the judgement step) the rules baseline passed 78 of 120 eval cases (65.0%) against a 90% bar. Recall on high-severity violations was 0.647 against a bar of 0.95. By rule: C02 recall 0.647, C06 recall 0.421. This is a baseline, not a model score.
+- The baseline passed 46 of 49 typical cases, 19 of 33 borderline and 1 of 22 hard ones. The hard cases promise a result or claim a feature without the usual words.
+- The same baseline found C02 at 0.914 recall and C06 at 0.862 in the generated pages. That gap is the main result: the planted violations share wording with the rules, so the generated world is the easier number.
+- The claim-cue screen sits in front of the model step. On the eval set it would not pass 5 of 53 violation passages, so a model behind it cannot recover those.
+- Part B planted 62 violations. The mechanical rules found every one. 2 violations were never detected.
 - All four hidden-state lapses (three C03, one C07) were found in the month they lapsed, with no page change.
+- After the first month the diff skipped 97.0% of passages (8,863 of 9,136). The model step made 190 calls for 1,972 audited passages.
 - 17 of 50 look-alike passages were raised to the reviewer. Both planted injection attempts were flagged.
-- The rules baseline passed 78 of 120 eval cases (65.0%), below the 90% bar. This is a baseline, not a model score.
+- Onboarding: 14 applications, 4 ready, 10 with named gaps. All 14 matched the planted state. This is rules reading documents written by the same generator, so it is easy by construction. A review fed other formats and found two gaps (cover in thousands, dates with month names in other orders), both fixed.
 
 ![Diff by month](reports/charts/diff_by_month.png)
 ![Findings by status](reports/charts/findings_by_status.png)
@@ -111,21 +116,28 @@ The allow list is the other candidate. It kept 17 items off the reviewer's desk:
 
 ## Limits
 
-- The data is synthetic and the company is invented. No real-world result is claimed.
-- No live run has been recorded. The wiring is in `live/`, with `run: false`.
-- Baseline scores are not model scores. The baseline was written before the eval cases and not tuned afterwards.
-- A real fetch adds robots rules, rate limits and pages that fail to load. None are modelled.
-- The reviewer is simulated from an input file. A real reviewer disagrees more.
-- Languages covered are English, German, Spanish and Italian.
+- The data is synthetic and the company is invented. No real-world result is claimed. The reviewer is simulated from an input file, and a real reviewer disagrees more.
+- No live run has been recorded. The wiring is in `live/`, with `run: false`. Baseline scores are not model scores. The hard eval cases were written to sit outside the baseline's word lists, so 65% is a stress score, not an average.
+- A finding is identified by its whole passage. One new sentence in the same paragraph closes the old finding and opens a new one, which can mean a second notice about the same quote.
+- A dismissal has no expiry, and a dismissed passage is hidden on every partner that uses the same wording. One simulated reviewer error hid a real violation for good.
+- A real fetch adds robots rules, rate limits and pages that fail to load. None are modelled. Languages covered are English, German, Spanish and Italian.
+- Dates are read day first. A month-first numeric date such as 03/04/2026 is read as 3 April.
 
 ## Decisions a team would need to make
 
 - Who is the reviewer, and how many findings a month can that person handle?
 - Is a high-severity finding still open after two months escalated to Legal or to the partner manager?
 - Is the 90% bar on the eval set right, and who owns the case file?
-- Should a dismissed passage stay dismissed until the text changes, or expire after a set time?
+- Should a dismissed passage stay dismissed until the text changes, or expire? A team could re-audit dismissed passages every 6 or 12 months, and scope a dismissal to one partner.
 - Which notices can be sent in bulk after approval, and which always go one by one?
 
 ## What broke while building it
 
-Filled in after the independent review.
+A separate review attacked the build and changed the following.
+
+- The README led with the generated-world recall. It now leads with the eval figures, and says the planted world shares wording with the rules.
+- Feeding the onboarding check other formats showed cover written as "EUR 2 Mio" read as EUR 2, and dates such as "March 2, 2026" unreadable. Both are fixed with tests.
+- Removing the filter that keeps unconfirmed findings out of notices failed only the byte-for-byte rerun tests. Behaviour tests were added.
+- The claim-cue screen in front of the model missed 5 of 53 eval violations. The count is now in the summary.
+- The allow list has no expiry and the finding identity breaks on a new sentence. Both are now stated in Limits, with tests that pin the behaviour.
+- Twenty borderline eval labels were re-derived from the rule text. No label changed.

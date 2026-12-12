@@ -26,14 +26,15 @@ def files():
 def test_readme_length_and_section_order():
     assert 120 <= len(README.splitlines()) <= 160
     heads = re.findall(r"^## (.+)$", re.sub(r"```.*?```", "", README, flags=re.S), re.M)
-    assert heads == ["What this does", "See it run", "Results", "Where the model is used, and where it is not", "Run it",
+    assert heads == ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not", "Run it",
                      "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make",
                      "What broke while building it"]
-    assert README.rstrip().splitlines()[-1] == "Filled in after the independent review."
+    tail = README.split("## What broke while building it")[1]
+    assert "Filled in after" not in tail and 3 <= len(re.findall(r"^- ", tail, re.M)) <= 6
 
 
 def test_what_this_does_is_short_and_the_limits_are_at_most_six():
-    body = re.search(r"## What this does\n(.*?)```", README, re.S).group(1)
+    body = re.search(r"## What this does for a revenue team\n(.*?)## The workflow", README, re.S).group(1)
     assert len(body.split()) <= 120
     limits = re.search(r"## Limits\n(.*?)\n## ", README, re.S).group(1)
     assert len(re.findall(r"^- ", limits, re.M)) <= 6
@@ -54,6 +55,11 @@ def test_readme_numbers_match_the_summary():
                  f"{s['onboarding_ready']} ready"):
         assert text in README, text
     assert f"{e['pass_rate'] * 100:.1f}%" in README
+    pr, hard = e["per_rule"], {c["name"]: c for c in e["checks"]}
+    assert f"C02 recall {pr['C02']['recall']:.3f}" in README and f"C06 recall {pr['C06']['recall']:.3f}" in README
+    assert f"recall on high-severity violations was {hard['tag:high_severity_violation']['actual']:.3f}" in README.lower().replace("Recall on", "recall on")
+    cs = s["cue_screen_on_evals"]
+    assert f"{cs['missed']} of {cs['violations']} violation passages" in README
     c8 = s["rule_findings"]["C08"]
     assert f"{c8} of {sum(s['rule_findings'].values())} distinct findings" in README
 
