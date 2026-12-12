@@ -284,7 +284,6 @@ def explain(case, out, graders):
 def write_evals(suite, md_path, json_path, build_dir, graders):
     live = load_recorded_live(build_dir)
     write_scorecard(md_path, json_path, suite["scorecard"], live, "Eval scorecard")
-    sc = suite["scorecard"]
     text = Path(md_path).read_text(encoding="utf-8")
     L = ["", "## Field accuracy against the declared bars", ""]
     L += table(["Field", "Correct", "Cases", "Rate", "Bar", "Met"], [[f["field"], f["correct"], f["n"], f"{100 * f['rate']:.1f}%", f"{100 * f['bar']:.0f}%" if f["bar"] else "", "yes" if f["ok"] else "no"] for f in suite["fields"]])

@@ -518,7 +518,6 @@ class World:
         return rows
 
     def malformed_lines(self, allrows):
-        rng = self.rng
         base = dict(allrows[len(allrows) // 2][0])
         good = {k: base[k] for k in ("email", "name", "company", "job_title", "country", "team_size_band", "message", "submitted_at")}
         mk = lambda **kw: json.dumps({**good, **kw}, ensure_ascii=False, sort_keys=True)   # noqa: E731
