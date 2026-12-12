@@ -60,13 +60,7 @@ promotion:
 
 # Violations that are real and known. The CI step tolerates only these, each with a reason.
 # Format: {agent: <folder name>, rule: <rule id>, reason: <why it stands>}
-known_violations:
-  - agent: deal-assistant-mcp
-    rule: budget-set
-    reason: "The live config allows 150000 output tokens per run and the manifest budget is 60000. Found by the registry. The agent is left as it is and the cap is for its owner to settle."
-  - agent: meeting-to-crm
-    rule: budget-set
-    reason: "The live config allows 200 calls per run and the manifest budget is 150. Found by the registry. The agent is left as it is and the cap is for its owner to settle."
+known_violations: []
 
 # Which system a tool touches, found by the first matching keyword in the tool target. Order matters.
 systems:

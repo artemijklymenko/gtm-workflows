@@ -52,7 +52,7 @@ def test_readme_numbers_match_the_registry():
     earned = [a["promotion"]["earned"] for a in REG["agents"]]
     assert f"{earned.count('assisted')} agents earn assisted on the evidence and {earned.count('none')} earn nothing" in README
     ahead = (HERE / "reports" / "PROMOTION.md").read_text().split("Declared ahead of evidence: ")[-1].split(".")[0].split(", ")
-    assert f"{len(ahead)} agents declare a status ahead" in README
+    assert (f"{len(ahead)} agent declares a status ahead" if len(ahead) == 1 else f"{len(ahead)} agents declare a status ahead") in README
     decided = sum(a["stats"]["decisions_by_people"] for a in REG["agents"])
     changed = sum(a["stats"]["edited_or_rejected"] for a in REG["agents"])
     assert f"{changed} of {decided} decided proposals, {100 * changed / decided:.1f}%" in README
@@ -131,7 +131,7 @@ def test_the_worked_example_quotes_a_sentence_from_an_agent_readme():
 
 def test_the_changelog_dates_every_line():
     lines = [ln for ln in (HERE / "CHANGELOG.md").read_text().splitlines() if ln.startswith("- ")]
-    assert lines and all(ln.startswith("- 2026-12-11: ") for ln in lines)
+    assert lines and all(re.match(r"- 2026-12-\d\d: ", ln) for ln in lines)
 
 
 def test_charts_exist_and_the_readme_embeds_them():

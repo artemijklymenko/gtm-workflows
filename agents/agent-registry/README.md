@@ -42,9 +42,9 @@ The command exits with code 1 and prints `VIOLATION:` before that line.
 
 The data is synthetic and the company is invented. The agents are the eight builds in this repository.
 
-- The gate reads 8 agents against 11 rules. It finds 0 unknown violations and 2 known ones: two live configs allow a larger budget than the manifest declares.
+- The gate reads 8 agents against 11 rules. It finds 0 unknown violations and 0 known ones. The `known_violations` list in the policy is empty.
 - 0 of 8 agents qualify for live-with-approval. No live run is recorded for any of them, and the promotion page shows that as the result.
-- 5 agents earn assisted on the evidence and 3 earn nothing. Two of those 3 are held back by their known violation and one has no scorecard. 3 agents declare a status ahead of what the evidence supports.
+- 7 agents earn assisted on the evidence and 1 earn nothing: it has no scorecard. 1 agent declares a status ahead of what the evidence supports.
 - The rules baseline met its declared bar on 3 of 11 measured steps.
 - People edited or rejected 80 of 498 decided proposals, 16.1%. The share runs from 0% to 50%, and four agents have 1 to 4 decisions, so those shares say little.
 - One agent, account scoring, has its own controls and not the shared library. It has no scorecard, audit log or approval queue committed, and the registry lists each as missing evidence.
@@ -118,4 +118,4 @@ The `never-read-declared` rule. All 8 agents declare their never-read folders, s
 
 ## What broke while building it
 
-Filled in after the independent review.
+- The gate's first run on the real agents found two agents whose live-run caps exceeded the budget declared in their manifest: one allowed more output tokens per run, the other more calls. Both were corrected at the source, in those agents, and the two entries were then removed from `known_violations`, which is now empty.

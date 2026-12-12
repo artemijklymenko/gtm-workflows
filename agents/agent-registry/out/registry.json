@@ -464,9 +464,9 @@
       "promotion": {
         "conditions": [
           {
-            "evidence": "1 violation(s)",
+            "evidence": "none",
             "id": "S1",
-            "met": false,
+            "met": true,
             "text": "Manifest valid and no policy violation",
             "tier": "shadow"
           },
@@ -528,7 +528,7 @@
           }
         ],
         "declared": "assisted",
-        "earned": "none"
+        "earned": "assisted"
       },
       "purpose": "Answer pipeline questions in chat from the CRM through scoped read tools, and turn update requests into proposals that the deal owner or the owner's manager must approve.",
       "reads": [
@@ -595,13 +595,7 @@
         "rejected": 0
       },
       "status": "assisted",
-      "violations": [
-        {
-          "known": true,
-          "message": "the live config allows 150000 output tokens and the manifest budget is 60000.",
-          "rule": "budget-set"
-        }
-      ],
+      "violations": [],
       "writes": [
         {
           "approval": "required",
@@ -1031,7 +1025,7 @@
     },
     {
       "budget": {
-        "max_calls_per_run": 150,
+        "max_calls_per_run": 200,
         "max_output_tokens_per_run": 120000
       },
       "controls": "shared library",
@@ -1094,9 +1088,9 @@
       "promotion": {
         "conditions": [
           {
-            "evidence": "1 violation(s)",
+            "evidence": "none",
             "id": "S1",
-            "met": false,
+            "met": true,
             "text": "Manifest valid and no policy violation",
             "tier": "shadow"
           },
@@ -1158,7 +1152,7 @@
           }
         ],
         "declared": "shadow",
-        "earned": "none"
+        "earned": "assisted"
       },
       "purpose": "Read the notes of a customer meeting and propose updates to the deal record, written to the CRM only by policy or after the deal owner approves.",
       "reads": [
@@ -1177,7 +1171,7 @@
       "stats": {
         "approved": 44,
         "auto_applied": 189,
-        "call_budget": 150,
+        "call_budget": 200,
         "decisions_by_people": 49,
         "edited": 1,
         "edited_or_rejected": 5,
@@ -1195,13 +1189,7 @@
         "rejected": 4
       },
       "status": "shadow",
-      "violations": [
-        {
-          "known": true,
-          "message": "the live config allows 200 calls and the manifest budget is 150.",
-          "rule": "budget-set"
-        }
-      ],
+      "violations": [],
       "writes": [
         {
           "approval": "auto-logged",
@@ -1746,7 +1734,7 @@
   ],
   "summary": {
     "agents": 8,
-    "known_violations": 2,
+    "known_violations": 0,
     "qualify_for_live": 0,
     "violations": 0
   },

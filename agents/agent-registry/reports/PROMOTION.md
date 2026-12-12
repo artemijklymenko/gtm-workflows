@@ -18,16 +18,16 @@ The quality signal in the last tier uses the policy limits: at most 30% edited o
 | --- | --- | --- | --- | --- |
 | ai-account-scoring | shadow | none | yes | S2: Baseline scorecard recorded |
 | contract-redline-review | assisted | assisted | no | L1: A live scorecard is recorded |
-| deal-assistant-mcp | assisted | none | yes | S1: Manifest valid and no policy violation |
+| deal-assistant-mcp | assisted | assisted | no | L1: A live scorecard is recorded |
 | inbound-lead-qualification | shadow | assisted | no | L1: A live scorecard is recorded |
 | knowledge-assistant | shadow | assisted | no | L1: A live scorecard is recorded |
-| meeting-to-crm | shadow | none | yes | S1: Manifest valid and no policy violation |
+| meeting-to-crm | shadow | assisted | no | L1: A live scorecard is recorded |
 | outbound-org-maps | shadow | assisted | no | L1: A live scorecard is recorded |
 | partner-compliance-audit | shadow | assisted | no | L1: A live scorecard is recorded |
 
 Earned means every condition of that status and of every lower status is met. Declared ahead of evidence means the manifest claims a higher status than the conditions support today. The gate only fails the two status rules in `policy.yaml`, so this column is the stricter reading.
 
-Declared ahead of evidence: ai-account-scoring, deal-assistant-mcp, meeting-to-crm.
+Declared ahead of evidence: ai-account-scoring.
 
 ## ai-account-scoring
 
@@ -61,7 +61,7 @@ Declared ahead of evidence: ai-account-scoring, deal-assistant-mcp, meeting-to-c
 
 | Id | Status it counts toward | Condition | Met | Evidence |
 | --- | --- | --- | --- | --- |
-| S1 | shadow | Manifest valid and no policy violation | no | 1 violation(s) |
+| S1 | shadow | Manifest valid and no policy violation | yes | none |
 | S2 | shadow | Baseline scorecard recorded | yes | reports/scorecard.json |
 | A1 | assisted | Audit logs recorded and verified | yes | 1 log(s), all verify |
 | A2 | assisted | A person decided at least one proposal in the run | yes | 1 decision(s) in the logs |
@@ -103,7 +103,7 @@ Declared ahead of evidence: ai-account-scoring, deal-assistant-mcp, meeting-to-c
 
 | Id | Status it counts toward | Condition | Met | Evidence |
 | --- | --- | --- | --- | --- |
-| S1 | shadow | Manifest valid and no policy violation | no | 1 violation(s) |
+| S1 | shadow | Manifest valid and no policy violation | yes | none |
 | S2 | shadow | Baseline scorecard recorded | yes | reports/EVALS.md |
 | A1 | assisted | Audit logs recorded and verified | yes | 2 log(s), all verify |
 | A2 | assisted | A person decided at least one proposal in the run | yes | 49 decision(s) in the logs |

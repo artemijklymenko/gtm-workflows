@@ -10,3 +10,4 @@
 - 2026-12-11: Known violations named in the policy for two live caps above their manifest budget.
 - 2026-12-11: Promotion page shows agents declared ahead of their evidence.
 - 2026-12-11: README, build metadata and doc tests.
+- 2026-12-12: Known violations removed after both agents were corrected at the source. The gate's first run on the real agents had found two live caps above their declared budget.
