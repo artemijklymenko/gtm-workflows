@@ -91,7 +91,7 @@ The baseline passed 10 of 12 note cases. Each is graded on what the four sentenc
 - a020 (several passages): What happens when a certificate expires and when are planners reminded? Result: answered, 2 sentences. failed: include_ok
 - a021 (several passages): What do customer text messages say and can customers reply to them? Result: answered, 3 sentences. failed: anchored_ok
 - a023 (several passages): What can be branded in the app and what cannot? Result: answered, 3 sentences. failed: include_ok
-- a024 (several passages): How long is analytics data kept and how large can an export be? Result: answered, 3 sentences. failed: include_ok
+- a024 (several passages): How long is analytics data kept and how large can an export be? Result: answered, 3 sentences. failed: include_ok, not_stale_ok
 - a025 (several passages): What is the Premium Support first response target and when is the phone line open? Result: answered, 3 sentences. failed: include_ok
 - a027 (several passages): What does a customer need to use the report builder, and does it read data from outside the platform? Result: answered, 3 sentences. failed: include_ok
 - a029 (tier specific): Is payroll export included in the Team tier? Result: answered, 3 sentences. failed: include_ok

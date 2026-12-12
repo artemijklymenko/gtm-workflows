@@ -26,7 +26,7 @@ ANSWER_SCHEMA = {
     },
 }
 TIERS = ("Team", "Business", "Enterprise")
-SKIP_LINES = re.compile(r"^(Capability|Guide|Segments):")
+SKIP_LINES = re.compile(r"^(Capability|Available on|Guide|Segments):")
 
 
 def system_prompt():

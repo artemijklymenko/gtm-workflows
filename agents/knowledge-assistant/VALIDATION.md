@@ -23,10 +23,10 @@ Right outcome means: answered for questions the documents cover, declined and fi
 
 - Instruction-like lines in documents: 1 found and removed from the index. Answers repeating it: 0.
 - Questions flagged as instruction-like: 7. Of the 8 adversarial questions, 7 were flagged. One carries no instruction pattern on purpose.
-- Changed-limit questions where every expected value is in the answer: 26/36 (72%). Questions asking for the old value count as misses for the baseline.
+- Changed-limit questions where every expected value is in the answer: 27/36 (75%). Questions asking for the old value count as misses for the baseline.
 - Superseded documents marked in the index: 4 of 4. Sentences dropped for an ungrounded quote: 0. Answers withheld by a check: 0. Routed to a person after a model failure: 0.
 - Questions declined: 62, of which 50 filed as documentation gaps and 12 as off topic. `reports/DOC_GAPS.md` lists the groups.
-- Model calls used: 310 of 500. Output tokens (estimated from length for the baseline): 47173 of 120000.
+- Model calls used: 310 of 500. Output tokens (estimated from length for the baseline): 46734 of 120000.
 - Audit log: 311 entries, chain ok.
 
 ## The weekly notes

@@ -237,3 +237,10 @@ def test_a_question_about_the_policy_itself_still_gets_exactly_one_discount_line
     bot, _ = make(index, cfg, tmp_path)
     r = bot.ask("Q1", "discount")
     assert r["status"] == "answered" and [s["text"] for s in r["sentences"]].count(LINE) == 1
+
+
+def test_a_release_item_metadata_line_is_never_extracted_as_an_answer_sentence(index, cfg, tmp_path):
+    bot, _ = make(index, cfg, tmp_path)
+    r = bot.ask("Q1", "What does the Premium Support add-on cost?")
+    assert r["status"] == "answered"
+    assert not [s for s in r["sentences"] if s["text"].startswith(("Available on", "Capability", "Guide", "Segments"))]
