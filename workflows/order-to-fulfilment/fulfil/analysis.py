@@ -20,7 +20,6 @@ def order_facts(store):
     shipped_at = {}
     for t in store.q("SELECT order_id, at FROM transitions WHERE to_state='shipped'"):
         shipped_at[t["order_id"]] = t["at"]
-    first_pay = {}
     out = []
     for o in store.q("SELECT * FROM orders ORDER BY order_id"):
         pays = json.loads(o["payments"])

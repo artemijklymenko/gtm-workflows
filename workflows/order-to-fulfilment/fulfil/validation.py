@@ -33,7 +33,7 @@ def compare(store, vendor, answer, cfg):
     for k, c in EXC_KINDS.items():
         by_code[c]["kinds"].append(k)
         by_code[c]["planted"] |= kinds.get(k, set())
-    explained = defaultdict(set)
+    defaultdict(set)
     for c, d in sorted(by_code.items()):
         flagged = exc.get(c, set())
         caught = d["planted"] & flagged
@@ -72,7 +72,7 @@ def compare(store, vendor, answer, cfg):
     stale = {r["order_id"] for r in store.q("SELECT order_id FROM stale_edits")}
     res["events"].append(("stale edits planted (older revision arriving late)", len(kinds.get("stale_edit", set())), "ignored as stale", len(kinds.get("stale_edit", set()) & stale), "ignored but not planted", len(stale - kinds.get("stale_edit", set()))))
     # vendor and uncovered
-    ship = {o: s for o, s in states.items()}
+    {o: s for o, s in states.items()}
     rec = defaultdict(set)
     for r in store.q("SELECT check_name, ref FROM recon"):
         rec[r["check_name"]].add(r["ref"].split(":")[0])

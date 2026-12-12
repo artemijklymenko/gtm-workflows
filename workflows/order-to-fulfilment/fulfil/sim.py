@@ -56,9 +56,7 @@ def run(cfg, inputs_dir, out_dir, work_dir=None, vendor_mode=None, until=None, e
     end = until or end_time(cfg)
     step = timedelta(minutes=cfg["sim"]["tick_minutes"])
     rh, rm = cfg["sim"]["recon_time"].split(":")
-    ev_ptr = {"i": 0}
     info = {"ticks": 0}
-    skip = 0
     while now <= end:
         while ptr < len(pending) and when(pending[ptr]) <= now.strftime(FMT):
             pipe.ingest(pending[ptr], now)

@@ -144,11 +144,10 @@ class Gen:
 
     # ---- plants
     def apply_plants(self):
-        g, rng, P = self.g, self.rng, self.g["planted"]
+        _g, rng, P = self.g, self.rng, self.g["planted"]
         has_badge = lambda o: any("personalisation" in l for l in o["lines"])
         badge_line = lambda o: next(l for l in o["lines"] if "personalisation" in l)
         free = lambda o: not o["plants"]
-        late_ok = lambda o: o["t0"] < datetime(2026, 11, 18)
         res = self.resolutions
 
         def R(o, code, action, patch=None, hours_=None, **extra):
@@ -344,7 +343,7 @@ class Gen:
         go("account_not_found", "ACCOUNT_NOT_FOUND", lambda o: o["account"] in real and free(o), acc, lambda o: R(o, "ACCOUNT_NOT_FOUND", "acknowledge", owner="support"), avoid=())
 
     def apply_payment_and_event_plants(self):
-        g, rng, P = self.g, self.rng, self.g["planted"]
+        _g, rng, P = self.g, self.rng, self.g["planted"]
         free_pay = lambda o: not (o["plants"] - {"fix_whitespace", "fix_country", "fix_name_case", "fix_postcode_case", "name_at_limit", "name_padded_ok", "skip_name_case", "account_not_found"})
         late_ok = lambda o: o["t0"] < datetime(2026, 11, 16)
         R = lambda o, code, action, patch=None, **kw: self.resolutions.append({"order_id": o["id"], "code": code, "action": action, "patch": patch or {}, "delay_hours": None, **kw})
@@ -412,7 +411,7 @@ class Gen:
         for o in self.orders:
             payload = {"customer_ref": o["account"], "ship_to": o["ship_to"], "lines": o["lines"], "total_eur": o["total"], "customs": o["customs"], "rev": 1}
             payload["lines"] = [{k: v for k, v in l.items() if not k.startswith("_")} for l in o["lines"]]
-            kind = o.get("ooo_kind")
+            o.get("ooo_kind")
             ev(o, "order_created", o["t0"], payload, recv_lag=o.get("delay_create", o["create_lag"]))
             for (pid, amt, delay) in o["payments"]:
                 ev(o, "payment_captured", o["t0"] + timedelta(seconds=delay), {"payment_id": f"PAY-{o['id']}-{pid}", "amount_eur": amt})
