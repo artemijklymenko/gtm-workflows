@@ -175,3 +175,10 @@ def test_loading_from_file(tmp_path):
             check_load_manifest_missing_and_bad_yaml,
     ):
         check(sub(tmp_path, check))
+
+
+def test_a_boolean_is_not_a_pass_bar_and_a_model_step_needs_its_schema():
+    bar = mod()["evals"] | {"pass_bar": {"overall": True}}
+    assert any("pass_bar.overall" in p for p in validate_manifest(mod(evals=bar)))
+    step = {"step": "classify", "what_it_decides": "the topic", "baseline": "rules.classify"}
+    assert any("schema_ref" in p for p in validate_manifest(mod(model_steps=[step])))
