@@ -23,7 +23,8 @@ def test_readme_length_and_heading_order():
     heads = re.findall(r"^## (.+)$", README, re.M)
     assert heads == HEADINGS
     assert README.splitlines()[0].startswith("# ") and "agent" not in README.splitlines()[0].lower()
-    assert README.rstrip().endswith("Filled in after the independent review.")
+    tail = README.split("## What broke while building it")[1].strip()
+    assert "Filled in after" not in tail and 3 <= len([l for l in tail.splitlines() if l.startswith("- ")]) <= 6 and "A separate review" in tail
 
 
 def test_what_this_does_is_at_most_120_words():

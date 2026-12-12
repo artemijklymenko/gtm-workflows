@@ -127,11 +127,9 @@ The live model run is wired (`live/live_config.yaml` holds the model id) and has
 | Meetings file or notes folder missing | Start of run | Message and exit code 2 | The inputs folder |
 | Empty, unreadable, orphan or duplicate note, bad metadata row | Per note, text hash | Quarantined or skipped in `out/manual_queue.csv` with a reason | The note and its calendar row |
 | Wrong deal id, unknown domain, two accounts | Matching | Manual queue, no write | The calendar entry |
-| Model step fails or returns invalid output | Schema check | Manual queue with the failure code | The prompt and schema |
-| Model output holds instruction-like text | Output scan | Manual queue, nothing written | The note |
+| Model step fails, returns invalid output, or returns instruction-like text | Schema check, output scan | Manual queue with the failure code, nothing written | The prompt, schema and note |
 | Call or token budget reached | Budget wrapper | Clean stop, remaining notes listed | `config.yaml` budget |
-| CRM value changed after approval | Old value check | Write refused, proposal stays approved | The deal and the card |
-| Approved file or audit log edited | Fingerprint, hash chain | Write refused | Who edited it, then the log in version control |
+| CRM value changed after approval, approved file or audit log edited, forecast write with no approval | Old value check, fingerprint, hash chain, approval check in the CRM writer | Write refused | Who edited it, then the log in version control |
 | Proposal not answered | Expiry | Expires after 7 days, nothing written | The rep's digest |
 
 ## The step to cut
@@ -157,4 +155,6 @@ Seats approvals. This build never turns a seats change into an amount change, so
 
 ## What broke while building it
 
-Filled in after the independent review.
+- A separate review called the CRM writer directly with a forged close date, amount and seats. All three were written, because the gate sat only in the queue. The writer now refuses a forecast field unless a stored proposal approved by a person matches the content.
+- The same review found the eval set was all template text. 15 hand-written cases in other words were added and scored apart: the baseline passes 1 of them, against 60 of the 70 generated. The results now say the template figures check plumbing, not accuracy on real notes.
+- The reworded-instruction failure was moved to the top of the results. The scan was left alone, and a test pins that the phrase is still not caught. The suite dropped from about 29 to about 17 seconds on a quiet machine by running input-failure tests on a small copy, and the vendor-name lists in the tests were removed.
