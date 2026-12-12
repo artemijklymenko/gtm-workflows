@@ -171,7 +171,6 @@ def test_payroll_and_accrual_per_rep_and_month_match_the_lines(built):
 
 
 def test_nothing_is_paid_before_the_month_after_it_is_earned(built):
-    first_paid = {}
     for x in built.ledger.lines:
         assert x["pay_not_before"] > x["period"]
 

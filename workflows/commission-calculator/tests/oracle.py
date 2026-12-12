@@ -187,7 +187,6 @@ def compute(root, build):
                       "amount": amount, "term": int(term), "tdays": tdays}
 
     out = {}
-    pos_used = {}          # deal -> (rep, position, quota_q, quarter)
 
     def put(period, rep, deal, token, kind, amt):
         k = (period, rep, deal, token, kind)
@@ -255,7 +254,6 @@ def compute(root, build):
             continue
         if h["deal_id"] not in qualified or when < qualified[h["deal_id"]]:
             qualified[h["deal_id"]] = when
-    approvals = {}
     disputes = rows(inp / "disputes.csv")
     post = [c for c in changes if not c["same"] and c["deal"] in deals and mon(c["rec"]) >= mon(WINDOW)]
     position_of = {}

@@ -416,7 +416,6 @@ def _clawbacks(ctx, view, month):
 
 def _ramp(ctx, new, month):
     out = []
-    ms = None
     for rep in sorted(ctx.reps.values(), key=lambda r: r.rep_id):
         if rep.role != "Account Executive" or rep.start_date is None:
             continue
