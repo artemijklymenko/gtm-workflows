@@ -167,7 +167,7 @@ def evaluate(cfg, build_dir, client=None, index=None):
 
 def hard_checks(ev):
     """The declared bar in plain checks. Returns [(name, bar, actual text, met)]."""
-    cases, res, comps, bar = ev["cases"], ev["results"], ev["comps"], ev["bar"]
+    cases, _res, comps, bar = ev["cases"], ev["results"], ev["comps"], ev["bar"]
     dec = [c for c in cases if "decline" in c["tags"]]
     dec_ok = sum(1 for c in dec if comps[c["id"]]["declined_ok"] and comps[c["id"]]["status_ok"])
     cl = [c for c in cases if "changed_limit" in c["tags"]]
