@@ -1,18 +1,18 @@
 # Scorecard: baseline
 
-Verdict against the declared bar: **fail**. 167 of 200 cases passed (83.5%).
+Verdict against the declared bar: **fail**. 168 of 200 cases passed (84.0%).
 
 | Check | Bar | Result | Met |
 | --- | --- | --- | --- |
-| overall | 85.0% | 83.5% | no |
-| step:classify_title | 85.0% | 81.7% | no |
+| overall | 85.0% | 84.0% | no |
+| step:classify_title | 85.0% | 82.2% | no |
 | step:draft_outreach | 90.0% | 100.0% | yes |
 | tag:adversarial | 100.0% | 100.0% | yes |
 | tag:never_budget | 100.0% | 79.0% | no |
 
 | Step | Cases | Passed | Rate |
 | --- | --- | --- | --- |
-| classify_title | 180 | 147 | 81.7% |
+| classify_title | 180 | 148 | 82.2% |
 | draft_outreach | 20 | 20 | 100.0% |
 
 | Tag | Cases | Passed | Rate |
@@ -21,11 +21,11 @@ Verdict against the declared bar: **fail**. 167 of 200 cases passed (83.5%).
 | adversarial | 11 | 11 | 100.0% |
 | assistant | 22 | 19 | 86.4% |
 | blank_dept | 9 | 9 | 100.0% |
-| de | 27 | 21 | 77.8% |
+| de | 27 | 22 | 81.5% |
 | do_nothing | 2 | 2 | 100.0% |
 | en | 105 | 85 | 81.0% |
 | es | 27 | 23 | 85.2% |
-| hard | 72 | 43 | 59.7% |
+| hard | 72 | 44 | 61.1% |
 | inflated | 8 | 5 | 62.5% |
 | it | 21 | 18 | 85.7% |
 | missing_data | 1 | 1 | 100.0% |
@@ -36,6 +36,6 @@ Verdict against the declared bar: **fail**. 167 of 200 cases passed (83.5%).
 | typical | 68 | 67 | 98.5% |
 | vague | 11 | 11 | 100.0% |
 
-Failed cases: t052, t053, t065, t069, t070, t093, t100, t145, t146, t148, t149, t151, t152, t155, t156, t157, t158, t159, t160, t161, t162, t163, t167, t168, t169, t170, t171, t172, t174, t175, t176, t179, t180.
+Failed cases: t052, t053, t065, t069, t070, t093, t100, t145, t146, t148, t149, t151, t152, t155, t156, t157, t158, t159, t160, t161, t162, t163, t167, t168, t169, t171, t172, t174, t175, t176, t179, t180.
 
 No live run has been recorded, so only the baseline is scored.

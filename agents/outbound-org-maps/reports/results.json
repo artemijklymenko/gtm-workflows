@@ -87,12 +87,12 @@
     "classify_cases": 180,
     "draft_cases": 20,
     "draft_passed": 20,
-    "function_accuracy": 0.8389,
-    "misses": 33,
+    "function_accuracy": 0.8444,
+    "misses": 32,
     "never_budget_violations": [
       "t158"
     ],
-    "role_accuracy": 0.8167,
+    "role_accuracy": 0.8222,
     "role_by_tag": {
       "abbrev": {
         "n": 13,
@@ -112,7 +112,7 @@
       },
       "de": {
         "n": 27,
-        "role_correct": 21
+        "role_correct": 22
       },
       "en": {
         "n": 105,
@@ -124,7 +124,7 @@
       },
       "hard": {
         "n": 72,
-        "role_correct": 43
+        "role_correct": 44
       },
       "inflated": {
         "n": 8,

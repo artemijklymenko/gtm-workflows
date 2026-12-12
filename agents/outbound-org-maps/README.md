@@ -69,7 +69,7 @@ The data is synthetic and the company invented. Scores are for the rules baselin
 - Every map, plan and note in `out/` was built on the rules baseline, which missed its bar below. Each carries a label saying so. Treat them as unvalidated.
 - Full committee found at 15 of 60 accounts. The role missing most often is technical evaluator, missing at 27 of 60 (`reports/COVERAGE.md`).
 - 38 accounts get a three-step plan and 22 get fewer, because a role is missing. 9 plan steps go through an assistant.
-- Title classification reaches 81.7% role accuracy on 180 titles against a bar of 85%, so it fails. One assistant was classed as a budget owner, against a bar of zero (`reports/EVALS.md`).
+- Title classification reaches 82.2% role accuracy on 180 titles against a bar of 85%, so it fails. One assistant was classed as a budget owner, against a bar of zero (`reports/EVALS.md`).
 - Openers pass every check on 20 of 20 cases against a bar of 90%.
 - Reporting lines given by the directory are right 93.6% of the time. Inferred lines are right 67.8% of the time, and 45.3% when several people tie (`VALIDATION.md`).
 - 65 openers were drafted. 61 are still pending approval. The audit chain verifies.
@@ -135,7 +135,7 @@ Signal follow-up changes the plan least. Switching it off changed 0 of 60 entry 
 
 - The data is synthetic and the company invented. Nothing here is a real-world result.
 - No live model run has been recorded. Baseline scores are not model scores. The live run is wired and not run: see `live/live_config.yaml`.
-- The classifier baseline misses its own bar, and the eval set was made harder after a first scoring. EVALS.md says so.
+- The classifier baseline misses its own bar. The eval set was made harder after a first scoring and is a stress set, not a sample of real directories. EVALS.md says so.
 - Inferred lines are often wrong when several people tie. Every one is marked in the map.
 - Contacts are personal data. A real run needs a lawful basis, the suppression list and a retention rule.
 - Steps 2 and 3 are not drafted. They should use what step 1 learns.

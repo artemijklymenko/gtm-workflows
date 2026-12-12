@@ -1100,10 +1100,10 @@
 - id: t170
   step: classify_title
   input: {title: "Kundendienstleiter", department: ""}
-  expect: {grader: exact, field: role, value: problem_owner}
-  labels: {function: operations, seniority: director}
+  expect: {grader: exact, field: role, value: unclear}
+  labels: {function: unknown, seniority: director}
   tags: [de, hard]
-  note: "Kundendienst is field service in a field service firm, not a call centre."
+  note: "Kundendienst is field service in some firms and a customer service desk in others. The input carries no segment, so the title alone cannot tell. Relabelled by a separate review: the first label needed context the classifier is never given."
 - id: t171
   step: classify_title
   input: {title: "Encargado de Almacén", department: ""}

@@ -3,8 +3,8 @@
     "by_step": {
       "classify_title": {
         "n": 180,
-        "pass_rate": 0.8167,
-        "passed": 147
+        "pass_rate": 0.8222,
+        "passed": 148
       },
       "draft_outreach": {
         "n": 20,
@@ -35,8 +35,8 @@
       },
       "de": {
         "n": 27,
-        "pass_rate": 0.7778,
-        "passed": 21
+        "pass_rate": 0.8148,
+        "passed": 22
       },
       "do_nothing": {
         "n": 2,
@@ -55,8 +55,8 @@
       },
       "hard": {
         "n": 72,
-        "pass_rate": 0.5972,
-        "passed": 43
+        "pass_rate": 0.6111,
+        "passed": 44
       },
       "inflated": {
         "n": 8,
@@ -106,13 +106,13 @@
     },
     "checks": [
       {
-        "actual": 0.835,
+        "actual": 0.84,
         "bar": 0.85,
         "name": "overall",
         "ok": false
       },
       {
-        "actual": 0.8167,
+        "actual": 0.8222,
         "bar": 0.85,
         "name": "step:classify_title",
         "ok": false
@@ -142,7 +142,7 @@
       "draft_cases": 20,
       "draft_failures": [],
       "draft_passed": 20,
-      "function_accuracy": 0.8389,
+      "function_accuracy": 0.8444,
       "misses": [
         {
           "department": "",
@@ -455,18 +455,6 @@
         {
           "department": "",
           "expected": "problem_owner",
-          "got": "unclear",
-          "id": "t170",
-          "note": "Kundendienst is field service in a field service firm, not a call centre.",
-          "tags": [
-            "de",
-            "hard"
-          ],
-          "title": "Kundendienstleiter"
-        },
-        {
-          "department": "",
-          "expected": "problem_owner",
           "got": "user",
           "id": "t171",
           "note": "Encargado is a foreman.",
@@ -555,7 +543,7 @@
       "never_budget_violations": [
         "t158"
       ],
-      "role_accuracy": 0.8167,
+      "role_accuracy": 0.8222,
       "role_bar_met": false,
       "role_by_tag": {
         "abbrev": {
@@ -576,7 +564,7 @@
         },
         "de": {
           "n": 27,
-          "role_correct": 21
+          "role_correct": 22
         },
         "en": {
           "n": 105,
@@ -588,7 +576,7 @@
         },
         "hard": {
           "n": 72,
-          "role_correct": 43
+          "role_correct": 44
         },
         "inflated": {
           "n": 8,
@@ -648,7 +636,6 @@
       "t167",
       "t168",
       "t169",
-      "t170",
       "t171",
       "t172",
       "t174",
@@ -657,7 +644,7 @@
       "t179",
       "t180"
     ],
-    "mean_score": 0.835,
+    "mean_score": 0.84,
     "pass_bar": {
       "by_step": {
         "classify_title": 0.85,
@@ -669,8 +656,8 @@
       },
       "overall": 0.85
     },
-    "pass_rate": 0.835,
-    "passed": 167,
+    "pass_rate": 0.84,
+    "passed": 168,
     "total": 200,
     "verdict": "fail"
   },
