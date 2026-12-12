@@ -1,9 +1,6 @@
 """Pieces of the weekly report: ageing, top late payers and the bridge from last week's forecast."""
 from collections import defaultdict
-from datetime import timedelta
-from decimal import Decimal
 
-from . import forecast as fc
 from .ledger import ZERO
 
 AGEING_LABELS = ["Current", "1-30", "31-60", "61-90", "90+"]

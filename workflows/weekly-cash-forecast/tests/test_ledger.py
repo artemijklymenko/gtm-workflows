@@ -1,8 +1,8 @@
 from decimal import Decimal
 
 import pytest
-
 from cashcast import ledger
+
 from helpers import d, inv_row, make_inputs
 
 

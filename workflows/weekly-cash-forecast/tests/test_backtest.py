@@ -2,10 +2,10 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
-
 from cashcast import backtest as bt
 from cashcast import ledger, util
 from cashcast.world import World
+
 from helpers import d
 
 CFG = util.load_config()

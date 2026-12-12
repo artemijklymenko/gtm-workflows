@@ -4,7 +4,7 @@ from collections import defaultdict
 from datetime import timedelta
 from decimal import Decimal
 
-from .contracts import FREQ_MONTHS, Contract, periods
+from .contracts import Contract, periods
 from .util import ROOT, cents, parse_date, read_csv, write_csv
 
 CONTRACT_HEADER = ["customer_id", "account_id", "segment_id", "csm_id", "start_date", "term_months", "billing_frequency",

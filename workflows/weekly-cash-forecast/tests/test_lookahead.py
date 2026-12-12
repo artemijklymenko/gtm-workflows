@@ -2,13 +2,12 @@
 import csv
 import shutil
 from datetime import timedelta
-from pathlib import Path
 
 import pytest
-
 from cashcast import forecast as fc
 from cashcast import ledger, util
 from cashcast.world import World
+
 from helpers import d
 
 CFG = util.load_config()

@@ -1,5 +1,4 @@
 """Early warning to customer success: customers whose lateness is trending up."""
-from collections import defaultdict
 
 from .lateness import History, theil_sen
 

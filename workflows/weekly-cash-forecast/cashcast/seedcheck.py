@@ -4,8 +4,9 @@ import tempfile
 from pathlib import Path
 
 from . import backtest as bt
-from . import gen, ledger as lg, validate, warning
-from .util import fmt_eur, mondays, write_csv
+from . import gen, validate, warning
+from . import ledger as lg
+from .util import mondays, write_csv
 
 HEADER = ["seed", "role", "a_4wk_error", "b_4wk_error", "c_4wk_error", "winner_1wk", "winner_4wk", "winner_8wk", "winner_13wk",
           "winner_4wk_margin_points", "deteriorating", "deteriorating_flagged", "events_flagged_early", "events", "false_alarms", "flagged"]

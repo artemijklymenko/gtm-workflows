@@ -2,11 +2,11 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
-
 from cashcast import forecast as fc
 from cashcast import lateness, ledger, util
 from cashcast.contracts import Contract, periods
 from cashcast.world import World
+
 from helpers import d, inv_row, make_inputs
 
 CFG = util.load_config()

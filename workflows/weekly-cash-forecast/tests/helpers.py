@@ -1,7 +1,6 @@
 """Small builders for hand-made ledgers used by several test files."""
 import csv
 from datetime import date
-from decimal import Decimal
 from pathlib import Path
 
 CONTRACT_H = ["customer_id", "account_id", "segment_id", "csm_id", "start_date", "term_months", "billing_frequency", "payment_terms_days", "annual_amount_eur", "frequency_source"]

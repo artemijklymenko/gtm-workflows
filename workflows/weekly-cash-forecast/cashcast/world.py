@@ -1,6 +1,5 @@
 """Customer facts from the shared data, with the time rule applied: a fact is known on a Monday only if it happened before it."""
 from collections import defaultdict
-from decimal import Decimal
 
 from .util import ROOT, add_months, cents, parse_date, read_csv
 

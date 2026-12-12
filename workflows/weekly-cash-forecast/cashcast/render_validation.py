@@ -1,5 +1,4 @@
 """Markdown for the early warning check. Takes the counts that validate.py produced."""
-from .render import pct, table
 
 
 def early_warning_md(cfg, ctx, r):

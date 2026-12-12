@@ -8,8 +8,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from cashcast import gen, ledger, pipeline, seedcheck, util, validate  # noqa: E402
-from cashcast.world import World  # noqa: E402
 from cashcast.render_validation import early_warning_md  # noqa: E402
+from cashcast.world import World  # noqa: E402
 
 
 def report_for_monday(as_of, out_dir, quiet=False):

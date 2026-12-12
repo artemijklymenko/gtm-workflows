@@ -3,7 +3,6 @@ from collections import Counter
 from decimal import Decimal
 
 import pytest
-
 from cashcast import gen, ledger, util
 
 

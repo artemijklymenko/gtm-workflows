@@ -1,7 +1,6 @@
 """Walk-forward backtest: for every Monday, forecast with only what was known, then score against payments actually received."""
 from collections import defaultdict
 from datetime import timedelta
-from decimal import Decimal
 
 from . import forecast as fc
 from .lateness import History

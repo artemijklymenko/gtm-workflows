@@ -2,13 +2,13 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
-
 from cashcast import forecast as fc
 from cashcast import lateness, ledger, util, warning, weekly
 from cashcast import worklist as wl
 from cashcast.world import World
-from helpers import d, inv_row, make_inputs
 from test_forecast import FakeWorld
+
+from helpers import d, inv_row, make_inputs
 
 CFG = util.load_config()
 
