@@ -29,7 +29,8 @@ def check_readme_length_and_section_order():
     assert heads == ["What this does for a revenue team", "The workflow on one page", "Usage example", "What the tests prove",
                      "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits",
                      "Decisions a team would need to make", "What broke while building it"]
-    assert README.rstrip().endswith("Filled in after the independent review.")
+    review = README.split("## What broke while building it")[1]
+    assert "Filled in after" not in review and 3 <= len(re.findall(r"^- ", review, re.M)) <= 6
 
 
 def check_readme_what_this_does_is_short_and_limits_has_six_or_fewer_bullets():

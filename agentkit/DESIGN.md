@@ -70,6 +70,8 @@ Choices made without anyone to ask (the brief left them open):
 - `live_entry(client)` returns `{"scorecard": <scorecard dict>, "notes": <text>}`. `run_live` writes the files. It also writes `scorecard.json` next to `scorecard.md`, so a build can show a recorded live scorecard next to the baseline.
 - The entry module named in `live_config.yaml` is imported with the build folder first on `sys.path`.
 - `execute` also refuses when the audit chain does not verify, and when the audit log already shows the proposal as executed.
+- `approve` also refuses the person the audit log shows as proposer, and `execute` refuses a proposal older than the policy allows from the time the log recorded, because neither the proposer nor the expiry is in the fingerprint.
+- An eval expectation that asks for nothing (no `value`, empty `values`) is refused when the cases load, because it would pass every output.
 - The manifest also rejects a low risk tier that has a write tool, a purpose of more than one sentence, and a path listed as both read and never read.
 - `guard.scan_output` runs the instruction-phrase check over every string in a model answer. Builds block on any hit.
 - `paths.repo_root()` walks up to `data/out/accounts.csv`, as the conventions ask.
@@ -115,7 +117,8 @@ Choices made without anyone to ask (the brief left them open):
 ## What is left out, and why
 
 - Real authentication and authorisation for approvals. This is a workflow control. Anyone who can edit the files can approve. A real system keeps approvals in the CRM or an identity-backed tool.
-- Tail truncation of the audit log is not detectable from the chain alone. `verify` accepts an expected head hash for a build that stores one elsewhere.
+- Tail truncation of the audit log, a line appended with a correct hash and a full rewrite are not detectable from the chain alone. `verify` accepts an expected head hash for a build that stores one elsewhere. `execute` does not take one.
+- Two people acting on one proposal at the same moment (`approve`, `reject`, `execute`). Only `propose` and the audit append take a lock. A writer is expected to be safe to run twice.
 - Streaming, tool use and images in the model contract. The agents here need one JSON answer per step.
 - Cost in currency. Prices change. Tokens are counted and capped.
 - Prompt injection defence beyond cleaning, fencing and flagging. Those lower the risk and do not remove it. The approval step is the real control.

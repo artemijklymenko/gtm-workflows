@@ -14,3 +14,9 @@
 - 2026-12-11: Requirements, build metadata and README.
 - 2026-12-11: Doc and hygiene tests.
 - 2026-12-11: Design page lists the extra rules added while building.
+- 2026-12-11: Review: audit verify refuses a field outside the hash, tests for cut tail, forged line, sequence gap.
+- 2026-12-11: Review: proposer and expiry checked against the audit log, queue and log locked for several processes.
+- 2026-12-11: Review: graders refuse empty expectations, booleans no longer pass as numbers, objects in lists are searched.
+- 2026-12-11: Review: pass bar validated, side-by-side scorecard keeps the live heading.
+- 2026-12-11: Review: guard look-alike brackets and negative cap, schema enum with booleans, more tests for live and manifest rules.
+- 2026-12-11: Review: README names what each control does not protect against, and what a cut audit tail needs.
