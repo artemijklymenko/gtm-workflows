@@ -58,7 +58,7 @@ def validate(meta: object, folder: Path, root: Path) -> list[str]:
     for key in REQUIRED:
         if key not in meta:
             errors.append(f"missing key '{key}'")
-    allowed = set(REQUIRED) | {"ci", "ai_step"}
+    allowed = set(REQUIRED) | {"ci", "ai_step", "featured"}
     for key in meta:
         if key not in allowed:
             errors.append(f"unknown key '{key}'")
@@ -106,6 +106,8 @@ def validate(meta: object, folder: Path, root: Path) -> list[str]:
         errors.append(f"run command refers to a script that does not exist: {script}")
     if "ai_step" in meta and not isinstance(meta["ai_step"], bool):
         errors.append("'ai_step' must be true or false")
+    if "featured" in meta and (isinstance(meta["featured"], bool) or not isinstance(meta["featured"], int) or meta["featured"] < 1):
+        errors.append("'featured' must be a whole number from 1, its place on the front page")
     ci = meta.get("ci")
     if ci is not None:
         if not isinstance(ci, dict):
@@ -145,6 +147,10 @@ def load_builds(root: Path) -> list[dict]:
     dupes = sorted({n for n in names if names.count(n) > 1})
     if dupes:
         raise ValueError("duplicate build names: " + ", ".join(dupes))
+    places = [b["featured"] for b in builds if "featured" in b]
+    clashes = sorted({p for p in places if places.count(p) > 1})
+    if clashes:
+        raise ValueError("two builds share a 'featured' place: " + ", ".join(str(p) for p in clashes))
     return builds
 
 

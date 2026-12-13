@@ -159,3 +159,17 @@ def test_find_repo_root_fails_clearly(tmp_path):
 
 def test_the_fixture_values_are_valid():
     assert yaml.safe_load(build_yaml())["name"] == GOOD["name"]
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "true", "first", "1.5"])
+def test_featured_must_be_a_whole_number_from_one(repo, value):
+    make_build(repo, extra_yaml=f"featured: {value}\n")
+    with pytest.raises(ValueError, match="featured"):
+        buildmeta.load_builds(repo)
+
+
+def test_two_builds_cannot_share_a_featured_place(repo):
+    make_build(repo, name="one-build", extra_yaml="featured: 1\n")
+    make_build(repo, name="two-build", title="Two build", extra_yaml="featured: 1\n")
+    with pytest.raises(ValueError, match="share a 'featured' place: 1"):
+        buildmeta.load_builds(repo)

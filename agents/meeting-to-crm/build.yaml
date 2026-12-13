@@ -2,6 +2,7 @@ name: meeting-to-crm
 title: Meeting notes to CRM updates
 group: agents
 theme: Leads and pipeline
+featured: 5
 ai_step: true
 question: "What changed on each deal after the customer call, and which deals have gone quiet?"
 summary: "Reads meeting notes, proposes deal updates with a supporting quote, applies low-risk fields itself, asks the deal owner to approve forecast fields and flags quiet deals."

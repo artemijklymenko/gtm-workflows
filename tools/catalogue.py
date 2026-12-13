@@ -1,4 +1,4 @@
-"""Write docs/CATALOGUE.md, docs/catalogue.json and the build tables in the root README from every build.yaml.
+"""Write docs/CATALOGUE.md, docs/catalogue.json and the build list in the root README from every build.yaml.
 
     python tools/catalogue.py            rewrite the three outputs
     python tools/catalogue.py --check    exit 1 when a committed output is out of date
@@ -74,16 +74,24 @@ def kind(build: dict) -> str:
 
 
 def readme_block(builds: list[dict]) -> str:
-    """The front page tables: what each build is for and what it does. Results live in docs/CATALOGUE.md."""
-    lines = []
+    """The front page: a table of the featured builds, then every build as a link under its theme.
+
+    A build is featured when its build.yaml has `featured: <place>`. Results live in docs/CATALOGUE.md.
+    """
     if not builds:
-        lines += ["No builds are listed yet.", ""]
-    for theme, group in by_theme(builds):
-        lines += [f"### {theme}", "", "| Build | Type | The question it answers | What it does |", "| --- | --- | --- | --- |"]
-        for b in group:
+        return "No builds are listed yet."
+    lines = []
+    featured = sorted((b for b in builds if "featured" in b), key=lambda b: b["featured"])
+    if featured:
+        lines += ["| Build | Type | The question it answers | What it does |", "| --- | --- | --- | --- |"]
+        for b in featured:
             lines.append(f"| [{cell(b['title'])}]({b['path']}/) | {kind(b)} | {cell(b['question'])} | {cell(b['summary'])} |")
         lines.append("")
-    return "\n".join(lines).rstrip("\n")
+    lines += [f"### All {len(builds)} builds", ""]
+    for theme, group in by_theme(builds):
+        links = ", ".join(f"[{cell(b['title'])}]({b['path']}/)" for b in group)
+        lines.append(f"- **{theme}.** {links}")
+    return "\n".join(lines)
 
 
 def replace_block(readme: str, block: str) -> str:

@@ -2,6 +2,7 @@ name: quote-approval-routing
 title: Quote approval routing
 group: workflows
 theme: Quote to cash
+featured: 1
 question: "Who must approve a sales quote, and why?"
 summary: "Turns the written discount and credit approval policy into one tested decision that names the approver and the reason, with matching CRM formulas."
 headline_result: "The approval policy became one tested decision, and its CRM formulas matched it on all 44 seeded test quotes."

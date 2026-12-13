@@ -2,6 +2,10 @@
 
 Changes to the repository as a whole, newest first. Each build keeps its own `CHANGELOG.md` with one entry per change and the before and after numbers. Dates are the day the work was committed.
 
+## 2026-12-13
+
+- Front page cut to five builds to open first, with every build linked under its theme. The map moved to `docs/MAP.md`. A build is featured through `featured` in its `build.yaml`.
+
 ## 2026-12-12
 
 - Front page says who did what: the agents wrote the code and tests, and what the owner's part was.

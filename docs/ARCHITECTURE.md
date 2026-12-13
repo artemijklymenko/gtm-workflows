@@ -14,7 +14,7 @@ Because every build uses the same accounts, reps, deals and customers, the build
 | `agents/` | One folder per build with an AI step, plus the agent registry. Each agent build is a thin layer on top of the shared controls in `agentkit/`. |
 | `agentkit/` | A library, not a build. It holds the controls every agent build shares. |
 
-`company/`, `data/`, `docs/`, `tools/` and `.github/` are the shared parts. The front page has a [map of the builds](../README.md) by stage of the customer's life, and [CATALOGUE.md](CATALOGUE.md) lists them by theme.
+`company/`, `data/`, `docs/`, `tools/` and `.github/` are the shared parts. [MAP.md](MAP.md) places every build by stage of the customer's life, and [CATALOGUE.md](CATALOGUE.md) lists them by theme.
 
 ## How a build reads and writes
 

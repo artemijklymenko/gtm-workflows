@@ -2,6 +2,7 @@ name: deal-to-invoice
 title: Deal to invoice
 group: workflows
 theme: Quote to cash
+featured: 3
 question: "What happens when the link between a closed deal and finance breaks?"
 summary: "Sends closed deals to finance only when the billing details are ready, queues fixes for the rest, and reconciles what finance received."
 headline_result: "Of 126 closed deals, 35 had an accepted quote and 13 were ready at close."

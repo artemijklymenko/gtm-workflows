@@ -28,7 +28,7 @@ Every build in this repository follows the same method. The method is the standa
 
 `<group>` is `workflows` for a build with no model step and `agents` for a build with one. The shared library `agentkit/` is the only folder at the top level that has a `build.yaml` and is not a build in either group. The shared synthetic data is in `data/out/` and is read from the repo root, which a build finds by walking up to the folder that holds `data/out/accounts.csv`. Never hard-code the depth.
 
-`build.yaml` is the build's entry in the catalogue and in CI. The keys are `name`, `title`, `group`, `theme`, `question`, `summary`, `headline_result`, `teams`, `systems`, `run` and `test`, and an optional `ai_step` that is `true` when the build has a model step. An optional `ci` block takes `extra_steps`, `timeout_minutes`, `run_from_folder` and `skip_diff_check`. `tools/catalogue.py` validates the file, and `make check` fails when a number in `headline_result` appears in no file of the build.
+`build.yaml` is the build's entry in the catalogue and in CI. The keys are `name`, `title`, `group`, `theme`, `question`, `summary`, `headline_result`, `teams`, `systems`, `run` and `test`, and an optional `ai_step` that is `true` when the build has a model step. An optional `featured` number puts the build in the table at the top of the front page, in that place. An optional `ci` block takes `extra_steps`, `timeout_minutes`, `run_from_folder` and `skip_diff_check`. `tools/catalogue.py` validates the file, and `make check` fails when a number in `headline_result` appears in no file of the build.
 
 ## The README standard
 
@@ -86,7 +86,7 @@ Do not edit `agentkit/` from an agent build. If the kit lacks something, build i
 - **Secrets.** No string shaped like a key or token in any text file. A labelled hash is not a key.
 - **Real names.** No real company or product name. The list is held as salted hashes in `tools/names_hashes.json`, so the names are not in the repo. A justified exception goes in `tools/check_repo_allow.txt`, one line per path pattern with a reason.
 - **Layout.** Every build has `README.md`, `DESIGN.md`, `CHANGELOG.md`, a valid `build.yaml` and at least one `tests/test_*.py`.
-- **Catalogue.** `docs/CATALOGUE.md`, `docs/catalogue.json` and the front page tables match the `build.yaml` files, and each number in a `headline_result` appears in a file of the build.
+- **Catalogue.** `docs/CATALOGUE.md`, `docs/catalogue.json` and the front page list match the `build.yaml` files, and each number in a `headline_result` appears in a file of the build.
 - **File hygiene.** No large files, stray cache folders or wrong line endings.
 - **Lint.** `ruff check .` passes.
 
@@ -98,7 +98,7 @@ An agent build also has to pass the registry gate, `python agents/agent-registry
 2. Write `DESIGN.md` and commit it.
 3. Add `build.yaml`.
 4. Build in steps, with tests and a commit for each.
-5. Run `python tools/catalogue.py` to update `docs/CATALOGUE.md`, `docs/catalogue.json` and the front page table.
+5. Run `python tools/catalogue.py` to update `docs/CATALOGUE.md`, `docs/catalogue.json` and the front page list. Add the build to `docs/MAP.md` by hand.
 6. Run `make check`. It runs the repo checks, the catalogue check and lint, and it must be green.
 7. Run the build's `test` and `run` commands from the repo root. `git status` must be clean afterwards. CI repeats this on Python 3.12 and compares generated text files, so a report that changes between runs fails the job. Chart images are not compared.
 8. Open a pull request. The template lists the checklist.

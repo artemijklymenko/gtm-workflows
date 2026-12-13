@@ -43,7 +43,22 @@ def test_readme_block_replaces_only_the_marked_part(repo):
     assert catalogue.main(["--root", str(repo)]) == 0
     readme = (repo / "README.md").read_text(encoding="utf-8")
     assert readme.startswith("# Repo\n") and readme.rstrip().endswith("Footer line.")
-    assert "[Demo build](workflows/demo-build/)" in readme and "### Planning and pay" in readme
+    assert "- **Planning and pay.** [Demo build](workflows/demo-build/)" in readme and "### All 1 builds" in readme
+
+
+def test_featured_builds_get_the_table_in_their_stated_order(repo):
+    make_build(repo, name="aa-last", title="Last build", extra_yaml="featured: 2\n")
+    make_build(repo, name="zz-first", title="First build", extra_yaml="featured: 1\n")
+    make_build(repo, name="mm-plain", title="Plain build")
+    block = catalogue.readme_block(__import__("buildmeta").load_builds(repo))
+    rows = [line for line in block.splitlines() if line.startswith("| [")]
+    assert [row.split("]")[0] for row in rows] == ["| [First build", "| [Last build"]
+    assert "### All 3 builds" in block and "[Plain build](workflows/mm-plain/)" in block
+
+
+def test_no_featured_build_means_no_table(repo):
+    make_build(repo)
+    assert "| Build |" not in catalogue.readme_block(__import__("buildmeta").load_builds(repo))
 
 
 def test_check_passes_after_a_write_and_fails_when_stale(repo, capsys):
