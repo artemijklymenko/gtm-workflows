@@ -4,6 +4,7 @@ Changes to the repository as a whole, newest first. Each build keeps its own `CH
 
 ## 2026-12-13
 
+- Removed the automatic dependency update config. Dependencies are updated by hand, with the tests run.
 - Front page cut to five builds to open first, with every build linked under its theme. The map moved to `docs/MAP.md`. A build is featured through `featured` in its `build.yaml`.
 
 ## 2026-12-12
