@@ -147,12 +147,12 @@ def test_no_first_person_and_no_banned_words_in_prose():
 
 
 def test_changelog_has_dated_lines_and_commit_free_of_tool_mentions():
-    lines = [x for x in (BUILD / "CHANGELOG.md").read_text().splitlines() if x.startswith("- ")]
+    lines = [x for x in (BUILD / "notes/CHANGELOG.md").read_text().splitlines() if x.startswith("- ")]
     assert lines and all(x.startswith("- 2026-12-11 ") for x in lines)
 
 
 def test_required_files_exist():
-    for f in ("README.md", "DESIGN.md", "CHANGELOG.md", "build.yaml", "config.yaml", "requirements.txt", "run.py", "tests/conftest.py"):
+    for f in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "build.yaml", "config.yaml", "requirements.txt", "run.py", "tests/conftest.py"):
         assert (BUILD / f).exists(), f
     assert (BUILD / "requirements.txt").read_text().split() == ["pyyaml>=6.0", "pytest>=8.0", "matplotlib>=3.8"]
     for d in ("inputs", "answer", "out", "reports/charts"):

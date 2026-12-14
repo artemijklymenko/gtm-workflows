@@ -108,7 +108,7 @@ def test_build_yaml_matches_the_schema():
 
 
 def test_no_first_person_and_no_dashes_in_the_pages_and_generated_text():
-    pages = [BUILD_DIR / n for n in ("README.md", "DESIGN.md", "CHANGELOG.md", "config.yaml", "generator_config.yaml", "build.yaml")] + sorted((BUILD_DIR / "reports").glob("*.md"))
+    pages = [BUILD_DIR / n for n in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "config.yaml", "generator_config.yaml", "build.yaml")] + sorted((BUILD_DIR / "reports").glob("*.md"))
     for p in pages:
         low = re.sub(r'"[^"\n]*"', "", p.read_text(encoding="utf-8"))
         assert not re.search(r"\b(I(?!\.)|we|our|us|my|me)\b", low), p.name
@@ -121,5 +121,5 @@ def test_no_first_person_and_no_dashes_in_the_pages_and_generated_text():
 
 
 def test_the_changelog_has_one_dated_line_per_change():
-    lines = [l for l in (BUILD_DIR / "CHANGELOG.md").read_text(encoding="utf-8").split("\n") if l.startswith("- ")]
+    lines = [l for l in (BUILD_DIR / "notes/CHANGELOG.md").read_text(encoding="utf-8").split("\n") if l.startswith("- ")]
     assert len(lines) >= 8 and all(l.startswith("- 2026-12-11: ") for l in lines)
