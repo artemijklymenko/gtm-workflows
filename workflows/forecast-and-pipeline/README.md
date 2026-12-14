@@ -134,6 +134,8 @@ Full numbers in [VALIDATION.md](VALIDATION.md); compared after the first build.
 4. Small-sample threshold of 20 deals.
 5. Example dates (2026-08-24 and 2026-08-10).
 6. When to build a per-rep date correction (not before about eight finished quarters).
+7. What counts as Commit. In this data the reps' Commit category closes in the quarter 34% of the time (51 of 148 Commit deals, `reports/REP_RECORDS.md`), and one rep holds 67 of those 148 deals with 4 closed. At a real company the first fix would be the category definitions and exit criteria, written down and enforced, before any model is added.
+8. Who rolls up and who may override. The pack has no manager roll-up and no override step. It gives one team-level call and challenge figure from the reps' own categories, and nothing in the code lets a manager adjust a rep's Commit before it is counted.
 
 ## Run it
 

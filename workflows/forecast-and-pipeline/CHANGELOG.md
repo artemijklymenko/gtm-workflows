@@ -229,3 +229,6 @@ Tests: 90 before, 104 after (14 new in `tests/test_consistency.py`: hand-compute
 
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
+
+## README: two more decisions for a team (14 December 2026)
+- Added to the README decisions: Commit closes in the quarter for 51 of 148 Commit deals (34%, from `reports/REP_RECORDS.md`), so the category definitions come before any model, and the pack has no manager roll-up or override step. No number or code changed. Tests: counts unchanged.
