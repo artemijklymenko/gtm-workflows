@@ -1,6 +1,6 @@
 # Documentation gaps
 
-Questions the assistant declined because the documents did not support an answer, grouped by shared wording. A declined question is not proof that the documents lack the answer: retrieval can miss. `VALIDATION.md` checks the baseline against the answer key.
+Questions the assistant declined because the documents did not support an answer, grouped by shared wording. A declined question is not proof that the documents lack the answer: retrieval can miss. `notes/VALIDATION.md` checks the baseline against the answer key.
 
 - Questions in the log: 300
 - Declined as not in the documents: 62

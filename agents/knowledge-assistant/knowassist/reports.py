@@ -5,7 +5,7 @@ def write_doc_gaps(summary, path):
     gaps = summary["gaps"]
     lines = ["# Documentation gaps", "",
              "Questions the assistant declined because the documents did not support an answer, grouped by shared wording. "
-             "A declined question is not proof that the documents lack the answer: retrieval can miss. `VALIDATION.md` checks the baseline against the answer key.", "",
+             "A declined question is not proof that the documents lack the answer: retrieval can miss. `notes/VALIDATION.md` checks the baseline against the answer key.", "",
              f"- Questions in the log: {summary['questions']}",
              f"- Declined as not in the documents: {summary['not_in_documents']}",
              f"- Of those, treated as off topic (almost no product vocabulary): {summary['off_topic']}",

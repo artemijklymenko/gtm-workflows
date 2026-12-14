@@ -49,7 +49,7 @@ Outputs:
 - `out/doc_gaps.csv`: declined questions, grouped.
 - `out/notes/`: the weekly note for three weeks, as markdown and JSON.
 - `out/queue/`, `out/sent/`: approval files and the internal sends that went out.
-- `reports/`: `EVALS.md`, `DOC_GAPS.md`, charts. `VALIDATION.md` at the build root.
+- `reports/`: `EVALS.md`, `DOC_GAPS.md`, charts. `notes/VALIDATION.md` at the build root.
 
 ## The steps, rules and defaults
 

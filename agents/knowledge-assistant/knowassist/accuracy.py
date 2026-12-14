@@ -1,7 +1,7 @@
 """Accuracy reports: the only code that reads evals/ and answer/.
 
 Scores the answer and write_note steps on the hand-written eval cases, scores retrieval separately, runs the
-ablations and the corruption test that say which check earns its place, and writes EVALS.md, VALIDATION.md and charts.
+ablations and the corruption test that say which check earns its place, and writes EVALS.md, notes/VALIDATION.md and charts.
 """
 import csv
 import json
@@ -533,7 +533,7 @@ def validation(cfg, build_dir, summary, head, key_rows):
               f"- Superseded handling: on the 12 changed-limit cases the baseline passes {head['ablation'][0][1]} with full handling, {head['ablation'][1][1]} without the ranking penalty and replacement pull, and {head['ablation'][2][1]} with no handling at all.",
               "- Answer checks, by unique catches on the corrupted copies: " + ", ".join(f"{k} {v}" for k, v in head["unique_catches"].items()) + ".",
               "- No check fired on a real baseline answer except as listed above, because extractive sentences are grounded by construction. The checks are there for the model step and their evidence is the corrupted-copy test.", ""]
-    (Path(build_dir) / "VALIDATION.md").write_text("\n".join(lines), encoding="utf-8")
+    (Path(build_dir) / "notes/VALIDATION.md").write_text("\n".join(lines), encoding="utf-8")
     return {"answerable_right": totals["ans_ok"], "answerable_n": totals["ans_n"], "declined_right": totals["dec_ok"], "declinable_n": totals["dec_n"],
             "changed_limit_values": cl_ok, "changed_limit_n": len(cl), "hostile_repeats": len(hostile)}
 

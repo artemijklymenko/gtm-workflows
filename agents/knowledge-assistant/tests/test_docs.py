@@ -138,7 +138,7 @@ def test_the_provider_sdk_is_imported_only_on_the_live_path():
 
 
 def test_the_changelog_has_dated_lines_and_the_design_page_has_its_sections():
-    lines = [ln for ln in (BUILD / "CHANGELOG.md").read_text().splitlines() if ln.startswith("- ")]
+    lines = [ln for ln in (BUILD / "notes/CHANGELOG.md").read_text().splitlines() if ln.startswith("- ")]
     assert len(lines) >= 8 and all(ln.startswith("- 2026-12-11") for ln in lines)
     design = (BUILD / "DESIGN.md").read_text()
     for needle in ("```mermaid", "acceptance", "Pass bar"):

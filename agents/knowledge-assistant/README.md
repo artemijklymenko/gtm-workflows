@@ -107,7 +107,7 @@ python agents/knowledge-assistant/run.py
 python -m pytest agents/knowledge-assistant -q
 ```
 
-The run takes a few seconds, writes `out/`, `reports/` and `VALIDATION.md`, and prints the baseline scores. A live model run is wired in `live/` and has not been run. It needs `run: true` in `live/run_request.yaml`, a key in the environment and `requirements-live.txt`. Once `live/results/` exists, `reports/EVALS.md` shows the recorded scorecard beside the baseline.
+The run takes a few seconds, writes `out/`, `reports/` and `notes/VALIDATION.md`, and prints the baseline scores. A live model run is wired in `live/` and has not been run. It needs `run: true` in `live/run_request.yaml`, a key in the environment and `requirements-live.txt`. Once `live/results/` exists, `reports/EVALS.md` shows the recorded scorecard beside the baseline.
 
 ## When it stops working
 
