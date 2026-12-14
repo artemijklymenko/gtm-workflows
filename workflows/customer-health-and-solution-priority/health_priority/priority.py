@@ -11,6 +11,21 @@ from collections import Counter, defaultdict
 STAGES = ["Open", "Qualified", "Committed", "Built", "Sold", "Declined"]
 
 
+NO_HEALTH = {"band": "too_new", "silent_decline": False}
+"""Stand-in for a customer under contract with no health result for the as-of month (stale or missing inputs).
+It takes the too-new weights: no evidence of risk, so no retention weight, and not called healthy, so half the expansion weight."""
+
+
+def health_or_stand_in(health_now, customer_id):
+    """The customer's current health result, or NO_HEALTH when there is none."""
+    return health_now.get(customer_id, NO_HEALTH)
+
+
+def stale_requests(eligible, customers, health_now):
+    """Ranked requests whose customer is under contract but has no health result for the as-of month."""
+    return [r for r in eligible if r["customer_id"] not in health_now and customers[r["customer_id"]]["status"] != "churned"]
+
+
 def risk_weight(band, silent, cfg):
     """Retention weight from band; silent decline counts at least the configured weight."""
     w = cfg["retention"]["risk_weight"][band]
@@ -130,7 +145,7 @@ def rollup(requests, customers, health_now, solutions, cfg):
         retention = expansion = arr_total = arr_risk = value_w = 0.0
         for r in uniq:
             c = customers[r["customer_id"]]
-            h = health_now[r["customer_id"]]
+            h = health_or_stand_in(health_now, r["customer_id"])
             arr = c["arr_current_eur"]
             s = score_request(r, arr, h["band"], h["silent_decline"], cfg)
             retention += s["retention"]

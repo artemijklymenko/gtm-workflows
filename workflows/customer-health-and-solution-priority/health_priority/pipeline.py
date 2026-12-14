@@ -39,6 +39,7 @@ def build(data_dir=None, cfg=None):
     return {"cfg": cfg, "customers": customers, "accounts": accounts, "inputs": inputs, "solutions": solutions,
             "requests": requests, "scores": scores, "now": now, "backtest": bt, "rollup": roll,
             "large_threshold": large_threshold, "sensitivity": sens, "eligible": eligible, "excluded": excluded,
+            "stale_requests": priority.stale_requests(eligible, customers, now),
             "at_risk": atrisk.at_risk_list(scores, customers, accounts, as_of, cfg["as_of_date"]),
             "watch": atrisk.watch_list(scores, customers, accounts, as_of, cfg["as_of_date"]),
             "too_new": atrisk.too_new_list(scores, customers, accounts, as_of),

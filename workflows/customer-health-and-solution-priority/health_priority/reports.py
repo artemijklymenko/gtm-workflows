@@ -392,6 +392,12 @@ def solution_report(R, chart_dir="charts"):
     L.append(f"- A solution counts as released only if at least {cfg['min_built_requests']} requests for it are at stage Built. Sold never counts, because a signed order does not mean the solution shipped. "
              "A solution with exactly one Built request is labelled \"verify release status\". In the data, stage sits on the request, so one solution has requests in several stages.")
     L.append(f"- Never declined automatically: a solution under the decline line is labelled \"validate with the account owner\" instead if a request for it is Committed, if a requesting customer holds {eur(cfg['recommend']['decline_large_customer_arr_eur'])} or more, or if its mix is within {cfg['recommend']['decline_margin']:.2f} of the line.")
+    stale = R["stale_requests"]
+    if stale:
+        ids = sorted({r["customer_id"] for r in stale})
+        L.append(f"- {len(stale)} ranked requests come from {len(ids)} customers with no health result for {R['cfg']['as_of_month'][:7]} ({', '.join(ids)}). "
+                 "They stay in the ranking, because the customer is still under contract, and are weighted as too new to score: no retention weight and half the expansion weight. "
+                 "Fix the missing health rows and re-run to give them a band.")
     L.append("- A customer whose own request is Built or Sold is not still waiting. It is removed from the demand scores for that solution and shown in the \"Already have it\" column.\n")
     L.append("## Checks\n")
     by_csm = {}

@@ -164,3 +164,8 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 ## R17. Final accuracy pass (2026-12-06)
 - Added to "What it found", after the simpler-score comparison: the full score's two-month and three-month counts move with where the red and amber cut points are set (8 to 14 of 14 and 2 to 10 of 13 across the four settings in `reports/HEALTH_REPORT.md`), and those cut points were moved after the first results were seen (entry R4).
 - No test changed. No number, rule, config value or generated file changed.
+
+## R18. Open request from a customer with no current health result (2026-12-14)
+- Fixed: the run stopped with `KeyError: 'C0022'` in `priority.rollup` when a customer under contract had a ranked request but no health result for the as-of month (the latest month row missing, no health rows at all, or rows that stop early). Reproduced on temporary copies of the input for all three cases. Churned customers were never affected: their requests are left out as "churned customer".
+- Behaviour: the request stays in the ranking, because the customer is still under contract and the demand is real. It takes the too-new weights (retention 0, expansion 0.5, the same rule as a customer too new to score). `reports/SOLUTION_PRIORITY.md` then names the customers and the number of requests under "What is left out". The line appears only when such a request exists, and the existing "Stale inputs" check in the health report still lists the customer.
+- Tests: `tests/test_stale_requests.py` (three input cases, the weights, the other reports, churned customers, and the committed data). No number or generated file changed on the unmodified data.
