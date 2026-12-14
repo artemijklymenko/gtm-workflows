@@ -496,7 +496,7 @@ def lead_sentence(res, n_leads):
             cells = f"{subject} on a watch list. Shuffled owners rarely flag that many, but each is still a lead."
     return (f"One year of data points to {segs}. {cells} Even the segment evidence stops just short of the bar. "
             "The rule that sets the bar was written after the answer key was read, so the bar was not fixed in advance of the key "
-            "(see VALIDATION.md in the build folder).")
+            "(see notes/VALIDATION.md in the build folder).")
 
 
 def one_year_sentence(res):

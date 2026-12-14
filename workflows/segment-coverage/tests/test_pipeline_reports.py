@@ -174,7 +174,7 @@ def drop_source_mix_table(text):
 
 def test_no_generated_report_prints_a_probability_as_100_or_0_percent(res):
     texts = {"memo": report.memo_md(res), "tables": drop_source_mix_table(report.tables_md(res)), "shrinkage": report.shrinkage_note_md(res)}
-    for name in ("VALIDATION.md", "README.md", "DESIGN.md"):
+    for name in ("notes/VALIDATION.md", "README.md", "DESIGN.md"):
         with open(os.path.join(HERE, "..", name)) as f:
             texts[name] = f.read()
     for name, text in texts.items():
@@ -229,7 +229,7 @@ def test_memo_labels_the_judgment_call_and_does_not_say_a_segment_finding_exists
     assert "no individual" not in memo and "set in advance" not in memo
     assert ("One year of data points to one segment. One rep-by-segment cell is on a watch list and cannot be told apart from chance. "
             "Even the segment evidence stops just short of the bar. The rule that sets the bar was written after the answer key was read, "
-            "so the bar was not fixed in advance of the key (see VALIDATION.md in the build folder).") in memo
+            "so the bar was not fixed in advance of the key (see notes/VALIDATION.md in the build folder).") in memo
     assert "JUDGMENT CALL, not a model finding" in memo and "The model does not make this call." in memo
     assert memo.index("JUDGMENT CALL") < memo.index("## Watch list")
     rec = memo.split("## Recommendation")[1].split("## Watch list")[0]

@@ -10,8 +10,8 @@ It pulls each rep's win rate toward the rate of the other reps in the same segme
 
 - **Synthetic data on an invented company.** Nethbrook is fictional and the data was generated with behaviours planted on purpose. The model claims no real-world result.
 - **A planning model, not a live system.** It runs once on a CSV export. Nothing is connected to a CRM.
-- **One year of data is thin.** It points to one segment. One rep-by-segment cell is on a watch list and cannot be told apart from chance. Even the segment evidence stops just short of the bar. The rule that sets the bar was written after the answer key was read, so the bar was not fixed in advance of the key (see [VALIDATION.md](VALIDATION.md)).
-- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
+- **One year of data is thin.** It points to one segment. One rep-by-segment cell is on a watch list and cannot be told apart from chance. Even the segment evidence stops just short of the bar. The rule that sets the bar was written after the answer key was read, so the bar was not fixed in advance of the key (see [VALIDATION.md](notes/VALIDATION.md)).
+- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](notes/VALIDATION.md).
 - Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
@@ -139,7 +139,7 @@ The change log has the full list. The main findings:
 
 ## Validation scorecard
 
-`VALIDATION.md` compares the model with the planted behaviours, written after the model was committed.
+`notes/VALIDATION.md` compares the model with the planted behaviours, written after the model was committed.
 
 | Result at the stated bar (95 percent) | Pairs |
 |---|---|
@@ -151,7 +151,7 @@ The change log has the full list. The main findings:
 
 Pooled, the strong pairs won 22.4 percent and the weak pairs 10.0 percent, so the effect is real but mostly invisible cell by cell. Healthcare Mid-Market, the planted weak segment, is found as a lead and not recovered at the calibrated segment bar (94 percent against 95 percent); at the earlier 80 percent test it would have been.
 
-The bar rule that moved both bars stricter was introduced after the key had been read, so the bars are not fixed in advance of the key; `VALIDATION.md` says so. For a true effect the model says "not enough evidence" rather than a wrong answer.
+The bar rule that moved both bars stricter was introduced after the key had been read, so the bars are not fixed in advance of the key; `notes/VALIDATION.md` says so. For a true effect the model says "not enough evidence" rather than a wrong answer.
 
 ## Run it yourself
 
@@ -162,7 +162,7 @@ python -m pytest workflows/segment-coverage/tests -q
 python workflows/segment-coverage/validate.py
 ```
 
-`run.py` rewrites `reports/` from `data/out/*.csv` and takes about 75 seconds (the shuffle tests). `validate.py` rewrites `VALIDATION.md`. The data files and `company/` are not modified.
+`run.py` rewrites `reports/` from `data/out/*.csv` and takes about 75 seconds (the shuffle tests). `validate.py` rewrites `notes/VALIDATION.md`. The data files and `company/` are not modified.
 
 | File | Purpose |
 |---|---|
@@ -170,5 +170,5 @@ python workflows/segment-coverage/validate.py
 | `config.yaml` | Every threshold |
 | `segcov/` | The model: statistics, cells, scorecard, assignment, checks, null test, charts, reports |
 | `reports/` | Memo, tables and charts, generated |
-| `VALIDATION.md` | Comparison with the planted behaviours |
-| `CHANGELOG.md` | Every change in order, including what broke |
+| `notes/VALIDATION.md` | Comparison with the planted behaviours |
+| `notes/CHANGELOG.md` | Every change in order, including what broke |

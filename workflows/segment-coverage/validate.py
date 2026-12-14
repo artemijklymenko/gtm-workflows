@@ -1,5 +1,5 @@
 """Compare the model's output with the planted answer key (data/PLANTED_PATTERNS.md).
-Run after the model is built: python workflows/segment-coverage/validate.py. Writes VALIDATION.md.
+Run after the model is built: python workflows/segment-coverage/validate.py. Writes notes/VALIDATION.md.
 The key below is copied from section 4 and section 5 of PLANTED_PATTERNS.md."""
 import os
 import sys
@@ -168,7 +168,7 @@ def main():
           f"The key plants no weak {seg['LOG_ENT']} segment. The probability of being below the predicted rate is now {ppct(le['p_below_company'])}.",
           "- **Rep-level evidence.** The first build allowed a rep-level record to justify adding an AE to a segment. The key shows skill belongs to the pair, "
           "so that tier was removed (CHANGELOG entry 10).", ""]
-    with open(os.path.join(HERE, "VALIDATION.md"), "w") as f:
+    with open(os.path.join(HERE, "notes/VALIDATION.md"), "w") as f:
         f.write("\n".join(L))
     print("recovered/not enough/wrong at %d%%:" % round(100 * cfg["evidence"]["bar_probability"]), tally, "| at 80%:", tally80, "| direction:", direction)
 
