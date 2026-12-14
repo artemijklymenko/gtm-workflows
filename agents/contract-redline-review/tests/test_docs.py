@@ -145,7 +145,7 @@ def test_headline_matches_validation_summary():
 
 
 def test_changelog_has_dated_lines():
-    lines = [x for x in (HERE / "CHANGELOG.md").read_text().splitlines() if x.startswith("- ")]
+    lines = [x for x in (HERE / "notes/CHANGELOG.md").read_text().splitlines() if x.startswith("- ")]
     assert len(lines) >= 5 and all(re.match(r"- 2026-12-1[12]: ", x) for x in lines)
 
 
