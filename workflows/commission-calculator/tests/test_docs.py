@@ -82,7 +82,7 @@ def test_results_numbers_come_from_the_files_the_run_wrote():
 def test_every_large_number_in_the_results_appears_in_a_written_file():
     res = section("Results on the test data")
     corpus = ""
-    for p in list((BUILD / "reports").glob("*")) + list((BUILD / "out").glob("*.csv")) + [BUILD / "VALIDATION.md"]:
+    for p in list((BUILD / "reports").glob("*")) + list((BUILD / "out").glob("*.csv")) + [BUILD / "notes/VALIDATION.md"]:
         if p.suffix in (".csv", ".md"):
             corpus += p.read_text(encoding="utf-8")
     for tok in re.findall(r"-?\d[\d,]*\.\d+|\d{1,3}(?:,\d{3})+", res):
@@ -91,7 +91,7 @@ def test_every_large_number_in_the_results_appears_in_a_written_file():
 
 
 def test_validation_numbers_match_the_readme():
-    text = (BUILD / "VALIDATION.md").read_text()
+    text = (BUILD / "notes/VALIDATION.md").read_text()
     m = re.search(r"Lines that agree to the cent: (\d+)", text)
     assert f"all {m.group(1)} compared lines" in README
     assert "Lines that differ: 0." in text
@@ -125,13 +125,13 @@ def test_build_yaml_follows_the_schema_and_its_numbers_are_in_a_written_file():
     assert b["name"] == "commission-calculator" and b["group"] == "workflows" and b["theme"] == "Planning and pay"
     assert 2 <= len(b["title"].split()) <= 5 and len(b["summary"].split()) <= 30 and b["title"][0].isupper()
     assert b["run"] == "python workflows/commission-calculator/run.py" and b["test"] == "python -m pytest workflows/commission-calculator -q"
-    corpus = (BUILD / "reports" / "summary.csv").read_text() + (BUILD / "VALIDATION.md").read_text()
+    corpus = (BUILD / "reports" / "summary.csv").read_text() + (BUILD / "notes/VALIDATION.md").read_text()
     for tok in re.findall(r"\d[\d,]*\.?\d*", b["headline_result"]):
         assert tok.replace(",", "") in corpus, tok
 
 
 def test_changelog_lines_are_dated():
-    lines = [l for l in (BUILD / "CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
+    lines = [l for l in (BUILD / "notes/CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
     assert lines and all(re.match(r"- 2026-12-(11|14): ", l) for l in lines)
 
 

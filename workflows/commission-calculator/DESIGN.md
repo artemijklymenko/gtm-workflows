@@ -68,7 +68,7 @@ Outputs, under `out/`:
 | `payroll_export.csv`, `accrual.csv`, `reconciliation.csv` | Finance outputs. |
 | `lock_check.csv` | Whether a recalculation of each closed month still matches its lock. |
 
-Reports: `reports/PLAN_COST.md`, `VALIDATION.md`, charts under `reports/charts/`.
+Reports: `reports/PLAN_COST.md`, `notes/VALIDATION.md`, charts under `reports/charts/`.
 
 ## 4. The rules and their defaults
 

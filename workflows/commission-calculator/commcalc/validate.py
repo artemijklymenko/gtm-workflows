@@ -130,5 +130,5 @@ def write_validation(res, build, root):
         found = "yes" if p["found"] else ("no" if p["found"] is False else "not checked")
         lines.append(f"| {p['planted']} | {p['key']} | {p['expected']} | {found} |")
     lines += ["", "The planted cases are few and clean on purpose. They show that each rule fires. They say nothing about how the rules would do on messy real exports.", ""]
-    (build / "VALIDATION.md").write_text("\n".join(lines), encoding="utf-8")
+    (build / "notes/VALIDATION.md").write_text("\n".join(lines), encoding="utf-8")
     return cmp, planted
