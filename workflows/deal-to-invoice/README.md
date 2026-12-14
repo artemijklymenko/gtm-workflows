@@ -8,7 +8,7 @@ At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Fi
 
 - Rule: a closed deal is invoiced only if it passes the readiness gate at close. Each failure becomes a fix-queue row with an owner role, and a blank is never filled.
 - Boundary: each invoice carries one idempotency key, and after a timeout the sender looks up by key before it sends again. Retries stop at 6 attempts. The monitor alerts at a queue age of 120 minutes or an error rate of 50 percent.
-- Decision for a team: whether finance honors keys (the duplicate defense depends on it), whether first-period proration stays, and which gate checks block rather than warn.
+- Decision for a team: whether finance honours keys (the duplicate defense depends on it), whether first-period proration stays, and which gate checks block rather than warn.
 - Result on the synthetic data: 13 of 126 closed deals were ready at close, because 91 have no accepted quote in the generated data. All 84 fault runs held every invariant. With finance ignoring keys, duplicate delivery by finance made 213 extra invoices and reconciliation reported all 213.
 
 ## Limits

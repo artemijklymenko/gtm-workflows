@@ -125,6 +125,7 @@ One bubble per solution: effort across, value up, size is revenue behind it, col
 - The silent decline flag caught nobody the score had not already caught. Its typed EUR 50,000 floor sat above the start of the top revenue quarter. Fix: the top quarter, made after the answer key was known.
 - Revenue at risk ignored customers who had already left, which hid how lopsided the demand for Offline mobile mode was. Fix: columns for requests and booked revenue from churned customers.
 - A first draft of the report claimed all churn fell on renewal dates. One of 15 did not (a month-to-month customer). The report now computes the count.
+- A request from a customer with no health result for the current month crashed the run. Now the request stays in the ranking with the weights used for a customer too new to score, and the priority report lists such customers under "What is left out".
 
 ## What was cut
 
@@ -141,7 +142,7 @@ A custom object for solution requests linked to companies, with the three scores
 
 ## How it is tested
 
-- 103 pytest tests in `tests/`. Unit tests use tiny hand-made fixtures with hand-computed values for every component, the score, banding, too-new customers, onboarding, the second opinion, both lenses, the release rule, the decline guards, the budget, the baselines and the at-risk statuses.
+- 110 pytest tests in `tests/`. Unit tests use tiny hand-made fixtures with hand-computed values for every component, the score, banding, too-new customers, onboarding, the second opinion, both lenses, the release rule, the decline guards, the budget, the baselines and the at-risk statuses.
 - No-lookahead checks: later rows do not change a score, and later months do not change a baseline band.
 - Regression tests pin headline numbers from the committed data and check that the reports keep the sections the review asked for.
 - Unit tests use their own fixed config, so tuning `config.yaml` keeps them passing. Three regression tests pin headline numbers from the committed data (health bands and at-risk counts, backtest hits and AUC, priority actions) and fail on any weight or threshold change, by design. When a setting is changed on purpose, those pins and the numbers in the documents are updated on purpose too.

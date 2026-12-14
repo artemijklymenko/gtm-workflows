@@ -110,6 +110,7 @@ Of 303 forecast deals (in Commit or Best Case with a date inside a quarter, any 
 - A chart axis rounded ticks onto other values, so dots sat away from their labels. Ticks now carry two decimals.
 - Thresholds set after reading the answer key (stalled 2.0 to 3.0, rep-habit limits) are footnoted, and the stalled precision is marked in-sample.
 - The pull-in term gives 4.3% error at week 1 even with finer buckets, and hurt Q2 (bias -3.3% to +9.9%).
+- A missing weekly snapshot crashed the run. Now the run skips that week, names it in the console, in the data checks and in the backtest summary of `reports/BACKTEST.md`, and carries on. If the missing Monday is one named under `examples` in `config.yaml`, it stops and names that Monday.
 
 ## What was cut
 
@@ -120,7 +121,7 @@ Of 303 forecast deals (in Commit or Best Case with a date inside a quarter, any 
 
 ## How it is tested
 
-- 105 tests: `python -m pytest workflows/forecast-and-pipeline`.
+- 113 tests: `python -m pytest workflows/forecast-and-pipeline`.
 - Hand-made fixtures with expected values worked out by hand: pushes, time in stage (median against mean), quarters and weeks-to-go buckets, category track record, forecast maths, pull-in rates from finished quarters only, flags, miss classes, precision, recall and lift, and the lead window.
 - No lookahead: everything after a cut-off is mutated or removed at five Mondays; forecasts, weights, typical stage times, stalled sets and flags must not change. Proven to fail with a leaked stage end.
 - Regression tests pin the headline numbers and check the reports (no em dashes, five charts, every chart referenced).
