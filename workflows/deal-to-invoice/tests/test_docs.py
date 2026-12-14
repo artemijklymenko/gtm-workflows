@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent.parent
 
 def test_readme_quotes_only_numbers_the_code_produced(built):
     _, s, _ = built
-    readme = (HERE / "README.md").read_text(encoding="utf-8") + (HERE / "FINDINGS.md").read_text(encoding="utf-8")
+    readme = (HERE / "README.md").read_text(encoding="utf-8") + (HERE / "FINDINGS.md").read_text(encoding="utf-8") + (HERE / "ENGINEERING.md").read_text(encoding="utf-8")
     for key in ("closed-won deals in the window (all enter the pipeline)", "deals with an accepted quote", "deals with no accepted quote", "ready at close", "ready at close, percent of the window deals", "in the fix queue at close", "fix-queue rows",
                 "deal amount against quote total: differs by more than 1 EUR", "deal amount against quote total: differs by more than 10 percent",
                 "deal amount against quote annual recurring: differs by more than 1 EUR",
@@ -43,11 +43,12 @@ def test_readme_has_the_required_parts():
     assert "reports/RUNBOOK.md" in "\n".join(readme.split("\n")[:12]) and "FINDINGS.md" in readme
     assert readme.index("```mermaid") < readme.index("## What breaks")
     assert "Built with an AI coding assistant" not in readme
+    assert "(ENGINEERING.md" in readme and len(readme.split()) < 1500
     assert "stand-in" in readme and "not tax advice" in readme.lower() and "synthetic" in readme.split("##")[0].lower() + readme[:1500].lower()
 
 
 def test_no_first_person_in_the_documents():
-    for name in ("README.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md"):
+    for name in ("README.md", "ENGINEERING.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md"):
         text = (HERE / name).read_text(encoding="utf-8")
         assert not re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", re.sub(r"`[^`]*`", "", text)), name
 

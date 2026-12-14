@@ -5,7 +5,7 @@ theme: Quote to cash
 featured: 3
 question: "What happens when the link between a closed deal and finance breaks?"
 summary: "Sends closed deals to finance only when the billing details are ready, queues fixes for the rest, and reconciles what finance received."
-headline_result: "Of 126 closed deals, 35 had an accepted quote and 13 were ready at close."
+headline_result: "All 84 fault runs held every invariant (0 duplicate invoices caused by the sender, and all 213 duplicates made by finance itself were reported by reconciliation), and only 13 of 126 closed deals were ready at close because 91 have no accepted quote in the generated data."
 teams: [Finance, RevOps, Sales]
 systems: [CRM, Finance system]
 run: python workflows/deal-to-invoice/run.py
