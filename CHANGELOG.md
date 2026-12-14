@@ -2,6 +2,11 @@
 
 Changes to the repository as a whole, newest first. Each build keeps its own `CHANGELOG.md` with one entry per change and the before and after numbers. Dates are the day the work was committed.
 
+## 2026-12-14
+
+- `CONTRIBUTING.md` now says where the repository falls short of its own method: seven older build pages predate the README standard, the later builds were made in one pass, and the independent review is a second agent session.
+- Removed the code owners file, the issue forms and the pull request template. The work has one author.
+
 ## 2026-12-13
 
 - Removed the automatic dependency update config. Dependencies are updated by hand, with the tests run.

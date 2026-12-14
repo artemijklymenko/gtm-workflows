@@ -1,6 +1,13 @@
 # How a build is made
 
-Every build in this repository follows the same method. The method is the standard a revenue systems team would hold itself to before it let an automation touch a pipeline. A change that skips a step is not ready to merge.
+This is the method a build in this repository is held to. It is the standard a revenue systems team would hold itself to before it let an automation touch a pipeline. The next section says where the repository itself falls short of it.
+
+## How closely the repository follows this
+
+- **Seven builds are older than the README standard below.** Quote approval routing, forecast and pipeline, customer health and solution priority, segment coverage, deal to invoice, buying-signal routing and AI account scoring were made between 30 November and 6 December 2026. Their pages have no "See it run", "The step to cut" or "When it stops working" section. Their change logs are long, 126 to 328 lines, because they were built and corrected over several rounds.
+- **The other sixteen builds and the agent controls kit were each made in one pass** on 11 and 12 December 2026: a design page, the build, one independent review and its fixes. Their change logs are short, 14 to 22 lines, and record the review findings, not a before and after number for every step.
+- **The independent review is a second AI agent session that had not seen the build being made.** No person from finance, sales or legal has reviewed any build.
+- **The work has one author.** There are no code owners, issue forms or review rota, because there is nobody to route to.
 
 ## The method
 
@@ -32,7 +39,7 @@ Every build in this repository follows the same method. The method is the standa
 
 ## The README standard
 
-Every build page follows one pattern, so a reader who has seen one can skim all of them. A build README runs to about 120 to 160 lines, in this order.
+A build page made since 11 December 2026 follows one pattern, so a reader who has seen one can skim the rest. The seven older pages open the same way (what the build does for a revenue team, limits, the workflow on one page, what it found) and then differ. A build README runs to about 120 to 160 lines, in this order.
 
 1. A title that states the outcome in plain words, with no tool names in the title or the first paragraph.
 2. **What this does for a revenue team.** At most 120 words: who has the problem, what the build does about it, what each team gets.
@@ -101,7 +108,7 @@ An agent build also has to pass the registry gate, `python agents/agent-registry
 5. Run `python tools/catalogue.py` to update `docs/CATALOGUE.md`, `docs/catalogue.json` and the front page list. Add the build to `docs/MAP.md` by hand.
 6. Run `make check`. It runs the repo checks, the catalogue check and lint, and it must be green.
 7. Run the build's `test` and `run` commands from the repo root. `git status` must be clean afterwards. CI repeats this on Python 3.12 and compares generated text files, so a report that changes between runs fails the job. Chart images are not compared.
-8. Open a pull request. The template lists the checklist.
+8. Open a pull request. CI runs every build's tests and run command, and the repo checks.
 
 CI needs no edit for a new build: it reads `build.yaml`.
 
