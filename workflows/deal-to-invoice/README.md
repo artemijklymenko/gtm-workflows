@@ -2,13 +2,20 @@
 
 ## What this does for a revenue team
 
-At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Finance types an invoice by hand. This build replaces the typing. A readiness gate checks at close that the deal has what an invoice needs. A builder works out the invoices. A sender hands them to finance and retries after failures. A daily reconciliation compares what should have been invoiced with what finance holds, and a monitor alerts when invoices queue up. Sales ops gets a list of what to fix before a deal can be billed, and finance gets invoices it did not have to type. The build is tested by breaking the link on purpose. What to do when the invoice sync stops: [`reports/RUNBOOK.md`](reports/RUNBOOK.md).
+At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Finance types an invoice by hand. This build replaces the typing. A readiness gate checks at close that the deal has what an invoice needs. A builder works out the invoices. A sender hands them to finance and retries after failures. A daily reconciliation compares what should have been invoiced with what finance holds, and a monitor alerts when invoices queue up. Sales ops gets a list of what to fix before a deal can be billed, and finance gets invoices it did not have to type. The build is tested by breaking the link on purpose. If the sync stops: [`reports/RUNBOOK.md`](reports/RUNBOOK.md).
+
+## In short
+
+- Rule: a closed deal is invoiced only if it passes the readiness gate at close. Each failure becomes a fix-queue row with an owner role, and a blank is never filled.
+- Boundary: each invoice carries one idempotency key, and after a timeout the sender looks up by key before it sends again. Retries stop at 6 attempts. The monitor alerts at a queue age of 120 minutes or an error rate of 50 percent.
+- Decision for a team: whether finance honors keys (the duplicate defense depends on it), whether first-period proration stays, and which gate checks block rather than warn.
+- Result on the synthetic data: 13 of 126 closed deals were ready at close, because 91 have no accepted quote in the generated data. All 84 fault runs held every invariant. With finance ignoring keys, duplicate delivery by finance made 213 extra invoices and reconciliation reported all 213.
 
 ## Limits
 
 - Synthetic data on an invented company. Nothing here is a real-world result, and nothing claims time saved.
 - The faults and gaps were injected by the same build that detects them, so catching them shows the code agrees with its own test data, not that it would catch real problems.
-- The finance system is a small stand-in file with a fault injector, not a model of any real product. No CRM is connected and nothing touches the network. Tax is simplified to one placeholder VAT rate per country. This is not tax advice and not a compliant invoicing system.
+- The finance system is a small stand-in file with a fault injector, not a model of any real product. No CRM is connected. Tax is simplified to one placeholder VAT rate per country. This is not tax advice and not a compliant invoicing system.
 - What the checks cannot show is in [`VALIDATION.md`](VALIDATION.md) and [What this is and is not](../../README.md#what-this-is-and-is-not). Terms are in the [glossary](../../docs/GLOSSARY.md). Engineering detail is in [`ENGINEERING.md`](ENGINEERING.md).
 
 ## The workflow on one page
@@ -36,9 +43,9 @@ flowchart TD
 
 - In the one outage tested, the monitor first alerted 9.0 hours after the outage began, because no invoice was waiting before 8.5 hours in and a monitor that depends on traffic cannot fire without one. In 19 of 20 positions of the same window nothing could fire. The daily reconciliation flagged it 36.2 hours after it began. This rests on one event and one seed.
 - Of 126 closed deals, 35 had an accepted quote in the data and 13 passed the readiness gate at close. The other 91 have no quote in the synthetic data and stay in the fix queue, where each failure has a named owner role.
-- Duplicate protection depends on finance honoring the keys (open decision 6). A key is a label on each invoice that lets finance recognise a repeat. With keys honored, a repeated request returns the original invoice. With keys ignored, the sender's own lookup still prevents its own repeats, but duplicate delivery by finance made 213 extra invoices in the chaos runs, and reconciliation reported all 213.
+- Duplicate protection depends on finance honoring the keys (open decision 6). A key is a label on each invoice that lets finance recognise a repeat. With keys ignored, the sender's own lookup still prevents its own repeats, but duplicate delivery by finance made 213 extra invoices in the chaos runs, and reconciliation reported all 213.
 
-![Age of the oldest waiting invoice in the simulated outage: the monitor alerts about 9 hours after it starts and the daily reconciliation about 36 hours after](reports/charts/detection_outage.png)
+![Age of the oldest waiting invoice in the simulated outage, with the monitor and reconciliation alert times](reports/charts/detection_outage.png)
 
 Full statistics, with every caveat: [`FINDINGS.md`](FINDINGS.md). Report files: [`reports/`](reports/).
 
@@ -57,16 +64,16 @@ Every rule and threshold is in `config.yaml`. Inputs the shared data lacks are g
 
 ## What breaks, and how it was found
 
-A separate reviewer broke the build several times, and each break became a permanent test. The first chaos suite passed 42 of 42 runs even with the sender's lookup removed, because the stand-in honored keys, so it now also runs against a stand-in that ignores them. Killing the sender between the create call and its local write gave 2 invoices for one key, so the queue moved from memory to SQLite. The full account is in [`ENGINEERING.md`](ENGINEERING.md#what-breaks-and-how-it-was-found).
+A separate reviewer broke the build several times, and each break became a permanent test. The first chaos suite passed 42 of 42 runs even with the sender's lookup removed, because the stand-in honored keys, so it now also runs against a stand-in that ignores them. Killing the sender between the create call and its local write gave 2 invoices for one key, so the queue moved from memory to SQLite. The full account: [`ENGINEERING.md`](ENGINEERING.md#what-breaks-and-how-it-was-found).
 
 ## What was cut
 
 - Credit notes and mid-term changes. A re-quote or a change after ready goes to the fix queue for a person.
 - Real tax, payment and collection, and writing the invoice number back to the CRM.
-- Creating each invoice at the start of its period. The builder creates every invoice of a deal at close: 56 of the 89 invoices in the default run are dated in the future.
+- Creating each invoice at its period start. All invoices of a deal are created at close: 56 of the 89 in the default run are dated in the future.
 - A fix path for a deal with no accepted quote. The 91 such deals stay in the fix queue for good.
 
-The one step to cut first, if scope has to shrink: calendar proration of the first period (billing a part month or quarter at the start), the source of one-day invoices (`DESIGN.md` section 11). Switching it off is a tested path, but the default config leaves it on (open decision 2). The full list is in [`ENGINEERING.md`](ENGINEERING.md#what-was-cut).
+The one step to cut first, if scope has to shrink: calendar proration of the first period (billing a part month or quarter at the start), the source of one-day invoices (`DESIGN.md` section 11). Switching it off is a tested path, but the default config leaves it on (open decision 2). Full list: [`ENGINEERING.md`](ENGINEERING.md#what-was-cut).
 
 ## What a real hand-off has that this does not
 
@@ -88,7 +95,7 @@ Amendments, real tax, finance-owned numbering and expiring keys (open decision 1
 12. What a re-quote or an edit after ready should do. Here it waits for a person.
 13. Whether a stub period below some length is merged into the next period.
 
-The full wording of each decision is in [`ENGINEERING.md`](ENGINEERING.md#decisions-in-full).
+Full wording: [`ENGINEERING.md`](ENGINEERING.md#decisions-in-full).
 
 ## Run it
 
@@ -98,5 +105,5 @@ python workflows/deal-to-invoice/run.py            # inputs, answer files, repor
 python -m pytest workflows/deal-to-invoice -q
 ```
 
-The tests take about 3 to 4.5 minutes. Python 3.12 or later; standard library, PyYAML, matplotlib and pytest only. The repo's CI file has a job for this folder: it runs the tests and `run.py`, and fails if a generated text report changes.
+The tests take about 3 to 4.5 minutes. Python 3.12 or later, with PyYAML, matplotlib and pytest only. The repo's CI file has a job for this folder: it runs the tests and `run.py`, and fails if a generated text report changes.
 

@@ -6,6 +6,13 @@ A weekly snapshot of open deals goes in. A forecast call, a short list of Commit
 
 The call stays the reps' own Commit, with a second figure next to it to challenge it, because no weighted method clearly beat raw Commit on three finished quarters. Two of the weighted methods show lower average errors, but the gaps between methods are smaller than the differences between the three quarters, so three quarters cannot rank them. The early-warning flags rank which Commit deals are most at risk of being lost, on a small sample, and they do not predict which deals will slip.
 
+## In short
+
+- Rule: the call is raw rep Commit: closed won so far plus every open Commit deal due in the quarter at full value. A second figure, team win rates by category and weeks to go, sits next to it to challenge it.
+- Boundary: a push is an expected close date moved later by 7 or more days. A deal is stalled above 3.0 times the median days in its stage. A rate on fewer than 20 deals is marked small sample.
+- Decision for a team: whether the call stays raw Commit (it does here), whether the pull-in term (deals dated after quarter end that close inside it) becomes the call, and what counts as Commit.
+- Result on the synthetic data: replayed on three finished quarters, raw Commit had a mean error of 22.7% and the three weighted methods 23.5%, 18.9% and 16.1%. The gaps are smaller than the differences between the quarters, so none is shown to beat the reps' number. Commit deals closed in the quarter 51 of 148 times (34%).
+
 ## Limits
 
 - Synthetic data for an invented company (Nethbrook, EUR), with behaviours planted in it. Nothing here is a claim about a real company or a real result.
@@ -113,7 +120,7 @@ Of 303 forecast deals (in Commit or Best Case with a date inside a quarter, any 
 
 ## How it is tested
 
-- 104 tests: `python -m pytest workflows/forecast-and-pipeline`.
+- 105 tests: `python -m pytest workflows/forecast-and-pipeline`.
 - Hand-made fixtures with expected values worked out by hand: pushes, time in stage (median against mean), quarters and weeks-to-go buckets, category track record, forecast maths, pull-in rates from finished quarters only, flags, miss classes, precision, recall and lift, and the lead window.
 - No lookahead: everything after a cut-off is mutated or removed at five Mondays; forecasts, weights, typical stage times, stalled sets and flags must not change. Proven to fail with a leaked stage end.
 - Regression tests pin the headline numbers and check the reports (no em dashes, five charts, every chart referenced).

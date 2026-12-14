@@ -7,7 +7,7 @@ from agentkit.manifest import load_manifest
 
 README = (HERE / "README.md").read_text()
 THEMES = ["Planning and pay", "Leads and pipeline", "Quote to cash", "Customers and partners", "Systems and governance"]
-HEADINGS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not",
+HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not",
             "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
 PROSE = [HERE / "README.md", HERE / "DESIGN.md", HERE / "CHANGELOG.md", HERE / "VALIDATION.md", HERE / "prompts" / "README.md", HERE / "prompts" / "extract_update.system.txt",
          HERE / "answer" / "PLANTED.md"] + sorted((HERE / "reports").glob("*.md")) + sorted((HERE / "out").glob("*.md"))
@@ -20,7 +20,7 @@ def code_free(text):
 
 
 def test_readme_length_and_heading_order():
-    assert 120 <= len(README.splitlines()) <= 160
+    assert 120 <= len(README.splitlines()) <= 175
     heads = re.findall(r"^## (.+)$", README, re.M)
     assert heads == HEADINGS
     assert README.splitlines()[0].startswith("# ") and "agent" not in README.splitlines()[0].lower()
@@ -29,7 +29,7 @@ def test_readme_length_and_heading_order():
 
 
 def test_what_this_does_is_at_most_120_words():
-    part = README.split("## What this does for a revenue team")[1].split("## The workflow")[0]
+    part = README.split("## What this does for a revenue team")[1].split("## In short")[0]
     assert len(part.split()) <= 120
 
 
@@ -146,7 +146,7 @@ def test_agent_manifest_validates_and_bar_matches_the_evals_report():
 def test_requirements_and_changelog():
     assert sorted((HERE / "requirements.txt").read_text().split()) == sorted(["pyyaml>=6.0", "pytest>=8.0", "matplotlib>=3.8"])
     lines = [l for l in (HERE / "CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
-    assert lines and all(re.match(r"- 2026-12-11 ", l) for l in lines)
+    assert lines and all(re.match(r"- 2026-12-(11|14) ", l) for l in lines)
 
 
 def test_design_page_has_its_sections():
@@ -171,3 +171,14 @@ def test_results_say_plainly_where_the_baseline_fails_and_what_the_template_scor
     assert part.index("fails its adversarial bar") < part.index("**Notes.**")
     assert "not an accuracy on real notes" in part and "written by hand" in part
     assert "not accuracy on real notes" in (HERE / "VALIDATION.md").read_text()
+
+
+def test_the_in_short_section_exists_and_is_at_most_ten_lines():
+    import re as _re
+    m = _re.search(r"^## In short\n(.*?)(?=^## )", README, _re.S | _re.M)
+    assert m, "the README needs an 'In short' section"
+    lines = [l for l in m.group(1).splitlines() if l.strip()]
+    assert 3 <= len(lines) <= 10 and all(l.startswith("- ") for l in lines)
+    low = m.group(1).lower()
+    assert "rule:" in low and "boundary:" in low and "decision" in low and "result on the synthetic data" in low
+    assert README.index("## What this does for a revenue team") < README.index("## In short") < README.index("## The workflow on one page")

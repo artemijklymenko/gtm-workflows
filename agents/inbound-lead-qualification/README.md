@@ -4,6 +4,13 @@
 
 A web form lead is worth most in the first minutes, and most teams answer in days. The wait is not the reply. It is reading the free text, looking the company up, working out whose lead it is and writing the first email. This build does all of that the moment the form arrives. Sales gets a qualified lead with a drafted reply waiting for approval. Marketing gets a daily list of what was discarded and why. Revenue Operations gets a decision table in config, an audit log and a validation page. Nothing leaves the company until a rep approves it.
 
+## In short
+
+- Rule: a decision table in config turns intent, fit and coverage into a route: account executive hand-off, SDR, nurture, the customer's owner or discard. Nothing leaves the company until a rep approves it.
+- Boundary: a hand-off to an account executive needs a stated team of 20 or more field workers. Response targets are 15 working minutes for an account executive, 60 for a buying lead with an SDR and 240 for the rest. A dismiss guard stops a discard when the lead shows strong fit, a team of 20 or more, or a start date inside a quarter.
+- Decision for a team: the team-size line, the response targets, and whether a rep may send without approval (none may here).
+- Result on the synthetic data: of 429 leads, 311 went to a person, 28 to nurture and 90 were discarded. 0 buying-intent leads were discarded or left without a person, at the price of 48 of 169 non-buying leads (28.4%) reaching an SDR or AE. The rules baseline passed 75 of 105 eval cases and missed its bar. No live model run exists yet.
+
 ## The workflow on one page
 
 ```mermaid

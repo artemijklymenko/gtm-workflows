@@ -16,3 +16,4 @@
 - 2026-12-11 Input-failure tests run on a twelve-meeting copy of the inputs instead of the full set. The suite takes about 17 seconds on a quiet machine, with every assertion kept.
 - 2026-12-11 Recorded the findings of the independent review in the README.
 - 2026-12-11 Added an isolation test that runs the pipeline in a fresh process and checks which modules load and which files open.
+- 2026-12-14 README: added an "In short" section (rule, boundary, decision, result on the synthetic data), pinned by a doc test. No number or code changed.

@@ -195,3 +195,8 @@ A separate reviewer that had not seen the build being made found the evidence we
 
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
+
+## README restructure (14 December 2026)
+- Moved the engineering detail (sender safety, what broke, what was cut in full, the real hand-off list, tests, reports, decisions in full) from the README to `ENGINEERING.md`. The README went from 4,186 to under 1,500 words. The doc tests read both files.
+- Changed the `headline_result` in `build.yaml`: the old one counted 13 ready deals of 126 without saying that 91 have no accepted quote in the generated data. The new one says so, and leads with the 84 of 84 fault runs. No number or code changed.
+- Added an "In short" section to the README, pinned by a doc test.

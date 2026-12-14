@@ -27,13 +27,13 @@ def run_text():
 
 def test_the_readme_has_the_twelve_sections_in_order_and_the_model_table():
     heads = re.findall(r"^## (.+)$", README, re.M)
-    assert heads == ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not",
+    assert heads == ["What this does for a revenue team", "In short", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not",
                      "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
     assert README.splitlines()[0].startswith("# ")
 
 
 def test_the_readme_is_between_120_and_160_lines():
-    assert 120 <= len(README.splitlines()) <= 160
+    assert 120 <= len(README.splitlines()) <= 175
 
 
 def test_section_12_is_filled_in_with_three_to_six_bullets():
@@ -149,3 +149,14 @@ def test_the_readme_states_the_fail_safe_its_price_the_tripwire_the_wrapper_and_
     assert m
     for n in m.groups():
         assert n in val
+
+
+def test_the_in_short_section_exists_and_is_at_most_ten_lines():
+    import re as _re
+    m = _re.search(r"^## In short\n(.*?)(?=^## )", README, _re.S | _re.M)
+    assert m, "the README needs an 'In short' section"
+    lines = [l for l in m.group(1).splitlines() if l.strip()]
+    assert 3 <= len(lines) <= 10 and all(l.startswith("- ") for l in lines)
+    low = m.group(1).lower()
+    assert "rule:" in low and "boundary:" in low and "decision" in low and "result on the synthetic data" in low
+    assert README.index("## What this does for a revenue team") < README.index("## In short") < README.index("## The workflow on one page")

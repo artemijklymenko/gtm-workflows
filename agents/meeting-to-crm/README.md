@@ -4,6 +4,13 @@
 
 Reps update the CRM late or not at all, so the forecast runs on stale fields. This build reads the notes from each customer meeting and works out what changed: the next step, a new close date, a change in seats, a new decision maker, a competitor, a risk. It writes the low-risk fields itself and logs them. Anything that moves the forecast waits as an approval card for the deal owner, with the old value, the new value and the quote that proves it. Afterwards it flags deals that have gone quiet. Reps get a digest of their own deals. Managers get a team view. Revenue operations gets a log of every write.
 
+## In short
+
+- Rule: each meeting note is read and turned into proposed field changes. Six low-risk fields are written and logged without a person. A change that moves the forecast (close date, amount, seats) waits as an approval card for the deal owner, with the old value, the new value and the quote that proves it.
+- Boundary: a deal is quiet after 21 days without a meeting. A card stays open 7 days. A month with no day becomes the last day of the month, always on a card.
+- Decision for a team: which fields may change without a person, what "next Thursday" means, and whether the manager is asked when a close date leaves the quarter.
+- Result on the synthetic data: 92 notes in, 104 low-risk updates written (0 wrong against the answer key, a check of the plumbing and not of accuracy on real notes), and 49 proposals to deal owners: 42 approved, 3 rejected, 4 expired or waiting. 28 of 110 open deals are quiet. The rules baseline passed 61 of 85 eval cases and missed its bar.
+
 ## The workflow on one page
 
 ```mermaid

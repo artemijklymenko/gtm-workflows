@@ -330,3 +330,4 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 ## Scope of the HubSpot part and two policy gaps (14 December 2026)
 - Reworded: the approval workflow in HubSpot is shown as a design and is not built, by decision. The calculated fields are the part that ran (44 of 44 quotes matched). README, `hubspot/STATUS.md`, DESIGN and the build log say so.
 - Added to the known gaps in `docs/policy.md`, `DESIGN.md` section 7 and the README: one approval ladder where the highest approver replaces the others, and Sales Manager discount limits of 20%, 25% and 15% in bands A, B and C (read from `policy/approval_policy.yaml`). No policy number or engine behaviour changed. The README doc test now pins the new wording. Tests: counts unchanged.
+- 2026-12-14 README: added an "In short" section (rule, boundary, decision, result on the synthetic data), pinned by a doc test. No number or code changed.

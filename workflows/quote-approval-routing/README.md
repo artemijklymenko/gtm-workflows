@@ -4,6 +4,13 @@
 
 Quotes wait for approval because reps do not know who must approve them, and a wrong route means a wrong discount reaches a customer. This build turns a written approval policy for a fictional company, Nethbrook, into one tested decision for each quote: who approves it and why, or what the rep must fix first. Reps, approvers and the deal desk would all work from the same answer.
 
+## In short
+
+- Rule: three rules (discount, contract term, payment terms) each name an approver or nobody. The quote goes to the highest approver any rule names: Sales Manager, then VP Sales, then Finance.
+- Boundary: discount bands end at 20,000 and 75,000 annual list value. Net 30 or less needs nobody, Net 31 to 60 needs Finance, and over Net 60 goes to deal desk. Blank, unreadable or absurdly large values go to deal desk, never to auto-approval.
+- Decision for a team: one ladder where the highest approver wins, or each rule to its own approver in parallel. Whether the Sales Manager limit should be 20% in band A, 25% in band B and 15% in band C. Whether a one-time credit goes to deal desk, as it does here.
+- Result on the synthetic data: 65,772 generated quotes gave 1,137 auto-approved, 30,131 needing approval, 11,251 sent back to the rep and 23,253 to deal desk, with 0 mismatches against a second implementation. In a HubSpot developer test account, 44 of 44 seeded quotes matched the engine. The approval workflow is a design only.
+
 ## Limits
 
 - A reference build for review. It is not a finished CRM integration, and it is not a general pricing engine.
@@ -43,7 +50,7 @@ Details, in order: [What breaks, and how it was found](#what-breaks-and-how-it-w
 
 ## Status
 
-- Built and tested: the written policy, a Python reference engine, the test suite (305 tests) and 56 HubSpot field definitions generated from the policy and checked in an offline simulator.
+- Built and tested: the written policy, a Python reference engine, the test suite (306 tests) and 56 HubSpot field definitions generated from the policy and checked in an offline simulator.
 - Ran in a HubSpot developer test account: all 56 properties exist, and 44 seeded test quotes read back from HubSpot matched the engine (44 of 44, 1,325 of 1,325 values).
 - Shown as a design, not built, by decision: the approval workflow that would read the one result field. The scope of this build ends at the calculated fields. Credit lines could not be tested in HubSpot, because it refuses a negative line item price.
 
@@ -118,7 +125,7 @@ The open decisions are listed in [DESIGN.md](DESIGN.md) section 7.
 
 ## How it is tested
 
-305 tests pass. They run on every push in GitHub Actions.
+306 tests pass. They run on every push in GitHub Actions.
 
 - Scenario tests (83): hand-written quotes for each outcome, each pre-check and each kind of bad input, plus the nine example files.
 - Boundary tests (77): every band edge and threshold, exactly at it, just below and just above, with the expected answers written out as literal values.
@@ -126,7 +133,7 @@ The open decisions are listed in [DESIGN.md](DESIGN.md) section 7.
 - Generated grid (9 tests, plus a full run by script): 65,772 quotes (1,137 auto-approved, 30,131 approval required, 11,251 fix and resubmit, 23,253 deal desk). Each goes through the engine and through a second implementation (the oracle: a separately written version of the rules, used only to check the first), and the answers are compared. The oracle shares no code with the engine, does not read the YAML, and has every policy number written in as a literal. Result: 0 mismatches. In 65,772 quotes no quote hit the engine's internal error path.
 - HubSpot formulas (20 tests): the generated formulas, run in an offline simulator that follows the blank and grammar rules read from HubSpot, give the same outcome as the engine. They include one-blank-field variants of every example quote and checks on the grammar the API accepted.
 - HubSpot build steps (97 tests): the seed, compare, rollup-check and create-properties steps, the seed case list and the account check in `hubspot/client.py` (24 tests: missing or empty variable, missing token, wrong account ID, wrong account type, failed read), run against fake HubSpot clients. No test calls HubSpot.
-- Doc tests (2): the README's page order, and its first-screen limits and opener wording.
+- Doc tests (3): the README's page order, and its first-screen limits and opener wording.
 
 Limit of the grid check: the engine and the oracle were written from the same reading of the policy. If both misread it the same way, they agree and are both wrong. The hand-written boundary tests are the protection against a shared misreading. The simulator proves the formula logic. HubSpot accepted all 56 generated properties and matched the engine on 44 seeded quotes (see Status). The 4 credit cases were not tested there. One exact-half rounding case matched; that is one case.
 

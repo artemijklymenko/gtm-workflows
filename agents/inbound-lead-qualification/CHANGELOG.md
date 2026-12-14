@@ -20,3 +20,4 @@
 - 2026-12-12 Review: simulated timings labelled as assumptions in reports and README.
 - 2026-12-12 Review: README and validation explain why no buyer is lost and what it costs; tripwire, wrapper and risk tier stated.
 - 2026-12-14 README: the example reply in "See it run" is labelled as template output of the rules baseline that quotes the lead's message back, not a model-written draft. No reply, number or code changed.
+- 2026-12-14 README: added an "In short" section (rule, boundary, decision, result on the synthetic data), pinned by a doc test. No number or code changed.

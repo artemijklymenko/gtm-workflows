@@ -59,3 +59,15 @@ def test_readme_has_the_hand_off_section_and_the_ci_note():
     assert "has a job for this folder" in readme and "not in the repo's CI file yet" not in readme
     summary = (HERE / "reports" / "SUMMARY.md").read_text(encoding="utf-8")
     assert "not accuracy figures" in summary
+
+
+def test_the_in_short_section_exists_and_is_at_most_ten_lines():
+    import re as _re
+    _readme = (HERE / "README.md").read_text(encoding="utf-8")
+    m = _re.search(r"^## In short\n(.*?)(?=^## )", _readme, _re.S | _re.M)
+    assert m, "the README needs an 'In short' section"
+    lines = [l for l in m.group(1).splitlines() if l.strip()]
+    assert 3 <= len(lines) <= 10 and all(l.startswith("- ") for l in lines)
+    low = m.group(1).lower()
+    assert "rule:" in low and "boundary:" in low and "decision" in low and "result on the synthetic data" in low
+    assert _readme.index("## What this does for a revenue team") < _readme.index("## In short") < _readme.index("## The workflow on one page")

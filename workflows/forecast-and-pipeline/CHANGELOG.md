@@ -232,3 +232,4 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 
 ## README: two more decisions for a team (14 December 2026)
 - Added to the README decisions: Commit closes in the quarter for 51 of 148 Commit deals (34%, from `reports/REP_RECORDS.md`), so the category definitions come before any model, and the pack has no manager roll-up or override step. No number or code changed. Tests: counts unchanged.
+- 2026-12-14 README: added an "In short" section (rule, boundary, decision, result on the synthetic data), pinned by a doc test. No number or code changed.

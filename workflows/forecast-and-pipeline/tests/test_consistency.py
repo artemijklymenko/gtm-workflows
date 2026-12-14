@@ -153,3 +153,15 @@ def test_mermaid_labels_are_quoted_in_every_document():
             labels = re.findall(r"\[([^\]]*)\]", block)
             assert labels and all(lab.startswith('"') and lab.endswith('"') for lab in labels), name
             assert not re.search(r"\|[^|\n]+\|", block) or all(re.search(r'\|"[^|\n]+"\|', m) for m in re.findall(r"\|[^|\n]+\|", block))
+
+
+def test_the_in_short_section_exists_and_is_at_most_ten_lines():
+    import re as _re
+    _readme = (HERE / "README.md").read_text(encoding="utf-8")
+    m = _re.search(r"^## In short\n(.*?)(?=^## )", _readme, _re.S | _re.M)
+    assert m, "the README needs an 'In short' section"
+    lines = [l for l in m.group(1).splitlines() if l.strip()]
+    assert 3 <= len(lines) <= 10 and all(l.startswith("- ") for l in lines)
+    low = m.group(1).lower()
+    assert "rule:" in low and "boundary:" in low and "decision" in low and "result on the synthetic data" in low
+    assert _readme.index("## What this does for a revenue team") < _readme.index("## In short") < _readme.index("## The workflow on one page")
