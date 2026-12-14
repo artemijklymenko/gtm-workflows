@@ -44,7 +44,7 @@ A failing brief is never dropped or fixed silently. It goes to the queue with th
 - A review found that one file edit could change an approved proposal. The writer now checks a fingerprint of the approved content and the reviewer list itself. It is a workflow control, not a security boundary.
 - A test that could not fail was found by re-reading the code, and the test files were searched for the same pattern.
 
-The full numbers are in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) and [VALIDATION.md](VALIDATION.md). How the checks were built, and what they cannot show, is explained in VALIDATION.md and in the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not). The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](CHANGELOG.md).
+The full numbers are in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) and [VALIDATION.md](notes/VALIDATION.md). How the checks were built, and what they cannot show, is explained in notes/VALIDATION.md and in the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not). The design is in [DESIGN.md](DESIGN.md); the change log is in [CHANGELOG.md](notes/CHANGELOG.md).
 
 ## Status
 
@@ -101,7 +101,7 @@ The result is inconclusive, with the point estimate (the single best estimate) u
 
  The paired AUC difference, segment-only minus rubric (positive means segment-only is higher), is +0.14 (+0.01 to +0.26). The segment-only baseline is not validated either: its tier A is one segment (FS_SMB), its own interval includes 0.5, and it was picked after the rubric result was seen. Cut-off rows overlap and are not independent. Some accounts appear in both training and test, so intervals are slightly narrow. Account attributes here are a snapshot taken after outcomes. In a real CRM a field edited after a win or loss would leak.
 
-More in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) (permutation test, within-segment AUCs, charts). [VALIDATION.md](VALIDATION.md) compares the result with the planted effects: they are small, and a simulated perfect scorer would show a gap that excludes zero in only 27% of runs at this sample size. The shipped rubric is a worked example of the method, not a usable score.
+More in [reports/RUBRIC_REPORT.md](reports/RUBRIC_REPORT.md) (permutation test, within-segment AUCs, charts). [VALIDATION.md](notes/VALIDATION.md) compares the result with the planted effects: they are small, and a simulated perfect scorer would show a gap that excludes zero in only 27% of runs at this sample size. The shipped rubric is a worked example of the method, not a usable score.
 
 ## Controls on model output
 
@@ -128,7 +128,7 @@ At approval the checks run again on the content being approved. A stored pass fl
 - **A test that could not fail.** An early prompt test ended in `or True`. Re-reading found it. It was replaced with real checks, and the test files were searched for the same pattern.
 - **The phone pattern matched a date.** The date 2026-11-30 looked like a phone number. Found while designing the check tests. The pattern now needs nine or more digits.
 
-Smaller findings are in [CHANGELOG.md](CHANGELOG.md): a crash in the resampling step used for the intervals (the bootstrap) on a tiny fixture, a size-cut leak from accounts first seen after the cut-off, 7 of 20 hand-picked accounts being existing customers, and accounts with blank fields drifting to the middle tier.
+Smaller findings are in [CHANGELOG.md](notes/CHANGELOG.md): a crash in the resampling step used for the intervals (the bootstrap) on a tiny fixture, a size-cut leak from accounts first seen after the cut-off, 7 of 20 hand-picked accounts being existing customers, and accounts with blank fields drifting to the middle tier.
 
 ## What remains to do with a live model
 

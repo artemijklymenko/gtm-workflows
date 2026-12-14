@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = [ROOT / n for n in ("README.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md", "prompts/README.md", "reports/RUBRIC_REPORT.md")]
+DOCS = [ROOT / n for n in ("README.md", "DESIGN.md", "notes/VALIDATION.md", "notes/CHANGELOG.md", "prompts/README.md", "reports/RUBRIC_REPORT.md")]
 SPECIAL = re.compile(r"[:,;/()]")
 
 
@@ -49,7 +49,7 @@ def test_no_em_dashes_no_emoji_no_first_person_no_one_sites():
         assert "—" not in t, p.name
         assert not re.search("[\U0001F300-\U0001FAFF☀-➿]", t), p.name
         assert "1 sites" not in t, p.name
-    for n in ("README.md", "DESIGN.md", "CHANGELOG.md", "VALIDATION.md"):
+    for n in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "notes/VALIDATION.md"):
         body = re.sub(r"```.*?```|`[^`]*`|\"[^\"]*\"", "", text(ROOT / n), flags=re.S)
         pat = r"\bI\b|(?i:\b(?:my|me|we|our|ours)\b)"
         assert not re.search(pat, body), (n, [m.group(0) for m in re.finditer(r".{0,25}(?:\bI\b|(?i:\b(?:my|me|we|our|ours)\b)).{0,25}", body)][:3])

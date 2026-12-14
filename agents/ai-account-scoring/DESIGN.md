@@ -1,6 +1,6 @@
 # Design: AI account research and fit scoring, with a human approval step
 
-First written before any code, then revised after an independent review (see CHANGELOG.md). Items not yet built are marked Planned. Section 10 lists what is waiting for a decision.
+First written before any code, then revised after an independent review (see notes/CHANGELOG.md). Items not yet built are marked Planned. Section 10 lists what is waiting for a decision.
 
 ## 1. The problem in three lines
 - A new account appears (inbound lead or SDR target). Sales needs to know how good a fit it is and needs a short brief before the first meeting.
