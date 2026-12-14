@@ -5,7 +5,7 @@ import yaml
 from stackaudit.config import HERE
 
 README = (HERE / "README.md").read_text(encoding="utf-8")
-MD_FILES = [HERE / "README.md", HERE / "DESIGN.md", HERE / "CHANGELOG.md", *sorted((HERE / "reports").glob("*.md"))]
+MD_FILES = [HERE / "README.md", HERE / "DESIGN.md", HERE / "notes/CHANGELOG.md", *sorted((HERE / "reports").glob("*.md"))]
 SUMMARY = {r["key"]: r for r in csv.DictReader(open(HERE / "out" / "summary.csv", encoding="utf-8"))}
 ALLOWED = "".join(p.read_text(encoding="utf-8") for p in sorted((HERE / "reports").glob("*.md"))) + "".join(
     p.read_text(encoding="utf-8") for p in sorted((HERE / "out").glob("*.csv")))
@@ -115,7 +115,7 @@ def test_no_dashes_as_punctuation_or_first_person_in_the_documents():
 
 
 def test_changelog_has_one_dated_line_per_entry():
-    lines = [l for l in (HERE / "CHANGELOG.md").read_text(encoding="utf-8").split("\n")[1:] if l.strip()]
+    lines = [l for l in (HERE / "notes/CHANGELOG.md").read_text(encoding="utf-8").split("\n")[1:] if l.strip()]
     assert lines and all(re.match(r"- 2026-12-11 \S", l) for l in lines)
 
 
