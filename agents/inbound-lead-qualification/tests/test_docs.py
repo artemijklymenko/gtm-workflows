@@ -20,7 +20,7 @@ def run_text():
         for p in sorted((BUILD / folder).glob("*")):
             if p.suffix in (".md", ".csv", ".jsonl", ".json"):
                 parts.append(p.read_text(encoding="utf-8"))
-    parts.append((BUILD / "VALIDATION.md").read_text(encoding="utf-8"))
+    parts.append((BUILD / "notes/VALIDATION.md").read_text(encoding="utf-8"))
     parts.append((BUILD / "inputs" / "leads.jsonl").read_text(encoding="utf-8"))
     return "\n".join(parts)
 
@@ -89,7 +89,7 @@ def test_the_charts_the_readme_embeds_exist():
 
 
 def test_the_three_reports_and_the_prompts_readme_exist():
-    for p in ("reports/LEAD_FLOW.md", "reports/EVALS.md", "VALIDATION.md", "prompts/README.md", "CHANGELOG.md", "DESIGN.md"):
+    for p in ("reports/LEAD_FLOW.md", "reports/EVALS.md", "notes/VALIDATION.md", "prompts/README.md", "notes/CHANGELOG.md", "DESIGN.md"):
         assert (BUILD / p).is_file(), p
 
 
@@ -99,7 +99,7 @@ def test_build_yaml_has_the_required_fields():
     assert b["run"] == "python agents/inbound-lead-qualification/run.py"
 
 
-DOCS = ["README.md", "DESIGN.md", "CHANGELOG.md", "prompts/README.md", "reports/LEAD_FLOW.md", "VALIDATION.md"]
+DOCS = ["README.md", "DESIGN.md", "notes/CHANGELOG.md", "prompts/README.md", "reports/LEAD_FLOW.md", "notes/VALIDATION.md"]
 FIRST_PERSON = re.compile(r"(?<![\w`])(I|I'm|I've|I'll|my|mine|me|we|we're|our|ours|us)(?![\w`])")
 
 
@@ -143,7 +143,7 @@ def test_the_readme_states_the_fail_safe_its_price_the_tripwire_the_wrapper_and_
     assert "thin subclasses of the kit's audit log and approval queue" in low
     assert "dismiss guard rescued" in low and "also reached an sdr or ae" in low and "not a guarantee" in low
     assert "risk tier" in low and "medium" in low
-    val = (BUILD / "VALIDATION.md").read_text(encoding="utf-8")
+    val = (BUILD / "notes/VALIDATION.md").read_text(encoding="utf-8")
     assert "## Why no buyer is lost, and what it costs" in val
     m = re.search(r"read (\d+) of 212 buying leads as something else and each still reached a person.*?rescued (\d+)\. The price is that (\d+) of (\d+) non-buying leads \(([\d.]+%)\)", README)
     assert m

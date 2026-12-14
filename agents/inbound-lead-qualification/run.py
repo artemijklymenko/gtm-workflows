@@ -80,7 +80,7 @@ def main():
     val = validate(run.decisions, run.duplicates, run.quarantine, answer, ROOT / "data" / "out", inputs, cfg)
     st = reports.compute(run, cfg, val, cut)
     reports.write_lead_flow(st, demo, rep / "LEAD_FLOW.md")
-    reports.write_validation(val, BUILD / "VALIDATION.md")
+    reports.write_validation(val, BUILD / "notes/VALIDATION.md")
     suite = run_suite(cfg=cfg)
     live = reports.write_evals(suite, rep / "EVALS.md", out / "evals_scorecard.json", BUILD, make_graders(cfg))
     reports.chart_routes(st, rep / "charts" / "where_leads_went.png")

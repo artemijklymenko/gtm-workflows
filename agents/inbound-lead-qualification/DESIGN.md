@@ -49,7 +49,7 @@ Inputs, all generated with one seed into `inputs/`:
 
 Shared data read from `data/out/`: accounts, deals, customers, reps, segments. The truth for every lead is in `answer/`, which the pipeline never reads.
 
-Outputs in `out/`: one decision row per lead, drafts, CRM writes, sent replies, proposals, the audit log, a quarantine file and a discard digest. Reports in `reports/` and `VALIDATION.md`.
+Outputs in `out/`: one decision row per lead, drafts, CRM writes, sent replies, proposals, the audit log, a quarantine file and a discard digest. Reports in `reports/` and `notes/VALIDATION.md`.
 
 ## Rules and defaults
 
