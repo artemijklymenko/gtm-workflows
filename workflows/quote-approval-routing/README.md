@@ -46,7 +46,7 @@ The approval workflow would read only the one field. A policy change changes the
 - The live HubSpot account treated blank inputs differently from what the design assumed. Every comparison now checks that a value is present before using it.
 - HubSpot refuses a negative line item price, so credits cannot be entered that way at all. This is a policy question for the owner.
 
-Details, in order: [What breaks, and how it was found](#what-breaks-and-how-it-was-found) and [CHANGELOG.md](CHANGELOG.md).
+Details, in order: [What breaks, and how it was found](#what-breaks-and-how-it-was-found) and [CHANGELOG.md](notes/CHANGELOG.md).
 
 ## Status
 
@@ -86,7 +86,7 @@ More detail in [DESIGN.md](DESIGN.md).
 
 ## What breaks, and how it was found
 
-The change log has the details and the test numbers: [CHANGELOG.md](CHANGELOG.md).
+The change log has the details and the test numbers: [CHANGELOG.md](notes/CHANGELOG.md).
 
 - Float maths at exact edges. A quote with exactly a 10% discount works out as 10.000000000000007% in ordinary floats, which would tip it above the "up to 10%" line. Pinned by a hand-written test. Changed: the engine uses exact decimals and rounds before comparing.
 - A wrong approver label in a reason passed every test. An independent review changed the payment-terms reason to name the discount rule's approver. All 164 tests that existed at the time and the full grid still passed. Caught by the reviewer, not by the suite. Changed: exact-text reason tests and a check on every generated quote that each reason names its own rule's approver.

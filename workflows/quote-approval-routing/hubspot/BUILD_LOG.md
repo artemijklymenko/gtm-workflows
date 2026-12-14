@@ -26,12 +26,12 @@ One entry per change: what changed, what the run showed, what came next. Failure
 
 ## Note, 2026-11-30: numbers above are stale
 
-The Step 2 entry gives the numbers as they were when it was written. They changed after the review fixes (see CHANGELOG.md, sections A1 to A5). Current numbers, counted on this branch:
+The Step 2 entry gives the numbers as they were when it was written. They changed after the review fixes (see notes/CHANGELOG.md, sections A1 to A5). Current numbers, counted on this branch:
 
 - Property definitions: 56 (entries in `generated/property_definitions.json`), not 50.
 - Example quotes: 9 files in `examples/quotes`, not 8.
 - Tests in `tests/test_hubspot_formulas.py`: 13, not 12.
-- Representable quotes in the full exhaustive grid: 63,954, not 60,630. No script reports this number. It was counted by filtering the 65,772-quote grid with the `representable` function in `tests/test_hubspot_formulas.py`. The same figure is in CHANGELOG.md, section A3.
+- Representable quotes in the full exhaustive grid: 63,954, not 60,630. No script reports this number. It was counted by filtering the 65,772-quote grid with the `representable` function in `tests/test_hubspot_formulas.py`. The same figure is in notes/CHANGELOG.md, section A3.
 
 Nothing was created in HubSpot after this entry. The live build is still not done.
 
