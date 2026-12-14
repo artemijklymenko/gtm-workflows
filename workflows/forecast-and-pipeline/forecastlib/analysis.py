@@ -1,6 +1,7 @@
 """Runs every analysis once and returns plain dicts that the report writers format."""
 import copy
 from collections import defaultdict
+from datetime import timedelta
 from statistics import median
 
 from .backtest import run_backtest, snapshots_in_quarter, summarize
@@ -18,11 +19,25 @@ from .track import commit_accuracy
 from .warning import TARGETS, build_all_units, evaluate, miss_class_table, weeks_of_warning
 
 
+def missing_weeks(data):
+    """Mondays that fall between the first and last weekly snapshot but have no snapshot. The current-state snapshot is not a weekly one."""
+    real = [d for d in data.snapshot_dates if d != data.current_date]
+    missing = []
+    for a, b in zip(real, real[1:]):
+        day = a + timedelta(days=7)
+        while day < b:
+            missing.append(day)
+            day += timedelta(days=7)
+    return missing
+
+
 def data_checks(data, cfg):
     """Checks on the input itself. Each entry: (what was checked, result, ok)."""
     dates = data.snapshot_dates
     real = [d for d in dates if d != data.current_date]
     gaps = [(b - a).days for a, b in zip(real, real[1:]) if (b - a).days != 7]
+    absent = missing_weeks(data)
+    gap_note = f"; no snapshot for {', '.join(d.isoformat() for d in absent)}" if absent else ""
     ids_by_snap = [set(data.snapshots[d]) for d in real]
     reappear = 0
     for deal_id in data.deals:
@@ -45,7 +60,7 @@ def data_checks(data, cfg):
     overdue_all = sum(1 for s in data.snapshots[data.current_date or last].values()
                       if s["expected_close"] < (data.current_date or last))
     return [
-        ("Snapshot dates exactly 7 days apart", f"{len(gaps)} gaps in {len(real) - 1} intervals", not gaps),
+        ("Snapshot dates exactly 7 days apart", f"{len(gaps)} gaps in {len(real) - 1} intervals{gap_note}", not gaps),
         ("Deals that vanish from the snapshots and reappear", f"{reappear} of {len(data.deals)}", reappear == 0),
         ("Snapshot stage differs from stage history", f"{mismatch} of {total:,} rows", mismatch == 0),
         ("Stage stays shorter than one day", f"{short}", short == 0),

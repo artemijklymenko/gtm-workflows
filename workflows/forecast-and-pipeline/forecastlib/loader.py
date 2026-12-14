@@ -111,3 +111,9 @@ def cutoff_ts(data, snapshot_date):
     snapshot built from deals.csv is taken at the end of its day."""
     base = datetime.combine(snapshot_date, datetime.min.time())
     return base + timedelta(days=1) if snapshot_date == data.current_date else base
+
+
+def previous_snapshot(data, snapshot_date):
+    """The latest snapshot dated before `snapshot_date`, or None. Skips a week that is missing from the input."""
+    earlier = [d for d in data.snapshot_dates if d < snapshot_date]
+    return earlier[-1] if earlier else None

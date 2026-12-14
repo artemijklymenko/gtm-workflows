@@ -227,6 +227,11 @@ Tests: 90 before, 104 after (14 new in `tests/test_consistency.py`: hand-compute
 - Corrected: the early-warning sentence said 143 of the 230 missed deals carried no deal-level flag. `reports/BACKTEST.md` shows deal-level flags on 60 of the 230 (170 carried none), and no flag of any kind (deal-level or owner-record) on 143 (230 minus 87). The sentence now says that. The error is not new today: the 143 wording is already in the README at e73e6e3. The README line is hand-written; the chart title made by `forecastlib/reports.py` ("most misses carry none (143 of 230)") is about any flag and is correct. `FINDINGS.md` and `VALIDATION.md` do not carry the sentence.
 - No test pinned either sentence. No number changed.
 
+## Missing weekly snapshot (14 December 2026)
+- Fixed: the run stopped with a `ZeroDivisionError` (in the "where the error comes from" table) when one weekly snapshot was missing from the input, and with a `KeyError` in the current-quarter pack when the missing Monday was the one it compares against. The run now carries on, skips the missing week without estimating it, and names it in three places: a console warning, the first data check in `reports/BACKTEST.md` (which lists the dates), and a bullet in the backtest summary. The forecast counts in that report follow the weeks that exist (38 instead of 39 when one week is missing). The current-quarter call names the gap and leaves out any finished quarter that has no forecast at its horizon.
+- A missing Monday that `config.yaml` names under `examples` cannot be skipped, because the worked and failure packs are built for that exact day. The run stops with a message that names the Monday and the config key.
+- Tests: `tests/test_missing_week.py` runs the build on a temporary copy of the input with one week removed. No output changed on the unmodified data.
+
 ## Company rename
 Renamed the invented company; the earlier name turned out to belong to a real business.
 

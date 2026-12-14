@@ -1,6 +1,5 @@
 """One command: python workflows/forecast-and-pipeline/run.py   (writes reports/ and reports/charts/)."""
 import sys
-from datetime import timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -13,18 +12,25 @@ from forecastlib.config import REPO_ROOT, load_config  # noqa: E402
 from forecastlib.coverage import quarterly_quota  # noqa: E402
 from forecastlib.engine import Engine  # noqa: E402
 from forecastlib.forecast import METHODS, dated_after_quarter, deals_due_in_quarter  # noqa: E402
-from forecastlib.loader import load_data  # noqa: E402
+from forecastlib.loader import load_data, previous_snapshot  # noqa: E402
 from forecastlib.pullin import pull_in_deals  # noqa: E402
 from forecastlib.quarters import parse_quarter  # noqa: E402
 from forecastlib.reps import pull_ins_by_owner_and_quarter, push_rate_by_rep, rep_notes, wins_never_in_commit  # noqa: E402
 from forecastlib.reviewpack import build_review, deal_level_example, what_happened  # noqa: E402
 
 
-def main(out_dir=None, quiet=False):
-    """Run the whole analysis, write the reports and charts to `out_dir`, and return the results dict."""
+def main(out_dir=None, quiet=False, data_dir=None):
+    """Run the whole analysis, write the reports and charts to `out_dir`, and return the results dict.
+
+    `data_dir` replaces the data folder named in config.yaml (the tests use it to run on a changed copy)."""
     cfg = load_config()
     as_of = cfg["current_state_date"]
-    data = load_data(str(REPO_ROOT / cfg["data_dir"]), as_of)
+    data = load_data(str(data_dir or REPO_ROOT / cfg["data_dir"]), as_of)
+    missing = an.missing_weeks(data)
+    for key, day in cfg["examples"].items():
+        if day not in data.snapshots:
+            raise SystemExit(f"Stopped: the weekly snapshot for {day} is missing from the input, and config.yaml examples.{key} "
+                             f"names that Monday. Restore the snapshot or point examples.{key} at a Monday that has one.")
     engine = Engine(data, cfg)
     quarters = [parse_quarter(q) for q in cfg["backtest_quarters"]]
     cfg["_quarters"] = quarters
@@ -32,8 +38,7 @@ def main(out_dir=None, quiet=False):
     charts_dir = out / "charts"
     charts_dir.mkdir(parents=True, exist_ok=True)
 
-    real_dates = [d for d in data.snapshot_dates if d != as_of]
-    R = {"cfg": cfg, "data": data, "as_of": as_of, "checks": an.data_checks(data, cfg), "sticky": an.category_stickiness(data),
+    R = {"missing_weeks": missing, "cfg": cfg, "data": data, "as_of": as_of, "checks": an.data_checks(data, cfg), "sticky": an.category_stickiness(data),
          "push": an.push_analysis(engine), "stage": an.stage_analysis(engine, as_of), "track": an.track_analysis(engine, as_of),
          "backtest": an.backtest_analysis(engine, quarters), "sensitivity": an.sensitivity(data, cfg, quarters),
          "warning": an.early_warning_analysis(engine, quarters), "quota": quarterly_quota(data.reps, cfg["quarters_per_year"])}
@@ -42,7 +47,7 @@ def main(out_dir=None, quiet=False):
     R["cold"] = {"commit_n": w1["team"]["all"]["Commit"]["n"], "commit_wins": w1["team"]["all"]["Commit"]["wins"],
                  "commit_rate": w1["team"]["all"]["Commit"]["rate"]}
     bt = R["backtest"]
-    prev = lambda d: real_dates[-1] if d == as_of else d - timedelta(days=7)
+    prev = lambda d: previous_snapshot(data, d)
     reviews = {k: build_review(engine, d, prev(d), bt["rows"], bt["components"])
                for k, d in (("worked", cfg["examples"]["worked"]), ("failure", cfg["examples"]["failure"]), ("current", as_of))}
     R["review"] = reviews["current"]
@@ -80,6 +85,8 @@ def main(out_dir=None, quiet=False):
     (out / "CURRENT_QUARTER_CALL.md").write_text(packs.current_call(R, reviews["current"]), encoding="utf-8")
 
     log = (lambda *a: None) if quiet else print
+    if missing:
+        log("WARNING: no weekly snapshot for " + ", ".join(d.isoformat() for d in missing) + ". Those weeks are skipped; the reports say so.")
     log("RUN SUMMARY")
     for m in METHODS:
         log(f"backtest {m}: MAPE {bt['all'][m]['mape']:.4f} bias {bt['all'][m]['bias']:.4f}")

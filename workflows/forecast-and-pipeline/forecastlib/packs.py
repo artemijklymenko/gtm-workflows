@@ -40,6 +40,14 @@ def _deal_level_note(top):
             "The deal-level figures in the next paragraph describe the flagged group.")
 
 
+def _gap_note(R):
+    """Names any weekly snapshot missing from the input. Empty when none is missing."""
+    if not R.get("missing_weeks"):
+        return ""
+    return (" No weekly snapshot exists for " + ", ".join(d.isoformat() for d in R["missing_weeks"])
+            + " in the input. A quarter with no forecast at this horizon is left out of the comparison.")
+
+
 def _first_screen(R, rv, warning_text, chart_name=None, charts_dir=None, current=False):
     """The call, the challenge figure, the disclosed bias, the actions and the Commit deals to inspect. Returns lines."""
     cfg = R["cfg"]
@@ -54,7 +62,7 @@ def _first_screen(R, rv, warning_text, chart_name=None, charts_dir=None, current
          f"**Challenge figure (team weights on Commit + Best Case + Pipeline): {eur(chal['expected'])}.** {eur(chal['won_to_date'])} closed won plus "
          f"{eur(chal['open_weighted'])} weighted from {sum(c['deals'] for c in chal['by_category'].values() if c['weighted'] > 0)} open deals due this quarter.", "",
          (f"On {ctx['n']} finished quarters{' (three in the full backtest)' if ctx['n'] != 3 else ''} no method can be said to beat another" if ctx["n"] else "With no finished quarter no method can be compared")
-         + ", so the reps' number stays the call and the weighted figure is there to challenge it. " + ctx["sentence"], "",
+         + ", so the reps' number stays the call and the weighted figure is there to challenge it. " + ctx["sentence"] + _gap_note(R), "",
          "**Disclosed bias.** " + rv["bias_note"]["sentence"] + " "
          + (f"A team-level pull-in term would add {eur(rv['pull_in_term'])} to the challenge figure this week. It rests on {rv['pull_in_basis']['deals']} pull-in deals from "
             f"{len(rv['pull_in_basis']['quarters'])} finished quarters (December only for 2025-Q4), and the {rv['pull_in_basis']['top_n']} largest carry {p0(rv['pull_in_basis']['top_share'])} of their euros, "
@@ -64,8 +72,8 @@ def _first_screen(R, rv, warning_text, chart_name=None, charts_dir=None, current
     if ctx["n"]:
         L += [f"Signed error at {ctx['weeks']} weeks to go in each finished quarter (forecast minus final bookings, as a share of final bookings; negative means too low):", "",
               table(["Quarter"] + [LABEL[m].split(" (")[0] for m in MAIN_METHODS],
-                    [[qname(q)] + [p1(ctx["by_method"][m]["errors"][q]) for m in MAIN_METHODS] for q in ctx["quarters"]]
-                    + [["Mean"] + [p1(ctx["by_method"][m]["mean"]) for m in MAIN_METHODS]]), ""]
+                    [[qname(q)] + [p1(ctx["by_method"][m]["errors"][q]) if q in ctx["by_method"][m]["errors"] else "no snapshot" for m in MAIN_METHODS] for q in ctx["quarters"]]
+                    + [["Mean"] + [p1(ctx["by_method"][m]["mean"]) if ctx["by_method"][m]["mean"] is not None else "n/a" for m in MAIN_METHODS]]), ""]
     if chart_name:
         L += [f"![Call and challenge figure](charts/{chart_name})", ""]
     gap = abs(raw["expected"] - chal["expected"])

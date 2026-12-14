@@ -193,9 +193,13 @@ def bias_title(parts, label):
 
 
 def late_wins_shares(rows, weeks, quarter=None):
-    """Mean share of final bookings by source at a horizon: already won, (a) due, (b) pull-ins, (c) not yet created."""
+    """Mean share of final bookings by source at a horizon: already won, (a) due, (b) pull-ins, (c) not yet created.
+
+    Returns None when there is no forecast at that horizon."""
     use = [r for r in rows if r["method"] == "team_all" and r["weeks"] == weeks and (quarter is None or r["quarter"] == quarter)]
     n = len(use)
+    if not n:                                    # no snapshot at this horizon (the week is missing from the input)
+        return None
     f = lambda g: sum(g(r) / r["actual"] for r in use) / n
     return {"won": f(lambda r: r["won_to_date"]), "due": f(lambda r: sum(r["later"]["due"].values())),
             "pull_in": f(lambda r: r["later"]["pull_in"]), "new": f(lambda r: r["later"]["new"])}

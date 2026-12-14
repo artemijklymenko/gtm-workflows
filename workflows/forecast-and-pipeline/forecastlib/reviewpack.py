@@ -1,11 +1,10 @@
 """Builds the content of the weekly review pack for one date. Returns plain dicts."""
-from datetime import timedelta
 
 from .backtest import context_sentence, horizon_context, snapshots_in_quarter
 from .coverage import coverage_at
 from .flags import DEAL_FLAGS, OWNER_FLAGS
 from .forecast import METHODS, deals_due_in_quarter
-from .loader import cutoff_ts
+from .loader import cutoff_ts, previous_snapshot
 from .outcomes import quarter_window, won_in_quarter
 from .pullin import bias_note, concentration, decompose, late_wins, pull_in_deals
 from .quarters import quarter_bounds, quarter_of, weeks_to_quarter_end
@@ -158,7 +157,7 @@ def deal_level_example(engine, as_of, backtest_rows=(), components=()):
         category = {d["deal_id"]: d["category"] for d in due}
         if not any(category.get(k) == "Commit" and any(f in DEAL_FLAGS for f in fl) for k, fl in engine.flags(snap).items()):
             continue
-        rv = build_review(engine, snap, snap - timedelta(days=7), backtest_rows, components)
+        rv = build_review(engine, snap, previous_snapshot(data, snap), backtest_rows, components)
         rows = [{**d, "outcome": deal_outcome(data.deals[d["deal_id"]], quarter, data.current_date)} for d in rv["inspect"] if d["reasons"]]
         return {"date": snap, "weeks": rv["weeks"], "rows": rows, "won": sum(1 for d in rows if won_in_quarter(data.deals[d["deal_id"]], quarter))}
     return None

@@ -55,7 +55,7 @@ def horizon_context(rows, weeks, as_of, methods):
     Returns {"quarters": [...], "by_method": {m: {"errors": {quarter: signed %}, "mean": signed %}}, "n": number of quarters}.
     """
     from .quarters import quarter_bounds
-    done = sorted({r["quarter"] for r in rows if quarter_bounds(*r["quarter"])[1] < as_of})
+    done = sorted({r["quarter"] for r in rows if quarter_bounds(*r["quarter"])[1] < as_of and r["weeks_to_end"] == weeks})   # a missing week leaves that quarter out
     out = {"quarters": done, "n": len(done), "weeks": weeks, "by_method": {}}
     for m in methods:
         errs = {r["quarter"]: r["pct_error"] for r in rows if r["method"] == m and r["weeks_to_end"] == weeks and r["quarter"] in done}
