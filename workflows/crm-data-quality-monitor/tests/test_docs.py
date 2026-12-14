@@ -67,7 +67,7 @@ def test_review_section_is_filled_in_with_three_to_six_bullets():
 
 
 def test_style_rules():
-    for f in ("README.md", "DESIGN.md", "CHANGELOG.md"):
+    for f in ("README.md", "DESIGN.md", "notes/CHANGELOG.md"):
         t = (BUILD / f).read_text(encoding="utf-8")
         assert "—" not in t and "–" not in t, f
         assert not re.search(r"\b(I|my|we|our|us|me)\b", re.sub(r"```.*?```", "", t, flags=re.S), re.I), f
