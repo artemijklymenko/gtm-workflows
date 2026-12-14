@@ -38,7 +38,7 @@ The model step returns intent buying, a need and a team size, each with a quote 
 L-0324,S-0314,eb25aa0e87cfffd8,2026-11-05T16:56:29,Prospect P-0046 (freight forwarder),,none,,,none,found,,buying,prospect,es,,strong,LOG_MM,ae_handoff,R22,coverage,segment coverage LOG_MM,"buying intent, strong fit",,no,band_blank,proposed,P-0216,yes,2026-11-05T16:56:47,no,15,11.49,11.79,approved,2026-11-05T17:08:16,2026-11-05T17:08:16,
 ```
 
-The draft was ready 18 seconds after the form (the configured step times added up, not a measured latency). In the simulation the rep approved it 11.79 working minutes after submission, against a target of 15. The sent text is in `out/sent_replies.jsonl`:
+The draft was ready 18 seconds after the form (the configured step times added up, not a measured latency). In the simulation the rep approved it 11.79 working minutes after submission, against a target of 15. The text below is template output of the rules baseline, not model-written. It is the Spanish template with the lead's own sentence quoted back, the team size and the rep's name filled in, and it is the text the simulation records as sent in `out/sent_replies.jsonl`. No rep would send it as it is. A model-written draft would replace it once a live model run exists (the live run has not been run):
 
 ```
 "body": "Hola Elena,\n\nGracias por su mensaje.\nSu mensaje: \"Buenos días, Estamos evaluando herramientas para planificar y despachar a nuestros conductores.\"\nMencionó 488 personas.\nEl siguiente paso más rápido es una breve llamada con Ravi. ¿Le vendría bien esta semana?\n\nUn saludo,\nRavi"

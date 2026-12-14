@@ -19,3 +19,4 @@
 - 2026-12-12 Review: reply templates without first person, real-name list removed from a test.
 - 2026-12-12 Review: simulated timings labelled as assumptions in reports and README.
 - 2026-12-12 Review: README and validation explain why no buyer is lost and what it costs; tripwire, wrapper and risk tier stated.
+- 2026-12-14 README: the example reply in "See it run" is labelled as template output of the rules baseline that quotes the lead's message back, not a model-written draft. No reply, number or code changed.
