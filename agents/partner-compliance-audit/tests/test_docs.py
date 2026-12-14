@@ -107,7 +107,7 @@ def test_requirements_files():
 
 
 def test_changelog_lines_are_dated_and_python_parses_as_312():
-    lines = [x for x in (HERE / "CHANGELOG.md").read_text().splitlines() if x.startswith("- ")]
+    lines = [x for x in (HERE / "notes/CHANGELOG.md").read_text().splitlines() if x.startswith("- ")]
     assert len(lines) >= 5 and all(x.startswith("- 2026-12-11: ") for x in lines)
     for p, rel in files():
         if p.suffix == ".py":

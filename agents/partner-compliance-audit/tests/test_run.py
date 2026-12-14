@@ -208,7 +208,7 @@ def test_questions_are_never_findings(built):
 
 # ---- reruns, isolation and bad inputs -------------------------------------------------------------------------
 
-@pytest.mark.parametrize("path", ["VALIDATION.md", "reports/TREND.md", "reports/AUDIT_2026-11.md", "reports/EVALS.md", "reports/scorecard.md", "reports/summary.json",
+@pytest.mark.parametrize("path", ["notes/VALIDATION.md", "reports/TREND.md", "reports/AUDIT_2026-11.md", "reports/EVALS.md", "reports/scorecard.md", "reports/summary.json",
                                   "out/findings/2026-11.csv", "out/findings/2026-06.csv", "out/state/allow_list.csv", "out/onboarding/queue.csv", "out/audit/2026-09.jsonl",
                                   "out/onboarding/audit.jsonl", "inputs/snapshots/2026-08.jsonl", "answer/planted_passages.csv", "inputs/reviewer_desk.csv"])
 def test_a_fresh_run_reproduces_the_committed_file_byte_for_byte(built, path):

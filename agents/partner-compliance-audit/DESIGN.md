@@ -42,7 +42,7 @@ Inputs, all generated with the seed in `config.yaml` and committed in `inputs/`:
 - `reviewer_desk.csv`: what the human reviewer decides about each finding, keyed by rule and passage. It stands in for a person. It is an input feed, not the answer key.
 - Shared data: `data/out/products.csv` (list prices, tier and product names) and `data/out/accounts.csv` (customer names).
 
-Outputs: `out/onboarding/<applicant>.md` and `out/onboarding/queue.csv`; per month `out/findings/<month>.csv`, `out/notices/<month>/<partner>.md`, a proposal queue and an audit log; `out/state/` (findings register, allow list); `out/outbox/` (what was sent after approval); `reports/` and `VALIDATION.md`.
+Outputs: `out/onboarding/<applicant>.md` and `out/onboarding/queue.csv`; per month `out/findings/<month>.csv`, `out/notices/<month>/<partner>.md`, a proposal queue and an audit log; `out/state/` (findings register, allow list); `out/outbox/` (what was sent after approval); `reports/` and `notes/VALIDATION.md`.
 
 ## Rules and their defaults
 

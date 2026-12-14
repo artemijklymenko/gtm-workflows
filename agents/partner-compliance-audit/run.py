@@ -1,7 +1,7 @@
 """One command: python agents/partner-compliance-audit/run.py
 
 Rebuilds the inputs and the answer key from the seed, runs the onboarding check and six monthly audits with the
-rules baseline, scores the judge step on the eval set, and rewrites out/, reports/ and VALIDATION.md.
+rules baseline, scores the judge step on the eval set, and rewrites out/, reports/ and notes/VALIDATION.md.
 The audit itself (partneraudit.pipeline) never reads answer/ or evals/. The scoring and validation steps do.
 """
 import json
@@ -91,7 +91,8 @@ def main(out_dir=None, quiet=False):
     # validation reads answer/
     va = validation.validate_onboarding(root, out)
     vb = validation.validate_audit(root, out, cfg["months"], S)
-    (root / "VALIDATION.md").write_text(validation.render_validation(va, vb), encoding="utf-8")
+    (root / "notes").mkdir(exist_ok=True)
+    (root / "notes/VALIDATION.md").write_text(validation.render_validation(va, vb), encoding="utf-8")
 
     # reports and charts
     last = res[-1]
