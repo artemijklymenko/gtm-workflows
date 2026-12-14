@@ -124,7 +124,7 @@ def write_evals_report(build, card, cfg, live):
     if x["draft_failures"]:
         L += ["", "## Drafts that failed"] + [f"- {d['id']}: {d['detail']}" for d in x["draft_failures"]]
     L += ["", "## How the set was built", "",
-          "The title labels were written by hand from the role table in `DESIGN.md` before the baseline was scored. A first version of the set was too easy for the keyword rules, so 36 easy cases were swapped for harder, realistic ones (titles with no keyword the rules know, titles in other languages, assistants without the usual wording). After the first scoring one defect in the baseline was fixed: the operations keyword was `operation`, so \"Chief Operating Officer\" fell through. It is now a stem. No other rule was changed after scoring. A separate review relabelled one case (t170, Kundendienstleiter) from owner of the problem to unclear, because the first label needed the segment and the classifier is never given it. The 180 titles are a stress set, not a sample: about 40% are hard kinds chosen because plain keyword rules are likely to miss them. The titles in the generated directory are easier, because the generator draws from a fixed vocabulary of typical titles. VALIDATION.md scores roles on that directory against its truth. The failed bar is a result on hard titles, and a real directory would sit somewhere between the two.", "",
+          "The title labels were written by hand from the role table in `DESIGN.md` before the baseline was scored. A first version of the set was too easy for the keyword rules, so 36 easy cases were swapped for harder, realistic ones (titles with no keyword the rules know, titles in other languages, assistants without the usual wording). After the first scoring one defect in the baseline was fixed: the operations keyword was `operation`, so \"Chief Operating Officer\" fell through. It is now a stem. No other rule was changed after scoring. A separate review relabelled one case (t170, Kundendienstleiter) from owner of the problem to unclear, because the first label needed the segment and the classifier is never given it. The 180 titles are a stress set, not a sample: about 40% are hard kinds chosen because plain keyword rules are likely to miss them. The titles in the generated directory are easier, because the generator draws from a fixed vocabulary of typical titles. notes/VALIDATION.md scores roles on that directory against its truth. The failed bar is a result on hard titles, and a real directory would sit somewhere between the two.", "",
           "Function and seniority labels sit beside each case and are scored in the table above. The case pass bar uses the role only.", "",
           render_scorecard_md(card, "Scorecard from the harness").split("\n", 1)[1].strip(), ""]
     if live is None:
@@ -168,7 +168,7 @@ def write_validation(build, v, cfg):
           f"Assistant gates led to the executive the assistant really serves in {g['right']} of {g['n']} cases.", "",
           "## Coverage against the truth", "",
           f"Of {c['role_checks']} role checks, the coverage file agreed with the real roles of the same contacts in {c['agree']} ({pct(c['agreement'], 1)}). {c['false_missing']} roles were reported missing that a contact really held, because the title was vague or inflated. {c['false_covered']} were reported found that were not."]
-    (build / "VALIDATION.md").write_text("\n".join(L) + "\n")
+    (build / "notes/VALIDATION.md").write_text("\n".join(L) + "\n")
 
 
 def write_cut(build, cut):

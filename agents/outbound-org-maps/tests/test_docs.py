@@ -28,7 +28,7 @@ def written_text():
         for f in sorted((BUILD / folder).rglob("*")):
             if f.suffix in (".md", ".csv", ".json", ".jsonl"):
                 parts.append(f.read_text())
-    parts.append((BUILD / "VALIDATION.md").read_text())
+    parts.append((BUILD / "notes/VALIDATION.md").read_text())
     return "\n".join(parts)
 
 
@@ -147,7 +147,7 @@ def test_build_yaml_schema_and_headline_numbers():
 
 
 def test_prose_rules_in_docs():
-    files = [BUILD / "README.md", BUILD / "DESIGN.md", BUILD / "CHANGELOG.md", BUILD / "VALIDATION.md"]
+    files = [BUILD / "README.md", BUILD / "DESIGN.md", BUILD / "notes/CHANGELOG.md", BUILD / "notes/VALIDATION.md"]
     files += sorted((BUILD / "reports").glob("*.md")) + sorted((BUILD / "prompts").glob("*"))
     filler = ("seamless", "robust", "leverage", "comprehensive", "ensures", "streamline", "cutting-edge", "passionate")
     for f in files:
