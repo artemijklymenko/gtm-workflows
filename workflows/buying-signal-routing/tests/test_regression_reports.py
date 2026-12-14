@@ -34,7 +34,7 @@ def test_the_backtest_numbers_are_pinned(cfg, full_run):
     assert a["web_visit"]["p_value"] > 0.05 and a["company_news"]["p_value"] > 0.05
 
 
-MD = sorted(HERE.glob("*.md")) + sorted((HERE / "reports").glob("*.md"))
+MD = sorted(HERE.glob("*.md")) + sorted((HERE / "notes").glob("*.md")) + sorted((HERE / "reports").glob("*.md"))
 
 
 @pytest.mark.parametrize("path", MD, ids=lambda p: p.name)
