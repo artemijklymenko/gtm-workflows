@@ -63,7 +63,7 @@ ai-account-scoring keeps its own earlier live workflow, `ai-live-run.yml`. That 
 
 `company/` describes Nethbrook, an invented B2B SaaS business (see `company/README.md`). `data/` holds 13 tables about it: reps, segments, products, accounts, deals, deal history, weekly snapshots, customers, monthly health inputs, solutions, solution requests, quotes and quote lines. One command generates them: `python data/generate.py`. The output is deterministic, so two runs give identical files.
 
-Behaviours were planted in the data on purpose and are listed in `data/PLANTED_PATTERNS.md`. Each build that uses the data is compared with that list, or with its own answer key, in its `VALIDATION.md` or its README. Some builds set thresholds after the planted-pattern list was read. Each build marks where.
+Behaviours were planted in the data on purpose and are listed in `data/PLANTED_PATTERNS.md`. Each build that uses the data is compared with that list, or with its own answer key, in its `notes/VALIDATION.md` or its README. Some builds set thresholds after the planted-pattern list was read. Each build marks where.
 
 Many builds generate extra inputs on top of the shared tables, for example billing details, signals, meeting notes, contracts or webinar registrations. They write them to their own `inputs/` folder with their own seed, and keep what they planted in their own `answer/` folder. The pipeline of each build never reads that folder, and a test checks it. The quote approval build does not use the shared data.
 
@@ -75,7 +75,7 @@ Many builds generate extra inputs on top of the shared tables, for example billi
 - Code, and tests that run against it.
 - `inputs/`, `out/` and `reports/`, generated and committed, and rebuilt by one command.
 - `answer/`, the answer key, in builds that plant problems in generated inputs.
-- `VALIDATION.md` in some builds, which compares the result with the planted patterns or with the build's own answer key.
+- `notes/VALIDATION.md` in most builds, which compares the result with the planted patterns or with the build's own answer key.
 
 An agent build adds more. ai-account-scoring was built before the shared kit, so its layout differs (`eval/`, `rubric/`, `acctscore/`), and the registry build adds its manifest.
 
