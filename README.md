@@ -65,7 +65,7 @@ Every agent is ordinary, tested code with a few marked steps where a language mo
 3. An independent review. A separate reviewer that had not seen the build being made tries to break it: removes a check to see whether a test notices, feeds it bad input, traces every number on the page back to a file.
 4. What the review found goes on the build's page under "What broke while building it".
 
-The method is written up in [CONTRIBUTING.md](CONTRIBUTING.md), and the way the repo fits together in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The review in step 3 is a second, independent agent session, not a person.
+The method, where the repo falls short of it, and how the pieces fit together are on one page: [How this is made](docs/HOW-IT-IS-MADE.md). The review in step 3 is a second, independent agent session, not a person.
 
 ## What this is and is not
 
@@ -73,7 +73,7 @@ The method is written up in [CONTRIBUTING.md](CONTRIBUTING.md), and the way the 
 - Nothing here is a real-world result. Samples are small and the planted behaviours are cleaner than real ones.
 - There is no production system behind it. One build ran its calculated fields in a HubSpot developer test account with test records.
 - Thresholds and policies are defaults for an invented company. Each build lists the decisions a real team would have to make.
-- Behaviours were planted in the shared data and listed in `data/PLANTED_PATTERNS.md`. Each build's `VALIDATION.md` compares its result with what was planted and marks any threshold set after that list was read.
+- Behaviours were planted in the shared data and listed in `data/PLANTED_PATTERNS.md`. Each build's `notes/VALIDATION.md` compares its result with what was planted and marks any threshold set after that list was read.
 
 ## Run it
 
@@ -96,6 +96,6 @@ agents/       one folder per AI agent
 workflows/    one folder per automation or planning model
 company/      the invented company
 data/         shared synthetic data and its generator
-docs/         catalogue, architecture, running guide, glossary
+docs/         catalogue, map, running guide, how this is made, glossary
 tools/        catalogue generator, CI matrix, repo checks
 ```

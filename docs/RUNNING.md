@@ -53,7 +53,7 @@ Every agent build under `agents/` has two back ends for its model steps, and one
 - **Live: a manual workflow, never run so far.** `.github/workflows/agents-live-run.yml` is started by hand. It takes one input, the build folder, for example `agents/meeting-to-crm`. It runs only on the `integration` or `main` branch.
 - **Two switches.** The job does nothing unless the build's `live/run_request.yaml` says `run: true` and a repository secret holding the model key exists. With `run: false`, which is how every agent is committed, the job ends after its first step, and nothing is installed or called.
 - **What a live run does.** It runs the build's eval set through a live model, with the call and token caps from the build's `live/live_config.yaml`. It sends synthetic cases only. It writes the recording and the scorecard to `live/results/` and commits them back to the branch. Once that folder exists, the build's README shows the recorded scorecard next to the baseline.
-- **Status.** No agent has had a live run. Every score in the repo is a baseline score, and the pages say so. `SECURITY.md` lists the guards.
+- **Status.** No agent has had a live run. Every score in the repo is a baseline score, and the pages say so. [How this is made](HOW-IT-IS-MADE.md) lists the guards.
 
 ai-account-scoring keeps its own earlier live workflow, `ai-live-run.yml`. That one also starts only when its run request says `run: true`, and it has not run either.
 
@@ -69,7 +69,7 @@ Many builds generate extra inputs on top of the shared tables, for example billi
 
 ### What every build folder holds
 
-- `README.md`, in the same order in every build, `DESIGN.md`, written before the code, and `CHANGELOG.md`, with one dated line per change.
+- `README.md`, the page to read, `DESIGN.md`, written before the code, and `notes/`, with the change log and, for most builds, a validation page.
 - `build.yaml`, the build's entry in the catalogue and in CI.
 - A config file (`config.yaml`, or `policy/approval_policy.yaml` for quote approvals) that holds the rules, thresholds, seed and as-of date.
 - Code, and tests that run against it.
@@ -88,9 +88,9 @@ An agent build adds more. ai-account-scoring was built before the shared kit, so
 
 ### Where to read next
 
-- For the reasoning behind a build, read its `DESIGN.md`. For what went wrong, read the "What broke while building it" section and the `CHANGELOG.md`.
-- For how the pieces fit together, read [ARCHITECTURE.md](ARCHITECTURE.md). For the controls every agent shares, read [agentkit/README.md](../agentkit/README.md).
-- For a negative result written up in full, read `agents/ai-account-scoring/VALIDATION.md`.
+- For the reasoning behind a build, read its `DESIGN.md`. For what went wrong, read the "What broke while building it" section and `notes/CHANGELOG.md`.
+- For how the pieces fit together, read [How this is made](HOW-IT-IS-MADE.md). For the controls every agent shares, read [agentkit/README.md](../agentkit/README.md).
+- For a negative result written up in full, read `agents/ai-account-scoring/notes/VALIDATION.md`.
 - For a build tested by breaking its own integration on purpose, read `workflows/deal-to-invoice/README.md`. For a backtest that recovers what was planted and little else, read `workflows/buying-signal-routing/README.md`.
 - For the data and what was hidden in it, read `data/README.md` and `data/PLANTED_PATTERNS.md`.
 
