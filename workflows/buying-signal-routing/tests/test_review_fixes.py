@@ -133,7 +133,7 @@ def test_no_document_writes_the_floor_as_a_bare_number():
     import re
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    for path in [root / "README.md", root / "VALIDATION.md"] + list((root / "reports").glob("*.md")):
+    for path in [root / "README.md", root / "notes/VALIDATION.md"] + list((root / "reports").glob("*.md")):
         for m in re.finditer(r"0\.0005", path.read_text(encoding="utf-8")):
             before = path.read_text(encoding="utf-8")[max(0, m.start() - 6):m.start()]
             assert before.lower().endswith("below "), f"{path.name}: bare 0.0005"
@@ -202,14 +202,14 @@ def test_the_committed_output_files_carry_the_marker():
 def test_the_misses_are_said_to_be_by_construction_and_the_demonstration_is_called_circular():
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    assert "by construction" in (root / "VALIDATION.md").read_text(encoding="utf-8").split("## 3. Duplicates")[1].split("## 4.")[0]
+    assert "by construction" in (root / "notes/VALIDATION.md").read_text(encoding="utf-8").split("## 3. Duplicates")[1].split("## 4.")[0]
     assert "circular" in (root / "reports" / "BACKTEST.md").read_text(encoding="utf-8")
     assert "circular" in (root / "README.md").read_text(encoding="utf-8")
 
 
 def test_changelog_entry_11_has_a_dated_correction_and_keeps_its_original_line():
     from pathlib import Path
-    log = (Path(__file__).resolve().parent.parent / "CHANGELOG.md").read_text(encoding="utf-8")
+    log = (Path(__file__).resolve().parent.parent / "notes/CHANGELOG.md").read_text(encoding="utf-8")
     entry = log.split("## 11.")[1].split("## 12.")[0]
     assert "no changes made afterwards to any rule" in entry
     assert "Correction, 2026-12-01" in entry and "found by reading counts" in entry

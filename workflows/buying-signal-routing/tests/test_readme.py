@@ -23,12 +23,12 @@ def test_the_readme_has_its_sections_and_the_limits_on_the_first_screen():
     assert not re.search(r"\d", opener.replace("`../../company/`", "").replace("B2B", ""))
     found = text.split("## What it found\n")[1].split("\n## ")[0]
     assert len([l for l in found.split("\n") if l.startswith("- ")]) <= 6
-    assert "## The one step to cut" in text and (HERE / "FINDINGS.md").exists() and "FINDINGS.md" in text
+    assert "## The one step to cut" in text and (HERE / "notes/FINDINGS.md").exists() and "notes/FINDINGS.md" in text
 
 
 NUMBER = re.compile(r"(?<![\w.,])\d+(?:,\d{3})*(?:\.\d+)?")
 
-# Numbers that describe the history of the build or the environment (38, 58, 100 and 205 are run times on a shared machine). They are in CHANGELOG.md, which is not a generated file.
+# Numbers that describe the history of the build or the environment (38, 58, 100 and 205 are run times on a shared machine). They are in notes/CHANGELOG.md, which is not a generated file.
 HISTORY = {"163", "400", "625", "73", "38", "58", "100", "205", "3.12"}
 DESIGN_HISTORY = {"600", "73"}   # a design-time size estimate, and a count from an amendment
 
@@ -40,7 +40,7 @@ def numbers(text):
 
 
 def generated_numbers():
-    files = [HERE / "VALIDATION.md", HERE / "config.yaml"] + list((HERE / "reports").glob("*.md"))
+    files = [HERE / "notes/VALIDATION.md", HERE / "config.yaml"] + list((HERE / "reports").glob("*.md"))
     return set().union(*(numbers(p.read_text(encoding="utf-8")) for p in files))
 
 

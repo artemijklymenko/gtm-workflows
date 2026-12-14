@@ -11,7 +11,7 @@ The filtering rules are called suppression: the account is already a customer, a
 - **Synthetic data on an invented company.** The generator read the creation dates of the deals in the shared synthetic data and placed signals tied to them 3 to 40 days before, so the backtest can only recover what was planted. Nothing here is blind or independent, and nothing says that an alert causes a deal.
 - **No real rep saw an alert.** Rep responses are simulated and marked `simulated` in every output file that carries one. They support no conclusion about rep behaviour.
 - **Nothing is connected.** No CRM, chat tool, email or AI model is called. The alert text is a template and the CRM output is a set of CSV files.
-- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
+- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](notes/VALIDATION.md).
 - Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
@@ -46,9 +46,9 @@ flowchart LR
 - **Website visits are scored highest and look like noise.** They make up 60% of the alerts. Their lift is 1.04, and chance gives that or more in 0.2584 of the shuffles. At account level the test gives 0.0465, which may be chance. They displaced some useful signals in this data: 89 of the 465 tied rows that passed intake were suppressed as recently alerted, and 56 of those 89 sat behind an untied website visit.
 - **The backtest recovers what was planted and little else.** The alert rule looks better than comparable accounts only because the generator planted that link. Without the planted alerts the gain is gone.
 
-The full list, with every count and its base, is in [FINDINGS.md](FINDINGS.md). The report files are in `reports/`: [VOLUME.md](reports/VOLUME.md) and [BACKTEST.md](reports/BACKTEST.md).
+The full list, with every count and its base, is in [FINDINGS.md](notes/FINDINGS.md). The report files are in `reports/`: [VOLUME.md](reports/VOLUME.md) and [BACKTEST.md](reports/BACKTEST.md).
 
-The design is in [DESIGN.md](DESIGN.md), written before the code. Changes after that are dated amendments. The change log is [CHANGELOG.md](CHANGELOG.md). The comparison with the answer file is [VALIDATION.md](VALIDATION.md).
+The design is in [DESIGN.md](DESIGN.md), written before the code. Changes after that are dated amendments. The change log is [CHANGELOG.md](notes/CHANGELOG.md). The comparison with the answer file is [VALIDATION.md](notes/VALIDATION.md).
 
 ## Stages and reason codes
 
@@ -72,8 +72,8 @@ The CRM-shaped files in `out/` are `crm_signal_log.csv` (every signal), `crm_tas
   - The test cannot protect the account owner, segment and name, or the fit fields (field workers and tooling). They are current-state fields with no history, and routing uses the current owner. Changing each for every account moved 640 (owner), 6 (segment), 3,348 (name) and 989 (fit fields) of 5,180 decisions dated before 2026-06-30. A leak through those fields would pass.
 - **The answer file is never read.** `answer/signals_truth.csv` and `generator_config.yaml` hold what was planted. A test fails on any file open of either path while the pipeline runs, a second test runs everything with no answer folder near the inputs and compares every output by hash, and a third fails if any module except the generator and the validation step names them.
 - **Backtest.** For each alert and each type: of the accounts alerted, the share that opened a new-business deal in the next 60 days, against comparable accounts on the same date and fit band that were not alerted (exact counts in `reports/BACKTEST.md`).
-  - A shuffle test picks the same number of accounts at random from the same date and band 2,000 times and counts how often chance alone gives as many deals. The whole-rule lift and the lift by type are not findings: see the bullet "The backtest recovers what was planted, and shows little else" in [FINDINGS.md](FINDINGS.md).
-  - The shuffle counts every alerted account-day as an independent draw, but the 997 alerts sit on 401 accounts. A version with one unit per account (its first alert) is in `reports/BACKTEST.md` and `VALIDATION.md`. A shuffle result at the smallest value the test can give is written as p below 0.0005 (the floor of 2,000 shuffles). It is not zero.
+  - A shuffle test picks the same number of accounts at random from the same date and band 2,000 times and counts how often chance alone gives as many deals. The whole-rule lift and the lift by type are not findings: see the bullet "The backtest recovers what was planted, and shows little else" in [FINDINGS.md](notes/FINDINGS.md).
+  - The shuffle counts every alerted account-day as an independent draw, but the 997 alerts sit on 401 accounts. A version with one unit per account (its first alert) is in `reports/BACKTEST.md` and `notes/VALIDATION.md`. A shuffle result at the smallest value the test can give is written as p below 0.0005 (the floor of 2,000 shuffles). It is not zero.
 - **Volume.** `reports/VOLUME.md`: alerts per rep per day at each stage, what each stage removed and why, and the cap at five values.
 
 ![Items per rep per day by stage](reports/charts/volume_by_stage.png)
@@ -82,7 +82,7 @@ The CRM-shaped files in `out/` are `crm_signal_log.csv` (every signal), `crm_tas
 
 ## Validation against the answer file
 
-Full counts in [VALIDATION.md](VALIDATION.md).
+Full counts in [VALIDATION.md](notes/VALIDATION.md).
 
 - Intake: 204 of 204 planted defects rejected with the planted reason.
 - Matching: 8,466 auto-matched, 8,170 right and 290 wrong (96.5% precision).
@@ -93,7 +93,7 @@ Full counts in [VALIDATION.md](VALIDATION.md).
 - Duplicates: 457 second reports found and 155 missed (100 with event times more than 48 hours apart, 55 whose first report never reached dedupe). The 100 are by construction: the generator gives 20% of second reports an event time 49 to 72 hours from the first, against a 48-hour window. All 20 bursts left one signal.
 - Suppression: no error in either direction when the match was right. All errors follow a wrong match. The check shares its definitions with the pipeline, so it finds implementation errors and not wrong definitions.
 - Ranking of the types: `new_hire` and `job_advert` found. `partner_post` not separable from chance. `company_news` and `web_visit` at chance.
-- Tied alerts are alerts on a signal that the generator placed before a deal in the shared synthetic data. "Tied" is counted on six bases, each defined in the table "What 'tied' counts" in `VALIDATION.md` section 6, and every sentence below names its base.
+- Tied alerts are alerts on a signal that the generator placed before a deal in the shared synthetic data. "Tied" is counted on six bases, each defined in the table "What 'tied' counts" in `notes/VALIDATION.md` section 6, and every sentence below names its base.
 - Alerts split into tied and not tied (section 6, base: the 997 alerts with a full outcome window): 141 tied alerts, 141 hits by construction. 856 not tied alerts, lift 1.03.
 
 ## What breaks, and how it was found
@@ -101,7 +101,7 @@ Full counts in [VALIDATION.md](VALIDATION.md).
 - Matching queued 400 companies that are not accounts as "low confidence", because candidates were kept by a cheap upper bound and not by the real score. Found by reading queue contents against the answer file. Fixed (queue 625, then 548 after the next item).
 - Matching queued 73 signals with an exact account name, because a sibling account scored within the gap. Found the same way. An exact normalised name now wins over a near sibling.
 - The first monitor rule fired 20 to 38 times a year on quiet feeds (a median of one or two signals a day). Found by running it on this data. It now needs a rise of 3 square roots of the median, and a quiet feed needs enough silent days that 8 events were expected.
-- A planned leaky variant for the mutation test (an open-deal rule that ignores created dates) did not fail it, because the mutated future gave the same answer under that leak. It was replaced by a leak the mutation can reach (the do-not-contact date ignored). The lesson is that the mutation only catches leaks in what it changes. Account owner, segment, name and the fit fields (field workers, tooling) have no history in the shared data and cannot be mutated by date, so a leak there would pass. `VALIDATION.md` section 7 shows that changing them moves earlier decisions.
+- A planned leaky variant for the mutation test (an open-deal rule that ignores created dates) did not fail it, because the mutated future gave the same answer under that leak. It was replaced by a leak the mutation can reach (the do-not-contact date ignored). The lesson is that the mutation only catches leaks in what it changes. Account owner, segment, name and the fit fields (field workers, tooling) have no history in the shared data and cannot be mutated by date, so a leak there would pass. `notes/VALIDATION.md` section 7 shows that changing them moves earlier decisions.
 - The first validation counted 163 distinct events merged by dedupe. Most follow a wrong account match. The table now separates them from merges on the true account.
 - The design set `web_visit` highest and `job_advert` fourth. The design page and `generator_config.yaml` had already set `web_visit` as noise, with no tie to deals, before any code was written. The build recovered what was planted and did not discover it. What stands is that the scoring rules rank the noise type highest. Nothing was tuned afterwards (see "Open decisions").
 - A separate reviewer that had not seen the build being made reviewed the finished build. It found the pipeline clean and reproducible, no look-ahead in anything that carries a date, and the answer file kept apart. It judged the build a careful plumbing and testing exercise with a vacuous effect test. Each finding below is now in the reports as a generated table, and none was answered by changing a rule. No type points, threshold, window or cap were changed.
@@ -182,7 +182,7 @@ None of these is confirmed. The current values are in `config.yaml`.
 
 ```
 pip install -r workflows/buying-signal-routing/requirements.txt
-python workflows/buying-signal-routing/run.py                 # 38 to 58 seconds on a shared machine; rewrites out/, reports/ and VALIDATION.md
+python workflows/buying-signal-routing/run.py                 # 38 to 58 seconds on a shared machine; rewrites out/, reports/ and notes/VALIDATION.md
 python -m pytest workflows/buying-signal-routing -q
 python -m pytest data/tests -q                       # the shared data is untouched
 ```

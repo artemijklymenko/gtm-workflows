@@ -1,6 +1,6 @@
 # Findings in full
 
-This page holds the full list of results from the build's synthetic data. The short version is in the [README](README.md). Every number is generated into `reports/` or `VALIDATION.md`.
+This page holds the full list of results from the build's synthetic data. The short version is in the [README](../README.md). Every number is generated into `reports/` or `VALIDATION.md`.
 
 Four terms are used below. A lift is the share of alerted accounts that opened a deal divided by the same share for comparable accounts that were not alerted, so 1.00 means no difference. A shuffle test picks the same number of comparable accounts at random 2,000 times and counts how often chance alone gives as many deals; the share of shuffles that do is the figure quoted. A tied alert is an alert on a signal that the generator placed before a deal in the shared synthetic data. The backtest is a check of past alerts against what happened next.
 

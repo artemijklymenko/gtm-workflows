@@ -115,7 +115,7 @@ def test_the_tied_bases_are_counted_from_the_answer_file_and_nest(cfg, full_run,
 def test_the_validation_page_has_the_bases_table_and_the_readme_points_to_it():
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    val = (root / "VALIDATION.md").read_text(encoding="utf-8")
+    val = (root / "notes/VALIDATION.md").read_text(encoding="utf-8")
     assert "### What 'tied' counts" in val
     for label in ("All tied rows written by the generator", "Tied rows that passed intake", "Tied first reports that passed intake",
                   "Tied rows that became an alert", "Tied alerts with a full 60-day outcome window"):

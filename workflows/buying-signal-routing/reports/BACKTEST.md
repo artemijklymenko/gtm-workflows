@@ -6,7 +6,7 @@ Rebuilt by `python workflows/buying-signal-routing/run.py`.
 
 ## What was measured
 
-The pipeline runs over the year in arrival order and may use only what was known at each arrival. This was checked by a mutation test (see `VALIDATION.md`). The evaluation then looks forward from each decision: did the account open a new-business deal (not an expansion deal) in the 60 days after the arrival date?
+The pipeline runs over the year in arrival order and may use only what was known at each arrival. This was checked by a mutation test (see `notes/VALIDATION.md`). The evaluation then looks forward from each decision: did the account open a new-business deal (not an expansion deal) in the 60 days after the arrival date?
 
 Alerts arriving after 2026-10-01 are left out, because the data ends on 2026-11-30 and their window would be cut off. 997 of 1,256 alerts are in the evaluation.
 
@@ -96,14 +96,14 @@ Limits. The generator ties planted signals to deals by type only. It places no t
 ## What the backtest shows, and what it does not
 
 - Shows: the measuring code recovers a planted effect. It ranks the planted types in the planted order, and it finds no effect in the types that were planted with none.
-- Does not show: that the alert rule picks accounts that are better than the rest. The generator places the planted signals before deals in the shared synthetic data on the same account, and the longest lead is shorter than the outcome window. So an alert on a planted signal opens a deal by construction, and any other alert sits at the base rate. The whole-rule lift is the share of planted signals among the alerts, written as a ratio. It is a setting of the generator and not a finding. The split into tied and not tied alerts is in `VALIDATION.md` section 6, because only the answer file knows which alerts are tied.
+- Does not show: that the alert rule picks accounts that are better than the rest. The generator places the planted signals before deals in the shared synthetic data on the same account, and the longest lead is shorter than the outcome window. So an alert on a planted signal opens a deal by construction, and any other alert sits at the base rate. The whole-rule lift is the share of planted signals among the alerts, written as a ratio. It is a setting of the generator and not a finding. The split into tied and not tied alerts is in `notes/VALIDATION.md` section 6, because only the answer file knows which alerts are tied.
 - The same holds for the lift of each type. A lift above 1 for a type is that type's planted signals counted back.
 
 ## Reading
 
 - Whole rule: 427 of 997 alerted accounts opened a deal (42.8%), against 33.9% for matched comparable accounts (lift 1.26, p below 0.0005 (the floor of 2,000 shuffles)). Read this with the section above: the lift restates the planted share.
 - Types with a lift above 1 and a shuffle result under 0.05, on alerts: new_hire, job_advert. On all signals that cleared suppression: new_hire, job_advert. These are the types that were planted with a tie to deals.
-- On the first alert per account: types with a lift above 1 and a shuffle result under 0.05: new_hire, job_advert, web_visit. A type that was planted with no tie and shows up here is a false positive of the test, and `VALIDATION.md` section 6 says whether that happened.
+- On the first alert per account: types with a lift above 1 and a shuffle result under 0.05: new_hire, job_advert, web_visit. A type that was planted with no tie and shows up here is a false positive of the test, and `notes/VALIDATION.md` section 6 says whether that happened.
 - Share of alerts by trigger type: new_hire 20%, job_advert 11%, partner_post 5%, company_news 5%, web_visit 60%.
 - 'Below 0.0005 (the floor of 2,000 shuffles)' means that none of the 2,000 shuffles reached the observed number of deals. It is the smallest value this test can give, not zero, and with more shuffles it would be smaller. It says that the result is not a fluke of the draw, not how small the chance is.
 - Alerts on one account are not independent. Several accounts get several alerts and several deals. The shuffle test works by date and band and does not remove this, so its p value may be too small.

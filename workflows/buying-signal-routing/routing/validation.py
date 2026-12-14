@@ -367,7 +367,7 @@ def experiments_md(R, answer_dir, gcfg):
     bw = R["backtest"]["alerts"]["all"]
     out = ["# Experiments: one rule changed at a time", "", SYNTH, "",
            "Rebuilt by `python workflows/buying-signal-routing/run.py`.", "",
-           "Each experiment changes one switch in a copy of the config, runs the pipeline again on the same signals, and compares with the unchanged baseline. Each hypothesis, with the ranges that would make it hold, was written and committed before the experiment was run (`CHANGELOG.md` entry 26, `routing/experiments.py`). Every result is in-sample, on synthetic data. Neither change is applied to `config.yaml`. Both are for the owner to decide. The planted-signal counts need the answer file, so this page is written by the validation step.", "",
+           "Each experiment changes one switch in a copy of the config, runs the pipeline again on the same signals, and compares with the unchanged baseline. Each hypothesis, with the ranges that would make it hold, was written and committed before the experiment was run (`notes/CHANGELOG.md` entry 26, `routing/experiments.py`). Every result is in-sample, on synthetic data. Neither change is applied to `config.yaml`. Both are for the owner to decide. The planted-signal counts need the answer file, so this page is written by the validation step.", "",
            "A measure counts as worse when volume, digest items, repeat alerts or wrong-account alerts rise, or when fewer planted signals reach an alert or fewer alerts open a deal. The volume measures assume that fewer alerts are better, which this data cannot say. A hit rate that rises because the removed alerts were the noise type is circular.", ""]
     rows_by = [("Alerts", bv["alerts"], lambda e: e["volume"]["alerts"]),
                ("Alerts per rep per day (mean over 2,920 rep-days)", f"{bv['mean_per_rep_day']:.3f}", lambda e: f"{e['volume']['mean_per_rep_day']:.3f}"),
@@ -425,9 +425,9 @@ def experiments_md(R, answer_dir, gcfg):
         circular_held = sum(1 for r in rows if r[3] == "held" and "(circular" in r[0])
         out += [f"## Experiment {spec['id']}: {spec['title']}", "", f"Change: {spec['plain']}", "", "Hypothesis, written before the run:", ""]
         out += [f"- {h}" for h in spec["hypothesis"]] + ["",
-                "The ranges were written with the baseline numbers in view, so they were not blind. The hypotheses and the results were committed minutes apart (`CHANGELOG.md` entries 26 and 27).", ""]
+                "The ranges were written with the baseline numbers in view, so they were not blind. The hypotheses and the results were committed minutes apart (`notes/CHANGELOG.md` entries 26 and 27).", ""]
         if spec["id"] == "a":
-            out += [f"Wording corrected after the run (`CHANGELOG.md` entry 32): the line on alerts per rep per day first said \"about a third of the baseline\", which is {bv['mean_per_rep_day'] / 3:.3f} and sits outside the range of 0.15 to 0.30 that was checked. The line now states the range. The ranges were not changed.", ""]
+            out += [f"Wording corrected after the run (`notes/CHANGELOG.md` entry 32): the line on alerts per rep per day first said \"about a third of the baseline\", which is {bv['mean_per_rep_day'] / 3:.3f} and sits outside the range of 0.15 to 0.30 that was checked. The line now states the range. The ranges were not changed.", ""]
         out += [
                 table(["Check", "Range", "Result", "Verdict"], rows), "",
                 f"{held} of {len(rows)} checks held." + (f" Of those, {circular_held} {'is' if circular_held == 1 else 'are'} circular and shows nothing about better alerts." if circular_held else ""), "",

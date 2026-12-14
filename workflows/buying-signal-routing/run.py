@@ -1,7 +1,7 @@
 """One command: python workflows/buying-signal-routing/run.py
 
 Generates the signals (fixed seed), runs the pipeline, writes the CRM-shaped files in out/, the reports (and the experiments page) and charts in
-reports/, and VALIDATION.md. Text outputs are identical on every run. PNG bytes can differ between matplotlib versions.
+reports/, and notes/VALIDATION.md. Text outputs are identical on every run. PNG bytes can differ between matplotlib versions.
 """
 import sys
 import time
@@ -56,7 +56,7 @@ def main(quiet=False):
     charts.backtest_chart(bt["alerts"], reports_dir / "charts" / "backtest_by_type.png", ["all"] + cfg["signal_types"])
     charts.cap_chart(caps, reports_dir / "charts" / "cap_sensitivity.png")
     (reports_dir / "EXPERIMENTS.md").write_text(validation.experiments_md(R, HERE / "answer", gcfg), encoding="utf-8")
-    (HERE / "VALIDATION.md").write_text(validation.build(R, HERE / "answer", gcfg), encoding="utf-8")
+    (HERE / "notes/VALIDATION.md").write_text(validation.build(R, HERE / "answer", gcfg), encoding="utf-8")
     st = result["stages"]
     log("RUN SUMMARY")
     for r in st["rows"]:
