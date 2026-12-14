@@ -225,7 +225,11 @@ def res_cfg():
 def test_memo_labels_the_judgment_call_and_does_not_say_a_segment_finding_exists(res):
     memo = report.memo_md(res)
     assert "supports a finding about a segment" not in memo
-    assert "points to one segment and to no individual" in memo
+    # the wording matches the README (corrected 2026-12-06): one cell is on a watch list, the bar was calibrated and not set in advance
+    assert "no individual" not in memo and "set in advance" not in memo
+    assert ("One year of data points to one segment. One rep-by-segment cell is on a watch list and cannot be told apart from chance. "
+            "Even the segment evidence stops just short of the bar. The rule that sets the bar was written after the answer key was read, "
+            "so the bar was not fixed in advance of the key (see VALIDATION.md in the build folder).") in memo
     assert "JUDGMENT CALL, not a model finding" in memo and "The model does not make this call." in memo
     assert memo.index("JUDGMENT CALL") < memo.index("## Watch list")
     rec = memo.split("## Recommendation")[1].split("## Watch list")[0]

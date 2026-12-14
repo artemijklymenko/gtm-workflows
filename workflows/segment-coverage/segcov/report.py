@@ -481,6 +481,24 @@ def optional_bullet(res, o):
         "Effect of a replacement is in the next section", cands, reloc)
 
 
+def lead_sentence(res, n_leads):
+    """What one year of data supports when a segment is a lead and none clears the bar. Says the same as the README's limits:
+    the watch list is read against chance, and the bar came from a calibration written after the answer key was read."""
+    nl, n_watch = res["null"], len(res["decision"]["watch"])
+    segs = "one segment" if n_leads == 1 else f"{n_leads} segments"
+    if n_watch == 0:
+        cells = "No rep-by-segment cell is on a watch list."
+    else:
+        subject = "One rep-by-segment cell is" if n_watch == 1 else f"{n_watch} rep-by-segment cells are"
+        if nl["null_total_ge_observed"] > 0.05:
+            cells = f"{subject} on a watch list and cannot be told apart from chance."
+        else:
+            cells = f"{subject} on a watch list. Shuffled owners rarely flag that many, but each is still a lead."
+    return (f"One year of data points to {segs}. {cells} Even the segment evidence stops just short of the bar. "
+            "The rule that sets the bar was written after the answer key was read, so the bar was not fixed in advance of the key "
+            "(see VALIDATION.md in the build folder).")
+
+
 def one_year_sentence(res):
     """What one year of data supports, stated for the current result."""
     acts = [a_ for a_ in res["decision"]["segment_actions"] if a_["acts"]]
@@ -488,7 +506,7 @@ def one_year_sentence(res):
     if acts:
         return "One year of data supports a finding about a segment. It does not support a finding about a person."
     if leads:
-        return ("One year of data points to one segment and to no individual. Even the segment evidence stops just short of the bar set in advance.")
+        return lead_sentence(res, len(leads))
     return "One year of data supports no finding about a segment or about a person."
 
 
