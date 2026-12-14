@@ -17,3 +17,4 @@ One dated line per change. Every number in the README comes from a file the run 
 - 2026-12-11: Review: a re-assignment after a clawback credits nobody and is reported.
 - 2026-12-11: Review: step to cut ranks by plan parameters, not by a count of test names.
 - 2026-12-11: Review: tests for close-date order and the AE share moving attainment, and the limits of the second implementation written out.
+- 2026-12-14: README and PLAN: the SDR credit split is stated as a plan-design decision (it is taken out of the AE's quota credit, the alternative is double credit). The step to cut no longer recommends cutting the clawback: a deterrent cannot be judged by how often it fires on synthetic data. The measured numbers are unchanged. The doc test pins the new sentence.

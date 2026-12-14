@@ -102,6 +102,7 @@ def test_step_to_cut_matches_the_component_table():
     low = rows[0]
     sec = section("The step to cut")
     assert low["component"] == "clawback" and "clawback" in sec.lower()
+    assert "No step is recommended for cutting" in sec and "deterrent" in sec and "not a reason to cut the clawback" in sec
     assert fmt(low["euros_moved"]) in sec and fmt(low["euros_per_parameter"]) in sec
     assert f"{low['rules']} plan parameters" in sec
     vals = [Decimal(r["euros_per_parameter"]) for r in rows]
@@ -131,7 +132,7 @@ def test_build_yaml_follows_the_schema_and_its_numbers_are_in_a_written_file():
 
 def test_changelog_lines_are_dated():
     lines = [l for l in (BUILD / "CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
-    assert lines and all(l.startswith("- 2026-12-11: ") for l in lines)
+    assert lines and all(re.match(r"- 2026-12-(11|14): ", l) for l in lines)
 
 
 def test_writing_rules_hold_in_every_written_file():

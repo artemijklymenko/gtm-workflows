@@ -102,7 +102,7 @@ A normal run reads the closed months from their locks and recalculates only the 
 
 ## The step to cut
 
-The clawback. It moves 2,023.26 EUR across 6 lines, which is the least per plan rule. It has 2 plan parameters, or 1,011.63 EUR for each. The next lowest is the short-term factor at 2,366.46 EUR for each. In the full table the large-deal review row counts euros held for approval, a delay and not a saving. Four of the six lines come from a customer churn in the shared data and two from a churn planted for this build. Most contracts in the data run 12 months and churned customers leave when the contract ends, which is after the 6-month window. A team with shorter terms would see more. [reports/PLAN_COST.md](reports/PLAN_COST.md) has the full table.
+No step is recommended for cutting. [reports/PLAN_COST.md](reports/PLAN_COST.md) ranks the plan rules by the euros each one moves for each plan parameter, and the clawback is lowest: it moves 2,023.26 EUR across 6 lines, which is 1,011.63 EUR for each of its 2 plan parameters. The next lowest is the short-term factor at 2,366.46 EUR for each. That is not a reason to cut the clawback. A clawback is a deterrent, and a deterrent cannot be judged by how often it fires on synthetic data. The table measures how much a rule changes pay on this data, not what the rule is worth, so it cannot name a step to cut. In the full table the large-deal review row counts euros held for approval, a delay and not a saving. Four of the six clawback lines come from a customer churn in the shared data and two from a churn planted for this build. Most contracts in the data run 12 months and churned customers leave when the contract ends, which is after the 6-month window. A team with shorter terms would see more.
 
 ## Limits
 
@@ -118,7 +118,7 @@ The clawback. It moves 2,023.26 EUR across 6 lines, which is the least per plan 
 1. Whether a deal's plan version follows its close date, as here, or its creation date.
 2. The tier lines (50, 100 and 125 percent of quota) and whether they are marginal (each slice of a deal at its own rate), as here, or cliffs (the whole deal at one rate).
 3. Whether expansion deals count toward attainment, and at what flat rate.
-4. The credit split between an AE and a sourcing SDR (85 and 15 here).
+4. The credit split between an AE and a sourcing SDR (85 and 15 here). The SDR's 15 percent is taken out of the AE's quota credit. That can teach AEs to avoid SDR-sourced deals. The common alternative is double credit, where both count the full deal. This is a plan-design decision for a team.
 5. The clawback window (6 months here) and whether the Qualified payment is clawed back.
 6. The large-deal review threshold (250,000 EUR) and who may approve.
 7. When commission is paid: after the first invoice falls due, as here, or after the customer pays.

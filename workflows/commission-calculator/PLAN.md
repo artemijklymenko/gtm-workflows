@@ -31,6 +31,8 @@ Everything else is the same in both versions.
 
 **Credit split.** When an SDR sourced the deal, 85 percent of the credit is the AE's and 15 percent is the SDR's. Otherwise all of it is the AE's. The AE's credit is what counts for quota.
 
+A design note: the SDR's 15 percent is taken out of the AE's quota credit, so an AE who works an SDR-sourced deal gets less quota credit than on a deal the AE found alone. That can teach AEs to avoid SDR-sourced deals. The common alternative is double credit, where the AE and the SDR each count the full deal. Which to use is a plan-design decision for a team. This plan keeps the split.
+
 **Rates on new business.** The AE's credit is paid in slices, by how much of the quarterly quota the AE has reached. Deals are taken in order of close date, then deal id. A deal that crosses a boundary is split at the boundary.
 
 | Cumulative credit in the quarter | Rate, version 1 | Rate, version 2 |
