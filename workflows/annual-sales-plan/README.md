@@ -73,7 +73,7 @@ The data is synthetic and the company is invented, so these are results on made-
 
 ![Sensitivity of the shortfall to each assumption](reports/charts/sensitivity.png)
 
-The memo is [reports/PLAN_MEMO.md](reports/PLAN_MEMO.md). Assumptions and their sensitivity are in [reports/ASSUMPTIONS.md](reports/ASSUMPTIONS.md). Checks are in [reports/CHECKS.md](reports/CHECKS.md). Whether the planted patterns in the data distort the baseline is in [VALIDATION.md](VALIDATION.md). Terms are in the [glossary](../../docs/GLOSSARY.md). The company is described in the [company brief](../../company/README.md).
+The memo is [reports/PLAN_MEMO.md](reports/PLAN_MEMO.md). Assumptions and their sensitivity are in [reports/ASSUMPTIONS.md](reports/ASSUMPTIONS.md). Checks are in [reports/CHECKS.md](reports/CHECKS.md). Whether the planted patterns in the data distort the baseline is in [VALIDATION.md](notes/VALIDATION.md). Terms are in the [glossary](../../docs/GLOSSARY.md). The company is described in the [company brief](../../company/README.md).
 
 ## How the parts work
 
@@ -116,7 +116,7 @@ Seasonality by quarter. It changes annual capacity by EUR 40,517 (0.7% of target
 ## Limits
 
 - The data is synthetic and the company is invented. Nothing here is a real-world result.
-- One year of history. The Logistics Enterprise segment is 50% of the target and rests on 12 won deals. Win rates use closed deals only, and counting old open deals as lost lowers the company rate (see [VALIDATION.md](VALIDATION.md)).
+- One year of history. The Logistics Enterprise segment is 50% of the target and rests on 12 won deals. Win rates use closed deals only, and counting old open deals as lost lowers the company rate (see [VALIDATION.md](notes/VALIDATION.md)).
 - Capacity uses segment averages and does not model a rep's own skill. A hire in Logistics Enterprise is credited with EUR 1,547,229 a year when fully ramped, more than any current AE booked last year (the highest is EUR 1,415,988). Accounts move to balance potential, not to reward performance. The segment coverage build found no rep move that the data supports.
 - Potential counts only the 600 accounts that exist today, and adds up to EUR 4,060,251, 71% of the target. New accounts created next year are not scored.
 - No cost data, so the hiring plan states count and timing and not return.

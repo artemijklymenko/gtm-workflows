@@ -103,7 +103,7 @@ def test_assumptions_sensitivity_matches_csv():
 
 
 def test_style_rules_on_all_prose():
-    files = ["README.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md", "reports/PLAN_MEMO.md", "reports/ASSUMPTIONS.md", "reports/CHECKS.md"]
+    files = ["README.md", "DESIGN.md", "notes/VALIDATION.md", "notes/CHANGELOG.md", "reports/PLAN_MEMO.md", "reports/ASSUMPTIONS.md", "reports/CHECKS.md"]
     banned = ["seamless", "robust", "leverage", "comprehensive", "ensures"]
     for rel in files:
         t = text(rel)
@@ -159,7 +159,7 @@ def test_headline_numbers_appear_in_files():
 
 def test_validation_numbers_match_file(cfg):
     vals = {r["measure"]: r["value"] for r in csv.DictReader(open(os.path.join(BUILD, "reports", "validation_numbers.csv")))}
-    v = text("VALIDATION.md")
+    v = text("notes/VALIDATION.md")
     assert "%.1f percent instead of %.1f percent" % (100 * float(vals["win_rate_open_counted_as_lost"]), 100 * float(vals["win_rate_closed_only"])) in v
     assert "{:,}".format(int(vals["potential_moved_out_of_r09_log_ent_eur"])) in v
     assert "%.1f percent" % (100 * float(vals["share_of_bookings_closed_in_last_month_of_quarter"])) in v

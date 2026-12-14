@@ -1,4 +1,4 @@
-"""Numbers behind VALIDATION.md. Run: python workflows/annual-sales-plan/validate.py
+"""Numbers behind notes/VALIDATION.md. Run: python workflows/annual-sales-plan/validate.py
 
 Reads the shared CSVs and the plan's own outputs. Does not read the planted-pattern notes.
 Writes reports/validation_numbers.csv.

@@ -1,6 +1,6 @@
 # Design: annual sales plan
 
-Package `salesplan`. Written before any code. Where the build later departs from this page, the change is logged in `CHANGELOG.md` and noted here.
+Package `salesplan`. Written before any code. Where the build later departs from this page, the change is logged in `notes/CHANGELOG.md` and noted here.
 
 ## The problem in five lines
 
