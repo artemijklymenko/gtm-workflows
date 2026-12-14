@@ -48,11 +48,11 @@ Average deal size doubled on paper. Eighteen won deals in the prior period canno
 
 ## Results on the test data
 
-The data is synthetic (an invented company, Nethbrook). Figures are from the run in `reports/` and `VALIDATION.md`.
+The data is synthetic (an invented company, Nethbrook). Figures are from the run in `reports/` and `notes/VALIDATION.md`.
 
 - Maturity age is 207 days, read from the deals that have closed. Five creation months are mature (2025-12 to 2026-04): 348 deals, 39 won. Win rate by count is 11.2%. By value it is 7.6%.
 - A naive report on the last three months shows 1.8%. Taking all twelve months shows 10.1% (60 of 597). Both mislead, in different ways, and the chart shows which months are still closing.
-- Of the 9 headline rows that carry a change test, 8 moved by 10% or more. None cleared the guard, so the pack calls no change this week. The rows are not independent, so 8 is not 8 separate alarms. Replayed at earlier month ends, the guard does call changes on the volume rows (see `VALIDATION.md`). Win rate, deal size and cycle length cannot be replayed without look-ahead, so the guard has not been shown to fire on them.
+- Of the 9 headline rows that carry a change test, 8 moved by 10% or more. None cleared the guard, so the pack calls no change this week. The rows are not independent, so 8 is not 8 separate alarms. Replayed at earlier month ends, the guard does call changes on the volume rows (see `notes/VALIDATION.md`). Win rate, deal size and cycle length cannot be replayed without look-ahead, so the guard has not been shown to fire on them.
 - The leak finder ranks Logistics Enterprise first end to end (2 of 53 won, 3.8%, against 12.5% for the rest, EUR 799,926 at stake). Cold outbound is second (6 of 146, 4.1%, against 16.3%). 80 step-level cells were too thin to rank.
 - Inbound costs EUR 3,740 per won deal and pays back in 3.6 months. Outbound (EUR 38,120) and partner (EUR 14,195) rest on 4 won deals each and are marked thin. Spend is generated from deal volumes and covers channel cost only, so these levels show how the tables work and say nothing about real acquisition cost.
 - All 5 planted spend problems were found. Skipped and backward stage moves are counted and shown: this data has 0 of each, and the tests plant them.
@@ -75,7 +75,7 @@ The data is synthetic (an invented company, Nethbrook). Figures are from the run
 | Change guard | Sample size, threshold and noise test before a change is called | `funnelpack/guard.py`, `funnelpack/changes.py` |
 | Figure registry and checks | Each figure once, repeats must match, totals must add up | `funnelpack/facts.py`, `funnelpack/checks.py` |
 | Spend generator | Invented monthly spend with planted problems | `funnelpack/gen_spend.py`, `answer/` |
-| Reconciliation | Compares one figure with two earlier builds | `funnelpack/validation.py`, `VALIDATION.md` |
+| Reconciliation | Compares one figure with two earlier builds | `funnelpack/validation.py`, `notes/VALIDATION.md` |
 
 ## Run it
 
@@ -109,7 +109,7 @@ Sales velocity. It rose 2.8-fold (EUR 22 to EUR 62 per day) between the two peri
 - The maturity age is read from deals that have closed. Open deals are missing from it, so it is biased low. The pack counts late wins to show the effect.
 - Payback uses an assumed gross margin of 75%. Coverage carries this year's quota into next year. Both are assumptions.
 - Spend is generated for this build. It is plausible against deal volumes and is not data from a ledger.
-- Win rate here counts a deal that is still open as not won. Other builds use won over closed, and the reconciliation in `VALIDATION.md` shows the bridge (15.0% against 11.2%).
+- Win rate here counts a deal that is still open as not won. Other builds use won over closed, and the reconciliation in `notes/VALIDATION.md` shows the bridge (15.0% against 11.2%).
 
 ## Decisions a team would need to make
 

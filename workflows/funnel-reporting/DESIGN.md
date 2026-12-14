@@ -44,7 +44,7 @@ flowchart TD
 | Charts: stage funnel, cohort heat table, naive against matured win rate | `reports/charts/*.png` |
 | Every displayed figure with its fact id | `out/pack_facts.json` |
 | Rows refused with a reason | `out/quarantine.csv` |
-| Reconciliation with two earlier builds, and the planted-pattern check | `VALIDATION.md` |
+| Reconciliation with two earlier builds, and the planted-pattern check | `notes/VALIDATION.md` |
 
 ## The population
 
@@ -142,7 +142,7 @@ Collected in the README. The first list: the maturity percentile, whether stale 
 
 Calls made without anyone to ask. Each is recorded here with its reason.
 
-1. **Leak finder gained an end-to-end table.** The step-level test excluded the weakest segment, because its worst step (Negotiation to Closed Won) is reached by fewer than 20 deals. An end-to-end view (Discovery to Closed Won, same thin-cell rule) was added so a segment that fails late is still visible. It was added after the planted-pattern notes had been read, so the planted-segment check in `VALIDATION.md` is not a blind test of the leak finder. The step-level thin rule was not relaxed.
+1. **Leak finder gained an end-to-end table.** The step-level test excluded the weakest segment, because its worst step (Negotiation to Closed Won) is reached by fewer than 20 deals. An end-to-end view (Discovery to Closed Won, same thin-cell rule) was added so a segment that fails late is still visible. It was added after the planted-pattern notes had been read, so the planted-segment check in `notes/VALIDATION.md` is not a blind test of the leak finder. The step-level thin rule was not relaxed.
 2. **Pipeline coverage has no sample test.** Its prior figure is the weekly snapshot 13 weeks before the pack date, for the quarter that followed it. A point in time is not a sample, so the pack shows both levels and makes no change call.
 3. **Sales velocity has no change call**, and the pack says why. It pools the win rate over all mature months for both periods so that the two figures differ only in volume, deal size and cycle.
 4. **Win rate by value uses the latest amount on each deal**, not the amount at creation, so a lost deal is valued at the last estimate it had. Pipeline created uses the creation amount.

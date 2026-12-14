@@ -1,4 +1,4 @@
-"""Write VALIDATION.md: reconcile with two earlier builds, check spend detection against the key, check the leak finder.
+"""Write notes/VALIDATION.md: reconcile with two earlier builds, check spend detection against the key, check the leak finder.
 
 This is the only module that reads answer/ and the planted-pattern notes. The pipeline never does.
 """
@@ -87,7 +87,7 @@ def _forecast_section(ds, root):
     won = sum(1 for d in closed if d.outcome == "won")
     mine = metrics.win_rate_count(ctx, ctx.mature, [d for d in ctx.cohort(ctx.mature) if d.segment == "HC_MM"])
     out = ["## 3. Reconciliation with forecast-and-pipeline", ""]
-    path = _find(root, "forecast-and-pipeline", "VALIDATION.md")
+    path = _find(root, "forecast-and-pipeline", "notes/VALIDATION.md")
     stated = None
     if path:
         m = re.search(r"Healthcare MM win rate, new business only \| ([\d.]+)% \((\d+) closed\)", path.read_text(encoding="utf-8"))
@@ -213,4 +213,5 @@ def write(ds, pack, root, build_dir):
     lines += _forecast_section(ds, root)
     lines += _planted_section(ds, pack)
     lines += _guard_section(ds)
-    (Path(build_dir) / "VALIDATION.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    (Path(build_dir) / "notes").mkdir(parents=True, exist_ok=True)
+    (Path(build_dir) / "notes/VALIDATION.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")

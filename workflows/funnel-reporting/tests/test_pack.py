@@ -40,7 +40,7 @@ def read_csv(name):
 def test_run_writes_the_expected_files(built):
     out, _ = built
     for name in ("reports/" + PACK, "reports/METRIC_DICTIONARY.md", "reports/charts/stage_funnel.png", "reports/charts/cohort_heat.png",
-                 "reports/charts/naive_vs_matured.png", "out/pack_facts.json", "out/quarantine.csv", "VALIDATION.md",
+                 "reports/charts/naive_vs_matured.png", "out/pack_facts.json", "out/quarantine.csv", "notes/VALIDATION.md",
                  "inputs/channel_spend_monthly.csv", "answer/planted_spend_problems.csv"):
         assert (out / name).is_file(), name
 
@@ -257,14 +257,14 @@ def test_names_of_win_rate_metrics_are_distinct():
 def test_two_runs_are_byte_identical(built, tmp_path):
     out, _ = built
     run_module.main(build_dir=tmp_path, quiet=True)
-    for name in ("reports/" + PACK, "reports/METRIC_DICTIONARY.md", "out/pack_facts.json", "out/quarantine.csv", "VALIDATION.md",
+    for name in ("reports/" + PACK, "reports/METRIC_DICTIONARY.md", "out/pack_facts.json", "out/quarantine.csv", "notes/VALIDATION.md",
                  "inputs/channel_spend_monthly.csv", "answer/planted_spend_problems.csv"):
         assert (out / name).read_bytes() == (tmp_path / name).read_bytes(), name
 
 
 def test_committed_files_equal_a_fresh_run(built):
     out, _ = built
-    for name in ("reports/" + PACK, "reports/METRIC_DICTIONARY.md", "out/pack_facts.json", "out/quarantine.csv", "VALIDATION.md",
+    for name in ("reports/" + PACK, "reports/METRIC_DICTIONARY.md", "out/pack_facts.json", "out/quarantine.csv", "notes/VALIDATION.md",
                  "inputs/channel_spend_monthly.csv", "answer/planted_spend_problems.csv"):
         assert (out / name).read_bytes() == (config.BUILD_DIR / name).read_bytes(), name
 
@@ -475,6 +475,6 @@ def test_guard_history_ignores_outcomes_that_were_unknown_then(ds_pack):
 
 def test_validation_does_not_claim_a_blind_planted_check(built):
     out, _ = built
-    t = (out / "VALIDATION.md").read_text()
+    t = (out / "notes/VALIDATION.md").read_text()
     assert "nothing in the build was changed because of it" not in t
     assert "not an untouched test" in t

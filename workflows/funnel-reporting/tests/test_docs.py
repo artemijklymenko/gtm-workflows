@@ -26,7 +26,7 @@ def text_files():
 
 def corpus():
     parts = [p.read_text() for p in (B / "reports").glob("*.md")]
-    parts.append((B / "VALIDATION.md").read_text())
+    parts.append((B / "notes/VALIDATION.md").read_text())
     parts.append((B / "out" / "pack_facts.json").read_text())
     parts.append((B / "config.yaml").read_text())
     parts.append((B / "DESIGN.md").read_text())
@@ -35,8 +35,8 @@ def corpus():
 
 
 def test_required_files_exist():
-    for n in ("README.md", "DESIGN.md", "CHANGELOG.md", "build.yaml", "config.yaml", "requirements.txt", "run.py", "metrics.yaml",
-              "VALIDATION.md", "reports/METRIC_DICTIONARY.md", "reports/FUNNEL_PACK_2026-11-30.md", "tests/conftest.py"):
+    for n in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "build.yaml", "config.yaml", "requirements.txt", "run.py", "metrics.yaml",
+              "notes/VALIDATION.md", "reports/METRIC_DICTIONARY.md", "reports/FUNNEL_PACK_2026-11-30.md", "tests/conftest.py"):
         assert (B / n).is_file(), n
     assert (B / "requirements.txt").read_text().split() == ["pyyaml>=6.0", "pytest>=8.0", "matplotlib>=3.8"]
 
@@ -99,7 +99,7 @@ def test_small_counts_in_the_readme_match_the_run():
     cut = section(README, "The step to cut")
     assert "none of its four inputs shows a called change" in cut and "untested" in cut
     assert "All 5 planted spend problems" in res
-    assert "5 of 5 planted problems found" in (B / "VALIDATION.md").read_text()
+    assert "5 of 5 planted problems found" in (B / "notes/VALIDATION.md").read_text()
     assert "4 won deals each" in res
     assert "0 of each" in res and "Skipped stages: 0. Backward moves: 0." in PACK
 
@@ -136,7 +136,7 @@ def test_limits_section_has_required_content():
 
 
 def test_changelog_lines_are_dated():
-    lines = [l for l in (B / "CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
+    lines = [l for l in (B / "notes/CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
     assert lines and all(l.startswith("- 2026-12-11: ") for l in lines)
 
 
