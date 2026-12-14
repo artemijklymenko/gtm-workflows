@@ -9,7 +9,7 @@ README = (HERE / "README.md").read_text()
 THEMES = ["Planning and pay", "Leads and pipeline", "Quote to cash", "Customers and partners", "Systems and governance"]
 HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not",
             "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
-PROSE = [HERE / "README.md", HERE / "DESIGN.md", HERE / "CHANGELOG.md", HERE / "VALIDATION.md", HERE / "prompts" / "README.md", HERE / "prompts" / "extract_update.system.txt",
+PROSE = [HERE / "README.md", HERE / "DESIGN.md", HERE / "notes/CHANGELOG.md", HERE / "notes/VALIDATION.md", HERE / "prompts" / "README.md", HERE / "prompts" / "extract_update.system.txt",
          HERE / "answer" / "PLANTED.md"] + sorted((HERE / "reports").glob("*.md")) + sorted((HERE / "out").glob("*.md"))
 FIRST_PERSON = re.compile(r"\b(?:I|me|my|mine|we|us|our|ours|I'm|I've|we're|we've|let's)\b", re.I)
 BANNED = ["seamless", "robust", "leverage", "comprehensive", "ensures"]
@@ -127,7 +127,7 @@ def test_build_yaml_follows_the_schema():
 
 def test_headline_numbers_appear_in_a_file_the_run_wrote():
     b = yaml.safe_load((HERE / "build.yaml").read_text())
-    written = "\n".join(p.read_text() for p in [HERE / "VALIDATION.md"] + sorted((HERE / "reports").glob("*.md")))
+    written = "\n".join(p.read_text() for p in [HERE / "notes/VALIDATION.md"] + sorted((HERE / "reports").glob("*.md")))
     for n in re.findall(r"\d+", b["headline_result"]):
         assert re.search(rf"(?<![\d.]){n}(?![\d])", written), n
     assert "61 of 85" in written and "38" in written
@@ -145,7 +145,7 @@ def test_agent_manifest_validates_and_bar_matches_the_evals_report():
 
 def test_requirements_and_changelog():
     assert sorted((HERE / "requirements.txt").read_text().split()) == sorted(["pyyaml>=6.0", "pytest>=8.0", "matplotlib>=3.8"])
-    lines = [l for l in (HERE / "CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
+    lines = [l for l in (HERE / "notes/CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
     assert lines and all(re.match(r"- 2026-12-(11|14) ", l) for l in lines)
 
 
@@ -170,7 +170,7 @@ def test_results_say_plainly_where_the_baseline_fails_and_what_the_template_scor
     assert "fails its adversarial bar" in part and "not caught by the instruction scan" in part and "No pattern was added" in part
     assert part.index("fails its adversarial bar") < part.index("**Notes.**")
     assert "not an accuracy on real notes" in part and "written by hand" in part
-    assert "not accuracy on real notes" in (HERE / "VALIDATION.md").read_text()
+    assert "not accuracy on real notes" in (HERE / "notes/VALIDATION.md").read_text()
 
 
 def test_the_in_short_section_exists_and_is_at_most_ten_lines():

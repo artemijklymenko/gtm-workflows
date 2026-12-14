@@ -1,4 +1,4 @@
-"""Checks the run against the answer key and writes VALIDATION.md. The second hygiene implementation lives here too.
+"""Checks the run against the answer key and writes notes/VALIDATION.md. The second hygiene implementation lives here too.
 
 This module reads answer/ on purpose. The pipeline never imports it.
 """

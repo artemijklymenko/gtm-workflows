@@ -122,7 +122,7 @@ def main(build_dir=None, quiet=False, regenerate=True):
     v = validation.validate_run(run, rows, truth, crm_start, out / "crm_deals_final.csv", flag_set, 0)
     v["replay"]["changes"] = replay_changes(run, build)             # after the checks: it feeds every note in again
     plants = plant_check(build, flags)
-    (build / "VALIDATION.md").write_text(validation.validation_md(v, plants))
+    (build / "notes/VALIDATION.md").write_text(validation.validation_md(v, plants))
     hy = {k: sum(1 for f in flags if f["flag"] == k) for k in ("quiet", "next_step_overdue", "close_date_past")}
     summary = {"notes": n, "evals": {"scorecard": sc, "metrics": metrics, "results": results}, "validation": v, "hygiene": hy, "plants": plants, "proposal_rows": rows}
     readme = build / "README.md"
