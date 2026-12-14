@@ -2,13 +2,13 @@
 
 ## What this does for a revenue team
 
-Quotes wait for approval because reps do not know who must approve them, and a wrong route means a wrong discount reaches a customer. This build turns a written approval policy for a fictional company, Nethbrook, into one tested decision for each quote: who approves it and why, or what the rep must fix first. Once the approval workflow is built, reps, approvers and the deal desk would all work from the same answer.
+Quotes wait for approval because reps do not know who must approve them, and a wrong route means a wrong discount reaches a customer. This build turns a written approval policy for a fictional company, Nethbrook, into one tested decision for each quote: who approves it and why, or what the rep must fix first. Reps, approvers and the deal desk would all work from the same answer.
 
 ## Limits
 
 - A reference build for review. It is not a finished CRM integration, and it is not a general pricing engine.
 - Every company, price and policy here is fictional.
-- The approval workflow in HubSpot is not built, and credit lines could not be tested there (see Status).
+- The approval workflow is shown as a design and is not built, by decision. The calculated fields ran in a HubSpot developer test account, and credit lines could not be tested there (see Status).
 - Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
@@ -29,7 +29,7 @@ flowchart TD
   I --> J
 ```
 
-The approval workflow would read only the one field. A policy change changes the fields, not the workflow. The workflow is not built yet in HubSpot (see Status below).
+The approval workflow would read only the one field. A policy change changes the fields, not the workflow. This diagram is a design. The workflow is not built, by decision: the build stops at the calculated fields (see Status below).
 
 ## What it found
 
@@ -45,7 +45,7 @@ Details, in order: [What breaks, and how it was found](#what-breaks-and-how-it-w
 
 - Built and tested: the written policy, a Python reference engine, the test suite (305 tests) and 56 HubSpot field definitions generated from the policy and checked in an offline simulator.
 - Ran in a HubSpot developer test account: all 56 properties exist, and 44 seeded test quotes read back from HubSpot matched the engine (44 of 44, 1,325 of 1,325 values).
-- Not built: the approval workflow in HubSpot (nothing reads the result field yet). Credit lines could not be tested there, because HubSpot refuses a negative line item price.
+- Shown as a design, not built, by decision: the approval workflow that would read the one result field. The scope of this build ends at the calculated fields. Credit lines could not be tested in HubSpot, because it refuses a negative line item price.
 
 The detailed HubSpot status, with the leftovers in the test account, is in [hubspot/STATUS.md](hubspot/STATUS.md).
 
@@ -110,6 +110,8 @@ Stated plainly in [docs/policy.md](docs/policy.md#known-gaps), each marked accep
 - Bands use annual list value, not total contract value, so a 36-month deal is sized like a 12-month one (open).
 - Payment terms look only at days, not billing frequency (open).
 - Month-to-month needs a lower approver than a 2 to 11 month pilot. This is a first-draft choice awaiting the owner (open).
+- There is one approval ladder and the highest approver replaces the others: a 28% discount in band B (VP Sales) with Net 45 terms (Finance) goes to Finance alone (open).
+- The Sales Manager's discount limit is 20% in band A, 25% in band B and 15% in band C, so it rises and then falls with deal size (open).
 - A line priced above list offsets discounts on other lines, band edges are cliffs, a recurring credit counts for every year of the term, and there is no cap on discount above the top tier (accepted).
 
 The open decisions are listed in [DESIGN.md](DESIGN.md) section 7.

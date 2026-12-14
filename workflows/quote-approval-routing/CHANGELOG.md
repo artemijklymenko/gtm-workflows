@@ -326,3 +326,7 @@ Renamed the invented company; the earlier name turned out to belong to a real bu
 - Moved: the README now opens with the problem (reps do not know who must approve a quote, so quotes wait), then a short Limits block, the workflow diagram, a three-bullet Status and a five-bullet "What it found". The eight HubSpot status bullets moved to the new `hubspot/STATUS.md`, with only the file paths adjusted. `hubspot/BUILD_LOG.md` was not touched.
 - Reworded: the sentence "Each item below is real." was cut. "All 164 tests" now reads "All 164 tests that existed at the time", because the count is historical. Rollup and oracle are explained where they first appear. The closing line about the AI coding assistant was removed, since it is stated once in the top-level README.
 - No doc test pins the README of this build, so none changed. Tests: counts unchanged.
+
+## Scope of the HubSpot part and two policy gaps (14 December 2026)
+- Reworded: the approval workflow in HubSpot is shown as a design and is not built, by decision. The calculated fields are the part that ran (44 of 44 quotes matched). README, `hubspot/STATUS.md`, DESIGN and the build log say so.
+- Added to the known gaps in `docs/policy.md`, `DESIGN.md` section 7 and the README: one approval ladder where the highest approver replaces the others, and Sales Manager discount limits of 20%, 25% and 15% in bands A, B and C (read from `policy/approval_policy.yaml`). No policy number or engine behaviour changed. The README doc test now pins the new wording. Tests: counts unchanged.

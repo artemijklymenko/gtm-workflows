@@ -17,6 +17,6 @@ def test_readme_limits_are_in_the_first_30_lines_and_the_opener_does_not_overcla
     lines = README.splitlines()
     first30 = "\n".join(lines[:30])
     assert "## Limits" in first30
-    assert "not built" in first30 and "credit lines could not be tested" in first30
+    assert "not built" in first30 and "by decision" in first30 and "credit lines could not be tested" in first30
     opener = README.split("## Limits")[0]
-    assert "Once the approval workflow is built" in opener and "would all work from" in opener
+    assert "Once the approval workflow is built" not in opener and "would all work from" in opener

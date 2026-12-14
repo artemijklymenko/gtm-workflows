@@ -259,7 +259,7 @@ Suspected, not proven (open points, none can be settled offline):
 - Run 46686639884 (read-only discover): quotes 54, line items 97, products 0, deals 0. `nb_` properties: 17 on line items, 39 on quotes (56 in all).
 - Quotes 54 = 44 seeded + 4 half-made credit quotes + 6 probe quotes. Line items 97 = 85 on the 44 seeded quotes + 3 positive lines of the credit cases that were created but never associated (ex05, ex09, one-time-credit) + 8 probe lines + 1 `probe-negative-price` line. None of the leftover records can be completed or deleted by this build.
 - Result: 44 of 44 seeded quotes matched the engine and the simulator. All 10 rollups matched their expected values. 4 credit cases are not tested live (HubSpot refuses a negative price). Two rollups have no discriminating data.
-- Not built: the approval workflow. Nothing in HubSpot reads `nb_route_outcome`.
+- Not built, by decision: the approval workflow is shown as a design only. Nothing in HubSpot reads `nb_route_outcome`.
 - Tests: 273 passed. `render_formulas.py --check`: up to date. Exhaustive engine check: 0 mismatches.
 - `run_request.yaml` is `steps: []`.
 

@@ -1,6 +1,6 @@
 # HubSpot design: Nethbrook quote approvals
 
-Status: design written before the build, amended on 2026-12-01 after live probes and the first live seed and compare runs (section 8). Built and run in the developer test account: all 56 properties, 44 seeded quotes with 85 lines, compare 44 of 44 matched. The 4 credit cases could not be seeded because HubSpot refuses a negative line item price. The approval workflow is not built. Facts marked "open" are not verified.
+Status: design written before the build, amended on 2026-12-01 after live probes and the first live seed and compare runs (section 8). Built and run in the developer test account: all 56 properties, 44 seeded quotes with 85 lines, compare 44 of 44 matched. The 4 credit cases could not be seeded because HubSpot refuses a negative line item price. The approval workflow is shown as a design and is not built, by decision. Facts marked "open" are not verified.
 
 ## 1. The problem
 
@@ -29,7 +29,7 @@ flowchart TD
   I --> L
 ```
 
-Planned, not built: this whole workflow. No workflow exists in HubSpot yet. The design is that it is the one HubSpot generates for quote approvals and only branches on `nb_required_approver`.
+Shown as a design, not built, by decision: this whole workflow. No workflow exists in HubSpot, and the build stops at the calculated fields. The design is that it is the one HubSpot generates for quote approvals and only branches on `nb_required_approver`.
 
 ## 3. Decisions and why
 
@@ -86,6 +86,7 @@ Still open:
 - The policy numbers in the YAML are a first draft. Please review them.
 - The approver roles: Sales Manager, VP Sales, Finance, Deal Desk.
 - Should Finance be a second sequential step instead of "highest wins"? Today a quote that needs VP Sales and Finance goes to Finance only.
+- Discount limits by band: the Sales Manager approves up to 20% in band A, 25% in band B and 15% in band C. Is the rise from A to B, and the fall in C, intended? It was a first-draft choice.
 - Month-to-month versus pilot: month-to-month (Sales Manager) needs a lower approver than a 2 to 11 month fixed term (VP Sales). Is that intended? It was a first-draft choice.
 - Bands on annual list value or on total contract value? Today a 36-month deal is sized like a 12-month one.
 - Deal splitting: quotes are judged one at a time, so a deal split into two quotes can stay below a band or tier edge. Is that acceptable, or should related quotes be added up?
