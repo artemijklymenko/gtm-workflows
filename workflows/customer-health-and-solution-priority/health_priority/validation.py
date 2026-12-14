@@ -1,4 +1,4 @@
-"""Write VALIDATION.md from the pipeline results. Every number about this build comes from the run.
+"""Write notes/VALIDATION.md from the pipeline results. Every number about this build comes from the run.
 
 The planted facts (the figures in data/PLANTED_PATTERNS.md) are the only constants in this file. They are
 labelled as the key's figures, so a reader can tell the key's number from the build's number.

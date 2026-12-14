@@ -246,14 +246,14 @@ def health_report(R, chart_dir="charts"):
              + "; ".join(f"{METHOD_NAMES[m].lower()} {au[m][0]:.2f} ({au[m][1]:.2f} to {au[m][2]:.2f})" for m in backtest.METHODS) + ".\n")
     L.append(alert_volume_text(bt))
     L.append(f"Does the composite earn its complexity? {verdict(bt)}\n")
-    L.append(f"Caveats. This is {len(ev)} events and {len(rn)} renewals, so one customer moves a rate by 6 to 7 points. {anniv} of the {n_ev} churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see CHANGELOG.md), so neither is a clean out-of-sample choice.\n")
+    L.append(f"Caveats. This is {len(ev)} events and {len(rn)} renewals, so one customer moves a rate by 6 to 7 points. {anniv} of the {n_ev} churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see notes/CHANGELOG.md), so neither is a clean out-of-sample choice.\n")
     L.append(cut_point_section(bt, hc))
     sdc = hc["silent_decline"]
     L.append("## Second opinion for large accounts (usage fall check)\n")
     L.append(f"Rule: the customer is a large account, meaning in the top {sdc['top_share']:.0%} of customers under contract by revenue "
              f"(worked out from the data each month; EUR {R['large_threshold']:,.0f} or more in {cfg['as_of_month'][:7]}), has at least {sdc['min_history_months']} months of post-onboarding data, "
              f"and its usage share over the last {sdc['recent_months']} months is at least {sdc['min_relative_drop']:.0%} below its own earlier average. It does not change the band. It puts the customer on the at-risk list with a reason.\n")
-    L.append("This is a second opinion on large accounts, not a separate alarm. The definition of a large account was changed after the independent review (see CHANGELOG.md, post-validation change), "
+    L.append("This is a second opinion on large accounts, not a separate alarm. The definition of a large account was changed after the independent review (see notes/CHANGELOG.md, post-validation change), "
              "from a typed EUR 50,000 floor to the top quarter by revenue, which follows the design's wording about high-revenue customers. The change was made with knowledge of the answer key.\n")
     now_flag = [(cid, r) for cid, r in R["now"].items() if r["silent_decline"]]
     not_red = [(cid, r) for cid, r in now_flag if r["band"] != "red"]

@@ -11,7 +11,7 @@ The health score is meant for customer success managers and a Head of CS, and th
 - **Synthetic data on an invented company.** Nethbrook (B2B SaaS, EUR) has 131 customers, 955 customer-months and 220 solution requests. Behaviours were planted in the data on purpose. The build claims no real-world result.
 - **Not connected to a CRM.** Nothing writes stages back.
 - **Small samples.** 15 churn or downgrade events (11 churned, 4 downgraded) and 16 renewals. One customer moves a rate by about 7 points.
-- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](VALIDATION.md).
+- The first analysis was written without consulting the answer file, but that cannot be proven from the git history, because the file was in the repository throughout. See [VALIDATION.md](notes/VALIDATION.md).
 - Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
@@ -49,7 +49,7 @@ flowchart TD
 - **Only one of the three "build now" recommendations holds in every setting tested.** It is Shift swap marketplace, which stays "build now" in all 12 sensitivity settings.
 - **Demand for one solution comes mostly from customers lost or at risk.** For Offline mobile mode that share is 61%.
 
-An independent review found problems after the first version. They were fixed one at a time, and [CHANGELOG.md](CHANGELOG.md) has the before and after numbers for each. The answer-key comparison is in [VALIDATION.md](VALIDATION.md), with the top-level context under [What this is and is not](../../README.md#what-this-is-and-is-not).
+An independent review found problems after the first version. They were fixed one at a time, and [CHANGELOG.md](notes/CHANGELOG.md) has the before and after numbers for each. The answer-key comparison is in [VALIDATION.md](notes/VALIDATION.md), with the top-level context under [What this is and is not](../../README.md#what-this-is-and-is-not).
 
 The full numbers are in [reports/HEALTH_REPORT.md](reports/HEALTH_REPORT.md) and [reports/SOLUTION_PRIORITY.md](reports/SOLUTION_PRIORITY.md), and under "Results from this run" below.
 
@@ -72,7 +72,7 @@ Missing data is left out and the other weights are rescaled. A fill of 50 would 
 
 The "second opinion for large accounts" is a separate check, not part of the score. A large account is in the top quarter of customers under contract by current revenue (the same revenue the at-risk list and the lenses use), worked out from the data each month (EUR 40,128 or more in 2026-11).
 
-It is flagged when usage share over the last 3 months is at least 12% below its own earlier average, with 6 months of history. It does not change the band. It flags 4 customers now and one of them, C0052, is not already red. False alarms cannot be measured on this data. It will fire on rollouts that settle and on seasonal dips. Its definition was changed after the review, with knowledge of the answer key (see `CHANGELOG.md`, R9).
+It is flagged when usage share over the last 3 months is at least 12% below its own earlier average, with 6 months of history. It does not change the band. It flags 4 customers now and one of them, C0052, is not already red. False alarms cannot be measured on this data. It will fire on rollouts that settle and on seasonal dips. Its definition was changed after the review, with knowledge of the answer key (see `notes/CHANGELOG.md`, R9).
 
 ## The priority rule
 
@@ -149,7 +149,7 @@ A custom object for solution requests linked to companies, with the three scores
 
 ## Validation
 
-[VALIDATION.md](VALIDATION.md) compares the build with the planted patterns: what was found, what was partly found and what was missed. `run.py` writes it, so its numbers follow the current run. One change was made after it with knowledge of the key.
+[VALIDATION.md](notes/VALIDATION.md) compares the build with the planted patterns: what was found, what was partly found and what was missed. `run.py` writes it, so its numbers follow the current run. One change was made after it with knowledge of the key.
 
 ## Run it yourself
 
@@ -159,4 +159,4 @@ python workflows/customer-health-and-solution-priority/run.py
 python -m pytest workflows/customer-health-and-solution-priority -q
 ```
 
-Every weight, threshold and hurdle is in `config.yaml`. Files: `health_priority/` (loader, health, backtest, atrisk, priority, charts, reports, validation, pipeline), `DESIGN.md` with its decisions for the owner, `CHANGELOG.md`, `VALIDATION.md`, `reports/`.
+Every weight, threshold and hurdle is in `config.yaml`. Files: `health_priority/` (loader, health, backtest, atrisk, priority, charts, reports, validation, pipeline), `DESIGN.md` with its decisions for the owner, `notes/CHANGELOG.md`, `notes/VALIDATION.md`, `reports/`.

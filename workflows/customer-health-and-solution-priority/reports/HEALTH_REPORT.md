@@ -143,7 +143,7 @@ Red counts include customers in their last months before leaving. New reds exclu
 
 Does the composite earn its complexity? The fairer baseline, usage share plus trend, ties or beats the composite at one and two months (15 against 15 of 15, and 14 against 12 of 14). At three months the composite's edge is 3 customers (9 against 6 of 13), on a very small sample. The AUC difference between the composite and usage plus trend is +0.016, with a 95% interval of -0.001 to +0.036, which includes zero. On this data the composite's value is earlier warning at three months, coming from late invoices and executive silence, which move before usage does. That rests on a few customers. A team short on time could start with usage plus trend and add the other components later.
 
-Caveats. This is 15 events and 16 renewals, so one customer moves a rate by 6 to 7 points. 14 of the 15 churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see CHANGELOG.md), so neither is a clean out-of-sample choice.
+Caveats. This is 15 events and 16 renewals, so one customer moves a rate by 6 to 7 points. 14 of the 15 churns and downgrades fell on the contract anniversary, so the score is mostly judged at renewal moments. The band cut points were changed once after first results, and the onboarding rule was added after looking at the data (see notes/CHANGELOG.md), so neither is a clean out-of-sample choice.
 
 ### Band cut points: where they came from and how much they matter
 
@@ -164,7 +164,7 @@ What holds: one month before, 15 of 15 events are red under every setting, so th
 
 Rule: the customer is a large account, meaning in the top 25% of customers under contract by revenue (worked out from the data each month; EUR 40,128 or more in 2026-11), has at least 6 months of post-onboarding data, and its usage share over the last 3 months is at least 12% below its own earlier average. It does not change the band. It puts the customer on the at-risk list with a reason.
 
-This is a second opinion on large accounts, not a separate alarm. The definition of a large account was changed after the independent review (see CHANGELOG.md, post-validation change), from a typed EUR 50,000 floor to the top quarter by revenue, which follows the design's wording about high-revenue customers. The change was made with knowledge of the answer key.
+This is a second opinion on large accounts, not a separate alarm. The definition of a large account was changed after the independent review (see notes/CHANGELOG.md, post-validation change), from a typed EUR 50,000 floor to the top quarter by revenue, which follows the design's wording about high-revenue customers. The change was made with knowledge of the answer key.
 
 Flagged now (2026-11): 4 customers: Drummond Field Services (C0003, red), Cobalt Maintenance (C0007, red), Saltmarsh Freight (C0045, red), Marlow Stores (C0052, amber). Not already red: 1: Marlow Stores (C0052, amber). Those are the customers for whom this check adds something the band does not.
 

@@ -102,7 +102,7 @@ def test_left_out_breakdown_sums_to_all_requests(R):
 def test_validation_file_is_generated_from_the_run_and_matches_the_reports(R):
     from health_priority import loader, validation
     text = validation.validation_md(R)
-    assert (loader.PROJECT_DIR / "VALIDATION.md").read_text(encoding="utf-8") == text   # committed file is not stale
+    assert (loader.PROJECT_DIR / "notes/VALIDATION.md").read_text(encoding="utf-8") == text   # committed file is not stale
     bt = R["backtest"]["by_lead"]
     assert f"false alarm rate of {bt[1]['composite']['renewed']['red_rate']:.0%}" in text
     assert 'is "Decline"' not in text and "marked Decline" not in text   # no solution is labelled Decline
