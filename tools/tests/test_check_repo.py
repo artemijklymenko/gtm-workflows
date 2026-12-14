@@ -119,7 +119,7 @@ def test_short_words_with_sk_are_fine(repo):
 
 
 # structure
-@pytest.mark.parametrize("missing", ["README.md", "DESIGN.md", "CHANGELOG.md", "tests/test_x.py", "run.py"])
+@pytest.mark.parametrize("missing", ["README.md", "DESIGN.md", "notes/CHANGELOG.md", "tests/test_x.py", "run.py"])
 def test_a_build_with_a_missing_part_is_reported(repo, missing):
     folder = make_build(repo)
     (folder / missing).unlink()

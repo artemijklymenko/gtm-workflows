@@ -45,7 +45,8 @@ def make_build(root: Path, name="demo-build", group="workflows", extra_yaml="", 
         (folder / "tests" / "test_x.py").write_text("def test_x():\n    pass\n", encoding="utf-8")
         (folder / "README.md").write_text("# Demo\n", encoding="utf-8")
         (folder / "DESIGN.md").write_text("# Design\n", encoding="utf-8")
-        (folder / "CHANGELOG.md").write_text("# Log\n\n- 2026-12-11 first line with 12 things.\n", encoding="utf-8")
+        (folder / "notes").mkdir(exist_ok=True)
+        (folder / "notes" / "CHANGELOG.md").write_text("# Log\n\n- 2026-12-11 first line with 12 things.\n", encoding="utf-8")
     return folder
 
 
