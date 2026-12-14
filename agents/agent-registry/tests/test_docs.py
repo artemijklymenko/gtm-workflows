@@ -127,7 +127,7 @@ def test_the_worked_example_quotes_a_sentence_from_an_agent_readme():
 
 
 def test_the_changelog_dates_every_line():
-    lines = [ln for ln in (HERE / "CHANGELOG.md").read_text().splitlines() if ln.startswith("- ")]
+    lines = [ln for ln in (HERE / "notes/CHANGELOG.md").read_text().splitlines() if ln.startswith("- ")]
     assert lines and all(re.match(r"- 2026-12-\d\d: ", ln) for ln in lines)
 
 
