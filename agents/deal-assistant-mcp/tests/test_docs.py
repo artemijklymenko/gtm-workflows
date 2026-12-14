@@ -152,7 +152,7 @@ def test_agent_yaml_status_and_tier():
 
 
 def test_changelog_has_dated_lines_only():
-    lines = [l for l in (BUILD / "CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
+    lines = [l for l in (BUILD / "notes/CHANGELOG.md").read_text().splitlines() if l.startswith("- ")]
     assert len(lines) >= 8 and all(re.match(r"- 2026-12-11: ", l) for l in lines)
 
 
@@ -168,14 +168,14 @@ def test_no_dashes_used_as_punctuation_in_any_document_or_source():
 
 
 def test_no_filler_words():
-    for path in list(prose_files()) + [BUILD / "VALIDATION.md"]:
+    for path in list(prose_files()) + [BUILD / "notes/VALIDATION.md"]:
         text = path.read_text().casefold()
         for word in ("seamless", "robust", "leverage", "comprehensive", "ensures"):
             assert word not in text, (path.name, word)
 
 
 def test_no_first_person_in_documents_prompts_or_generated_reports():
-    for path in list(prose_files()) + list((BUILD / "reports").glob("*.md")) + [BUILD / "VALIDATION.md"]:
+    for path in list(prose_files()) + list((BUILD / "reports").glob("*.md")) + [BUILD / "notes/VALIDATION.md"]:
         for n, line in enumerate(path.read_text().splitlines(), 1):
             if line.startswith(("Question:", "| ")) and "?" in line:
                 continue                       # a quoted question typed by a user

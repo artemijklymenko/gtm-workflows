@@ -35,7 +35,7 @@ flowchart TD
 
 Inputs, all read only: `data/out/` (deals, accounts, customers, reps, segments, weekly snapshots, stage history, monthly health inputs) and `inputs/record_notes.csv`, a generated set of deal notes with planted hostile text. The caller identity is a rep id given when the server starts.
 
-Outputs: tool results (JSON text with a fenced free-text field per value), proposals in `out/<run>/queue/`, applied changes in `out/<run>/overlay.jsonl`, the audit log `out/<run>/audit.jsonl`, `out/demo_transcript.md`, `out/tool_catalogue.json`, `out/eval_results.json`, `reports/EVALS.md`, `reports/PERMISSIONS.md`, `VALIDATION.md`, two charts.
+Outputs: tool results (JSON text with a fenced free-text field per value), proposals in `out/<run>/queue/`, applied changes in `out/<run>/overlay.jsonl`, the audit log `out/<run>/audit.jsonl`, `out/demo_transcript.md`, `out/tool_catalogue.json`, `out/eval_results.json`, `reports/EVALS.md`, `reports/PERMISSIONS.md`, `notes/VALIDATION.md`, two charts.
 
 The tools: `find_deals`, `get_deal`, `get_account`, `pipeline_summary`, `deals_needing_attention`, `renewals_due`, `pipeline_changes`, `propose_deal_update`, `list_my_pending_approvals`, `approve`, `reject`. `pipeline_changes` is not in the brief. It is added because "what changed since last week" for a whole team has no other tool, and `get_deal` only answers it one deal at a time.
 

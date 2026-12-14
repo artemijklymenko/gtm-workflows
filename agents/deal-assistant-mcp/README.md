@@ -89,7 +89,7 @@ The model never sees record text when it makes the plan. The live model id is in
 | Assistant | `dealassist/assistant.py` | Plan, plan check, tool calls, compose, answer check, hand-off to a person, budget. |
 | Baseline | `dealassist/baseline.py` | Rules for both model steps. |
 | Evals | `evals/cases.yaml` | 60 cases with a second implementation in `evals/reference.py`. |
-| Reports | `reports/`, `VALIDATION.md` | Scorecard, permissions matrix, checks against the second implementation. |
+| Reports | `reports/`, `notes/VALIDATION.md` | Scorecard, permissions matrix, checks against the second implementation. |
 
 ## Run it
 

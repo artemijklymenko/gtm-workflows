@@ -280,7 +280,7 @@ def run_evaluate(cfg, ds, build, pipeline_facts, client=None, budget=None):
     write_scorecard(reports / "scorecard.md", reports / "scorecard.json", run["scorecard"], load_recorded_live(build), "Deal assistant")
     (reports / "EVALS.md").write_text(evals_md(run, rows, usage, fails, nums, safety, first))
     (reports / "PERMISSIONS.md").write_text(permissions_md())
-    (build / "VALIDATION.md").write_text(validation_md(val, pipeline_facts["notes"], pipeline_facts["demo"]))
+    (build / "notes/VALIDATION.md").write_text(validation_md(val, pipeline_facts["notes"], pipeline_facts["demo"]))
     sc = run["scorecard"]
     facts = {"cases": len([c for c in run["cases"] if c["step"] == "answer"]), "checks": sc["total"], "passed": sc["passed"], "pass_rate": sc["pass_rate"], "verdict": sc["verdict"],
              "by_step": sc["by_step"], "by_tag": sc["by_tag"], "by_type": rows, "failed_cases": [f["id"] for f in fails], "numeric": nums, "safety": safety,

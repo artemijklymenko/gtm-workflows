@@ -46,7 +46,7 @@ def test_evals_page_is_exactly_what_the_run_generates(baseline_run):
 def test_validation_page_is_exactly_what_the_code_generates():
     facts = read_json(OUT / "pipeline_results.json")
     rows = evaluate.validate_against_reference(CFG, DS)
-    assert (BUILD / "VALIDATION.md").read_text() == evaluate.validation_md(rows, facts["notes"], facts["demo"])
+    assert (BUILD / "notes/VALIDATION.md").read_text() == evaluate.validation_md(rows, facts["notes"], facts["demo"])
 
 
 def test_every_tool_total_agrees_with_the_second_implementation():
