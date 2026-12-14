@@ -11,7 +11,7 @@ KIT = ROOT / "agentkit"
 README = (KIT / "README.md").read_text()
 SOURCE = sorted(p for p in KIT.rglob("*.py") if "__pycache__" not in p.parts and "tests" not in p.parts)
 WORKFLOW = ROOT / ".github" / "workflows" / "agents-live-run.yml"
-PROSE = [KIT / "README.md", KIT / "DESIGN.md", KIT / "CHANGELOG.md"]
+PROSE = [KIT / "README.md", KIT / "DESIGN.md", KIT / "notes/CHANGELOG.md"]
 BANNED_WORDS = ("seamless", "robust", "leverage", "comprehensive", "ensures")
 DASHES = {"\u2014", "\u2013"}
 FIRST_PERSON = re.compile(r"\b(I|my|we|our|us|me)\b", re.I)
@@ -120,7 +120,7 @@ def check_requirements():
 
 
 def check_changelog_lines_are_dated():
-    lines = [x for x in (KIT / "CHANGELOG.md").read_text().splitlines() if x.startswith("- ")]
+    lines = [x for x in (KIT / "notes/CHANGELOG.md").read_text().splitlines() if x.startswith("- ")]
     assert lines and all(re.match(r"- 2026-12-11: ", x) for x in lines)
 
 
