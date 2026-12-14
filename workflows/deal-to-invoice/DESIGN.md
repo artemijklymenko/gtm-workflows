@@ -156,7 +156,7 @@ The runbook (`reports/RUNBOOK.md`, generated with the config values) says what t
   - `inputs/crm_edits.csv`: edits applied to quote lines after acceptance (the "CRM state"). The corrections undo them.
   - `inputs/crm_close_times.csv` and `inputs/manual_baseline.csv` (date the old process issued the invoice by hand).
   - `answer/injected_problems.csv`: every gap and edit, by deal. The pipeline code never reads it. A test proves that two ways: pipeline output does not change when the file is deleted or altered, and no file open during a run touches it. Only the validation code (`d2ilib/validation.py`, called by `run.py`) reads it.
-- Some injected gaps cannot be seen by the gate on purpose (a wrong VAT ID with a valid format, a wrong contact with a valid email). They are listed apart in `VALIDATION.md` and are not counted as misses.
+- Some injected gaps cannot be seen by the gate on purpose (a wrong VAT ID with a valid format, a wrong contact with a valid email). They are listed apart in `notes/VALIDATION.md` and are not counted as misses.
 - Baseline lag: drawn from a distribution in config (a log-normal body plus a share of long-tail deals). It is an assumption.
 - Finance-side errors for the reconciliation validation (14 single kinds, such as a deleted or voided invoice, a changed amount, VAT, currency or customer, a duplicate, an orphan, and two overlapping patterns) are injected after a run into the stub store by a separate injector, which writes its own answer file.
 
@@ -171,7 +171,7 @@ The runbook (`reports/RUNBOOK.md`, generated with the config values) says what t
 - If an invariant fails, that is a finding. The cause is fixed and the CHANGELOG records it.
 - Lag: closed-won to invoice issued in the simulated pipeline, by group. It does not support a comparison with the assumed baseline (see the amendment on the lag report).
 - Detection time for the injected outage: time to the first monitor alert and to the first reconciliation finding, from the start of the outage and from the first affected invoice, with the thresholds used.
-- `VALIDATION.md`: gate against injected gaps (caught, missed, false alarms) and reconciliation against injected finance errors. All counts come from code.
+- `notes/VALIDATION.md`: gate against injected gaps (caught, missed, false alarms) and reconciliation against injected finance errors. All counts come from code.
 
 ## 9. Tax, simplified
 
@@ -220,7 +220,7 @@ The README lists the same 13 decisions. Items 1 to 7 are shorter here. Where the
 
 ### 2026-12-01: reconciliation reads finance through the API (found in the first full run)
 
-- Reconciliation lists finance invoices through the same stand-in API. If the read fails (timeout, outage), it retries at every tick until a read works. During an outage it therefore reports only after finance is back. The monitor signals aim at same-day detection. In the one outage tested, the first alert came 9.0 hours after the outage began (see `FINDINGS.md`). A separate export path for reconciliation is not built.
+- Reconciliation lists finance invoices through the same stand-in API. If the read fails (timeout, outage), it retries at every tick until a read works. During an outage it therefore reports only after finance is back. The monitor signals aim at same-day detection. In the one outage tested, the first alert came 9.0 hours after the outage began (see `notes/FINDINGS.md`). A separate export path for reconciliation is not built.
 
 ### 2026-12-01: inputs and scenarios added while building
 

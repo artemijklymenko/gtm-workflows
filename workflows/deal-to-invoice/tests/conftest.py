@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pytest  # noqa: E402
 
 HERE = Path(__file__).resolve().parent.parent
-GENERATED = ["VALIDATION.md"] + [f"inputs/{n}" for n in ("billing_details.csv", "corrections.csv", "crm_edits.csv", "crm_close_times.csv", "manual_baseline.csv")] \
+GENERATED = ["notes/VALIDATION.md"] + [f"inputs/{n}" for n in ("billing_details.csv", "corrections.csv", "crm_edits.csv", "crm_close_times.csv", "manual_baseline.csv")] \
     + ["answer/injected_problems.csv", "answer/finance_errors.csv"]
 
 

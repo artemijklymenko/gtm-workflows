@@ -1,6 +1,6 @@
 # Deal to invoice: engineering notes
 
-All data is synthetic, the company is invented and the finance system is a stand-in file with a fault injector. Nothing here is a real-world result. This page holds the engineering detail behind the [README](README.md): how the sender is made safe, what broke while the build was tested, what was cut, and how the tests work. The numbers quoted here come from the reports in [`reports/`](reports/) and from [`FINDINGS.md`](FINDINGS.md).
+All data is synthetic, the company is invented and the finance system is a stand-in file with a fault injector. Nothing here is a real-world result. This page holds the engineering detail behind the [README](../README.md): how the sender is made safe, what broke while the build was tested, what was cut, and how the tests work. The numbers quoted here come from the reports in [`reports/`](../reports/) and from [`FINDINGS.md`](FINDINGS.md).
 
 ## How the sender works
 

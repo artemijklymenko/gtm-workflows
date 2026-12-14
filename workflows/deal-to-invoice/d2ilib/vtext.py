@@ -1,4 +1,4 @@
-"""Renders VALIDATION.md from validation results."""
+"""Renders notes/VALIDATION.md from validation results."""
 from .reports import table
 
 

@@ -1,5 +1,5 @@
 """One command: python workflows/deal-to-invoice/run.py
-Regenerates the inputs and answer files, runs the simulations, and rewrites reports/, charts and VALIDATION.md."""
+Regenerates the inputs and answer files, runs the simulations, and rewrites reports/, charts and notes/VALIDATION.md."""
 import sys
 import tempfile
 from copy import deepcopy
@@ -66,7 +66,7 @@ def main(out_dir=None, quiet=False):
         fq = ["deal_id,reason,owner_role,opened_at,resolved_at"] + [f"{r['deal_id']},{r['reason']},{r['owner_role']},{r['opened_at'].isoformat()},{r['resolved_at'].isoformat() if r['resolved_at'] else ''}"
                                                                 for r in sorted(primary.fix_rows, key=lambda r: (r["opened_at"], r["deal_id"], r["reason"]))]
         (out / "fix_queue.csv").write_text("\n".join(fq) + "\n", encoding="utf-8")
-        (HERE / "VALIDATION.md").write_text(vtext.validation_md(cfg, gate_v, recon_v), encoding="utf-8")
+        (HERE / "notes/VALIDATION.md").write_text(vtext.validation_md(cfg, gate_v, recon_v), encoding="utf-8")
     if not quiet:
         print("\n".join(f"{k}: {v}" for k, v in summary.items()))
     return summary

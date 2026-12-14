@@ -18,7 +18,7 @@ def test_validation_inputs_and_answer_files_are_regenerated_identically(built):
     _, _, before = built
     for n in GENERATED:
         assert (HERE / n).read_bytes() == before[n], n
-    assert b"not blind and not independent" in before["VALIDATION.md"]
+    assert b"not blind and not independent" in before["notes/VALIDATION.md"]
 
 
 def test_no_em_dashes_anywhere_in_the_folder():

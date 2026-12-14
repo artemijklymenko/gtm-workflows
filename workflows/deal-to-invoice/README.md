@@ -16,7 +16,7 @@ At Nethbrook (fictional, EUR) a deal closes in the CRM and, later, someone in Fi
 - Synthetic data on an invented company. Nothing here is a real-world result, and nothing claims time saved.
 - The faults and gaps were injected by the same build that detects them, so catching them shows the code agrees with its own test data, not that it would catch real problems.
 - The finance system is a small stand-in file with a fault injector, not a model of any real product. No CRM is connected. Tax is simplified to one placeholder VAT rate per country. This is not tax advice and not a compliant invoicing system.
-- What the checks cannot show is in [`VALIDATION.md`](VALIDATION.md) and [What this is and is not](../../README.md#what-this-is-and-is-not). Terms are in the [glossary](../../docs/GLOSSARY.md). Engineering detail is in [`ENGINEERING.md`](ENGINEERING.md).
+- What the checks cannot show is in [`notes/VALIDATION.md`](notes/VALIDATION.md) and [What this is and is not](../../README.md#what-this-is-and-is-not). Terms are in the [glossary](../../docs/GLOSSARY.md). Engineering detail is in [`notes/ENGINEERING.md`](notes/ENGINEERING.md).
 
 ## The workflow on one page
 
@@ -47,7 +47,7 @@ flowchart TD
 
 ![Age of the oldest waiting invoice in the simulated outage, with the monitor and reconciliation alert times](reports/charts/detection_outage.png)
 
-Full statistics, with every caveat: [`FINDINGS.md`](FINDINGS.md). Report files: [`reports/`](reports/).
+Full statistics, with every caveat: [`notes/FINDINGS.md`](notes/FINDINGS.md). Report files: [`reports/`](reports/).
 
 ## How the parts work
 
@@ -64,7 +64,7 @@ Every rule and threshold is in `config.yaml`. Inputs the shared data lacks are g
 
 ## What breaks, and how it was found
 
-A separate reviewer broke the build several times, and each break became a permanent test. The first chaos suite passed 42 of 42 runs even with the sender's lookup removed, because the stand-in honored keys, so it now also runs against a stand-in that ignores them. Killing the sender between the create call and its local write gave 2 invoices for one key, so the queue moved from memory to SQLite. The full account: [`ENGINEERING.md`](ENGINEERING.md#what-breaks-and-how-it-was-found).
+A separate reviewer broke the build several times, and each break became a permanent test. The first chaos suite passed 42 of 42 runs even with the sender's lookup removed, because the stand-in honored keys, so it now also runs against a stand-in that ignores them. Killing the sender between the create call and its local write gave 2 invoices for one key, so the queue moved from memory to SQLite. The full account: [`notes/ENGINEERING.md`](notes/ENGINEERING.md#what-breaks-and-how-it-was-found).
 
 ## What was cut
 
@@ -73,11 +73,11 @@ A separate reviewer broke the build several times, and each break became a perma
 - Creating each invoice at its period start. All invoices of a deal are created at close: 56 of the 89 in the default run are dated in the future.
 - A fix path for a deal with no accepted quote. The 91 such deals stay in the fix queue for good.
 
-The one step to cut first, if scope has to shrink: calendar proration of the first period (billing a part month or quarter at the start), the source of one-day invoices (`DESIGN.md` section 11). Switching it off is a tested path, but the default config leaves it on (open decision 2). Full list: [`ENGINEERING.md`](ENGINEERING.md#what-was-cut).
+The one step to cut first, if scope has to shrink: calendar proration of the first period (billing a part month or quarter at the start), the source of one-day invoices (`DESIGN.md` section 11). Switching it off is a tested path, but the default config leaves it on (open decision 2). Full list: [`notes/ENGINEERING.md`](notes/ENGINEERING.md#what-was-cut).
 
 ## What a real hand-off has that this does not
 
-Amendments, real tax, finance-owned numbering and expiring keys (open decision 11). See [`ENGINEERING.md`](ENGINEERING.md#what-a-real-hand-off-has-that-this-does-not).
+Amendments, real tax, finance-owned numbering and expiring keys (open decision 11). See [`notes/ENGINEERING.md`](notes/ENGINEERING.md#what-a-real-hand-off-has-that-this-does-not).
 
 ## Decisions a team would need to make
 
@@ -95,13 +95,13 @@ Amendments, real tax, finance-owned numbering and expiring keys (open decision 1
 12. What a re-quote or an edit after ready should do. Here it waits for a person.
 13. Whether a stub period below some length is merged into the next period.
 
-Full wording: [`ENGINEERING.md`](ENGINEERING.md#decisions-in-full).
+Full wording: [`notes/ENGINEERING.md`](notes/ENGINEERING.md#decisions-in-full).
 
 ## Run it
 
 ```
 pip install -r workflows/deal-to-invoice/requirements.txt
-python workflows/deal-to-invoice/run.py            # inputs, answer files, reports, charts, VALIDATION.md
+python workflows/deal-to-invoice/run.py            # inputs, answer files, reports, charts, notes/VALIDATION.md
 python -m pytest workflows/deal-to-invoice -q
 ```
 
