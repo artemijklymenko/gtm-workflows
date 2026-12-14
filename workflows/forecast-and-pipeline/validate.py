@@ -1,4 +1,4 @@
-"""Compare the build's findings with the planted behaviours. Writes VALIDATION.md.
+"""Compare the build's findings with the planted behaviours. Writes notes/VALIDATION.md.
 
 Run: python workflows/forecast-and-pipeline/validate.py
 The planted values below are copied by hand from data/PLANTED_PATTERNS.md (the answer key). The key was in the
@@ -291,10 +291,10 @@ def build():
 
 
 def main():
-    """Write VALIDATION.md next to this script."""
+    """Write notes/VALIDATION.md in this build folder."""
     text = build()
-    (HERE / "VALIDATION.md").write_text(text, encoding="utf-8")
-    print(f"wrote {HERE / 'VALIDATION.md'}")
+    (HERE / "notes/VALIDATION.md").write_text(text, encoding="utf-8")
+    print(f"wrote {HERE / 'notes/VALIDATION.md'}")
 
 
 if __name__ == "__main__":

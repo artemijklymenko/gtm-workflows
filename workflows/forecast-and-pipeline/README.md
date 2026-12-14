@@ -18,7 +18,7 @@ The call stays the reps' own Commit, with a second figure next to it to challeng
 - Synthetic data for an invented company (Nethbrook, EUR), with behaviours planted in it. Nothing here is a claim about a real company or a real result.
 - Not connected to a CRM. The write-back step in the diagram makes the next snapshot useful. It is described in `DESIGN.md` and is not built, because there is no CRM here.
 - Three finished quarters are too few for a probability range: a real range needs about eight.
-- The first analysis was written without consulting the answer file (the file that describes the planted behaviours), but that cannot be proven from the git history, because the file was in the repository throughout. Some thresholds were set after reading it and are footnoted where they matter. See [VALIDATION.md](VALIDATION.md) and the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not).
+- The first analysis was written without consulting the answer file (the file that describes the planted behaviours), but that cannot be proven from the git history, because the file was in the repository throughout. Some thresholds were set after reading it and are footnoted where they matter. See [VALIDATION.md](notes/VALIDATION.md) and the top-level README section [What this is and is not](../../README.md#what-this-is-and-is-not).
 - Terms are explained in the [glossary](../../docs/GLOSSARY.md).
 
 ## The workflow on one page
@@ -43,7 +43,7 @@ flowchart LR
 - An early-warning result that looked strong fell apart when it was measured by lead time and by kind of miss.
 - Rep track records are shown as counts, not multipliers, because most reps have too few Commit deals on record.
 
-The full statistics, with every count and its base: [FINDINGS.md](FINDINGS.md). The tables behind them: `reports/BACKTEST.md`.
+The full statistics, with every count and its base: [FINDINGS.md](notes/FINDINGS.md). The tables behind them: `reports/BACKTEST.md`.
 
 ## Definitions
 
@@ -128,7 +128,7 @@ Of 303 forecast deals (in Commit or Best Case with a date inside a quarter, any 
 
 ## Validation against the planted behaviours
 
-Full numbers in [VALIDATION.md](VALIDATION.md); compared after the first build.
+Full numbers in [VALIDATION.md](notes/VALIDATION.md); compared after the first build.
 
 - Found: slippage (28% of closed new-business deals pushed; those won 5.4%) and source effects.
 - Partly found: the sandbagging rep (R07's wins mostly never pass through Commit), the weak segment, the stalled rule.
@@ -150,7 +150,7 @@ Full numbers in [VALIDATION.md](VALIDATION.md); compared after the first build.
 ```
 pip install -r workflows/forecast-and-pipeline/requirements.txt
 python workflows/forecast-and-pipeline/run.py        # writes the reports and charts
-python workflows/forecast-and-pipeline/validate.py   # rewrites VALIDATION.md
+python workflows/forecast-and-pipeline/validate.py   # rewrites notes/VALIDATION.md
 python -m pytest workflows/forecast-and-pipeline
 ```
 

@@ -148,8 +148,8 @@ def test_chart_titles_must_fit_on_one_line():
 def test_readme_carries_the_generated_early_warning_sentence_and_the_limits_block(result):
     from forecastlib.reports import warning_sentence
     readme = (Path(run.__file__).parent / "README.md").read_text(encoding="utf-8")
-    findings = (Path(run.__file__).parent / "FINDINGS.md").read_text(encoding="utf-8")
-    assert warning_sentence(result[0]) in readme + findings     # the statistics moved from the README to FINDINGS.md
+    findings = (Path(run.__file__).parent / "notes/FINDINGS.md").read_text(encoding="utf-8")
+    assert warning_sentence(result[0]) in readme + findings     # the statistics moved from the README to notes/FINDINGS.md
     assert "Built with an AI coding assistant" not in readme     # stated once, in the top-level README
     first = "\n".join(readme.splitlines()[:30]).lower()
     assert "## limits" in first and "synthetic" in first and "not connected to a crm" in first and "three finished quarters" in first

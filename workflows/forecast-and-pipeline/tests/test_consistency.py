@@ -10,7 +10,7 @@ from forecastlib.pullin import bias_sentence, bias_split, bias_title, cancel_sen
 from forecastlib.reports import M3_LABEL
 
 HERE = Path(run.__file__).parent
-DOCS = ("README.md", "FINDINGS.md", "DESIGN.md", "VALIDATION.md", "CHANGELOG.md")
+DOCS = ("README.md", "notes/FINDINGS.md", "DESIGN.md", "notes/VALIDATION.md", "notes/CHANGELOG.md")
 
 
 @pytest.fixture(scope="module")
@@ -62,7 +62,7 @@ def test_displayed_parts_add_up_on_the_real_run(result):
 def test_the_generated_bias_sentences_are_in_the_readme_and_the_backtest(result):
     R, out = result
     comps = R["backtest"]["components"]
-    readme = (HERE / "README.md").read_text(encoding="utf-8") + (HERE / "FINDINGS.md").read_text(encoding="utf-8")   # the statistics moved to FINDINGS.md
+    readme = (HERE / "README.md").read_text(encoding="utf-8") + (HERE / "notes/FINDINGS.md").read_text(encoding="utf-8")   # the statistics moved to notes/FINDINGS.md
     backtest = (out / "BACKTEST.md").read_text(encoding="utf-8")
     m3 = bias_sentence(mean_parts(comps, "team_all"), M3_LABEL)
     m2 = bias_sentence(mean_parts(comps, "team_cb"), "method 2 (does not count Pipeline deals)")
@@ -137,7 +137,7 @@ def test_no_dangling_report_names_and_no_named_person():
     """Every .md file named in backticks must exist; no decision wording names a person."""
     names = {p.name for p in HERE.rglob("*.md")} | {"deals.csv"}
     names |= {p.name for p in (REPO_ROOT / "data").rglob("*.md")}
-    for doc in [HERE / n for n in DOCS if n != "CHANGELOG.md"] + sorted((HERE / "reports").glob("*.md")) + sorted((HERE / "forecastlib").glob("*.py")) + [HERE / "validate.py"]:
+    for doc in [HERE / n for n in DOCS if n != "notes/CHANGELOG.md"] + sorted((HERE / "reports").glob("*.md")) + sorted((HERE / "forecastlib").glob("*.py")) + [HERE / "validate.py"]:
         text = doc.read_text(encoding="utf-8")
         for ref in re.findall(r"`([\w./-]+\.md)`", text):
             assert Path(ref).name in names, f"{doc.name} refers to {ref}"
