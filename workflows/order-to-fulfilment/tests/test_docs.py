@@ -9,7 +9,7 @@ from conftest import GENERATED
 BUILD = Path(__file__).resolve().parent.parent
 README = (BUILD / "README.md").read_text(encoding="utf-8")
 SECTIONS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
-TEXT_FILES = [BUILD / n for n in ("README.md", "DESIGN.md", "CHANGELOG.md", "VALIDATION.md", "reports/FLOW.md", "reports/RUNBOOK.md", "config.yaml")]
+TEXT_FILES = [BUILD / n for n in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "notes/VALIDATION.md", "reports/FLOW.md", "reports/RUNBOOK.md", "config.yaml")]
 BANNED = ["seamless", "robust", "leverage", "comprehensive", "ensures", "ensure "]
 
 
@@ -82,7 +82,7 @@ def test_style_rules_on_every_written_page(built):
 
 
 def test_every_number_in_the_results_section_is_in_a_file_the_run_wrote():
-    pool = " ".join((BUILD / n).read_text(encoding="utf-8") for n in ("reports/FLOW.md", "VALIDATION.md", "reports/summary.json", "reports/RUNBOOK.md"))
+    pool = " ".join((BUILD / n).read_text(encoding="utf-8") for n in ("reports/FLOW.md", "notes/VALIDATION.md", "reports/summary.json", "reports/RUNBOOK.md"))
     for tok in re.findall(r"\d[\d.]*%?", section(SECTIONS[3]).replace("14:00", "")):
         tok = tok.rstrip(".")
         assert tok in pool, tok
@@ -126,11 +126,11 @@ def test_build_yaml_follows_the_schema_and_the_headline_is_in_a_run_file():
 
 
 def test_folder_has_the_required_files():
-    for n in ("README.md", "DESIGN.md", "CHANGELOG.md", "build.yaml", "config.yaml", "requirements.txt", "run.py"):
+    for n in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "build.yaml", "config.yaml", "requirements.txt", "run.py"):
         assert (BUILD / n).exists(), n
     for n in GENERATED:
         assert (BUILD / n).exists(), n
-    assert re.search(r"2026-12-11", (BUILD / "CHANGELOG.md").read_text())
+    assert re.search(r"2026-12-11", (BUILD / "notes/CHANGELOG.md").read_text())
 
 
 def test_requirements_are_the_allowed_three():

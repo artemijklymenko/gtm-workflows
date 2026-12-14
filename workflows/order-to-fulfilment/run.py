@@ -45,7 +45,8 @@ def main(root=None, quiet=False):
         summary["headline"] = f"{summary['share_no_person']}% of {summary['orders']} orders needed no person, {summary['needed_a_person']} went to the exceptions queue, and the vendor held one job per key ({summary['max_jobs_per_key']}) even with keys ignored ({summary['max_jobs_per_key_ignoring_mode']})."
         (rep / "FLOW.md").write_text(flow, encoding="utf-8", newline="\n")
         (rep / "RUNBOOK.md").write_text(runbook.markdown(), encoding="utf-8", newline="\n")
-        (root / "VALIDATION.md").write_text(validation.markdown(res), encoding="utf-8", newline="\n")
+        (root / "notes").mkdir(parents=True, exist_ok=True)
+        (root / "notes/VALIDATION.md").write_text(validation.markdown(res), encoding="utf-8", newline="\n")
         (rep / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         paths = {k: summary[k] for k in ("straight_through", "auto_fixed", "needed_a_person", "cancelled_by_buyer", "not_paid")}
         charts.path_chart(paths, f"{summary['share_no_person']:.0f}% of orders needed no person at all", rep / "charts" / "orders_by_path.png")

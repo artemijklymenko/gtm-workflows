@@ -7,7 +7,7 @@ sys.path.insert(0, str(HERE / "tests"))
 
 import pytest  # noqa: E402
 
-GENERATED = ["VALIDATION.md", "inputs/order_events.jsonl", "inputs/catalogue.csv", "inputs/stock_levels.csv", "inputs/resolutions.jsonl", "inputs/vendor_faults.json", "answer/planted.csv",
+GENERATED = ["notes/VALIDATION.md", "inputs/order_events.jsonl", "inputs/catalogue.csv", "inputs/stock_levels.csv", "inputs/resolutions.jsonl", "inputs/vendor_faults.json", "answer/planted.csv",
              "out/exceptions.csv", "out/autofix_log.csv", "out/transitions.csv", "out/notifications.csv", "out/holding_list.csv", "out/quarantine.csv", "out/reconciliation.csv", "out/alerts.csv",
              "out/orders_final.csv", "out/batches.csv", "reports/FLOW.md", "reports/RUNBOOK.md", "reports/summary.json"]
 

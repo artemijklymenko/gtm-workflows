@@ -90,7 +90,7 @@ def test_notifications_are_unique_per_order_and_kind(built):
 
 def test_every_planted_vendor_fault_shows_up(built):
     root, s = built
-    v = (root / "VALIDATION.md").read_text()
+    v = (root / "notes/VALIDATION.md").read_text()
     assert "| vendor unreachable windows | 2 | monitor alert started inside or just after the window | 2 |" in v
     assert s["lines_found_by_lookup"] > 0 and s["holding_list_lines"] > 0 and s["recon_findings"] > 0
 
@@ -107,7 +107,7 @@ def test_summary_numbers_agree_with_the_files(built):
 
 def test_validation_lists_misses_and_false_alarms_honestly(built):
     root, s = built
-    v = (root / "VALIDATION.md").read_text()
+    v = (root / "notes/VALIDATION.md").read_text()
     assert f"{s['planted_problems']} planted problems, {s['caught']} caught, {s['missed']} missed, {s['false_alarms']} false alarms" in v
     assert "postcode_wrong_format" in v and "False alarm PAYMENT_NOT_CAPTURED" in v
 
@@ -122,7 +122,7 @@ def test_no_wall_clock_in_the_pipeline_source():
 
 def test_the_run_writes_nothing_outside_its_root(built, tmp_path):
     root, _ = built
-    assert sorted(p.name for p in root.iterdir()) == ["VALIDATION.md", "answer", "inputs", "out", "reports"]
+    assert sorted(p.name for p in root.iterdir()) == ["answer", "inputs", "notes", "out", "reports"]
 
 
 def test_time_to_submission_is_split_into_cutoff_wait_and_the_rest(built):
