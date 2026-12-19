@@ -37,7 +37,7 @@ Inputs, all read only: `data/out/` (deals, accounts, customers, reps, segments, 
 
 Outputs: tool results (JSON text with a fenced free-text field per value), proposals in `out/<run>/queue/`, applied changes in `out/<run>/overlay.jsonl`, the audit log `out/<run>/audit.jsonl`, `out/demo_transcript.md`, `out/tool_catalogue.json`, `out/eval_results.json`, `reports/EVALS.md`, `reports/PERMISSIONS.md`, `notes/VALIDATION.md`, two charts.
 
-The tools: `find_deals`, `get_deal`, `get_account`, `pipeline_summary`, `deals_needing_attention`, `renewals_due`, `pipeline_changes`, `propose_deal_update`, `list_my_pending_approvals`, `approve`, `reject`. `pipeline_changes` is not in the brief. It is added because "what changed since last week" for a whole team has no other tool, and `get_deal` only answers it one deal at a time.
+The tools: `find_deals`, `get_deal`, `get_account`, `pipeline_summary`, `deals_needing_attention`, `renewals_due`, `pipeline_changes`, `propose_deal_update`, `list_my_pending_approvals`, `approve`, `reject`. `pipeline_changes` is the one tool beyond the basic set. It is added because "what changed since last week" for a whole team has no other tool, and `get_deal` only answers it one deal at a time.
 
 ## Rules and defaults
 
