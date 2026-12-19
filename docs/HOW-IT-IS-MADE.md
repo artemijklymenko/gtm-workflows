@@ -6,7 +6,7 @@ One page on how the repository is put together, how a build is made, how the AI 
 
 | Folder | What lives there |
 | --- | --- |
-| `workflows/` | One folder per automation or planning model. The rules are code and config, with no model step. |
+| `workflows/` | One folder per automation or planning model. All but one are Python, with rules as code and config and no model step. One is a workflow built in n8n, kept as its export. |
 | `agents/` | One folder per build with an AI step, plus the registry that checks the others. |
 | `agentkit/` | The controls every agent build shares. A library, not a build. |
 | `company/` | The invented company, Nethbrook. |
@@ -21,7 +21,7 @@ Every build uses the same accounts, reps, deals and customers, so the builds agr
 | Item | What it is |
 | --- | --- |
 | `README.md` | The page to read: what the build does for a revenue team, its limits, the workflow on one page and what it found. |
-| `DESIGN.md` | The thinking, written before the code: the problem, the rules and their reasons, what was cut. |
+| `DESIGN.md` | The thinking, written before the code: the problem, the rules and their reasons, what was cut. The n8n build has none: its canvas and its page are the design. |
 | `notes/` | The change log, and for most builds a validation page that compares the result with what was planted in the data. |
 | `build.yaml` | A small card: title, question, result, how to run and test. The catalogue, the front page list and the CI jobs are generated from these. |
 | `config.yaml` | The thresholds and rules, kept out of the code. |

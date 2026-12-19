@@ -24,3 +24,14 @@ names-social README.md                                          # the owner's pr
 names-integration tools/check_repo_allow.txt                    # this file names the paths above
 first-person agents/deal-assistant-mcp/out/demo_transcript.md  # quotes the questions as a rep, a manager and finance would type them
 first-person agents/deal-assistant-mcp/reports/EVALS.md        # quotes the eval questions as typed
+structure workflows/target-account-signal-play/DESIGN.md         # made in a workflow tool: the canvas and the page are the design
+structure workflows/target-account-signal-play/notes/CHANGELOG.md  # one export, added once
+names-blocked workflows/target-account-signal-play/*           # this build is a workflow made in a named automation tool, and its nodes name the systems they call
+names-integration workflows/target-account-signal-play/*       # its CRM nodes
+names-model workflows/target-account-signal-play/*             # its model node
+names-blocked README.md                                         # the title of that build names the tool
+names-blocked docs/CATALOGUE.md                                 # the same title and its systems line
+names-blocked docs/catalogue.json                               # the same, as data
+names-blocked docs/MAP.md                                       # the same title on the map
+names-blocked docs/HOW-IT-IS-MADE.md                            # says which build is made in that tool
+names-social workflows/target-account-signal-play/workflow.json  # a signal type in a code comment is named after the network it comes from

@@ -15,6 +15,7 @@ flowchart LR
         f1["Inbound lead qualification"]
         f2["Outbound org maps"]
         f3["Buying signal routing"]
+        f6["Target-account signal play (n8n)"]
         f4["Webinar follow-up"]
         f5["AI account scoring"]
     end

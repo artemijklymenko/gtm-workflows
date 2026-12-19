@@ -243,6 +243,32 @@
       "has_ai_step": true
     },
     {
+      "name": "target-account-signal-play",
+      "title": "Target-account signal play (n8n)",
+      "group": "workflows",
+      "theme": "Leads and pipeline",
+      "path": "workflows/target-account-signal-play",
+      "question": "A target account shows a buying signal. Should a rep hear about it, who do they contact first, and what do they say?",
+      "summary": "An n8n workflow that takes account signals, drops the ones a rep should not see, researches the account, drafts a first message and writes to the CRM only after approval.",
+      "headline_result": "Built in n8n and run there 2 times on 16 December 2026: both runs succeeded on 1 invented signal, with every outside call replaced by pinned sample data. No live call to a CRM, data provider, chat tool or model has been made.",
+      "teams": [
+        "Sales",
+        "Marketing",
+        "Revenue Operations"
+      ],
+      "systems": [
+        "n8n",
+        "CRM",
+        "Contact data provider",
+        "Web search API",
+        "Chat tool",
+        "AI model"
+      ],
+      "run": "python workflows/target-account-signal-play/check_export.py",
+      "test": "python -m pytest workflows/target-account-signal-play -q",
+      "has_ai_step": false
+    },
+    {
       "name": "webinar-follow-up",
       "title": "Webinar follow-up",
       "group": "workflows",
