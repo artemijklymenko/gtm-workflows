@@ -1,4 +1,6 @@
-# A 13-week cash forecast that shows its own track record
+# Weekly cash forecast
+
+*A 13-week cash forecast that shows its own track record*
 
 ## What this does for a revenue team
 

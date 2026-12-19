@@ -1,4 +1,6 @@
-# One set of funnel numbers, with one definition each
+# Funnel reporting pack
+
+*One set of funnel numbers, with one definition each*
 
 ## What this does for a revenue team
 

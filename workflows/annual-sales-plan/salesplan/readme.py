@@ -238,7 +238,9 @@ def readme_md(res, files):
     hires = [r["hires"] for r in f["floors"]]
     L = []
     a = L.append
-    a(title)
+    a("# Annual sales plan")
+    a("")
+    a("*" + title[2:] + "*")
     a("")
     a("## What this does for a revenue team")
     a("")

@@ -1,4 +1,6 @@
-# Buying committee maps and first-touch plans for 60 accounts that are not yet customers
+# Outbound org maps
+
+*Buying committee maps and first-touch plans for 60 accounts that are not yet customers*
 
 ## What this does for a revenue team
 

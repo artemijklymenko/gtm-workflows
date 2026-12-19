@@ -1,4 +1,6 @@
-# Paid shop orders reach the print vendor and ship, and people only see the broken ones
+# Order to fulfilment
+
+*Paid shop orders reach the print vendor and ship, and people only see the broken ones*
 
 ## What this does for a revenue team
 

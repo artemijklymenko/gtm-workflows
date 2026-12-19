@@ -1,4 +1,6 @@
-# Forecast accuracy and pipeline governance
+# Forecast and pipeline
+
+*Forecast accuracy and pipeline governance*
 
 ## What this does for a revenue team
 

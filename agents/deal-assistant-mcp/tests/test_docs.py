@@ -41,7 +41,7 @@ def prose_files():
 
 def test_page_has_at_most_900_words_and_the_nine_headings_in_order():
     assert len(README.split()) <= 900
-    assert README.splitlines()[0].startswith("# ") and ":" in README.splitlines()[0]
+    assert README.splitlines()[0] == "# Deal assistant tool layer"
     assert re.findall(r"^## (.+)$", README, flags=re.M) == PAGE_HEADINGS
     assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
 

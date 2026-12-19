@@ -1,4 +1,6 @@
-# Meeting notes become deal updates the rep approves, and quiet deals get flagged
+# Meeting notes to CRM updates
+
+*Meeting notes become deal updates the rep approves, and quiet deals get flagged*
 
 ## What this does for a revenue team
 

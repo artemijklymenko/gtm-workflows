@@ -1,4 +1,6 @@
-# Deal assistant: pipeline answers from the CRM, with every write waiting for an approver
+# Deal assistant tool layer
+
+*Deal assistant: pipeline answers from the CRM, with every write waiting for an approver*
 
 ## What this does for a revenue team
 

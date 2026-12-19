@@ -1,4 +1,6 @@
-# One set of controls so an AI agent never writes to the CRM unchecked
+# Agent controls kit
+
+*One set of controls so an AI agent never writes to the CRM unchecked*
 
 ## What this does for a revenue team
 

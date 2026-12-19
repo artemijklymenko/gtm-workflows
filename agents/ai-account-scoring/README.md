@@ -1,4 +1,6 @@
-# AI account research and fit scoring, with a human approval step
+# AI account scoring
+
+*AI account research and fit scoring, with a human approval step*
 
 ## What this does for a revenue team
 

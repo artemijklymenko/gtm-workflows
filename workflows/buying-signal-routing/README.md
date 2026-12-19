@@ -1,4 +1,6 @@
-# Buying-signal routing
+# Buying signal routing
+
+*Buying-signal routing*
 
 ## What this does for a revenue team
 

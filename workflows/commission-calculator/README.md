@@ -1,4 +1,6 @@
-# A commission statement each rep can check, and a closed month that stays closed
+# Commission calculator
+
+*A commission statement each rep can check, and a closed month that stays closed*
 
 ## What this does for a revenue team
 

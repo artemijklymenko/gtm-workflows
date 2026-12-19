@@ -1,4 +1,6 @@
-# Segment performance and coverage model
+# Segment coverage
+
+*Segment performance and coverage model*
 
 ## What this does for a revenue team
 

@@ -1,4 +1,6 @@
-# Contract redline review: which customer changes need Legal, and which do not
+# Contract redline review
+
+*Contract redline review: which customer changes need Legal, and which do not*
 
 ## What this does for a revenue team
 

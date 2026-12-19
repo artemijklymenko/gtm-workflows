@@ -1,4 +1,6 @@
-# One page that says what every AI agent does, what it may touch and whether it has earned that
+# AI agent registry and gate
+
+*One page that says what every AI agent does, what it may touch and whether it has earned that*
 
 ## What this does for a revenue team
 

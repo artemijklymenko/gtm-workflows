@@ -1,4 +1,6 @@
-# Webinar registrants matched, classified and sent to the right person the same day
+# Webinar follow-up
+
+*Webinar registrants matched, classified and sent to the right person the same day*
 
 ## What this does for a revenue team
 

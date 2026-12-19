@@ -1,4 +1,6 @@
-# From closed-won to issued invoice, built to survive the integration breaking
+# Deal to invoice
+
+*From closed-won to issued invoice, built to survive the integration breaking*
 
 ## What this does for a revenue team
 

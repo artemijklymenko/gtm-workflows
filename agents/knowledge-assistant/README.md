@@ -1,4 +1,6 @@
-# Product answers that show their source, and a weekly note on what shipped
+# Knowledge assistant
+
+*Product answers that show their source, and a weekly note on what shipped*
 
 ## What this does for a revenue team
 

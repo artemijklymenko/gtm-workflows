@@ -1,4 +1,6 @@
-# A daily CRM data check that fixes what is safe and routes the rest to its owner
+# CRM data quality monitor
+
+*A daily CRM data check that fixes what is safe and routes the rest to its owner*
 
 ## What this does for a revenue team
 

@@ -1,4 +1,6 @@
-# Partner compliance audit: applications checked against the rules, and each month only the changed passages read
+# Partner compliance audit
+
+*Partner compliance audit: applications checked against the rules, and each month only the changed passages read*
 
 ## What this does for a revenue team
 

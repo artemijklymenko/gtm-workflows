@@ -1,4 +1,6 @@
-# Every inbound lead read, routed and answered before a person opens it
+# Inbound lead qualification
+
+*Every inbound lead read, routed and answered before a person opens it*
 
 ## What this does for a revenue team
 

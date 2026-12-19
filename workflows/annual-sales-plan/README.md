@@ -1,4 +1,6 @@
-# One FY2027 plan where the target, the hires, the quotas and the territories agree
+# Annual sales plan
+
+*One FY2027 plan where the target, the hires, the quotas and the territories agree*
 
 ## What this does for a revenue team
 

@@ -1,4 +1,6 @@
-# A revenue tool audit that dates every saving at the renewal that carries it
+# GTM stack audit
+
+*A revenue tool audit that dates every saving at the renewal that carries it*
 
 ## What this does for a revenue team
 

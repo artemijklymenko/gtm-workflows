@@ -1,4 +1,6 @@
-# Customer health score and solution request prioritiser
+# Customer health and solution priority
+
+*Customer health score and solution request prioritiser*
 
 ## What this does for a revenue team
 
