@@ -28,7 +28,8 @@ def worked_example(res, files):
             "qs_header": qs[0], "q_line": q_line, "from_line": from_line, "hp_header": hp[0], "hp_line": hp_line}
 
 
-def readme_md(res, files):
+def _full_md(res, files):
+    """The long page as the run used to write it. It now becomes notes/DETAIL.md."""
     cfg, base, _tgt, _t, _q = res["cfg"], res["base"], res["target"], res["territory"], res["quotas"]
     f = facts(res)
     ex = worked_example(res, files)
@@ -198,5 +199,103 @@ def readme_md(res, files):
     a("- The hire count rested on a knife edge. The support floor of 35%% sat one point above the floor at which a third hire appears, and it was missing from the sensitivity table. Found by re-running with other floors. The memo and assumptions page now show hires and shortfall for six floors, and the decision list says the count moves from %d to %d." % (min(r["hires"] for r in f["floors"]), max(r["hires"] for r in f["floors"])))
     a("- The sensitivity table understated some effects. Switching the thin-segment blend off raised capacity by about EUR 727,000 but showed a shortfall change of EUR 97,000, because surplus in one segment is not counted against the gap in another. A column with the plain capacity change was added.")
     a("- The memo did not say that today's accounts hold only 71% of the target in potential, that the current AEs' quotas sit well above their modelled capacity, or that the 25% cap on a book leaving was never reached. All three are now stated, and the wording of the step to cut no longer ranks two changes of different kinds in one unit.")
+    a("")
+    return "\n".join(L)
+
+
+INTRO = "Detail that used to be on the build's page. Nothing here is new."
+
+
+def _fix_links(text):
+    """Links written for README.md, rewritten for notes/DETAIL.md."""
+    text = text.replace("](../../", "](../../../")
+    text = text.replace("](reports/", "](../reports/")
+    text = text.replace("](notes/", "](")
+    return text
+
+
+def detail_md(res, files):
+    full = _full_md(res, files)
+    parts = full.split("\n## ")
+    keep = [p for p in parts[1:] if not p.startswith("The workflow on one page")]
+    body = "\n## ".join(keep)
+    return INTRO + "\n\n## " + _fix_links(body)
+
+
+def readme_md(res, files):
+    cfg, base = res["cfg"], res["base"]
+    f = facts(res)
+    full = _full_md(res, files).split("\n")
+    title = full[0]
+    i = full.index("## The workflow on one page")
+    j = full.index("## See it run")
+    diagram = full[i + 1:j]
+    y = cfg["plan_year"]
+    ae = [r for r in f["sheet"] if r["role"] == "Account Executive"]
+    clamped = sum(1 for r in ae if "clamped" in r["note"])
+    s_slip, s_wr = res["scenarios"][1], res["scenarios"][2]
+    top = res["sensitivity"][0]
+    hires = [r["hires"] for r in f["floors"]]
+    L = []
+    a = L.append
+    a(title)
+    a("")
+    a("## What this does for a revenue team")
+    a("")
+    a("Each autumn a head of sales and a head of revenue operations must set the bookings target, how many reps it takes and when they start, each rep's quota and each rep's accounts. Done in separate spreadsheets, the answers drift apart. This build answers all four from one set of assumptions in `config.yaml` and checks the plan for consistency. Sales gets a hiring plan, a territory move list and a quota sheet. Finance gets capacity by month.")
+    a("")
+    a("## In short")
+    a("")
+    a("- Rule: the target is last twelve months of bookings grown by %s and split by segment. Capacity is built by month with ramp and attrition. Hires start at the latest month that still closes the gap. Territories are rebalanced with the fewest moves. Quotas add up to target plus %s." % (pct(f["growth"]), pct(cfg["quota"]["over_assignment"])))
+    a("- Boundary: the build produces a plan and writes no CRM field. It has no cost data, so it states hire count and timing, not return. Potential counts only the %d accounts that exist today." % len(res["data"]["accounts"]))
+    a("- Decision for a team: the growth rate (%s), the territory support floor (%s), the over-assignment (%s) and the quota band (%s around last year)." % (pct(f["growth"]), pct(cfg["territory"]["support_floor"]), pct(cfg["quota"]["over_assignment"]), pct(cfg["quota"]["band"])))
+    a("- Result on the synthetic data: two planned hires still leave capacity %s short of the %s target, and the territory rebalance moves %d of %d accounts." % (eur(f["shortfall"]), eur(f["target"]), f["moves"], f["accounts"]))
+    a("")
+    a("## The workflow on one page")
+    a("")
+    L.extend(diagram[:-1] if diagram and diagram[-1] == "" else diagram)
+    a("")
+    a("## What it found")
+    a("")
+    a("The data is synthetic and the company is invented, so these are results on made-up numbers.")
+    a("")
+    a("- Last twelve months booked %s. A %s growth target for %d is %s." % (eur(f["baseline"]), pct(f["growth"]), y, eur(f["target"])))
+    a("- The current %d AEs have capacity for %s after attrition, %s short. Two planned hires bring it to %s, still %s short, %s of target." % (
+        len(res["data"]["aes"]), eur(f["cap_no_hires"]), eur(f["target"] - f["cap_no_hires"]), eur(f["cap_hires"]), eur(f["shortfall"]), pct(f["shortfall_pct"], 1)))
+    a("- The gap alone calls for %d hires. The territory support floor limits the plan to %d, and the plan says the rest of the gap sits in Field Services and Retail." % (f["gap_hires"], f["n_hires"]))
+    a("- Territories: the biggest book held %.1f times the potential of the smallest. After %d moves of %d accounts it is %.1f times." % (f["ratio_before"], f["moves"], f["accounts"], f["ratio_after"]))
+    a("- Quotas sum to %s, target plus %s. %d of %d current AEs sit at the edge of the band around last year's quota. The current AEs carry %s of quota against %s of modelled capacity." % (eur(f["quota_total"]), pct(cfg["quota"]["over_assignment"]), clamped, len(ae), eur(f["ae_quota_sum"]), eur(f["cap_no_hires"])))
+    a("- If hiring slips a quarter the shortfall is %s. If the win rate drops two points it is %s. %s moves it most." % (eur(s_slip["shortfall"]), eur(s_wr["shortfall"]), top["assumption"]))
+    a("")
+    a("![Capacity against target by month, with hires](reports/charts/capacity_vs_target.png)")
+    a("")
+    a("## Limits")
+    a("")
+    a("- The data is synthetic and the company is invented. Nothing here is a real-world result.")
+    a("- One year of history. The Logistics Enterprise segment is %s of the target and rests on %d won deals." % (pct(cfg["target"]["segment_share"]["LOG_ENT"]), base["segments"]["LOG_ENT"]["won_deals"]))
+    a("- Capacity uses segment averages and does not model a rep's own skill. Accounts move to balance potential, not to reward performance.")
+    a("- Potential adds up to %s, %s of the target. New accounts created next year are not scored." % (eur(f["potential_total"]), pct(f["potential_total"] / f["target"])))
+    a("- The hire count rests on the support floor: it moves from %d to %d across the floors tested." % (min(hires), max(hires)))
+    a("- Quotas and capacity are built separately and do not agree: the quota total is above modelled capacity, and the %s band decides most current AE quotas." % pct(cfg["quota"]["band"]))
+    a("")
+    a("## In a real stack")
+    a("")
+    a("The deal, account, customer and rep data would come from the CRM, and the plan itself would live in a planning spreadsheet that Finance also reads. Territory moves and quotas would be reviewed there before any CRM owner or quota field changes. Revenue operations would own it, with sales leadership and finance.")
+    a("")
+    a("## Run it")
+    a("")
+    a("```")
+    a("python workflows/annual-sales-plan/run.py")
+    a("python -m pytest workflows/annual-sales-plan -q")
+    a("```")
+    a("")
+    a("A run rebuilds every output.")
+    a("")
+    a("## More")
+    a("")
+    a("- [DESIGN.md](DESIGN.md): the thinking before the code.")
+    a("- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page.")
+    a("- [notes/VALIDATION.md](notes/VALIDATION.md) and [notes/CHANGELOG.md](notes/CHANGELOG.md).")
+    a("- [reports/PLAN_MEMO.md](reports/PLAN_MEMO.md), [reports/ASSUMPTIONS.md](reports/ASSUMPTIONS.md), [reports/CHECKS.md](reports/CHECKS.md).")
     a("")
     return "\n".join(L)

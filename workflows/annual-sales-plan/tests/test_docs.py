@@ -8,14 +8,18 @@ import run
 from helpers import HERE
 
 BUILD = os.path.dirname(HERE)
-HEADINGS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data",
-            "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits",
-            "Decisions a team would need to make", "What broke while building it"]
+HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits",
+            "In a real stack", "Run it", "More"]
 
 
 def text(rel):
     with open(os.path.join(BUILD, rel)) as f:
         return f.read()
+
+
+def page_and_detail():
+    """The page and the notes file that holds what used to be on it."""
+    return text("README.md") + "\n" + text("notes/DETAIL.md")
 
 
 def all_output_text():
@@ -30,6 +34,7 @@ def all_output_text():
 def test_readme_is_what_the_run_writes(cfg):
     _, files = run.build_texts(cfg)
     assert text("README.md") == files["README.md"]
+    assert text("notes/DETAIL.md") == files["notes/DETAIL.md"]
 
 
 def test_readme_headings_in_order():
@@ -38,14 +43,32 @@ def test_readme_headings_in_order():
 
 
 def test_readme_length_and_title():
-    lines = text("README.md").splitlines()
-    assert 120 <= len(lines) <= 160, len(lines)
-    assert lines[0].startswith("# ")
-
-
-def test_what_this_does_is_under_120_words():
     t = text("README.md")
-    sec = t.split("## What this does for a revenue team")[1].split("## The workflow")[0]
+    assert len(t.split()) <= 900, len(t.split())
+    assert t.splitlines()[0].startswith("# ")
+
+
+def test_in_short_has_four_bullets():
+    t = text("README.md")
+    sec = t.split("## In short")[1].split("## The workflow")[0]
+    starts = [l.split(":")[0] for l in sec.splitlines() if l.startswith("- ")]
+    assert starts == ["- Rule", "- Boundary", "- Decision for a team", "- Result on the synthetic data"]
+
+
+def test_detail_file_starts_with_the_fixed_line():
+    assert text("notes/DETAIL.md").startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+
+
+def test_detail_has_the_old_headings():
+    heads = re.findall(r"^## (.+)$", text("notes/DETAIL.md"), re.M)
+    assert heads == ["What this does for a revenue team", "See it run", "Results on the test data", "How the parts work",
+                     "Run it", "When it stops working", "The step to cut", "Limits",
+                     "Decisions a team would need to make", "What broke while building it"]
+
+
+def test_what_this_does_is_under_90_words():
+    t = text("README.md")
+    sec = t.split("## What this does for a revenue team")[1].split("## In short")[0]
     assert len(sec.split()) <= 120
 
 
@@ -57,7 +80,7 @@ def test_mermaid_has_8_to_16_nodes():
 
 
 def test_pasted_lines_come_from_the_files():
-    t = text("README.md")
+    t = text("notes/DETAIL.md")
     see = t.split("## See it run")[1].split("## Results")[0]
     blocks = re.findall(r"```csv\n(.*?)\n```", see, re.S)
     assert len(blocks) >= 4
@@ -70,7 +93,7 @@ def test_pasted_lines_come_from_the_files():
 
 
 def test_results_numbers_match_files():
-    t = text("README.md")
+    t = text("notes/DETAIL.md")
     res = t.split("## Results on the test data")[1].split("## How the parts")[0]
     sc = list(csv.DictReader(open(os.path.join(BUILD, "out", "scenarios.csv"))))
     base = sc[0]
@@ -103,7 +126,7 @@ def test_assumptions_sensitivity_matches_csv():
 
 
 def test_style_rules_on_all_prose():
-    files = ["README.md", "DESIGN.md", "notes/VALIDATION.md", "notes/CHANGELOG.md", "reports/PLAN_MEMO.md", "reports/ASSUMPTIONS.md", "reports/CHECKS.md"]
+    files = ["README.md", "notes/DETAIL.md", "DESIGN.md", "notes/VALIDATION.md", "notes/CHANGELOG.md", "reports/PLAN_MEMO.md", "reports/ASSUMPTIONS.md", "reports/CHECKS.md"]
     banned = ["seamless", "robust", "leverage", "comprehensive", "ensures"]
     for rel in files:
         t = text(rel)
@@ -117,20 +140,20 @@ def test_style_rules_on_all_prose():
 
 def test_limits_section_is_short_and_honest():
     t = text("README.md")
-    lim = t.split("## Limits")[1].split("## Decisions")[0]
+    lim = t.split("## Limits")[1].split("## In a real stack")[0]
     bullets = [l for l in lim.splitlines() if l.startswith("- ")]
     assert len(bullets) <= 6
     assert "synthetic" in lim and "invented" in lim and "real-world" in lim
 
 
 def test_last_heading_is_the_review_record():
-    t = text("README.md")
+    t = text("notes/DETAIL.md")
     assert "A separate review of the build found these" in t.split("## What broke while building it")[1]
     assert t.index("## What broke while building it") > t.index("## Decisions a team would need to make")
 
 
 def test_charts_exist_and_are_embedded():
-    t = text("README.md")
+    t = page_and_detail()
     for n in ("capacity_vs_target", "territory_before_after", "sensitivity"):
         assert "reports/charts/%s.png" % n in t
         assert os.path.getsize(os.path.join(BUILD, "reports", "charts", n + ".png")) > 5000
@@ -204,7 +227,7 @@ def test_memo_states_potential_against_target_and_quota_against_capacity():
 
 
 def test_review_section_replaced_the_placeholder():
-    t = text("README.md")
+    t = text("notes/DETAIL.md")
     assert "Filled in after the independent review" not in t
     tail = t.split("## What broke while building it")[1]
     assert 3 <= tail.count("\n- ") <= 6

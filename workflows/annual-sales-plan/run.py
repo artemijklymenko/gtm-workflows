@@ -15,6 +15,7 @@ def build_texts(cfg, data_dir=None):
     files["reports/PLAN_MEMO.md"] = report.memo_md(res)
     files["reports/ASSUMPTIONS.md"] = report.assumptions_md(res)
     files["README.md"] = readme.readme_md(res, files)
+    files["notes/DETAIL.md"] = readme.detail_md(res, files)
     return res, files
 
 

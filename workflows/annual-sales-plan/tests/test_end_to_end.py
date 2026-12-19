@@ -214,5 +214,6 @@ def test_readme_builds_when_no_account_moves(cfg, res):
     t["moves"] = []
     r["territory"] = t
     files = {k: "" for k in ("out/account_potential.csv", "out/territory_moves.csv", "out/hiring_plan.csv", "out/quota_sheet.csv")}
-    text = readme.readme_md(r, files)
+    assert readme.readme_md(r, files)
+    text = readme.detail_md(r, files)
     assert "No account moves in this run" in text
