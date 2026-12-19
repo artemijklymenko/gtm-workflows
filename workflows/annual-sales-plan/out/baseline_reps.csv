@@ -1,0 +1,9 @@
+rep_id,name,segments,fy2026_bookings_eur,quota_eur,attainment,closed_matured_deals,won_matured_deals,win_rate_shrunk,expected_rate_for_their_mix,thin
+R04,Jonas Weiler,LOG_MM;LOG_ENT,639176,700000,0.91,45,5,0.1171,0.1353,no
+R05,Lucia Ferrer,LOG_ENT;FS_MM;RET_MM,605775,650000,0.93,26,6,0.1896,0.1182,no
+R06,Mateusz Krol,FS_SMB;FS_MM,101297,200000,0.51,39,5,0.1378,0.1627,no
+R07,Sofie Dahl,RET_MM;HC_MM;FS_SMB,1083103,800000,1.35,53,12,0.2089,0.1468,no
+R08,Niamh Gallagher,LOG_MM;FS_MM,419457,500000,0.84,41,4,0.1092,0.1411,no
+R09,Pieter van Dalen,LOG_ENT;RET_MM,1415988,900000,1.57,27,2,0.0878,0.1126,no
+R10,Alina Rusu,FS_SMB;HC_MM;FS_MM,91679,250000,0.37,48,3,0.0811,0.1408,no
+R11,Hugo Lambert,RET_MM;LOG_MM;HC_MM,246802,400000,0.62,43,7,0.1556,0.1350,no

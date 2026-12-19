@@ -1,0 +1,34 @@
+case,key,planted,expected
+last day of quarter,X0001,last day of quarter,credited in 2026-03 and quarter 2026Q1
+first day of next quarter,X0002,first day of next quarter,"credited in 2026-04, attainment restarts in 2026Q2"
+zero amount,X0003,zero amount,quarantined: amount is zero
+blank amount,X0004,blank amount,quarantined: amount is blank
+no owner,X0005,no owner,quarantined: deal has no owner
+SDR deal with blank SDR id,X0006,SDR deal with blank SDR id,"AE credited 100 percent, warning, no SDR line"
+AE with no quota,X0007,AE with no quota,"AE-side lines held, manager line paid"
+closed the day before the plan change,X0008,closed the day before the plan change,plan v1
+created before and closed on the plan change date,X0009,created before and closed on the plan change date,plan v2
+new hire deal before the first full month,X0010,new hire deal before the first full month,"credited, July is not a ramp month"
+new hire deal above the cut quota,X0011,new hire deal above the cut quota,tiers on a two-month quarterly quota
+new hire expansion deal,X0012,new hire expansion deal,flat expansion rate
+"sourced_by_sdr_id is an AE, not an SDR",X0013,"sourced_by_sdr_id is an AE, not an SDR","AE credited 100 percent, warning, no SDR line"
+conflicting duplicate (row one),X0015,conflicting duplicate (row one),both rows quarantined
+conflicting duplicate,X0015,conflicting duplicate (row two),both rows quarantined
+amount is not a number,X0016,amount is not a number,quarantined: amount is not a number
+close date is not a real date,X0017,close date is not a real date,quarantined: close date is not a valid date
+closed before the owner started,X0022,closed before the owner started,quarantined: closed before the owner started
+closed after the as-of date,X0023,closed after the as-of date,quarantined: close date after as-of
+valid SDR deal with a Qualified date,X0024,valid SDR deal with a Qualified date,"AE 85 percent, SDR 15 percent, Qualified payment"
+month-to-month deal,X0025,month-to-month deal,counts at 50 percent
+exact duplicate,D00490,exact duplicate of a real deal row,"counted once, warning"
+post-close change,C01,amount corrected on D00264,adjustment lines in 2026-05 referencing the original lines
+post-close change,C02,D00217 re-assigned to R08,"reversal for the old owner, new credit for the new owner in 2026-08"
+post-close change,C03,churn on D00268's account found late,clawback lines in 2026-09
+post-close change,C04,change on an unknown deal,quarantined: deal does not exist
+large deal,"D00234,D00550","deals of 250,000 or more with no valid approval","lines flagged for review, held in the accrual"
+dispute,DSP-01,"SDR ran discovery and the first two meetings, asks for a credit share of 22.5 percent instead of 15",applied: one dispute line referencing the SDR line
+dispute,DSP-02,Manager asks for a higher team rate on this deal,rejected: no line
+dispute,DSP-03,"SDR sourced this deal but the CRM names an AE as the SDR, so no SDR line was paid",applied: one dispute line for deal X0013
+dispute,DSP-04,"Order form says 36 months, CRM says 24, so the bonus covers one extra year instead of two",applied: one dispute line referencing the bonus line
+dispute,DSP-05,Asks for a bonus on a deal that is not theirs,invalid: resolved by a role that is not an approver
+dispute,DSP-06,Cites a line that does not exist,invalid: line does not exist

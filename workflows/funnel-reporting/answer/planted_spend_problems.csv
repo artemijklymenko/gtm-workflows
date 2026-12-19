@@ -1,0 +1,6 @@
+kind,source,month,detail
+missing_row,partner,2026-03-01,row removed
+exact_duplicate,inbound,2026-01-01,row repeated with the same value
+conflicting_duplicate,outbound_sdr,2026-02-01,second row with a value 8 percent higher
+not_a_number,partner,2026-09-01,spend written as n/a
+negative,inbound,2026-08-01,spend sign reversed

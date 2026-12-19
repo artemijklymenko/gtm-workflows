@@ -1,0 +1,17 @@
+measure,value,note
+matured_new_business_won,44,
+matured_new_business_lost,278,
+matured_new_business_open,64,
+win_rate_closed_only,0.1366,the rate the plan uses
+win_rate_open_counted_as_lost,0.1140,lower bound if every old open deal is a stall
+hc_mm_won_deals,4,
+hc_mm_target_share,0.01,
+hc_mm_hires_planned,0,
+log_ent_bookings_total_eur,2602872,
+log_ent_bookings_share_r09,0.521,
+log_ent_bookings_share_r05,0.065,
+moves_out_of_r09_log_ent,4,
+potential_moved_out_of_r09_log_ent_eur,211533,
+r09_log_ent_potential_moved_to_H02,211533,
+overflow_share_of_baseline_bookings,0.208,
+share_of_bookings_closed_in_last_month_of_quarter,0.138,an even spread would be 0.333

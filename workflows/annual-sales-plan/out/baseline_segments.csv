@@ -1,0 +1,7 @@
+segment,name,slots,bookings_eur,won_deals,new_business_bookings_eur,expansion_bookings_eur,closed_matured_deals,won_matured_deals,win_rate_raw,win_rate_shrunk,expansion_rate_shrunk,avg_new_business_deal_eur,median_cycle_days,productivity_per_slot_raw_eur,productivity_per_slot_used_eur,thin
+LOG_MM,Logistics Mid-Market,1.33,711122,24,702984,8138,76,12,0.1579,0.1544,0.6970,33475,122,533342,533342,no
+LOG_ENT,Logistics Enterprise,1.33,2602872,12,2568353,34519,39,3,0.0769,0.0935,0.6077,256835,237,1952154,1547229,yes
+FS_SMB,Field Services SMB,1.17,173606,41,133608,39998,62,13,0.2097,0.1955,0.6218,5139,81,148805,148805,no
+FS_MM,Field Services Mid-Market,1.67,688192,21,667937,20255,66,8,0.1212,0.1241,0.5966,35155,108,412915,412915,no
+RET_MM,Retail Mid-Market,1.50,401322,24,377490,23832,55,7,0.1273,0.1293,0.6414,20972,129,267548,267548,no
+HC_MM,Healthcare Mid-Market,1.00,26163,4,23906,2257,24,1,0.0417,0.0782,0.6591,11953,130,26163,26163,yes

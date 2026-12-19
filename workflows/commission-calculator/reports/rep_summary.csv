@@ -1,0 +1,17 @@
+rep_id,name,role,credit_eur,quota_in_window_eur,attainment_pct,total_pay_eur
+R02,Tomas Brandt,Sales Manager,0.00,,,25500.68
+R03,Elena Marchetti,Sales Manager,0.00,,,23634.37
+R04,Jonas Weiler,Account Executive,649249.15,700000.00,92.7,46398.11
+R05,Lucia Ferrer,Account Executive,671592.15,650000.00,103.3,40077.57
+R06,Mateusz Krol,Account Executive,99942.25,200000.00,50.0,4850.00
+R07,Sofie Dahl,Account Executive,1078747.15,800000.00,134.8,89626.27
+R08,Niamh Gallagher,Account Executive,410444.72,500000.00,82.1,26085.79
+R09,Pieter van Dalen,Account Executive,1364097.60,900000.00,151.6,103997.67
+R10,Alina Rusu,Account Executive,90793.25,250000.00,36.3,6022.00
+R11,Hugo Lambert,Account Executive,325174.50,400000.00,81.3,21469.06
+R12,Ola Berg,SDR,0.00,,,8243.57
+R13,Daria Kovalenko,SDR,0.00,,,8892.70
+R14,Felix Hoffer,SDR,0.00,,,8234.88
+R15,Chiara Bellini,SDR,0.00,,,14084.71
+R91,Mats K.,Account Executive,82000.00,100000.00,82.0,10430.00
+R92,Ines T.,Account Executive,0.00,,,9000.00

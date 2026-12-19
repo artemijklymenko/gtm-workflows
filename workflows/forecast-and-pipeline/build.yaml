@@ -1,0 +1,15 @@
+name: forecast-and-pipeline
+title: Forecast and pipeline
+group: workflows
+theme: Planning and pay
+featured: 2
+sample:
+  label: "Forecast review pack"
+  path: "reports/REVIEW_PACK.md"
+question: "What should the quarter forecast say, and which deals need review?"
+summary: "Backtests weighted forecast methods against the reps' own Commit call, and flags open deals that need a manager's review."
+headline_result: "No weighted method clearly beat the reps' own Commit forecast over three finished quarters."
+teams: [Sales, Finance]
+systems: ["CRM", "Forecast snapshots"]
+run: python workflows/forecast-and-pipeline/run.py
+test: python -m pytest workflows/forecast-and-pipeline -q

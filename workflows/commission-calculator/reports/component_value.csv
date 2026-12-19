@@ -1,0 +1,11 @@
+component,rules,euros_moved,euros_per_parameter
+clawback,2,2023.26,1011.63
+short_term_factor,2,4732.91,2366.46
+sdr_split_and_tail,2,5071.76,2535.88
+base_and_tiers,8,23102.05,2887.76
+expansion,1,3302.28,3302.28
+ramp_guarantee,2,14100.00,7050.00
+multiyear_bonus,1,11967.13,11967.13
+sdr_qualified,1,31425.00,31425.00
+manager_override,1,49341.10,49341.10
+large_deal_review,1,58620.02,58620.02

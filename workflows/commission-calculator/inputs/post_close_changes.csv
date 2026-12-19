@@ -1,0 +1,5 @@
+change_id,recorded_date,deal_id,change_type,new_value,note
+C01,2026-05-12,D00264,amount_corrected,14165,Order form signed at a lower amount than the CRM held
+C02,2026-08-10,D00217,reassigned,R08,Account moved to another territory after the sale
+C03,2026-09-03,D00268,churned,2026-08-02,"Customer gave notice late, churn date confirmed by the CSM"
+C04,2026-09-15,D99999,amount_corrected,1000,Refers to a deal that does not exist

@@ -1,0 +1,3 @@
+hire_id,segment,manager_id,planned_start_month,latest_start_month,last_useful_start_month,fy2027_capacity_eur,capacity_if_start_january_eur,capacity_if_start_june_eur,segment_gap_eur,segment_shortfall_after_hires_eur,note
+H01,LOG_MM,R02,2027-03,2027-04,2027-08,284324,361525,155845,304210,19885,latest start keeps the segment within the rounding tolerance of its target
+H02,LOG_ENT,R03,2027-03,2027-03,2027-08,824828,1048788,452109,921806,96979,latest start keeps the segment within the rounding tolerance of its target
