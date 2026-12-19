@@ -142,7 +142,7 @@ Numbers come from a run after the fixes.
 - DESIGN.md section 5 now lists Sold among the stages left out of the demand scores, as the config does.
 - New watch list in HEALTH_REPORT.md after the open alerts: amber customers that are scored, have a renewal ahead and are not already on the at-risk list, sorted by ARR, with the reasons for amber and the points above the red line. Now 5 customers, EUR 165,076 ARR. Test on a small fixture.
 - Heatmap: a one-line note under the title says the data is synthetic with strong planted signals and a real version should catch fewer.
-- "For Artem" phrasing replaced by "open decision" or "owner to confirm".
+- Wording made neutral: open decisions are listed as such.
 - Tests: 101 passed.
 
 ## R15. README restructured for a first-time reader (2026-12-06)
