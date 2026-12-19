@@ -3,6 +3,9 @@ title: Outbound org maps
 group: agents
 theme: Leads and pipeline
 featured: 4
+sample:
+  label: "The n8n workflow"
+  path: "n8n/README.md"
 ai_step: true
 question: "Who is on the buying committee at each target account, who is missing, and who should be contacted first?"
 summary: "Maps the buying committee of each target account, plans the first three contacts and drafts openers that wait for approval. The same play is also built as an n8n workflow."

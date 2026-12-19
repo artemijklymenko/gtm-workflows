@@ -51,7 +51,7 @@
       "path": "workflows/forecast-and-pipeline",
       "question": "What should the quarter forecast say, and which deals need review?",
       "summary": "Backtests weighted forecast methods against the reps' own Commit call, and flags open deals that need a manager's review.",
-      "headline_result": "No weighted method beat the reps' own Commit forecast over three finished quarters.",
+      "headline_result": "No weighted method clearly beat the reps' own Commit forecast over three finished quarters.",
       "teams": [
         "Sales",
         "Finance"

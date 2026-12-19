@@ -123,3 +123,13 @@ def test_the_committed_catalogue_matches_the_real_builds():
 @pytest.mark.parametrize("text", ["a  b", "a\nb", " a b "])
 def test_cell_collapses_whitespace(text):
     assert catalogue.cell(text) == " ".join(text.split())
+
+
+def test_a_featured_build_links_the_one_file_to_open(repo):
+    make_build(repo, name="aa-sample", title="Sample build", extra_yaml='featured: 1\nsample:\n  label: "The policy"\n  path: "README.md"\n')
+    make_build(repo, name="bb-none", title="No sample", extra_yaml="featured: 2\n")
+    block = catalogue.readme_block(__import__("buildmeta").load_builds(repo))
+    rows = [line for line in block.splitlines() if line.startswith("| [")]
+    assert rows[0].endswith("| [The policy](workflows/aa-sample/README.md) |")
+    assert rows[1].endswith("|  |")
+    assert "| Open this |" in block

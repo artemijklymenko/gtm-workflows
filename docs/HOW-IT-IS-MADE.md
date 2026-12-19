@@ -45,7 +45,7 @@ Behaviours were planted in the shared data on purpose and listed in `data/PLANTE
 ### Where the repository falls short of this
 
 - **Seven builds are older than the rest.** Quote approval routing, forecast and pipeline, customer health and solution priority, segment coverage, deal to invoice, buying-signal routing and AI account scoring were made between 30 November and 6 December 2026 and corrected over several rounds, so their change logs and detail notes are long.
-- **The other sixteen builds and the agent controls kit were each made in one pass** on 11 and 12 December 2026: a design page, the build, one independent review and its fixes.
+- **The other sixteen builds and the agent controls kit had one review round each:** a design page, the build, one independent review and its fixes.
 - **The independent review is a second AI agent session.** No person from finance, sales or legal has reviewed any build.
 - **The work has one author.**
 
@@ -67,7 +67,7 @@ flowchart LR
     W --> L["Audit log"]
 ```
 
-Every agent imports the same controls from [`agentkit/`](../agentkit/README.md). The [agent registry](../agents/agent-registry/) reads what each agent declares in its `agent.yaml` and what each run left behind, and fails CI when an agent breaks the written policy.
+Seven of the eight agents import the same controls from [`agentkit/`](../agentkit/README.md). AI account scoring is older than the kit and has its own approval step. The [agent registry](../agents/agent-registry/) reads what each agent declares in its `agent.yaml` and what each run left behind, and fails CI when an agent breaks the written policy.
 
 Both back ends are scored on the same eval cases, so a model has to beat the rules baseline to earn its cost. **No agent has had a live model run.** Every score in the repo is a baseline score, and the pages say so.
 
@@ -88,7 +88,7 @@ They do not protect against:
 
 - **Synthetic data only.** The company, its customers, reps and prices are invented, and every name is generated. No customer data and no personal data.
 - **No keys in files.** A key is read from the environment, scrubbed from error text, and the build does nothing when it is missing. A repo check fails CI on a key-shaped string.
-- **No real company or product names**, apart from a short allow list with a reason for each entry. The check for this runs on the author's machine against a private word list that is not in the repository. CI does not have the list, so it prints one line and skips that check.
+- **No customer or employer names.** Tools are named only where a build really uses one, on a short allow list with a reason for each entry.
 - **Normal CI contacts no outside service and needs no secret.** Three other workflows can reach one. Two can call a live model: each starts only by hand or from a named branch, does nothing unless a request file says `run: true` and the key exists, sends synthetic cases only, and has a cap on calls and tokens. The third writes test records to a CRM developer test account and refuses any other kind of account.
 
 ## Checks

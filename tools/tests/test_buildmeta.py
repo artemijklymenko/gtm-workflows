@@ -173,3 +173,21 @@ def test_two_builds_cannot_share_a_featured_place(repo):
     make_build(repo, name="two-build", title="Two build", extra_yaml="featured: 1\n")
     with pytest.raises(ValueError, match="share a 'featured' place: 1"):
         buildmeta.load_builds(repo)
+
+
+@pytest.mark.parametrize("sample, message", [
+    ('sample: "README.md"\n', "must have a 'label' and a 'path'"),
+    ('sample:\n  label: "The policy"\n', "must have a 'label' and a 'path'"),
+    ('sample:\n  label: "The policy"\n  path: "missing.md"\n', "was not found in the build folder"),
+    ('sample:\n  label: "The policy"\n  path: "../other/README.md"\n', "was not found in the build folder"),
+    ('sample:\n  label: "One two three four five six"\n  path: "README.md"\n', "five words or fewer"),
+])
+def test_sample_must_name_a_file_inside_the_build(repo, sample, message):
+    make_build(repo, extra_yaml=sample)
+    with pytest.raises(ValueError, match=message):
+        buildmeta.load_builds(repo)
+
+
+def test_a_valid_sample_is_accepted(repo):
+    make_build(repo, extra_yaml='sample:\n  label: "The policy"\n  path: "README.md"\n')
+    assert buildmeta.load_builds(repo)[0]["sample"] == {"label": "The policy", "path": "README.md"}

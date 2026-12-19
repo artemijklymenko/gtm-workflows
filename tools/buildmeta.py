@@ -58,7 +58,7 @@ def validate(meta: object, folder: Path, root: Path) -> list[str]:
     for key in REQUIRED:
         if key not in meta:
             errors.append(f"missing key '{key}'")
-    allowed = set(REQUIRED) | {"ci", "ai_step", "featured"}
+    allowed = set(REQUIRED) | {"ci", "ai_step", "featured", "sample"}
     for key in meta:
         if key not in allowed:
             errors.append(f"unknown key '{key}'")
@@ -108,6 +108,14 @@ def validate(meta: object, folder: Path, root: Path) -> list[str]:
         errors.append("'ai_step' must be true or false")
     if "featured" in meta and (isinstance(meta["featured"], bool) or not isinstance(meta["featured"], int) or meta["featured"] < 1):
         errors.append("'featured' must be a whole number from 1, its place on the front page")
+    sample = meta.get("sample")
+    if sample is not None:
+        if not isinstance(sample, dict) or set(sample) != {"label", "path"} or not all(isinstance(v, str) and v.strip() for v in sample.values()):
+            errors.append("'sample' must have a 'label' and a 'path', both text")
+        elif len(sample["label"].split()) > 5:
+            errors.append("'sample' label must be five words or fewer")
+        elif sample["path"].startswith(("/", "..")) or not (folder / sample["path"]).exists():
+            errors.append(f"'sample' path '{sample['path']}' was not found in the build folder")
     ci = meta.get("ci")
     if ci is not None:
         if not isinstance(ci, dict):

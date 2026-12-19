@@ -66,11 +66,12 @@ def catalogue_json(builds: list[dict]) -> str:
     return json.dumps({"builds": rows}, indent=2, ensure_ascii=False) + "\n"
 
 
-def kind(build: dict) -> str:
-    """How the front page labels a build: a shared library, an AI agent (it has a model step) or a workflow."""
-    if build["group"] == "library":
-        return "Shared library"
-    return "AI agent" if has_ai_step(build) else "Workflow"
+def sample_link(build: dict) -> str:
+    """The one file to open for a featured build: `sample` in build.yaml, a label and a path inside the build folder."""
+    sample = build.get("sample")
+    if not sample:
+        return ""
+    return f"[{cell(sample['label'])}]({build['path']}/{sample['path']})"
 
 
 def readme_block(builds: list[dict]) -> str:
@@ -83,9 +84,9 @@ def readme_block(builds: list[dict]) -> str:
     lines = []
     featured = sorted((b for b in builds if "featured" in b), key=lambda b: b["featured"])
     if featured:
-        lines += ["| Build | Type | The question it answers | What it does |", "| --- | --- | --- | --- |"]
+        lines += ["| Build | The question it answers | What it does | Open this |", "| --- | --- | --- | --- |"]
         for b in featured:
-            lines.append(f"| [{cell(b['title'])}]({b['path']}/) | {kind(b)} | {cell(b['question'])} | {cell(b['summary'])} |")
+            lines.append(f"| [{cell(b['title'])}]({b['path']}/) | {cell(b['question'])} | {cell(b['summary'])} | {sample_link(b)} |")
         lines.append("")
     lines += [f"### All {len(builds)} builds", ""]
     for theme, group in by_theme(builds):
