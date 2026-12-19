@@ -1,0 +1,221 @@
+request_id,customer_id,solution_id,solution,requested_date,request_text,value_to_customer,value_to_us,effort,stage
+SR0001,C0004,S06,Overtime and labour-law alerts,2025-12-13,Please look at overtime and labour-law alerts for our grocery retail sites.,3,4,3,Open
+SR0002,C0018,S11,Offline mobile mode,2025-12-14,offline mobile mode would save our dispatch team a lot of time.,3,4,4,Declined
+SR0003,C0020,S05,Custom report builder,2025-12-20,Any plan for custom report builder? Other tools in this space have it.,5,4,3,Built
+SR0004,C0022,S10,Multi-language mobile app,2025-12-24,multi-language mobile app would save our dispatch team a lot of time.,2,3,3,Open
+SR0005,C0002,S11,Offline mobile mode,2025-12-27,Without offline mobile mode our managers want to look at other vendors.,4,2,4,Open
+SR0006,C0017,S03,Customer SMS notifications,2025-12-28,customer sms notifications is a blocker for our next renewal.,3,5,2,Sold
+SR0007,C0018,S04,Single sign-on,2026-01-05,single sign-on would save our dispatch team a lot of time.,3,4,2,Sold
+SR0008,C0007,S04,Single sign-on,2026-01-11,Without single sign-on our managers want to look at other vendors.,3,5,2,Open
+SR0009,C0012,S01,Payroll export,2026-01-19,Any plan for payroll export? Other tools in this space have it.,4,5,2,Open
+SR0010,C0005,S01,Payroll export,2026-01-21,Can you add payroll export? Our planners ask for it every week.,4,4,2,Built
+SR0011,C0044,S02,Route optimisation,2026-01-23,We want route optimisation so we can stop doing this by hand.,4,5,5,Open
+SR0012,C0021,S03,Customer SMS notifications,2026-01-24,We have asked for customer sms notifications three times already. Is it on the roadmap?,4,4,2,Built
+SR0013,C0004,S05,Custom report builder,2026-01-26,Without custom report builder our managers want to look at other vendors.,5,3,3,Open
+SR0014,C0039,S11,Offline mobile mode,2026-01-29,offline mobile mode would save our dispatch team a lot of time.,4,3,4,Committed
+SR0015,C0029,S07,Skills and certification tracking,2026-02-04,skills and certification tracking would save our dispatch team a lot of time.,4,4,3,Qualified
+SR0016,C0018,S02,Route optimisation,2026-02-06,Without route optimisation our managers want to look at other vendors.,5,5,5,Open
+SR0017,C0029,S09,Custom branding themes,2026-02-11,Can you add custom branding themes? Our planners ask for it every week.,3,1,1,Open
+SR0018,C0037,S01,Payroll export,2026-02-12,We want payroll export so we can stop doing this by hand.,4,4,2,Qualified
+SR0019,C0010,S11,Offline mobile mode,2026-02-15,Any plan for offline mobile mode? Other tools in this space have it.,4,3,4,Qualified
+SR0020,C0048,S03,Customer SMS notifications,2026-02-22,customer sms notifications is a blocker for our next renewal.,5,4,2,Built
+SR0021,C0043,S01,Payroll export,2026-02-27,We want payroll export so we can stop doing this by hand.,5,5,2,Open
+SR0022,C0042,S11,Offline mobile mode,2026-03-06,offline mobile mode is a blocker for our next renewal.,4,3,4,Open
+SR0023,C0001,S09,Custom branding themes,2026-03-08,We want custom branding themes so we can stop doing this by hand.,2,2,1,Qualified
+SR0024,C0029,S02,Route optimisation,2026-03-14,We want route optimisation so we can stop doing this by hand.,5,5,5,Open
+SR0025,C0040,S02,Route optimisation,2026-03-14,Please look at route optimisation for our electrical contracting sites.,4,5,5,Open
+SR0026,C0028,S08,Shift swap marketplace,2026-03-16,Can you add shift swap marketplace? Our planners ask for it every week.,4,3,3,Declined
+SR0027,C0046,S01,Payroll export,2026-03-23,We want payroll export so we can stop doing this by hand.,4,4,2,Open
+SR0028,C0024,S01,Payroll export,2026-03-24,Can you add payroll export? Our planners ask for it every week.,4,4,2,Open
+SR0029,C0008,S09,Custom branding themes,2026-03-26,Any plan for custom branding themes? Other tools in this space have it.,2,1,1,Declined
+SR0030,C0058,S11,Offline mobile mode,2026-03-27,offline mobile mode would save our dispatch team a lot of time.,5,3,4,Open
+SR0031,C0012,S04,Single sign-on,2026-03-29,single sign-on would save our dispatch team a lot of time.,4,5,2,Committed
+SR0032,C0010,S10,Multi-language mobile app,2026-04-01,multi-language mobile app is a blocker for our next renewal.,3,3,3,Committed
+SR0033,C0044,S10,Multi-language mobile app,2026-04-03,We want multi-language mobile app so we can stop doing this by hand.,4,3,3,Built
+SR0034,C0039,S11,Offline mobile mode,2026-04-06,We want offline mobile mode so we can stop doing this by hand.,5,3,4,Declined
+SR0035,C0060,S04,Single sign-on,2026-04-09,We want single sign-on so we can stop doing this by hand.,4,5,2,Sold
+SR0036,C0009,S02,Route optimisation,2026-04-11,We want route optimisation so we can stop doing this by hand.,5,5,5,Open
+SR0037,C0010,S02,Route optimisation,2026-04-11,route optimisation would save our dispatch team a lot of time.,4,5,5,Open
+SR0038,C0051,S11,Offline mobile mode,2026-04-12,Can you add offline mobile mode? Our planners ask for it every week.,5,3,4,Declined
+SR0039,C0051,S09,Custom branding themes,2026-04-13,custom branding themes would save our dispatch team a lot of time.,2,1,1,Declined
+SR0040,C0018,S10,Multi-language mobile app,2026-04-14,multi-language mobile app is a blocker for our next renewal.,3,4,3,Open
+SR0041,C0016,S02,Route optimisation,2026-04-19,route optimisation is a blocker for our next renewal.,4,5,5,Open
+SR0042,C0039,S01,Payroll export,2026-04-20,Please look at payroll export for our hvac and building services sites.,4,4,2,Declined
+SR0043,C0018,S12,Fleet telematics integration,2026-04-22,Can you add fleet telematics integration? Our planners ask for it every week.,4,5,4,Qualified
+SR0044,C0060,S08,Shift swap marketplace,2026-04-22,Any plan for shift swap marketplace? Other tools in this space have it.,3,4,3,Open
+SR0045,C0050,S01,Payroll export,2026-04-26,Can you add payroll export? Our planners ask for it every week.,3,5,2,Open
+SR0046,C0005,S07,Skills and certification tracking,2026-04-28,Can you add skills and certification tracking? Our planners ask for it every week.,4,4,3,Built
+SR0047,C0051,S14,Customer self-service booking portal,2026-04-30,Any plan for customer self-service booking portal? Other tools in this space have it.,4,4,4,Committed
+SR0048,C0017,S02,Route optimisation,2026-05-01,route optimisation is a blocker for our next renewal.,5,5,5,Open
+SR0049,C0069,S07,Skills and certification tracking,2026-05-04,skills and certification tracking would save our dispatch team a lot of time.,3,5,3,Declined
+SR0050,C0015,S05,Custom report builder,2026-05-10,Can you add custom report builder? Our planners ask for it every week.,3,3,3,Qualified
+SR0051,C0038,S07,Skills and certification tracking,2026-05-11,We want skills and certification tracking so we can stop doing this by hand.,3,5,3,Open
+SR0052,C0032,S11,Offline mobile mode,2026-05-21,We want offline mobile mode so we can stop doing this by hand.,4,3,4,Open
+SR0053,C0015,S03,Customer SMS notifications,2026-05-25,Without customer sms notifications our managers want to look at other vendors.,3,4,2,Built
+SR0054,C0063,S01,Payroll export,2026-05-25,payroll export would save our dispatch team a lot of time.,3,5,2,Open
+SR0055,C0037,S06,Overtime and labour-law alerts,2026-05-26,Please look at overtime and labour-law alerts for our fashion retail sites.,5,4,3,Qualified
+SR0056,C0060,S04,Single sign-on,2026-05-29,Please look at single sign-on for our warehousing and distribution sites.,3,5,2,Built
+SR0057,C0013,S01,Payroll export,2026-05-30,We want payroll export so we can stop doing this by hand.,5,5,2,Declined
+SR0058,C0057,S07,Skills and certification tracking,2026-05-30,Please look at skills and certification tracking for our consumer electronics retail sites.,3,4,3,Open
+SR0059,C0082,S15,ERP connector,2026-06-05,Can you add erp connector? Our planners ask for it every week.,4,5,5,Committed
+SR0060,C0017,S11,Offline mobile mode,2026-06-06,We have asked for offline mobile mode three times already. Is it on the roadmap?,5,4,4,Open
+SR0061,C0083,S11,Offline mobile mode,2026-06-06,Can you add offline mobile mode? Our planners ask for it every week.,4,3,4,Open
+SR0062,C0084,S01,Payroll export,2026-06-06,payroll export would save our dispatch team a lot of time.,5,4,2,Open
+SR0063,C0020,S01,Payroll export,2026-06-07,payroll export would save our dispatch team a lot of time.,5,5,2,Open
+SR0064,C0080,S04,Single sign-on,2026-06-09,Can you add single sign-on? Our planners ask for it every week.,4,5,2,Built
+SR0065,C0054,S02,Route optimisation,2026-06-10,Please look at route optimisation for our courier services sites.,4,5,5,Open
+SR0066,C0019,S01,Payroll export,2026-06-14,Please look at payroll export for our facilities maintenance sites.,3,4,2,Sold
+SR0067,C0021,S09,Custom branding themes,2026-06-15,We have asked for custom branding themes three times already. Is it on the roadmap?,2,1,1,Qualified
+SR0068,C0083,S07,Skills and certification tracking,2026-06-18,skills and certification tracking is a blocker for our next renewal.,2,4,3,Qualified
+SR0069,C0013,S08,Shift swap marketplace,2026-06-23,Can you add shift swap marketplace? Our planners ask for it every week.,2,4,3,Open
+SR0070,C0054,S01,Payroll export,2026-06-23,payroll export would save our dispatch team a lot of time.,4,5,2,Open
+SR0071,C0073,S05,Custom report builder,2026-06-27,Any plan for custom report builder? Other tools in this space have it.,4,3,3,Open
+SR0072,C0007,S04,Single sign-on,2026-06-28,single sign-on is a blocker for our next renewal.,3,5,2,Committed
+SR0073,C0045,S08,Shift swap marketplace,2026-06-29,shift swap marketplace would save our dispatch team a lot of time.,3,4,3,Open
+SR0074,C0084,S04,Single sign-on,2026-07-02,Please look at single sign-on for our warehousing and distribution sites.,3,4,2,Built
+SR0075,C0075,S03,Customer SMS notifications,2026-07-05,We have asked for customer sms notifications three times already. Is it on the roadmap?,3,4,2,Declined
+SR0076,C0073,S14,Customer self-service booking portal,2026-07-06,Can you add customer self-service booking portal? Our planners ask for it every week.,5,4,4,Open
+SR0077,C0082,S03,Customer SMS notifications,2026-07-06,Please look at customer sms notifications for our freight and transport sites.,3,5,2,Built
+SR0078,C0065,S02,Route optimisation,2026-07-08,route optimisation would save our dispatch team a lot of time.,4,5,5,Open
+SR0079,C0032,S12,Fleet telematics integration,2026-07-14,We want fleet telematics integration so we can stop doing this by hand.,4,4,4,Qualified
+SR0080,C0029,S09,Custom branding themes,2026-07-18,We want custom branding themes so we can stop doing this by hand.,2,1,1,Declined
+SR0081,C0009,S04,Single sign-on,2026-07-22,Can you add single sign-on? Our planners ask for it every week.,2,4,2,Built
+SR0082,C0090,S14,Customer self-service booking portal,2026-07-25,Any plan for customer self-service booking portal? Other tools in this space have it.,4,4,4,Open
+SR0083,C0095,S09,Custom branding themes,2026-07-25,Any plan for custom branding themes? Other tools in this space have it.,2,1,1,Qualified
+SR0084,C0069,S08,Shift swap marketplace,2026-07-27,Can you add shift swap marketplace? Our planners ask for it every week.,4,4,3,Qualified
+SR0085,C0095,S06,Overtime and labour-law alerts,2026-07-29,Please look at overtime and labour-law alerts for our utilities maintenance sites.,4,4,3,Qualified
+SR0086,C0003,S02,Route optimisation,2026-07-31,We have asked for route optimisation three times already. Is it on the roadmap?,4,5,5,Open
+SR0087,C0001,S09,Custom branding themes,2026-08-02,custom branding themes would save our dispatch team a lot of time.,2,2,1,Qualified
+SR0088,C0050,S03,Customer SMS notifications,2026-08-05,Any plan for customer sms notifications? Other tools in this space have it.,4,5,2,Committed
+SR0089,C0023,S11,Offline mobile mode,2026-08-06,We want offline mobile mode so we can stop doing this by hand.,4,3,4,Open
+SR0090,C0022,S02,Route optimisation,2026-08-07,We want route optimisation so we can stop doing this by hand.,4,5,5,Open
+SR0091,C0084,S06,Overtime and labour-law alerts,2026-08-09,Any plan for overtime and labour-law alerts? Other tools in this space have it.,5,4,3,Open
+SR0092,C0098,S03,Customer SMS notifications,2026-08-09,Please look at customer sms notifications for our grocery retail sites.,4,4,2,Open
+SR0093,C0093,S05,Custom report builder,2026-08-10,custom report builder would save our dispatch team a lot of time.,3,4,3,Open
+SR0094,C0050,S06,Overtime and labour-law alerts,2026-08-14,Can you add overtime and labour-law alerts? Our planners ask for it every week.,4,5,3,Qualified
+SR0095,C0089,S03,Customer SMS notifications,2026-08-15,Please look at customer sms notifications for our telecom installation sites.,5,4,2,Built
+SR0096,C0083,S03,Customer SMS notifications,2026-08-18,customer sms notifications is a blocker for our next renewal.,5,4,2,Sold
+SR0097,C0077,S13,Time-off calendar sync,2026-08-19,Can you add time-off calendar sync? Our planners ask for it every week.,1,2,2,Declined
+SR0098,C0079,S01,Payroll export,2026-08-20,Please look at payroll export for our medical transport sites.,4,4,2,Open
+SR0099,C0091,S02,Route optimisation,2026-08-20,Please look at route optimisation for our telecom installation sites.,5,5,5,Open
+SR0100,C0008,S06,Overtime and labour-law alerts,2026-08-23,Can you add overtime and labour-law alerts? Our planners ask for it every week.,5,4,3,Open
+SR0101,C0007,S03,Customer SMS notifications,2026-08-24,customer sms notifications is a blocker for our next renewal.,4,5,2,Sold
+SR0102,C0021,S11,Offline mobile mode,2026-08-24,We want offline mobile mode so we can stop doing this by hand.,4,3,4,Declined
+SR0103,C0102,S12,Fleet telematics integration,2026-08-27,fleet telematics integration would save our dispatch team a lot of time.,4,5,4,Qualified
+SR0104,C0060,S09,Custom branding themes,2026-08-28,Can you add custom branding themes? Our planners ask for it every week.,2,2,1,Declined
+SR0105,C0097,S02,Route optimisation,2026-08-29,Any plan for route optimisation? Other tools in this space have it.,5,5,5,Qualified
+SR0106,C0077,S06,Overtime and labour-law alerts,2026-08-31,Please look at overtime and labour-law alerts for our electrical contracting sites.,4,3,3,Open
+SR0107,C0020,S01,Payroll export,2026-09-01,We want payroll export so we can stop doing this by hand.,5,5,2,Qualified
+SR0108,C0088,S02,Route optimisation,2026-09-01,Any plan for route optimisation? Other tools in this space have it.,5,5,5,Qualified
+SR0109,C0097,S01,Payroll export,2026-09-01,Please look at payroll export for our last-mile delivery sites.,5,4,2,Qualified
+SR0110,C0044,S03,Customer SMS notifications,2026-09-06,Can you add customer sms notifications? Our planners ask for it every week.,4,4,2,Open
+SR0111,C0075,S02,Route optimisation,2026-09-06,route optimisation is a blocker for our next renewal.,4,5,5,Open
+SR0112,C0080,S09,Custom branding themes,2026-09-09,Can you add custom branding themes? Our planners ask for it every week.,2,2,1,Declined
+SR0113,C0072,S06,Overtime and labour-law alerts,2026-09-10,We want overtime and labour-law alerts so we can stop doing this by hand.,4,4,3,Qualified
+SR0114,C0056,S10,Multi-language mobile app,2026-09-11,Please look at multi-language mobile app for our facilities maintenance sites.,2,3,3,Committed
+SR0115,C0106,S04,Single sign-on,2026-09-11,We want single sign-on so we can stop doing this by hand.,3,5,2,Open
+SR0116,C0105,S05,Custom report builder,2026-09-12,Please look at custom report builder for our freight and transport sites.,5,4,3,Open
+SR0117,C0105,S01,Payroll export,2026-09-13,Can you add payroll export? Our planners ask for it every week.,4,5,2,Qualified
+SR0118,C0097,S02,Route optimisation,2026-09-15,Any plan for route optimisation? Other tools in this space have it.,4,5,5,Qualified
+SR0119,C0053,S01,Payroll export,2026-09-17,Please look at payroll export for our electrical contracting sites.,3,4,2,Open
+SR0120,C0081,S02,Route optimisation,2026-09-17,We want route optimisation so we can stop doing this by hand.,4,5,5,Open
+SR0121,C0023,S11,Offline mobile mode,2026-09-18,offline mobile mode is a blocker for our next renewal.,5,3,4,Qualified
+SR0122,C0101,S02,Route optimisation,2026-09-19,Any plan for route optimisation? Other tools in this space have it.,4,5,5,Open
+SR0123,C0068,S02,Route optimisation,2026-09-21,We want route optimisation so we can stop doing this by hand.,4,5,5,Open
+SR0124,C0092,S03,Customer SMS notifications,2026-09-21,Can you add customer sms notifications? Our planners ask for it every week.,3,4,2,Qualified
+SR0125,C0099,S06,Overtime and labour-law alerts,2026-09-21,Can you add overtime and labour-law alerts? Our planners ask for it every week.,4,5,3,Open
+SR0126,C0105,S02,Route optimisation,2026-09-22,We want route optimisation so we can stop doing this by hand.,4,5,5,Open
+SR0127,C0081,S05,Custom report builder,2026-09-25,Can you add custom report builder? Our planners ask for it every week.,4,3,3,Qualified
+SR0128,C0009,S04,Single sign-on,2026-09-26,Any plan for single sign-on? Other tools in this space have it.,4,5,2,Open
+SR0129,C0069,S01,Payroll export,2026-09-27,We want payroll export so we can stop doing this by hand.,5,5,2,Open
+SR0130,C0098,S11,Offline mobile mode,2026-09-27,offline mobile mode would save our dispatch team a lot of time.,4,3,4,Open
+SR0131,C0030,S03,Customer SMS notifications,2026-09-28,Please look at customer sms notifications for our hvac and building services sites.,3,5,2,Qualified
+SR0132,C0064,S01,Payroll export,2026-09-28,Can you add payroll export? Our planners ask for it every week.,5,5,2,Open
+SR0133,C0097,S06,Overtime and labour-law alerts,2026-10-01,overtime and labour-law alerts would save our dispatch team a lot of time.,4,4,3,Open
+SR0134,C0055,S02,Route optimisation,2026-10-02,Can you add route optimisation? Our planners ask for it every week.,5,5,5,Open
+SR0135,C0084,S01,Payroll export,2026-10-03,We want payroll export so we can stop doing this by hand.,4,4,2,Qualified
+SR0136,C0108,S09,Custom branding themes,2026-10-03,Any plan for custom branding themes? Other tools in this space have it.,4,2,1,Open
+SR0137,C0105,S11,Offline mobile mode,2026-10-04,We want offline mobile mode so we can stop doing this by hand.,3,4,4,Open
+SR0138,C0102,S04,Single sign-on,2026-10-05,Please look at single sign-on for our courier services sites.,3,5,2,Qualified
+SR0139,C0109,S01,Payroll export,2026-10-06,Can you add payroll export? Our planners ask for it every week.,4,4,2,Open
+SR0140,C0031,S01,Payroll export,2026-10-07,payroll export is a blocker for our next renewal.,5,4,2,Open
+SR0141,C0036,S01,Payroll export,2026-10-08,Any plan for payroll export? Other tools in this space have it.,5,4,2,Qualified
+SR0142,C0107,S01,Payroll export,2026-10-08,Please look at payroll export for our warehousing and distribution sites.,2,4,2,Open
+SR0143,C0111,S05,Custom report builder,2026-10-08,Without custom report builder our managers want to look at other vendors.,4,4,3,Open
+SR0144,C0106,S06,Overtime and labour-law alerts,2026-10-09,We want overtime and labour-law alerts so we can stop doing this by hand.,4,5,3,Open
+SR0145,C0043,S04,Single sign-on,2026-10-11,Please look at single sign-on for our hvac and building services sites.,3,5,2,Open
+SR0146,C0109,S07,Skills and certification tracking,2026-10-12,Any plan for skills and certification tracking? Other tools in this space have it.,2,4,3,Open
+SR0147,C0050,S03,Customer SMS notifications,2026-10-15,Please look at customer sms notifications for our last-mile delivery sites.,3,4,2,Qualified
+SR0148,C0111,S10,Multi-language mobile app,2026-10-16,We want multi-language mobile app so we can stop doing this by hand.,3,4,3,Open
+SR0149,C0115,S08,Shift swap marketplace,2026-10-17,We want shift swap marketplace so we can stop doing this by hand.,3,4,3,Qualified
+SR0150,C0059,S05,Custom report builder,2026-10-19,Any plan for custom report builder? Other tools in this space have it.,4,3,3,Open
+SR0151,C0115,S10,Multi-language mobile app,2026-10-19,Can you add multi-language mobile app? Our planners ask for it every week.,4,4,3,Open
+SR0152,C0107,S13,Time-off calendar sync,2026-10-22,time-off calendar sync would save our dispatch team a lot of time.,2,2,2,Open
+SR0153,C0085,S01,Payroll export,2026-10-23,Please look at payroll export for our telecom installation sites.,3,5,2,Qualified
+SR0154,C0092,S03,Customer SMS notifications,2026-10-23,customer sms notifications would save our dispatch team a lot of time.,3,4,2,Open
+SR0155,C0020,S07,Skills and certification tracking,2026-10-24,skills and certification tracking would save our dispatch team a lot of time.,5,5,3,Open
+SR0156,C0095,S04,Single sign-on,2026-10-25,We want single sign-on so we can stop doing this by hand.,3,4,2,Qualified
+SR0157,C0099,S10,Multi-language mobile app,2026-10-25,Please look at multi-language mobile app for our courier services sites.,4,3,3,Open
+SR0158,C0112,S07,Skills and certification tracking,2026-10-27,Any plan for skills and certification tracking? Other tools in this space have it.,5,4,3,Open
+SR0159,C0053,S08,Shift swap marketplace,2026-10-28,Any plan for shift swap marketplace? Other tools in this space have it.,3,4,3,Qualified
+SR0160,C0056,S07,Skills and certification tracking,2026-10-28,skills and certification tracking is a blocker for our next renewal.,3,4,3,Open
+SR0161,C0085,S01,Payroll export,2026-10-29,Can you add payroll export? Our planners ask for it every week.,4,5,2,Open
+SR0162,C0116,S14,Customer self-service booking portal,2026-10-30,customer self-service booking portal would save our dispatch team a lot of time.,4,4,4,Qualified
+SR0163,C0016,S03,Customer SMS notifications,2026-11-02,We want customer sms notifications so we can stop doing this by hand.,4,3,2,Open
+SR0164,C0069,S01,Payroll export,2026-11-04,Please look at payroll export for our last-mile delivery sites.,5,5,2,Open
+SR0165,C0044,S09,Custom branding themes,2026-11-05,Any plan for custom branding themes? Other tools in this space have it.,2,1,1,Qualified
+SR0166,C0099,S04,Single sign-on,2026-11-06,single sign-on would save our dispatch team a lot of time.,4,4,2,Open
+SR0167,C0121,S01,Payroll export,2026-11-06,Can you add payroll export? Our planners ask for it every week.,5,5,2,Open
+SR0168,C0105,S04,Single sign-on,2026-11-08,Can you add single sign-on? Our planners ask for it every week.,3,5,2,Open
+SR0169,C0111,S08,Shift swap marketplace,2026-11-08,Without shift swap marketplace our managers want to look at other vendors.,4,5,3,Qualified
+SR0170,C0122,S07,Skills and certification tracking,2026-11-08,Please look at skills and certification tracking for our warehousing and distribution sites.,4,5,3,Open
+SR0171,C0111,S11,Offline mobile mode,2026-11-09,offline mobile mode would save our dispatch team a lot of time.,4,4,4,Open
+SR0172,C0117,S10,Multi-language mobile app,2026-11-09,We want multi-language mobile app so we can stop doing this by hand.,3,3,3,Qualified
+SR0173,C0121,S05,Custom report builder,2026-11-10,Please look at custom report builder for our freight and transport sites.,5,4,3,Open
+SR0174,C0001,S02,Route optimisation,2026-11-12,We want route optimisation so we can stop doing this by hand.,5,5,5,Qualified
+SR0175,C0051,S10,Multi-language mobile app,2026-11-12,multi-language mobile app would save our dispatch team a lot of time.,3,3,3,Open
+SR0176,C0074,S15,ERP connector,2026-11-13,Any plan for erp connector? Other tools in this space have it.,4,5,5,Open
+SR0177,C0043,S09,Custom branding themes,2026-11-14,We want custom branding themes so we can stop doing this by hand.,2,1,1,Qualified
+SR0178,C0060,S07,Skills and certification tracking,2026-11-14,skills and certification tracking would save our dispatch team a lot of time.,3,5,3,Open
+SR0179,C0108,S01,Payroll export,2026-11-14,Can you add payroll export? Our planners ask for it every week.,5,5,2,Open
+SR0180,C0076,S07,Skills and certification tracking,2026-11-15,Can you add skills and certification tracking? Our planners ask for it every week.,4,4,3,Qualified
+SR0181,C0110,S02,Route optimisation,2026-11-15,Please look at route optimisation for our electrical contracting sites.,5,5,5,Qualified
+SR0182,C0121,S03,Customer SMS notifications,2026-11-15,customer sms notifications would save our dispatch team a lot of time.,5,5,2,Qualified
+SR0183,C0121,S07,Skills and certification tracking,2026-11-15,We want skills and certification tracking so we can stop doing this by hand.,4,5,3,Open
+SR0184,C0124,S11,Offline mobile mode,2026-11-15,offline mobile mode is a blocker for our next renewal.,5,3,4,Open
+SR0185,C0106,S01,Payroll export,2026-11-17,Can you add payroll export? Our planners ask for it every week.,4,5,2,Qualified
+SR0186,C0116,S06,Overtime and labour-law alerts,2026-11-17,Without overtime and labour-law alerts our managers want to look at other vendors.,4,4,3,Open
+SR0187,C0121,S08,Shift swap marketplace,2026-11-17,shift swap marketplace would save our dispatch team a lot of time.,2,4,3,Qualified
+SR0188,C0122,S04,Single sign-on,2026-11-18,Please look at single sign-on for our warehousing and distribution sites.,3,5,2,Open
+SR0189,C0123,S01,Payroll export,2026-11-18,payroll export would save our dispatch team a lot of time.,5,5,2,Qualified
+SR0190,C0016,S08,Shift swap marketplace,2026-11-19,Any plan for shift swap marketplace? Other tools in this space have it.,3,3,3,Open
+SR0191,C0100,S03,Customer SMS notifications,2026-11-19,Any plan for customer sms notifications? Other tools in this space have it.,4,4,2,Open
+SR0192,C0115,S04,Single sign-on,2026-11-19,Any plan for single sign-on? Other tools in this space have it.,4,5,2,Open
+SR0193,C0117,S02,Route optimisation,2026-11-19,Any plan for route optimisation? Other tools in this space have it.,5,5,5,Qualified
+SR0194,C0118,S09,Custom branding themes,2026-11-22,Please look at custom branding themes for our telecom installation sites.,2,1,1,Qualified
+SR0195,C0123,S06,Overtime and labour-law alerts,2026-11-22,Any plan for overtime and labour-law alerts? Other tools in this space have it.,4,5,3,Open
+SR0196,C0095,S01,Payroll export,2026-11-23,Any plan for payroll export? Other tools in this space have it.,3,4,2,Open
+SR0197,C0111,S02,Route optimisation,2026-11-23,route optimisation is a blocker for our next renewal.,5,5,5,Qualified
+SR0198,C0122,S02,Route optimisation,2026-11-23,Any plan for route optimisation? Other tools in this space have it.,4,5,5,Qualified
+SR0199,C0126,S05,Custom report builder,2026-11-23,custom report builder would save our dispatch team a lot of time.,3,5,3,Qualified
+SR0200,C0093,S06,Overtime and labour-law alerts,2026-11-24,Any plan for overtime and labour-law alerts? Other tools in this space have it.,5,5,3,Open
+SR0201,C0106,S04,Single sign-on,2026-11-24,Can you add single sign-on? Our planners ask for it every week.,3,5,2,Qualified
+SR0202,C0112,S10,Multi-language mobile app,2026-11-24,Please look at multi-language mobile app for our electrical contracting sites.,5,3,3,Qualified
+SR0203,C0050,S05,Custom report builder,2026-11-26,Any plan for custom report builder? Other tools in this space have it.,5,4,3,Open
+SR0204,C0111,S08,Shift swap marketplace,2026-11-27,Please look at shift swap marketplace for our warehousing and distribution sites.,3,4,3,Open
+SR0205,C0121,S01,Payroll export,2026-11-27,payroll export would save our dispatch team a lot of time.,4,5,2,Open
+SR0206,C0127,S09,Custom branding themes,2026-11-27,Please look at custom branding themes for our hvac and building services sites.,2,2,1,Open
+SR0207,C0128,S02,Route optimisation,2026-11-27,We want route optimisation so we can stop doing this by hand.,4,5,5,Open
+SR0208,C0129,S01,Payroll export,2026-11-27,payroll export would save our dispatch team a lot of time.,5,4,2,Qualified
+SR0209,C0110,S02,Route optimisation,2026-11-28,Please look at route optimisation for our electrical contracting sites.,4,5,5,Open
+SR0210,C0126,S13,Time-off calendar sync,2026-11-28,time-off calendar sync would save our dispatch team a lot of time.,2,3,2,Open
+SR0211,C0063,S10,Multi-language mobile app,2026-11-29,We want multi-language mobile app so we can stop doing this by hand.,3,4,3,Open
+SR0212,C0115,S15,ERP connector,2026-11-29,erp connector would save our dispatch team a lot of time.,5,5,5,Qualified
+SR0213,C0121,S01,Payroll export,2026-11-29,Can you add payroll export? Our planners ask for it every week.,4,5,2,Qualified
+SR0214,C0121,S05,Custom report builder,2026-11-29,Please look at custom report builder for our freight and transport sites.,2,4,3,Open
+SR0215,C0123,S03,Customer SMS notifications,2026-11-29,Can you add customer sms notifications? Our planners ask for it every week.,4,5,2,Open
+SR0216,C0129,S09,Custom branding themes,2026-11-29,Any plan for custom branding themes? Other tools in this space have it.,2,1,1,Open
+SR0217,C0069,S06,Overtime and labour-law alerts,2026-11-30,Can you add overtime and labour-law alerts? Our planners ask for it every week.,4,5,3,Qualified
+SR0218,C0123,S05,Custom report builder,2026-11-30,Any plan for custom report builder? Other tools in this space have it.,3,4,3,Qualified
+SR0219,C0130,S03,Customer SMS notifications,2026-11-30,Can you add customer sms notifications? Our planners ask for it every week.,4,4,2,Open
+SR0220,C0131,S03,Customer SMS notifications,2026-11-30,Please look at customer sms notifications for our freight and transport sites.,5,4,2,Open

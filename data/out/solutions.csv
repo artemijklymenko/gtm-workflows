@@ -1,0 +1,16 @@
+solution_id,name,description,effort
+S01,Payroll export,Export approved hours to payroll systems in their file format.,2
+S02,Route optimisation,Suggest the best order of visits for drivers and technicians.,5
+S03,Customer SMS notifications,Text messages to end customers about arrival windows.,2
+S04,Single sign-on,SAML single sign-on for larger customers.,2
+S05,Custom report builder,Let customers build and schedule their own reports.,3
+S06,Overtime and labour-law alerts,Warn planners before a schedule breaks working-time rules.,3
+S07,Skills and certification tracking,Only schedule people with valid certificates for the job.,3
+S08,Shift swap marketplace,Staff offer and take shifts without a planner.,3
+S09,Custom branding themes,Customer colours and logo in the mobile app and emails.,1
+S10,Multi-language mobile app,More languages in the field worker app.,3
+S11,Offline mobile mode,Field staff keep working with no signal and sync later.,4
+S12,Fleet telematics integration,Pull vehicle position and status from telematics providers.,4
+S13,Time-off calendar sync,Two-way sync with staff calendars.,2
+S14,Customer self-service booking portal,End customers book their own appointment slots.,4
+S15,ERP connector,Two-way link to large ERP systems for orders and invoices.,5

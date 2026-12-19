@@ -1,0 +1,113 @@
+# Nethbrook: company facts. Everything here is invented.
+# The generator reads this file. Behaviour parameters live in data/generator_config.yaml.
+
+company:
+  name: Nethbrook
+  description: Workforce scheduling and dispatch software for companies with field teams.
+  currency: EUR
+  fiscal_year: calendar   # Q1 = Jan-Mar, Q2 = Apr-Jun, Q3 = Jul-Sep, Q4 = Oct-Dec
+
+segments:
+  - id: LOG_MM
+    name: Logistics Mid-Market
+    vertical: Logistics
+    size_band: Mid-Market
+  - id: LOG_ENT
+    name: Logistics Enterprise
+    vertical: Logistics
+    size_band: Enterprise
+  - id: FS_SMB
+    name: Field Services SMB
+    vertical: Field Services
+    size_band: SMB
+  - id: FS_MM
+    name: Field Services Mid-Market
+    vertical: Field Services
+    size_band: Mid-Market
+  - id: RET_MM
+    name: Retail Mid-Market
+    vertical: Retail
+    size_band: Mid-Market
+  - id: HC_MM
+    name: Healthcare Mid-Market
+    vertical: Healthcare
+    size_band: Mid-Market
+
+size_bands:
+  SMB: {min_employees: 1, max_employees: 100}
+  Mid-Market: {min_employees: 101, max_employees: 1000}
+  Enterprise: {min_employees: 1001, max_employees: 1000000}
+
+# kind: recurring or one_time. unit: seat_month (price per seat per month),
+# year (flat fee per year), once (one-time fee).
+products:
+  - {id: SEAT_TEAM, name: Platform Team, kind: recurring, unit: seat_month, list_price: 14.00, tier: Team}
+  - {id: SEAT_BUSINESS, name: Platform Business, kind: recurring, unit: seat_month, list_price: 24.00, tier: Business}
+  - {id: SEAT_ENTERPRISE, name: Platform Enterprise, kind: recurring, unit: seat_month, list_price: 38.00, tier: Enterprise}
+  - {id: ADDON_ANALYTICS, name: Advanced Analytics, kind: recurring, unit: year, list_price: 6000.00, tier: ""}
+  - {id: ADDON_API, name: API Access, kind: recurring, unit: year, list_price: 4800.00, tier: ""}
+  - {id: ADDON_SUPPORT, name: Premium Support, kind: recurring, unit: seat_month, list_price: 3.00, tier: ""}
+  - {id: ONB_STANDARD, name: Onboarding Package Standard, kind: one_time, unit: once, list_price: 4500.00, tier: ""}
+  - {id: ONB_ENTERPRISE, name: Onboarding Package Enterprise, kind: one_time, unit: once, list_price: 15000.00, tier: ""}
+
+billing_frequencies: [monthly, quarterly, annually]
+
+standard_terms:
+  contract_months: 12
+  billing_frequency: annually
+  payment_terms_days: 30
+  # Exceptions exist and the generator creates them on purpose.
+  exception_contract_months: [1, 24, 36]   # 1 = month-to-month
+  exception_payment_terms_days: [45, 60]
+
+stages:
+  - name: Discovery
+    exit_criteria: A first call was held and a named contact confirmed a real scheduling or dispatch problem for their field team.
+  - name: Qualified
+    exit_criteria: A budget owner is named. Rough seat count, timeline and current tooling are agreed. The account has at least 20 field workers.
+  - name: Solution Fit
+    exit_criteria: A demo or pilot ran against the customer's own scenarios. Technical needs are confirmed and the champion says it fits.
+  - name: Proposal
+    exit_criteria: A written quote has been sent. The sponsor has seen the price and the decision process and date are agreed.
+  - name: Negotiation
+    exit_criteria: Commercial terms are being finalised. Exit happens when a signed order form arrives (Closed Won) or the buyer says no (Closed Lost).
+  - name: Closed Won
+    exit_criteria: Signed order form received.
+  - name: Closed Lost
+    exit_criteria: The buyer said no, or there was no reply for 120 days. A loss reason is recorded.
+
+forecast_categories:
+  - name: Pipeline
+    meaning: Open deal that is not expected to close this quarter, or is too early to say.
+  - name: Best Case
+    meaning: Could close this quarter if things go well. The rep does not stake the number on it.
+  - name: Commit
+    meaning: The rep stakes the number on it. Only commercial terms are left.
+  - name: Closed
+    meaning: The deal is no longer open. Use the stage to tell Closed Won from Closed Lost.
+
+deal_sources: [inbound, outbound_sdr, partner, expansion]
+
+# People. All names are invented. manager_id is blank for the VP Sales.
+# AEs: segments lists the segments each AE covers. quota_eur is annual bookings quota.
+team:
+  - {id: R01, name: Ingrid Solheim, role: VP Sales, manager_id: "", start_date: 2022-03-01}
+  - {id: R02, name: Tomas Brandt, role: Sales Manager, manager_id: R01, start_date: 2022-09-05}
+  - {id: R03, name: Elena Marchetti, role: Sales Manager, manager_id: R01, start_date: 2023-02-06}
+  - {id: R04, name: Jonas Weiler, role: Account Executive, manager_id: R02, start_date: 2023-04-03, segments: [LOG_MM, LOG_ENT], quota_eur: 700000}
+  - {id: R05, name: Lucia Ferrer, role: Account Executive, manager_id: R02, start_date: 2023-09-04, segments: [LOG_ENT, FS_MM, RET_MM], quota_eur: 650000}
+  - {id: R06, name: Mateusz Krol, role: Account Executive, manager_id: R02, start_date: 2024-01-08, segments: [FS_SMB, FS_MM], quota_eur: 200000}
+  - {id: R07, name: Sofie Dahl, role: Account Executive, manager_id: R02, start_date: 2024-05-06, segments: [RET_MM, HC_MM, FS_SMB], quota_eur: 800000}
+  - {id: R08, name: Niamh Gallagher, role: Account Executive, manager_id: R03, start_date: 2023-06-05, segments: [LOG_MM, FS_MM], quota_eur: 500000}
+  - {id: R09, name: Pieter van Dalen, role: Account Executive, manager_id: R03, start_date: 2023-11-06, segments: [LOG_ENT, RET_MM], quota_eur: 900000}
+  - {id: R10, name: Alina Rusu, role: Account Executive, manager_id: R03, start_date: 2024-03-04, segments: [FS_SMB, HC_MM, FS_MM], quota_eur: 250000}
+  - {id: R11, name: Hugo Lambert, role: Account Executive, manager_id: R03, start_date: 2025-02-03, segments: [RET_MM, LOG_MM, HC_MM], quota_eur: 400000}
+  - {id: R12, name: Ola Berg, role: SDR, manager_id: R01, start_date: 2024-09-02}
+  - {id: R13, name: Daria Kovalenko, role: SDR, manager_id: R01, start_date: 2024-10-07}
+  - {id: R14, name: Felix Hoffer, role: SDR, manager_id: R01, start_date: 2025-03-03}
+  - {id: R15, name: Chiara Bellini, role: SDR, manager_id: R01, start_date: 2025-06-02}
+  - {id: R16, name: Anders Holm, role: Head of Finance, manager_id: "", start_date: 2022-05-02}
+  - {id: R17, name: Mina Okafor, role: RevOps Lead, manager_id: R01, start_date: 2023-03-06}
+  - {id: R18, name: Rafael Costa, role: Customer Success Manager, manager_id: R01, start_date: 2023-05-02}
+  - {id: R19, name: Greta Lindholm, role: Customer Success Manager, manager_id: R01, start_date: 2024-02-05}
+  - {id: R20, name: Yusuf Demir, role: Customer Success Manager, manager_id: R01, start_date: 2024-08-05}

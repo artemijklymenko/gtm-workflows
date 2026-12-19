@@ -1,0 +1,7 @@
+segment_id,name,vertical,size_band,min_employees,max_employees
+LOG_MM,Logistics Mid-Market,Logistics,Mid-Market,101,1000
+LOG_ENT,Logistics Enterprise,Logistics,Enterprise,1001,1000000
+FS_SMB,Field Services SMB,Field Services,SMB,1,100
+FS_MM,Field Services Mid-Market,Field Services,Mid-Market,101,1000
+RET_MM,Retail Mid-Market,Retail,Mid-Market,101,1000
+HC_MM,Healthcare Mid-Market,Healthcare,Mid-Market,101,1000
