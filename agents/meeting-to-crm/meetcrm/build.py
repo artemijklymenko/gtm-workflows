@@ -66,8 +66,8 @@ def results_block(cfg, run, rows, n, ev, hy, v, live, build, truth=None):
          ""]
     if live:
         L += [f"Recorded live run: {live['passed']} of {live['total']} cases pass ({reports.pct(live['pass_rate'])}), verdict {live['verdict']}. See `reports/EVALS.md` for the side-by-side table.", ""]
-    L += ["![Baseline precision and recall by field](reports/charts/baseline_pr_by_field.png)", "",
-          "![Proposals by outcome](reports/charts/proposals_by_outcome.png)", RESULTS_END]
+    L += ["![Baseline precision and recall by field](../reports/charts/baseline_pr_by_field.png)", "",
+          "![Proposals by outcome](../reports/charts/proposals_by_outcome.png)", RESULTS_END]
     return "\n".join(L)
 
 
@@ -125,7 +125,7 @@ def main(build_dir=None, quiet=False, regenerate=True):
     (build / "notes/VALIDATION.md").write_text(validation.validation_md(v, plants))
     hy = {k: sum(1 for f in flags if f["flag"] == k) for k in ("quiet", "next_step_overdue", "close_date_past")}
     summary = {"notes": n, "evals": {"scorecard": sc, "metrics": metrics, "results": results}, "validation": v, "hygiene": hy, "plants": plants, "proposal_rows": rows}
-    readme = build / "README.md"
+    readme = build / "notes" / "DETAIL.md"
     if readme.is_file():
         text = readme.read_text()
         if RESULTS_START in text and RESULTS_END in text:

@@ -6,10 +6,13 @@ from conftest import HERE
 from agentkit.manifest import load_manifest
 
 README = (HERE / "README.md").read_text()
+DETAIL = (HERE / "notes/DETAIL.md").read_text()
+BOTH = README + "\n" + DETAIL   # the page and the detail that used to be on it
 THEMES = ["Planning and pay", "Leads and pipeline", "Quote to cash", "Customers and partners", "Systems and governance"]
-HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not",
-            "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
-PROSE = [HERE / "README.md", HERE / "DESIGN.md", HERE / "notes/CHANGELOG.md", HERE / "notes/VALIDATION.md", HERE / "prompts" / "README.md", HERE / "prompts" / "extract_update.system.txt",
+HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
+DETAIL_HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not",
+                   "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
+PROSE = [HERE / "README.md", HERE / "notes/DETAIL.md", HERE / "DESIGN.md", HERE / "notes/CHANGELOG.md", HERE / "notes/VALIDATION.md", HERE / "prompts" / "README.md", HERE / "prompts" / "extract_update.system.txt",
          HERE / "answer" / "PLANTED.md"] + sorted((HERE / "reports").glob("*.md")) + sorted((HERE / "out").glob("*.md"))
 FIRST_PERSON = re.compile(r"\b(?:I|me|my|mine|we|us|our|ours|I'm|I've|we're|we've|let's)\b", re.I)
 BANNED = ["seamless", "robust", "leverage", "comprehensive", "ensures"]
@@ -20,17 +23,19 @@ def code_free(text):
 
 
 def test_readme_length_and_heading_order():
-    assert 120 <= len(README.splitlines()) <= 175
+    assert len(README.split()) <= 900
     heads = re.findall(r"^## (.+)$", README, re.M)
     assert heads == HEADINGS
     assert README.splitlines()[0].startswith("# ") and "agent" not in README.splitlines()[0].lower()
-    tail = README.split("## What broke while building it")[1].strip()
+    assert re.findall(r"^## (.+)$", DETAIL, re.M) == DETAIL_HEADINGS
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    tail = DETAIL.split("## What broke while building it")[1].strip()
     assert "Filled in after" not in tail and 3 <= len([l for l in tail.splitlines() if l.startswith("- ")]) <= 6 and "A separate review" in tail
 
 
 def test_what_this_does_is_at_most_120_words():
     part = README.split("## What this does for a revenue team")[1].split("## In short")[0]
-    assert len(part.split()) <= 120
+    assert len(part.split()) <= 90
 
 
 def test_mermaid_flowchart_has_8_to_16_nodes():
@@ -42,7 +47,7 @@ def test_mermaid_flowchart_has_8_to_16_nodes():
 
 
 def test_limits_has_at_most_six_bullets_and_the_required_statements():
-    part = README.split("## Limits")[1].split("## Decisions")[0]
+    part = README.split("## Limits")[1].split("## In a real stack")[0]
     bullets = [l for l in part.splitlines() if l.startswith("- ")]
     assert len(bullets) <= 6
     low = part.lower()
@@ -50,11 +55,11 @@ def test_limits_has_at_most_six_bullets_and_the_required_statements():
 
 
 def test_one_sentence_says_the_live_run_is_wired_and_not_run():
-    assert "wired" in README and "has not been run" in README and "live/live_config.yaml" in README
+    assert "wired" in BOTH and "has not been run" in BOTH and "live/live_config.yaml" in BOTH
 
 
 def test_forecast_feed_sentence_names_the_other_build_once():
-    assert README.count("forecast-and-pipeline") == 1
+    assert BOTH.count("forecast-and-pipeline") == 1
 
 
 def test_no_first_person_in_any_prose_file():
@@ -83,7 +88,7 @@ def test_british_spelling_in_prose():
 
 
 def test_see_it_run_lines_are_real_lines_from_the_files():
-    part = README.split("## See it run")[1].split("## Results on the test data")[0]
+    part = DETAIL.split("## See it run")[1].split("## Results on the test data")[0]
     sources = "\n".join(p.read_text() for p in [HERE / "out" / "approval_cards.md", HERE / "out" / "field_history.csv", HERE / "out" / "dropped.csv"]
                         + sorted((HERE / "inputs" / "notes").glob("*.txt")))
     blocks = re.findall(r"```text\n(.*?)```", part, re.S)
@@ -94,18 +99,18 @@ def test_see_it_run_lines_are_real_lines_from_the_files():
 
 
 def test_results_section_is_embedded_charts_that_exist():
-    part = README.split("## Results on the test data")[1].split("## Where the model")[0]
+    part = DETAIL.split("## Results on the test data")[1].split("## Where the model")[0]
     pics = re.findall(r"!\[[^\]]+\]\(([^)]+)\)", part)
-    assert len(pics) >= 1 and all((HERE / p).is_file() for p in pics)
+    assert len(pics) >= 1 and all((HERE / "notes" / p).is_file() for p in pics)
     assert "synthetic" in part.lower()
     assert "<!-- results:start -->" in part and "<!-- results:end -->" in part
 
 
 def test_numbers_stated_in_the_readme_prose_match_config():
     cfg = yaml.safe_load((HERE / "config.yaml").read_text())
-    assert cfg["hygiene"]["stale_days"] == 21 and "(21)" in README
-    assert cfg["policy"]["expiry_days"] == 7 and "(7)" in README and "after 7 days" in README
-    assert "85 labelled" in README
+    assert cfg["hygiene"]["stale_days"] == 21 and "(21)" in BOTH
+    assert cfg["policy"]["expiry_days"] == 7 and "(7)" in BOTH and "after 7 days" in BOTH
+    assert "85 labelled" in BOTH
 
 
 def test_config_table_rows_in_the_readme_match_the_policy():
@@ -166,7 +171,7 @@ def test_prompt_readme_covers_each_prompt():
 
 
 def test_results_say_plainly_where_the_baseline_fails_and_what_the_template_scores_mean():
-    part = README.split("## Results on the test data")[1].split("## Where the model")[0]
+    part = DETAIL.split("## Results on the test data")[1].split("## Where the model")[0]
     assert "fails its adversarial bar" in part and "not caught by the instruction scan" in part and "No pattern was added" in part
     assert part.index("fails its adversarial bar") < part.index("**Notes.**")
     assert "not an accuracy on real notes" in part and "written by hand" in part
@@ -182,3 +187,19 @@ def test_the_in_short_section_exists_and_is_at_most_ten_lines():
     low = m.group(1).lower()
     assert "rule:" in low and "boundary:" in low and "decision" in low and "result on the synthetic data" in low
     assert README.index("## What this does for a revenue team") < README.index("## In short") < README.index("## The workflow on one page")
+
+
+def test_what_it_found_numbers_are_in_the_detail_or_the_reports():
+    part = README.split("## What it found")[1].split("## Limits")[0]
+    written = DETAIL + "\n".join(p.read_text() for p in sorted((HERE / "reports").glob("*.md")))
+    bullets = [l for l in part.splitlines() if l.startswith("- ")]
+    assert 1 <= len(bullets) <= 6
+    for n in re.findall(r"\d+(?:\.\d+)?", part):
+        assert re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", written), n
+    assert "fails its declared bar" in part and "not accuracy on real notes" in part
+
+
+def test_in_short_and_limits_say_the_scores_come_from_a_rules_baseline():
+    short = README.split("## In short")[1].split("## The workflow")[0]
+    assert "No live model run" in short and "rules baseline" in short
+    assert "No live model run" in README.split("## Limits")[1]

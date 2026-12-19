@@ -10,7 +10,7 @@ from meetcrm.build import main
 
 from agentkit.audit import verify
 
-GENERATED = ["inputs", "answer", "evals", "out", "reports", "notes/VALIDATION.md", "README.md"]
+GENERATED = ["inputs", "answer", "evals", "out", "reports", "notes/VALIDATION.md", "notes/DETAIL.md"]
 
 
 @pytest.fixture(scope="session")
