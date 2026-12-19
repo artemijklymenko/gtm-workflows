@@ -22,7 +22,7 @@ The data has known behaviours planted in it on purpose. They are listed in `PLAN
 
 **Two config files.** `company/company.yaml` holds company facts (prices, segments, team, stages). `data/generator_config.yaml` holds behaviour (win rates, cycle times, planted effects). The code holds no business numbers.
 
-**Dates.** The window is 1 Dec 2025 to 30 Nov 2026. There are 52 weekly snapshots, on Mondays from 1 Dec 2025 to 23 Nov 2026. The "as of" state is 30 Nov 2026, held in `deals.csv` (the open pipeline). A 53rd Monday (30 Nov) would also fit inside the window, but the brief says 52, so the open pipeline file plays that role.
+**Dates.** The window is 1 Dec 2025 to 30 Nov 2026. There are 52 weekly snapshots, on Mondays from 1 Dec 2025 to 23 Nov 2026. The "as of" state is 30 Nov 2026, held in `deals.csv` (the open pipeline). A 53rd Monday (30 Nov) would also fit inside the window, but the history is fixed at 52 snapshots, so the open pipeline file plays that role.
 
 **A deal belongs to its first life cycle.** Each deal is simulated end to end: stage durations, expected-close pushes, outcome, then it is cut at 30 Nov 2026. Deals that would close after that date stay open. Open deals in the data are therefore a fair mix of healthy, slow and stalled deals.
 
@@ -44,7 +44,7 @@ This is the one place where "all dates inside the window" is not true. Tests che
 
 **Forecast categories are set per stage, with rep habits.** For each deal and each stage, the category is drawn once from a table that depends on the rep's habit and on whether the deal will eventually win. A normal rep puts winners in Commit more often than losers. The over-committer puts almost everything late-stage in Commit. The sandbagger almost never uses Commit. This uses the future outcome to draw the category. That is how the generator creates a rep who is good or bad at calling deals. Analysts never see the outcome inside the category file.
 
-**Closed lost deals use category "Closed".** The brief lists four categories (Pipeline, Best Case, Commit, Closed) and no "Omitted". So Closed means "no longer open". Use stage or outcome to separate won from lost.
+**Closed lost deals use category "Closed".** The forecast categories are Pipeline, Best Case, Commit and Closed, with no "Omitted". So Closed means "no longer open". Use stage or outcome to separate won from lost.
 
 **Customer health has raw inputs only.** No score is computed. Customers are drawn from four hidden profiles (healthy, growing, loud at-risk, quiet at-risk). The profile drives the raw inputs and the churn or downgrade outcome. The profile is not written to any file.
 
