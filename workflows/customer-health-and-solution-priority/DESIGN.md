@@ -100,7 +100,7 @@ Scores are whole numbers 1-5 and effort is one value per solution, so request-le
 ## 9. How this maps into the CRM later
 A custom object "Solution request" linked to the company, with three score properties, stage and request date. On the company: health score, band, silent decline flag, top reasons, as-of month. A monthly job writes the company properties. Reports: at-risk companies by CSM, requests by solution with revenue, stage chart.
 
-## 10. Open decisions (owner to confirm)
+## 10. Open decisions
 - Component weights and the 70 / 55 band cut points. Choose a clean procedure (rule fixed in advance, or calibrate on the first half and test on the second) and re-run.
 - Too new to score: the 50% weight-available threshold, and the 3-month onboarding window. Also how a too-new customer's requests count in the lenses (now retention 0, expansion 0.5).
 - The silent decline rule (second opinion for large accounts): large = top quarter of customers under contract by revenue, worked out each month; 12% fall; 6 months of post-onboarding history. The top quarter was chosen after the answer key was known. Is a quarter the right share?
