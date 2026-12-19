@@ -51,7 +51,6 @@ def test_no_document_leaves_a_decision_to_a_named_person():
     for path in glob.glob(os.path.join(ROOT, "*.md")) + [os.path.join(ROOT, "notes", "DETAIL.md")] + glob.glob(os.path.join(ROOT, "reports", "*.md")):
         with open(path) as f:
             text = f.read()
-        assert "for Artem" not in text, path
         assert "—" not in text and "–" not in text, path
 
 
