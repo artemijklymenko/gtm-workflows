@@ -1,0 +1,384 @@
+{
+  "cases": {
+    "band-A-limit-at": {
+      "lines": [
+        "519910484188",
+        "519809127667"
+      ],
+      "quote_id": "456563025126",
+      "title": "NB-TEST band-A-limit-at"
+    },
+    "band-A-limit-over": {
+      "lines": [
+        "519906906355",
+        "519882446070"
+      ],
+      "quote_id": "456470681786",
+      "title": "NB-TEST band-A-limit-over"
+    },
+    "band-B-limit-at": {
+      "lines": [
+        "519877035238",
+        "519908697297"
+      ],
+      "quote_id": "456474281197",
+      "title": "NB-TEST band-B-limit-at"
+    },
+    "band-B-limit-over": {
+      "lines": [
+        "519839247572",
+        "519768767688"
+      ],
+      "quote_id": "456524774640",
+      "title": "NB-TEST band-B-limit-over"
+    },
+    "dd-credit-only-zero-list": {
+      "lines": [
+        null
+      ],
+      "quote_id": "456594075855",
+      "title": "NB-TEST dd-credit-only-zero-list"
+    },
+    "dd-no-list-price": {
+      "lines": [
+        "519884247265",
+        "519794674879"
+      ],
+      "quote_id": "456608475370",
+      "title": "NB-TEST dd-no-list-price"
+    },
+    "dd-no-recurring-lines": {
+      "lines": [
+        "519803722970"
+      ],
+      "quote_id": "456557625537",
+      "title": "NB-TEST dd-no-recurring-lines"
+    },
+    "ex01-auto-approved-standard": {
+      "lines": [
+        "519791074501",
+        "519846459620",
+        "519906903264"
+      ],
+      "quote_id": "456543225060",
+      "title": "NB-TEST ex01-auto-approved-standard"
+    },
+    "ex02-sales-manager-discount": {
+      "lines": [
+        "519919494377"
+      ],
+      "quote_id": "456601275610",
+      "title": "NB-TEST ex02-sales-manager-discount"
+    },
+    "ex03-vp-sales-36-month-term": {
+      "lines": [
+        "519839247552",
+        "519787474130"
+      ],
+      "quote_id": "456472481005",
+      "title": "NB-TEST ex03-vp-sales-36-month-term"
+    },
+    "ex04-finance-net-45": {
+      "lines": [
+        "519778471131"
+      ],
+      "quote_id": "456550424819",
+      "title": "NB-TEST ex04-finance-net-45"
+    },
+    "ex05-finance-hidden-discount-and-credit": {
+      "lines": [
+        "519844647127",
+        null
+      ],
+      "quote_id": "456522974453",
+      "title": "NB-TEST ex05-finance-hidden-discount-and-credit"
+    },
+    "ex06-sales-manager-month-to-month": {
+      "lines": [
+        "519846460642"
+      ],
+      "quote_id": "456472481006",
+      "title": "NB-TEST ex06-sales-manager-month-to-month"
+    },
+    "ex07-fix-quote-level-discount": {
+      "lines": [
+        "519880634600",
+        "519914097861"
+      ],
+      "quote_id": "456534225102",
+      "title": "NB-TEST ex07-fix-quote-level-discount"
+    },
+    "ex08-deal-desk-usd-mixed-terms": {
+      "lines": [
+        "519846460646",
+        "519783886047"
+      ],
+      "quote_id": "456561224935",
+      "title": "NB-TEST ex08-deal-desk-usd-mixed-terms"
+    },
+    "ex09-deal-desk-one-time-credit": {
+      "lines": [
+        "519810925769",
+        null
+      ],
+      "quote_id": "456440531156",
+      "title": "NB-TEST ex09-deal-desk-one-time-credit"
+    },
+    "fix-line-without-term": {
+      "lines": [
+        "519850043607",
+        "519844648174"
+      ],
+      "quote_id": "456552224998",
+      "title": "NB-TEST fix-line-without-term"
+    },
+    "fix-no-payment-terms": {
+      "lines": [
+        "519839251684",
+        "519859047633"
+      ],
+      "quote_id": "456467081436",
+      "title": "NB-TEST fix-no-payment-terms"
+    },
+    "net-30": {
+      "lines": [
+        "519841039592",
+        "519832042728"
+      ],
+      "quote_id": "456546825409",
+      "title": "NB-TEST net-30"
+    },
+    "net-31": {
+      "lines": [
+        "519853646039",
+        "519832042731"
+      ],
+      "quote_id": "456468881612",
+      "title": "NB-TEST net-31"
+    },
+    "net-60": {
+      "lines": [
+        "519846465724",
+        "519787475176"
+      ],
+      "quote_id": "456545025237",
+      "title": "NB-TEST net-60"
+    },
+    "net-61": {
+      "lines": [
+        "519833850060",
+        "519842850021"
+      ],
+      "quote_id": "456557625536",
+      "title": "NB-TEST net-61"
+    },
+    "one-time-credit": {
+      "lines": [
+        "519805510903",
+        null
+      ],
+      "quote_id": "456481481915",
+      "title": "NB-TEST one-time-credit"
+    },
+    "rounding-probe-exact-half": {
+      "lines": [
+        "519855470836",
+        "519837470936"
+      ],
+      "quote_id": "456555825375",
+      "title": "NB-TEST rounding-probe-exact-half"
+    },
+    "term-01m-autorenew": {
+      "lines": [
+        "519869844677",
+        "519766957279"
+      ],
+      "quote_id": "456545025236",
+      "title": "NB-TEST term-01m-autorenew"
+    },
+    "term-01m-fixed": {
+      "lines": [
+        "519809128645",
+        "519827131602"
+      ],
+      "quote_id": "456519375047",
+      "title": "NB-TEST term-01m-fixed"
+    },
+    "term-02m": {
+      "lines": [
+        "519782084800",
+        "519823525090"
+      ],
+      "quote_id": "456463481065",
+      "title": "NB-TEST term-02m"
+    },
+    "term-11m": {
+      "lines": [
+        "519787475140",
+        "519848243436"
+      ],
+      "quote_id": "456604875974",
+      "title": "NB-TEST term-11m"
+    },
+    "term-12m": {
+      "lines": [
+        "519921300678",
+        "519908697328"
+      ],
+      "quote_id": "456479681735",
+      "title": "NB-TEST term-12m"
+    },
+    "term-13m": {
+      "lines": [
+        "519812719829",
+        "519763370188"
+      ],
+      "quote_id": "456526574820",
+      "title": "NB-TEST term-13m"
+    },
+    "term-23m": {
+      "lines": [
+        "519821722826",
+        "519886041323"
+      ],
+      "quote_id": "456440531157",
+      "title": "NB-TEST term-23m"
+    },
+    "term-24m": {
+      "lines": [
+        "519772370148",
+        "519839251670"
+      ],
+      "quote_id": "456555825358",
+      "title": "NB-TEST term-24m"
+    },
+    "term-25m": {
+      "lines": [
+        "519906907355",
+        "519785689299"
+      ],
+      "quote_id": "456608475369",
+      "title": "NB-TEST term-25m"
+    },
+    "term-35m": {
+      "lines": [
+        "519827131608",
+        "519810927843"
+      ],
+      "quote_id": "456468881611",
+      "title": "NB-TEST term-35m"
+    },
+    "term-36m": {
+      "lines": [
+        "519905112256",
+        "519791077566"
+      ],
+      "quote_id": "456458531044",
+      "title": "NB-TEST term-36m"
+    },
+    "term-37m": {
+      "lines": [
+        "519880638674",
+        "519880638675"
+      ],
+      "quote_id": "456534225104",
+      "title": "NB-TEST term-37m"
+    },
+    "tier-A-first-at": {
+      "lines": [
+        "519846462688",
+        "519833847027"
+      ],
+      "quote_id": "456546825408",
+      "title": "NB-TEST tier-A-first-at"
+    },
+    "tier-A-first-over": {
+      "lines": [
+        "519919496432",
+        "519794669783"
+      ],
+      "quote_id": "456502631630",
+      "title": "NB-TEST tier-A-first-over"
+    },
+    "tier-A-last-at": {
+      "lines": [
+        "519768767691",
+        "519906907332"
+      ],
+      "quote_id": "456528375003",
+      "title": "NB-TEST tier-A-last-at"
+    },
+    "tier-A-last-over": {
+      "lines": [
+        "519835636979",
+        "519839249601"
+      ],
+      "quote_id": "456470681787",
+      "title": "NB-TEST tier-A-last-over"
+    },
+    "tier-B-first-at": {
+      "lines": [
+        "519823523044",
+        "519921299687"
+      ],
+      "quote_id": "456491831520",
+      "title": "NB-TEST tier-B-first-at"
+    },
+    "tier-B-first-over": {
+      "lines": [
+        "519906907338",
+        "519923085513"
+      ],
+      "quote_id": "456486430968",
+      "title": "NB-TEST tier-B-first-over"
+    },
+    "tier-B-last-at": {
+      "lines": [
+        "519809128637",
+        "519796478140"
+      ],
+      "quote_id": "456548625609",
+      "title": "NB-TEST tier-B-last-at"
+    },
+    "tier-B-last-over": {
+      "lines": [
+        "519823525077",
+        "519765162202"
+      ],
+      "quote_id": "456467081433",
+      "title": "NB-TEST tier-B-last-over"
+    },
+    "tier-C-first-at": {
+      "lines": [
+        "519772370137",
+        "519763370176"
+      ],
+      "quote_id": "456563025127",
+      "title": "NB-TEST tier-C-first-at"
+    },
+    "tier-C-first-over": {
+      "lines": [
+        "519851855041",
+        "519812719821"
+      ],
+      "quote_id": "456502631631",
+      "title": "NB-TEST tier-C-first-over"
+    },
+    "tier-C-last-at": {
+      "lines": [
+        "519805508812",
+        "519763370178"
+      ],
+      "quote_id": "456491831521",
+      "title": "NB-TEST tier-C-last-at"
+    },
+    "tier-C-last-over": {
+      "lines": [
+        "519924887755",
+        "519919497463"
+      ],
+      "quote_id": "456468881610",
+      "title": "NB-TEST tier-C-last-over"
+    }
+  }
+}

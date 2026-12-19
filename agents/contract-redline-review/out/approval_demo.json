@@ -1,0 +1,40 @@
+{
+  "audit_chain": "ok",
+  "audit_entries": 47,
+  "demo": [
+    {
+      "approver": "Lucia Ferrer",
+      "case": "approved by the deal owner",
+      "deal_id": "D00046",
+      "detail": "written to the CRM",
+      "proposal": "P-0037",
+      "status": "executed"
+    },
+    {
+      "approver": "Legal reviewer L1",
+      "case": "rejected by the named approver",
+      "deal_id": "D00046",
+      "detail": "nothing written",
+      "proposal": "P-0038",
+      "status": "rejected"
+    },
+    {
+      "approver": "Security approver S1",
+      "case": "edited by the approver, then approved",
+      "deal_id": "D00131",
+      "detail": "the edited wording was written",
+      "proposal": "P-0039",
+      "status": "executed"
+    },
+    {
+      "approver": "Pieter van Dalen",
+      "case": "changed after approval, refused",
+      "deal_id": "D00068",
+      "detail": "cannot execute P-0040: the file changed after approval (fingerprint mismatch)",
+      "proposal": "P-0040",
+      "status": "approved"
+    }
+  ],
+  "pending": 36,
+  "proposals": 40
+}

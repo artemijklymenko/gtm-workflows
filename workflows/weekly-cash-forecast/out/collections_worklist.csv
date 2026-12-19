@@ -1,0 +1,11 @@
+rank,customer_id,customer,csm_id,suggested_owner,overdue_eur,oldest_days_past_due,typical_lateness_days,days_later_than_pattern,disputed,usage_share,health_days_late,priority_score,reason
+1,C0015,Lowmoor Field Services,R20,finance,25399.00,117,5.0,112.0,false,0.38,12.0,120221.93,Customer has churned and the invoice is unpaid. 117 days past due.
+2,C0018,Cobalt Bay Transport,R19,finance,25855.25,35,10.0,25.0,false,0.25,34.0,47401.29,Customer has churned and the invoice is unpaid. 35 days past due.
+3,C0017,Kingsmead Cross Logistics,R20,finance,12924.00,70,2.0,68.0,false,0.31,28.0,42218.4,Customer has churned and the invoice is unpaid. 70 days past due.
+4,C0096,Linden Maintenance,R18,csm,2952.50,98,8.5,89.5,true,0.78,0.0,11760.79,Invoice INV-00263 disputed. 98 days past due.
+5,C0088,Drummond Maintenance,R18,csm,4190.42,31,5.0,26.0,true,0.83,0.0,7822.12,Invoice INV-00342 disputed. 31 days past due.
+6,C0110,Pendle Cross Installations,R20,csm,2117.00,32,8.5,23.5,true,0.57,0.0,3775.32,Invoice INV-00339 disputed. 32 days past due.
+7,C0043,Birchfield Bay Technical Services,R19,csm,2795.00,11,1.0,10.0,true,0.82,0.0,3726.67,Invoice INV-00360 disputed. 11 days past due.
+8,C0114,Gresham Point Retail,R19,csm,2462.50,17,6.0,11.0,false,0.36,0.0,3365.42,"17 days past due against a usual 6 days late, and health is declining. Usual lateness is the segment figure: little history."
+9,C0099,Blackthorn Cargo,R19,csm,874.23,27,4.0,23.0,false,0.67,0.0,1544.47,"27 days past due against a usual 4 days late, and health is declining. Usual lateness is the segment figure: little history."
+10,C0079,Rowanbank Cross Home Care,R20,finance,1302.00,39,38.0,1.0,false,0.67,0.0,1345.4,"39 days past due, in line with a usual 38 days late."

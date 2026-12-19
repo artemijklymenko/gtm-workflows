@@ -1,0 +1,285 @@
+# Every rule, threshold, seed and date for the order-to-fulfilment build.
+seed: 1212
+as_of: "2026-11-30"
+
+sim:
+  start: "2026-09-01T00:00:00"
+  tick_minutes: 15
+  cutoff: "14:00"
+  recon_time: "23:45"
+
+generator:
+  orders: 600
+  order_window_start: "2026-09-01"
+  order_window_end: "2026-11-30"
+  guest_share: 0.12
+  other_destination_share: 0.08
+  share_with_terminals: 0.35
+  share_badges_only: 0.65
+  badge_qty_min: 2
+  badge_qty_max: 40
+  terminal_qty_max: 12
+  planted:
+    duplicate_events: 30
+    out_of_order: 25
+    paid_twice: 6
+    payment_not_captured: 12
+    late_payment: 5
+    postcode_missing: 12
+    postcode_placeholder: 3
+    postcode_wrong_format: 3
+    country_not_shipped: 6
+    name_too_long: 14
+    photo_ref_missing: 10
+    photo_unreadable: 4
+    personalisation_mismatch: 12
+    duplicate_staff_no: 3
+    staff_no_format: 3
+    edit_after_submission: 6
+    benign_edit: 12
+    cancel_before_submission: 10
+    cancel_after_submission: 6
+    out_of_stock: 8
+    customs_missing: 6
+    payment_amount_mismatch: 3
+    account_not_found: 4
+    qty_out_of_range: 3
+    fix_whitespace: 40
+    fix_country: 25
+    fix_name_case: 30
+    fix_postcode_case: 15
+    skip_name_case: 6
+    name_at_limit: 10
+    name_padded_ok: 6
+    stale_edit: 3
+    vendor_partial_complete: 4
+    vendor_partial_never: 2
+    vendor_overship: 2
+    vendor_dup_update: 8
+    vendor_lost_response_days: 3
+  stock_zero_window: ["2026-10-13", "2026-10-26"]
+  stock_start: {TERM-W1: 3000, TERM-W1-POE: 1500}
+  stock_after_window: {TERM-W1-POE: 1500}
+
+catalogue:
+  BADGE-STD: {title: "Staff badge kit, standard", kind: badge, unit_price_eur: 8.90}
+  BADGE-PLUS: {title: "Staff badge kit, with lanyard", kind: badge, unit_price_eur: 11.40}
+  TERM-W1: {title: "Wall clock-in terminal", kind: terminal, unit_price_eur: 349.00}
+  TERM-W1-POE: {title: "Wall clock-in terminal, wired power", kind: terminal, unit_price_eur: 389.00}
+
+# Order of states matters for the matrix test and the reports.
+states: [received, awaiting_payment, validated, held, queued, submitted, in_production, part_shipped, shipped, cancelled, failed]
+transitions:
+  received: [awaiting_payment, cancelled]
+  awaiting_payment: [validated, held, cancelled]
+  validated: [queued, held, cancelled]
+  held: [validated, cancelled, failed]
+  queued: [submitted, held, cancelled, failed]
+  submitted: [in_production, part_shipped, shipped, cancelled, failed]
+  in_production: [part_shipped, shipped, failed]
+  part_shipped: [shipped, failed]
+  shipped: []
+  cancelled: []
+  failed: []
+
+intake:
+  orphan_hold_hours: 72
+  event_types: [order_created, payment_captured, order_edited, order_cancelled]
+
+validation:
+  name_max_chars: 28
+  role_max_chars: 32
+  staff_no_pattern: "^[A-Za-z0-9-]{1,10}$"
+  photo_ref_placeholders: ["", "tbc", "n/a", "-", "none"]
+  postcode_placeholders: ["", "n/a", "-", "tbc", "none", "0"]
+  qty_min: 1
+  qty_max: 500
+  amount_tolerance_eur: 0.01
+  payment_wait_hours: 48
+  ship_countries: [Austria, Belgium, Denmark, France, Germany, Ireland, Italy, Netherlands, Poland, Portugal, Spain, Sweden, United Kingdom, Switzerland, Norway]
+  eu_countries: [Austria, Belgium, Denmark, France, Germany, Ireland, Italy, Netherlands, Poland, Portugal, Spain, Sweden]
+  # Shape of a postcode per destination. Shape only: a well-formed code that does not belong to the city still passes.
+  postcode_formats:
+    Austria: {pattern: '^\d{4}$', example: "8010"}
+    Belgium: {pattern: '^\d{4}$', example: "9000"}
+    Denmark: {pattern: '^\d{4}$', example: "8000"}
+    France: {pattern: '^\d{5}$', example: "69001"}
+    Germany: {pattern: '^\d{5}$', example: "20095"}
+    Ireland: {pattern: '^[A-Z]\d{2} ?[A-Z0-9]{4}$', example: "D02 X285"}
+    Italy: {pattern: '^\d{5}$', example: "10121"}
+    Netherlands: {pattern: '^\d{4} ?[A-Z]{2}$', example: "3511 AB"}
+    Norway: {pattern: '^\d{4}$', example: "0150"}
+    Poland: {pattern: '^\d{2}-\d{3}$', example: "80-001"}
+    Portugal: {pattern: '^\d{4}-\d{3}$', example: "4000-001"}
+    Spain: {pattern: '^\d{5}$', example: "46001"}
+    Sweden: {pattern: '^\d{3} ?\d{2}$', example: "211 20"}
+    Switzerland: {pattern: '^\d{4}$', example: "4001"}
+    United Kingdom: {pattern: '^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$', example: "LS1 4AP"}
+  customs_fields: [declared_value_eur, tariff_code, contact_role]
+  country_aliases:
+    uk: United Kingdom
+    gb: United Kingdom
+    great britain: United Kingdom
+    england: United Kingdom
+    deutschland: Germany
+    de: Germany
+    espana: Spain
+    españa: Spain
+    es: Spain
+    nederland: Netherlands
+    holland: Netherlands
+    the netherlands: Netherlands
+    nl: Netherlands
+    france: France
+    fr: France
+    italia: Italy
+    it: Italy
+    polska: Poland
+    pl: Poland
+    belgique: Belgium
+    be: Belgium
+    sverige: Sweden
+    se: Sweden
+    osterreich: Austria
+    österreich: Austria
+    at: Austria
+    suisse: Switzerland
+    schweiz: Switzerland
+    ch: Switzerland
+    norge: Norway
+    no: Norway
+  name_particles: [van, von, der, den, de, del, da, di, la, le, ter]
+  fixes: [trim_whitespace, normalise_country, title_case_name, upper_postcode]
+  rules:
+    ADDR_POSTCODE_MISSING:
+      owner: customer
+      blocking: true
+      fix: "Ask the buyer for the postcode of {country}, then edit the order address."
+    ADDR_POSTCODE_FORMAT:
+      owner: customer
+      blocking: true
+      fix: "Postcode {value!r} does not have the shape of a {country} postcode (for example {example}). Ask the buyer to check it."
+    COUNTRY_NOT_SHIPPED:
+      owner: support
+      blocking: true
+      fix: "The vendor does not ship to {country}. Offer another carrier route or cancel and refund."
+    NAME_TOO_LONG:
+      owner: customer
+      blocking: true
+      fix: 'Name is {n} characters, the template allows {max}. Proposed name: "{proposal}". Ask the buyer to confirm it.'
+    PHOTO_REF_MISSING:
+      owner: customer
+      blocking: true
+      fix: "Ask the buyer to upload the photo for badge {badge_no} of line {line_no}."
+    PERSONALISATION_COUNT:
+      owner: customer
+      blocking: true
+      fix: "Line {line_no} orders {qty} badges but lists {rows} people. Ask the buyer for the missing rows or a corrected quantity."
+    OUT_OF_STOCK:
+      owner: support
+      blocking: true
+      fix: "Only {available} of {sku} available, {qty} ordered. Offer a backorder or a split shipment."
+    CUSTOMS_MISSING:
+      owner: customer
+      blocking: true
+      fix: "{country} is outside the EU. Ask the buyer for: {missing}."
+    QTY_OUT_OF_RANGE:
+      owner: support
+      blocking: true
+      fix: "Line {line_no} quantity {qty!r} is not a whole number from {min} to {max}. Confirm the intended quantity with the buyer."
+    STAFF_NO_FORMAT:
+      owner: customer
+      blocking: true
+      fix: "Staff number {value!r} on line {line_no} is not 1 to 10 letters, digits or hyphens. Ask the buyer for the right one."
+    DUPLICATE_STAFF_NO:
+      owner: customer
+      blocking: true
+      fix: "Staff number {value} appears {n} times on line {line_no}. Ask the buyer which rows are real."
+    PAYMENT_AMOUNT_MISMATCH:
+      owner: finance
+      blocking: true
+      fix: "Captured EUR {paid:.2f} but the order total is EUR {total:.2f}. Collect the difference or correct the order."
+    DOUBLE_PAYMENT:
+      owner: finance
+      blocking: false
+      fix: "Payment {second} duplicates {first}. Refund one capture. The order carries on."
+    PAYMENT_NOT_CAPTURED:
+      owner: finance
+      blocking: false
+      fix: "No payment {hours} hours after the order. Chase the buyer or cancel the order."
+    ACCOUNT_NOT_FOUND:
+      owner: support
+      blocking: false
+      fix: "Customer reference {ref} is not an account. Link the right account or treat as a guest. The order carries on."
+    EDIT_AFTER_SUBMISSION:
+      owner: support
+      blocking: false
+      fix: "Order edited after the vendor received it. The vendor copy is unchanged. Ask the vendor to amend or plan a reprint."
+    CANCEL_TOO_LATE:
+      owner: finance
+      blocking: false
+      fix: "Vendor refused the cancellation ({why}). Decide on a return or a refund."
+    VENDOR_REJECTED_LINE:
+      owner: support
+      blocking: true
+      fix: "Vendor rejected {key}: {why}. Fix the cause (for a photo, ask the buyer for a new file) and release the line."
+    VENDOR_SUBMIT_FAILED:
+      owner: support
+      blocking: true
+      fix: "Line {key} could not reach the vendor after {attempts} attempts. Check the vendor connection, then release the line."
+    TRACKING_CONFLICT:
+      owner: support
+      blocking: false
+      fix: "Tracking number {tracking} is on orders {first} and {second}. Ask the vendor for the right number for {second}."
+    ORPHAN_EVENT:
+      owner: support
+      blocking: false
+      fix: "Received {kind} for {order_id} but never saw the order being created. Check the shop for a lost create event."
+    VALIDATION_ERROR:
+      owner: support
+      blocking: true
+      fix: "The order could not be read ({why}). Check the order data in the shop."
+
+vendor:
+  mode: honours_keys          # honours_keys | ignores_keys
+  production_delay_hours: [6, 36]
+  ship_delay_hours: [24, 96]
+  partial_rest_delay_hours: [48, 72]
+  poll_minutes: 60
+  max_batch_loops: 3
+
+batching:
+  retry_minutes: [30, 60, 120, 240, 480]
+  max_redrives: 3
+
+monitor:
+  queue_age_alert_hours: 26
+  error_rate_alert: 0.25
+  error_rate_window_hours: 24
+  error_rate_min_calls: 4
+  exception_wait_alert_hours: 48
+  exception_wait_alert_count: 10
+  eval_minutes: 60
+
+reconcile:
+  paid_not_submitted_hours: 30
+  not_acknowledged_hours: 3
+  stuck_hours:
+    awaiting_payment: 168
+    held: 120
+    queued: 30
+    submitted: 48
+    in_production: 168
+    part_shipped: 168
+
+people:
+  support_hours: [2, 30]
+  customer_hours: [12, 120]
+  finance_hours: [4, 48]
+  silent_share: 0.10
+
+paths:
+  inputs: inputs
+  answer: answer
+  out: out
+  reports: reports

@@ -1,0 +1,29 @@
+{
+  "action": "post_review_note",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:20:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Each invoice is payable within one hundred and twenty days of the invoice date.",
+    "subject to the limit",
+    "The Customer may audit the Supplier's compliance with this Agreement once in any 12 month period on at least 5 days' wri"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:20:00",
+  "fingerprint": "b95928d79f41f5e363cf0c46293359b51a261932213977281e5b13e1a943257c",
+  "id": "P-0021",
+  "note": "",
+  "payload": {
+    "changes": 3,
+    "deal_id": "D00666",
+    "review": "out/reviews/D00666.md"
+  },
+  "proposed_by": "redline-agent",
+  "reason": "Review page for the deal owner",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "crm:deal/D00666"
+}

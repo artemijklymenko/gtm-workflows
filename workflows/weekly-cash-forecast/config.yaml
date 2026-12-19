@@ -1,0 +1,80 @@
+# Every rule, threshold, seed and the as-of date of the build.
+seed: 20261211                  # generator seed (invoice and payment ledger)
+as_of: 2026-11-30               # the last Monday; ledger rows are dated before this day
+window_start: 2025-12-01
+data_dir: data/out              # relative to the repo root
+horizon_weeks: 13
+horizons: [1, 4, 8, 13]         # backtest horizons in weeks (cumulative cash)
+warm_up_weeks: 8
+
+lateness:
+  history_invoices: 6           # settled invoices used for typical lateness
+  decay: 0.7                    # weight multiplier per step back
+  min_history: 3                # fewer settled invoices: use the segment figure
+  segment_history: 60           # settled invoices pooled for the segment figure
+  segment_min: 8                # fewer than this in the segment: company figure
+  overdue_floor_days: 7         # an invoice already past its expected date is placed this far after Monday
+
+trend:
+  window: 5                     # settled invoices in the slope
+  min_invoices: 4
+  min_slope_days: 1.0           # smaller slopes are noise
+  steps_ahead: 3
+  cap_days: 30
+
+at_risk:
+  days_past_due: 45
+  weight: 0.5
+  delay_days: 28
+
+renewal:
+  base: 0.92
+  base_downgraded: 0.75
+  usage_low: 0.60
+  usage_low_penalty: 0.25
+  usage_mid: 0.75
+  usage_mid_penalty: 0.10
+  late_high_days: 15
+  late_high_penalty: 0.25
+  late_mid_days: 5
+  late_mid_penalty: 0.10
+  floor: 0.10
+
+ageing_buckets: [30, 60, 90]    # 1-30, 31-60, 61-90, 90+
+
+worklist:
+  min_days_past_due: 5
+  excess_over_pattern_days: 7
+  always_days_past_due: 30
+  cs_usage_below: 0.75
+  cs_late_days: 10
+
+early_warning:
+  min_invoices: 4
+  window: 5
+  min_slope_days: 2.0
+  min_latest_lateness: 7
+  breach_margin_days: 14
+  breach_lookback: 3
+  lead_days_min: 30             # a flag counts as early if it came this long before the churn or downgrade date
+
+seed_check:
+  seeds: [11, 22, 33, 44]    # other draws of the generator, used only for the seed check
+
+report:
+  top_late_payers: 8
+  method: auto                  # auto = the method with the lowest 4-week error in the backtest
+  run_rate_weeks: 8
+  good_wape: 0.15               # a method is called good at a horizon only below this error
+
+# Generator only: planted payment behaviour. The forecast code never reads these.
+generator:
+  billing_mix: {annually: 0.50, quarterly: 0.32, monthly: 0.18}   # used when a customer has no quote. Annual is rarer than in the quotes so that more customers have a payment history
+  profile_mix: {early: 0.12, typical: 0.58, chronic: 0.14}        # the rest is decided by health, see below
+  deteriorating_if_declining: 0.70
+  deteriorating_otherwise: 0.06
+  deteriorating_min_invoices: 4
+  declining_late_days: 6        # average of invoice_days_late_90d in the last known months
+  partial_share: 0.07
+  dispute_rate: 0.05
+  write_off_after_days: 120

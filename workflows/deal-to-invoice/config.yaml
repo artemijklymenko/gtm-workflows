@@ -1,0 +1,202 @@
+# Every rule and threshold of the build. Items marked ASSUMPTION are choices, not learned from data.
+# Money rules are in the code (Decimal, half-up, cents). Presentation choices (chart sizes, colours) are in the code.
+
+data_dir: data/out              # relative to the repo root
+inputs_dir: workflows/deal-to-invoice/inputs
+answer_dir: workflows/deal-to-invoice/answer
+reports_dir: workflows/deal-to-invoice/reports
+seed: 20261201                  # default seed of the pipeline simulation (fix delays, faults)
+report_seeds: 20                # seeds 1..N used for pooled numbers in the reports
+
+scope:
+  window_start: 2025-12-01      # every closed-won deal that closed in this window enters the pipeline; one without an accepted quote fails the gate
+  window_end: 2026-11-30
+  quote_status: accepted
+
+company:
+  seller_country: Germany       # ASSUMPTION: company/ does not say where Nethbrook is based. Open decision.
+  allowed_currencies: [EUR]
+
+# Simplified tax. The rates are placeholders for the build, not current law. Not tax advice.
+vat:
+  rates:                        # percent, by customer country
+    Germany: 19
+    France: 20
+    Spain: 21
+    Netherlands: 21
+    Austria: 20
+    Denmark: 25
+    Belgium: 21
+    Ireland: 23
+    Poland: 23
+    Portugal: 23
+    Italy: 22
+    Sweden: 25
+  prefix:                       # VAT ID prefix by country
+    Germany: DE
+    France: FR
+    Spain: ES
+    Netherlands: NL
+    Austria: AT
+    Denmark: DK
+    Belgium: BE
+    Ireland: IE
+    Poland: PL
+    Portugal: PT
+    Italy: IT
+    Sweden: SE
+    United Kingdom: GB
+  id_body_pattern: "^[0-9A-Z]{8,12}$"      # what must follow the prefix (format check only, no registry lookup)
+  eu_countries: [Germany, France, Spain, Netherlands, Austria, Denmark, Belgium, Ireland, Poland, Portugal, Italy, Sweden]
+
+gate:
+  line_sum_tolerance_eur: 0.01  # quote total vs total rebuilt from the lines. The largest gap in the shared data is 0.004.
+  unit_factor: {seat_month: 12, year: 1, once: 1}    # line value = unit price x quantity x factor (annual value for recurring lines)
+  email_pattern: "^[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}$"
+  deal_amount_check:            # the deal amount (annual recurring) against the quote's annual recurring value rebuilt from its lines
+    mode: warn                  # warn: reported, nothing blocked. block: a difference above the tolerance goes to the fix queue. OPEN DECISION.
+    tolerance_pct: 1.0          # ASSUMPTION: a difference above this share of the deal amount is reported. The shared data ties them to within 1.4 percent.
+  manual_only: [no_accepted_quote, deal_amount_differs_from_quote, invalid_payment_terms, invalid_term, build_failed, gate_error, requote_after_invoice, changed_after_ready]   # fix rows no owner correction in this simulation can close: they stay open
+  payment_terms_days: {min: 1, max: 365}   # a whole number of days within these bounds. ASSUMPTION: bounds are a choice, not learned from data
+  term_months: {min: 1, max: 60}           # a whole number of months within these bounds, on the quote and on every recurring line. ASSUMPTION
+  owner_roles:
+    requote_after_invoice: finance_ops    # a second quote for a deal and period that already has an invoice: a person decides (credit note path not built)
+    changed_after_ready: finance_ops      # the deal changed between ready and send: the send stops and a person decides
+    invalid_payment_terms: sales_ops
+    invalid_term: sales_ops
+    build_failed: sales_ops
+    gate_error: sales_ops
+    no_accepted_quote: sales_ops
+    deal_amount_differs_from_quote: sales_ops
+    no_legal_entity: finance_ops
+    no_billing_contact: account_manager
+    no_vat_id: finance_ops
+    bad_vat_id_format: finance_ops
+    no_po_number: account_manager
+    lines_do_not_add_up: sales_ops
+    currency_unsupported_or_mismatch: finance_ops
+    no_payment_terms: sales_ops
+    no_term: sales_ops
+    no_billing_frequency: sales_ops
+    billing_frequency_conflict: finance_ops
+  fix_fields:                   # which corrected fields a fix row for each reason brings in (scope:field)
+    requote_after_invoice: []
+    changed_after_ready: []
+    invalid_payment_terms: []
+    invalid_term: []
+    build_failed: []
+    gate_error: []
+    no_accepted_quote: []
+    deal_amount_differs_from_quote: []
+    no_legal_entity: ["billing:legal_entity"]
+    no_billing_contact: ["billing:billing_contact_name", "billing:billing_contact_email"]
+    no_vat_id: ["billing:vat_id"]
+    bad_vat_id_format: ["billing:vat_id"]
+    no_po_number: ["billing:po_number"]
+    lines_do_not_add_up: ["crm:unit_price"]
+    currency_unsupported_or_mismatch: ["billing:billing_currency"]
+    no_payment_terms: ["crm_quote:payment_terms_days"]
+    no_term: ["crm:term_months"]
+    no_billing_frequency: ["crm:billing_frequency"]
+    billing_frequency_conflict: ["billing:billing_frequency"]
+  fix_delay_hours:              # ASSUMPTION: calendar hours from entering the fix queue to the corrected record, drawn uniformly
+    finance_ops: [24, 96]
+    sales_ops: [8, 72]
+    account_manager: [24, 120]
+
+builder:
+  service_start_offset_days: 5  # ASSUMPTION: service starts this many days after the close date
+  period_months: {monthly: 1, quarterly: 3, annually: 12}
+  prorate_first_period: {monthly: true, quarterly: true, annually: false}   # calendar-aligned periods with a stub first period where true
+  payment_terms_unit: days
+
+sim:
+  tick_minutes: 15
+  lead_days: 1                  # simulation starts this many days before the first close
+  tail_days: 30                 # and ends this many days after the last close
+  invoice_status_issued_on_create: true
+
+sender:
+  max_attempts: 6               # operations (sends and lookups) before the dead-letter queue
+  backoff_base_minutes: 15
+  backoff_factor: 2
+  backoff_cap_minutes: 480
+  lookup_before_first_send: true   # the first step for a new item is a lookup by key, so a lost queue adopts what finance already holds
+dlq:
+  redrive_hour: 9               # daily, for items that ran out of attempts. Rejected items are never redriven.
+  max_redrives: 5
+
+reconciliation:
+  run_hour: 6                   # daily, simulated clock
+  grace_hours: 12               # an expected invoice is missing only after the deal has been ready this long
+  inactive_statuses: [void, cancelled]   # an invoice in one of these states counts as missing
+
+monitor:
+  interval_minutes: 60
+  queue_age_minutes: 120        # signal 1
+  error_window_minutes: 60      # signal 2
+  error_rate: 0.5
+  error_min_calls: 4
+  recon_gap_count: 1            # signal 3, from the last daily reconciliation
+
+finance_stub:
+  honors_idempotency_key: true  # ASSUMPTION. Open decision.
+  reject_reasons: [customer_not_in_finance_master, vat_id_rejected, period_locked]
+
+# Default faults: moderate, with one outage and one slow period that contain real close dates.
+faults:
+  timeout_rate: 0.05            # per call, nothing created
+  lost_response_rate: 0.03      # per create call, invoice created but the reply is lost
+  duplicate_delivery_rate: 0.03 # per create call, the request arrives twice
+  reject_rate: 0.06             # per deal, finance rejects every invoice of the deal with one reason
+  outage: {start: "2026-06-23T06:00:00", end: "2026-06-24T18:00:00"}
+  slow: {start: "2026-08-17T00:00:00", end: "2026-08-31T23:59:00", timeout_rate: 0.5, latency_minutes: 20}
+
+# Chaos tests: stress rates, each fault alone and all together, several seeds.
+chaos:
+  seeds: [1, 2, 3, 4, 5, 6]
+  timeout_rate: 0.30
+  lost_response_rate: 0.20
+  duplicate_delivery_rate: 0.20
+  reject_rate: 0.15
+  outage: {start: "2026-06-23T06:00:00", end: "2026-06-25T18:00:00"}
+  slow: {start: "2026-08-17T00:00:00", end: "2026-08-31T23:59:00", timeout_rate: 0.6, latency_minutes: 20}
+
+report:
+  small_sample_deals: 50        # a group of fewer deals than this is marked small sample
+  compare_abs_eur: 1            # raw comparison of quote values with the deal amount: a difference above this many EUR
+  compare_pct: 10               # or above this share of the deal amount
+
+# Detection scenario without a finance fault: the sender worker is stopped (nothing is attempted).
+scenarios:
+  worker_down: {start: "2026-10-16T08:00:00", end: "2026-10-19T08:00:00"}   # D00775 becomes ready in it at the default seed
+
+# The generator. Its own seed. Rates are per customer unless stated.
+generator:
+  seed: 7
+  close_hour_range: [8, 18]
+  gaps:
+    no_legal_entity: 0.10
+    no_billing_contact: 0.10
+    no_vat_id: 0.20               # of customers that need one
+    bad_vat_id_format: 0.10       # of customers that need one
+    wrong_vat_id_valid_format: 0.08   # not detectable by a format check, by design
+    wrong_contact_valid_email: 0.08   # not detectable, by design
+    po_required_share: 0.25
+    no_po_number: 0.40            # of customers that require a PO
+    currency_mismatch: 0.08
+    billing_frequency_conflict: 0.10
+  crm_edits:                      # per in-scope quote, edits made after acceptance
+    lines_do_not_add_up: 0.10
+    no_billing_frequency: 0.06
+    no_term: 0.06
+  baseline:                       # ASSUMPTION: the old manual process. Typed in, not measured.
+    median_days: 6
+    sigma: 0.6                    # log-normal body
+    tail_share: 0.15              # share of deals that were forgotten for a while
+    tail_extra_days: [14, 35]
+    min_days: 1
+  finance_errors:                 # injected after a run, for the reconciliation validation
+    per_kind: 3
+    kinds: [deleted, duplicate, amount, customer, orphan, one_cent, currency, vat_rate, vat_amount, entity, vat_id, period_dates, due_date, void]
+    overlapping: [two_on_one_deal, plus_minus]    # per_kind cases each: two different errors on one deal, and +x on one invoice with -x on another invoice of the same deal
