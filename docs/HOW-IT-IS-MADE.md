@@ -20,9 +20,9 @@ Every build uses the same accounts, reps, deals and customers, so the builds agr
 
 | Item | What it is |
 | --- | --- |
-| `README.md` | The page to read: what the build does for a revenue team, its limits, the workflow on one page and what it found. |
+| `README.md` | The page to read, under 900 words: what the build does for a revenue team, the rule in short, the workflow on one page, what it found, its limits and where it would live in a real stack. |
 | `DESIGN.md` | The thinking, written before the code: the problem, the rules and their reasons, what was cut. |
-| `notes/` | The change log, and for most builds a validation page that compares the result with what was planted in the data. |
+| `notes/` | The longer detail behind the page, the change log, and for most builds a validation page that compares the result with what was planted in the data. |
 | `build.yaml` | A small card: title, question, result, how to run and test. The catalogue, the front page list and the CI jobs are generated from these. |
 | `config.yaml` | The thresholds and rules, kept out of the code. |
 | `run.py` | Runs the build. One command rebuilds every output. |
@@ -37,14 +37,14 @@ An agent build adds `agent.yaml` (what the agent may read, write and spend, and 
 1. **A design page first.** The problem, the workflow on one page, the rules and their reasons, and what "working" means.
 2. **The build**, in small changes, each with a line in the build's change log.
 3. **An independent review.** A second session that did not see the build being made tries to break it: it removes a check to see whether a test notices, feeds bad input, and traces every number on the page back to a file.
-4. **What the review found goes on the page**, under "What broke while building it".
+4. **What the review found is written up**, in the build's detail notes under "What broke while building it", with the main points on the page.
 5. **Checks.** Every build's tests and run command, then a comparison of the rebuilt files with the committed ones. A report that does not rebuild identically fails.
 
 Behaviours were planted in the shared data on purpose and listed in `data/PLANTED_PATTERNS.md`. A build is compared with that list after it runs. Where a threshold was set after the list had been read, the build's validation page says so.
 
 ### Where the repository falls short of this
 
-- **Seven builds are older than the page standard.** Quote approval routing, forecast and pipeline, customer health and solution priority, segment coverage, deal to invoice, buying-signal routing and AI account scoring were made between 30 November and 6 December 2026. Their pages are laid out differently from the later ones, and their change logs are long because they were corrected over several rounds.
+- **Seven builds are older than the rest.** Quote approval routing, forecast and pipeline, customer health and solution priority, segment coverage, deal to invoice, buying-signal routing and AI account scoring were made between 30 November and 6 December 2026 and corrected over several rounds, so their change logs and detail notes are long.
 - **The other sixteen builds and the agent controls kit were each made in one pass** on 11 and 12 December 2026: a design page, the build, one independent review and its fixes.
 - **The independent review is a second AI agent session.** No person from finance, sales or legal has reviewed any build.
 - **The work has one author.**

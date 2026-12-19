@@ -88,7 +88,7 @@ An agent build adds more. ai-account-scoring was built before the shared kit, so
 
 ### Where to read next
 
-- For the reasoning behind a build, read its `DESIGN.md`. For what went wrong, read the "What broke while building it" section and `notes/CHANGELOG.md`.
+- For the reasoning behind a build, read its `DESIGN.md`. For what went wrong, read "What broke while building it" in `notes/DETAIL.md`, and `notes/CHANGELOG.md`.
 - For how the pieces fit together, read [How this is made](HOW-IT-IS-MADE.md). For the controls every agent shares, read [agentkit/README.md](../agentkit/README.md).
 - For a negative result written up in full, read `agents/ai-account-scoring/notes/VALIDATION.md`.
 - For a build tested by breaking its own integration on purpose, read `workflows/deal-to-invoice/README.md`. For a backtest that recovers what was planted and little else, read `workflows/buying-signal-routing/README.md`.
