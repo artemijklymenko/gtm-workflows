@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "7874d0fafb5587162078bab51138d50bbe09aab26dd77a96ae0dd555970a34a6",
+  "created_at": "2026-07-31T09:00:00",
+  "decided_at": "2026-07-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "# Calcolatore ROI"
+  ],
+  "executed_at": "2026-07-31T09:00:00",
+  "expires_at": "2026-08-30T09:00:00",
+  "fingerprint": "7874d0fafb5587162078bab51138d50bbe09aab26dd77a96ae0dd555970a34a6",
+  "id": "P-0006",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-9371a59b6a",
+    "page": "roi",
+    "partner": "P-007",
+    "rule": "C09",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C09 found on P-007 roi",
+  "result": {
+    "finding": "F-9371a59b6a",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-9371a59b6a"
+}

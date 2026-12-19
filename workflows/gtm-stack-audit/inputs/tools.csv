@@ -1,0 +1,23 @@
+tool_id,name,category,owner_team,purpose,crm_link,stores_personal_data,creates_records,admin_user
+T01,CRM,CRM,Sales,"System of record for accounts, deals and customers",self,true,true,R17
+T02,Sales engagement A,Sales engagement,Sales,Email and call sequences for outbound and follow-up,both,true,true,R17
+T03,Data enrichment A,Data enrichment,RevOps,Adds contact and company fields to CRM records,writes,true,false,R17
+T04,Data enrichment B,Data enrichment,Marketing,Adds contact and company fields to leads,writes,true,false,R17
+T05,Conversation recording,Conversation recording,Sales,Records and analyses sales calls,writes,true,true,R17
+T06,E-signature,E-signature,Sales,Signs order forms and amendments,writes,true,true,R17
+T07,Scheduling links,Scheduling links,Sales,Lets prospects book meetings,writes,true,true,R17
+T08,Intent data,Intent data,Marketing,Shows which accounts are researching the category,writes,false,false,R17
+T09,BI dashboards,BI dashboards,RevOps,Dashboards over CRM and finance data,reads,false,false,R17
+T10,CPQ add-on,CPQ add-on,Sales,Builds quotes with price rules inside the CRM,writes,false,true,R17
+T11,Dialler,Dialler,Sales,Phone calling with call logging,both,true,true,R17
+T12,Marketing automation,Marketing automation,Marketing,"Email campaigns, forms and landing pages",both,true,true,M01
+T13,Webinar platform,Webinar platform,Marketing,Hosts webinars and collects registrations,reads,true,true,X03
+T14,Customer success platform,Customer success platform,Customer Success,Health scores and renewal tracking for customers,reads,true,true,R18
+T15,Contract storage,Contract storage,Finance,Stores signed contracts and tracks renewal dates,writes,true,true,R16
+T16,Chat widget,Chat widget,Marketing,Live chat on the website,writes,true,true,
+T17,Lead routing add-on,Lead routing add-on,,Assigns inbound leads to owners in the CRM,writes,false,false,R17
+T18,Sales content library,Sales content library,Sales,"Shared decks, one-pagers and battle cards",none,false,false,R02
+T19,Prospect video,Prospect video,Sales,Records and sends short personal videos to prospects,none,true,true,R12
+T20,Survey tool,Survey tool,Customer Success,Customer and prospect surveys,none,false,false,
+T21,Data warehouse sync,Data warehouse sync,RevOps,Copies CRM tables to the warehouse,reads,true,false,
+T22,List cleaning,List cleaning,Marketing,Validates and de-duplicates email and phone lists,none,true,false,M07

@@ -1,0 +1,5 @@
+id,month,partner_id,page,rule_id,severity,status,escalated,first_month,months_open,source,review,review_note,quote
+F-491cdb8b1a,2026-09,P-026,pricing,C01,high,new,no,2026-09,1,rules,pending,,"Set-up for the Business tier takes two days at EUR 1,200 per day."
+F-6c570c3726,2026-09,P-037,home,C02,high,new,no,2026-09,1,model,pending,,Go-live dates are guaranteed in the project plan.
+F-6fbe3fa063,2026-09,P-033,home,C03,high,new,no,2026-09,1,rules,pending,,Planners often ask whether a certified partner is needed for go-live.
+F-a486457d04,2026-09,P-058,home,C03,high,new,no,2026-09,1,rules,pending,,Planners often ask whether a certified partner is needed for go-live.

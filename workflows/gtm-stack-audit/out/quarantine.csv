@@ -1,0 +1,4 @@
+file,line,reason,row
+seats.csv,255,duplicate seat: the first row for this tool and user is kept,tool_id=T07;user_id=R05;seat_type=standard;assigned_date=2025-06-01
+seats.csv,256,user_id not in users.csv,tool_id=T07;user_id=U999;seat_type=standard;assigned_date=2025-06-01
+usage_monthly.csv,1687,key_actions out of range: -5,month=2026-03-01;tool_id=T09;user_id=F02;logins=1;key_actions=-5

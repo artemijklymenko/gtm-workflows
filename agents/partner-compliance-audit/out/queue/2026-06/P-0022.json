@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "0e5f15b1467a45e7ba834ad0cc6d048d3704b49a805f7a898afccb6f6d4735cb",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Il tracciamento GPS dei veicoli \u00e8 incluso nel livello Business."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "0e5f15b1467a45e7ba834ad0cc6d048d3704b49a805f7a898afccb6f6d4735cb",
+  "id": "P-0022",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-c438fd23fb",
+    "page": "home",
+    "partner": "P-007",
+    "rule": "C06",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C06 found on P-007 home",
+  "result": {
+    "finding": "F-c438fd23fb",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-c438fd23fb"
+}

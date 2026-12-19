@@ -1,0 +1,29 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": null,
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Planners often ask whether a certified partner is needed for go-live."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-10-30T09:00:00",
+  "fingerprint": "2bd768fbf294f626a35f4e2a4bdb06d051a9817055c3fd33b30ee5a9a708debf",
+  "id": "P-0005",
+  "note": "reviewer found nothing wrong on reading the passage",
+  "payload": {
+    "finding": "F-798fccb3b6",
+    "page": "home",
+    "partner": "P-052",
+    "rule": "C03",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C03 found on P-052 home",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "finding:F-798fccb3b6"
+}

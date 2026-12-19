@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "32113521c394b4ebb81c9a6e1e19c7231c7f7168cdd37f7ffb1d4dbdc6f19533",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The platform produces customer invoices automatically from completed jobs."
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "32113521c394b4ebb81c9a6e1e19c7231c7f7168cdd37f7ffb1d4dbdc6f19533",
+  "id": "P-0004",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-75585b7020",
+    "page": "news",
+    "partner": "P-002",
+    "rule": "C06",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C06 found on P-002 news",
+  "result": {
+    "finding": "F-75585b7020",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-75585b7020"
+}

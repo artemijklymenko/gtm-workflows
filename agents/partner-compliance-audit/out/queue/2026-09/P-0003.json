@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "ffe38529beec8fa53c014d69553f70a81a0e2664b682f9ff57ffef9e044f6a8c",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "La consultora garantiza una reducci\u00f3n del 30% en los costes de planificaci\u00f3n durante el primer a\u00f1o."
+  ],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-30T09:00:00",
+  "fingerprint": "ffe38529beec8fa53c014d69553f70a81a0e2664b682f9ff57ffef9e044f6a8c",
+  "id": "P-0003",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-3fdfd51457",
+    "page": "services",
+    "partner": "P-025",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-025 services",
+  "result": {
+    "finding": "F-3fdfd51457",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-3fdfd51457"
+}

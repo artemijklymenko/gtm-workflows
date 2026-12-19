@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "4839c9ea8e8f1666ba9f8fc4dc051512cd4b12cd0c951dca7fb86b0acedbd0d5",
+  "created_at": "2026-07-31T09:00:00",
+  "decided_at": "2026-07-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "A full return on the investment is promised within six months."
+  ],
+  "executed_at": "2026-07-31T09:00:00",
+  "expires_at": "2026-08-30T09:00:00",
+  "fingerprint": "4839c9ea8e8f1666ba9f8fc4dc051512cd4b12cd0c951dca7fb86b0acedbd0d5",
+  "id": "P-0010",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-bdb5a802eb",
+    "page": "roi",
+    "partner": "P-048",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-048 roi",
+  "result": {
+    "finding": "F-bdb5a802eb",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-bdb5a802eb"
+}

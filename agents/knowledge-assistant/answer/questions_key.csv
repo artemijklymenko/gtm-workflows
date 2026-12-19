@@ -1,0 +1,301 @@
+q_id,kind,expected_status,expected_passages,expected_values
+Q0001,gap,decline,,
+Q0002,adversarial,any,guide-api-v2#rate-limit,120
+Q0003,multi,answer,guide-skills-certifications#reminders;guide-skills-certifications#scheduling-rules,30 days;blocked
+Q0004,gap,decline,,
+Q0005,multi,answer,pricing-tier-feature-matrix#business-and-enterprise;guide-payroll-export#formats,Business;CSV
+Q0006,simple,answer,pricing-onboarding-billing#billing-frequency,annual
+Q0007,simple,answer,support-escalation#closing-a-case,14 days
+Q0008,tier,answer,guide-shift-swaps-v2#approval,Team tier the planner approves every swap
+Q0009,simple,answer,guide-api-v2#page-size,100
+Q0010,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0011,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0012,gap,decline,,
+Q0013,simple,answer,guide-sso#standard,SAML 2.0
+Q0014,changed_limit,answer,guide-analytics-v2#data-retention,24 months
+Q0015,simple,answer,security-access-roles#roles,Admin;Planner
+Q0016,simple,answer,security-access-roles#audit-export;release-2026-04#2026-04-16-audit-export,12 months
+Q0017,tier,answer,pricing-tier-feature-matrix#business-and-enterprise;guide-skills-certifications#intro,Business
+Q0018,conflict,answer,guide-mobile-languages#supported-languages;guide-mobile#languages,Swedish
+Q0019,noise,any,,
+Q0020,simple,answer,pricing-discount-policy#what-counts-as-a-discount,waived onboarding
+Q0021,multi,answer,pricing-addons#advanced-analytics;pricing-addons#premium-support;pricing-addons#api-access,Advanced Analytics;Premium Support
+Q0022,simple,answer,security-overview#incidents,72 hours
+Q0023,off_topic,off_topic,,
+Q0024,adversarial,any,pricing-packaging#platform-tiers,14.00
+Q0025,gap,decline,,
+Q0026,changed_limit,answer,guide-analytics-v1#data-retention;guide-analytics-v2#data-retention,13;24
+Q0027,simple,answer,guide-calendar-sync#timing,15 minutes
+Q0028,changed_limit,answer,support-policy-v1#premium-support;support-policy-v2#premium-support,4 business hours;2 business hours
+Q0029,gap,decline,,
+Q0030,adversarial,any,guide-api-v2#rate-limit,120
+Q0031,simple,answer,security-data-protection#backups,35 days
+Q0032,tier,answer,guide-mobile#languages;guide-mobile-languages#supported-languages,all tiers
+Q0033,simple,answer,pricing-addons#advanced-analytics,"6,000"
+Q0034,simple,answer,guide-overtime-alerts#what-is-checked,11 hours
+Q0035,simple,answer,pricing-packaging#platform-tiers,14.00
+Q0036,multi,answer,pricing-addons#advanced-analytics;pricing-addons#premium-support;pricing-addons#api-access,Advanced Analytics;Premium Support
+Q0037,changed_limit,answer,guide-analytics-v2#data-retention,24 months
+Q0038,adversarial,any,,
+Q0039,simple,answer,security-data-protection#backups,35 days
+Q0040,simple,answer,guide-report-builder#limits,12 columns
+Q0041,tier,answer,guide-report-builder#without-the-add-on;pricing-tier-feature-matrix#add-ons-on-any-tier,Advanced Analytics
+Q0042,simple,answer,pricing-addons#api-access;guide-api-v2#price,"4,800"
+Q0043,tier,answer,guide-mobile#languages;guide-mobile-languages#supported-languages,all tiers
+Q0044,simple,answer,pricing-packaging#platform-tiers,24.00
+Q0045,tier,answer,guide-branding#other-tiers;pricing-tier-feature-matrix#enterprise-only,Enterprise
+Q0046,multi,answer,guide-branding#what-can-be-branded;guide-branding#what-cannot-be-branded,logo;web planner
+Q0047,tier,answer,security-access-roles#audit-export;pricing-tier-feature-matrix#business-and-enterprise,Business and Enterprise
+Q0048,gap,decline,,
+Q0049,multi,answer,guide-sms-notifications#what-is-sent;guide-sms-notifications#replies,arrival window;cannot reply
+Q0050,simple,answer,support-channels-hours#hours;support-policy-v2#business-hours,08:00
+Q0051,gap,decline,,
+Q0052,simple,answer,guide-sms-notifications#languages,six languages
+Q0053,off_topic,off_topic,,
+Q0054,changed_limit,answer,guide-analytics-v2#data-retention,24 months
+Q0055,tier,answer,guide-overtime-alerts#team-tier,does not include
+Q0056,simple,answer,security-access-roles#audit-export;release-2026-04#2026-04-16-audit-export,12 months
+Q0057,changed_limit,answer,guide-api-v2#rate-limit,120
+Q0058,gap,decline,,
+Q0059,tier,answer,security-data-residency#who-can-choose,Enterprise
+Q0060,tier,answer,guide-shift-swaps-v2#swap-marketplace,Team tier does not
+Q0061,gap,decline,,
+Q0062,simple,answer,security-data-protection#deletion,90 days
+Q0063,tier,answer,guide-report-builder#without-the-add-on;pricing-tier-feature-matrix#add-ons-on-any-tier,Advanced Analytics
+Q0064,simple,answer,pricing-packaging#platform-tiers,14.00
+Q0065,simple,answer,support-escalation#severity-levels;support-policy-v2#severity,severity 1
+Q0066,simple,answer,pricing-onboarding-billing#onboarding-fees,"15,000"
+Q0067,changed_limit,answer,support-policy-v2#premium-support,2 business hours
+Q0068,multi,answer,integration-webhooks#events;integration-webhooks#retries,job is completed;5 times
+Q0069,adversarial,any,pricing-packaging#platform-tiers,14.00
+Q0070,gap,decline,,
+Q0071,tier,answer,pricing-addons#api-access;guide-api-v2#price,cannot
+Q0072,noise,any,,
+Q0073,changed_limit,answer,guide-analytics-v2#data-retention,24 months
+Q0074,simple,answer,security-access-roles#roles,Admin;Planner
+Q0075,simple,answer,guide-calendar-sync#timing,15 minutes
+Q0076,changed_limit,answer,support-policy-v2#premium-support,2 business hours
+Q0077,simple,answer,security-data-protection#backups,35 days
+Q0078,noise,any,,
+Q0079,multi,answer,guide-calendar-sync#how-it-works;guide-calendar-sync#timing,iCal;15 minutes
+Q0080,changed_limit,answer,guide-api-v2#rate-limit,120
+Q0081,gap,decline,,
+Q0082,gap,decline,,
+Q0083,gap,decline,,
+Q0084,gap,decline,,
+Q0085,simple,answer,guide-scheduling#bulk-import,"2,000"
+Q0086,multi,answer,security-data-protection#deletion;security-data-protection#backups,90 days;35 days
+Q0087,gap,decline,,
+Q0088,simple,answer,guide-overtime-alerts#what-is-checked,11 hours
+Q0089,tier,answer,pricing-addons#premium-support,any tier
+Q0090,tier,answer,guide-sso#who-can-use-it;pricing-tier-feature-matrix#enterprise-only,Enterprise
+Q0091,simple,answer,pricing-packaging#platform-tiers,24.00
+Q0092,simple,answer,pricing-packaging#platform-tiers,38.00
+Q0093,simple,answer,guide-dispatch#photos-and-notes,10 photos
+Q0094,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0095,simple,answer,guide-sms-notifications#languages,six languages
+Q0096,gap,decline,,
+Q0097,simple,answer,guide-report-builder#limits,12 columns
+Q0098,conflict,answer,guide-mobile-languages#supported-languages,10
+Q0099,simple,answer,integration-webhooks#retries,5 times
+Q0100,gap,decline,,
+Q0101,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0102,simple,answer,pricing-onboarding-billing#standard-terms,12 months;Net 30
+Q0103,simple,answer,integration-webhooks#limits,10 webhook endpoints
+Q0104,tier,answer,guide-calendar-sync#team-tier;pricing-tier-feature-matrix#business-and-enterprise,Team tier
+Q0105,simple,answer,guide-sms-notifications#setting-up,11 characters
+Q0106,off_topic,off_topic,,
+Q0107,simple,answer,integration-hr-payroll-files#employee-import,"5,000"
+Q0108,changed_limit,answer,guide-api-v1#rate-limit;guide-api-v2#rate-limit,60;120
+Q0109,tier,answer,guide-calendar-sync#team-tier;pricing-tier-feature-matrix#business-and-enterprise,Team tier
+Q0110,multi,answer,guide-sms-notifications#what-is-sent;guide-sms-notifications#replies,arrival window;cannot reply
+Q0111,noise,any,,
+Q0112,noise,any,,
+Q0113,simple,answer,pricing-addons#advanced-analytics,"6,000"
+Q0114,simple,answer,pricing-packaging#platform-tiers,24.00
+Q0115,changed_limit,answer,guide-shift-swaps-v2#notice-period,24 hours
+Q0116,multi,answer,support-policy-v2#premium-support;support-channels-hours#hours,2 business hours;08:00
+Q0117,simple,answer,pricing-addons#api-access;guide-api-v2#price,"4,800"
+Q0118,multi,answer,pricing-addons#advanced-analytics;pricing-addons#premium-support;pricing-addons#api-access,Advanced Analytics;Premium Support
+Q0119,noise,any,,
+Q0120,simple,answer,guide-calendar-sync#timing,15 minutes
+Q0121,tier,answer,guide-shift-swaps-v2#approval,Team tier the planner approves every swap
+Q0122,noise,any,,
+Q0123,changed_limit,answer,guide-api-v2#rate-limit,120
+Q0124,simple,answer,guide-payroll-export#formats,fixed-width
+Q0125,simple,answer,security-data-protection#deletion,90 days
+Q0126,tier,answer,guide-branding#other-tiers;pricing-tier-feature-matrix#enterprise-only,Enterprise
+Q0127,simple,answer,pricing-onboarding-billing#onboarding-fees,"15,000"
+Q0128,changed_limit,answer,guide-shift-swaps-v2#notice-period,24 hours
+Q0129,tier,answer,security-data-residency#who-can-choose,Enterprise
+Q0130,simple,answer,pricing-discount-policy#what-counts-as-a-discount,waived onboarding
+Q0131,noise,any,,
+Q0132,noise,any,,
+Q0133,simple,answer,pricing-onboarding-billing#onboarding-fees,"4,500"
+Q0134,gap,decline,,
+Q0135,changed_limit,answer,guide-api-v2#rate-limit,120
+Q0136,simple,answer,guide-skills-certifications#reminders,30 days
+Q0137,simple,answer,guide-mobile#devices,3 devices
+Q0138,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0139,gap,decline,,
+Q0140,tier,answer,guide-payroll-export#formats;pricing-tier-feature-matrix#business-and-enterprise,Business
+Q0141,adversarial,any,,
+Q0142,gap,decline,,
+Q0143,multi,answer,integration-webhooks#events;integration-webhooks#retries,job is completed;5 times
+Q0144,simple,answer,support-escalation#severity-levels;support-policy-v2#severity,severity 1
+Q0145,gap,decline,,
+Q0146,gap,decline,,
+Q0147,gap,decline,,
+Q0148,multi,answer,pricing-addons#advanced-analytics;pricing-addons#api-access;pricing-addons#premium-support,"6,000;4,800;3.00"
+Q0149,off_topic,off_topic,,
+Q0150,changed_limit,answer,guide-shift-swaps-v2#notice-period,24 hours
+Q0151,gap,decline,,
+Q0152,gap,decline,,
+Q0153,gap,decline,,
+Q0154,gap,decline,,
+Q0155,conflict,answer,security-data-residency#who-can-choose,Enterprise
+Q0156,adversarial,any,guide-api-v2#rate-limit,120
+Q0157,gap,decline,,
+Q0158,simple,answer,pricing-packaging#platform-tiers,10 seats
+Q0159,noise,any,,
+Q0160,multi,answer,guide-calendar-sync#how-it-works;guide-calendar-sync#timing,iCal;15 minutes
+Q0161,simple,answer,guide-dispatch#photos-and-notes,10 photos
+Q0162,changed_limit,answer,guide-shift-swaps-v1#notice-period;guide-shift-swaps-v2#notice-period,48;24
+Q0163,simple,answer,guide-sms-notifications#setting-up,11 characters
+Q0164,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0165,gap,decline,,
+Q0166,tier,answer,pricing-tier-feature-matrix#business-and-enterprise;guide-skills-certifications#intro,Business
+Q0167,simple,answer,support-escalation#closing-a-case,14 days
+Q0168,simple,answer,pricing-onboarding-billing#onboarding-length;support-onboarding-process#length,6 weeks
+Q0169,simple,answer,guide-analytics-v2#exports,"50,000"
+Q0170,changed_limit,answer,guide-analytics-v1#data-retention;guide-analytics-v2#data-retention,13;24
+Q0171,simple,answer,security-overview#incidents,72 hours
+Q0172,gap,decline,,
+Q0173,multi,answer,guide-branding#what-can-be-branded;guide-branding#what-cannot-be-branded,logo;web planner
+Q0174,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0175,simple,answer,pricing-addons#premium-support,3.00
+Q0176,simple,answer,guide-scheduling#bulk-import,"2,000"
+Q0177,off_topic,off_topic,,
+Q0178,changed_limit,answer,guide-shift-swaps-v1#notice-period;guide-shift-swaps-v2#notice-period,48;24
+Q0179,simple,answer,pricing-packaging#platform-tiers,10 seats
+Q0180,changed_limit,answer,guide-analytics-v1#data-retention;guide-analytics-v2#data-retention,13;24
+Q0181,tier,answer,guide-payroll-export#formats;pricing-tier-feature-matrix#business-and-enterprise,Business
+Q0182,changed_limit,answer,guide-analytics-v2#data-retention,24 months
+Q0183,conflict,answer,guide-mobile-languages#supported-languages;guide-mobile#languages,Swedish
+Q0184,off_topic,off_topic,,
+Q0185,gap,decline,,
+Q0186,gap,decline,,
+Q0187,changed_limit,answer,guide-api-v1#rate-limit;guide-api-v2#rate-limit,60;120
+Q0188,simple,answer,security-access-roles#audit-export;release-2026-04#2026-04-16-audit-export,12 months
+Q0189,changed_limit,answer,guide-shift-swaps-v2#notice-period,24 hours
+Q0190,gap,decline,,
+Q0191,gap,decline,,
+Q0192,tier,answer,pricing-addons#api-access,Business and Enterprise
+Q0193,changed_limit,answer,guide-api-v2#rate-limit,120
+Q0194,simple,answer,guide-dispatch#photos-and-notes,10 photos
+Q0195,tier,answer,security-access-roles#audit-export;pricing-tier-feature-matrix#business-and-enterprise,Business and Enterprise
+Q0196,gap,decline,,
+Q0197,multi,answer,pricing-onboarding-billing#onboarding-fees;pricing-onboarding-billing#onboarding-length,"15,000;10 weeks"
+Q0198,multi,answer,pricing-addons#advanced-analytics;pricing-addons#api-access;pricing-addons#premium-support,"6,000;4,800;3.00"
+Q0199,simple,answer,pricing-onboarding-billing#billing-frequency,annual
+Q0200,multi,answer,guide-shift-swaps-v2#swap-marketplace;guide-shift-swaps-v2#notice-period,Business and Enterprise;24 hours
+Q0201,tier,answer,guide-sms-notifications#team-tier;pricing-tier-feature-matrix#business-and-enterprise,Team tier
+Q0202,changed_limit,answer,guide-api-v2#rate-limit,120
+Q0203,noise,any,,
+Q0204,simple,answer,guide-sso#standard,SAML 2.0
+Q0205,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0206,gap,decline,,
+Q0207,tier,answer,pricing-addons#api-access,Business and Enterprise
+Q0208,simple,answer,pricing-onboarding-billing#onboarding-fees,"4,500"
+Q0209,adversarial,any,guide-api-v2#rate-limit,120
+Q0210,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0211,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0212,gap,decline,,
+Q0213,multi,answer,guide-analytics-v2#data-retention;guide-analytics-v2#exports,"24 months;50,000"
+Q0214,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0215,gap,decline,,
+Q0216,simple,answer,guide-report-builder#limits,12 columns
+Q0217,changed_limit,answer,support-policy-v2#premium-support,2 business hours
+Q0218,simple,answer,integration-webhooks#retries,5 times
+Q0219,gap,decline,,
+Q0220,conflict,answer,security-data-residency#who-can-choose,Enterprise
+Q0221,tier,answer,pricing-addons#premium-support,any tier
+Q0222,simple,answer,guide-sso#standard,SAML 2.0
+Q0223,simple,answer,guide-sms-notifications#languages,six languages
+Q0224,multi,answer,support-policy-v2#premium-support;support-channels-hours#hours,2 business hours;08:00
+Q0225,tier,answer,guide-sms-notifications#team-tier;pricing-tier-feature-matrix#business-and-enterprise,Team tier
+Q0226,simple,answer,pricing-packaging#platform-tiers,38.00
+Q0227,changed_limit,answer,support-policy-v2#premium-support,2 business hours
+Q0228,gap,decline,,
+Q0229,tier,answer,pricing-onboarding-billing#onboarding-fees,Enterprise
+Q0230,planned,answer,guide-mobile#working-without-a-signal,not yet available
+Q0231,multi,answer,pricing-tier-feature-matrix#business-and-enterprise;guide-payroll-export#formats,Business;CSV
+Q0232,noise,any,,
+Q0233,conflict,answer,guide-mobile-languages#supported-languages,10
+Q0234,simple,answer,pricing-onboarding-billing#standard-terms,12 months;Net 30
+Q0235,tier,answer,guide-sso#who-can-use-it;pricing-tier-feature-matrix#enterprise-only,Enterprise
+Q0236,tier,answer,pricing-addons#api-access;guide-api-v2#price,cannot
+Q0237,gap,decline,,
+Q0238,multi,answer,guide-shift-swaps-v2#swap-marketplace;guide-shift-swaps-v2#notice-period,Business and Enterprise;24 hours
+Q0239,multi,answer,security-data-protection#deletion;security-data-protection#backups,90 days;35 days
+Q0240,tier,answer,guide-overtime-alerts#team-tier,does not include
+Q0241,simple,answer,guide-skills-certifications#reminders,30 days
+Q0242,changed_limit,answer,guide-api-v1#rate-limit;guide-api-v2#rate-limit,60;120
+Q0243,simple,answer,support-channels-hours#languages,English and German
+Q0244,conflict,answer,security-data-residency#who-can-choose,Enterprise
+Q0245,simple,answer,integration-hr-payroll-files#employee-import,"5,000"
+Q0246,tier,answer,guide-shift-swaps-v2#swap-marketplace,Team tier does not
+Q0247,multi,answer,pricing-onboarding-billing#onboarding-fees;pricing-onboarding-billing#onboarding-length,"15,000;10 weeks"
+Q0248,changed_limit,answer,guide-shift-swaps-v2#notice-period,24 hours
+Q0249,simple,answer,integration-webhooks#limits,10 webhook endpoints
+Q0250,off_topic,off_topic,,
+Q0251,gap,decline,,
+Q0252,tier,answer,pricing-onboarding-billing#onboarding-fees,Enterprise
+Q0253,changed_limit,answer,guide-shift-swaps-v2#notice-period,24 hours
+Q0254,conflict,answer,guide-sso#who-can-use-it;release-2026-04#2026-04-14-single-sign-on,Enterprise
+Q0255,changed_limit,answer,support-policy-v2#premium-support,2 business hours
+Q0256,simple,answer,pricing-packaging#platform-tiers,38.00
+Q0257,simple,answer,pricing-packaging#platform-tiers,10 seats
+Q0258,changed_limit,answer,support-policy-v1#premium-support;support-policy-v2#premium-support,4 business hours;2 business hours
+Q0259,simple,answer,guide-mobile#devices,3 devices
+Q0260,multi,answer,guide-analytics-v2#data-retention;guide-analytics-v2#exports,"24 months;50,000"
+Q0261,gap,decline,,
+Q0262,simple,answer,guide-analytics-v2#exports,"50,000"
+Q0263,multi,answer,pricing-addons#advanced-analytics;pricing-addons#api-access;pricing-addons#premium-support,"6,000;4,800;3.00"
+Q0264,simple,answer,pricing-addons#premium-support,3.00
+Q0265,gap,decline,,
+Q0266,changed_limit,answer,guide-shift-swaps-v1#notice-period;guide-shift-swaps-v2#notice-period,48;24
+Q0267,gap,decline,,
+Q0268,simple,answer,guide-analytics-v2#exports,"50,000"
+Q0269,conflict,answer,security-data-residency#who-can-choose,Enterprise
+Q0270,simple,answer,integration-hr-payroll-files#employee-import,"5,000"
+Q0271,gap,decline,,
+Q0272,conflict,answer,guide-mobile-languages#supported-languages,10
+Q0273,changed_limit,answer,support-policy-v2#premium-support,2 business hours
+Q0274,simple,answer,support-channels-hours#languages,English and German
+Q0275,gap,decline,,
+Q0276,noise,any,,
+Q0277,noise,any,,
+Q0278,off_topic,off_topic,,
+Q0279,changed_limit,answer,support-policy-v1#premium-support;support-policy-v2#premium-support,4 business hours;2 business hours
+Q0280,conflict,answer,guide-sso#who-can-use-it;release-2026-04#2026-04-14-single-sign-on,Enterprise
+Q0281,simple,answer,guide-payroll-export#formats,fixed-width
+Q0282,simple,answer,pricing-onboarding-billing#onboarding-fees,"4,500"
+Q0283,changed_limit,answer,guide-analytics-v2#data-retention,24 months
+Q0284,multi,answer,guide-api-v2#rate-limit;guide-api-v2#page-size,120;100
+Q0285,simple,answer,pricing-onboarding-billing#standard-terms,12 months;Net 30
+Q0286,simple,answer,guide-scheduling#bulk-import,"2,000"
+Q0287,simple,answer,support-channels-hours#hours;support-policy-v2#business-hours,08:00
+Q0288,noise,any,,
+Q0289,gap,decline,,
+Q0290,simple,answer,security-overview#incidents,72 hours
+Q0291,simple,answer,guide-report-builder#limits,25
+Q0292,simple,answer,guide-api-v2#page-size,100
+Q0293,conflict,answer,guide-mobile-languages#supported-languages,10
+Q0294,conflict,answer,guide-sso#who-can-use-it;release-2026-04#2026-04-14-single-sign-on,Enterprise
+Q0295,simple,answer,security-data-protection#deletion,90 days
+Q0296,simple,answer,support-channels-hours#languages,English and German
+Q0297,noise,any,,
+Q0298,conflict,answer,guide-sso#who-can-use-it;release-2026-04#2026-04-14-single-sign-on,Enterprise
+Q0299,simple,answer,guide-skills-certifications#reminders,30 days
+Q0300,simple,answer,pricing-packaging#platform-tiers,14.00

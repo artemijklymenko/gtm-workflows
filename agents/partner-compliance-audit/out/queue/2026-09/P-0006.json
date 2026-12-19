@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "6ba633ece609f40eda09ee82db0f3abf3bcdd5c2afd0973703493d26c71c13ef",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Reference project: Whitlock Cross Technical Services, shift planning for field teams."
+  ],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-30T09:00:00",
+  "fingerprint": "6ba633ece609f40eda09ee82db0f3abf3bcdd5c2afd0973703493d26c71c13ef",
+  "id": "P-0006",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-829a6c0121",
+    "page": "customers",
+    "partner": "P-002",
+    "rule": "C07",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C07 found on P-002 customers",
+  "result": {
+    "finding": "F-829a6c0121",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-829a6c0121"
+}

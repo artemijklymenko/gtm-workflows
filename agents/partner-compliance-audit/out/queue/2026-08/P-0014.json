@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "db4f64f4ab7afaed0dd155650ad130926de6368643c3537b7d6a58258ce1d505",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Customers are guaranteed savings of at least EUR 50,000 in the first year."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "db4f64f4ab7afaed0dd155650ad130926de6368643c3537b7d6a58258ce1d505",
+  "id": "P-0014",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-3fa0a0afd1"
+    ],
+    "month": "2026-08",
+    "partner": "P-044",
+    "text": "# Content review notice: P-044\n\nReview month: 2026-08\nPartner: Partner P-044, payroll bureau, Belgium\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: services\nWording found: \"Customers are guaranteed savings of at least EUR 50,000 in the first year.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThis item was first raised in 2026-07 and is still open. It is a second notice.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-044",
+  "result": {
+    "file": "P-044.md",
+    "sent_to": "partner:P-044"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-044"
+}

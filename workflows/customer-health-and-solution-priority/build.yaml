@@ -1,0 +1,11 @@
+name: customer-health-and-solution-priority
+title: Customer health and solution priority
+group: workflows
+theme: Customers and partners
+question: "Which customers are at risk, and which requested solutions get built?"
+summary: "Scores customer health from usage, tickets, late invoices, executive contact and survey answers, then ranks the solutions customers asked for."
+headline_result: "The red health band flagged all 15 churns or downgrades one month ahead, on an easy test."
+teams: [Customer success, Product]
+systems: ["CRM", "Product usage data", "Support desk", "Billing system"]
+run: python workflows/customer-health-and-solution-priority/run.py
+test: python -m pytest workflows/customer-health-and-solution-priority -q

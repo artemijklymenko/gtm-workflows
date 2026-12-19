@@ -1,0 +1,37 @@
+# Every rule, threshold, seed and date for the partner compliance audit.
+seed: 20261211
+as_of: "2026-11-30"
+months: ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]
+partner_count: 58
+applicant_count: 14
+
+onboarding:
+  registration_max_age_months: 12
+  min_cover_eur: 1000000
+  min_references: 2
+  min_certified_consultants: 1
+
+audit:
+  escalate_high_persisting: true
+  model_calls_per_month: 400
+  model_output_tokens_per_month: 40000
+  max_passage_chars: 1200
+  # A passage goes to the model step only if it carries one of these claim cues (case-insensitive).
+  cue_screen:
+    - '\d\s?%'
+    - 'guarant|garanti|garantí|asegur|assicur|sicher|versprech|prometid|promess|promis|assured'
+    - 'saving|savings|ahorr|risparm|einspar|sparen|spart|reduc|riduz|senk|sink|baj|scend|fall by|cut'
+    - 'result|risultat|ergebnis|resultado|payback|return|retorn|ritorno|rendite|roi'
+    - 'includ|inclu|enthält|enthalt|integrat|integrad|built-in|native|nativ|part of|forma parte|handles|offers|also provides|supports'
+    - 'payroll|payslip|gps|tracking|applicant|invoic|video|paghe|lohn|nómina|nomina|ortung|fattur|rechnung|factur'
+
+approvals:
+  reviewer: "claims_reviewer"
+  partner_manager: "partner_manager"
+  agent: "partner_audit_agent"
+  proposal_expiry_days: 30
+  onboarding_demo:
+    reject: "A-13"
+    edit: "A-11"
+    tamper: "A-05"
+  notice_edit_first_mixed_severity: true

@@ -1,0 +1,1076 @@
+{
+  "action": "send_weekly_note",
+  "approved_fingerprint": "86ccf1a0613226e29342be922c67d850ca0b4404bcd110d0578fc7411461cb3f",
+  "created_at": "2026-11-30T14:00:00",
+  "decided_at": "2026-11-30T14:00:00",
+  "decided_by": "revops_editor",
+  "edits": [],
+  "evidence": [
+    "release-2026-10#2026-10-13-more-languages-in-the-mobile-app",
+    "release-2026-10#2026-10-15-webhook-retries",
+    "release-2026-10#2026-10-16-job-timer-against-the-arrival-window",
+    "support-channels-hours#intro"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T14:00:00",
+  "fingerprint": "86ccf1a0613226e29342be922c67d850ca0b4404bcd110d0578fc7411461cb3f",
+  "id": "P-0003",
+  "note": "approved as drafted",
+  "payload": {
+    "body_md": "# What shipped: week of 2026-10-12\n\nStatus: draft, waiting for the editor. For the sales team, internal only.\n\nEvery statement cites the document passage it came from. Matched accounts come from the shared data, by rule.\n\n## 1. Support channels and hours updated (2026-10-12)\n\n- Shipped: This note lists how customers reach support and when. [support-channels-hours#intro]\n- Who it is for: The documents do not name a tier. [support-channels-hours#intro]\n- How to raise it: The documents do not say who it matters to. [support-channels-hours#intro]\n- What it does not do: The documents do not say what it does not do. [support-channels-hours#intro]\n\n## 2. More languages in the mobile app (2026-10-13)\n\n- Shipped: The field worker app now has 10 languages. [release-2026-10#2026-10-13-more-languages-in-the-mobile-app]\n- Who it is for: Available on all tiers, most relevant to Logistics Mid-Market, Logistics Enterprise, Retail Mid-Market. [release-2026-10#2026-10-13-more-languages-in-the-mobile-app]\n- How to raise it: It suits customers with mixed-language field teams. [release-2026-10#2026-10-13-more-languages-in-the-mobile-app]\n- What it does not do: Text typed by planners is not translated. [release-2026-10#2026-10-13-more-languages-in-the-mobile-app]\n\n## 3. Webhook retries (2026-10-15)\n\n- Shipped: A failed webhook delivery is retried up to 5 times over 24 hours. [release-2026-10#2026-10-15-webhook-retries]\n- Who it is for: Available on Business, Enterprise (with the API Access add-on). [release-2026-10#2026-10-15-webhook-retries]\n- How to raise it: The documents do not say who it matters to. [release-2026-10#2026-10-15-webhook-retries]\n- What it does not do: The documents do not say what it does not do. [release-2026-10#2026-10-15-webhook-retries]\n- Needs: with the API Access add-on.\n\n## 4. Job timer against the arrival window (2026-10-16)\n\n- Shipped: The board shows a timer on each job against its arrival window. [release-2026-10#2026-10-16-job-timer-against-the-arrival-window]\n- Who it is for: Available on all tiers, most relevant to Field Services SMB, Field Services Mid-Market, Logistics Mid-Market. [release-2026-10#2026-10-16-job-timer-against-the-arrival-window]\n- How to raise it: Dispatchers see which jobs are about to miss the window. [release-2026-10#2026-10-16-job-timer-against-the-arrival-window]\n- What it does not do: The timer does not change the window. [release-2026-10#2026-10-16-job-timer-against-the-arrival-window]\n\n## Accounts by owner\n\n### Jonas Weiler (R04)\n\nMore languages in the mobile app:\n- Deal D00394, Summerfield Cargo, Negotiation, 332,880 EUR, Enterprise.\n- Deal D00234, Inglenook Logistics, Negotiation, 275,150 EUR, Enterprise.\n- Deal D00517, Copperfield Courier, Negotiation, 147,600 EUR, Enterprise.\n\nWebhook retries:\n- Deal D00394, Summerfield Cargo, Negotiation, 332,880 EUR, Enterprise.\n- Deal D00234, Inglenook Logistics, Negotiation, 275,150 EUR, Enterprise.\n- Deal D00517, Copperfield Courier, Negotiation, 147,600 EUR, Enterprise.\n\nJob timer against the arrival window:\n- Deal D00686, Windrush Vale Logistics, Negotiation, 29,030 EUR, Business.\n- Deal D00625, Millbrook Reach Logistics, Negotiation, 20,794 EUR, Enterprise.\n- Deal D00609, Cobalt Ridge Distribution, Negotiation, 16,524 EUR, Business.\n\n### Lucia Ferrer (R05)\n\nMore languages in the mobile app:\n- Customer C0056, Thornbury Bridge Installations (Business), asked for it on 2026-09-11 (SR0114, Committed).\n- Deal D00282, Gresham Bridge Logistics, Negotiation, 280,592 EUR, Enterprise.\n- Deal D00232, Merrow Cargo, Negotiation, 266,400 EUR, Enterprise.\n- Deal D00372, Greywater Reach Logistics, Negotiation, 187,155 EUR, Enterprise.\n\nWebhook retries:\n- Deal D00282, Gresham Bridge Logistics, Negotiation, 280,592 EUR, Enterprise.\n- Deal D00232, Merrow Cargo, Negotiation, 266,400 EUR, Enterprise.\n- Deal D00372, Greywater Reach Logistics, Negotiation, 187,155 EUR, Enterprise.\n\nJob timer against the arrival window:\n- Deal D00716, Bellwether Reach Installations, Negotiation, 15,206 EUR, Business.\n- Deal D00758, Birchfield Bay Technical Services, Negotiation, 3,370 EUR, Business.\n- Deal D00801, Fernhill Maintenance, Proposal, 31,200 EUR, Team.\n\n### Mateusz Krol (R06)\n\nMore languages in the mobile app:\n- Deal D00469, Blackthorn Logistics, Negotiation, 7,834 EUR, Business.\n- Deal D00544, Farrowdale Yard Haulage, Solution Fit, 25,646 EUR, Business.\n- Deal D00831, Rowanbank Haulage, Qualified, 17,300 EUR, Business.\n\nWebhook retries:\n- Deal D00469, Blackthorn Logistics, Negotiation, 7,834 EUR, Business.\n- Deal D00135, Zephyr Installations, Proposal, 87,883 EUR, Business.\n- Deal D00718, Stonebrook Field Services, Proposal, 70,258 EUR, Business.\n\nJob timer against the arrival window:\n- Deal D00469, Blackthorn Logistics, Negotiation, 7,834 EUR, Business.\n- Deal D00764, Drummond Gate Field Services, Negotiation, 1,117 EUR, Team.\n- Deal D00780, Ashgrove Yard Engineering Services, Negotiation, 1,117 EUR, Team.\n\n### Sofie Dahl (R07)\n\nMore languages in the mobile app:\n- Deal D00766, Merrow Bay Home & Garden, Negotiation, 23,134 EUR, Business.\n- Deal D00812, Lockwood Yard Stores, Negotiation, 17,299 EUR, Business.\n- Deal D00587, Lockwood Distribution, Proposal, 272,748 EUR, Enterprise.\n\nWebhook retries:\n- Deal D00320, Cobalt Health Services, Negotiation, 36,634 EUR, Business.\n- Deal D00766, Merrow Bay Home & Garden, Negotiation, 23,134 EUR, Business.\n- Deal D00393, Hazelwick Care Group, Negotiation, 18,662 EUR, Business.\n\nJob timer against the arrival window:\n- Deal D00148, Birchfield Engineering Services, Negotiation, 4,628 EUR, Team.\n- Deal D00036, Northfold Engineering Services, Negotiation, 3,024 EUR, Team.\n- Deal D00613, Harbor Engineering Services, Negotiation, 1,999 EUR, Team.\n\n### Niamh Gallagher (R08)\n\nMore languages in the mobile app:\n- Deal D00703, Saltmarsh Cross Cargo, Negotiation, 78,888 EUR, Enterprise.\n- Deal D00521, Dunmore Distribution, Negotiation, 25,958 EUR, Business.\n- Deal D00627, Raventhorpe Gate Haulage, Negotiation, 25,536 EUR, Team.\n\nWebhook retries:\n- Deal D00703, Saltmarsh Cross Cargo, Negotiation, 78,888 EUR, Enterprise.\n- Deal D00521, Dunmore Distribution, Negotiation, 25,958 EUR, Business.\n- Deal D00630, Heronsgate Yard Courier, Negotiation, 22,021 EUR, Business.\n\nJob timer against the arrival window:\n- Deal D00703, Saltmarsh Cross Cargo, Negotiation, 78,888 EUR, Enterprise.\n- Deal D00521, Dunmore Distribution, Negotiation, 25,958 EUR, Business.\n- Deal D00627, Raventhorpe Gate Haulage, Negotiation, 25,536 EUR, Team.\n\n### Pieter van Dalen (R09)\n\nMore languages in the mobile app:\n- Customer C0111, Umber Cross Cargo (Business), asked for it on 2026-10-16 (SR0148, Open).\n- Deal D00550, Greywater Distribution, Negotiation, 332,880 EUR, Enterprise.\n- Deal D00188, Brackenridge Reach Freight, Negotiation, 219,312 EUR, Enterprise.\n- Deal D00366, Glenmoor Vale Stores, Negotiation, 19,608 EUR, Business.\n\nWebhook retries:\n- Deal D00550, Greywater Distribution, Negotiation, 332,880 EUR, Enterprise.\n- Deal D00188, Brackenridge Reach Freight, Negotiation, 219,312 EUR, Enterprise.\n- Deal D00644, Birchfield Clinics, Negotiation, 52,056 EUR, Enterprise.\n\nJob timer against the arrival window:\n- Deal D00820, Cobalt Vale Maintenance, Solution Fit, 2,016 EUR, Team.\n- Deal D00876, Glenmoor Vale Field Services, Qualified, 3,200 EUR, Business.\n\n### Alina Rusu (R10)\n\nMore languages in the mobile app:\n- Customer C0022, Clearwell Maintenance (Team), asked for it on 2025-12-24 (SR0004, Open).\n- Deal D00789, Willowmere Stores, Qualified, 33,400 EUR, Enterprise.\n\nWebhook retries:\n- Deal D00717, Summerfield Reach Installations, Negotiation, 40,372 EUR, Enterprise.\n- Deal D00397, Merrow Care Group, Negotiation, 16,205 EUR, Business.\n- Deal D00283, Valewood Installations, Proposal, 85,212 EUR, Business.\n\nJob timer against the arrival window:\n- Deal D00717, Summerfield Reach Installations, Negotiation, 40,372 EUR, Enterprise.\n- Deal D00759, Willowmere Technical Services, Negotiation, 504 EUR, Team.\n- Deal D00283, Valewood Installations, Proposal, 85,212 EUR, Business.\n\n### Hugo Lambert (R11)\n\nMore languages in the mobile app:\n- Deal D00548, Greywater Quay Transport, Negotiation, 24,100 EUR, Team.\n- Deal D00246, Dunmore Cargo, Negotiation, 23,184 EUR, Business.\n- Deal D00714, Valewood Courier, Negotiation, 22,766 EUR, Business.\n\nWebhook retries:\n- Deal D00246, Dunmore Cargo, Negotiation, 23,184 EUR, Business.\n- Deal D00714, Valewood Courier, Negotiation, 22,766 EUR, Business.\n- Deal D00584, Oakhurst Bridge Distribution, Negotiation, 22,175 EUR, Business.\n\nJob timer against the arrival window:\n- Deal D00548, Greywater Quay Transport, Negotiation, 24,100 EUR, Team.\n- Deal D00246, Dunmore Cargo, Negotiation, 23,184 EUR, Business.\n- Deal D00714, Valewood Courier, Negotiation, 22,766 EUR, Business.\n",
+    "file": "weekly-note-2026-10-12.md",
+    "items": [
+      {
+        "change": {
+          "capability": "",
+          "date": "2026-10-12",
+          "guide": "support-channels-hours",
+          "id": "support-channels-hours#intro",
+          "kind": "document",
+          "requirement": "",
+          "segments": "all",
+          "tiers": [
+            "Team",
+            "Business",
+            "Enterprise"
+          ],
+          "title": "Support channels and hours updated"
+        },
+        "note": {
+          "change_id": "support-channels-hours#intro",
+          "does_not_do": {
+            "cite": "support-channels-hours#intro",
+            "quote": "Support channels and hours",
+            "text": "The documents do not say what it does not do."
+          },
+          "how_to_raise": {
+            "cite": "support-channels-hours#intro",
+            "quote": "Support channels and hours",
+            "text": "The documents do not say who it matters to."
+          },
+          "shipped": {
+            "cite": "support-channels-hours#intro",
+            "quote": "This note lists how customers reach support and when.",
+            "text": "This note lists how customers reach support and when."
+          },
+          "who_for": {
+            "cite": "support-channels-hours#intro",
+            "quote": "Support channels and hours",
+            "text": "The documents do not name a tier."
+          }
+        },
+        "owners": {},
+        "problems": []
+      },
+      {
+        "change": {
+          "capability": "Multi-language mobile app",
+          "date": "2026-10-13",
+          "guide": "guide-mobile-languages",
+          "id": "release-2026-10#2026-10-13-more-languages-in-the-mobile-app",
+          "kind": "release",
+          "requirement": "",
+          "segments": "Logistics Mid-Market, Logistics Enterprise, Retail Mid-Market",
+          "tiers": [
+            "Team",
+            "Business",
+            "Enterprise"
+          ],
+          "title": "More languages in the mobile app"
+        },
+        "note": {
+          "change_id": "release-2026-10#2026-10-13-more-languages-in-the-mobile-app",
+          "does_not_do": {
+            "cite": "release-2026-10#2026-10-13-more-languages-in-the-mobile-app",
+            "quote": "Text typed by planners is not translated.",
+            "text": "Text typed by planners is not translated."
+          },
+          "how_to_raise": {
+            "cite": "release-2026-10#2026-10-13-more-languages-in-the-mobile-app",
+            "quote": "It suits customers with mixed-language field teams.",
+            "text": "It suits customers with mixed-language field teams."
+          },
+          "shipped": {
+            "cite": "release-2026-10#2026-10-13-more-languages-in-the-mobile-app",
+            "quote": "The field worker app now has 10 languages.",
+            "text": "The field worker app now has 10 languages."
+          },
+          "who_for": {
+            "cite": "release-2026-10#2026-10-13-more-languages-in-the-mobile-app",
+            "quote": "Available on: all tiers",
+            "text": "Available on all tiers, most relevant to Logistics Mid-Market, Logistics Enterprise, Retail Mid-Market."
+          }
+        },
+        "owners": {
+          "R04": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0252",
+                "amount_eur": 332880,
+                "deal_id": "D00394",
+                "name": "Summerfield Cargo",
+                "owner": "R04",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0262",
+                "amount_eur": 275150,
+                "deal_id": "D00234",
+                "name": "Inglenook Logistics",
+                "owner": "R04",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0407",
+                "amount_eur": 147600,
+                "deal_id": "D00517",
+                "name": "Copperfield Courier",
+                "owner": "R04",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              }
+            ]
+          },
+          "R05": {
+            "customers": [
+              {
+                "account_id": "A0421",
+                "csm": "R19",
+                "customer_id": "C0056",
+                "eligible": true,
+                "name": "Thornbury Bridge Installations",
+                "owner": "R05",
+                "request_id": "SR0114",
+                "request_stage": "Committed",
+                "requested_date": "2026-09-11",
+                "tier": "Business"
+              }
+            ],
+            "deals": [
+              {
+                "account_id": "A0484",
+                "amount_eur": 280592,
+                "deal_id": "D00282",
+                "name": "Gresham Bridge Logistics",
+                "owner": "R05",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0253",
+                "amount_eur": 266400,
+                "deal_id": "D00232",
+                "name": "Merrow Cargo",
+                "owner": "R05",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0099",
+                "amount_eur": 187155,
+                "deal_id": "D00372",
+                "name": "Greywater Reach Logistics",
+                "owner": "R05",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              }
+            ]
+          },
+          "R06": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0091",
+                "amount_eur": 7834,
+                "deal_id": "D00469",
+                "name": "Blackthorn Logistics",
+                "owner": "R06",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0445",
+                "amount_eur": 25646,
+                "deal_id": "D00544",
+                "name": "Farrowdale Yard Haulage",
+                "owner": "R06",
+                "segment_id": "LOG_MM",
+                "stage": "Solution Fit",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0219",
+                "amount_eur": 17300,
+                "deal_id": "D00831",
+                "name": "Rowanbank Haulage",
+                "owner": "R06",
+                "segment_id": "LOG_MM",
+                "stage": "Qualified",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R07": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0028",
+                "amount_eur": 23134,
+                "deal_id": "D00766",
+                "name": "Merrow Bay Home & Garden",
+                "owner": "R07",
+                "segment_id": "RET_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0147",
+                "amount_eur": 17299,
+                "deal_id": "D00812",
+                "name": "Lockwood Yard Stores",
+                "owner": "R07",
+                "segment_id": "RET_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0471",
+                "amount_eur": 272748,
+                "deal_id": "D00587",
+                "name": "Lockwood Distribution",
+                "owner": "R07",
+                "segment_id": "LOG_ENT",
+                "stage": "Proposal",
+                "tier": "Enterprise"
+              }
+            ]
+          },
+          "R08": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0440",
+                "amount_eur": 78888,
+                "deal_id": "D00703",
+                "name": "Saltmarsh Cross Cargo",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0489",
+                "amount_eur": 25958,
+                "deal_id": "D00521",
+                "name": "Dunmore Distribution",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0280",
+                "amount_eur": 25536,
+                "deal_id": "D00627",
+                "name": "Raventhorpe Gate Haulage",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Team"
+              }
+            ]
+          },
+          "R09": {
+            "customers": [
+              {
+                "account_id": "A0063",
+                "csm": "R19",
+                "customer_id": "C0111",
+                "eligible": true,
+                "name": "Umber Cross Cargo",
+                "owner": "R09",
+                "request_id": "SR0148",
+                "request_stage": "Open",
+                "requested_date": "2026-10-16",
+                "tier": "Business"
+              }
+            ],
+            "deals": [
+              {
+                "account_id": "A0080",
+                "amount_eur": 332880,
+                "deal_id": "D00550",
+                "name": "Greywater Distribution",
+                "owner": "R09",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0198",
+                "amount_eur": 219312,
+                "deal_id": "D00188",
+                "name": "Brackenridge Reach Freight",
+                "owner": "R09",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0177",
+                "amount_eur": 19608,
+                "deal_id": "D00366",
+                "name": "Glenmoor Vale Stores",
+                "owner": "R09",
+                "segment_id": "RET_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R10": {
+            "customers": [
+              {
+                "account_id": "A0543",
+                "csm": "R20",
+                "customer_id": "C0022",
+                "eligible": true,
+                "name": "Clearwell Maintenance",
+                "owner": "R10",
+                "request_id": "SR0004",
+                "request_stage": "Open",
+                "requested_date": "2025-12-24",
+                "tier": "Team"
+              }
+            ],
+            "deals": [
+              {
+                "account_id": "A0397",
+                "amount_eur": 33400,
+                "deal_id": "D00789",
+                "name": "Willowmere Stores",
+                "owner": "R10",
+                "segment_id": "RET_MM",
+                "stage": "Qualified",
+                "tier": "Enterprise"
+              }
+            ]
+          },
+          "R11": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0127",
+                "amount_eur": 24100,
+                "deal_id": "D00548",
+                "name": "Greywater Quay Transport",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Team"
+              },
+              {
+                "account_id": "A0145",
+                "amount_eur": 23184,
+                "deal_id": "D00246",
+                "name": "Dunmore Cargo",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0012",
+                "amount_eur": 22766,
+                "deal_id": "D00714",
+                "name": "Valewood Courier",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              }
+            ]
+          }
+        },
+        "problems": []
+      },
+      {
+        "change": {
+          "capability": "Webhook retries",
+          "date": "2026-10-15",
+          "guide": "integration-webhooks",
+          "id": "release-2026-10#2026-10-15-webhook-retries",
+          "kind": "release",
+          "requirement": "with the API Access add-on",
+          "segments": "all",
+          "tiers": [
+            "Business",
+            "Enterprise"
+          ],
+          "title": "Webhook retries"
+        },
+        "note": {
+          "change_id": "release-2026-10#2026-10-15-webhook-retries",
+          "does_not_do": {
+            "cite": "release-2026-10#2026-10-15-webhook-retries",
+            "quote": "2026-10-15 Webhook retries",
+            "text": "The documents do not say what it does not do."
+          },
+          "how_to_raise": {
+            "cite": "release-2026-10#2026-10-15-webhook-retries",
+            "quote": "2026-10-15 Webhook retries",
+            "text": "The documents do not say who it matters to."
+          },
+          "shipped": {
+            "cite": "release-2026-10#2026-10-15-webhook-retries",
+            "quote": "A failed webhook delivery is retried up to 5 times over 24 hours.",
+            "text": "A failed webhook delivery is retried up to 5 times over 24 hours."
+          },
+          "who_for": {
+            "cite": "release-2026-10#2026-10-15-webhook-retries",
+            "quote": "Available on: Business, Enterprise (with the API Access add-on)",
+            "text": "Available on Business, Enterprise (with the API Access add-on)."
+          }
+        },
+        "owners": {
+          "R04": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0252",
+                "amount_eur": 332880,
+                "deal_id": "D00394",
+                "name": "Summerfield Cargo",
+                "owner": "R04",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0262",
+                "amount_eur": 275150,
+                "deal_id": "D00234",
+                "name": "Inglenook Logistics",
+                "owner": "R04",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0407",
+                "amount_eur": 147600,
+                "deal_id": "D00517",
+                "name": "Copperfield Courier",
+                "owner": "R04",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              }
+            ]
+          },
+          "R05": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0484",
+                "amount_eur": 280592,
+                "deal_id": "D00282",
+                "name": "Gresham Bridge Logistics",
+                "owner": "R05",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0253",
+                "amount_eur": 266400,
+                "deal_id": "D00232",
+                "name": "Merrow Cargo",
+                "owner": "R05",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0099",
+                "amount_eur": 187155,
+                "deal_id": "D00372",
+                "name": "Greywater Reach Logistics",
+                "owner": "R05",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              }
+            ]
+          },
+          "R06": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0091",
+                "amount_eur": 7834,
+                "deal_id": "D00469",
+                "name": "Blackthorn Logistics",
+                "owner": "R06",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0245",
+                "amount_eur": 87883,
+                "deal_id": "D00135",
+                "name": "Zephyr Installations",
+                "owner": "R06",
+                "segment_id": "FS_MM",
+                "stage": "Proposal",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0109",
+                "amount_eur": 70258,
+                "deal_id": "D00718",
+                "name": "Stonebrook Field Services",
+                "owner": "R06",
+                "segment_id": "FS_MM",
+                "stage": "Proposal",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R07": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0284",
+                "amount_eur": 36634,
+                "deal_id": "D00320",
+                "name": "Cobalt Health Services",
+                "owner": "R07",
+                "segment_id": "HC_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0028",
+                "amount_eur": 23134,
+                "deal_id": "D00766",
+                "name": "Merrow Bay Home & Garden",
+                "owner": "R07",
+                "segment_id": "RET_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0560",
+                "amount_eur": 18662,
+                "deal_id": "D00393",
+                "name": "Hazelwick Care Group",
+                "owner": "R07",
+                "segment_id": "HC_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R08": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0440",
+                "amount_eur": 78888,
+                "deal_id": "D00703",
+                "name": "Saltmarsh Cross Cargo",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0489",
+                "amount_eur": 25958,
+                "deal_id": "D00521",
+                "name": "Dunmore Distribution",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0527",
+                "amount_eur": 22021,
+                "deal_id": "D00630",
+                "name": "Heronsgate Yard Courier",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R09": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0080",
+                "amount_eur": 332880,
+                "deal_id": "D00550",
+                "name": "Greywater Distribution",
+                "owner": "R09",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0198",
+                "amount_eur": 219312,
+                "deal_id": "D00188",
+                "name": "Brackenridge Reach Freight",
+                "owner": "R09",
+                "segment_id": "LOG_ENT",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0521",
+                "amount_eur": 52056,
+                "deal_id": "D00644",
+                "name": "Birchfield Clinics",
+                "owner": "R09",
+                "segment_id": "HC_MM",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              }
+            ]
+          },
+          "R10": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0218",
+                "amount_eur": 40372,
+                "deal_id": "D00717",
+                "name": "Summerfield Reach Installations",
+                "owner": "R10",
+                "segment_id": "FS_MM",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0501",
+                "amount_eur": 16205,
+                "deal_id": "D00397",
+                "name": "Merrow Care Group",
+                "owner": "R10",
+                "segment_id": "HC_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0314",
+                "amount_eur": 85212,
+                "deal_id": "D00283",
+                "name": "Valewood Installations",
+                "owner": "R10",
+                "segment_id": "FS_MM",
+                "stage": "Proposal",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R11": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0145",
+                "amount_eur": 23184,
+                "deal_id": "D00246",
+                "name": "Dunmore Cargo",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0012",
+                "amount_eur": 22766,
+                "deal_id": "D00714",
+                "name": "Valewood Courier",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0010",
+                "amount_eur": 22175,
+                "deal_id": "D00584",
+                "name": "Oakhurst Bridge Distribution",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              }
+            ]
+          }
+        },
+        "problems": []
+      },
+      {
+        "change": {
+          "capability": "Arrival window timer",
+          "date": "2026-10-16",
+          "guide": "guide-dispatch",
+          "id": "release-2026-10#2026-10-16-job-timer-against-the-arrival-window",
+          "kind": "release",
+          "requirement": "",
+          "segments": "Field Services SMB, Field Services Mid-Market, Logistics Mid-Market",
+          "tiers": [
+            "Team",
+            "Business",
+            "Enterprise"
+          ],
+          "title": "Job timer against the arrival window"
+        },
+        "note": {
+          "change_id": "release-2026-10#2026-10-16-job-timer-against-the-arrival-window",
+          "does_not_do": {
+            "cite": "release-2026-10#2026-10-16-job-timer-against-the-arrival-window",
+            "quote": "The timer does not change the window.",
+            "text": "The timer does not change the window."
+          },
+          "how_to_raise": {
+            "cite": "release-2026-10#2026-10-16-job-timer-against-the-arrival-window",
+            "quote": "Dispatchers see which jobs are about to miss the window.",
+            "text": "Dispatchers see which jobs are about to miss the window."
+          },
+          "shipped": {
+            "cite": "release-2026-10#2026-10-16-job-timer-against-the-arrival-window",
+            "quote": "The board shows a timer on each job against its arrival window.",
+            "text": "The board shows a timer on each job against its arrival window."
+          },
+          "who_for": {
+            "cite": "release-2026-10#2026-10-16-job-timer-against-the-arrival-window",
+            "quote": "Available on: all tiers",
+            "text": "Available on all tiers, most relevant to Field Services SMB, Field Services Mid-Market, Logistics Mid-Market."
+          }
+        },
+        "owners": {
+          "R04": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0355",
+                "amount_eur": 29030,
+                "deal_id": "D00686",
+                "name": "Windrush Vale Logistics",
+                "owner": "R04",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0144",
+                "amount_eur": 20794,
+                "deal_id": "D00625",
+                "name": "Millbrook Reach Logistics",
+                "owner": "R04",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0582",
+                "amount_eur": 16524,
+                "deal_id": "D00609",
+                "name": "Cobalt Ridge Distribution",
+                "owner": "R04",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R05": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0134",
+                "amount_eur": 15206,
+                "deal_id": "D00716",
+                "name": "Bellwether Reach Installations",
+                "owner": "R05",
+                "segment_id": "FS_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0160",
+                "amount_eur": 3370,
+                "deal_id": "D00758",
+                "name": "Birchfield Bay Technical Services",
+                "owner": "R05",
+                "segment_id": "FS_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0225",
+                "amount_eur": 31200,
+                "deal_id": "D00801",
+                "name": "Fernhill Maintenance",
+                "owner": "R05",
+                "segment_id": "FS_MM",
+                "stage": "Proposal",
+                "tier": "Team"
+              }
+            ]
+          },
+          "R06": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0091",
+                "amount_eur": 7834,
+                "deal_id": "D00469",
+                "name": "Blackthorn Logistics",
+                "owner": "R06",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0533",
+                "amount_eur": 1117,
+                "deal_id": "D00764",
+                "name": "Drummond Gate Field Services",
+                "owner": "R06",
+                "segment_id": "FS_SMB",
+                "stage": "Negotiation",
+                "tier": "Team"
+              },
+              {
+                "account_id": "A0420",
+                "amount_eur": 1117,
+                "deal_id": "D00780",
+                "name": "Ashgrove Yard Engineering Services",
+                "owner": "R06",
+                "segment_id": "FS_SMB",
+                "stage": "Negotiation",
+                "tier": "Team"
+              }
+            ]
+          },
+          "R07": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0292",
+                "amount_eur": 4628,
+                "deal_id": "D00148",
+                "name": "Birchfield Engineering Services",
+                "owner": "R07",
+                "segment_id": "FS_SMB",
+                "stage": "Negotiation",
+                "tier": "Team"
+              },
+              {
+                "account_id": "A0341",
+                "amount_eur": 3024,
+                "deal_id": "D00036",
+                "name": "Northfold Engineering Services",
+                "owner": "R07",
+                "segment_id": "FS_SMB",
+                "stage": "Negotiation",
+                "tier": "Team"
+              },
+              {
+                "account_id": "A0095",
+                "amount_eur": 1999,
+                "deal_id": "D00613",
+                "name": "Harbor Engineering Services",
+                "owner": "R07",
+                "segment_id": "FS_SMB",
+                "stage": "Negotiation",
+                "tier": "Team"
+              }
+            ]
+          },
+          "R08": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0440",
+                "amount_eur": 78888,
+                "deal_id": "D00703",
+                "name": "Saltmarsh Cross Cargo",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0489",
+                "amount_eur": 25958,
+                "deal_id": "D00521",
+                "name": "Dunmore Distribution",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0280",
+                "amount_eur": 25536,
+                "deal_id": "D00627",
+                "name": "Raventhorpe Gate Haulage",
+                "owner": "R08",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Team"
+              }
+            ]
+          },
+          "R09": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0164",
+                "amount_eur": 2016,
+                "deal_id": "D00820",
+                "name": "Cobalt Vale Maintenance",
+                "owner": "R09",
+                "segment_id": "FS_SMB",
+                "stage": "Solution Fit",
+                "tier": "Team"
+              },
+              {
+                "account_id": "A0291",
+                "amount_eur": 3200,
+                "deal_id": "D00876",
+                "name": "Glenmoor Vale Field Services",
+                "owner": "R09",
+                "segment_id": "FS_SMB",
+                "stage": "Qualified",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R10": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0218",
+                "amount_eur": 40372,
+                "deal_id": "D00717",
+                "name": "Summerfield Reach Installations",
+                "owner": "R10",
+                "segment_id": "FS_MM",
+                "stage": "Negotiation",
+                "tier": "Enterprise"
+              },
+              {
+                "account_id": "A0123",
+                "amount_eur": 504,
+                "deal_id": "D00759",
+                "name": "Willowmere Technical Services",
+                "owner": "R10",
+                "segment_id": "FS_SMB",
+                "stage": "Negotiation",
+                "tier": "Team"
+              },
+              {
+                "account_id": "A0314",
+                "amount_eur": 85212,
+                "deal_id": "D00283",
+                "name": "Valewood Installations",
+                "owner": "R10",
+                "segment_id": "FS_MM",
+                "stage": "Proposal",
+                "tier": "Business"
+              }
+            ]
+          },
+          "R11": {
+            "customers": [],
+            "deals": [
+              {
+                "account_id": "A0127",
+                "amount_eur": 24100,
+                "deal_id": "D00548",
+                "name": "Greywater Quay Transport",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Team"
+              },
+              {
+                "account_id": "A0145",
+                "amount_eur": 23184,
+                "deal_id": "D00246",
+                "name": "Dunmore Cargo",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              },
+              {
+                "account_id": "A0012",
+                "amount_eur": 22766,
+                "deal_id": "D00714",
+                "name": "Valewood Courier",
+                "owner": "R11",
+                "segment_id": "LOG_MM",
+                "stage": "Negotiation",
+                "tier": "Business"
+              }
+            ]
+          }
+        },
+        "problems": []
+      }
+    ],
+    "owner_names": {
+      "R01": "Ingrid Solheim",
+      "R02": "Tomas Brandt",
+      "R03": "Elena Marchetti",
+      "R04": "Jonas Weiler",
+      "R05": "Lucia Ferrer",
+      "R06": "Mateusz Krol",
+      "R07": "Sofie Dahl",
+      "R08": "Niamh Gallagher",
+      "R09": "Pieter van Dalen",
+      "R10": "Alina Rusu",
+      "R11": "Hugo Lambert",
+      "R12": "Ola Berg",
+      "R13": "Daria Kovalenko",
+      "R14": "Felix Hoffer",
+      "R15": "Chiara Bellini",
+      "R16": "Anders Holm",
+      "R17": "Mina Okafor",
+      "R18": "Rafael Costa",
+      "R19": "Greta Lindholm",
+      "R20": "Yusuf Demir"
+    },
+    "skipped": "",
+    "status": "draft, waiting for the editor",
+    "title": "What shipped: week of 2026-10-12 (edited by hand after approval)",
+    "week": "2026-10-12"
+  },
+  "proposed_by": "knowledge-assistant",
+  "reason": "weekly note for the week of 2026-10-12, 4 changes",
+  "result": null,
+  "risk": "medium",
+  "status": "approved",
+  "target": "team:sales (internal send)"
+}

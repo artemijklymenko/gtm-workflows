@@ -1,0 +1,28 @@
+{
+  "action": "send_onboarding_result",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Cover per claim: 750.000 EUR",
+    "1. Luca P., certificate NC-1301, valid until end of next spring"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "1bab041c84b5a302757fd61d6a969aa1b586cf14ee82ebe500cdab79c37f32bb",
+  "id": "P-0013",
+  "note": "hold: the applicant asked for a call before receiving the result",
+  "payload": {
+    "applicant": "A-13",
+    "result": "not_ready",
+    "text": "# Partner application A-13: result\n\nReview date: 2026-11-30\nResult: not ready\n\nNethbrook has reviewed the documents received for application A-13. 2 items need attention before the application can go to Legal.\n\n## Items to fix\n\n### 1. Liability insurance (requirement O3)\n\nRequirement: \"A liability insurance certificate is present, in date on the review date, and covers at least EUR 1,000,000 per claim.\"\n\nRead in the documents: \"Cover per claim: 750.000 EUR\"\n\nProblem: The cover is EUR 750,000 per claim. The minimum is EUR 1,000,000.\n\nWhat to send: Send a certificate with cover at or above the minimum.\n\n### 2. Certified consultant (requirement O6)\n\nRequirement: \"At least one consultant holds a Nethbrook certificate that is still valid on the review date.\"\n\nRead in the documents: \"1. Luca P., certificate NC-1301, valid until end of next spring\"\n\nProblem: No consultant has a certificate that is in date: 1 date(s) cannot be read.\n\nWhat to send: List at least one consultant whose certificate is valid on the review date, with the date written as day month year.\n\n## Checked and fine\n\n- Company registration document (requirement O1): \"Date of issue: 2026-03-02\"\n- Legal entity name (requirement O2): \"code of conduct: Applicant 13 Field Services Integration B.V.; insurance: Applicant 13 Field Services Integration B.V.; registration: Applicant 13 Field Services Integration B.V.\"\n- Data protection contact (requirement O4): \"Name: Mila N.\"\n- Code of conduct (requirement O5): \"Status: signed\"\n- References (requirement O7): \"1. Customer R-13a, role: Head of Operations, project year: 2025\"\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "result for A-13: not_ready",
+  "result": null,
+  "risk": "high",
+  "status": "rejected",
+  "target": "applicant:A-13"
+}

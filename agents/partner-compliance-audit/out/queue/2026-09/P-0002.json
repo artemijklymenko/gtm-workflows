@@ -1,0 +1,29 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": null,
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "L'avvio del livello Business richiede due giorni a 1.200 EUR al giorno."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-10-30T09:00:00",
+  "fingerprint": "3a7beaf0223d9b0aac0d1c5fcd9adecead0a6cf22f2492a8591acf79356ce8cd",
+  "id": "P-0002",
+  "note": "reviewer found nothing wrong on reading the passage",
+  "payload": {
+    "finding": "F-141a0e77cc",
+    "page": "pricing",
+    "partner": "P-007",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-007 pricing",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "finding:F-141a0e77cc"
+}

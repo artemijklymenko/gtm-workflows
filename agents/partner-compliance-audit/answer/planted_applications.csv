@@ -1,0 +1,15 @@
+applicant,expected_status,expected_requirements,note
+A-01,ready,,complete; insurance valid up to and including the review date
+A-02,ready,,complete; registration issued 363 days before the review date
+A-03,not_ready,O3,insurance certificate expired
+A-04,not_ready,O2,insurance names a different trading name
+A-05,not_ready,O3,insurance certificate missing
+A-06,not_ready,O3,"cover EUR 600,000 below the minimum"
+A-07,not_ready,O1,registration document 15 months old
+A-08,not_ready,O6,every consultant certificate expired
+A-09,not_ready,O5,code of conduct not signed
+A-10,not_ready,O4,"data protection contact is a mailbox, not a named person"
+A-11,not_ready,O7,one reference only
+A-12,ready,,"entity name differs only by case, suffix and ampersand"
+A-13,not_ready,O3;O6,"cover written as 750.000 EUR, and a consultant date that cannot be read"
+A-14,ready,,dates and amounts written in other formats

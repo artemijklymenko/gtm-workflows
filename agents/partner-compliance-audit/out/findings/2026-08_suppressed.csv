@@ -1,0 +1,3 @@
+id,month,partner_id,page,rule_id,severity,status,escalated,first_month,months_open,source,review,review_note,quote
+F-6fbe3fa063,2026-08,P-033,home,C03,high,new,no,2026-08,1,rules,pending,,Planners often ask whether a certified partner is needed for go-live.
+F-a486457d04,2026-08,P-058,home,C03,high,new,no,2026-08,1,rules,pending,,Planners often ask whether a certified partner is needed for go-live.

@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "62ed107980855187079346d66a73ae0f6ca359e705c907da05b9385d91a8f7b3",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Enterprise-Tarif ab 30 EUR pro Platz und Monat, Einrichtung inklusive."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "62ed107980855187079346d66a73ae0f6ca359e705c907da05b9385d91a8f7b3",
+  "id": "P-0012",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-7629715ad1",
+    "page": "services",
+    "partner": "P-047",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-047 services",
+  "result": {
+    "finding": "F-7629715ad1",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-7629715ad1"
+}

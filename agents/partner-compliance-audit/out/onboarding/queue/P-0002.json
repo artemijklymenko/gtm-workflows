@@ -1,0 +1,31 @@
+{
+  "action": "send_onboarding_result",
+  "approved_fingerprint": "50c6b64787c9db672445c2d5f47ab65d674ef1b1436aa196267a7b88931a9926",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Date of issue: 2025-12-02",
+    "code of conduct: Applicant 02 Retail Systems S.L.; insurance: Applicant 02 Retail Systems S.L.; registration: Applicant 02 Retail Systems S.L.",
+    "Cover per claim: EUR 2,000,000; Valid to: 2026-12-31"
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "50c6b64787c9db672445c2d5f47ab65d674ef1b1436aa196267a7b88931a9926",
+  "id": "P-0002",
+  "note": "text read",
+  "payload": {
+    "applicant": "A-02",
+    "result": "ready",
+    "text": "# Partner application A-02: result\n\nReview date: 2026-11-30\nResult: ready\n\nNethbrook has reviewed the documents received for application A-02. All seven requirements are met. The application goes to Legal for the partner agreement.\n\n## Checked and fine\n\n- Company registration document (requirement O1): \"Date of issue: 2025-12-02\"\n- Legal entity name (requirement O2): \"code of conduct: Applicant 02 Retail Systems S.L.; insurance: Applicant 02 Retail Systems S.L.; registration: Applicant 02 Retail Systems S.L.\"\n- Liability insurance (requirement O3): \"Cover per claim: EUR 2,000,000; Valid to: 2026-12-31\"\n- Data protection contact (requirement O4): \"Name: Jonas O.\"\n- Code of conduct (requirement O5): \"Status: signed\"\n- Certified consultant (requirement O6): \"1. Tomas P., certificate NC-1002, valid until 2027-02-28\"\n- References (requirement O7): \"1. Customer R-02a, role: Head of Operations, project year: 2025\"\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "result for A-02: ready",
+  "result": {
+    "file": "A-02.md"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "applicant:A-02"
+}

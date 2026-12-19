@@ -1,0 +1,95 @@
+{
+  "account_dup": {
+    "likely": {
+      "flagged": 21,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.4773,
+      "tp": 21
+    },
+    "possible": {
+      "flagged": 79,
+      "fp": 37,
+      "precision": 0.5316,
+      "recall": 0.9545,
+      "tp": 42
+    }
+  },
+  "as_of": "2026-11-30",
+  "auto_fixes": 188,
+  "closed_by": {
+    "auto-fix": 188,
+    "merge": 36,
+    "other change": 10,
+    "owner": 183
+  },
+  "contact_dup": {
+    "likely": {
+      "flagged": 21,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.5,
+      "tp": 21
+    },
+    "possible": {
+      "flagged": 28,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "tp": 28
+    }
+  },
+  "days": 45,
+  "digest_last_hidden": 93,
+  "digest_mean_hidden": 39.6,
+  "digest_mean_shown": 196.7,
+  "edits_applied": 235,
+  "edits_pending": 6,
+  "edits_total": 241,
+  "findings_first_day": 379,
+  "findings_open_last": 276,
+  "findings_opened_after_day1": 314,
+  "findings_total": 693,
+  "lookalike_name_only_false": 39,
+  "lookalike_name_only_flagged": 73,
+  "lookalikes_in_plans": 0,
+  "lookalikes_merged_by_name_only": 3,
+  "merges_applied": 31,
+  "merges_blocked": 0,
+  "owner_fixes": 235,
+  "plans": {
+    "applied": 31,
+    "proposed": 11
+  },
+  "score": {
+    "A": {
+      "first": 72.38,
+      "last": 59.65
+    },
+    "B": {
+      "first": 76.14,
+      "last": 63.71
+    },
+    "C": {
+      "first": 76.14,
+      "last": 79.8
+    }
+  },
+  "score_by_object_last": {
+    "A": {
+      "accounts": 60.12,
+      "contacts": 89.99,
+      "deals": 47.22
+    },
+    "B": {
+      "accounts": 70.94,
+      "contacts": 94.06,
+      "deals": 47.22
+    },
+    "C": {
+      "accounts": 84.44,
+      "contacts": 97.74,
+      "deals": 69.84
+    }
+  }
+}

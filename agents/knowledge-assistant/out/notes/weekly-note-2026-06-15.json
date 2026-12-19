@@ -1,0 +1,1011 @@
+{
+  "body_md": "# What shipped: week of 2026-06-15\n\nStatus: draft, waiting for the editor. For the sales team, internal only.\n\nEvery statement cites the document passage it came from. Matched accounts come from the shared data, by rule.\n\n## 1. API rate limit raised (2026-06-16)\n\n- Shipped: The API rate limit is now 120 requests per minute per account, up from 60. [release-2026-06#2026-06-16-api-rate-limit-raised]\n- Who it is for: Available on Business, Enterprise (with the API Access add-on). [release-2026-06#2026-06-16-api-rate-limit-raised]\n- How to raise it: It helps customers whose systems sync often. [release-2026-06#2026-06-16-api-rate-limit-raised]\n- What it does not do: The page size of 100 records is unchanged. [release-2026-06#2026-06-16-api-rate-limit-raised]\n- Needs: with the API Access add-on.\n\n## 2. Custom report builder (2026-06-17)\n\n- Shipped: Customers can build their own reports and schedule them by email. [release-2026-06#2026-06-17-custom-report-builder]\n- Who it is for: Available on all tiers (with the Advanced Analytics add-on). [release-2026-06#2026-06-17-custom-report-builder]\n- How to raise it: It suits managers who ask for a report that the standard views do not give. [release-2026-06#2026-06-17-custom-report-builder]\n- What it does not do: It does not read data from outside the platform. [release-2026-06#2026-06-17-custom-report-builder]\n- Needs: with the Advanced Analytics add-on.\n\n## 3. Webhook delivery log (2026-06-18)\n\n- Shipped: Admins can see every webhook delivery attempt and its status code. [release-2026-06#2026-06-18-webhook-delivery-log]\n- Who it is for: Available on Business, Enterprise (with the API Access add-on). [release-2026-06#2026-06-18-webhook-delivery-log]\n- How to raise it: It helps integration teams find out why an event did not arrive. [release-2026-06#2026-06-18-webhook-delivery-log]\n- What it does not do: It helps integration teams find out why an event did not arrive. [release-2026-06#2026-06-18-webhook-delivery-log]\n- Needs: with the API Access add-on.\n\n## Accounts by owner\n\n### Jonas Weiler (R04)\n\nAPI rate limit raised:\n- Deal D00181, Zephyr Bridge Logistics, Negotiation, 82,464 EUR, Business.\n- Deal D00346, Farrowdale Distribution, Negotiation, 32,256 EUR, Business.\n- Deal D00293, Copperfield Haulage, Negotiation, 27,144 EUR, Enterprise.\n\nCustom report builder:\n- Deal D00181, Zephyr Bridge Logistics, Negotiation, 82,464 EUR, Business.\n- Deal D00346, Farrowdale Distribution, Negotiation, 32,256 EUR, Business.\n- Deal D00293, Copperfield Haulage, Negotiation, 27,144 EUR, Enterprise.\n\nWebhook delivery log:\n- Deal D00181, Zephyr Bridge Logistics, Negotiation, 82,464 EUR, Business.\n- Deal D00346, Farrowdale Distribution, Negotiation, 32,256 EUR, Business.\n- Deal D00293, Copperfield Haulage, Negotiation, 27,144 EUR, Enterprise.\n\n### Lucia Ferrer (R05)\n\nAPI rate limit raised:\n- Deal D00533, Stonebrook Line Maintenance, Negotiation, 94,810 EUR, Business.\n- Deal D00367, Drummond Maintenance, Negotiation, 50,285 EUR, Enterprise.\n- Deal D00244, Clearwell Grocers, Negotiation, 27,936 EUR, Business.\n\nCustom report builder:\n- Deal D00533, Stonebrook Line Maintenance, Negotiation, 94,810 EUR, Business.\n- Deal D00367, Drummond Maintenance, Negotiation, 50,285 EUR, Enterprise.\n- Deal D00244, Clearwell Grocers, Negotiation, 27,936 EUR, Business.\n\nWebhook delivery log:\n- Deal D00533, Stonebrook Line Maintenance, Negotiation, 94,810 EUR, Business.\n- Deal D00367, Drummond Maintenance, Negotiation, 50,285 EUR, Enterprise.\n- Deal D00244, Clearwell Grocers, Negotiation, 27,936 EUR, Business.\n\n### Mateusz Krol (R06)\n\nAPI rate limit raised:\n- Deal D00047, Stonebrook Vale Distribution, Negotiation, 60,826 EUR, Business.\n- Deal D00615, Hollin Engineering Services, Negotiation, 864 EUR, Business.\n- Deal D00463, Thornbury Cargo, Proposal, 111,312 EUR, Business.\n\nCustom report builder:\n- Deal D00047, Stonebrook Vale Distribution, Negotiation, 60,826 EUR, Business.\n- Deal D00199, Birchfield Field Services, Negotiation, 17,741 EUR, Team.\n- Deal D00651, Pendle Maintenance, Negotiation, 1,344 EUR, Team.\n\nWebhook delivery log:\n- Deal D00047, Stonebrook Vale Distribution, Negotiation, 60,826 EUR, Business.\n- Deal D00615, Hollin Engineering Services, Negotiation, 864 EUR, Business.\n- Deal D00463, Thornbury Cargo, Proposal, 111,312 EUR, Business.\n\n### Sofie Dahl (R07)\n\nAPI rate limit raised:\n- Deal D00034, Pendle Ridge Courier, Negotiation, 332,880 EUR, Enterprise.\n- Deal D00048, Heronsgate Gate Medical Transport, Negotiation, 40,176 EUR, Business.\n- Deal D00320, Cobalt Health Services, Negotiation, 36,634 EUR, Business.\n\nCustom report builder:\n- Deal D00034, Pendle Ridge Courier, Negotiation, 332,880 EUR, Enterprise.\n- Deal D00048, Heronsgate Gate Medical Transport, Negotiation, 40,176 EUR, Business.\n- Deal D00320, Cobalt Health Services, Negotiation, 36,634 EUR, Business.\n\nWebhook delivery log:\n- Deal D00034, Pendle Ridge Courier, Negotiation, 332,880 EUR, Enterprise.\n- Deal D00048, Heronsgate Gate Medical Transport, Negotiation, 40,176 EUR, Business.\n- Deal D00320, Cobalt Health Services, Negotiation, 36,634 EUR, Business.\n\n### Niamh Gallagher (R08)\n\nAPI rate limit raised:\n- Deal D00475, Larchmoor Vale Maintenance, Negotiation, 132,559 EUR, Enterprise.\n- Deal D00486, Ridgeway Engineering Services, Negotiation, 87,142 EUR, Enterprise.\n- Deal D00571, Sandford Gate Installations, Negotiation, 42,816 EUR, Business.\n\nCustom report builder:\n- Customer C0015, Lowmoor Field Services (Business), asked for it on 2026-05-10 (SR0050, Qualified).\n- Deal D00475, Larchmoor Vale Maintenance, Negotiation, 132,559 EUR, Enterprise.\n- Deal D00486, Ridgeway Engineering Services, Negotiation, 87,142 EUR, Enterprise.\n- Deal D00571, Sandford Gate Installations, Negotiation, 42,816 EUR, Business.\n\nWebhook delivery log:\n- Deal D00475, Larchmoor Vale Maintenance, Negotiation, 132,559 EUR, Enterprise.\n- Deal D00486, Ridgeway Engineering Services, Negotiation, 87,142 EUR, Enterprise.\n- Deal D00571, Sandford Gate Installations, Negotiation, 42,816 EUR, Business.\n\n### Pieter van Dalen (R09)\n\nAPI rate limit raised:\n- Deal D00188, Brackenridge Reach Freight, Negotiation, 219,312 EUR, Enterprise.\n- Deal D00378, Kestrel Quay Haulage, Negotiation, 137,117 EUR, Business.\n- Deal D00099, Millbrook Home & Garden, Negotiation, 42,020 EUR, Enterprise.\n\nCustom report builder:\n- Deal D00188, Brackenridge Reach Freight, Negotiation, 219,312 EUR, Enterprise.\n- Deal D00378, Kestrel Quay Haulage, Negotiation, 137,117 EUR, Business.\n- Deal D00099, Millbrook Home & Garden, Negotiation, 42,020 EUR, Enterprise.\n\nWebhook delivery log:\n- Deal D00188, Brackenridge Reach Freight, Negotiation, 219,312 EUR, Enterprise.\n- Deal D00378, Kestrel Quay Haulage, Negotiation, 137,117 EUR, Business.\n- Deal D00099, Millbrook Home & Garden, Negotiation, 42,020 EUR, Enterprise.\n\n### Alina Rusu (R10)\n\nAPI rate limit raised:\n- Deal D00132, Redwater Grocers, Negotiation, 30,552 EUR, Business.\n- Deal D00509, Tallow Care Group, Negotiation, 25,402 EUR, Business.\n- Deal D00437, Inglenook Care Group, Negotiation, 24,960 EUR, Business.\n\nCustom report builder:\n- Deal D00132, Redwater Grocers, Negotiation, 30,552 EUR, Business.\n- Deal D00498, Marlow Yard Grocers, Negotiation, 25,536 EUR, Team.\n- Deal D00509, Tallow Care Group, Negotiation, 25,402 EUR, Business.\n\nWebhook delivery log:\n- Deal D00132, Redwater Grocers, Negotiation, 30,552 EUR, Business.\n- Deal D00509, Tallow Care Group, Negotiation, 25,402 EUR, Business.\n- Deal D00437, Inglenook Care Group, Negotiation, 24,960 EUR, Business.\n\n### Hugo Lambert (R11)\n\nAPI rate limit raised:\n- Deal D00327, Larchmoor Retail, Negotiation, 28,111 EUR, Business.\n- Deal D00246, Dunmore Cargo, Negotiation, 23,184 EUR, Business.\n- Deal D00128, Maplecross Line Grocers, Negotiation, 22,550 EUR, Business.\n\nCustom report builder:\n- Deal D00327, Larchmoor Retail, Negotiation, 28,111 EUR, Business.\n- Deal D00246, Dunmore Cargo, Negotiation, 23,184 EUR, Business.\n- Deal D00128, Maplecross Line Grocers, Negotiation, 22,550 EUR, Business.\n\nWebhook delivery log:\n- Deal D00327, Larchmoor Retail, Negotiation, 28,111 EUR, Business.\n- Deal D00246, Dunmore Cargo, Negotiation, 23,184 EUR, Business.\n- Deal D00128, Maplecross Line Grocers, Negotiation, 22,550 EUR, Business.\n",
+  "items": [
+    {
+      "change": {
+        "capability": "API rate limit",
+        "date": "2026-06-16",
+        "guide": "guide-api-v2",
+        "id": "release-2026-06#2026-06-16-api-rate-limit-raised",
+        "kind": "release",
+        "requirement": "with the API Access add-on",
+        "segments": "all",
+        "tiers": [
+          "Business",
+          "Enterprise"
+        ],
+        "title": "API rate limit raised"
+      },
+      "note": {
+        "change_id": "release-2026-06#2026-06-16-api-rate-limit-raised",
+        "does_not_do": {
+          "cite": "release-2026-06#2026-06-16-api-rate-limit-raised",
+          "quote": "The page size of 100 records is unchanged.",
+          "text": "The page size of 100 records is unchanged."
+        },
+        "how_to_raise": {
+          "cite": "release-2026-06#2026-06-16-api-rate-limit-raised",
+          "quote": "It helps customers whose systems sync often.",
+          "text": "It helps customers whose systems sync often."
+        },
+        "shipped": {
+          "cite": "release-2026-06#2026-06-16-api-rate-limit-raised",
+          "quote": "The API rate limit is now 120 requests per minute per account, up from 60.",
+          "text": "The API rate limit is now 120 requests per minute per account, up from 60."
+        },
+        "who_for": {
+          "cite": "release-2026-06#2026-06-16-api-rate-limit-raised",
+          "quote": "Available on: Business, Enterprise (with the API Access add-on)",
+          "text": "Available on Business, Enterprise (with the API Access add-on)."
+        }
+      },
+      "owners": {
+        "R04": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0362",
+              "amount_eur": 82464,
+              "deal_id": "D00181",
+              "name": "Zephyr Bridge Logistics",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0154",
+              "amount_eur": 32256,
+              "deal_id": "D00346",
+              "name": "Farrowdale Distribution",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0564",
+              "amount_eur": 27144,
+              "deal_id": "D00293",
+              "name": "Copperfield Haulage",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            }
+          ]
+        },
+        "R05": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0332",
+              "amount_eur": 94810,
+              "deal_id": "D00533",
+              "name": "Stonebrook Line Maintenance",
+              "owner": "R05",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0385",
+              "amount_eur": 50285,
+              "deal_id": "D00367",
+              "name": "Drummond Maintenance",
+              "owner": "R05",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0425",
+              "amount_eur": 27936,
+              "deal_id": "D00244",
+              "name": "Clearwell Grocers",
+              "owner": "R05",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R06": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0120",
+              "amount_eur": 60826,
+              "deal_id": "D00047",
+              "name": "Stonebrook Vale Distribution",
+              "owner": "R06",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0112",
+              "amount_eur": 864,
+              "deal_id": "D00615",
+              "name": "Hollin Engineering Services",
+              "owner": "R06",
+              "segment_id": "FS_SMB",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0187",
+              "amount_eur": 111312,
+              "deal_id": "D00463",
+              "name": "Thornbury Cargo",
+              "owner": "R06",
+              "segment_id": "LOG_MM",
+              "stage": "Proposal",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R07": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0395",
+              "amount_eur": 332880,
+              "deal_id": "D00034",
+              "name": "Pendle Ridge Courier",
+              "owner": "R07",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0068",
+              "amount_eur": 40176,
+              "deal_id": "D00048",
+              "name": "Heronsgate Gate Medical Transport",
+              "owner": "R07",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0284",
+              "amount_eur": 36634,
+              "deal_id": "D00320",
+              "name": "Cobalt Health Services",
+              "owner": "R07",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R08": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0549",
+              "amount_eur": 132559,
+              "deal_id": "D00475",
+              "name": "Larchmoor Vale Maintenance",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0114",
+              "amount_eur": 87142,
+              "deal_id": "D00486",
+              "name": "Ridgeway Engineering Services",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0199",
+              "amount_eur": 42816,
+              "deal_id": "D00571",
+              "name": "Sandford Gate Installations",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R09": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0198",
+              "amount_eur": 219312,
+              "deal_id": "D00188",
+              "name": "Brackenridge Reach Freight",
+              "owner": "R09",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0466",
+              "amount_eur": 137117,
+              "deal_id": "D00378",
+              "name": "Kestrel Quay Haulage",
+              "owner": "R09",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0360",
+              "amount_eur": 42020,
+              "deal_id": "D00099",
+              "name": "Millbrook Home & Garden",
+              "owner": "R09",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            }
+          ]
+        },
+        "R10": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0370",
+              "amount_eur": 30552,
+              "deal_id": "D00132",
+              "name": "Redwater Grocers",
+              "owner": "R10",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0188",
+              "amount_eur": 25402,
+              "deal_id": "D00509",
+              "name": "Tallow Care Group",
+              "owner": "R10",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0092",
+              "amount_eur": 24960,
+              "deal_id": "D00437",
+              "name": "Inglenook Care Group",
+              "owner": "R10",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R11": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0419",
+              "amount_eur": 28111,
+              "deal_id": "D00327",
+              "name": "Larchmoor Retail",
+              "owner": "R11",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0145",
+              "amount_eur": 23184,
+              "deal_id": "D00246",
+              "name": "Dunmore Cargo",
+              "owner": "R11",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0069",
+              "amount_eur": 22550,
+              "deal_id": "D00128",
+              "name": "Maplecross Line Grocers",
+              "owner": "R11",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        }
+      },
+      "problems": []
+    },
+    {
+      "change": {
+        "capability": "Custom report builder",
+        "date": "2026-06-17",
+        "guide": "guide-report-builder",
+        "id": "release-2026-06#2026-06-17-custom-report-builder",
+        "kind": "release",
+        "requirement": "with the Advanced Analytics add-on",
+        "segments": "all",
+        "tiers": [
+          "Team",
+          "Business",
+          "Enterprise"
+        ],
+        "title": "Custom report builder"
+      },
+      "note": {
+        "change_id": "release-2026-06#2026-06-17-custom-report-builder",
+        "does_not_do": {
+          "cite": "release-2026-06#2026-06-17-custom-report-builder",
+          "quote": "It does not read data from outside the platform.",
+          "text": "It does not read data from outside the platform."
+        },
+        "how_to_raise": {
+          "cite": "release-2026-06#2026-06-17-custom-report-builder",
+          "quote": "It suits managers who ask for a report that the standard views do not give.",
+          "text": "It suits managers who ask for a report that the standard views do not give."
+        },
+        "shipped": {
+          "cite": "release-2026-06#2026-06-17-custom-report-builder",
+          "quote": "Customers can build their own reports and schedule them by email.",
+          "text": "Customers can build their own reports and schedule them by email."
+        },
+        "who_for": {
+          "cite": "release-2026-06#2026-06-17-custom-report-builder",
+          "quote": "Available on: all tiers (with the Advanced Analytics add-on)",
+          "text": "Available on all tiers (with the Advanced Analytics add-on)."
+        }
+      },
+      "owners": {
+        "R04": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0362",
+              "amount_eur": 82464,
+              "deal_id": "D00181",
+              "name": "Zephyr Bridge Logistics",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0154",
+              "amount_eur": 32256,
+              "deal_id": "D00346",
+              "name": "Farrowdale Distribution",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0564",
+              "amount_eur": 27144,
+              "deal_id": "D00293",
+              "name": "Copperfield Haulage",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            }
+          ]
+        },
+        "R05": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0332",
+              "amount_eur": 94810,
+              "deal_id": "D00533",
+              "name": "Stonebrook Line Maintenance",
+              "owner": "R05",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0385",
+              "amount_eur": 50285,
+              "deal_id": "D00367",
+              "name": "Drummond Maintenance",
+              "owner": "R05",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0425",
+              "amount_eur": 27936,
+              "deal_id": "D00244",
+              "name": "Clearwell Grocers",
+              "owner": "R05",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R06": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0120",
+              "amount_eur": 60826,
+              "deal_id": "D00047",
+              "name": "Stonebrook Vale Distribution",
+              "owner": "R06",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0344",
+              "amount_eur": 17741,
+              "deal_id": "D00199",
+              "name": "Birchfield Field Services",
+              "owner": "R06",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Team"
+            },
+            {
+              "account_id": "A0380",
+              "amount_eur": 1344,
+              "deal_id": "D00651",
+              "name": "Pendle Maintenance",
+              "owner": "R06",
+              "segment_id": "FS_SMB",
+              "stage": "Negotiation",
+              "tier": "Team"
+            }
+          ]
+        },
+        "R07": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0395",
+              "amount_eur": 332880,
+              "deal_id": "D00034",
+              "name": "Pendle Ridge Courier",
+              "owner": "R07",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0068",
+              "amount_eur": 40176,
+              "deal_id": "D00048",
+              "name": "Heronsgate Gate Medical Transport",
+              "owner": "R07",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0284",
+              "amount_eur": 36634,
+              "deal_id": "D00320",
+              "name": "Cobalt Health Services",
+              "owner": "R07",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R08": {
+          "customers": [
+            {
+              "account_id": "A0011",
+              "csm": "R20",
+              "customer_id": "C0015",
+              "eligible": true,
+              "name": "Lowmoor Field Services",
+              "owner": "R08",
+              "request_id": "SR0050",
+              "request_stage": "Qualified",
+              "requested_date": "2026-05-10",
+              "tier": "Business"
+            }
+          ],
+          "deals": [
+            {
+              "account_id": "A0549",
+              "amount_eur": 132559,
+              "deal_id": "D00475",
+              "name": "Larchmoor Vale Maintenance",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0114",
+              "amount_eur": 87142,
+              "deal_id": "D00486",
+              "name": "Ridgeway Engineering Services",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0199",
+              "amount_eur": 42816,
+              "deal_id": "D00571",
+              "name": "Sandford Gate Installations",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R09": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0198",
+              "amount_eur": 219312,
+              "deal_id": "D00188",
+              "name": "Brackenridge Reach Freight",
+              "owner": "R09",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0466",
+              "amount_eur": 137117,
+              "deal_id": "D00378",
+              "name": "Kestrel Quay Haulage",
+              "owner": "R09",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0360",
+              "amount_eur": 42020,
+              "deal_id": "D00099",
+              "name": "Millbrook Home & Garden",
+              "owner": "R09",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            }
+          ]
+        },
+        "R10": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0370",
+              "amount_eur": 30552,
+              "deal_id": "D00132",
+              "name": "Redwater Grocers",
+              "owner": "R10",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0539",
+              "amount_eur": 25536,
+              "deal_id": "D00498",
+              "name": "Marlow Yard Grocers",
+              "owner": "R10",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Team"
+            },
+            {
+              "account_id": "A0188",
+              "amount_eur": 25402,
+              "deal_id": "D00509",
+              "name": "Tallow Care Group",
+              "owner": "R10",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R11": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0419",
+              "amount_eur": 28111,
+              "deal_id": "D00327",
+              "name": "Larchmoor Retail",
+              "owner": "R11",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0145",
+              "amount_eur": 23184,
+              "deal_id": "D00246",
+              "name": "Dunmore Cargo",
+              "owner": "R11",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0069",
+              "amount_eur": 22550,
+              "deal_id": "D00128",
+              "name": "Maplecross Line Grocers",
+              "owner": "R11",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        }
+      },
+      "problems": []
+    },
+    {
+      "change": {
+        "capability": "Webhook delivery log",
+        "date": "2026-06-18",
+        "guide": "integration-webhooks",
+        "id": "release-2026-06#2026-06-18-webhook-delivery-log",
+        "kind": "release",
+        "requirement": "with the API Access add-on",
+        "segments": "all",
+        "tiers": [
+          "Business",
+          "Enterprise"
+        ],
+        "title": "Webhook delivery log"
+      },
+      "note": {
+        "change_id": "release-2026-06#2026-06-18-webhook-delivery-log",
+        "does_not_do": {
+          "cite": "release-2026-06#2026-06-18-webhook-delivery-log",
+          "quote": "It helps integration teams find out why an event did not arrive.",
+          "text": "It helps integration teams find out why an event did not arrive."
+        },
+        "how_to_raise": {
+          "cite": "release-2026-06#2026-06-18-webhook-delivery-log",
+          "quote": "It helps integration teams find out why an event did not arrive.",
+          "text": "It helps integration teams find out why an event did not arrive."
+        },
+        "shipped": {
+          "cite": "release-2026-06#2026-06-18-webhook-delivery-log",
+          "quote": "Admins can see every webhook delivery attempt and its status code.",
+          "text": "Admins can see every webhook delivery attempt and its status code."
+        },
+        "who_for": {
+          "cite": "release-2026-06#2026-06-18-webhook-delivery-log",
+          "quote": "Available on: Business, Enterprise (with the API Access add-on)",
+          "text": "Available on Business, Enterprise (with the API Access add-on)."
+        }
+      },
+      "owners": {
+        "R04": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0362",
+              "amount_eur": 82464,
+              "deal_id": "D00181",
+              "name": "Zephyr Bridge Logistics",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0154",
+              "amount_eur": 32256,
+              "deal_id": "D00346",
+              "name": "Farrowdale Distribution",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0564",
+              "amount_eur": 27144,
+              "deal_id": "D00293",
+              "name": "Copperfield Haulage",
+              "owner": "R04",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            }
+          ]
+        },
+        "R05": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0332",
+              "amount_eur": 94810,
+              "deal_id": "D00533",
+              "name": "Stonebrook Line Maintenance",
+              "owner": "R05",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0385",
+              "amount_eur": 50285,
+              "deal_id": "D00367",
+              "name": "Drummond Maintenance",
+              "owner": "R05",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0425",
+              "amount_eur": 27936,
+              "deal_id": "D00244",
+              "name": "Clearwell Grocers",
+              "owner": "R05",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R06": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0120",
+              "amount_eur": 60826,
+              "deal_id": "D00047",
+              "name": "Stonebrook Vale Distribution",
+              "owner": "R06",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0112",
+              "amount_eur": 864,
+              "deal_id": "D00615",
+              "name": "Hollin Engineering Services",
+              "owner": "R06",
+              "segment_id": "FS_SMB",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0187",
+              "amount_eur": 111312,
+              "deal_id": "D00463",
+              "name": "Thornbury Cargo",
+              "owner": "R06",
+              "segment_id": "LOG_MM",
+              "stage": "Proposal",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R07": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0395",
+              "amount_eur": 332880,
+              "deal_id": "D00034",
+              "name": "Pendle Ridge Courier",
+              "owner": "R07",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0068",
+              "amount_eur": 40176,
+              "deal_id": "D00048",
+              "name": "Heronsgate Gate Medical Transport",
+              "owner": "R07",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0284",
+              "amount_eur": 36634,
+              "deal_id": "D00320",
+              "name": "Cobalt Health Services",
+              "owner": "R07",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R08": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0549",
+              "amount_eur": 132559,
+              "deal_id": "D00475",
+              "name": "Larchmoor Vale Maintenance",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0114",
+              "amount_eur": 87142,
+              "deal_id": "D00486",
+              "name": "Ridgeway Engineering Services",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0199",
+              "amount_eur": 42816,
+              "deal_id": "D00571",
+              "name": "Sandford Gate Installations",
+              "owner": "R08",
+              "segment_id": "FS_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R09": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0198",
+              "amount_eur": 219312,
+              "deal_id": "D00188",
+              "name": "Brackenridge Reach Freight",
+              "owner": "R09",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            },
+            {
+              "account_id": "A0466",
+              "amount_eur": 137117,
+              "deal_id": "D00378",
+              "name": "Kestrel Quay Haulage",
+              "owner": "R09",
+              "segment_id": "LOG_ENT",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0360",
+              "amount_eur": 42020,
+              "deal_id": "D00099",
+              "name": "Millbrook Home & Garden",
+              "owner": "R09",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Enterprise"
+            }
+          ]
+        },
+        "R10": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0370",
+              "amount_eur": 30552,
+              "deal_id": "D00132",
+              "name": "Redwater Grocers",
+              "owner": "R10",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0188",
+              "amount_eur": 25402,
+              "deal_id": "D00509",
+              "name": "Tallow Care Group",
+              "owner": "R10",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0092",
+              "amount_eur": 24960,
+              "deal_id": "D00437",
+              "name": "Inglenook Care Group",
+              "owner": "R10",
+              "segment_id": "HC_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        },
+        "R11": {
+          "customers": [],
+          "deals": [
+            {
+              "account_id": "A0419",
+              "amount_eur": 28111,
+              "deal_id": "D00327",
+              "name": "Larchmoor Retail",
+              "owner": "R11",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0145",
+              "amount_eur": 23184,
+              "deal_id": "D00246",
+              "name": "Dunmore Cargo",
+              "owner": "R11",
+              "segment_id": "LOG_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            },
+            {
+              "account_id": "A0069",
+              "amount_eur": 22550,
+              "deal_id": "D00128",
+              "name": "Maplecross Line Grocers",
+              "owner": "R11",
+              "segment_id": "RET_MM",
+              "stage": "Negotiation",
+              "tier": "Business"
+            }
+          ]
+        }
+      },
+      "problems": []
+    }
+  ],
+  "owner_names": {
+    "R01": "Ingrid Solheim",
+    "R02": "Tomas Brandt",
+    "R03": "Elena Marchetti",
+    "R04": "Jonas Weiler",
+    "R05": "Lucia Ferrer",
+    "R06": "Mateusz Krol",
+    "R07": "Sofie Dahl",
+    "R08": "Niamh Gallagher",
+    "R09": "Pieter van Dalen",
+    "R10": "Alina Rusu",
+    "R11": "Hugo Lambert",
+    "R12": "Ola Berg",
+    "R13": "Daria Kovalenko",
+    "R14": "Felix Hoffer",
+    "R15": "Chiara Bellini",
+    "R16": "Anders Holm",
+    "R17": "Mina Okafor",
+    "R18": "Rafael Costa",
+    "R19": "Greta Lindholm",
+    "R20": "Yusuf Demir"
+  },
+  "skipped": "",
+  "status": "draft, waiting for the editor",
+  "title": "What shipped: week of 2026-06-15",
+  "week": "2026-06-15"
+}

@@ -1,0 +1,31 @@
+{
+  "action": "send_onboarding_result",
+  "approved_fingerprint": "9b7cd09db81d9f7901718f3dddb7fe6d2144f6845093fe57dcd73d302eff258c",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Date of issue: 2026-03-02",
+    "code of conduct: Applicant 12  Field Services Integration; insurance: APPLICANT 12 Field Services Integration Gmbh; registration: Applicant 12 Field Services Integration GmbH",
+    "Cover per claim: EUR 2,000,000; Valid to: 2026-12-31"
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "9b7cd09db81d9f7901718f3dddb7fe6d2144f6845093fe57dcd73d302eff258c",
+  "id": "P-0012",
+  "note": "text read",
+  "payload": {
+    "applicant": "A-12",
+    "result": "ready",
+    "text": "# Partner application A-12: result\n\nReview date: 2026-11-30\nResult: ready\n\nNethbrook has reviewed the documents received for application A-12. All seven requirements are met. The application goes to Legal for the partner agreement.\n\n## Checked and fine\n\n- Company registration document (requirement O1): \"Date of issue: 2026-03-02\"\n- Legal entity name (requirement O2): \"code of conduct: Applicant 12  Field Services Integration; insurance: APPLICANT 12 Field Services Integration Gmbh; registration: Applicant 12 Field Services Integration GmbH\"\n- Liability insurance (requirement O3): \"Cover per claim: EUR 2,000,000; Valid to: 2026-12-31\"\n- Data protection contact (requirement O4): \"Name: Karl G.\"\n- Code of conduct (requirement O5): \"Status: signed\"\n- Certified consultant (requirement O6): \"1. Jonas P., certificate NC-1012, valid until 2027-02-28\"\n- References (requirement O7): \"1. Customer R-12a, role: Head of Operations, project year: 2025\"\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "result for A-12: ready",
+  "result": {
+    "file": "A-12.md"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "applicant:A-12"
+}

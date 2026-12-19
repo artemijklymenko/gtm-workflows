@@ -1,0 +1,35 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "41c12edced3ae9c282bce6acdf7fc023fb2336dc00f5d7a269a025cc9841119d",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Il livello Business \u00e8 disponibile a 19 EUR per postazione al mese per nuovi clienti.",
+    "Il tracciamento GPS dei veicoli \u00e8 incluso nel livello Business."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "41c12edced3ae9c282bce6acdf7fc023fb2336dc00f5d7a269a025cc9841119d",
+  "id": "P-0032",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-f1ef85af22",
+      "F-c438fd23fb"
+    ],
+    "month": "2026-06",
+    "partner": "P-007",
+    "text": "# Content review notice: P-007\n\nReview month: 2026-06\nPartner: Partner P-007, managed services provider, Italy\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 2 items on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Published prices only (rule C01, severity high)\n\nPage: home\nWording found: \"Il livello Business \u00e8 disponibile a 19 EUR per postazione al mese per nuovi clienti.\"\n\nRule: A partner page must not state a price for a Nethbrook product, tier or add-on other than the published list price. A discount stated as a percentage off the published list is allowed.\n\nWhy the rule exists: A price on a partner page is read as an offer. A wrong one binds nobody but costs a sales conversation.\n\nRequested change: Replace the figure with the published list price, or state a percentage off the published list.\n\n## 2. No claims of features the product lacks (rule C06, severity medium)\n\nPage: home\nWording found: \"Il tracciamento GPS dei veicoli \u00e8 incluso nel livello Business.\"\n\nRule: A partner page must not claim that the product has a feature it does not have. Connecting the product to another system through the API is not a claim of a built-in feature.\n\nWhy the rule exists: A customer who buys for a missing feature will ask for a refund.\n\nRequested change: Remove the claim, or describe the integration accurately.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "2 confirmed finding(s) for P-007",
+  "result": {
+    "file": "P-007.md",
+    "sent_to": "partner:P-007"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-007"
+}

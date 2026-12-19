@@ -1,0 +1,14 @@
+name: agent-registry
+title: AI agent registry and gate
+group: agents
+theme: Systems and governance
+ai_step: false
+question: "Which AI agents exist, what may each one touch, and has each one earned its status?"
+summary: "Reads every agent manifest and the evidence each agent left, then generates a registry, permissions matrix, promotion conditions and run statistics, and fails CI when an agent breaks policy."
+headline_result: "The gate checks 8 agents against 12 rules, finds 0 unknown violations and 1 known one, and 0 of the 8 agents qualify for live-with-approval because no live run is recorded."
+teams: [Revenue Operations, Security, Finance]
+systems: ["Agent manifests", "Audit logs", "Approval queues", "GitHub Actions"]
+run: python agents/agent-registry/run.py
+test: python -m pytest agents/agent-registry -q
+ci:
+  extra_steps: ["python agents/agent-registry/check.py"]

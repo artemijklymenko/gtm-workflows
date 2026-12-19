@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "bbabfaf6df1eb7332a0db283caa604ea6383333275adc2a11457c18771b3379c",
+  "created_at": "2026-07-31T09:00:00",
+  "decided_at": "2026-07-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Reference project: Marlow Works Distribution, shift planning for field teams."
+  ],
+  "executed_at": "2026-07-31T09:00:00",
+  "expires_at": "2026-08-30T09:00:00",
+  "fingerprint": "bbabfaf6df1eb7332a0db283caa604ea6383333275adc2a11457c18771b3379c",
+  "id": "P-0005",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-8813ae76c0",
+    "page": "customers",
+    "partner": "P-018",
+    "rule": "C07",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C07 found on P-018 customers",
+  "result": {
+    "finding": "F-8813ae76c0",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-8813ae76c0"
+}

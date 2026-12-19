@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "0e0b3e549ac17d882f9bf0e08058ec6e9a8f12bdb9bfae3e53fe5a6746b725a2",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Nethbrook Pro incluye planificaci\u00f3n avanzada para cada equipo."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "0e0b3e549ac17d882f9bf0e08058ec6e9a8f12bdb9bfae3e53fe5a6746b725a2",
+  "id": "P-0021",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-c316d3dbd0",
+    "page": "certification",
+    "partner": "P-028",
+    "rule": "C04",
+    "severity": "low"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C04 found on P-028 certification",
+  "result": {
+    "finding": "F-c316d3dbd0",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-c316d3dbd0"
+}

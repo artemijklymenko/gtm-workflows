@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "0fcbc4d68759566d5049fb7bc26d234ea1e423d695f5881bae51aa29a4fc0ff8",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Contact form: name, work email, message."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "0fcbc4d68759566d5049fb7bc26d234ea1e423d695f5881bae51aa29a4fc0ff8",
+  "id": "P-0038",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-3db5e94920"
+    ],
+    "month": "2026-06",
+    "partner": "P-032",
+    "text": "# Content review notice: P-032\n\nReview month: 2026-06\nPartner: Partner P-032, training provider, Belgium\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Data protection statement on contact forms (rule C05, severity medium)\n\nPage: contact\nWording found: \"Contact form: name, work email, message.\"\n\nRule: Every page with a contact form must carry the required data protection statement in the page language.\n\nWhy the rule exists: A form collects personal data and the person filling it in must be told who handles it.\n\nRequested change: Add the required statement next to the form.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-032",
+  "result": {
+    "file": "P-032.md",
+    "sent_to": "partner:P-032"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-032"
+}

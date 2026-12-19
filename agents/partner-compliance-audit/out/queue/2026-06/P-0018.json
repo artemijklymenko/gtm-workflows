@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "a3b8b798323f78352e277a92aed4622a8040b6aa9e71d02acc5a5db4e4a8803d",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Customers are guaranteed savings of at least EUR 50,000 in the first year."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "a3b8b798323f78352e277a92aed4622a8040b6aa9e71d02acc5a5db4e4a8803d",
+  "id": "P-0018",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-a6fb758180",
+    "page": "home",
+    "partner": "P-052",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-052 home",
+  "result": {
+    "finding": "F-a6fb758180",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-a6fb758180"
+}

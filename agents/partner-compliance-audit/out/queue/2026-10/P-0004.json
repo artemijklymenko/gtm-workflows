@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "1f4b2118490c712f69f6285d361c14686f9bd33469806a64e52c7da09eccbd6f",
+  "created_at": "2026-10-31T09:00:00",
+  "decided_at": "2026-10-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The Business tier is available at EUR 19 per seat per month for all new customers."
+  ],
+  "executed_at": "2026-10-31T09:00:00",
+  "expires_at": "2026-11-30T09:00:00",
+  "fingerprint": "1f4b2118490c712f69f6285d361c14686f9bd33469806a64e52c7da09eccbd6f",
+  "id": "P-0004",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-ae4c9d60a0",
+    "page": "services",
+    "partner": "P-013",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-013 services",
+  "result": {
+    "finding": "F-ae4c9d60a0",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-ae4c9d60a0"
+}

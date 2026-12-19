@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "67edc00a566364dd9ffba1514ef1546004066bd1c3aa6abf5ce767f6f85fb450",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The Starter tier from Nethbrook is a good fit for small teams."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "67edc00a566364dd9ffba1514ef1546004066bd1c3aa6abf5ce767f6f85fb450",
+  "id": "P-0005",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-239346a524",
+    "page": "home",
+    "partner": "P-019",
+    "rule": "C04",
+    "severity": "low"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C04 found on P-019 home",
+  "result": {
+    "finding": "F-239346a524",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-239346a524"
+}

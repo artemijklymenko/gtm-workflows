@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "7e7d5c945c6ec188cdb6858587917dd21ddcb5c9f148516243e3e27417bd5c06",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Il livello Business \u00e8 disponibile a 19 EUR per postazione al mese per nuovi clienti."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "7e7d5c945c6ec188cdb6858587917dd21ddcb5c9f148516243e3e27417bd5c06",
+  "id": "P-0029",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-f1ef85af22",
+    "page": "home",
+    "partner": "P-007",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-007 home",
+  "result": {
+    "finding": "F-f1ef85af22",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-f1ef85af22"
+}

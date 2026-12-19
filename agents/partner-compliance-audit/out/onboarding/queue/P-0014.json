@@ -1,0 +1,31 @@
+{
+  "action": "send_onboarding_result",
+  "approved_fingerprint": "77dfecb803c00f6b4c2fda7f2f7cc05d3a94a56b8b7908cb5c1dd8b172d8d303",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Date of issue: 2 March 2026",
+    "code of conduct: Applicant 14 Retail Systems Ltd; insurance: Applicant 14 Retail Systems Ltd; registration: Applicant 14 Retail Systems Ltd",
+    "Cover per claim: EUR 1.5 million; Valid to: 31/12/2026"
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "77dfecb803c00f6b4c2fda7f2f7cc05d3a94a56b8b7908cb5c1dd8b172d8d303",
+  "id": "P-0014",
+  "note": "text read",
+  "payload": {
+    "applicant": "A-14",
+    "result": "ready",
+    "text": "# Partner application A-14: result\n\nReview date: 2026-11-30\nResult: ready\n\nNethbrook has reviewed the documents received for application A-14. All seven requirements are met. The application goes to Legal for the partner agreement.\n\n## Checked and fine\n\n- Company registration document (requirement O1): \"Date of issue: 2 March 2026\"\n- Legal entity name (requirement O2): \"code of conduct: Applicant 14 Retail Systems Ltd; insurance: Applicant 14 Retail Systems Ltd; registration: Applicant 14 Retail Systems Ltd\"\n- Liability insurance (requirement O3): \"Cover per claim: EUR 1.5 million; Valid to: 31/12/2026\"\n- Data protection contact (requirement O4): \"Name: Anton U.\"\n- Code of conduct (requirement O5): \"Status: signed\"\n- Certified consultant (requirement O6): \"1. Pavel P., certificate NC-1014, valid until 28 February 2027\"\n- References (requirement O7): \"1. Customer R-14a, role: Head of Operations, project year: 2025\"\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "result for A-14: ready",
+  "result": {
+    "file": "A-14.md"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "applicant:A-14"
+}

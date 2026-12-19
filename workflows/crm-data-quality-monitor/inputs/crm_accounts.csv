@@ -1,0 +1,632 @@
+account_id,name,domain,city,country,industry,phone,segment_id,employees,owner_id,lifecycle,created_date,last_activity_date,do_not_contact
+A0001,Clearwell Technical Services,clearwell-technical-services.example,Amsterdam,Netherlands,Telecom Installation,call office,FS_SMB,43,R10,prospect,2025-10-04,2026-09-30,false
+A0002,Kingsmead Cross Field Services,kingsmead-cross-field-services.example,Rome,Italy,Electrical Contracting,+39 545 849 245,FS_SMB,20,R07,prospect,2025-11-25,2026-08-14,false
+A0003,Ridgeway Works Transport,ridgeway-works-transport.example,Milan,Italy,Freight and Transport,+39 563 928 398,LOG_ENT,4228,R09,prospect,2026-02-02,2026-10-10,false
+A0004,Elmstead Field Services,elmstead-field-services.example,Valencia,Spain,Electrical Contracting,+34 345 311 754,FS_SMB,66,R06,prospect,2026-01-14,2026-07-30,false
+A0005,Rowanbank Point Home & Garden,rowanbank-point-home-and-garden.example,Toulouse,France,Consumer Electronics Retail,+33 574 547 491,RET_MM,567,R09,prospect,2025-11-06,2026-06-22,false
+A0006,Heronsgate Bay Health Services,heronsgate-bay-health-services.example,Amsterdam,Netherlands,Diagnostic Labs,+31 692 343 826,HC_MM,272,R11,prospect,2025-08-29,2026-07-06,false
+A0007,Dunmore Ridge Logistics,dunmore-ridge-logistics.example,Lille,France,Warehousing and Distribution ,,LOG_ENT,10689,R05,prospect,2026-01-13,2026-09-01,false
+A0008,Whitlock Vale Technical Services,whitlock-vale-technical-services.example,Braga,Portugal,FACILITIES MAINTENANCE,+351 515 505 848,FS_SMB,32,R06,prospect,2026-01-19,2026-09-03,false
+A0009,Lowmoor Point Stores,lowmoor-point-stores.example,Lyon,France,Consumer Electronics Retail,+33 356 535 680,RET_MM,369,R09,customer,2025-10-23,2026-10-07,false
+A0010,Oakhurst Bridge Distribution,oakhurst-bridge-distribution.example,Amsterdam,Netherlands,Last-mile Delivery,+31 486 576 816,LOG_MM,345,R11,prospect,2026-03-12,2026-07-17,false
+A0011,Lowmoor Field Services,lowmoor-field-services.example,Valencia,Spain,Utilities Maintenance,+34 882 942 975,FS_MM,267,R08,customer,2025-03-14,2026-10-09,false
+A0012,Valewood Courier,valewood-courier.example,Paris,France,Freight and Transport,+33 731 519 825,LOG_MM,364,R11,prospect,2025-09-28,2026-08-27,false
+A0013,Glenmoor Vale Home & Garden,glenmoor-vale-home-and-garden.example,Galway,Ireland,consumer electronics retail,+353 430 638 373,RET_MM,297,R05,prospect,2025-11-28,2026-06-24,false
+A0014,Valewood Quay Engineering Services,valewood-quay-engineering-services.example,Antwerp,Belgium,Telecom Installation,+32 565 517 818,FS_MM,368,R05,prospect,2025-12-11,2026-09-01,false
+A0015,Pendle Yard Retail,pendle-yard-retail.example,Berlin, Germany ,Consumer Electronics Retail,+49 790 508 756,RET_MM,606,R05,prospect,2025-12-05,2026-06-22,false
+A0016,Yarrow Clinics,yarrow-clinics.example,Paris,France,Diagnostic Labs,+33 604 732 757,HC_MM,999,R07,prospect,2025-12-18,2026-07-18,false
+A0017,Linden Freight,linden-freight.example,Munich,Germany,Warehousing and Distribution,+49 424 146 940,LOG_ENT,4116,R04,prospect,2025-11-21,2026-09-22,false
+A0018,Thornbury Gate Home Care,thornbury-gate-home-care.example,Frankfurt,Germany,Medical Transport,+49 470 120 761,HC_MM,261,R11,prospect,2026-01-14,2026-10-10,false
+A0019,Stonebrook Works Installations,stonebrook-works-installations.example,Copenhagen,Denmark,Telecom Installation,+45 803 575 344,FS_SMB,100,R06,prospect,2025-09-29,2026-09-15,true
+A0020,Harbor Installations,harbor-installations.example,Hamburg,GERMANY,Electrical Contracting,+49 304 237 935,FS_SMB,100,R10,prospect,2025-08-24,2026-08-05,false
+A0021,Tallow Installations,tallow-installations.example,Eindhoven,nl,Telecom Installation,+31 489 105 127,FS_MM,433,R05,prospect,2025-08-19,2026-09-18,false
+A0022,Ironbridge Line Medical Transport,ironbridge-line-medical-transport.example,Seville,Spain,Diagnostic Labs,,HC_MM,504,R07,prospect,2026-02-02,2026-09-14,false
+A0023,Merrow Yard Engineering Services,merrow-yard-engineering-services.example,Hamburg,Germany,Facilities Maintenance,+49 371 394 253,FS_MM,283,R08,prospect,2026-01-05,2026-07-25,false
+A0024,Silverlake Technical Services,silverlake-technical-services.example,Toulouse,France,HVAC and Building Services,+33 305 810 433,FS_SMB,82,R07,prospect,2026-02-13,2026-07-18,false
+A0025,Copperfield Grocers,copperfield-grocers.example,Braga,PORTUGAL,Fashion Retail,,RET_MM,294,R05,prospect,2025-08-21,2026-07-28,false
+A0026,Copperfield Market,copperfield-market.example,Braga,PORTUGAL,Fashion Retail,,RET_MM,445,R07,customer,2025-08-21,2026-08-04,false
+A0027,Gresham Medical Transport,gresham-medical-transport.example,Gothenburg,Sweden,Home Care,+46 449 916 434,HC_MM,282,R11,prospect,2026-10-13,2026-09-09,false
+A0028,Merrow Bay Home & Garden,merrow-bay-home-and-garden.example,Munich,Germany,Fashion Retail,+49 768 735 979,RET_MM,553,R07,customer,2025-11-09,2026-08-30,false
+A0029,Larchmoor Line Installations,larchmoor-line-installations.example,Lille,France,Telecom Installation,+33 224 981 694,FS_MM,342,R08,customer,2025-12-22,2026-08-07,false
+A0030,Hollin Reach Installations,hollin-reach-installations.example,Valencia,Spain,Telecom Installation,+34 544 644 185,FS_MM,555,R08,prospect,2026-01-09,2026-10-16,false
+A0031,Cairnholt Line Engineering Services,cairnholt-line-engineering-services.example,Manchester,United Kingdom,HVAC and Building Services,+44 692 258 444,FS_MM,101,R06,prospect,2025-11-23,2026-07-23,false
+A0032,Kingsmead Technical Services,kingsmead-technical-services.example,Munich,Germany,Electrical Contracting,+49 263 570 357,FS_SMB,35,R10,prospect,2025-11-08,2026-06-30,false
+A0033,Redwater Cross Clinics,redwater-cross-clinics.example,Berlin,Germany,Medical Transport,+49 794 354 206,HC_MM,421,R11,prospect,2026-04-20,2026-09-29,false
+A0034,Cairnholt Health Services,cairnholt-health-services.example,Hamburg,Germany,Medical Transport,+49 891 250 783,HC_MM,101,R10,prospect,2026-05-11,2026-09-18,false
+A0035,Juniper Clinics,juniper-clinics.example,Ghent,Belgium,Medical Transport,+32 309 728 578,HC_MM,573,R11,prospect,2026-04-21,2026-08-23,false
+A0036,Oakhurst Works Stores,oakhurst-works-stores.example,Leeds,United Kingdom,Grocery Retail,+44 724 615 345,RET_MM,783,R11,prospect,2025-10-21,2026-08-02,false
+A0037,Kingsmead Cross Logistics,kingsmead-cross-logistics.example,Rome,Italy,Courier Services,+39 811 811 960,LOG_ENT,1541,R04,customer,2024-12-23,2026-09-14,false
+A0038,Larchmoor Freight,,Lyon,France,Freight and Transport,,LOG_MM,135,R04,customer,2026-05-19,2026-07-22,false
+A0039,Halcyon Technical Services,halcyon-technical-services.example,Vienna,Austria,Utilities Maintenance,+43 730 459 513,FS_MM,287,R06,prospect,2025-08-21,2026-08-23,false
+A0040,Fernhill Quay Freight,fernhill-quay-freight.example,Rome,Italy,Freight and Transport,+39 590 821 360,LOG_MM,209,R11,customer,2025-11-11,2026-07-17,false
+A0041,Yarrow Haulage,yarrow-haulage.example,Warsaw,Poland,Freight and Transport,,LOG_ENT,3697,R04,prospect,2025-11-16,2026-09-30,false
+A0042,Marlow Medical Transport,marlow-medical-transport.example,Amsterdam,Netherlands,Home Care,+31 403 174 714,HC_MM,399,R10,prospect,2025-03-25,2026-10-15,false
+A0043,Brackenridge Cross Transport,brackenridge-cross-transport.example,Dublin,Ireland,Freight and Transport,+353 359 747 156,LOG_ENT,1210,R04,prospect,2025-12-30,2026-09-26,false
+A0044,Linden Reach Transport,linden-reach-transport.example,London,United Kingdom,Last-mile Delivery,+44 801 232 506,LOG_ENT,1704,R04,prospect,2026-03-08,2026-09-08,false
+A0045,Cairnholt Cargo,,Krakow,Poland,Courier Services,,LOG_MM,466,R11,prospect,2025-12-03,2026-06-21,true
+A0046,Ridgeway Installations,ridgeway-installations.example,Berlin,Germany,Electrical Contracting,+49 859 479 391,FS_SMB,48,R10,prospect,2025-10-02,2026-09-27,false
+A0047,Umber Yard Haulage,umber-yard-haulage.example,Malmo,Sweden,Warehousing and Distribution,+46 383 908 551,LOG_ENT,1968,R04,prospect,2025-11-15,2026-09-05,false
+A0048,Ridgeway Field Services,ridgeway-field-services.example,Valencia,Spain,Facilities Maintenance ,+34 435 423 439,FS_SMB,45,R07,customer,2025-08-05,2026-06-26,false
+A0049,Harbor Transport,harbor-transport.example,Amsterdam,Netherlands,Freight and Transport,,LOG_MM,168,R04,prospect,2026-02-26,2026-08-13,false
+A0050,Larchmoor Works Market,larchmoor-works-market.example,Copenhagen,Denmark,DIY and Home Improvement,+45 782 943 975,RET_MM,313,R05,prospect,2025-10-13,2026-09-02,false
+A0051,Thornbury Retail,thornbury-retail.example,Rome,Italy,Grocery Retail,+39 661 200 276,RET_MM,510,R05,prospect,2025-12-27,2026-09-24,false
+A0052,Everley Courier,everley-courier.example,Munich,Germany,Courier Services,+49 545 849 280,LOG_ENT,3017,R05,customer,2024-12-03,2026-08-14,false
+A0053,Brightwell Works Installations,brightwell-works-installations.example,Milan,Italy,utility maintenance,,FS_MM,775,R10,prospect,2025-08-19,2026-07-27,false
+A0054,Birchfield Stores,birchfield-stores.example,Berlin,Germany,Grocery Retail,,RET_MM,206,R11,customer,2025-09-04,2026-07-23,false
+A0055,Juniper Installations,,Valencia,Spain,Electrical Contracting,+34 708 280 809,FS_MM,149,R05,customer,2025-09-04,2026-06-27,false
+A0056,Sandford Bay Transport,sandford-bay-transport.example,Paris,France,Freight and Transport,+33 630 128 355,LOG_ENT,2503,R05,prospect,2025-10-17,2026-09-19,false
+A0057,Tidewell Cross Field Services,tidewell-cross-field-services.example,London,United Kingdom,Utilities Maintenance,+44 501 652 862,FS_MM,489,R10,prospect,2026-01-20,2026-06-26,false
+A0058,Kestrel Gate Cargo,kestrel-gate-cargo.example,Rome,Italy,Last-mile Delivery,+39 817 622 101,LOG_MM,446,R11,customer,2026-01-26,2026-07-25,false
+A0059,Greywater Cross Courier,greywater-cross-courier.example,Lyon,France,Warehousing and Distribution,+33 527 534 622,LOG_MM,139,R08,prospect,2026-04-21,2026-06-29,false
+A0060,Ironbridge Quay Logistics,ironbridge-quay-logistics.example,Wroclaw,Poland,Freight and Transport,+48 616 957 983,LOG_ENT,2392,R05,prospect,2025-10-14,2026-07-17,false
+A0061,Zephyr Courier,zephyr-courier.example,Cork,Ireland,last mile delivery,+353 210 366 560,LOG_ENT,3495,R05,prospect,2025-11-19,2026-06-18,false
+A0062,Drummond Yard Home & Garden,drummond-yard-home-and-garden.example,Dublin,Ireland,Fashion Retail,+353 604 766 638,RET_MM,1000,R07,prospect,2025-11-10,2026-08-16,false
+A0063,Umber Cross Cargo,umber-cross-cargo.example,Rotterdam,Netherlands,Warehousing and Distribution,,LOG_ENT,4366,R04,customer,2026-04-26,2026-07-04,false
+A0064,Juniper Bridge Haulage,juniper-bridge-haulage.example,London,United Kingdom,Courier Services,+44 217 897 920,LOG_ENT,1301,R05,prospect,2025-12-14,2026-08-22,false
+A0065,Rowanbank Transport,rowanbank-transport.example,Madrid,Spain,Freight and Transport,+34 228 236 504,LOG_MM,390,R08,prospect,2025-12-10,2026-09-20,false
+A0066,Clearwell Cargo,clearwell-cargo.example,Madrid,Spain,Last-mile Delivery,+34 535 145 144,LOG_MM,271,R08,customer,2024-11-13,2026-07-15,false
+A0067,Lockwood Field Services,lockwood-field-services.example,Valencia,Spain,Electrical Contracting,,FS_SMB,29,R10,prospect,2026-01-02,2026-07-07,false
+A0068,Heronsgate Gate Medical Transport,heronsgate-gate-medical-transport.example,Barcelona,Spain,Private Clinics,+34 322 821 134,HC_MM,539,R07,prospect,2025-08-31,2026-09-14,false
+A0069,Maplecross Line Grocers,maplecross-line-grocers.example,Bologna,Italy,Fashion Retail,,RET_MM,493,R11,prospect,2025-09-05,2026-06-22,false
+A0070,Brightwell Distribution,brightwell-distribution.example,Warsaw,Poland,Last-mile Delivery,+48 445 659 901,LOG_MM,179,R04,prospect,2026-04-13,2026-07-18,false
+A0071,Hollin Stores,hollin-stores.example,Gothenburg,Sweden,Fashion Retail,+46 648 263 877,RET_MM,1000,R05,prospect,2025-09-30,2026-10-13,false
+A0072,Foxhollow Installations,foxhollow-installations.example,Milan,it,Telecom Installation,,FS_MM,101,R06,prospect,2025-12-10,2026-08-11,false
+A0073,Millbrook Cargo,millbrook-cargo.example,Toulouse,France,Freight and Transport,,LOG_MM,715,R04,prospect,2026-03-22,2026-08-31,false
+A0074,Ashgrove Line Distribution,ashgrove-line-distribution.example,Galway,Ireland,freight and transport,+353 828 646 449,LOG_MM,180,R11,prospect,2025-12-10,2026-07-24,false
+A0075,Valewood Reach Stores,valewood-reach-stores.example,Warsaw,Poland,Consumer Electronics Retail,+48 432 617 558,RET_MM,101,R11,prospect,2025-11-29,2026-06-24,false
+A0076,Linden Line Distribution,,Munich,Germany,Freight and Transport,+49 204 541 452,LOG_ENT,1243,R05,prospect,2026-01-30,2026-08-15,false
+A0077,Halcyon Grocers,halcyon-grocers.example,Warsaw,Poland,Grocery Retail,+48 893 280 990,RET_MM,764,R11,prospect,2025-11-07,2026-09-02,false
+A0078,Blackthorn Field Services,,Lyon,France,Telecom Installation,+33 695 801 693,FS_SMB,46,R10,prospect,2025-10-28,2026-09-16,false
+A0079,Kelderby Line Distribution,kelderby-line-distribution.example,Porto,Portugal,Freight and Transport,+351 487 870 737,LOG_MM,326,R04,customer,2024-07-31,2026-08-19,false
+A0080,Greywater Distribution,greywater-distribution.example,Barcelona,Spain,Freight and Transport,,LOG_ENT,9584,R05,customer,2025-12-03,2026-08-06,false
+A0081,Ridgeway Retail,ridgeway-retail.example,Stockholm,Sweden,Grocery Retail,+46 581 484 962,RET_MM,187,R07,prospect,2025-11-12,2026-08-13,false
+A0082,Maplecross Line Transport,maplecross-line-transport.example,Bologna,Italy,Courier Services,+39 576 108 972,LOG_ENT,3196,R05,prospect,2025-08-27,2026-06-18,false
+A0083,Redwater Stores,redwater-stores.example,Madrid,Spain,Fashion Retail,+34 483 702 343,RET_MM,242,R11,prospect,2025-09-07,2026-09-08,false
+A0084,Summerfield Quay Health Services,summerfield-quay-health-services.example,Madrid,Spain,Medical Transport,+34 760 474 751,HC_MM,557,R07,prospect,2025-10-25,2026-08-22,false
+A0085,Windrush Reach Maintenance,windrush-reach-maintenance.example,Turin, Italy ,HVAC and Building Services,+39 498 490 290,FS_SMB,61,R06,prospect,2025-10-09,2026-09-02,false
+A0086,Eastvale Cross Medical Transport,eastvale-cross-medical-transport.example,Stockholm,Sweden,Medical Transport,+46 420 928 777,HC_MM,270,R11,prospect,2026-08-01,2026-09-04,false
+A0087,Orchard Haulage,orchard-haulage.example,Lyon,France,Last-mile Delivery,+33 313 710 749,LOG_ENT,5365,R04,customer,2024-07-26,2026-10-05,false
+A0088,Larchmoor Point Haulage,larchmoor-point-haulage.example,Malmo,Sweden,Warehousing and Distribution,+46 684 212 350,LOG_ENT,2415,R04,prospect,2026-03-31,2026-06-24,false
+A0089,Brightwell Courier,brightwell-courier.example,Lille,France,Last-mile Delivery,,LOG_ENT,4109,R04,prospect,2026-03-27,2026-09-04,false
+A0090,Tidewell Reach Care Group,tidewell-reach-care-group.example,Linz,Austria,Home Care,+43 545 821 703,HC_MM,169,R10,prospect,2025-08-29,2026-08-14,false
+A0091,Blackthorn Logistics,blackthorn-logistics.example,Malmo,Sweden,Courier Services,+46 771 313 634,LOG_MM,101,R04,prospect,2026-02-09,2026-09-13,false
+A0092,Inglenook Care Group,inglenook-care-group.example,Rotterdam,Netherlands,Medical Transport,,HC_MM,375,R10,prospect,2026-01-04,2026-07-20,false
+A0093,Orchard Logistics,orchard-logistics.example,Lyon,France,Last-mile Delivery,+33 361 274 356,LOG_MM,436,R04,prospect,2026-01-06,2026-09-25,false
+A0094,Wexcombe Line Technical Services,wexcombe-line-technical-services.example,Amsterdam,Netherlands,Electrical Contracting,+31 394 156 275,FS_SMB,46,R07,customer,2026-01-10,2026-08-21,false
+A0095,Harbor Engineering Services,harbor-engineering-services.example,Cologne,Germany,Telecom Installation,,FS_SMB,50,R07,customer,2025-11-02,2026-08-11,false
+A0096,Pinecrest Bay Market,pinecrest-bay-market.example,Rome,Italy,Grocery Retail,,RET_MM,574,R11,prospect,2025-09-26,2026-08-21,false
+A0097,Foxhollow Gate Retail,foxhollow-gate-retail.example,Turin,Italy,Fashion Retail,n/a,RET_MM,178,R05,prospect,2025-11-11,2026-08-23,false
+A0098,Ironbridge Point Installations,ironbridge-point-installations.example,Berlin,Germany,Telecom Installation,+49 541 788 413,FS_SMB,45,R10,prospect,2025-10-30,2026-10-02,false
+A0099,Greywater Reach Logistics,greywater-reach-logistics.example,Munich,Germany,Courier Services,+49 492 184 434,LOG_ENT,2758,R05,prospect,2025-11-29,2026-10-02,false
+A0100,Windrush Ridge Engineering Services,windrush-ridge-engineering-services.example,Gothenburg,Sweden,Electrical Contracting,+46 839 450 900,FS_SMB,42,R10,prospect,2025-08-30,2026-07-04,false
+A0101,Marlow Gate Technical Services,marlow-gate-technical-services.example,Seville,Spain,hvac building services,+34 514 918 437,FS_MM,164,R08,prospect,2025-12-07,2026-06-19,false
+A0102,Greywater Freight,greywater-freight.example,Manchester,United Kingdom,Freight and Transport,+44 205 336 430,LOG_MM,693,R04,prospect,2025-09-23,2026-07-16,false
+A0103,Hazelwick Works Technical Services,hazelwick-works-technical-services.example,Malmo,Sweden,Utilities Maintenance,,FS_SMB,29,R07,prospect,2025-10-17,2026-08-05,false
+A0104,Lockwood Point Field Services,lockwood-point-field-services.example,Berlin,Germany,FACILITIES MAINTENANCE,+49 613 695 291,FS_SMB,47,R07,customer,2025-03-26,2026-09-20,false
+A0105,Juniper Cross Market,juniper-cross-market.example,Valencia,Spain,Grocery Retail,+34 297 739 503,RET_MM,101,R05,customer,2024-09-11,2026-06-29,false
+A0106,Harbor Ridge Courier,harbor-ridge-courier.example,Krakow, Poland ,Last-mile Delivery,+48 625 656 657,LOG_MM,781,R11,prospect,2026-02-02,2026-10-15,false
+A0107,Garnet Medical Transport,garnet-medical-transport.example,Frankfurt,Germany,Medical Transport,+49 313 214 220,HC_MM,406,R11,prospect,2025-09-28,2026-10-05,false
+A0108,Kelderby Point Care Group,kelderby-point-care-group.example,Madrid,Spain,Diagnostic Labs,+34 666 341 481,HC_MM,679,R10,prospect,2026-04-27,2026-07-09,false
+A0109,Stonebrook Field Services,stonebrook-field-services.example,Frankfurt,Germany,HVAC and Building Services,,FS_MM,963,R06,prospect,2025-11-26,2026-08-20,false
+A0110,Tallow Home & Garden,tallow-home-and-garden.example,Rotterdam,Netherlands,Consumer Electronics Retail,+31 565 371 252,RET_MM,396,R11,prospect,2025-11-25,2026-09-14,false
+A0111,Linden Ridge Maintenance,linden-ridge-maintenance.example,Berlin,Germany,Facilities Maintenance,+49 592 778 981,FS_SMB,34,R06,customer,2025-09-30,2026-08-12,false
+A0112,Hollin Engineering Services,hollin-engineering-services.example,Seville,Spain,Facilities Maintenance,,FS_SMB,40,R06,customer,2025-09-30,2026-07-17,false
+A0113,Kelderby Ridge Cargo,kelderby-ridge-cargo.example,Eindhoven,Netherlands,Warehousing and Distribution,+31 759 897 793,LOG_MM,233,R11,prospect,2026-01-27,2026-10-16,false
+A0114,Ridgeway Engineering Services,ridgeway-engineering-services.example,Rotterdam,Netherlands,HVAC and Building Services,+31 752 662 464,FS_MM,607,R08,prospect,2025-10-06,2026-09-24,false
+A0115,Fallowmere Health Services,fallowmere-health-services.example,Rome,Italy,Private Clinics,+39 611 391 248,HC_MM,207,R10,prospect,2024-07-13,2026-07-07,false
+A0116,Stonebrook Logistics,,Seville,Spain,Last-mile Delivery,,LOG_MM,263,R11,prospect,2026-04-13,2026-07-05,false
+A0117,Tallow Reach Technical Services,tallow-reach-technical-services.example,Porto,Portugal,Telecom Installation,,FS_MM,190,R05,prospect,2025-12-12,2026-07-19,false
+A0118,Gresham Field Services,gresham-field-services.example,Rotterdam,Netherlands,Facilities Maintenance,+31 898 963 577,FS_MM,290,R08,prospect,2025-10-10,2026-09-17,false
+A0119,Windrush Cargo,,Warsaw,polska,Warehousing and Distribution,+48 736 685 222,LOG_ENT,2641,R05,prospect,2025-07-29,2026-07-24,false
+A0120,Stonebrook Vale Distribution,stonebrook-vale-distribution.example,Madrid,Spain,Courier Services,+34 885 733 807,LOG_MM,793,R11,prospect,2025-07-26,2026-08-02,false
+A0121,Birchfield Yard Home & Garden,birchfield-yard-home-and-garden.example,Lisbon,Portugal,Grocery Retail,,RET_MM,386,R05,prospect,2026-01-11,2026-08-10,false
+A0122,Harbor Point Installations,harbor-point-installations.example,Wroclaw,Poland,Electrical Contracting,+48 541 343 957,FS_SMB,20,R10,prospect,2025-10-01,2026-08-20,false
+A0123,Willowmere Technical Services,willowmere-technical-services.example,Gothenburg,Sweden,Utilities Maintenance,+46 744 172 705,FS_SMB,22,R10,customer,2025-04-19,2026-06-24,false
+A0124,Blackthorn Cargo,blackthorn-cargo.example,Eindhoven,Netherlands,Courier Services,,LOG_MM,314,R04,customer,2026-04-17,2026-07-11,false
+A0125,Fallowmere Clinics,fallowmere-clinics.example,Utrecht,Netherlands,Medical Transport,+31 664 411 411,HC_MM,341,R10,prospect,2025-12-23,2026-07-27,false
+A0126,Fernhill Cross Home Care,fernhill-cross-home-care.example,Seville,Spain,Home Care,+34 375 276 278,HC_MM,608,R07,prospect,2025-08-29,2026-10-06,false
+A0127,Greywater Quay Transport,greywater-quay-transport.example,Paris,France,Last-mile Delivery,+33 420 266 851,LOG_MM,382,R11,prospect,2026-02-16,2026-09-29,false
+A0128,Eastvale Technical Services,eastvale-technical-services.example,Hamburg,Germany,Electrical Contracting,+49 445 327 998,FS_MM,320,R10,prospect,2025-11-14,2026-09-08,false
+A0129,Hollin Quay Technical Services,,Barcelona,Spain,Utilities Maintenance,,FS_MM,263,R06,prospect,2026-03-07,2026-07-01,false
+A0130,Stonebrook Freight,stonebrook-freight.example,Leeds,United Kingdom,Warehousing and Distribution,,LOG_MM,1000,R04,customer,2025-10-16,2026-09-07,false
+A0131,Copperfield Cross Distribution,copperfield-cross-distribution.example,Warsaw,Poland,Last-mile Delivery,+48 792 407 693,LOG_ENT,6575,R04,customer,2025-08-26,2026-09-29,false
+A0132,Northfold Maintenance,northfold-maintenance.example,Munich,Germany,HVAC and Building Services,,FS_MM,225,R08,customer,2025-10-01,2026-10-13,false
+A0133,Thornbury Yard Field Services,thornbury-yard-field-services.example,Warsaw,Poland,Telecom Installation,,FS_MM,200,R10,prospect,2026-01-02,2026-07-03,false
+A0134,Bellwether Reach Installations,bellwether-reach-installations.example,Cologne,Germany,Telecom Installation,,FS_MM,424,R05,customer,2025-12-04,2026-09-23,false
+A0135,Valewood Retail,valewood-retail.example,Rotterdam,Netherlands,Fashion Retail,+31 344 292 932,RET_MM,101,R07,prospect,2025-11-28,2026-08-27,false
+A0136,Alder Bay Installations,alder-bay-installations.example,Wroclaw, Poland ,Utilities Maintenance,+48 402 673 214,FS_MM,281,R05,prospect,2026-01-22,2026-07-15,false
+A0137,Harbor Yard Technical Services,harbor-yard-technical-services.example,Bologna,Italy,Utilities Maintenance,+39 346 711 473,FS_SMB,20,R06,prospect,2025-09-29,2026-09-26,false
+A0138,Foxhollow Cross Cargo,foxhollow-cross-cargo.example,Ghent,Belgium,Warehousing and Distribution,+32 299 841 752,LOG_ENT,2578,R05,customer,2024-10-08,2026-09-30,false
+A0139,Sandford Stores,sandford-stores.example,Lille,France,Grocery Retail,+33 727 174 333,RET_MM,192,R05,prospect,2025-08-13,2026-09-20,false
+A0140,Merrow Ridge Cargo,merrow-ridge-cargo.example,Rotterdam,Netherlands,Freight and Transport,+31 816 474 745,LOG_ENT,3650,R05,prospect,2026-02-26,2026-06-23,false
+A0141,Farrowdale Engineering Services,,Lille,France,Electrical Contracting,+33 249 581 432,FS_MM,203,R05,customer,2025-08-25,2026-08-16,false
+A0142,Halcyon Haulage,halcyon-haulage.example,Braga,Portugal,Courier Services,,LOG_ENT,1315,R05,prospect,2025-12-01,2026-07-05,false
+A0143,Harbor Distribution,harbor-distribution.example,Seville,Spain,Warehousing and Distribution,+34 273 186 830,LOG_ENT,5696,R04,prospect,2025-10-08,2026-07-03,false
+A0144,Millbrook Reach Logistics,millbrook-reach-logistics.example,Lille,France,Freight and Transport,,LOG_MM,156,R04,prospect,2026-04-16,2026-08-29,false
+A0145,Dunmore Cargo,dunmore-cargo.example,Hamburg,Germany,Warehousing and Distribution,+49 438 474 681,LOG_MM,421,R11,prospect,2025-11-03,2026-08-15,false
+A0146,Otterburn Bridge Stores,otterburn-bridge-stores.example,Leeds,United Kingdom,Grocery Retail,,RET_MM,848,R07,customer,2025-10-18,2026-09-20,false
+A0147,Lockwood Yard Stores,lockwood-yard-stores.example,Hamburg,Germany,Consumer Electronics Retail,+49 562 463 181,RET_MM,221,R07,customer,2025-08-16,2026-06-25,false
+A0148,Millbrook Transport,millbrook-transport.example,Ghent,Belgium,Freight and Transport,+32 265 616 127,LOG_MM,260,R04,prospect,2026-05-15,2026-09-26,false
+A0149,Hazelwick Stores,hazelwick-stores.example,Rotterdam,Netherlands,Grocery Retail,+31 893 309 329,RET_MM,608,R05,prospect,2025-10-20,2026-09-15,false
+A0150,Quillgate Field Services,quillgate-field-services.example,Munich,Germany,Facilities Maintenance,+49 246 432 735,FS_MM,249,R10,prospect,2025-12-19,2026-09-09,false
+A0151,Zephyr Distribution,zephyr-distribution.example,Munich,Germany,warehousing and distribution,+49 503 288 462,LOG_ENT,1066,R04,prospect,2026-01-03,2026-10-04,false
+A0152,Glenmoor Quay Stores,glenmoor-quay-stores.example,Madrid,Spain,Consumer Electronics Retail,,RET_MM,286,R11,prospect,2025-12-23,2026-07-30,false
+A0153,Northfold Cross Courier,northfold-cross-courier.example,Toulouse,France,Courier Services,+33 603 781 672,LOG_MM,117,R04,prospect,2026-03-04,2026-06-30,false
+A0154,Farrowdale Distribution,farrowdale-distribution.example,Leeds,United Kingdom,Warehousing and Distribution,+44 732 110 434,LOG_MM,499,R04,prospect,2025-11-20,2026-07-12,true
+A0156,Ashgrove Home Care,ashgrove-home-care.example,Vienna,Austria,Private Clinics,+43 375 278 650,HC_MM,692,R11,prospect,2025-03-15,2026-08-05,false
+A0157,Garnet Transport,garnet-transport.example,Manchester,United Kingdom,Warehousing and Distribution,+44 596 265 926,LOG_MM,352,R11,prospect,2026-01-15,2026-09-17,false
+A0158,Stonebrook Retail,,Rome,Italy,DIY and Home Improvement,,RET_MM,286,R07,prospect,2025-08-27,2026-07-06,false
+A0159,Bellwether Engineering Services,bellwether-engineering-services.example,Wroclaw,Poland,Utilities Maintenance ,,FS_SMB,45,R07,prospect,2026-02-03,2026-10-06,false
+A0160,Birchfield Bay Technical Services,birchfield-bay-technical-services.example,Wroclaw,Poland,HVAC and Building Services,+48 405 790 242,FS_MM,512,R05,customer,2025-08-08,2026-07-11,false
+A0161,Copperfield Home Care,copperfield-home-care.example,Lille,France,Home Care,,HC_MM,289,R10,prospect,2025-11-27,2026-08-27,false
+A0162,Millbrook Freight,millbrook-freight.example,Madrid,Spain,Courier Services,+34 606 722 584,LOG_MM,186,R04,prospect,2025-11-09,2026-10-04,false
+A0163,Quillgate Yard Logistics,quillgate-yard-logistics.example,Barcelona,Spain,Last-mile Delivery,+34 628 365 174,LOG_ENT,1469,R05,prospect,2025-08-23,2026-08-26,false
+A0164,Cobalt Vale Maintenance,cobalt-vale-maintenance.example,Graz,Austria,Electrical Contracting,+43 633 986 918,FS_SMB,43,R06,customer,2025-08-21,2026-09-20,false
+A0165,Zephyr Health Services,zephyr-health-services.example,Paris,France,Medical Transport,+33 899 456 377,HC_MM,210,R07,prospect,2026-03-06,2026-10-09,false
+A0166,Gresham Technical Services,gresham-technical-services.example,Stockholm,Sweden,Facilities Maintenance,+46 699 205 885,FS_SMB,46,R06,prospect,2025-10-09,2026-07-19,false
+A0167,Bellwether Courier,bellwether-courier.example,Leeds,United Kingdom,Last-mile Delivery,,LOG_ENT,4425,R04,prospect,2025-10-18,2026-07-23,false
+A0168,Merrow Yard Logistics,merrow-yard-logistics.example,Cologne,Germany,Warehousing and Distribution,+49 836 956 185,LOG_MM,305,R08,prospect,2026-02-25,2026-10-15,false
+A0169,Kestrel Market,kestrel-market.example,Leeds,United Kingdom,Fashion Retail,+44 474 501 762,RET_MM,746,R11,prospect,2026-01-20,2026-07-06,false
+A0170,Marlow Stores,marlow-stores.example,Seville,Spain,DIY and Home Improvement,,RET_MM,542,R05,customer,2025-09-23,2026-08-11,false
+A0171,Tallow Grocers,tallow-grocers.example,Linz,Austria,Fashion Retail,+43 710 787 527,RET_MM,221,R11,prospect,2025-09-02,2026-09-26,false
+A0172,Bellwether Point Distribution,bellwether-point-distribution.example,Antwerp,Belgium,Courier Services,,LOG_MM,1000,R08,prospect,2026-05-07,2026-07-19,true
+A0173,Juniper Technical Services,juniper-technical-services.example,Seville,Spain,Facilities Maintenance,,FS_MM,216,R08,customer,2025-09-08,2026-10-14,false
+A0174,Zephyr Maintenance,zephyr-maintenance.example,Lille,France,HVAC and Building Services,+49 30 1234 5678 9012 3456,FS_MM,395,R08,customer,2025-10-30,2026-09-26,false
+A0175,Yarrow Logistics,yarrow-logistics.example,Utrecht,Netherlands,Warehousing and Distribution,+31 531 626 736,LOG_MM,322,R11,customer,2026-03-24,2026-07-24,false
+A0176,Quillgate Care Group,quillgate-care-group.example,Warsaw,Poland,Diagnostic Labs,+48 808 516 462,HC_MM,262,R10,prospect,2026-01-01,2026-09-13,false
+A0177,Glenmoor Vale Stores,glenmoor-vale-stores.example,Valencia,Spain,DIY and Home Improvement,+34 835 383 235,RET_MM,317,R07,prospect,2025-12-09,2026-08-09,false
+A0178,Blackthorn Engineering Services,blackthorn-engineering-services.example,Hamburg,Germany,Telecom Installation,,FS_MM,324,R10,prospect,2026-02-01,2026-09-18,false
+A0179,Hazelwick Courier,hazelwick-courier.example,Wroclaw,Poland,Freight and Transport,+48 442 814 265,LOG_ENT,4366,R05,customer,2025-08-15,2026-08-27,false
+A0180,Harbor Quay Home & Garden,harbor-quay-home-and-garden.example,Stockholm,Sweden,Consumer Electronics Retail,+46 506 570 885,RET_MM,101,R05,prospect,2025-09-18,2026-08-11,false
+A0181,Fernhill Bay Clinics,fernhill-bay-clinics.example,Manchester, United Kingdom ,Medical Transport,,HC_MM,210,R10,prospect,2026-03-02,2026-08-30,false
+A0182,Valewood Freight,valewood-freight.example,Malmo,Sweden,Last-mile Delivery,+46 609 680 784,LOG_MM,312,R04,prospect,2025-11-07,2026-06-26,false
+A0183,Sandford Market,sandford-market.example,Lille,France,Consumer Electronics Retail,+33 238 635 465,RET_MM,161,R05,prospect,2025-10-02,2026-06-25,false
+A0184,Greywater Maintenance,greywater-maintenance.example,Rotterdam,Netherlands,Utilities Maintenance,+31 590 250 799,FS_MM,240,R06,customer,2025-09-13,2026-06-20,false
+A0185,Brackenridge Ridge Field Services,brackenridge-ridge-field-services.example,Paris,France,Facilities Maintenance,,FS_SMB,33,R07,prospect,2026-02-01,2026-08-01,false
+A0186,Tidewell Ridge Market,tidewell-ridge-market.example,Valencia,Spain,Consumer Electronics Retail,+34 825 102 428,RET_MM,525,R05,customer,2024-11-06,2026-08-07,false
+A0187,Thornbury Cargo,thornbury-cargo.example,Frankfurt,Germany,Courier Services,+49 298 991 747,LOG_MM,1000,R11,prospect,2026-02-08,2026-09-28,false
+A0188,Tallow Care Group,tallow-care-group.example,Linz,Austra,Diagnostic Labs,+43 646 927 385,HC_MM,325,R10,prospect,2026-02-15,2026-09-07,false
+A0189,Eastvale Line Transport,eastvale-line-transport.example,Galway,Ireland,Warehousing and Distribution,,LOG_MM,219,R11,prospect,2026-01-11,2026-08-14,false
+A0190,Ambergate Cross Stores,ambergate-cross-stores.example,Toulouse,France,Consumer Electronics Retail,+33 486 807 382,RET_MM,808,R11,prospect,2025-10-24,2026-08-14,false
+A0191,Ambergate Ridge Transport,ambergate-ridge-transport.example,Aarhus,Denmark,Misc services,+45 610 464 589,LOG_MM,426,R11,prospect,2025-09-15,2026-09-04,false
+A0192,Whitlock Line Technical Services,,Madrid,Spain,Electrical Contracting,+34 556 392 111,FS_SMB,20,R10,prospect,2025-09-29,2026-07-06,false
+A0193,Northfold Works Field Services,northfold-works-field-services.example,Valencia,Spain,HVAC and Building Services,+34 328 991 467,FS_MM,635,R10,prospect,2025-09-07,2026-07-11,false
+A0194,Gresham Grocers,gresham-grocers.example,Turin,Italy,Fashion Retail,,RET_MM,230,R05,prospect,2025-12-21,2026-09-09,false
+A0195,Birchfield Cargo,birchfield-cargo.example,Cologne,Germany,Courier Services,,LOG_MM,234,R04,prospect,2026-01-27,2026-08-13,false
+A0197,Stonebrook Care Group,stonebrook-care-group.example,Eindhoven,Netherlands,Home Care,+31 825 780 852,HC_MM,646,R10,prospect,2024-09-15,2026-06-30,false
+A0198,Brackenridge Reach Freight,brackenridge-reach-freight.example,Seville,Spain,Last-mile Delivery,+34 875 599 966,LOG_ENT,4580,R04,prospect,2025-09-17,2026-08-18,false
+A0199,Sandford Gate Installations,sandford-gate-installations.example,Eindhoven,Netherlands,Utilities Maintenance,+31 785 174 554,FS_MM,338,R08,prospect,2025-12-24,2026-07-22,false
+A0200,Millbrook Yard Freight,millbrook-yard-freight.example,Lyon,France,Freight and Transport,,LOG_ENT,4313,R05,customer,2025-10-07,2026-08-06,false
+A0201,Kingsmead Courier,kingsmead-courier.example,Berlin,Germany,Courier Services,+49 723 145 155,LOG_ENT,4315,R04,prospect,2026-01-20,2026-10-02,false
+A0202,Rowanbank Care Group,rowanbank-care-group.example,Antwerp,Belgium,Home Care,+32 521 904 384,HC_MM,352,R11,prospect,2024-07-19,2026-07-29,false
+A0203,Kingsmead Haulage,kingsmead-haulage.example,Rome,Italy,Warehousing and Distribution,+39 250 217 113,LOG_ENT,1610,R04,prospect,2025-08-22,2026-09-13,false
+A0204,Hazelwick Point Engineering Services,hazelwick-point-engineering-services.example,Rotterdam ,Netherlands,HVAC and Building Services,,FS_SMB,62,R06,prospect,2026-01-24,2026-09-21,false
+A0205,Oakhurst Cargo,oakhurst-cargo.example,Lisbon,Portugal,Warehousing and Distribution,,LOG_MM,167,R08,prospect,2026-02-23,2026-08-26,false
+A0206,Foxhollow Reach Home Care,foxhollow-reach-home-care.example,Bologna,Italy,Diagnostic Labs,+39 559 258 270,HC_MM,215,R11,prospect,2024-08-12,2026-09-16,false
+A0207,Eskdale Field Services,eskdale-field-services.example,Eindhoven,Netherlands,Telecom Installation,+31 305 477 974,FS_SMB,34,R07,prospect,2026-02-16,2026-08-28,false
+A0208,Bellwether Haulage,bellwether-haulage.example,Cork,Ireland,Courier Services,+353 742 412 753,LOG_MM,253,R08,prospect,2026-03-09,2026-09-16,false
+A0209,Willowmere Gate Grocers,willowmere-gate-grocers.example,Turin,Italy,DIY and Home Improvement,,RET_MM,577,R07,prospect,2025-11-23,2026-07-17,false
+A0210,Willowmere Ridge Transport,willowmere-ridge-transport.example,Brussels,Belgium,Last-mile Delivery,+32 576 497 126,LOG_MM,396,R04,prospect,2026-01-10,2026-07-06,false
+A0211,Silverlake Bridge Engineering Services,silverlake-bridge-engineering-services.example,Toulouse,France,Facilities Maintenance,+33 753 299 658,FS_SMB,46,R06,customer,2025-09-03,2026-07-17,false
+A0212,Halcyon Reach Field Services,halcyon-reach-field-services.example,Stockholm,Sweden,Electrical Contracting,,FS_MM,376,R08,prospect,2025-10-27,2026-07-30,false
+A0213,Eastvale Field Services,eastvale-field-services.example,Berlin,Germany,Facilities Maintenance,,FS_MM,145,R08,prospect,2025-12-09,2026-08-16,false
+A0214,Eastvale Works Engineering Services,eastvale-works-engineering-services.example,Seville,Spain,Telecom Installation,+34 304 323 231,FS_SMB,47,R07,prospect,2025-10-24,2026-09-23,false
+A0215,Copperfield Freight,,Krakow,Poland,Warehousing and Distribution,,LOG_MM,196,R11,customer,2025-09-28,2026-07-01,false
+A0216,Larchmoor Maintenance,larchmoor-maintenance.example,Lyon,France,Electrical Contracting,+33 714 483 207,FS_SMB,38,R10,customer,2025-08-01,2026-07-23,false
+A0217,Garnet Point Engineering Services,garnet-point-engineering-services.example,Linz,Austria,Field operations,,FS_MM,258,R10,prospect,2025-08-19,2026-10-03,false
+A0218,Summerfield Reach Installations,summerfield-reach-installations.example,Paris,France,HVAC and Building Services,+33 388 110 476,FS_MM,224,R10,customer,2025-12-09,2026-07-05,false
+A0219,Rowanbank Haulage,rowanbank-haulage.example,Seville,Spain,Last-mile Delivery,+34 765 911 516,LOG_MM,223,R08,prospect,2026-04-23,2026-08-01,false
+A0220,Kelderby Bay Installations,kelderby-bay-installations.example,Toulouse,fr,Telecom Installation,+33 550 887 942,FS_SMB,48,R06,prospect,2026-01-03,2026-09-05,false
+A0221,Willowmere Courier,willowmere-courier.example,Lille ,France,Freight and Transport,+33 758 135 232,LOG_ENT,2249,R05,prospect,2026-01-30,2026-08-17,false
+A0222,Umber Vale Distribution,umber-vale-distribution.example,Braga,Portugal,Courier Services,,LOG_MM,112,R04,customer,2025-11-11,2026-09-10,false
+A0223,Elmstead Freight,elmstead-freight.example,Paris, France ,Freight and Transport,+33 411 308 915,LOG_ENT,2170,R05,prospect,2026-01-02,2026-09-10,false
+A0224,Maplecross Field Services,maplecross-field-services.example,Hamburg,Germany,Electrical Contracting,+49 535 533 268,FS_SMB,100,R06,customer,2025-11-28,2026-07-09,false
+A0225,Fernhill Maintenance,fernhill-maintenance.example,Warsaw,Poland,Utilities Maintenance,+34 6xx 123,FS_MM,351,R05,customer,2025-10-11,2026-09-25,false
+A0226,Yarrow Quay Cargo,yarrow-quay-cargo.example,Gothenburg,Sweden,Last-mile Delivery,,LOG_MM,567,R08,customer,2026-02-15,2026-07-19,false
+A0227,Bellwether Bay Installations,bellwether-bay-installations.example,Leeds,United Kingdom,HVAC and Building Services,+44 463 203 358,FS_MM,172,R08,customer,2025-08-18,2026-06-18,false
+A0228,windrush ridge technical services,windrush-ridge-technical-services.example,Madrid,Spain,Utilities Maintenance,,FS_MM,792,R08,prospect,2025-12-20,2026-10-02,true
+A0229,Cobalt Installations,cobalt-installations.example,Toulouse,France,Utilities Maintenance,+33 326 534 257,FS_MM,132,R10,prospect,2025-07-31,2026-09-10,false
+A0230,Whitlock Line Engineering Services,whitlock-line-engineering-services.example,Lille,France,HVAC and Building Services,+33 748 826 115,FS_MM,480,R05,prospect,2026-01-07,2026-09-17,false
+A0231,Elmstead Home & Garden,elmstead-home-and-garden.example,Rome,Italy,Grocery Retail,+39 418 310 609,RET_MM,115,R07,prospect,2026-01-16,2026-08-14,false
+A0232,Pinecrest Medical Transport,pinecrest-medical-transport.example,Lyon,France,Diagnostic Labs,,HC_MM,259,R11,prospect,2026-04-29,2026-08-25,false
+A0233,Glenmoor Field Services,glenmoor-field-services.example,Seville,Spain,HVAC and Building Services,,FS_SMB,59,R07,customer,2025-11-27,2026-08-02,false
+A0234,Halcyon Distribution,halcyon-distribution.example,Frankfurt,Germany,Freight and Transport,+49 275 880 821,LOG_MM,568,R04,prospect,2026-01-12,2026-07-01,false
+A0235,Garnet Works Field Services,garnet-works-field-services.example,Braga,Portugal,Electrical Contracting,+351 617 919 638,FS_MM,161,R10,prospect,2025-10-25,2026-08-29,false
+A0236,Maplecross Technical Services,maplecross-technical-services.example,Munich,Germany,Electrical Contracting,+49 792 233 859,FS_SMB,25,R10,prospect,2026-01-07,2026-06-28,false
+A0237,Rowanbank Point Installations,rowanbank-point-installations.example,Rome,Italy,Facilities Maintenance,+39 755 257 903,FS_SMB,37,R10,customer,2025-06-30,2026-07-19,false
+A0238,Kelderby Ridge Market,kelderby-ridge-market.example,Wroclaw,Poland,Consumer Electronics Retail,+48 765 605 424,RET_MM,269,R07,customer,2025-10-19,2026-07-04,false
+A0239,Halcyon Retail,halcyon-retail.example,Seville,Spain,Grocery Retail,+34 843 243 596,RET_MM,279,R05,prospect,2025-10-04,2026-08-29,false
+A0240,Ironbridge Courier,ironbridge-courier.example,Brussels,Belgium,Freight and Transport,+32 500 916 538,LOG_MM,363,R04,prospect,2026-04-10,2026-09-05,false
+A0241,Tidewell Cargo,tidewell-cargo.example,Seville,Spain,Courier Services,+34 538 188 321,LOG_ENT,4286,R05,prospect,2025-10-28,2026-09-05,false
+A0242,Ironbridge Yard Care Group,ironbridge-yard-care-group.example,Cologne,Germany,Medical Transport,+49 621 363 547,HC_MM,241,R10,prospect,2026-09-29,2026-08-03,false
+A0243,Redwater Home & Garden,redwater-home-and-garden.example,Krakow,Poland,Consumer Electronics Retail,,RET_MM,156,R07,prospect,2026-01-08,2026-06-18,false
+A0244,Oakhurst Stores,oakhurst-stores.example,Cork,Ireland,Fashion Retail,+353 840 412 926,RET_MM,120,R05,customer,2025-09-27,2026-07-26,false
+A0245,Zephyr Installations,zephyr-installations.example,Munich,Germany,HVAC and Building Services,+49 848 561 402,FS_MM,552,R06,prospect,2025-09-13,2026-10-03,false
+A0246,Yarrow Technical Services,yarrow-technical-services.example,Rotterdam,nederland,Utilities Maintenance,+31 372 361 374,FS_SMB,67,R07,prospect,2025-12-21,2026-07-03,false
+A0247,Juniper Bridge Field Services,juniper-bridge-field-services.example,Copenhagen,Denmark,Utilities Maintenance,+45 751 159 953,FS_SMB,31,R10,prospect,2025-10-25,2026-09-30,false
+A0248,Northfold Line Home Care,northfold-line-home-care.example,Bologna,Italy,Diagnostic Labs,,HC_MM,295,R10,prospect,2025-09-21,2026-09-13,false
+A0249,Copperfield Cargo,,Linz,Austria,Courier Services,+43 297 370 406,LOG_ENT,1189,R05,prospect,2026-03-07,2026-07-16,false
+A0250,Whitlock Gate Engineering Services,whitlock-gate-engineering-services.example,Paris,France,HVAC AND BUILDING SERVICES,+33 603 345 107,FS_MM,272,R06,prospect,2025-12-29,2026-08-19,false
+A0251,Stonebrook Stores,stonebrook-stores.example,Eindhoven,Netherlands,DIY and Home Improvement,,RET_MM,235,R11,prospect,2025-08-18,2026-08-08,false
+A0252,Summerfield Cargo,summerfield-cargo.example,Berlin,Germany,courier services,+49 392 629 966,LOG_ENT,4817,R04,prospect,2025-12-21,2026-06-28,false
+A0253,Merrow Cargo,merrow-cargo.example,cologne,Germany,Freight and Transport,+49 495 151 618,LOG_ENT,4498,R05,prospect,2025-10-22,2026-08-30,false
+A0254,Everley Gate Courier,everley-gate-courier.example,Cork,Ireland,Freight and Transport,+353 638 946 181,LOG_MM,281,R04,prospect,2025-11-01,2026-09-10,false
+A0255,Rowanbank Cross Home Care,rowanbank-cross-home-care.example,Paris,France,Medical Transport,+33 655 719 816,HC_MM,182,R11,customer,2025-11-08,2026-07-08,false
+A0256,Willowmere Vale Stores,willowmere-vale-stores.example,Utrecht,Netherlands,Consumer Electronics Retail,+31 674 796 906,RET_MM,278,R05,prospect,2026-01-01,2026-10-03,false
+A0257,Farrowdale Quay Stores,farrowdale-quay-stores.example,Lisbon,Portugal,Fashion Retail,+351 499 184 207,RET_MM,588,R05,prospect,2026-01-08,2026-09-24,false
+A0258,Greywater Home Care,greywater-home-care.example,Lille,France,Home Care,+33 844 859 708,HC_MM,188,R07,prospect,2026-10-06,2026-09-08,false
+A0259,Halcyon Point Installations,halcyon-point-installations.example,Eindhoven,Netherlands,Electrical Contracting,+31 726 730 185,FS_SMB,23,R07,prospect,2025-11-13,2026-07-25,false
+A0260,Fallowmere Logistics,fallowmere-logistics.example,Porto,Portugal,Warehousing and Distribution,+351 203 951 996,LOG_MM,220,R11,prospect,2026-02-07,2026-10-05,false
+A0261,Clearwell Distribution,clearwell-distribution.example,Stockholm,Sweden,Warehousing and Distribution,,LOG_MM,176,R08,prospect,2026-01-18,2026-09-06,false
+A0262,Inglenook Logistics,inglenook-logistics.example,Lille,France,Freight and Transport,+33 293 663 974,LOG_ENT,3378,R04,customer,2025-10-26,2026-09-04,true
+A0263,Otterburn Field Services,otterburn-field-services.example,Eindhoven,Netherlands,Facilities Maintenance,,FS_MM,753,R10,prospect,2025-10-11,2026-08-31,false
+A0264,Linden Home & Garden,linden-home-and-garden.example,Porto,Portugal,Grocery Retail,+351 811 737 437,RET_MM,361,R11,prospect,2025-10-10,2026-07-21,false
+A0265,SUMMERFIELD CARE GROUP,summerfield-care-group.example,Frankfurt,Germany,Medical Transport,+49 506 756 407,HC_MM,806,R07,prospect,2026-09-14,2026-10-02,false
+A0266,Ashgrove Gate Cargo,ashgrove-gate-cargo.example,LONDON,United Kingdom,Courier Services,+44 394 230 674,LOG_ENT,2263,R04,prospect,2025-12-06,2026-08-22,false
+A0267,Harbor Line Maintenance,harbor-line-maintenance.example,Frankfurt,Germany,Electrical Contracting,,FS_SMB,41,R10,customer,2026-02-24,2026-07-16,false
+A0268,Fernhill Reach Engineering Services,fernhill-reach-engineering-services.example,ROME,Italy,Electrical Contracting,+39 877 338 647,FS_MM,334,R10,customer,2025-06-21,2026-06-20,false
+A0269,Pendle Logistics,pendle-logistics.example,Hamburg,Germany,Freight and Transport,+49 261 135 376,LOG_MM,295,R11,customer,2026-04-02,2026-07-18,false
+A0270,Alder Technical Services,alder-technical-services.example,Hamburg,germany,HVAC and Building Services,+49 667 493 264,FS_MM,205,R06,prospect,2025-09-02,2026-09-01,false
+A0271,Copperfield Point Freight,copperfield-point-freight.example,Lille,France,Freight and Transport,,LOG_ENT,3901,R05,prospect,2026-03-16,2026-10-07,false
+A0272,Ironbridge Bridge Stores,ironbridge-bridge-stores.example,Warsaw,Poland,Consumer Electronics Retail,+48 620 785 458,RET_MM,175,R11,prospect,2025-10-14,2026-09-22,false
+A0273,Windrush Clinics,windrush-clinics.example,Munich,Germany,Medical Transport,+49 851 580 218,HC_MM,148,R07,prospect,2026-10-12,2026-06-27,false
+A0274, Foxhollow Ridge Grocers,foxhollow-ridge-grocers.example,Lyon,France,Consumer Electronics Retail,,RET_MM,215,R07,customer,2025-11-06,2026-09-13,false
+A0275,Northfold Works Installations,northfold-works-installations.example,Ghent,Belgium,Electrical Contracting,+32 820 564 120,FS_SMB,61,R10,prospect,2025-08-05,2026-09-08,false
+A0276,Gresham Ridge Technical Services,gresham-ridge-technical-services.example,Malmo,Sweden,Facilities Maintenance,+46 789 206 651,FS_MM,494,R06,prospect,2026-02-02,2026-07-03,false
+A0277,Brightwell Quay Engineering Services,brightwell-quay-engineering-services.example,Galway,Ireland,Telecom Installation,+353 744 660 327,FS_SMB,94,R07,customer,2025-11-19,2026-07-20,false
+A0278,Heronsgate Point Care Group,heronsgate-point-care-group.example,Milan,Italy,Private Clinics,+39 552 521 817,HC_MM,366,R07,prospect,2025-09-21,2026-09-24,false
+A0279,Rowanbank Bay Cargo,,Copenhagen,Denmark,Warehousing and Distribution,,LOG_MM,1000,R08,customer,2025-11-20,2026-07-30,false
+A0280,Raventhorpe Gate Haulage,raventhorpe-gate-haulage.example,Frankfurt,germany,Freight and Transport,+49 374 106 936,LOG_MM,690,R08,prospect,2026-03-13,2026-07-24,false
+A0281,Merrow Gate Field Services,merrow-gate-field-services.example,Odense,Denmark,Telecom Installation,+45 803 196 583,FS_MM,231,R05,prospect,2025-10-01,2026-07-29,false
+A0282,Garnet Engineering Services,garnet-engineering-services.example,Seville,Spain,Telecom Installation,+34 850 649 409,FS_SMB,33,R06,customer,2025-12-05,2026-06-25,false
+A0283,Lowmoor Installations,lowmoor-installations.example,Frankfurt,Germany,HVAC and Building Services,+49 771 394 166,FS_MM,181,R05,customer,2025-12-18,2026-09-15,false
+A0284,Cobalt Health Services,cobalt-health-services.example,Barcelona,Spain,Medical Transport,,HC_MM,476,R07,prospect,2025-11-26,2026-08-17,false
+A0285,Ambergate Ridge Field Services,ambergate-ridge-field-services.example,Cologne,Germany,Utilities Maintenance,,FS_SMB,61,R06,customer,2025-08-02,2026-08-09,false
+A0286,Thornbury Bay Logistics,thornbury-bay-logistics.example,Graz,Austria,Warehousing and Distribution,+43 272 282 625,LOG_MM,296,R04,customer,2025-01-20,2026-07-26,false
+A0287,Kelderby Bridge Engineering Services,kelderby-bridge-engineering-services.example,Madrid,Spain,Facilities Maintenance,+34 261 695 616,FS_MM,328,R05,customer,2024-07-18,2026-09-10,false
+A0288,Oakhurst Point Field Services,oakhurst-point-field-services.example,Lille,France,Electrical Contracting,+33 564 507 887,FS_MM,136,R10,prospect,2025-09-23,2026-09-08,false
+A0289,Northfold Vale Market,northfold-vale-market.example,Lille,France,Consumer Electronics Retail,+33 698 479 730,RET_MM,302,R07,customer,2025-11-02,2026-09-30,false
+A0290,Kelderby Works Cargo,kelderby-works-cargo.example,Toulouse,fr,Freight and Transport,+33 423 279 155,LOG_MM,355,R08,customer,2025-05-21,2026-07-26,false
+A0291,Glenmoor Vale Field Services,glenmoor-vale-field-services.example,Odense,Denmark,Facilities Maintenance,+45 354 590 445,FS_SMB,25,R06,prospect,2025-10-26,2026-08-10,false
+A0292,Birchfield Engineering Services,birchfield-engineering-services.example,Turin,Italy,Utilities Maintenance,+39 595 517 120,FS_SMB,62,R07,prospect,2025-09-06,2026-06-28,false
+A0293,Eskdale Technical Services,eskdale-technical-services.example,Brussels,Belgium,HVAC and Building Services,+32 439 575 893,FS_SMB,43,R07,prospect,2025-11-18,2026-07-01,false
+A0294,Kingsmead Grocers,kingsmead-grocers.example,Hamburg,Germany,Consumer Electronics Retail,+49 717 924 373,RET_MM,374,R11,prospect,2025-11-17,2026-08-22,false
+A0295,Harbor Cargo,harbor-cargo.example,Bologna,Italy,Warehousing and Distribution,,LOG_MM,754,R11,prospect,2026-03-19,2026-09-16,false
+A0296,Eastvale Logistics,eastvale-logistics.example,Frankfurt,Germany,Courier Services,,LOG_MM,847,R11,prospect,2025-10-03,2026-07-22,false
+A0297,Quillgate Point Engineering Services,quillgate-point-engineering-services.example,Ghent,Belgium,Telecom Installation,,FS_MM,976,R08,prospect,2025-11-19,2026-06-26,false
+A0298,Millbrook Courier,millbrook-courier.example,Hamburg,Germany,Courier Services,+49 439 223 909,LOG_ENT,2050,R05,prospect,2025-09-20,2026-08-10,false
+A0299,Copperfield Yard Field Services,copperfield-yard-field-services.example,Brussels,Belgium,Telecom Installation,,FS_SMB,48,R07,customer,2025-12-22,2026-08-09,false
+A0300,Saltmarsh Logistics,saltmarsh-logistics.example,Amsterdam,Netherlands,Warehousing and Distribution,,LOG_ENT,1791,R04,prospect,2026-01-12,2026-07-21,false
+A0301,Valewood Technical Services,valewood-technical-services.example,Turin,Italy,Facilities Maintenance,+39 557 683 454,FS_SMB,56,R07,customer,2026-01-11,2026-07-17,false
+A0302,Raventhorpe Grocers,raventhorpe-grocers.example,Glasgow,United Kingdom,DIY and Home Improvement,,RET_MM,420,R07,prospect,2025-11-07,2026-08-15,false
+A0303,Windrush Gate Technical Services,windrush-gate-technical-services.example,Braga,Portugal,Facilities Maintenance,+351 646 818 885,FS_SMB,53,R06,prospect,2026-01-11,2026-08-27,false
+A0304,Summerfield Cross Grocers,summerfield-cross-grocers.example,Frankfurt,Germany,Fashion Retail,+49 746 854 221,RET_MM,227,R11,prospect,2025-09-26,2026-10-08,false
+A0305,Kelderby Technical Services,kelderby-technical-services.example,Dublin,Ireland,Electrical Contracting,,FS_MM,230,R08,prospect,2025-11-13,2026-07-27,false
+A0306,Maplecross Care Group,maplecross-care-group.example,Frankfurt,Germany,Medical Transport,+49 432 826 379,HC_MM,227,R11,prospect,2025-11-09,2026-08-07,false
+A0307,Thornbury Bay Cargo,thornbury-bay-cargo.example,Amsterdam, Netherlands ,Warehousing and Distribution,+31 519 668 591,LOG_ENT,3024,R05,customer,2025-08-12,2026-07-31,false
+A0308,Pendle Vale Field Services,pendle-vale-field-services.example,Antwerp,Belgium,HVAC and Building Services,,FS_SMB,32,R10,prospect,2025-12-14,2026-10-06,false
+A0309,Brightwell Reach Maintenance,,Braga,portugal,Utilities Maintenance,+351 806 717 563,FS_MM,220,R06,prospect,2025-08-05,2026-08-20,false
+A0310,Yarrow Ridge Home Care,yarrow-ridge-home-care.example,Hamburg,Germany,PRIVATE CLINICS,+49 706 752 184,HC_MM,343,R10,prospect,2025-12-14,2026-07-17,false
+A0311,Blackthorn Ridge Installations,blackthorn-ridge-installations.example,Valencia,Spain,Facilities Maintenance,+34 810 180 676,FS_MM,141,R10,prospect,2025-11-21,2026-09-07,false
+A0312,Otterburn Maintenance,otterburn-maintenance.example,Hamburg,Germany,HVAC and Building Services,+49 499 921 961,FS_MM,413,R10,prospect,2025-10-11,2026-07-16,false
+A0313,Raventhorpe Technical Services,,Warsaw,Poland,HVAC and Building Services,+48 318 272 873,FS_MM,288,R06,prospect,2025-10-15,2026-08-17,false
+A0314,Valewood Installations,valewood-installations.example,Lyon,France,Telecom Installation,,FS_MM,872,R10,prospect,2025-10-26,2026-09-18,false
+A0315,Windrush Works Home & Garden,windrush-works-home-and-garden.example,Galway,Ireland,Consumer Electronics Retail,+353 532 177 121,RET_MM,447,R11,prospect,2025-09-16,2026-06-20,false
+A0316,Fallowmere Line Home & Garden,fallowmere-line-home-and-garden.example,Gothenburg,Sweden,Fashion Retail,,RET_MM,318,R07,prospect,2025-10-12,2026-07-24,false
+A0317,Blackthorn Haulage,blackthorn-haulage.example,Rotterdam,Netherlands,Last-mile Delivery,,LOG_ENT,3860,R04,customer,2025-08-12,2026-08-07,false
+A0318,Linden Cross Freight,,Milan,Italy,Last-mile Delivery,,LOG_MM,747,R08,prospect,2026-01-10,2026-08-19,false
+A0319,Drummond Yard Freight,drummond-yard-freight.example,Galway,Ireland,Freight and Transport,+353 847 111 523,LOG_MM,219,R08,prospect,2025-10-30,2026-10-12,false
+A0320,Birchfield Bridge Courier,birchfield-bridge-courier.example,Gothenburg,Sweden,Warehousing and Distribution,,LOG_MM,262,R04,prospect,2025-12-18,2026-07-17,false
+A0321,Cairnholt Freight,cairnholt-freight.example,Turin,Italy,Freight and Transport,,LOG_ENT,1682,R04,prospect,2025-12-24,2026-06-26,false
+A0322,Drummond Haulage,drummond-haulage.example,Graz,Austria,Courier Services,+43 612 195 668,LOG_ENT,4193,R04,prospect,2026-02-22,2026-09-17,false
+A0324,Bellwether Gate Distribution,bellwether-gate-distribution.example,Stockholm,Sweden,Last-mile Delivery,+46 542 809 702,LOG_ENT,2627,R04,prospect,2026-01-22,2026-07-25,false
+A0325,Hollin Installations,hollin-installations.example,Madrid,Spain,HVAC and Building Services,+34 605 618 445,FS_SMB,28,R07,prospect,2025-10-10,2026-07-19,false
+A0326,Willowmere Cross Cargo,willowmere-cross-cargo.example,Cork,Ireland,Freight and Transport,+353 803 935 531,LOG_ENT,2255,R04,prospect,2025-12-26,2026-07-12,false
+A0327,Orchard Maintenance,orchard-maintenance.example,Madrid,Spain,Electrical Contracting,+34 459 355 817,FS_SMB,58,R10,prospect,2025-10-26,2026-10-04,false
+A0328,Stonebrook Works Distribution,stonebrook-works-distribution.example,Frankfurt,Germany,Courier Services,+49 526 913 949,LOG_MM,624,R11,customer,2025-12-28,2026-08-17,false
+A0329,Wexcombe Yard Courier,wexcombe-yard-courier.example,Madrid,Spain,Freight and Transport,,LOG_MM,177,R08,prospect,2026-04-03,2026-08-19,false
+A0330,Zephyr Works Medical Transport,zephyr-works-medical-transport.example,Munich,Germany,Medical Transport,+49 258 714 226,HC_MM,338,R11,prospect,2026-09-22,2026-07-10,true
+A0331,Kelderby Health Services,kelderby-health-services.example,Copenhagen,Denmark,Home Care,+45 754 180 132,HC_MM,145,R07,customer,2025-03-02,2026-08-29,false
+A0332,Stonebrook Line Maintenance,stonebrook-line-maintenance.example,Manchester,United Kingdom,Telecom Installation,+44 473 714 951,FS_MM,1000,R05,customer,2025-09-06,2026-07-25,false
+A0333,Redwater Maintenance,redwater-maintenance.example,Rotterdam,Netherlands,Utilities Maintenance,+31 409 688 147,FS_MM,288,R05,prospect,2025-09-14,2026-08-18,false
+A0334,Stonebrook Line Health Services,stonebrook-line-health-services.example,Cologne,Germany,Home Care,+49 850 263 711,HC_MM,191,R11,prospect,2025-11-17,2026-06-22,false
+A0335,Maplecross Distribution,maplecross-distribution.example,hamburg,Germany,Freight and Transport,+49 373 138 224,LOG_MM,625,R04,prospect,2026-02-19,2026-07-05,false
+A0336,Stonebrook Bridge Haulage,stonebrook-bridge-haulage.example,Linz,Austria,Freight and Transport,+43 708 846 711,LOG_ENT,1087,R04,prospect,2025-08-02,2026-09-10,false
+A0337,Quillgate Clinics,quillgate-clinics.example,Lille,France,Diagnostic Labs,+33 258 440 279,HC_MM,243,R10,prospect,2026-03-02,2026-09-12,false
+A0338,Summerfield Yard Engineering Services,summerfield-yard-engineering-services.example,Seville,Spain,Facilities Maintenance,+34 795 228 976,FS_SMB,31,R07,prospect,2025-10-05,2026-09-18,false
+A0339,Alder Maintenance,alder-maintenance.example,Amsterdam,Netherlands,Telecom Installation,+31 600 563 463,FS_MM,179,R08,prospect,2025-12-14,2026-09-10,false
+A0340,Garnet Line Engineering Services,garnet-line-engineering-services.example,Lyon,France,Telecom Installation,,FS_SMB,22,R07,customer,2025-10-09,2026-09-26,false
+A0341,Northfold Engineering Services,northfold-engineering-services.example,Ghent,belgium,Telecom Installation,,FS_SMB,46,R07,prospect,2025-07-28,2026-08-23,false
+A0342,Willowmere Yard Installations,willowmere-yard-installations.example,Glasgow,United Kingdom,Telecom Installation,+44 378 686 969,FS_SMB,31,R07,prospect,2025-08-31,2026-10-08,false
+A0343,Kestrel Ridge Market,kestrel-ridge-market.example,Lille,France,Grocery Retail,,RET_MM,260,R05,prospect,2025-10-08,2026-07-09,false
+A0344,Birchfield Field Services,birchfield-field-services.example,Ghent,Belgium,Telecom Installation,+32 575 679 658,FS_MM,335,R06,prospect,2025-10-22,2026-10-08,false
+A0345,Whitlock Cross Technical Services,whitlock-cross-technical-services.example,Barcelona,Spain,Utilities Maintenance,+34 493 541 419,FS_SMB,59,R06,prospect,2025-11-03,2026-08-31,false
+A0346,Glenmoor Courier,glenmoor-courier.example,Dublin,Ireland,Courier Services,+353 662 731 648,LOG_ENT,1701,R04,prospect,2025-10-29,2026-07-15,false
+A0347,Eastvale Clinics,eastvale-clinics.example,Valencia,Spain,Home Care,+34 754 985 589,HC_MM,108,R10,prospect,2025-09-05,2026-10-03,false
+A0348,Rowanbank Line Maintenance,rowanbank-line-maintenance.example,Seville,Spain,Telecom Installation,+34 445 258 647,FS_MM,472,R05,prospect,2025-08-23,2026-07-13,false
+A0349,Linden Transport,linden-transport.example,Paris,France,Last-mile Delivery,+33 569 522 898,LOG_MM,149,R11,prospect,2025-12-23,2026-07-22,false
+A0350,Greywater Technical Services,greywater-technical-services.example,Barcelona,Spain,Utilities Maintenance,+34 495 311 316,FS_MM,223,R05,customer,2025-08-22,2026-07-04,false
+A0351,Inglenook Quay Retail,inglenook-quay-retail.example,Lille,France,Field operations,+33 225 100 581,RET_MM,833,R11,prospect,2026-01-08,2026-08-21,false
+A0352,Ashgrove Market,ashgrove-market.example,Utrecht,Netherlands,Consumer Electronics Retail,,RET_MM,537,R07,customer,2026-01-01,2026-07-08,false
+A0353,Halcyon Cross Field Services,halcyon-cross-field-services.example,London,United Kingdom,Electrical Contracting,+44 785 888 883,FS_MM,169,R05,prospect,2026-01-11,2026-07-31,false
+A0354,Silverlake Cargo,silverlake-cargo.example,Galway,Ireland,WAREHOUSING AND DISTRIBUTION,,LOG_ENT,2863,R05,prospect,2025-10-08,2026-10-10,false
+A0355,Windrush Vale Logistics,windrush-vale-logistics.example,Porto,Portugal,Warehousing and Distribution,+351 694 870 805,LOG_MM,547,R04,customer,2025-10-21,2026-09-11,false
+A0356,Windrush Market,windrush-market.example,Paris,France,Consumer Electronics Retail,+33 899 597 769,RET_MM,967,R05,prospect,2025-09-17,2026-09-28,false
+A0357,Thornbury Quay Cargo,thornbury-quay-cargo.example,Brussels,Belgium,Courier Services,+32 644 660 327,LOG_MM,207,R11,prospect,2025-12-18,2026-09-20,false
+A0358,Northfold Courier,northfold-courier.example,Barcelona,Spain,Courier Services,,LOG_MM,291,R04,customer,2025-09-23,2026-10-12,false
+A0359,Ambergate Reach Courier,ambergate-reach-courier.example,Hamburg,Germany,Freight and Transport,+49 738 308 508,LOG_MM,111,R11,customer,2026-02-14,2026-10-10,false
+A0360,Millbrook Home & Garden,millbrook-home-and-garden.example,Seville,Spain,Grocery Retail,,RET_MM,676,R07,prospect,2025-09-25,2026-09-13,false
+A0361,Kingsmead Maintenance,kingsmead-maintenance.example,Warsaw,Poland,Telecom Installation,,FS_SMB,47,R10,prospect,2025-09-28,2026-10-16,false
+A0362,Zephyr Bridge Logistics,zephyr-bridge-logistics.example,Porto,Portugal,Warehousing and Distribution,+351 660 370 629,LOG_MM,606,R04,prospect,2025-10-25,2026-07-07,false
+A0363,Eastvale Reach Cargo,eastvale-reach-cargo.example,Vienna,Austria,Freight and Transport,+43 808 390 678,LOG_MM,1000,R08,prospect,2026-03-23,2026-07-26,false
+A0364,Larchmoor Bridge Technical Services,larchmoor-bridge-technical-services.example,Madrid,Spain,Utilities Maintenance,+34 753 288 165,FS_SMB,33,R10,prospect,2025-08-10,2026-06-20,false
+A0365,Ashgrove Works Home Care,ashgrove-works-home-care.example,Berlin,Germany,Diagnostic Labs,+49 328 486 493,HC_MM,763,R10,prospect,2026-06-05,2026-10-07,false
+A0366,Windrush Maintenance,windrush-maintenance.example,Lyon,France,HVAC and Building Services,,FS_SMB,25,R10,prospect,2025-11-08,2026-08-05,false
+A0367,Willowmere Yard Technical Services,willowmere-yard-technical-services.example,Manchester,United Kingdom,Electrical Contracting,+44 753 919 191,FS_SMB,24,R06,customer,2025-12-19,2026-07-25,false
+A0368,Copperfield Distribution,copperfield-distribution.example,Munich,Germany,Last-mile Delivery,,LOG_ENT,5313,R04,prospect,2025-10-10,2026-08-30,false
+A0369,Valewood Yard Clinics,valewood-yard-clinics.example,Frankfurt, Germany ,Diagnostic Labs,+49 510 602 940,HC_MM,136,R11,prospect,2026-02-21,2026-09-06,false
+A0370,Redwater Grocers,redwater-grocers.example,Hamburg,Germany,Grocery Retail,+49 371 663 343,RET_MM,476,R07,prospect,2025-09-04,2026-09-12,false
+A0371,Summerfield Health Services,summerfield-health-services.example,Seville,Spain,Private Clinics,+34 420 582 492,HC_MM,969,R10,prospect,2025-08-06,2026-09-16,false
+A0372,Gresham Health Services,gresham-health-services.example,Valencia,Spain,Diagnostic Labs,+34 857 818 566,HC_MM,259,R07,prospect,2026-06-06,2026-09-07,false
+A0373,Drummond Field Services,drummond-field-services.example,Paris,France,Facilities Maintenance,+33 229 381 360,FS_MM,282,R05,customer,2024-10-01,2026-07-15,false
+A0374,Kestrel Engineering Services,kestrel-engineering-services.example,Hamburg,Germany,Telecom Installation,+49 758 616 130,FS_MM,567,R05,customer,2025-12-16,2026-08-11,false
+A0375,Marlow Installations,marlow-installations.example,Warsaw,Poland,UTILITIES MAINTENANCE,+48 568 769 943,FS_MM,738,R10,customer,2024-12-24,2026-09-21,false
+A0376,Raventhorpe Stores,raventhorpe-stores.example,Linz,Austria,Fashion Retail,+43 726 179 880,RET_MM,233,R05,customer,2025-12-14,2026-08-13,false
+A0377,Lowmoor Logistics,lowmoor-logistics.example,Lyon,France,Freight and Transport,,LOG_MM,128,R08,prospect,2025-08-12,2026-08-30,false
+A0378,Cobalt Maintenance,cobalt-maintenance.example,Lille,France,HVAC and Building Services,+33 448 348 967,FS_MM,659,R05,customer,2024-10-19,2026-07-06,false
+A0379,Willowmere Works Courier,willowmere-works-courier.example,Toulouse,France,Freight and Transport,,LOG_ENT,1623,R05,prospect,2025-10-18,2026-08-29,false
+A0380,Pendle Maintenance,pendle-maintenance.example,Madrid,Spain,Electrical Contracting,+34 270 449 510,FS_SMB,79,R06,customer,2025-10-03,2026-06-23,false
+A0381,Silverlake Installations,silverlake-installations.example,Warsaw,Poland,Facilities Maintenance,+48 233 240 911,FS_SMB,26,R06,prospect,2025-10-27,2026-08-05,false
+A0382,Raventhorpe Clinics,raventhorpe-clinics.example,Munich,Germany,Home Care,+49 423 846 240,HC_MM,231,R07,prospect,2025-09-09,2026-08-07,false
+A0383,Linden Bridge Home & Garden,linden-bridge-home-and-garden.example,Bologna,Italy,Grocery Retail,+39 246 805 155,RET_MM,429,R07,prospect,2025-11-20,2026-09-27,false
+A0384,Inglenook Ridge Field Services,inglenook-ridge-field-services.example,Toulouse,France,Electrical Contracting,+33 259 484 843,FS_MM,300,R10,prospect,2025-09-05,2026-08-05,false
+A0385,Drummond Maintenance,drummond-maintenance.example,Paris,France,Facilities Maintenance,+33 589 973 813,FS_MM,308,R05,customer,2025-12-19,2026-08-28,false
+A0386,Quillgate Courier,quillgate-courier.example,Copenhagen,Denmark,Warehousing and Distribution,+45 816 111 391,LOG_MM,435,R11,prospect,2026-02-18,2026-08-12,false
+A0387,Hollin Vale Grocers,hollin-vale-grocers.example,Paris,France,DIY and Home Improvement,+33 381 792 507,RET_MM,540,R07,prospect,2025-09-15,2026-06-25,false
+A0388,Rowanbank Stores,rowanbank-stores.example,Rome,Italy,Consumer Electronics Retail,+39 331 893 932,RET_MM,101,R07,customer,2025-11-29,2026-08-05,false
+A0389,Yarrow Yard Market,yarrow-yard-market.example,Turin,Italy,Consumer Electronics Retail,+39 524 232 985,RET_MM,444,R11,prospect,2026-01-19,2026-07-30,false
+A0390,Lowmoor Yard Market,lowmoor-yard-market.example,Malmo,Sweden,Fashion Retail,+46 817 461 961,RET_MM,727,R07,prospect,2025-11-12,2026-09-02,false
+A0391,Heronsgate Cross Cargo,heronsgate-cross-cargo.example,Berlin,Germany,Warehousing & Distribution,+49 513 489 566,LOG_MM,187,R04,prospect,2025-11-19,2026-07-11,false
+A0392,Marlow Works Distribution,marlow-works-distribution.example,Valencia,Spain,Courier Services,+34 787 864 276,LOG_MM,269,R11,customer,2026-01-09,2026-10-03,false
+A0393,Brightwell Home Care,brightwell-home-care.example,Lisbon,Portugal,Private Clinics,,HC_MM,940,R07,prospect,2026-05-05,2026-06-29,false
+A0394,Brackenridge Ridge Freight,brackenridge-ridge-freight.example,Manchester,United Kingdom,Freight and Transport,,LOG_MM,1000,R04,prospect,2026-03-30,2026-09-02,false
+A0395,Pendle Ridge Courier,pendle-ridge-courier.example,Munich,Germany,Courier Services,,LOG_ENT,3682,R05,customer,2025-07-20,2026-08-08,false
+A0396,Cairnholt Technical Services,cairnholt-technical-services.example,Frankfurt,Germany,HVAC and Building Services,+49 601 999 464,FS_SMB,48,R10,customer,2025-12-02,2026-07-04,false
+A0397,Willowmere Stores,,Madrid,Spain,DIY and Home Improvement,+34 876 338 895,RET_MM,284,R11,prospect,2025-12-14,2026-08-03,false
+A0398,Raventhorpe Cross Grocers,raventhorpe-cross-grocers.example,Lille,France,Fashion Retail,+33 526 831 112,RET_MM,458,R11,prospect,2025-09-05,2026-09-06,false
+A0399,Marlow Cargo,marlow-cargo.example,Gothenburg,Sweden,Courier Services,+46 482 896 387,LOG_ENT,2324,R04,prospect,2025-10-10,2026-09-03,false
+A0400,Thornbury Installations,thornbury-installations.example,Graz,Austria,Utilities Maintenance,+43 421 234 903,FS_SMB,21,R07,prospect,2026-01-04,2026-08-24,false
+A0401,Heronsgate Home & Garden,heronsgate-home-and-garden.example,Hamburg,Germany,Fashion Retail,,RET_MM,429,R11,prospect,2025-09-06,2026-06-20,false
+A0402,Cobalt Bay Transport,cobalt-bay-transport.example,Cologne,Germany,Last-mile Delivery,,LOG_ENT,1226,R05,prospect,2024-08-08,2026-06-18,false
+A0403,Ambergate Home & Garden,ambergate-home-and-garden.example,Madrid,Spain,DIY and Home Improvement,+34 509 620 456,RET_MM,396,R11,prospect,2025-12-27,2026-09-28,false
+A0404,Redwater Logistics,redwater-logistics.example,Berlin,Germany,Freight and Transport,+49 295 920 989,LOG_MM,344,R08,prospect,2025-10-22,2026-08-07,false
+A0405,Thornbury Cross Medical Transport,thornbury-cross-medical-transport.example,Utrecht,Netherlands,Medical Transport,+31 354 191 891,HC_MM,562,R07,prospect,2025-01-18,2026-09-14,false
+A0406,Ashgrove Home & Garden,ashgrove-home-and-garden.example,Dublin,Ireland,DIY and Home Improvement,,RET_MM,388,R07,prospect,2025-10-29,2026-09-28,false
+A0407,Copperfield Courier,copperfield-courier.example,Bologna,Italy,Courier Services,+39 884 655 870,LOG_ENT,1964,R04,prospect,2026-03-02,2026-10-09,false
+A0408,Silverlake Works Maintenance,silverlake-works-maintenance.example,Aarhus,Denmark,Utilities Maintenance,,FS_MM,409,R06,prospect,2025-12-15,2026-08-16,false
+A0409,Silverlake Vale Maintenance,silverlake-vale-maintenance.example,Paris,France,Electrical Contracting,+33 596 759 685,FS_SMB,56,R07,prospect,2026-02-08,2026-08-21,false
+A0410,Dunmore Transport,dunmore-transport.example,Leeds,United Kingdom,Freight and Transport,+44 324 410 117,LOG_MM,779,R08,prospect,2025-12-20,2026-10-08,false
+A0411,Sandford Freight,sandford-freight.example,Seville,Spain,Last-mile Delivery,+34 489 240 928,LOG_MM,684,R08,prospect,2026-02-16,2026-08-31,false
+A0412,Ridgeway Home Care,ridgeway-home-care.example,Stockholm,Sweden,Medical Transport,+46 810 784 774,HC_MM,185,R07,prospect,2025-01-13,2026-09-29,false
+A0413,Oakhurst Yard Care Group,oakhurst-yard-care-group.example,Berlin,Germany,patient transport,+49 379 259 427,HC_MM,733,R11,prospect,2025-09-25,2026-07-24,false
+A0414,Oakhurst Engineering Services,oakhurst-engineering-services.example,Copenhagen,Denmark,Facilities Maintenance,+45 529 662 871,FS_MM,352,R06,prospect,2025-09-09,2026-08-29,false
+A0415,Rowanbank Freight,rowanbank-freight.example,Krakow,polska,Courier Services,+48 218 342 808,LOG_ENT,1184,R04,prospect,2025-10-25,2026-10-15,false
+A0416,Clearwell Quay Installations,clearwell-quay-installations.example,Toulouse,France,Telecom Installation,+33 560 673 226,FS_MM,487,R06,prospect,2026-01-22,2026-09-12,false
+A0417,Windrush Quay Installations,,Lille,France,Electrical Contracting,+33 724 584 979,FS_SMB,20,R07,prospect,2025-12-10,2026-07-13,false
+A0418,Blackthorn Maintenance,blackthorn-maintenance.example,London,United Kingdom,Utilities Maintenance,+44 650 367 650,FS_MM,720,R08,prospect,2026-01-23,2026-10-06,false
+A0419,Larchmoor Retail,larchmoor-retail.example,Eindhoven,Netherlands,Consumer Electronics Retail,+31 626 891 585,RET_MM,671,R11,prospect,2025-11-21,2026-06-23,false
+A0420,Ashgrove Yard Engineering Services,ashgrove-yard-engineering-services.example,Bologna,Italy,Facilities Maintenance,+39 573 780 552,FS_SMB,23,R06,customer,2025-01-20,2026-09-02,false
+A0421,Thornbury Bridge Installations,thornbury-bridge-installations.example,Dublin,Ireland,Facilities Maintenance,+353 710 964 214,FS_MM,209,R05,customer,2025-11-04,2026-07-06,false
+A0422,Alder Stores,alder-stores.example,Amsterdam,Netherlands,DIY and Home Improvement,,RET_MM,433,R11,prospect,2025-08-11,2026-07-17,false
+A0423,Blackthorn Point Market,blackthorn-point-market.example,Gothenburg,Sweden,Grocery Retail,+46 481 112 110,RET_MM,1000,R11,prospect,2025-10-29,2026-07-17,false
+A0424,Copperfield Gate Retail,copperfield-gate-retail.example,Bologna,Italy,Grocery Retail,+39 757 968 924,RET_MM,889,R11,prospect,2025-09-04,2026-08-27,false
+A0425,Clearwell Grocers,clearwell-grocers.example,Dublin,Ireland,Grocery Retail,,RET_MM,436,R05,customer,2025-11-01,2026-09-22,false
+A0426,Everley Point Courier,everley-point-courier.example,Dublin,Ireland,Freight and Transport,+353 420 660 476,LOG_ENT,9448,R05,prospect,2026-03-24,2026-07-31,false
+A0427,Ambergate Freight,,Manchester,United Kingdom,Warehousing and Distribution,+44 231 539 862,LOG_ENT,1882,R04,prospect,2025-12-11,2026-07-23,false
+A0428,Silverlake Bridge Medical Transport,silverlake-bridge-medical-transport.example,Leeds,United Kingdom,Home Care,+44 302 468 914,HC_MM,320,R07,prospect,2024-11-16,2026-09-10,false
+A0429,Saltmarsh Freight,saltmarsh-freight.example,Brussels,Belgium,Courier Services,+32 538 228 133,LOG_MM,490,R04,customer,2025-08-30,2026-06-30,false
+A0430,Bellwether Transport,bellwether-transport.example,Hamburg,Germany,Courier Services,+49 439 685 879,LOG_MM,316,R11,prospect,2025-11-18,2026-08-02,false
+A0431,Linden Works Field Services,linden-works-field-services.example,Amsterdam,Netherlands,Electrical Contracting,+31 315 805 221,FS_MM,350,R10,prospect,2026-01-12,2026-09-24,false
+A0432,Windrush Line Maintenance,windrush-line-maintenance.example,Toulouse,France,Telecom Installation,+33 398 464 336,FS_MM,172,R08,prospect,2025-10-05,2026-09-23,false
+A0433,Merrow Technical Services,merrow-technical-services.example,Stockholm,Sweden,Electrical Contracting,+46 797 732 837,FS_MM,157,R10,prospect,2025-12-05,2026-07-31,false
+A0434,Kingsmead Installations,kingsmead-installations.example,Manchester,United Kingdom,HVAC and Building Services,+44 528 331 457,FS_MM,128,R08,prospect,2026-01-23,2026-09-29,false
+A0435,Greywater Vale Logistics,greywater-vale-logistics.example,Leeds,United Kingdom,Freight and Transport,+44 405 428 119,LOG_ENT,3965,R04,prospect,2025-11-30,2026-09-29,false
+A0436,Farrowdale Ridge Home & Garden,farrowdale-ridge-home-and-garden.example,Ghent,Belgium,Consumer Electronics Retail,+32 368 917 305,RET_MM,510,R07,customer,2026-02-12,2026-09-06,false
+A0437,Marlow Point Installations,marlow-point-installations.example,Braga,Portugal,Facilities Maintenance,+351 825 209 792,FS_MM,472,R10,prospect,2025-08-28,2026-06-20,false
+A0438,Fallowmere Transport,fallowmere-transport.example,Lisbon,Portugal,Last-mile Delivery,,LOG_MM,306,R08,prospect,2026-03-02,2026-10-10,false
+A0439,Hazelwick Maintenance,hazelwick-maintenance.example,London,United Kingdom,Utilities Maintenance,+44 624 615 380,FS_SMB,36,R10,prospect,2026-02-22,2026-06-26,false
+A0440,Saltmarsh Cross Cargo,saltmarsh-cross-cargo.example,Valencia,Spain,Warehousing and Distribution,,LOG_MM,540,R08,customer,2025-08-27,2026-10-07,false
+A0441,Pendle Cross Installations,pendle-cross-installations.example,Lyon,France,Electrical Contracting,+33 669 636 808,FS_SMB,53,R07,customer,2025-12-08,2026-08-10,false
+A0442,Hollin Yard Transport,hollin-yard-transport.example,Stockholm,Sweden,Freight and Transport,+46 611 594 407,LOG_MM,213,R11,prospect,2026-03-20,2026-08-07,false
+A0443,Ambergate Care Group,ambergate-care-group.example,Galway,Irelad,Diagnostic Labs,,HC_MM,227,R10,prospect,2026-04-01,2026-07-10,false
+A0444,Dunmore Retail,dunmore-retail.example,Brussels,Belgium,Fashion Retail,,RET_MM,620,R05,prospect,2025-09-18,2026-07-26,false
+A0445,Farrowdale Yard Haulage,farrowdale-yard-haulage.example,Hamburg,Germany,Last-mile Delivery,+49 499 371 325,LOG_MM,361,R11,prospect,2025-09-12,2026-10-11,false
+A0446,Whitlock Yard Health Services,whitlock-yard-health-services.example,Munich,Germany,Medical Transport,+49 464 880 932,HC_MM,183,R11,prospect,2025-06-23,2026-08-01,false
+A0447,Raventhorpe Transport,raventhorpe-transport.example,Galway,Ireland,Courier Services,+353 489 382 226,LOG_ENT,1107,R04,prospect,2026-01-15,2026-10-13,false
+A0448,Ironbridge Cargo,ironbridge-cargo.example,Krakow,Poland,Freight and Transport,+49 30 1234 5678 9012 3456,LOG_ENT,6064,R05,prospect,2025-09-08,2026-10-16,false
+A0449,Clearwell Installations,clearwell-installations.example,Bologna,Italy,Electrical Contracting,+39 374 300 940,FS_MM,295,R06,prospect,2025-12-16,2026-07-04,false
+A0450,Millbrook Medical Transport,millbrook-medical-transport.example,Paris,France,Medical Transport,+33 378 106 968,HC_MM,195,R11,prospect,2026-07-03,2026-09-20,false
+A0451,Brackenridge Point Technical Services,brackenridge-point-technical-services.example,Ghent,Belgium,Utilities Maintenance ,+32 741 515 101,FS_SMB,66,R06,customer,2025-08-23,2026-10-05,false
+A0452,Everley Technical Services,everley-technical-services.example,Amsterdam,Netherlands,Telecom Installation,+31 278 802 753,FS_SMB,53,R07,prospect,2025-10-15,2026-09-30,false
+A0453,Ironbridge Distribution,ironbridge-distribution.example,Rome,Italy,Last-mile Delivery,+39 642 611 585,LOG_MM,364,R11,prospect,2026-02-06,2026-08-18,false
+A0454,Tallow Reach Installations,tallow-reach-installations.example,Glasgow,United Kingdom,Telecom Installation,,FS_MM,526,R06,prospect,2026-01-08,2026-10-08,false
+A0455,Northfold Line Freight,northfold-line-freight.example,London,United Kingdom,Warehousing and Distribution,+44 821 114 981,LOG_MM,147,R11,customer,2025-10-12,2026-09-16,false
+A0456,Kestrel Bridge Medical Transport,kestrel-bridge-medical-transport.example,Rome,Italy,diagnostic laboratories,+39 656 620 840,HC_MM,321,R11,prospect,2025-10-10,2026-08-26,false
+A0457,Pendle Haulage,pendle-haulage.example,Graz,Austria,Freight and Transport,,LOG_MM,1000,R08,prospect,2025-10-07,2026-08-12,false
+A0458,Pinecrest Technical Services,pinecrest-technical-services.example,Malmo,Sweden,Facilities Maintenance,,FS_MM,269,R06,customer,2025-05-29,2026-10-10,false
+A0459,Pinecrest Cross Home & Garden,pinecrest-cross-home-and-garden.example,Paris,France,DIY and Home Improvement,,RET_MM,193,R05,prospect,2025-11-26,2026-07-12,false
+A0460,Windrush Retail,windrush-retail.example,Turin,Italy,diy home improvement,+39 408 347 693,RET_MM,272,R11,prospect,2025-12-06,2026-10-11,false
+A0461,Otterburn Market,otterburn-market.example,Brussels,Belgium,DIY and Home Improvement,,RET_MM,304,R07,prospect,2025-12-31,2026-08-31,false
+A0462,Blackthorn Bay Field Services,blackthorn-bay-field-services.example,Aarhus,Denmark,Facilities Maintenance,+45 651 785 280,FS_MM,434,R06,prospect,2025-08-22,2026-07-12,false
+A0463,Kestrel Maintenance,kestrel-maintenance.example,Madrid,Spain,HVAC and Building Services,+34 390 994 276,FS_MM,347,R08,customer,2025-12-17,2026-07-17,false
+A0464,Juniper Works Home Care,juniper-works-home-care.example,Hamburg,Germany,Private Clinics,+49 384 880 589,HC_MM,623,R11,prospect,2025-10-26,2026-08-24,false
+A0465,Fernhill Field Services,fernhill-field-services.example,Barcelona,Spain,Telecom Installation,+34 660 520 126,FS_MM,352,R08,prospect,2025-08-09,2026-08-06,false
+A0466,Kestrel Quay Haulage,kestrel-quay-haulage.example,Hamburg,Germany,Freight and Transport,+49 552 472 874,LOG_ENT,3174,R05,prospect,2025-12-20,2026-06-22,false
+A0467,Rowanbank Engineering Services,rowanbank-engineering-services.example,Odense,Denmark,Facilities Maintenance,,FS_MM,236,R10,customer,2024-11-25,2026-08-08,false
+A0468,Larchmoor Care Group,larchmoor-care-group.example,Warsaw,Poland,Medical Transport,+48 895 544 785,HC_MM,407,R10,prospect,2025-12-07,2026-08-06,false
+A0469,Merrow Yard Field Services,merrow-yard-field-services.example,Leeds,United Kingdom,HVAC and Building Services,+49 30 1234 5678 9012 3456,FS_SMB,65,R06,customer,2025-10-10,2026-08-11,false
+A0470,Ambergate Cargo,ambergate-cargo.example,Lyon,France,Courier Services,+33 898 414 384,LOG_MM,284,R04,prospect,2026-02-21,2026-09-20,false
+A0471,Lockwood Distribution,,Utrecht,Netherlands,Last-mile Delivery,+31 792 315 389,LOG_ENT,3302,R05,prospect,2025-09-26,2026-10-01,false
+A0472,Copperfield Gate Care Group,copperfield-gate-care-group.example,Braga,Portugal,Diagnostic Labs,,HC_MM,160,R11,prospect,2026-03-12,2026-10-08,false
+A0473,Millbrook Maintenance,millbrook-maintenance.example,Cologne,Germany,Facilities Maintenance,+49 293 155 512,FS_SMB,37,R07,prospect,2025-10-13,2026-09-04,false
+A0474,Redwater Line Installations,,Lisbon,Portugal,Electrical Contracting,+351 206 635 775,FS_MM,294,R06,prospect,2025-10-04,2026-08-06,false
+A0475,Whitlock Works Technical Services,whitlock-works-technical-services.example,Graz,osterreich,Facilities Maintenance,,FS_MM,277,R06,prospect,2025-08-12,2026-08-13,false
+A0476,Kelderby Freight,kelderby-freight.example,Dublin,Ireland,Last-mile Delivery,+353 871 808 164,LOG_MM,282,R08,prospect,2025-12-28,2026-07-04,false
+A0477,Alder Logistics,alder-logistics.example,Toulouse,France,Last-mile Delivery,+33 759 753 632,LOG_ENT,4159,R05,prospect,2026-03-05,2026-07-04,false
+A0478,Tallow Field Services,tallow-field-services.example,Lisbon,Portugal,Utilities Maintenance,+351 297 630 723,FS_MM,268,R06,prospect,2025-12-29,2026-07-10,false
+A0479,Silverlake Logistics,silverlake-logistics.example,London,United Kingdom,Courier Services,+44 286 670 350,LOG_ENT,4922,R05,prospect,2025-11-20,2026-09-03,false
+A0480,Lowmoor Reach Home Care,lowmoor-reach-home-care.example,Paris,France,Home Care,+33 367 324 223,HC_MM,211,R07,customer,2026-09-26,2026-08-24,false
+A0481,Ridgeway Medical Transport,ridgeway-medical-transport.example,Vienna,Austria,Diagnostic Labs,+43 820 283 333,HC_MM,739,R07,prospect,2026-03-08,2026-07-03,false
+A0482,Pendle Technical Services,pendle-technical-services.example,London,United Kingdom,Electrical Contracting,+44 829 204 836,FS_SMB,44,R10,prospect,2025-08-28,2026-10-03,false
+A0483,Everley Field Services,everley-field-services.example,Eindhoven,Netherlands,Facilities Maintenance,+31 211 170 202,FS_SMB,68,R06,customer,2025-07-22,2026-10-12,false
+A0484,Gresham Bridge Logistics,gresham-bridge-logistics.example,Ghent,belgium,Warehousing and Distribution,+32 365 885 416,LOG_ENT,2191,R05,prospect,2025-10-26,2026-07-08,false
+A0485,Quillgate Gate Engineering Services,quillgate-gate-engineering-services.example,Leeds, United Kingdom ,HVAC and Building Services,+44 489 429 575,FS_MM,109,R08,prospect,2025-09-25,2026-10-04,false
+A0486,Drummond Ridge Maintenance,drummond-ridge-maintenance.example,Frankfurt,de,Utilities Maintenance,+49 604 516 683,FS_SMB,48,R06,prospect,2025-10-27,2026-07-24,false
+A0487,Glenmoor Transport,glenmoor-transport.example,Frankfurt,Germany,Last-mile Delivery,,LOG_MM,414,R08,prospect,2025-09-18,2026-06-30,false
+A0488,Northfold Home Care,northfold-home-care.example,Lyon,France,Private Clinics,,HC_MM,185,R07,prospect,2025-12-16,2026-06-18,false
+A0489,Dunmore Distribution,dunmore-distribution.example,Rotterdam,Netherlands,Freight and Transport,+31 493 583 560,LOG_MM,474,R08,prospect,2026-03-02,2026-09-13,false
+A0490,Willowmere Cargo,willowmere-cargo.example,Berlin,Germany,Courier Services,+49 464 237 672,LOG_MM,133,R08,prospect,2026-04-20,2026-10-09,false
+A0491,Ambergate Cross Technical Services,ambergate-cross-technical-services.example,Paris,France,Facilities Maintenance,+33 320 440 512,FS_SMB,26,R06,customer,2025-08-09,2026-08-25,false
+A0492,Silverlake Field Services,silverlake-field-services.example,Munich,Germany,HVAC and Building Services,+49 394 246 514,FS_SMB,29,R10,prospect,2026-01-02,2026-08-07,false
+A0493,Quillgate Maintenance,quillgate-maintenance.example,Antwerp,Belgium,Telecom Installation,,FS_SMB,85,R10,prospect,2026-01-06,2026-07-27,false
+A0494,Harbor Stores,harbor-stores.example,Lille,France,Grocery Retail,+33 799 221 125,RET_MM,551,R07,customer,2024-08-11,2026-06-24,false
+A0495,Quillgate Logistics,quillgate-logistics.example,Copenhagen,Denmark,Warehousing and Distribution,,LOG_MM,436,R04,customer,2026-01-03,2026-09-28,false
+A0496,Redwater Transport,redwater-transport.example,Cork,Ireland,Last-mile Delivery,+353 382 170 978,LOG_ENT,1001,R04,prospect,2026-02-20,2026-10-11,false
+A0497,Brackenridge Ridge Grocers,brackenridge-ridge-grocers.example,Warsaw,Poland,Grocery Retail,+48 383 357 738,RET_MM,296,R05,prospect,2025-10-11,2026-09-10,false
+A0498,Rowanbank Field Services,rowanbank-field-services.example,Frankfurt,Germany,Facilities Maintenance,+49 222 220 971,FS_SMB,92,R10,prospect,2025-12-30,2026-10-02,false
+A0499,Wexcombe Technical Services,wexcombe-technical-services.example,Madrid,Spain,Telecom Installation,+34 734 474 517,FS_MM,316,R05,prospect,2026-01-03,2026-08-26,false
+A0500,Sandford Bay Health Services,sandford-bay-health-services.example,Antwerp,Belgium,Private Clinics,+32 366 242 540,HC_MM,324,R07,prospect,2025-08-23,2026-08-18,false
+A0501,Merrow Care Group,,Rotterdam,Netherlands,Medical Transport,,HC_MM,193,R10,prospect,2025-12-23,2026-07-01,false
+A0502,Kelderby Bridge Haulage,kelderby-bridge-haulage.example,Ghent,Belgium,Freight and Transport,+32 320 168 752,LOG_MM,459,R08,prospect,2026-03-13,2026-09-05,false
+A0503,Kestrel Technical Services,kestrel-technical-services.example,Madrid,Spain,Facilities Maintenance,+34 460 298 788,FS_SMB,100,R06,prospect,2025-09-30,2026-08-17,false
+A0504,Brackenridge Logistics,brackenridge-logistics.example,Hamburg,Germany,Warehousing and Distribution,+49 204 212 298,LOG_MM,358,R11,prospect,2025-09-02,2026-09-10,false
+A0505,Stonebrook Distribution,stonebrook-distribution.example,Seville,Spain,Last-mile Delivery,+34 649 297 808,LOG_MM,280,R11,prospect,2025-08-23,2026-07-08,false
+A0506,Cobalt Courier,cobalt-courier.example,Bologna,Italy,Freight and Transport,+39 480 657 933,LOG_ENT,1001,R05,prospect,2026-03-08,2026-08-07,false
+A0507,Rowanbank Installations,rowanbank-installations.example,Brussels,Belgium,Utilities Maintenance,,FS_MM,410,R05,prospect,2026-01-16,2026-09-07,false
+A0508,Ridgeway Distribution,ridgeway-distribution.example,Berlin,Germany,Last-mile Delivery,+49 513 701 455,LOG_ENT,2061,R05,prospect,2025-12-28,2026-07-06,false
+A0509,Glenmoor Bay Logistics,glenmoor-bay-logistics.example,Lyon,France,Warehousing and Distribution,+33 582 955 176,LOG_ENT,5102,R05,prospect,2025-09-11,2026-10-14,false
+A0510,Kestrel Installations,kestrel-installations.example,Brussels,Belgium,HVAC and Building Services,,FS_SMB,88,R07,prospect,2026-02-01,2026-09-06,false
+A0511,Zephyr Point Distribution,zephyr-point-distribution.example,Wroclaw,Poland,Courier Services,+48 271 225 758,LOG_MM,1000,R08,prospect,2025-08-11,2026-09-14,false
+A0512,Silverlake Health Services,,Lyon,France,Medical Transport,+33 507 283 457,HC_MM,700,R07,prospect,2026-01-02,2026-09-09,false
+A0513,Garnet Home & Garden,garnet-home-and-garden.example,Braga,Portugal,Fashion Retail,,RET_MM,287,R11,prospect,2025-12-13,2026-09-30,false
+A0514,Tidewell Bridge Health Services,tidewell-bridge-health-services.example,Ghent,Belgium,Home Care,+32 624 809 222,HC_MM,249,R07,prospect,2025-08-09,2026-07-01,false
+A0515,Kelderby Quay Maintenance,kelderby-quay-maintenance.example,Milan,Italy,Electrical Contracting,,FS_MM,307,R06,prospect,2025-08-06,2026-09-01,false
+A0516,Ambergate Technical Services,ambergate-technical-services.example,Munich,Germany,Telecom Installation,+49 840 850 485,FS_SMB,37,R10,customer,2025-08-20,2026-07-13,false
+A0517,Hazelwick Bridge Freight,hazelwick-bridge-freight.example,Milan,Italy,Freight and Transport,+39 748 319 748,LOG_ENT,1717,R05,prospect,2025-11-18,2026-06-29,false
+A0518,Ambergate Yard Technical Services,ambergate-yard-technical-services.example,Ghent,Belgium,Electrical Contracting,+32 847 124 436,FS_SMB,34,R06,customer,2025-10-06,2026-10-01,false
+A0519,Quillgate Bridge Engineering Services,quillgate-bridge-engineering-services.example,Frankfurt,Germany,Electrical Contracting,+49 767 141 161,FS_SMB,94,R06,customer,2025-12-30,2026-08-17,false
+A0520,Whitlock Maintenance,whitlock-maintenance.example,Eindhoven,Netherlands,Telecom Installation,+31 371 152 146,FS_MM,337,R08,prospect,2025-12-10,2026-07-16,false
+A0521,Birchfield Clinics,birchfield-clinics.example,Hamburg,Germany,Diagnostic Labs,,HC_MM,436,R11,prospect,2026-03-20,2026-06-20,true
+A0522,Whitlock Installations,whitlock-installations.example,Berlin,Germany,Electrical Contracting,,FS_SMB,90,R06,prospect,2025-10-02,2026-07-02,false
+A0523,Halcyon Stores,halcyon-stores.example,Cologne,Germany,Grocery Retail,,RET_MM,213,R11,prospect,2025-10-19,2026-09-19,false
+A0524,Tidewell Transport,tidewell-transport.example,Porto,Portugal,Freight and Transport,,LOG_MM,304,R04,prospect,2026-05-01,2026-07-12,false
+A0525,Drummond Point Market,drummond-point-market.example,Toulouse,France,DIY and Home Improvement,+33 785 824 752,RET_MM,365,R07,prospect,2025-09-30,2026-09-20,false
+A0526,Eskdale Cross Engineering Services,eskdale-cross-engineering-services.example,Malmo,Sweden,Facilities Maintenance,+46 893 963 854,FS_SMB,51,R07,prospect,2025-09-12,2026-08-26,false
+A0527,Heronsgate Yard Courier,heronsgate-yard-courier.example,Munich,Germany,Warehousing and Distribution,+49 724 283 947,LOG_MM,208,R08,prospect,2026-03-23,2026-07-19,false
+A0528,Fernhill Gate Engineering Services,fernhill-gate-engineering-services.example,London,United Kingdom,Utilities Maintenance,+44 271 575 574,FS_SMB,57,R10,prospect,2025-10-15,2026-06-18,false
+A0529,Marlow Point Freight,marlow-point-freight.example,Copenhagen,DENMARK,Warehousing and Distribution,+45 746 985 526,LOG_MM,292,R08,prospect,2026-03-28,2026-09-11,false
+A0530,Hollin Field Services,,Linz,Austria,Electrical Contracting,,FS_SMB,52,R10,customer,2025-09-06,2026-09-06,false
+A0531,Linden Bay Haulage,linden-bay-haulage.example,Graz,Austria,Warehousing and Distribution,+43 738 435 225,LOG_MM,310,R08,prospect,2025-12-29,2026-07-04,false
+A0532,Larchmoor Grocers,larchmoor-grocers.example,Milan,Italy,Grocery Retail,,RET_MM,1000,R07,prospect,2025-08-23,2026-09-28,false
+A0533,Drummond Gate Field Services,drummond-gate-field-services.example,Paris,France,HVAC and Building Services,+33 361 572 909,FS_SMB,91,R06,customer,2025-09-12,2026-09-09,false
+A0534,Larchmoor Yard Home & Garden,larchmoor-yard-home-and-garden.example,Turin, Italy ,DIY and Home Improvement,,RET_MM,468,R07,prospect,2025-11-20,2026-06-23,false
+A0535,Quillgate Works Home Care,quillgate-works-home-care.example,Madrid,Spain,Medical Transport,+34 817 922 935,HC_MM,221,R10,prospect,2026-02-16,2026-08-27,false
+A0536,Inglenook Technical Services,inglenook-technical-services.example,Vienna,Austria,HVAC and Building Services,,FS_SMB,23,R10,prospect,2025-08-09,2026-09-04,false
+A0537,Pinecrest Installations,pinecrest-installations.example,Toulouse,France,Telecom Installation,+33 583 734 264,FS_SMB,37,R06,customer,2025-11-05,2026-08-27,false
+A0538,Summerfield Cross Field Services,summerfield-cross-field-services.example,Lille,France,Electrical Contracting,+33 490 491 429,FS_SMB,20,R10,prospect,2025-07-26,2026-10-07,false
+A0539,Marlow Yard Grocers,marlow-yard-grocers.example,Krakow,Poland,Grocery Retail,+48 750 612 668,RET_MM,1000,R05,prospect,2025-08-10,2026-08-08,false
+A0540,Clearwell Yard Installations,clearwell-yard-installations.example,Valencia,Spain,Facilities Maintenance,+34 832 109 976,FS_MM,464,R06,prospect,2026-02-02,2026-10-15,false
+A0541,Brightwell Market,brightwell-market.example,Porto,Portugal,Consumer Electronics Retail,+351 426 796 804,RET_MM,137,R05,prospect,2025-11-08,2026-08-22,false
+A0542,Pinecrest Distribution,pinecrest-distribution.example,Toulouse,France,Courier Services,+33 280 881 313,LOG_ENT,1686,R04,prospect,2025-08-19,2026-06-25,false
+A0543,Clearwell  Maintenance,clearwell-maintenance.example,London,United Kingdom,Facilities Maintenance,+44 830 319 522,FS_SMB,74,R10,customer,2025-06-27,2026-06-21,false
+A0544,Whitlock Yard Clinics,whitlock-yard-clinics.example,Galway,Ireland,Diagnostic Labs,+353 633 217 826,HC_MM,443,R07,prospect,2025-10-31,2026-10-09,false
+A0545,Linden Clinics,linden-clinics.example,Turin,Italy,patient transport,,HC_MM,925,R07,prospect,2026-05-29,2026-07-05,false
+A0546,Juniper Quay Technical Services,juniper-quay-technical-services.example,Amsterdam, Netherlands ,Telecom Installation,+31 559 351 551,FS_SMB,25,R07,prospect,2025-12-13,2026-07-23,false
+A0547,Otterburn Cross Courier,otterburn-cross-courier.example,Aarhus,Denmark,Warehousing and Distribution,,LOG_MM,238,R08,prospect,2026-02-16,2026-08-11,false
+A0548,Eskdale Clinics,eskdale-clinics.example,Frankfurt,Germany,Medical Transport,+49 767 172 910,HC_MM,372,R10,prospect,2026-03-04,2026-09-13,false
+A0549,Larchmoor Vale Maintenance,larchmoor-vale-maintenance.example,Ghent,Belgium,electrical contractor,+32 342 726 741,FS_MM,879,R08,prospect,2026-01-13,2026-08-18,false
+A0550,Silverlake Yard Technical Services,silverlake-yard-technical-services.example,Paris,France,HVAC and Building Services,,FS_SMB,100,R10,prospect,2026-01-21,2026-09-11,false
+A0551,Ashgrove Quay Stores,ashgrove-quay-stores.example,  London,United Kingdom,DIY and Home Improvement,+44 332 803 380,RET_MM,221,R07,prospect,2025-11-08,2026-09-25,false
+A0552,Pinecrest Health Services,pinecrest-health-services.example,Milan,Italy,Medical Transport,,HC_MM,643,R07,prospect,2026-04-07,2026-07-27,false
+A0553,Summerfield Clinics,summerfield-clinics.example,Malmo,Sweden,Home Care,+46 722 874 579,HC_MM,203,R10,prospect,2025-09-02,2026-07-09,false
+A0554,Dunmore Point Installations,dunmore-point-installations.example,Lyon,france,HVAC and Building Services,+33 365 308 289,FS_SMB,30,R07,prospect,2025-09-03,2026-08-28,false
+A0555,Gresham Point Retail,gresham-point-retail.example,Malmo,Sweden,DIY and Home Improvement,+46 544 270 960,RET_MM,174,R07,customer,2026-01-18,2026-07-30,false
+A0556,Umber Works Courier,umber-works-courier.example,Lyon,France,Courier Services,+33 575 604 774,LOG_ENT,4371,R05,customer,2025-12-09,2026-10-05,false
+A0557,Orchard Freight,orchard-freight.example,Munich,Germany,Warehousing and Distribution,+49 355 743 239,LOG_ENT,2188,R04,prospect,2026-01-17,2026-10-10,false
+A0558,Gresham Retail,gresham-retail.example,Gothenburg,Sweden,Consumer Electronics Retail,+46 765 691 122,RET_MM,126,R05,prospect,2025-08-29,2026-09-03,false
+A0559,Kelderby Cargo,kelderby-cargo.example,Copenhagen,Denmark,Last-mile Delivery,+45 683 868 177,LOG_ENT,4360,R04,prospect,2025-10-15,2026-09-15,false
+A0560,Hazelwick Care Group,hazelwick-care-group.example,Berlin,Germany,diagnostic labs,+49 220 777 936,HC_MM,411,R07,prospect,2025-12-13,2026-06-30,false
+A0561,Fernhill Gate Stores,fernhill-gate-stores.example,Rotterdam,Netherlands,Consumer Electronics Retail,+31 595 536 615,RET_MM,585,R05,prospect,2026-01-03,2026-09-28,false
+A0562,Clearwell Works Freight,clearwell-works-freight.example,BERLIN,Germany,Last-mile Delivery,,LOG_ENT,1861,R04,prospect,2025-08-30,2026-08-16,false
+A0563,Halcyon Yard Distribution,halcyon-yard-distribution.example,Leeds,United Kingdom,Freight and Transport,+44 338 746 335,LOG_MM,696,R08,prospect,2025-11-11,2026-08-28,false
+A0564,Copperfield Haulage,copperfield-haulage.example,Glasgow,United Kingdom,last mile delivery,,LOG_MM,150,R04,prospect,2025-11-09,2026-09-27,false
+A0565,Umber Health Services,umber-health-services.example,Glasgow,United Kingdm,Diagnostic Labs,+44 700 732 855,HC_MM,152,R07,prospect,2025-11-20,2026-09-25,false
+A0566,Copperfield Reach Retail,copperfield-reach-retail.example,Paris,France,DIY and Home Improvement,+33 666 211 619,RET_MM,344,R05,prospect,2025-09-07,2026-07-07,false
+A0567,Clearwell Point Installations,clearwell-point-installations.example,Frankfurt,Germany,Electrical Contracting,+49 516 484 840,FS_SMB,22,R06,prospect,2025-11-21,2026-09-02,false
+A0568,Pendle Distribution,pendle-distribution.example,Paris,France,Warehousing and Distribution,+33 365 350 277,LOG_ENT,6552,R05,prospect,2026-01-29,2026-10-04,false
+A0569,Pendle  Courier,pendle-courier.example,Seville,Spain,Last-mile Delivery,+34 305 445 915,LOG_ENT,2432,R04,prospect,2026-01-17,2026-07-05,false
+A0570,Kingsmead Line Maintenance,kingsmead-line-maintenance.example,Malmo,Sweden,Utilities Maintenance,+46 388 561 297,FS_SMB,45,R06,prospect,2025-11-11,2026-09-28,false
+A0571,Marlow Maintenance,marlow-maintenance.example,Madrid,Spain,Electrical Contracting,+34 854 142 297,FS_SMB,40,R07,prospect,2025-10-16,2026-08-03,false
+A0572,Hollin Cross Logistics,hollin-cross-logistics.example,Vienna,Austria,Freight and Transport,+43 655 667 794,LOG_ENT,3889,R04,customer,2025-10-10,2026-07-12,false
+A0573,Ironbridge Works Installations,ironbridge-works-installations.example,Hamburg,Germany,HVAC and Building Services,+49 653 501 624,FS_MM,226,R10,customer,2025-08-07,2026-08-22,false
+A0574,Oakhurst Field Services,oakhurst-field-services.example,Graz,Austria,Facilities Maintenance,,FS_SMB,86,R07,customer,2025-09-16,2026-07-31,false
+A0575,Kingsmead Point Field Services,kingsmead-point-field-services.example,Valencia,Spain,Facilities Maintenance,+34 647 593 705,FS_MM,704,R05,customer,2024-12-16,2026-10-05,false
+A0576,Heronsgate Retail,heronsgate-retail.example,Barcelona,Spain,Fashion Retail,+34 777 845 483,RET_MM,280,R11,prospect,2026-01-01,2026-07-22,false
+A0577,Redwater Yard Health Services,redwater-yard-health-services.example,Lyon,France,Diagnostic Labs,+33 512 890 303,HC_MM,134,R11,prospect,2026-03-07,2026-08-11,false
+A0578,Elmstead Distribution,elmstead-distribution.example,Paris,France,Freight and Transport,+33 527 635 316,LOG_ENT,2534,R05,prospect,2026-02-09,2026-07-03,false
+A0579,Brightwell Transport,brightwell-transport.example,Braga,Portugal,Last-mile Delivery,+351 246 258 314,LOG_MM,296,R04,prospect,2025-12-15,2026-07-27,false
+A0580,Farrowdale Line Care Group,farrowdale-line-care-group.example,Bologna,Italy,Home Care,+39 531 492 686,HC_MM,318,R11,prospect,2025-10-19,2026-09-07,false
+A0581,Whitlock Bay Logistics,whitlock-bay-logistics.example,Rotterdam,Netherlands,Last-mile Delivery,+31 483 129 356,LOG_ENT,2195,R04,prospect,2026-01-27,2026-08-22,false
+A0582,Cobalt Ridge Distribution,cobalt-ridge-distribution.example,Porto,Portugal,Freight and Transport,+351 213 104 779,LOG_MM,253,R04,prospect,2025-10-19,2026-08-12,false
+A0583,Saltmarsh Line Clinics,saltmarsh-line-clinics.example,Hamburg,Germany,Medical Transport,,HC_MM,638,R10,prospect,2025-09-06,2026-10-07,false
+A0584,Windrush Works Retail,windrush-works-retail.example,Lyon,France,Consumer Electronics Retail,+33 399 825 122,RET_MM,185,R05,prospect,2025-10-17,2026-07-02,false
+A0585,Alder Bridge Haulage,alder-bridge-haulage.example,Cork,Ireland,Freight and Transport,+353 670 881 928,LOG_ENT,1281,R05,prospect,2026-04-28,2026-08-16,false
+A0586,Northfold Works Maintenance,northfold-works-maintenance.example,Berlin,Germany,HVAC and Building Services,+49 676 429 454,FS_MM,631,R10,prospect,2025-12-22,2026-10-07,false
+A0587,Fallowmere Haulage,,Milan ,Italy,Last-mile Delivery,+39 376 695 710,LOG_MM,291,R08,prospect,2026-02-03,2026-09-21,false
+A0588,ambergate line installations,ambergate-line-installations.example,Utrecht,Netherlands,Telecom Installation,+31 682 799 487,FS_SMB,82,R10,customer,2025-10-12,2026-09-03,false
+A0589,Northfold Logistics,northfold-logistics.example,Amsterdam,Netherlands,Freight and Transport,+31 430 398 633,LOG_MM,663,R11,customer,2026-04-07,2026-06-26,false
+A0590,Ashgrove Line Cargo,ashgrove-line-cargo.example,Utrecht,Netherlands,Courier Services,,LOG_ENT,2766,R05,prospect,2025-09-08,2026-07-05,false
+A0591,Bellwether Line Installations,bellwether-line-installations.example,Utrecht,Netherlands,Electrical Contracting,+31 417 931 130,FS_SMB,75,R06,customer,2025-10-05,2026-06-29,false
+A0592,Linden Maintenance,linden-maintenance.example,Paris,France,HVAC and Building Services,+33 371 381 248,FS_SMB,66,R07,customer,2026-01-09,2026-09-23,false
+A0593,Birchfield Technical Services,birchfield-technical-services.example,LYON,France,Electrical Contracting,,FS_SMB,76,R06,customer,2025-08-28,2026-07-11,false
+A0594,Glenmoor Home Care,glenmoor-home-care.example,London,United Kingdom,Private Clinics,,HC_MM,823,R11,prospect,2026-03-17,2026-08-01,false
+A0595,Zephyr Engineering Services,zephyr-engineering-services.example,Turin,Italy,Electrical Contracting,+39 357 884 538,FS_MM,429,R10,prospect,2025-10-06,2026-09-24,false
+A0596,Quillgate Gate Medical Transport,quillgate-gate-medical-transport.example,Hamburg,Germany,Diagnostic Labs,+49 400 301 618,HC_MM,504,R10,prospect,2025-12-20,2026-07-26,false
+A0597,Pendle Bridge Logistics,pendle-bridge-logistics.example,Cologne,Germany,Freight and Transport,,LOG_MM,340,R08,prospect,2025-12-25,2026-09-26,false
+A0598,Sandford Bay Maintenance,sandford-bay-maintenance.example,Lyon,France,Utilities Maintenance,+33 312 862 446,FS_MM,478,R06,prospect,2026-01-07,2026-07-31,false
+A0599,Redwater Freight,redwater-freight.example,Seville,Spain,Courier Services,+34 291 191 584,LOG_ENT,2677,R05,prospect,2026-01-20,2026-09-20,false
+A0600,Eastvale Bridge Maintenance,eastvale-bridge-maintenance.example,Eindhoven,Netherlands,Electrical Contracting,+31 683 128 107,FS_MM,382,R05,prospect,2026-01-07,2026-07-31,false
+A0601,Larchmoor Line Installations SAS,larchmoor-line-installations.example,Lille,France,Telecom Installation,+33 224 981 694,FS_MM,342,R08,prospect,2026-10-12,2026-09-11,false
+A0602,Linden Reach Transport Ltd,linden-reach-transport.example,London,United Kingdom,Last-mile Delivery,+44 749 687 133,LOG_ENT,1704,R04,prospect,2026-08-26,2026-09-08,true
+A0603,Millbrook Transport BV,,Ghent,Belgium,Freight and Transport,+32 694 100 391,LOG_MM,260,R04,prospect,2026-10-13,2026-08-22,false
+A0604,Eastvale Line Transport Ltd,eastvale-line-transport.example,Galway,Ireland,Warehousing and Distribution,+353 528 471 263,LOG_MM,219,R04,prospect,2026-09-25,2026-07-31,true
+A0605,Thornbury Bay Logistics GmbH,,Graz,Austria,Warehousing and Distribution,+43 272 282 625,LOG_MM,296,R04,prospect,2026-09-15,2026-08-03,false
+A0606,Heronsgate Home & Garden GmbH,heronsgate-home-and-garden.example,Hamburg,Germany,Fashion Retail,,RET_MM,429,R11,prospect,2026-08-14,2026-09-03,false
+A0607,Pinecrest Technical Services AB,pinecrest-technical-services.example,Malmo,Sweden,Facilities Maintenance,,FS_MM,269,R08,prospect,2026-07-29,2026-09-21,false
+A0608,Birchfield Clinics GmbH,birchfield-clinics.example,Hamburg,Germany,Diagnostic Labs,+49 246 680 282,HC_MM,436,R11,prospect,2026-08-16,2026-07-20,false
+A0612,Heronsgate  Bay  Health  Services,heronsgate-bay-health-services.example,Amsterdam,Netherlands,Diagnostic Labs,+31 333 735 527,HC_MM,272,R11,prospect,2026-08-17,2026-08-25,false
+A0613,"Thornbury, Gate Home Care",,Frankfurt,Germany,Medical Transport,+49 470 120 761,HC_MM,261,R11,prospect,2026-08-25,2026-08-23,false
+A0614,KINGSMEAD TECHNICAL SERVICES,,Munich,Germany,Electrical Contracting,+49 263 570 357,FS_SMB,35,R10,prospect,2026-10-11,2026-09-17,false
+A0615,Foxhollow  Reach  Home  Care,foxhollow-reach-home-care.example,Bologna,Italy,Diagnostic Labs,+39 512 794 776,HC_MM,215,R10,prospect,2026-07-31,2026-08-29,true
+A0616,Eskdale  Technical  Services,eskdale-technical-services.example,Brussels,Belgium,HVAC and Building Services,+32 439 575 893,FS_SMB,43,R07,prospect,2026-09-15,2026-09-17,false
+A0619,Greyywater Cross Courier,,Lyon,France,Warehousing and Distribution,+33 527 534 622,LOG_MM,139,R08,prospect,2026-09-16,2026-10-09,false
+A0620,Locwkood Field Services,lockwood-field-services.example,Valencia,Spain,Electrical Contracting,+34 376 109 483,FS_SMB,29,R10,prospect,2026-07-30,2026-09-11,false
+A0621,Greyater Freight,,Manchester,United Kingdom,Freight and Transport,+44 205 336 430,LOG_MM,693,R08,prospect,2026-08-10,2026-10-14,false
+A0622,Redwater Line Instalations,,Lisbon,Portugal,Electrical Contracting,+351 276 638 192,FS_MM,294,R05,prospect,2026-08-31,2026-09-08,false
+A0623,Silvrlake Field Services,silverlake-field-services.example,Munich,Germany,HVAC and Building Services,+49 898 711 820,FS_SMB,29,R06,prospect,2026-08-31,2026-08-04,false
+A0624,Larhmoor Grocers,larchmoor-grocers.example,Milan,Italy,Grocery Retail,+39 420 442 271,RET_MM,1000,R07,prospect,2026-08-09,2026-09-29,false
+A0628,Brightwell International,brightwell-courier.example,Lille,France,Last-mile Delivery,+33 555 540 580,LOG_ENT,4109,R04,prospect,2026-10-03,2026-08-30,false
+A0629,Tallow International,tallow-home-and-garden.example,Rotterdam,Netherlands,Consumer Electronics Retail,+31 429 653 980,RET_MM,396,R11,prospect,2026-08-23,2026-09-16,false
+A0630,Harbor Services Group,harbor-distribution.example,Seville,Spain,Warehousing and Distribution,+34 756 582 337,LOG_ENT,5696,R05,prospect,2026-07-31,2026-08-29,false
+A0631,Ambergate Holdings,ambergate-reach-courier.example,Hamburg,Germany,Freight and Transport,+49 787 910 832,LOG_MM,111,R11,prospect,2026-09-10,2026-08-27,false
+A0632,Marlow Operations,marlow-cargo.example,Gothenburg,Sweden,Courier Services,+46 482 896 387,LOG_ENT,2324,R05,prospect,2026-09-09,2026-09-18,false
+A0635,Copperfield Cross Distribution,copperfield-group.example,Warsaw,Poland,Last-mile Delivery,+48 542 250 494,LOG_ENT,6575,R04,prospect,2026-08-24,2026-08-23,false
+A0636,Garnet Engineering Services,garnet-group.example,Seville,Spain,Telecom Installation,+34 603 384 512,FS_SMB,33,R06,prospect,2026-08-07,2026-07-18,false
+A0637,Stonebrook Works Distribution,stonebrook-group.example,Frankfurt,Germany,Courier Services,+49 747 746 261,LOG_MM,624,R08,prospect,2026-09-18,2026-10-14,false
+A0638,Silverlake Installations,silverlake-group.example,Warsaw,Poland,Facilities Maintenance,+48 870 523 614,FS_SMB,26,R10,prospect,2026-07-29,2026-07-16,false
+A0639,Farrowdale Line Care Group,farrowdale-group.example,Bologna,Italy,Home Care,+39 531 492 686,HC_MM,318,R11,prospect,2026-07-30,2026-09-13,false
+A0642,BLA Holding,blackthorn-cargo.example,Eindhoven,Netherlands,Courier Services,,LOG_MM,314,R11,prospect,2026-09-17,2026-08-29,false
+A0643,COB Servicios,cobalt-vale-maintenance.example,Vienna,Austria,Electrical Contracting,+43 426 805 206,FS_SMB,43,R06,prospect,2026-09-17,2026-09-20,false
+A0644,SIL Partners,silverlake-group.example,Leeds,United Kingdom,Home Care,+44 302 468 914,HC_MM,320,R10,prospect,2026-09-17,2026-09-12,false
+A0645,Maplecross Technical Services ApS,maplecross-technical-services-dk.example,Odense,Denmark,Electrical Contracting,+45 715 254 756,FS_SMB,25,R07,prospect,2026-09-01,2026-09-30,false
+A0646,Linden Maintenance,linden-maintenance-at.example,Graz,Austria,HVAC and Building Services,+43 857 372 148,FS_SMB,66,R10,prospect,2026-09-06,2026-09-30,false

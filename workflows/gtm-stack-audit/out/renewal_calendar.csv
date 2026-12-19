@@ -1,0 +1,23 @@
+tool_id,tool_name,contract_id,renewal_date,term_months,auto_renew,notice_days,notice_deadline,act_by,days_to_renewal,days_to_notice_deadline,status,annual_cost_eur,cost_after_uplift_eur,uplift_pct,saving_starts,next_notice_by,consequence
+T08,Intent data,K08,2027-01-09,12,true,60,2026-11-10,2026-10-11,40,-20,missed,24000.00,24000.00,0,2028-01-09,2027-11-10,Renews for another term. The next chance to give notice is 2027-11-10
+T05,Conversation recording,K05,2027-01-24,12,true,30,2026-12-25,2026-11-25,55,25,act now,14400.00,14400.00,0,2027-01-24,2026-12-25,Renews automatically unless notice is given by the deadline
+T22,List cleaning,K22,2027-02-01,12,true,30,2027-01-02,2026-12-03,63,33,upcoming,1800.00,1800.00,0,2027-02-01,2027-01-02,Renews automatically unless notice is given by the deadline
+T06,E-signature,K06,2027-02-05,12,true,30,2027-01-06,2026-12-07,67,37,upcoming,5040.00,5040.00,0,2027-02-05,2027-01-06,Renews automatically unless notice is given by the deadline
+T11,Dialler,K11,2027-02-14,12,true,30,2027-01-15,2026-12-16,76,46,upcoming,10080.00,10080.00,0,2027-02-14,2027-01-15,Renews automatically unless notice is given by the deadline
+T16,Chat widget,K16,2027-01-31,12,true,14,2027-01-17,2026-12-18,62,48,upcoming,3600.00,3600.00,0,2027-01-31,2027-01-17,Renews automatically unless notice is given by the deadline
+T04,Data enrichment B,K04,2027-02-20,12,true,30,2027-01-21,2026-12-22,82,52,upcoming,7920.00,7920.00,0,2027-02-20,2027-01-21,Renews automatically unless notice is given by the deadline
+T03,Data enrichment A,K03,2027-03-10,12,true,45,2027-01-24,2026-12-25,100,55,upcoming,13440.00,16128.00,20,2027-03-10,2027-01-24,Renews automatically unless notice is given by the deadline
+T13,Webinar platform,K13,2027-02-28,12,true,30,2027-01-29,2026-12-30,90,60,upcoming,6000.00,6000.00,0,2027-02-28,2027-01-29,Renews automatically unless notice is given by the deadline
+T02,Sales engagement A,K02,2027-04-15,12,true,60,2027-02-14,2027-01-15,136,76,upcoming,25080.00,26334.00,5,2027-04-15,2027-02-14,Renews automatically unless notice is given by the deadline
+T18,Sales content library,K18,2027-03-20,12,true,30,2027-02-18,2027-01-19,110,80,upcoming,2880.00,2880.00,0,2027-03-20,2027-02-18,Renews automatically unless notice is given by the deadline
+T14,Customer success platform,K14,2027-05-01,12,true,60,2027-03-02,2027-01-31,152,92,upcoming,13440.00,13440.00,0,2027-05-01,2027-03-02,Renews automatically unless notice is given by the deadline
+T20,Survey tool,K20,2027-04-01,12,true,30,2027-03-02,2027-01-31,122,92,upcoming,1200.00,1200.00,0,2027-04-01,2027-03-02,Renews automatically unless notice is given by the deadline
+T10,CPQ add-on,K10,2027-03-15,12,false,30,,2027-02-13,105,,upcoming,9600.00,9600.00,0,2027-03-15,,Ends on the renewal date unless renewed
+T01,CRM,K01,2027-06-30,12,true,90,2027-04-01,2027-03-02,212,122,later,36000.00,37800.00,5,2027-06-30,2027-04-01,Renews automatically unless notice is given by the deadline
+T17,Lead routing add-on,K17,2027-04-30,12,false,30,,2027-03-31,151,,later,4800.00,4800.00,0,2027-04-30,,Ends on the renewal date unless renewed
+T09,BI dashboards,K09,2027-05-31,12,true,30,2027-05-01,2027-04-01,182,152,later,3600.00,3600.00,0,2027-05-31,2027-05-01,Renews automatically unless notice is given by the deadline
+T19,Prospect video,K19,2027-06-15,12,true,30,2027-05-16,2027-04-16,197,167,later,3600.00,3600.00,0,2027-06-15,2027-05-16,Renews automatically unless notice is given by the deadline
+T21,Data warehouse sync,K21,2027-07-31,12,true,30,2027-07-01,2027-06-01,243,213,later,8400.00,8400.00,0,2027-07-31,2027-07-01,Renews automatically unless notice is given by the deadline
+T07,Scheduling links,K07,2027-08-01,12,true,30,2027-07-02,2027-06-02,244,214,later,2640.00,2640.00,0,2027-08-01,2027-07-02,Renews automatically unless notice is given by the deadline
+T12,Marketing automation,K12,2027-09-30,24,true,60,2027-08-01,2027-07-02,304,244,later,18000.00,18720.00,4,2027-09-30,2027-08-01,Renews automatically unless notice is given by the deadline
+T15,Contract storage,K15,2027-10-01,12,true,30,2027-09-01,2027-08-02,305,275,later,7200.00,7200.00,0,2027-10-01,2027-09-01,Renews automatically unless notice is given by the deadline

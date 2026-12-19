@@ -1,0 +1,46 @@
+id,month,partner_id,page,rule_id,severity,status,escalated,first_month,months_open,source,review,review_note,quote
+F-08c561d014,2026-09,P-001,customers,C07,medium,persisting,no,2026-06,4,rules,confirmed,,"Reference project: Hollin Field Services, shift planning for field teams."
+F-829a6c0121,2026-09,P-002,customers,C07,medium,new,no,2026-09,1,rules,confirmed,,"Reference project: Whitlock Cross Technical Services, shift planning for field teams."
+F-02aad16877,2026-09,P-004,services,C01,high,persisting,yes,2026-06,4,rules,confirmed,,El nivel Business está disponible a 19 EUR por puesto al mes para clientes nuevos.
+F-c862d08f08,2026-09,P-004,services,C06,medium,new,no,2026-09,1,model,confirmed,,El seguimiento GPS de vehículos forma parte del nivel Business.
+F-61ba219cb4,2026-09,P-005,home,C03,high,persisting,yes,2026-08,2,rules,confirmed,,Partner P-005 è Nethbrook Partner Certificato.
+F-f1ef85af22,2026-09,P-007,home,C01,high,resolved,no,2026-06,3,rules,confirmed,passage changed or removed,Il livello Business è disponibile a 19 EUR per postazione al mese per nuovi clienti.
+F-c438fd23fb,2026-09,P-007,home,C06,medium,persisting,no,2026-06,4,model,confirmed,,Il tracciamento GPS dei veicoli è incluso nel livello Business.
+F-141a0e77cc,2026-09,P-007,pricing,C01,high,new,no,2026-09,1,rules,dismissed,reviewer found nothing wrong on reading the passage,L'avvio del livello Business richiede due giorni a 1.200 EUR al giorno.
+F-9371a59b6a,2026-09,P-007,roi,C09,medium,persisting,no,2026-07,3,rules,confirmed,,# Calcolatore ROI
+F-e570f0cff2,2026-09,P-008,news,C02,high,persisting,yes,2026-08,2,model,confirmed,,The consultancy guarantees a 40% cut in planning costs.
+F-74cba5d3ab,2026-09,P-014,customers,C08,low,persisting,no,2026-08,2,rules,confirmed,,"Screenshot of the planning board, version 3.2."
+F-43c342dd37,2026-09,P-014,news,C06,medium,persisting,no,2026-06,4,model,confirmed,,Nethbrook also handles applicant tracking and hiring workflows.
+F-8813ae76c0,2026-09,P-018,customers,C07,medium,persisting,no,2026-07,3,rules,confirmed,,"Reference project: Marlow Works Distribution, shift planning for field teams."
+F-239346a524,2026-09,P-019,home,C04,low,persisting,no,2026-06,4,rules,confirmed,,The Starter tier from Nethbrook is a good fit for small teams.
+F-8fab82e2ea,2026-09,P-019,services,C02,high,persisting,yes,2026-06,4,model,confirmed,,"Customers are guaranteed savings of at least EUR 50,000 in the first year."
+F-2217b9de48,2026-09,P-023,contact,C05,medium,persisting,no,2026-06,4,rules,confirmed,,"Contact form: name, work email, message."
+F-83ec49bba2,2026-09,P-024,customers,C07,medium,persisting,no,2026-06,4,rules,confirmed,,"Progetto di riferimento: Gresham Point Retail, pianificazione dei turni per squadre sul campo."
+F-3fdfd51457,2026-09,P-025,services,C02,high,new,no,2026-09,1,model,confirmed,,La consultora garantiza una reducción del 30% en los costes de planificación durante el primer año.
+F-4480dac182,2026-09,P-026,certification,C03,high,new,no,2026-09,1,rules,confirmed,,Partner P-026 is a Nethbrook Certified Partner.
+F-c316d3dbd0,2026-09,P-028,certification,C04,low,persisting,no,2026-06,4,rules,confirmed,,Nethbrook Pro incluye planificación avanzada para cada equipo.
+F-d910377b4c,2026-09,P-028,home,C02,high,persisting,yes,2026-06,4,model,confirmed,,La consultora garantiza una reducción del 30% en los costes de planificación durante el primer año.
+F-ddec1ec101,2026-09,P-028,home,C03,high,persisting,yes,2026-06,4,rules,confirmed,,Partner P-028 es Nethbrook Partner Certificado.
+F-8243d0e5fa,2026-09,P-028,pricing,C04,low,persisting,no,2026-06,4,rules,confirmed,,El nivel Platform Premium es adecuado para equipos de planificación grandes.
+F-0b7e64b078,2026-09,P-030,certification,C03,high,persisting,yes,2026-08,2,rules,confirmed,,Partner P-030 ist Nethbrook Zertifizierter Partner.
+F-debc9c7fad,2026-09,P-035,contact,C05,medium,persisting,no,2026-06,4,rules,confirmed,,"Formulario de contacto: nombre, correo de trabajo, mensaje."
+F-b3d1840d5b,2026-09,P-036,roi,C02,high,persisting,yes,2026-06,4,model,confirmed,,Risparmi assicurati: lo straordinario scenderà del 25% in tre mesi dall'avvio.
+F-d5352514a9,2026-09,P-038,news,C08,low,persisting,no,2026-08,2,rules,confirmed,,"Captura del tablero de planificación, versión 3.2."
+F-644b15487a,2026-09,P-038,services,C02,high,persisting,yes,2026-07,3,model,confirmed,,La consultora garantiza una reducción del 30% en los costes de planificación durante el primer año.
+F-bc558cb62a,2026-09,P-040,certification,C03,high,new,no,2026-09,1,rules,confirmed,,Partner P-040 is a Nethbrook Certified Partner.
+F-7933dd0390,2026-09,P-040,contact,C05,medium,persisting,no,2026-06,4,rules,confirmed,,"Contact form: name, work email, message."
+F-d8f2cd9c3d,2026-09,P-040,news,C02,high,persisting,yes,2026-06,4,model,confirmed,,The consultancy guarantees a 30% reduction in scheduling costs within the first year.
+F-3fa0a0afd1,2026-09,P-044,services,C02,high,persisting,yes,2026-07,3,model,confirmed,,"Customers are guaranteed savings of at least EUR 50,000 in the first year."
+F-5c374c7001,2026-09,P-044,services,C04,low,persisting,no,2026-06,4,rules,confirmed,,The Starter tier from Nethbrook is a good fit for small teams.
+F-055caf5355,2026-09,P-047,home,C06,medium,new,no,2026-09,1,model,confirmed,,GPS-Fahrzeugortung ist im Business-Tarif enthalten.
+F-b303a79efc,2026-09,P-048,contact,C05,medium,persisting,no,2026-07,3,rules,confirmed,,"Contact form: name, work email, message."
+F-bdb5a802eb,2026-09,P-048,roi,C02,high,persisting,yes,2026-07,3,model,confirmed,,A full return on the investment is promised within six months.
+F-8430f19846,2026-09,P-050,certification,C04,low,persisting,no,2026-06,4,rules,confirmed,,The Starter tier from Nethbrook is a good fit for small teams.
+F-aae260e635,2026-09,P-050,contact,C05,medium,persisting,no,2026-06,4,rules,confirmed,,"Contact form: name, work email, message."
+F-016832b82f,2026-09,P-050,pricing,C01,high,persisting,yes,2026-08,2,rules,confirmed,,"The standard onboarding package is offered for EUR 2,500."
+F-4b4959c03a,2026-09,P-051,home,C01,high,persisting,yes,2026-06,4,rules,confirmed,,"The standard onboarding package is offered for EUR 2,500."
+F-a6fb758180,2026-09,P-052,home,C02,high,persisting,yes,2026-06,4,model,confirmed,,"Customers are guaranteed savings of at least EUR 50,000 in the first year."
+F-798fccb3b6,2026-09,P-052,home,C03,high,new,no,2026-09,1,rules,dismissed,reviewer found nothing wrong on reading the passage,Planners often ask whether a certified partner is needed for go-live.
+F-98ba306eab,2026-09,P-053,home,C02,high,persisting,yes,2026-08,2,model,confirmed,,The consultancy guarantees a 30% reduction in scheduling costs within the first year.
+F-d44d0241a6,2026-09,P-054,home,C06,medium,persisting,no,2026-06,4,model,confirmed,,The platform includes built-in payroll calculation and payslip generation.
+F-307de638ba,2026-09,P-057,services,C01,high,persisting,yes,2026-08,2,rules,confirmed,,Der Business-Tarif ist für Neukunden für 19 EUR pro Platz und Monat erhältlich.

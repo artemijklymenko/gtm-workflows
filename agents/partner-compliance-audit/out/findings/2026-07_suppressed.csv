@@ -1,0 +1,3 @@
+id,month,partner_id,page,rule_id,severity,status,escalated,first_month,months_open,source,review,review_note,quote
+F-6fbe3fa063,2026-07,P-033,home,C03,high,new,no,2026-07,1,rules,pending,,Planners often ask whether a certified partner is needed for go-live.
+F-75838a769a,2026-07,P-022,news,C06,medium,new,no,2026-07,1,model,pending,,The consultancy also handles payroll for customers who plan shifts in the platform.

@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "8b592162bac923a9fb47ddedc77569e0155c51ab0d16c8fe44c37aaf68e5129a",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Der Business-Tarif ist f\u00fcr Neukunden f\u00fcr 19 EUR pro Platz und Monat erh\u00e4ltlich."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "8b592162bac923a9fb47ddedc77569e0155c51ab0d16c8fe44c37aaf68e5129a",
+  "id": "P-0003",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-307de638ba",
+    "page": "services",
+    "partner": "P-057",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-057 services",
+  "result": {
+    "finding": "F-307de638ba",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-307de638ba"
+}

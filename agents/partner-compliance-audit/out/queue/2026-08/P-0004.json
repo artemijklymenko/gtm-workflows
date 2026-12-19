@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "91659ee89fcee5fa014315d42ea6fca569012452b5a93aed9e04e1d7e8a7972d",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Partner P-005 \u00e8 Nethbrook Partner Certificato."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "91659ee89fcee5fa014315d42ea6fca569012452b5a93aed9e04e1d7e8a7972d",
+  "id": "P-0004",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-61ba219cb4",
+    "page": "home",
+    "partner": "P-005",
+    "rule": "C03",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C03 found on P-005 home",
+  "result": {
+    "finding": "F-61ba219cb4",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-61ba219cb4"
+}

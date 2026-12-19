@@ -1,0 +1,35 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "12e27337b500f5218731cda50eb8ec2b84ba14d357bbe9aa38305eb37bd81d0c",
+  "created_at": "2026-07-31T09:00:00",
+  "decided_at": "2026-07-31T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "A full return on the investment is promised within six months.",
+    "Contact form: name, work email, message."
+  ],
+  "executed_at": "2026-07-31T09:00:00",
+  "expires_at": "2026-08-30T09:00:00",
+  "fingerprint": "12e27337b500f5218731cda50eb8ec2b84ba14d357bbe9aa38305eb37bd81d0c",
+  "id": "P-0021",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-bdb5a802eb",
+      "F-b303a79efc"
+    ],
+    "month": "2026-07",
+    "partner": "P-048",
+    "text": "# Content review notice: P-048\n\nReview month: 2026-07\nPartner: Partner P-048, payroll bureau, Poland\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-07 found 2 items on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: roi\nWording found: \"A full return on the investment is promised within six months.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\n## 2. Data protection statement on contact forms (rule C05, severity medium)\n\nPage: contact\nWording found: \"Contact form: name, work email, message.\"\n\nRule: Every page with a contact form must carry the required data protection statement in the page language.\n\nWhy the rule exists: A form collects personal data and the person filling it in must be told who handles it.\n\nRequested change: Add the required statement next to the form.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "2 confirmed finding(s) for P-048",
+  "result": {
+    "file": "P-048.md",
+    "sent_to": "partner:P-048"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-048"
+}

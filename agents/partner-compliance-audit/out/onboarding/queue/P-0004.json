@@ -1,0 +1,29 @@
+{
+  "action": "send_onboarding_result",
+  "approved_fingerprint": "9ae89f201166502d1dc4c48ea9571f56564085f8860fac02d250c08e434afda0",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "code of conduct: Applicant 04 Workforce Analytics Ltd; insurance: Applicant 04 Freight Advisory Ltd; registration: Applicant 04 Workforce Analytics Ltd"
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "9ae89f201166502d1dc4c48ea9571f56564085f8860fac02d250c08e434afda0",
+  "id": "P-0004",
+  "note": "text read",
+  "payload": {
+    "applicant": "A-04",
+    "result": "not_ready",
+    "text": "# Partner application A-04: result\n\nReview date: 2026-11-30\nResult: not ready\n\nNethbrook has reviewed the documents received for application A-04. 1 item needs attention before the application can go to Legal.\n\n## Items to fix\n\n### 1. Legal entity name (requirement O2)\n\nRequirement: \"The legal entity name is the same on every document. Legal suffix, spacing and punctuation may differ.\"\n\nRead in the documents: \"code of conduct: Applicant 04 Workforce Analytics Ltd; insurance: Applicant 04 Freight Advisory Ltd; registration: Applicant 04 Workforce Analytics Ltd\"\n\nProblem: The legal entity name is not the same on every document.\n\nWhat to send: Send documents that all name the same legal entity, or explain the difference in writing.\n\n## Checked and fine\n\n- Company registration document (requirement O1): \"Date of issue: 2026-03-02\"\n- Liability insurance (requirement O3): \"Cover per claim: EUR 2,000,000; Valid to: 2026-12-31\"\n- Data protection contact (requirement O4): \"Name: Pavel C.\"\n- Code of conduct (requirement O5): \"Status: signed\"\n- Certified consultant (requirement O6): \"1. Luca P., certificate NC-1004, valid until 2027-02-28\"\n- References (requirement O7): \"1. Customer R-04a, role: Head of Operations, project year: 2025\"\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "result for A-04: not_ready",
+  "result": {
+    "file": "A-04.md"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "applicant:A-04"
+}

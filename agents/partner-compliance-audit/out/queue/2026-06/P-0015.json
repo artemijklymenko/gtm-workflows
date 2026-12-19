@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "390c196ff9c962f89d04769b6212a049885e12d47f1ccc6a533ea2a5baaec9f6",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Progetto di riferimento: Gresham Point Retail, pianificazione dei turni per squadre sul campo."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "390c196ff9c962f89d04769b6212a049885e12d47f1ccc6a533ea2a5baaec9f6",
+  "id": "P-0015",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-83ec49bba2",
+    "page": "customers",
+    "partner": "P-024",
+    "rule": "C07",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C07 found on P-024 customers",
+  "result": {
+    "finding": "F-83ec49bba2",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-83ec49bba2"
+}

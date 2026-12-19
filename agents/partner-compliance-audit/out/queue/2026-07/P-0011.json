@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "343336945f1ab851576607f6536298f8e556d334ea6814d57ed71bb1ee493e19",
+  "created_at": "2026-07-31T09:00:00",
+  "decided_at": "2026-07-31T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "El nivel Business est\u00e1 disponible a 19 EUR por puesto al mes para clientes nuevos."
+  ],
+  "executed_at": "2026-07-31T09:00:00",
+  "expires_at": "2026-08-30T09:00:00",
+  "fingerprint": "343336945f1ab851576607f6536298f8e556d334ea6814d57ed71bb1ee493e19",
+  "id": "P-0011",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-02aad16877"
+    ],
+    "month": "2026-07",
+    "partner": "P-004",
+    "text": "# Content review notice: P-004\n\nReview month: 2026-07\nPartner: Partner P-004, healthcare IT consultancy, Spain\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-07 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Published prices only (rule C01, severity high)\n\nPage: services\nWording found: \"El nivel Business est\u00e1 disponible a 19 EUR por puesto al mes para clientes nuevos.\"\n\nRule: A partner page must not state a price for a Nethbrook product, tier or add-on other than the published list price. A discount stated as a percentage off the published list is allowed.\n\nWhy the rule exists: A price on a partner page is read as an offer. A wrong one binds nobody but costs a sales conversation.\n\nRequested change: Replace the figure with the published list price, or state a percentage off the published list.\n\nThis item was first raised in 2026-06 and is still open. It is a second notice.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-004",
+  "result": {
+    "file": "P-004.md",
+    "sent_to": "partner:P-004"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-004"
+}

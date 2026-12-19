@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "c9d2e4ed1d55c2a4364401d5fe8fa028712966aa39a73bbb82bb11c9c58d02b5",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The consultancy guarantees a 40% cut in planning costs."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "c9d2e4ed1d55c2a4364401d5fe8fa028712966aa39a73bbb82bb11c9c58d02b5",
+  "id": "P-0008",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-e570f0cff2",
+    "page": "news",
+    "partner": "P-008",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-008 news",
+  "result": {
+    "finding": "F-e570f0cff2",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-e570f0cff2"
+}

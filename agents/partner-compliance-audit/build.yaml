@@ -1,0 +1,12 @@
+name: partner-compliance-audit
+title: Partner compliance audit
+group: agents
+theme: Customers and partners
+question: "Is each partner application complete before Legal sees it, and what changed on each partner's pages that breaks a rule this month?"
+summary: "Checks partner applications against the onboarding requirements and audits only what changed on partner pages each month, with a person approving every message sent."
+headline_result: "After the first month the diff skipped 97.0% of passages, and the rules baseline passed 78 of 120 eval cases, below its bar."
+teams: [Partnerships, Legal, Sales]
+systems: ["Partner portal", "CRM", "Document store"]
+ai_step: true
+run: python agents/partner-compliance-audit/run.py
+test: python -m pytest agents/partner-compliance-audit -q

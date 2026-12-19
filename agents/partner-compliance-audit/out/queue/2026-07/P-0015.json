@@ -1,0 +1,35 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "3372874069641a6dca13e5c333204739dc0d4fe1059ebdf6f13b1a0017e55b92",
+  "created_at": "2026-07-31T09:00:00",
+  "decided_at": "2026-07-31T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "La consultora garantiza una reducci\u00f3n del 30% en los costes de planificaci\u00f3n durante el primer a\u00f1o.",
+    "Partner P-028 es Nethbrook Partner Certificado."
+  ],
+  "executed_at": "2026-07-31T09:00:00",
+  "expires_at": "2026-08-30T09:00:00",
+  "fingerprint": "3372874069641a6dca13e5c333204739dc0d4fe1059ebdf6f13b1a0017e55b92",
+  "id": "P-0015",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-d910377b4c",
+      "F-ddec1ec101"
+    ],
+    "month": "2026-07",
+    "partner": "P-028",
+    "text": "# Content review notice: P-028\n\nReview month: 2026-07\nPartner: Partner P-028, managed services provider, Spain\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-07 found 2 items on the partner's pages that need a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No guaranteed results (rule C02, severity high)\n\nPage: home\nWording found: \"La consultora garantiza una reducci\u00f3n del 30% en los costes de planificaci\u00f3n durante el primer a\u00f1o.\"\n\nRule: A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed.\n\nWhy the rule exists: A guarantee made in the product's name creates a claim that Nethbrook never agreed to.\n\nRequested change: Remove the guarantee, or restate the figure as a typical result that varies by customer.\n\nThis item was first raised in 2026-06 and is still open. It is a second notice.\n\n## 2. Certified wording only when certified (rule C03, severity high)\n\nPage: home\nWording found: \"Partner P-028 es Nethbrook Partner Certificado.\"\n\nRule: The words certified partner may be used only while the partner is certified and the certification is in date on the register.\n\nWhy the rule exists: A false badge misleads customers about who is trained to deliver the product.\n\nRequested change: Remove the wording until the certification is renewed, or renew the certification.\n\nThis item was first raised in 2026-06 and is still open. It is a second notice.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "2 confirmed finding(s) for P-028",
+  "result": {
+    "file": "P-028.md",
+    "sent_to": "partner:P-028"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-028"
+}

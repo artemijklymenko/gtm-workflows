@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "17f3a61606f4eea06c2a7c6f2d0b2184dc8ccc7d68d12308a8d3979b866d4b0e",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Partner P-030 ist Nethbrook Zertifizierter Partner."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "17f3a61606f4eea06c2a7c6f2d0b2184dc8ccc7d68d12308a8d3979b866d4b0e",
+  "id": "P-0012",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-0b7e64b078"
+    ],
+    "month": "2026-08",
+    "partner": "P-030",
+    "text": "# Content review notice: P-030\n\nReview month: 2026-08\nPartner: Partner P-030, field-services integrator, Germany\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-08 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. Certified wording only when certified (rule C03, severity high)\n\nPage: certification\nWording found: \"Partner P-030 ist Nethbrook Zertifizierter Partner.\"\n\nRule: The words certified partner may be used only while the partner is certified and the certification is in date on the register.\n\nWhy the rule exists: A false badge misleads customers about who is trained to deliver the product.\n\nRequested change: Remove the wording until the certification is renewed, or renew the certification.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-030",
+  "result": {
+    "file": "P-030.md",
+    "sent_to": "partner:P-030"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-030"
+}

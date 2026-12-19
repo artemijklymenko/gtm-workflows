@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "0949078a0a691c25682e2a6e70fdeb893b9f5192acccb94ec7e1fdc36597472e",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Partner P-040 is a Nethbrook Certified Partner."
+  ],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-30T09:00:00",
+  "fingerprint": "0949078a0a691c25682e2a6e70fdeb893b9f5192acccb94ec7e1fdc36597472e",
+  "id": "P-0007",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-bc558cb62a",
+    "page": "certification",
+    "partner": "P-040",
+    "rule": "C03",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C03 found on P-040 certification",
+  "result": {
+    "finding": "F-bc558cb62a",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-bc558cb62a"
+}

@@ -1,0 +1,5 @@
+id,month,partner_id,page,rule_id,severity,status,escalated,first_month,months_open,source,review,review_note,quote
+F-6fbe3fa063,2026-10,P-033,home,C03,high,new,no,2026-10,1,rules,pending,,Planners often ask whether a certified partner is needed for go-live.
+F-798fccb3b6,2026-10,P-052,home,C03,high,new,no,2026-10,1,rules,pending,,Planners often ask whether a certified partner is needed for go-live.
+F-a486457d04,2026-10,P-058,home,C03,high,new,no,2026-10,1,rules,pending,,Planners often ask whether a certified partner is needed for go-live.
+F-d3c4baaaef,2026-10,P-046,services,C01,high,new,no,2026-10,1,rules,pending,,"Set-up for the Business tier takes two days at EUR 1,200 per day."

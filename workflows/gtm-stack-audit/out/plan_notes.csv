@@ -1,0 +1,14 @@
+tool_id,decision,reason
+T01,leave_alone,System of record: never retired or replaced
+T02,leave_alone,Heavily used (89% of its standard seats active) and 11% of total spend. Retiring it would cost more than it saves
+T05,not_recommended,"Dialler carries 0.69 of its use, but 69% of its standard seats are active, so there is no sign it is surplus"
+T07,not_recommended,"CRM carries 0.55 of its use, but at 2,640 a year a replacement project does not pay"
+T08,locked_in,Notice deadline 2026-11-10 has passed. Renews on 2027-01-09 and again for a full term. Nothing is booked until 2028-01-09
+T08,not_recommended,"Data enrichment A carries 0.52 of its use, but 83% of its standard seats are active, so there is no sign it is surplus"
+T09,not_recommended,"CRM carries 0.57 of its use, but at 3,600 a year a replacement project does not pay"
+T10,not_recommended,"CRM carries 0.50 of its use, but at 9,600 a year a replacement project does not pay"
+T11,not_recommended,"Sales engagement A carries 0.55 of its use, but 70% of its standard seats are active, so there is no sign it is surplus"
+T17,not_recommended,"CRM carries 0.53 of its use, but at 4,800 a year a replacement project does not pay"
+T19,not_recommended,"Sales engagement A carries 0.60 of its use, but at 3,600 a year a replacement project does not pay"
+T21,not_recommended,"CRM carries 0.55 of its use, but at 8,400 a year a replacement project does not pay"
+T22,not_recommended,"Data enrichment A carries 0.55 of its use, but at 1,800 a year a replacement project does not pay"

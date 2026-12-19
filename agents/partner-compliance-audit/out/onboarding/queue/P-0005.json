@@ -1,0 +1,29 @@
+{
+  "action": "send_onboarding_result",
+  "approved_fingerprint": "1511f4a8c76e0c048d8831d160cd29ede5b834dea74eeb0c9f1a8e45ff9d91b2",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Date of issue: 2026-03-02",
+    "code of conduct: Applicant 05 Payroll Services S.r.l.; registration: Applicant 05 Payroll Services S.r.l.",
+    "Name: Rosa J."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "1511f4a8c76e0c048d8831d160cd29ede5b834dea74eeb0c9f1a8e45ff9d91b2",
+  "id": "P-0005",
+  "note": "text read",
+  "payload": {
+    "applicant": "A-05",
+    "result": "not_ready",
+    "text": "# Partner application A-05: result\n\nReview date: 2026-11-30\nResult: not ready\n\nNethbrook has reviewed the documents received for application A-05. 1 item needs attention before the application can go to Legal.\n\n## Items to fix\n\n### 1. Liability insurance (requirement O3)\n\nRequirement: \"A liability insurance certificate is present, in date on the review date, and covers at least EUR 1,000,000 per claim.\"\n\nProblem: The liability insurance certificate was not received.\n\nWhat to send: Send the liability insurance certificate.\n\n## Checked and fine\n\n- Company registration document (requirement O1): \"Date of issue: 2026-03-02\"\n- Legal entity name (requirement O2): \"code of conduct: Applicant 05 Payroll Services S.r.l.; registration: Applicant 05 Payroll Services S.r.l.\"\n- Data protection contact (requirement O4): \"Name: Rosa J.\"\n- Code of conduct (requirement O5): \"Status: signed\"\n- Certified consultant (requirement O6): \"1. Hanna P., certificate NC-1005, valid until 2027-02-28\"\n- References (requirement O7): \"1. Customer R-05a, role: Head of Operations, project year: 2025\"\n\nA line added to the file after approval.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "result for A-05: not_ready",
+  "result": null,
+  "risk": "high",
+  "status": "approved",
+  "target": "applicant:A-05"
+}

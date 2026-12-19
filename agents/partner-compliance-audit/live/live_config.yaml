@@ -1,0 +1,8 @@
+# Settings for one live run of the judge_passage eval set. The run is off until run_request.yaml says run: true.
+model: claude-sonnet-5-5
+max_calls: 150
+max_output_tokens_per_run: 30000
+timeout_seconds: 60
+transient_retries: 1
+entry_module: partneraudit.liverun
+entry_function: live_entry

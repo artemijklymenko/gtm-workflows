@@ -1,0 +1,276 @@
+# Rule catalogue. One entry per rule. Adopt it as a starting point and change the severities to match your own reports.
+# breaks: the builds in this repo whose output is wrong or stops when the rule is violated.
+# owner_role: AE (record owner), Sales Manager (manager of the record owner), SDR (sequence owner), RevOps (RevOps Lead).
+# auto_fix: true only for fixes that cannot change a name, an amount, an owner or a date.
+# counts_in_score: false for questions (possible duplicates) that are not defects yet.
+rules:
+- id: ACC-COUNTRY-VARIANT
+  object: account
+  description: Country is spelled differently from the standard list (case, local name, code, stray spaces).
+  severity: low
+  owner_role: RevOps
+  breaks: [{build: segment-coverage, effect: "territory and segment counts split one country into several"}]
+  auto_fix: true
+  fix: "Replace with the standard spelling from the country map. A value not in the map stays and goes to the owner."
+  prevention: "Make country a pick list, not free text."
+  counts_in_score: true
+- id: ACC-INDUSTRY-VARIANT
+  object: account
+  description: Industry is spelled differently from the standard list.
+  severity: low
+  owner_role: RevOps
+  breaks: [{build: ai-account-scoring, effect: "industry is a scoring input, so variants score as unknown"}, {build: segment-coverage, effect: "accounts drop out of vertical counts"}]
+  auto_fix: true
+  fix: "Replace with the standard spelling from the industry map. A value not in the map stays and goes to the owner."
+  prevention: "Make industry a pick list, not free text."
+  counts_in_score: true
+- id: ACC-CITY-FORMAT
+  object: account
+  description: City has stray spaces or the wrong letter case.
+  severity: low
+  owner_role: RevOps
+  breaks: [{build: this build, effect: "city is a duplicate-matching signal, so a stray space hides a duplicate"}]
+  auto_fix: true
+  fix: "Trim, collapse spaces and use title case."
+  prevention: "Trim leading and trailing spaces on every text field at save."
+  counts_in_score: true
+- id: ACC-NAME-FORMAT
+  object: account
+  description: Account name has stray or double spaces, or is all upper or all lower case.
+  severity: low
+  owner_role: RevOps
+  breaks: [{build: quote-approval-routing, effect: "quotes and order forms carry the name as typed"}]
+  auto_fix: false
+  fix: "A person corrects the name. Names are never changed automatically because they appear on contracts."
+  prevention: "Trim spaces at save and warn on all-capital names."
+  counts_in_score: true
+- id: ACC-PHONE-FORMAT
+  object: account
+  description: Phone number is not a phone number (letters, too few or too many digits).
+  severity: low
+  owner_role: AE
+  breaks: [{build: buying-signal-routing, effect: "phone is a contact route for hot-signal follow-up"}]
+  auto_fix: false
+  fix: "Owner enters the correct number."
+  prevention: "Validate phone as 8 to 15 digits with an optional plus sign."
+  counts_in_score: true
+- id: ACC-OWNER-INACTIVE
+  object: account
+  description: Account owner is deactivated or not a known user.
+  severity: high
+  owner_role: Sales Manager
+  breaks: [{build: buying-signal-routing, effect: "signals route to a person who no longer reads them"}, {build: segment-coverage, effect: "coverage counts an owner who is gone"}]
+  auto_fix: false
+  fix: "Manager reassigns the account to an active owner who covers the segment."
+  prevention: "On deactivating a user, force a reassignment of owned accounts and deals before the deactivation saves."
+  counts_in_score: true
+- id: ACC-CUSTOMER-NO-WON
+  object: account
+  description: Account is marked customer but has no closed-won deal.
+  severity: medium
+  owner_role: AE
+  breaks: [{build: customer-health-and-solution-priority, effect: "a customer with no contract is scored for health"}, {build: forecast-and-pipeline, effect: "expansion and new-business splits are wrong"}]
+  auto_fix: false
+  fix: "Owner finds the missing won deal or resets the lifecycle stage."
+  prevention: "Set lifecycle stage from the deal outcome, not by hand."
+  counts_in_score: true
+- id: ACC-WON-NOT-CUSTOMER
+  object: account
+  description: Account has a closed-won deal but is not marked customer.
+  severity: medium
+  owner_role: AE
+  breaks: [{build: deal-to-invoice, effect: "billing set-up looks at the customer flag"}, {build: customer-health-and-solution-priority, effect: "a paying customer is left out of health scoring"}]
+  auto_fix: false
+  fix: "Owner sets the lifecycle stage to customer after checking the deal."
+  prevention: "Set lifecycle stage from the deal outcome, not by hand."
+  counts_in_score: true
+- id: ACC-DUP-LIKELY
+  object: account
+  description: Two accounts score at or above the likely threshold on name, domain, city, country and phone.
+  severity: high
+  owner_role: RevOps
+  breaks: [{build: forecast-and-pipeline, effect: "one customer is counted as two in pipeline coverage"}, {build: ai-account-scoring, effect: "history is split, so both scores are weak"}, {build: buying-signal-routing, effect: "two owners chase one buyer"}]
+  auto_fix: false
+  fix: "A merge plan is written. An admin approves it. Nothing merges without approval."
+  prevention: "Check name and domain for a match before an account is created, and make domain required."
+  counts_in_score: true
+- id: ACC-DUP-POSSIBLE
+  object: account
+  description: Two accounts score between the possible and likely thresholds.
+  severity: low
+  owner_role: RevOps
+  breaks: [{build: forecast-and-pipeline, effect: "a possible split of one customer"}]
+  auto_fix: false
+  fix: "Listed for a person to look at. No plan is written."
+  prevention: "Same as likely duplicates."
+  counts_in_score: false
+- id: CON-NO-ACCOUNT
+  object: contact
+  description: Contact is not linked to an account.
+  severity: medium
+  owner_role: AE
+  breaks: [{build: buying-signal-routing, effect: "a signal on this person cannot be tied to an account"}, {build: ai-account-scoring, effect: "engagement is missing from the account"}]
+  auto_fix: false
+  fix: "Owner links the contact to the account, or deletes the contact."
+  prevention: "Make account required on contact creation."
+  counts_in_score: true
+- id: CON-EMAIL-MALFORMED
+  object: contact
+  description: Email is not a valid address.
+  severity: medium
+  owner_role: AE
+  breaks: [{build: buying-signal-routing, effect: "outreach bounces"}, {build: deal-to-invoice, effect: "an invoice contact with no deliverable address"}]
+  auto_fix: false
+  fix: "Owner corrects the address."
+  prevention: "Validate email format at save."
+  counts_in_score: true
+- id: CON-EMAIL-FORMAT
+  object: contact
+  description: Email has capital letters or stray spaces.
+  severity: low
+  owner_role: RevOps
+  breaks: [{build: this build, effect: "the same person appears twice when emails differ only by case"}]
+  auto_fix: true
+  fix: "Trim and lower-case the email."
+  prevention: "Lower-case and trim email at save."
+  counts_in_score: true
+- id: CON-PHONE-FORMAT
+  object: contact
+  description: Phone number is not a phone number.
+  severity: low
+  owner_role: AE
+  breaks: [{build: buying-signal-routing, effect: "phone follow-up fails"}]
+  auto_fix: false
+  fix: "Owner enters the correct number."
+  prevention: "Validate phone as 8 to 15 digits with an optional plus sign."
+  counts_in_score: true
+- id: CON-COUNTRY-VARIANT
+  object: contact
+  description: Country is spelled differently from the standard list.
+  severity: low
+  owner_role: RevOps
+  breaks: [{build: segment-coverage, effect: "regional counts split"}]
+  auto_fix: true
+  fix: "Replace with the standard spelling from the country map."
+  prevention: "Make country a pick list, not free text."
+  counts_in_score: true
+- id: CON-DNC-IN-SEQUENCE
+  object: enrolment
+  description: A contact marked do-not-contact, or whose account is, is in an active outreach sequence.
+  severity: critical
+  owner_role: SDR
+  breaks: [{build: buying-signal-routing, effect: "outreach goes to someone who opted out, a legal exposure"}]
+  auto_fix: false
+  fix: "Sequence owner removes the contact from the sequence today."
+  prevention: "Block enrolment of a do-not-contact record, and stop active enrolments when the flag is set."
+  counts_in_score: true
+- id: CON-DUP-LIKELY
+  object: contact
+  description: Two contacts score at or above the likely threshold (same email in a different case, or the same person with a matching address).
+  severity: medium
+  owner_role: RevOps
+  breaks: [{build: buying-signal-routing, effect: "one person is contacted twice"}]
+  auto_fix: false
+  fix: "A merge plan is written. An admin approves it."
+  prevention: "Match on lower-cased email before a contact is created."
+  counts_in_score: true
+- id: CON-DUP-POSSIBLE
+  object: contact
+  description: Two contacts in one account have the same name and a similar email.
+  severity: low
+  owner_role: RevOps
+  breaks: [{build: buying-signal-routing, effect: "one person may be contacted twice"}]
+  auto_fix: false
+  fix: "Listed for a person to look at."
+  prevention: "Same as likely duplicates."
+  counts_in_score: false
+- id: DEAL-NO-AMOUNT
+  object: deal
+  description: Open deal at Proposal or later has no amount.
+  severity: high
+  owner_role: AE
+  breaks: [{build: forecast-and-pipeline, effect: "the deal counts as zero in weighted pipeline"}, {build: quote-approval-routing, effect: "approval tier cannot be chosen"}]
+  auto_fix: false
+  fix: "Owner enters the amount from the quote."
+  prevention: "Make amount required to move a deal to Proposal."
+  counts_in_score: true
+- id: DEAL-AMOUNT-ZERO
+  object: deal
+  description: Open deal has an amount of zero or below.
+  severity: high
+  owner_role: AE
+  breaks: [{build: forecast-and-pipeline, effect: "pipeline is understated"}]
+  auto_fix: false
+  fix: "Owner enters the real amount."
+  prevention: "Reject zero and negative amounts on open deals."
+  counts_in_score: true
+- id: DEAL-AMOUNT-ABSURD
+  object: deal
+  description: Open deal amount is below the minimum or above the maximum set in config.
+  severity: high
+  owner_role: AE
+  breaks: [{build: forecast-and-pipeline, effect: "one typing error swings the quarter"}, {build: quote-approval-routing, effect: "wrong approval tier"}]
+  auto_fix: false
+  fix: "Owner corrects the amount."
+  prevention: "Warn above a ceiling and below a floor, with a confirm step."
+  counts_in_score: true
+- id: DEAL-NO-CLOSE-DATE
+  object: deal
+  description: Open deal has no close date.
+  severity: high
+  owner_role: AE
+  breaks: [{build: forecast-and-pipeline, effect: "the deal is left out of every period"}]
+  auto_fix: false
+  fix: "Owner enters an expected close date."
+  prevention: "Make close date required on every open deal."
+  counts_in_score: true
+- id: DEAL-CLOSE-DATE-PAST
+  object: deal
+  description: Open deal has a close date before today.
+  severity: high
+  owner_role: AE
+  breaks: [{build: forecast-and-pipeline, effect: "past close dates inflate this quarter"}]
+  auto_fix: false
+  fix: "Owner moves the date to a real expected date, or closes the deal as lost."
+  prevention: "Block saving a past close date on an open deal, and nag when a date passes."
+  counts_in_score: true
+- id: DEAL-NO-NEXT-STEP
+  object: deal
+  description: Open deal at Solution Fit or later has no next step.
+  severity: medium
+  owner_role: AE
+  breaks: [{build: forecast-and-pipeline, effect: "no basis for slippage review"}]
+  auto_fix: false
+  fix: "Owner writes the next step and its date."
+  prevention: "Make next step required from Solution Fit."
+  counts_in_score: true
+- id: DEAL-NO-DECISION-MAKER
+  object: deal
+  description: Deal at Negotiation, and no contact on the account is marked decision maker.
+  severity: high
+  owner_role: AE
+  breaks: [{build: quote-approval-routing, effect: "no named approver on the buyer side"}, {build: forecast-and-pipeline, effect: "Commit calls rest on an unnamed buyer"}]
+  auto_fix: false
+  fix: "Owner marks the decision maker or adds the contact."
+  prevention: "Require a decision-maker contact role to enter Negotiation."
+  counts_in_score: true
+- id: DEAL-OWNER-INACTIVE
+  object: deal
+  description: Open deal owner is deactivated or not a known user.
+  severity: critical
+  owner_role: Sales Manager
+  breaks: [{build: forecast-and-pipeline, effect: "nobody updates the deal, and quota attribution is wrong"}, {build: buying-signal-routing, effect: "signals reach a person who is gone"}]
+  auto_fix: false
+  fix: "Manager reassigns the deal today."
+  prevention: "On deactivating a user, force a reassignment of owned accounts and deals before the deactivation saves."
+  counts_in_score: true
+- id: DEAL-STALE
+  object: deal
+  description: Open deal has had no activity for longer than the stale limit in config.
+  severity: medium
+  owner_role: AE
+  breaks: [{build: forecast-and-pipeline, effect: "stale deals sit in Commit and Best Case"}]
+  auto_fix: false
+  fix: "Owner logs the real status, moves the date, or closes the deal as lost."
+  prevention: "Flag the deal to its owner after the stale limit, from the activity timeline."
+  counts_in_score: true

@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "86467df082cd510a82ff56c1254eccfd0fa9a4947f762739af98c993347ca6e9",
+  "created_at": "2026-08-31T09:00:00",
+  "decided_at": "2026-08-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Captura del tablero de planificaci\u00f3n, versi\u00f3n 3.2."
+  ],
+  "executed_at": "2026-08-31T09:00:00",
+  "expires_at": "2026-09-30T09:00:00",
+  "fingerprint": "86467df082cd510a82ff56c1254eccfd0fa9a4947f762739af98c993347ca6e9",
+  "id": "P-0007",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-d5352514a9",
+    "page": "news",
+    "partner": "P-038",
+    "rule": "C08",
+    "severity": "low"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C08 found on P-038 news",
+  "result": {
+    "finding": "F-d5352514a9",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-d5352514a9"
+}

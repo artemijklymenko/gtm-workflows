@@ -1,0 +1,15 @@
+applicant,entity,result,issue_requirements,issue_kinds,proposal_id,decision,sent,note
+A-01,Applicant 01 Field Services Integration GmbH,ready,,,P-0001,approved,yes,
+A-02,Applicant 02 Retail Systems S.L.,ready,,,P-0002,approved,yes,
+A-03,Applicant 03 Care Technology Advisory B.V.,not_ready,O3,expired,P-0003,approved,yes,
+A-04,Applicant 04 Workforce Analytics Ltd,not_ready,O2,name_mismatch,P-0004,approved,yes,
+A-05,Applicant 05 Payroll Services S.r.l.,not_ready,O3,missing,P-0005,"approved, then refused",no,"file changed after approval, not sent"
+A-06,Applicant 06 Logistics Consulting GmbH,not_ready,O3,cover_below_minimum,P-0006,approved,yes,
+A-07,Applicant 07 Field Services Integration S.L.,not_ready,O1,too_old,P-0007,approved,yes,
+A-08,Applicant 08 Retail Systems B.V.,not_ready,O6,no_valid_consultant,P-0008,approved,yes,
+A-09,Applicant 09 Care Technology Advisory Ltd,not_ready,O5,not_signed,P-0009,approved,yes,
+A-10,Applicant 10 Workforce Analytics S.r.l.,not_ready,O4,not_named,P-0010,approved,yes,
+A-11,Applicant 11 Payroll Services GmbH,not_ready,O7,too_few,P-0011,edited and approved,yes,line added by the partner manager
+A-12,Applicant 12 Field Services Integration GmbH,ready,,,P-0012,approved,yes,
+A-13,Applicant 13 Field Services Integration B.V.,not_ready,O3;O6,cover_below_minimum;no_valid_consultant,P-0013,rejected,no,held for a call
+A-14,Applicant 14 Retail Systems Ltd,ready,,,P-0014,approved,yes,

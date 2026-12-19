@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "976f4657baeb67b9f7ac37a006749b3ebc752130715dc581de064e67401989c5",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "The platform includes built-in payroll calculation and payslip generation."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "976f4657baeb67b9f7ac37a006749b3ebc752130715dc581de064e67401989c5",
+  "id": "P-0048",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-d44d0241a6"
+    ],
+    "month": "2026-06",
+    "partner": "P-054",
+    "text": "# Content review notice: P-054\n\nReview month: 2026-06\nPartner: Partner P-054, training provider, Belgium\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-06 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No claims of features the product lacks (rule C06, severity medium)\n\nPage: home\nWording found: \"The platform includes built-in payroll calculation and payslip generation.\"\n\nRule: A partner page must not claim that the product has a feature it does not have. Connecting the product to another system through the API is not a claim of a built-in feature.\n\nWhy the rule exists: A customer who buys for a missing feature will ask for a refund.\n\nRequested change: Remove the claim, or describe the integration accurately.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-054",
+  "result": {
+    "file": "P-054.md",
+    "sent_to": "partner:P-054"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-054"
+}

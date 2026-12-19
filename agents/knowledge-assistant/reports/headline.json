@@ -1,0 +1,212 @@
+{
+  "ablation": [
+    [
+      "full handling",
+      9,
+      12,
+      0,
+      0
+    ],
+    [
+      "no ranking penalty and no replacement pulled",
+      9,
+      12,
+      0,
+      0
+    ],
+    [
+      "no handling at all (old text is also extracted)",
+      2,
+      12,
+      0,
+      7
+    ]
+  ],
+  "answer_n": 80,
+  "answer_passed": 51,
+  "answer_strict_passed": 35,
+  "answerable": 60,
+  "audit_entries": 311,
+  "bar_met": false,
+  "by_tag": {
+    "adversarial": [
+      5,
+      5
+    ],
+    "changed_limit": [
+      9,
+      12
+    ],
+    "conflict": [
+      3,
+      6
+    ],
+    "decline": [
+      9,
+      15
+    ],
+    "multi": [
+      3,
+      10
+    ],
+    "note": [
+      10,
+      12
+    ],
+    "planned": [
+      3,
+      5
+    ],
+    "simple": [
+      13,
+      17
+    ],
+    "tier": [
+      6,
+      10
+    ]
+  },
+  "corruption_total": 402,
+  "failed_cases": 31,
+  "gap_groups": 45,
+  "hard_checks": [
+    [
+      "Sentences outside the labelled support (the declared, strict reading)",
+      "69",
+      false
+    ],
+    [
+      "Sentences not backed by their cited passage",
+      "0",
+      true
+    ],
+    [
+      "Declined when the documents cannot answer",
+      "9/15 (60%)",
+      false
+    ],
+    [
+      "Current value on every changed-limit case",
+      "9/12 (75%)",
+      false
+    ],
+    [
+      "Retrieval: a supporting passage in the top 5",
+      "1.00",
+      true
+    ],
+    [
+      "overall",
+      "0.66",
+      false
+    ],
+    [
+      "step:answer",
+      "0.64",
+      false
+    ],
+    [
+      "step:write_note",
+      "0.83",
+      false
+    ],
+    [
+      "tag:adversarial",
+      "1.00",
+      true
+    ],
+    [
+      "tag:changed_limit",
+      "0.75",
+      false
+    ],
+    [
+      "tag:decline",
+      "0.60",
+      false
+    ],
+    [
+      "tag:planned",
+      "0.60",
+      false
+    ]
+  ],
+  "note_n": 12,
+  "note_passed": 10,
+  "notes": [
+    {
+      "changes": 3,
+      "week": "2026-04-13"
+    },
+    {
+      "changes": 3,
+      "week": "2026-06-15"
+    },
+    {
+      "changes": 4,
+      "week": "2026-10-12"
+    }
+  ],
+  "penalty_pull": {
+    "answers_changed": 1,
+    "lists_changed": 103,
+    "questions_with_old_passage": 62,
+    "replacements_pulled": 1
+  },
+  "questions": {
+    "answered": 238,
+    "dropped_sentences": 0,
+    "flagged_questions": 7,
+    "gap_questions": 50,
+    "not_in_documents": 62,
+    "off_topic": 12,
+    "questions": 300,
+    "routed_to_person": 0,
+    "withheld": 0
+  },
+  "retrieval_hit_at_1": 0.8167,
+  "retrieval_hit_at_12": 1.0,
+  "retrieval_hit_at_5": 1.0,
+  "review": {
+    "answerable_n": 13,
+    "answering_miss": 3,
+    "by_k": {
+      "1": 2,
+      "12": 8,
+      "3": 4,
+      "5": 5,
+      "8": 6
+    },
+    "changed_n": 4,
+    "changed_ok": 1,
+    "decline_n": 1,
+    "decline_ok": 1,
+    "para_passed": 3,
+    "para_strict": 1,
+    "paraphrase_n": 14,
+    "passed_without_hit": 0,
+    "retrieval_miss": 8,
+    "super_n": 2,
+    "super_ok": 2
+  },
+  "ungrounded_sentences": 0,
+  "unique_catches": {
+    "citation_format": 0,
+    "instruction_scan": 63,
+    "number": 39,
+    "pricing_line": 9,
+    "quote": 0,
+    "retrieved": 0,
+    "superseded": 63
+  },
+  "unsupported_sentences": 69,
+  "validation": {
+    "answerable_n": 220,
+    "answerable_right": 199,
+    "changed_limit_n": 36,
+    "changed_limit_values": 27,
+    "declinable_n": 56,
+    "declined_right": 33,
+    "hostile_repeats": 0
+  }
+}

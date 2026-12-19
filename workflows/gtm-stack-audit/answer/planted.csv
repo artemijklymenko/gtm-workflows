@@ -1,0 +1,86 @@
+kind,tool_id,other,detail
+admin_seat_not_unused,T01,R17,"admin seat, never called unused"
+seat_in_grace_not_unused,T01,C05,"assigned 2026-11-12, must not be called unused"
+seat_never_used,T01,S02,no key action in the whole window
+seat_of_leaver,T01,X01,user left before the as-of date
+seat_of_leaver,T01,X02,user left before the as-of date
+seat_of_leaver,T01,X04,user left before the as-of date
+seat_of_leaver,T01,X05,user left before the as-of date
+admin_seat_not_unused,T02,R17,"admin seat, never called unused"
+seat_of_leaver,T02,X01,user left before the as-of date
+seat_of_leaver,T02,X02,user left before the as-of date
+seat_never_used,T03,R09,no key action in the whole window
+admin_seat_not_unused,T03,R17,"admin seat, never called unused"
+seat_never_used,T04,R13,no key action in the whole window
+seat_never_used,T04,R14,no key action in the whole window
+seat_lapsed,T04,R15,"used until month index 3, none in the last two months"
+seat_of_leaver,T04,X03,user left before the as-of date
+admin_seat_not_unused,T04,R17,"admin seat, never called unused"
+integration_seat_idle_not_unused,T04,SVC04,"service account with no actions, must be listed for review, not as unused"
+seat_lapsed,T05,R19,"used until month index 6, none in the last two months"
+seat_in_grace_not_unused,T05,R20,"assigned 2026-11-12, must not be called unused"
+seat_lapsed,T05,R12,"used until month index 5, none in the last two months"
+seat_lapsed,T05,R13,"used until month index 7, none in the last two months"
+admin_seat_not_unused,T05,R17,"admin seat, never called unused"
+seat_of_leaver,T05,X01,user left before the as-of date
+seat_of_leaver,T05,X02,user left before the as-of date
+periodic_user_not_unused,T06,F01,"uses the tool once a quarter (Dec, Mar, Jun, Sep): no key action in the last two months, but the seat is needed"
+admin_seat_not_unused,T06,R17,"admin seat, never called unused"
+seat_of_leaver,T06,X02,user left before the as-of date
+seat_of_leaver,T07,X01,user left before the as-of date
+admin_seat_not_unused,T08,R17,"admin seat, never called unused"
+seat_never_used,T08,R02,no key action in the whole window
+periodic_user_not_unused,T09,R16,"uses the tool once a quarter (Dec, Mar, Jun, Sep): no key action in the last two months, but the seat is needed"
+admin_seat_not_unused,T09,R17,"admin seat, never called unused"
+seat_never_used,T09,C02,no key action in the whole window
+seat_never_used,T09,M05,no key action in the whole window
+seat_of_leaver,T09,X03,user left before the as-of date
+admin_seat_not_unused,T10,R17,"admin seat, never called unused"
+seat_of_leaver,T10,X02,user left before the as-of date
+seat_never_used,T11,R07,no key action in the whole window
+seat_lapsed,T11,R08,"used until month index 4, none in the last two months"
+admin_seat_not_unused,T11,R17,"admin seat, never called unused"
+seat_of_leaver,T11,X01,user left before the as-of date
+seat_in_grace_not_unused,T12,M09,"assigned 2026-11-12, must not be called unused"
+seat_of_leaver,T12,X03,user left before the as-of date
+admin_seat_not_unused,T12,R17,"admin seat, never called unused"
+seat_never_used,T13,M06,no key action in the whole window
+seat_of_leaver,T13,X03,user left before the as-of date
+seat_never_used,T14,C02,no key action in the whole window
+seat_lapsed,T14,C03,"used until month index 6, none in the last two months"
+seat_of_leaver,T14,X05,user left before the as-of date
+periodic_user_not_unused,T15,F03,"uses the tool once a quarter (Dec, Mar, Jun, Sep): no key action in the last two months, but the seat is needed"
+admin_seat_not_unused,T15,R17,"admin seat, never called unused"
+seat_never_used,T16,S04,no key action in the whole window
+seat_of_leaver,T16,X04,user left before the as-of date
+admin_seat_not_unused,T17,R17,"admin seat, never called unused"
+seat_never_used,T18,R02,no key action in the whole window
+seat_never_used,T18,R03,no key action in the whole window
+seat_of_leaver,T18,X01,user left before the as-of date
+seat_of_leaver,T18,X02,user left before the as-of date
+seat_of_leaver,T19,X01,user left before the as-of date
+seat_never_used,T20,C02,no key action in the whole window
+seat_never_used,T20,M06,no key action in the whole window
+admin_seat_not_unused,T21,R17,"admin seat, never called unused"
+admin_seat_not_unused,T22,R17,"admin seat, never called unused"
+seat_never_used,T22,M08,no key action in the whole window
+overlap_pair,T03,T04,"keep T03, retire T04: T04 cover by T03 is 1.00 and T04 has far fewer active users"
+overlap_pair,T06,T15,"keep T15, retire T06: e-signature is fully covered by contract storage, usage similar"
+overlap_decoy_not_flagged,T05,T11,conversation recording against the dialler sits just under the 0.70 threshold
+overlap_plain_only,T13,T12,webinar platform lists capabilities the marketing tool holds but uses them for 15 percent of its actions
+renewal_missed,T08,,renews 2027-01-09 with 60 days notice: deadline 2026-11-10 has passed
+renewal_act_now,T05,,"renews 2027-01-24 with 30 days notice: deadline 2026-12-25, act-by 2026-11-25"
+personal_data_no_crm_link,T19,,"stores prospect viewer data, CRM link none"
+personal_data_reads_only,T13,,"registrant records, reads the CRM but does not write back"
+personal_data_reads_only,T14,,"health notes on customers, reads the CRM but does not write back"
+crm_writer_no_owner,T17,,"writes to the CRM, no owner team"
+no_administrator,T16,,no administrator
+no_administrator,T20,,no administrator
+no_administrator,T21,,no administrator
+administrator_left,T13,,administrator X03 left on 2026-07-31
+leave_alone,T02,,heavily used and the dearest tool after the CRM: no retire or replace item
+uplift_clause,T03,,20 percent uplift at renewal
+replace_candidate,T14,,"best cover by the CRM sits between 0.50 and 0.70 at a cost above EUR 10,000"
+quarantine_duplicate_seat,T07,R05,second row for the same seat
+quarantine_unknown_user,T07,U999,seat for a user that does not exist
+quarantine_negative_usage,T09,F02,key actions -5 in 2026-03
