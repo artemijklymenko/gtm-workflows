@@ -132,4 +132,4 @@ python workflows/customer-health-and-solution-priority/run.py
 python -m pytest workflows/customer-health-and-solution-priority -q
 ```
 
-Every weight, threshold and hurdle is in `config.yaml`. Files: `health_priority/` (loader, health, backtest, atrisk, priority, charts, reports, validation, pipeline), `DESIGN.md` with its decisions for the owner, `notes/CHANGELOG.md`, `notes/VALIDATION.md`, `reports/`.
+Every weight, threshold and hurdle is in `config.yaml`. Files: `health_priority/` (loader, health, backtest, atrisk, priority, charts, reports, validation, pipeline), `DESIGN.md` with its open decisions, `notes/CHANGELOG.md`, `notes/VALIDATION.md`, `reports/`.
