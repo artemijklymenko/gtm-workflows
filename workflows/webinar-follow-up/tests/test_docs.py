@@ -3,7 +3,10 @@ import re
 import yaml
 from webinarflow.common import BUILD_DIR, read_csv
 
-README = (BUILD_DIR / "README.md").read_text(encoding="utf-8")
+PAGE = (BUILD_DIR / "README.md").read_text(encoding="utf-8")
+DETAIL = (BUILD_DIR / "notes" / "DETAIL.md").read_text(encoding="utf-8")
+README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 NUM = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?%?")
 
 
@@ -28,11 +31,19 @@ def test_readme_follows_the_pattern_in_order():
     heads = re.findall(r"^## (.+)$", README, flags=re.M)
     assert heads == ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it", "When it stops working",
                      "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
-    assert README.startswith("# ")
-    assert 120 <= len(README.rstrip("\n").split("\n")) <= 160
+    assert PAGE.startswith("# ")
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
     broke = section(README, "What broke while building it")
     assert "Filled in after" not in broke
     assert 3 <= len([l for l in broke.split("\n") if l.startswith("- ")]) <= 6
+
+
+def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
+    assert re.findall(r"^#{1,2} .+$", PAGE, flags=re.M)[1:] == ["## " + h for h in PAGE_HEADS]
+    assert len(PAGE.split()) <= 900
+    assert re.findall(r"```mermaid\n.*?```", PAGE, flags=re.S) == re.findall(r"```mermaid\n.*?```", DETAIL, flags=re.S)
+    short = section(PAGE, "In short")
+    assert re.findall(r"^- ([A-Za-z ]+):", short, flags=re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
 
 
 def test_opening_paragraph_is_short_and_names_no_tool():
@@ -54,7 +65,7 @@ def test_results_section_shape_and_charts():
     bullets = [l for l in res.split("\n") if l.startswith("- ")]
     assert 4 <= len(bullets) <= 7
     assert "synthetic" in res.lower()
-    imgs = re.findall(r"!\[[^\]]+\]\((reports/charts/[^)]+)\)", res)
+    imgs = re.findall(r"!\[[^\]]+\]\(\.\./(reports/charts/[^)]+)\)", res)
     assert imgs and all((BUILD_DIR / i).exists() for i in imgs)
 
 
@@ -108,7 +119,7 @@ def test_build_yaml_matches_the_schema():
 
 
 def test_no_first_person_and_no_dashes_in_the_pages_and_generated_text():
-    pages = [BUILD_DIR / n for n in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "config.yaml", "generator_config.yaml", "build.yaml")] + sorted((BUILD_DIR / "reports").glob("*.md"))
+    pages = [BUILD_DIR / n for n in ("README.md", "notes/DETAIL.md", "DESIGN.md", "notes/CHANGELOG.md", "config.yaml", "generator_config.yaml", "build.yaml")] + sorted((BUILD_DIR / "reports").glob("*.md"))
     for p in pages:
         low = re.sub(r'"[^"\n]*"', "", p.read_text(encoding="utf-8"))
         assert not re.search(r"\b(I(?!\.)|we|our|us|my|me)\b", low), p.name
