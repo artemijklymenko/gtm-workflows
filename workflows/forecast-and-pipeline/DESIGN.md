@@ -78,7 +78,7 @@ The manager works through the flagged deals in the weekly pipeline review. Each 
 - Reports it becomes: forecast by category with past errors at the same horizon, pushed deals this quarter, stalled deals by owner, coverage by rep and by week, Commit accuracy by rep.
 - The review pack becomes a weekly dashboard plus a short list view of flagged deals for the manager meeting.
 
-## 8. Open decisions (owner to confirm)
+## 8. Open decisions
 
 | Choice | Current value |
 |---|---|
