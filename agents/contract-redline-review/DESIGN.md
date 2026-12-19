@@ -58,7 +58,7 @@ Outputs: `out/reviews/<deal_id>.md`, `out/escalations.csv`, `out/changes.csv` (e
 | Alignment score | 0.6 heading similarity plus 0.4 content similarity, one to one, minimum 0.45 | A renumbered or moved clause must still align. Number alone is not trusted. |
 | Cosmetic edit | Equal after whitespace, case, punctuation and quote normalisation. A defined-term rename counts only when at least 3 sentences support it, and the contract's term is then mapped back to the template's term before the diff. A spelling variant counts only from a short list. A one-word typo fix counts only when the two words look alike and neither is a number or a risk word | Cosmetic edits must not alarm Legal. A rule this narrow errs towards escalation. |
 | Numbers | Digits and words ("ninety", "forty-five", "one hundred and twenty", "twice") read from changed text only. Months become days at 30. | Numbers are the cheapest thing to check exactly. |
-| Numeric result | A floor. The model can make it stricter and never looser. | The brief says a numeric rule is never overridden. |
+| Numeric result | A floor. The model can make it stricter and never looser. | A numeric rule is never overridden. |
 | Combine | Severity order: standard, fallback, cannot tell and needs approval, never accepted. The stricter wins. A tie goes to the rules. | Asymmetric on purpose. |
 | Cannot tell, deleted clause, new clause, ungrounded quote, failed model step | Legal, with the reason shown | Nothing is dropped and nothing is guessed. |
 | Conditional fallback | Applies only when the deal meets the condition (deal size, customer country). Otherwise the position needs the approver the playbook names. | "Acceptable only with the deal size" is a playbook fact, so it is in the playbook file. |
