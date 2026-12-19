@@ -1,7 +1,6 @@
 """The README keeps the shared page pattern and the main limits stay near the top."""
-from pathlib import Path
-
 import re
+from pathlib import Path
 
 BUILD = Path(__file__).resolve().parent.parent
 PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
