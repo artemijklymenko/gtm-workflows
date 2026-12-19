@@ -1,6 +1,6 @@
 # Current quarter call: Q4 2026, as of 2026-11-30 (5 weeks to quarter end)
 
-**Quota is already met.** EUR 1,209,205 is closed won, 110% of the EUR 1,100,000 quarterly quota. The open part is EUR 573,348 of the call (32%) and EUR 239,016 of the challenge figure (17%), so the forecast has little left to say. This pack is a short call, not a showcase: see `REVIEW_PACK.md` for a worked example with an open quarter.
+**Quota is already met.** EUR 1,209,205 is closed won, 110% of the EUR 1,100,000 quarterly quota. The open part is EUR 573,348 of the call (32%) and EUR 239,016 of the challenge figure (17%), so the forecast has little left to say. This pack is a short call. See `REVIEW_PACK.md` for a worked example with an open quarter.
 
 State is `deals.csv` at the end of 2026-11-30; the last weekly snapshot is 2026-11-23. The quarter ends 2026-12-31.
 

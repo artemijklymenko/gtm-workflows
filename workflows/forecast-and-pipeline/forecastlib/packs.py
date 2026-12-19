@@ -264,7 +264,7 @@ def current_call(R, rv):
     L = [f"# Current quarter call: {_qlabel(rv['quarter'])}, as of {rv['as_of']} ({rv['weeks']} weeks to quarter end)", "",
          f"**Quota is already met.** {eur(raw['won_to_date'])} is closed won, {p0(raw['won_to_date'] / quota)} of the {eur(quota)} quarterly quota. "
          f"The open part is {eur(raw['open_weighted'])} of the call ({p0(rv['open_share'])}) and {eur(chal['open_weighted'])} of the challenge figure ({p0(chal['open_weighted'] / chal['expected'])}), so the forecast has little left to say. "
-         "This pack is a short call, not a showcase: see `REVIEW_PACK.md` for a worked example with an open quarter.", "",
+         "This pack is a short call. See `REVIEW_PACK.md` for a worked example with an open quarter.", "",
          f"State is `deals.csv` at the end of {rv['as_of']}; the last weekly snapshot is {rv['prev_date']}. The quarter ends {rv['q_end']}.", ""]
     L += _first_screen(R, rv, warning_sentence(R))
     L += ["Full appendix (reps, stalled deals, what changed, definitions):", ""]
