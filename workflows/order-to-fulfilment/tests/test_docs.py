@@ -7,9 +7,12 @@ import yaml
 from conftest import GENERATED
 
 BUILD = Path(__file__).resolve().parent.parent
-README = (BUILD / "README.md").read_text(encoding="utf-8")
+PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
+DETAIL = (BUILD / "notes" / "DETAIL.md").read_text(encoding="utf-8")
+README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 SECTIONS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
-TEXT_FILES = [BUILD / n for n in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "notes/VALIDATION.md", "reports/FLOW.md", "reports/RUNBOOK.md", "config.yaml")]
+TEXT_FILES = [BUILD / n for n in ("README.md", "notes/DETAIL.md", "DESIGN.md", "notes/CHANGELOG.md", "notes/VALIDATION.md", "reports/FLOW.md", "reports/RUNBOOK.md", "config.yaml")]
 BANNED = ["seamless", "robust", "leverage", "comprehensive", "ensures", "ensure "]
 
 
@@ -28,11 +31,16 @@ def prose(text):
 def test_readme_sections_in_order():
     heads = re.findall(r"^## (.+)$", README, flags=re.M)
     assert heads == SECTIONS
-    assert README.startswith("# ") and "SQLite" not in README.split("\n")[0]
+    assert PAGE.startswith("# ") and "SQLite" not in PAGE.split("\n")[0]
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
 
 
-def test_readme_length():
-    assert 120 <= len(README.strip().splitlines()) <= 160
+def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
+    assert re.findall(r"^#{1,2} .+$", PAGE, flags=re.M)[1:] == ["## " + h for h in PAGE_HEADS]
+    assert len(PAGE.split()) <= 900
+    assert re.findall(r"```mermaid\n.*?```", PAGE, flags=re.S) == re.findall(r"```mermaid\n.*?```", DETAIL, flags=re.S)
+    short = PAGE.split("## In short")[1].split("## The workflow")[0]
+    assert re.findall(r"^- ([A-Za-z ]+):", short, flags=re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
 
 
 def test_first_section_is_short():
@@ -50,7 +58,9 @@ def test_results_have_4_to_7_bullets_and_a_chart():
     s = section(SECTIONS[3])
     assert 4 <= len(re.findall(r"^- ", s, flags=re.M)) <= 7
     assert "![" in s and "synthetic" in s
-    for img in re.findall(r"\]\((reports/charts/[^)]+)\)", README):
+    imgs = re.findall(r"\]\(\.\./(reports/charts/[^)]+)\)", README)
+    assert imgs
+    for img in imgs:
         assert (BUILD / img).exists()
 
 
@@ -78,7 +88,7 @@ def test_style_rules_on_every_written_page(built):
             assert not re.search(r"\bI\b", body), p.name
         for w in BANNED:
             assert w not in low, (p.name, w)
-    assert ";" not in prose(README)
+    assert ";" not in prose(PAGE) and ";" not in prose(DETAIL)
 
 
 def test_every_number_in_the_results_section_is_in_a_file_the_run_wrote():
