@@ -56,7 +56,7 @@ Outputs:
 | Step | Kind | Rule and default | Reason |
 | --- | --- | --- | --- |
 | Split into passages | rules | One passage per `##` heading, text before the first heading is `intro`. Passage id is `doc-id#slug`. | A citation has to point at something a person can find in one click. |
-| Index | rules | BM25 written here, k1 1.5, b 0.75, light suffix stemmer, stop words, title and heading counted twice. No library, no embeddings. | Plain, inspectable ranking. The brief rules out embeddings. |
+| Index | rules | BM25 written here, k1 1.5, b 0.75, light suffix stemmer, stop words, title and heading counted twice. No library, no embeddings. | Plain, inspectable ranking. Embeddings are not used. |
 | Superseded documents | rules | Indexed, marked, score multiplied by 0.7. When one ranks in the top 5, its replacement passage (same heading, else best match in the replacement document) is added ahead of it. | The old text stays findable for "what was the limit before", but never wins by default. |
 | Instruction-like lines in documents | rules | Lines that match `agentkit.guard` patterns are flagged at index time, listed in `out/flags.csv` and left out of every passage shown to a model step or extracted. | A document can carry hostile text too. It stays data and never reaches an answer. |
 | Question cleaning | rules | `clean_text`, length cap 400, fenced as `question`, instruction-like text flagged. A flagged question is still answered from the documents, the instruction is not followed. | Staff can paste anything into chat. |
@@ -107,7 +107,7 @@ Budget: `max_model_calls_per_run` 500 and `max_output_tokens_per_run` 120000 in 
 
 ## What is left out, and why
 
-- Embeddings and semantic search. The brief asks for plain keyword ranking. Retrieval misses are reported as they are.
+- Embeddings and semantic search. Plain keyword ranking was chosen on purpose. Retrieval misses are reported as they are.
 - Time travel. The assistant answers from the document set as of 2026-11-30 whatever date the question was asked. A real system would index by effective date.
 - Questions that need an account's own data ("what plan is this customer on"). Those belong to the CRM, not the documents.
 - Sending anything outside the company. The only send is an internal note, through the approval gate.
