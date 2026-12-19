@@ -6,7 +6,10 @@ import yaml
 from cashcast import util
 
 BUILD = util.BUILD
-README = (BUILD / "README.md").read_text()
+PAGE = (BUILD / "README.md").read_text()
+DETAIL = (BUILD / "notes" / "DETAIL.md").read_text()
+README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 THEMES = {"Planning and pay", "Leads and pipeline", "Quote to cash", "Customers and partners", "Systems and governance"}
 HEADINGS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it",
             "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
@@ -41,13 +44,20 @@ def corpus_numbers():
 
 
 def test_readme_length_and_heading_order():
-    lines = README.count("\n") + 1
-    assert 120 <= lines <= 160, lines
     found = re.findall(r"^## (.*)$", README, re.M)
     assert found == HEADINGS
-    assert README.startswith("# ")
+    assert PAGE.startswith("# ")
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
     bullets = [x for x in section("What broke while building it").splitlines() if x.startswith("- ")]
     assert 3 <= len(bullets) <= 6 and "Filled in after" not in README
+
+
+def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
+    assert re.findall(r"^#{1,2} .+$", PAGE, re.M)[1:] == ["## " + h for h in PAGE_HEADS]
+    assert len(PAGE.split()) <= 900
+    assert re.findall(r"```mermaid\n.*?```", PAGE, re.S) == re.findall(r"```mermaid\n.*?```", DETAIL, re.S)
+    short = re.search(r"^## In short\n(.*?)(?=^## )", PAGE, re.S | re.M).group(1)
+    assert re.findall(r"^- ([A-Za-z ]+):", short, re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
 
 
 def test_what_this_does_is_at_most_120_words():
@@ -70,7 +80,7 @@ def test_limits_are_at_most_six_and_say_synthetic():
 def test_results_has_4_to_7_bullets_and_a_chart():
     bullets = [x for x in section("Results on the test data").splitlines() if x.startswith("- ")]
     assert 4 <= len(bullets) <= 7
-    charts = re.findall(r"!\[[^\]]*\]\((reports/charts/[^)]+)\)", README)
+    charts = re.findall(r"!\[[^\]]*\]\(\.\./(reports/charts/[^)]+)\)", README)
     assert charts and all((BUILD / c).exists() for c in charts)
     assert "synthetic" in section("Results on the test data").lower()
 
@@ -152,7 +162,7 @@ def test_changelog_has_dated_lines_and_commit_free_of_tool_mentions():
 
 
 def test_required_files_exist():
-    for f in ("README.md", "DESIGN.md", "notes/CHANGELOG.md", "build.yaml", "config.yaml", "requirements.txt", "run.py", "tests/conftest.py"):
+    for f in ("README.md", "notes/DETAIL.md", "DESIGN.md", "notes/CHANGELOG.md", "build.yaml", "config.yaml", "requirements.txt", "run.py", "tests/conftest.py"):
         assert (BUILD / f).exists(), f
     assert (BUILD / "requirements.txt").read_text().split() == ["pyyaml>=6.0", "pytest>=8.0", "matplotlib>=3.8"]
     for d in ("inputs", "answer", "out", "reports/charts"):
