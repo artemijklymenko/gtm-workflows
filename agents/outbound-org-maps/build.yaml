@@ -2,11 +2,14 @@ name: outbound-org-maps
 title: Outbound org maps
 group: agents
 theme: Leads and pipeline
+featured: 4
 ai_step: true
 question: "Who is on the buying committee at each target account, who is missing, and who should be contacted first?"
-summary: "Maps the buying committee of each target account from a messy contact list, lists the gaps, plans the first three contacts with reasons and drafts openers that wait for approval."
+summary: "Maps the buying committee of each target account, plans the first three contacts and drafts openers that wait for approval. The same play is also built as an n8n workflow."
 headline_result: "Full buying committee found at 15 of 60 target accounts, technical evaluator missing at 27, and the rules baseline reaches 82.2% role accuracy against a bar of 85%."
 teams: [Sales Development, Sales, Revenue Operations]
-systems: [CRM, Contact directory, Signal feed]
+systems: [CRM, Contact directory, Signal feed, Workflow automation tool]
 run: python agents/outbound-org-maps/run.py
 test: python -m pytest agents/outbound-org-maps -q
+ci:
+  extra_steps: ["python agents/outbound-org-maps/n8n/check_export.py"]

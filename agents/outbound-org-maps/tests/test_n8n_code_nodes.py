@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-HERE = Path(__file__).resolve().parent
-WORKFLOW = json.loads((HERE.parent / "workflow.json").read_text(encoding="utf-8"))
+HERE = Path(__file__).resolve().parents[1] / "n8n"
+WORKFLOW = json.loads((HERE / "workflow.json").read_text(encoding="utf-8"))
 NODE = shutil.which("node")
 NOW = "2026-12-16T09:00:00.000Z"
 

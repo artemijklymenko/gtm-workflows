@@ -1,6 +1,6 @@
 """Check the cleaned n8n export: it must import cleanly and carry nothing from the account it came from.
 
-    python workflows/target-account-signal-play/check_export.py
+    python agents/outbound-org-maps/n8n/check_export.py
 
 Prints one line per check and exits with 1 if any fails. It reads workflow.json and writes nothing.
 """

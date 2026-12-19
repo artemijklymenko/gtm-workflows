@@ -1,12 +1,14 @@
-# A buying signal on a target account becomes a researched, approved first touch
+# The same play as an n8n workflow
 
-This build is an n8n workflow, not Python. The export is in [`workflow.json`](workflow.json) and can be imported into any n8n instance.
+A buying signal on a target account becomes a researched, approved first touch. The export is in [`workflow.json`](workflow.json) and can be imported into any n8n instance.
 
 ![The workflow canvas in n8n: five numbered sections from signal to write-back](screenshots/canvas.png)
 
-## What this does for a revenue team
+## How it relates to the build above
 
-Signals about target accounts arrive all day: a new hire, a funding round, a news item. Most should never reach a rep, and the ones that should arrive without context. This workflow takes each signal, drops it when a written rule says a person should not see it, looks up the stakeholders and recent news, drafts an org map and a first message, checks the draft against its own inputs, and asks the account owner to approve it in chat. Only an approved draft is written to the CRM, as account fields a sequence can read and a task for the owner. Every signal ends as one logged row with its outcome.
+[Outbound org maps](../README.md) is the tested version of this play: Python, 60 target accounts, an eval set and numbers. This folder is the same play drawn as it would run day to day in a workflow tool, one signal at a time.
+
+It is not a port of that code. Both suppress before doing any work, build an org map with roles, pick a first contact with a reason, and hold the draft until a person approves. They differ in detail: a signal goes stale after 30 days here and 45 there, this workflow picks one first contact where the build plans three steps, and there is no title classifier or eval set here. Every number on the build's page comes from the Python build, not from this workflow.
 
 ## In short
 
@@ -26,7 +28,7 @@ Signals about target accounts arrive all day: a new hire, a funding round, a new
 | Live calls | None. No credentials are attached to any node, which is what the warning triangles on the canvas mean. The CRM, both data providers, the chat tool and the model have not been called. |
 | Paths never run in n8n | The daily sweep, the suppressed branch and the failed-QA branch. |
 | Published | No. The workflow is inactive. |
-| Tested here | The JavaScript of the three code steps, exactly as exported, runs outside n8n against invented cases in [`tests/test_code_nodes.py`](tests/test_code_nodes.py). |
+| Tested here | The JavaScript of the three code steps, exactly as exported, runs outside n8n against invented cases in [`../tests/test_n8n_code_nodes.py`](../tests/test_n8n_code_nodes.py). |
 
 So this shows the design of the play and that its rules do what they say. It does not show a result on real accounts, and it says nothing about reply rates.
 
@@ -77,17 +79,13 @@ Import [`workflow.json`](workflow.json) into n8n, create a data table named `pla
 To run it live it needs credentials for the CRM, the two data providers, the chat tool and the model, the nine fields, two chat channels, and a fix for the first limit above.
 
 ```bash
-python workflows/target-account-signal-play/check_export.py    # the export is clean and connected
-python -m pytest workflows/target-account-signal-play -q       # the code steps, run outside n8n (needs Node.js)
+python agents/outbound-org-maps/n8n/check_export.py            # the export is clean and connected
+python -m pytest agents/outbound-org-maps -q -k n8n            # the code steps, run outside n8n (needs Node.js)
 ```
 
 ## What was removed from the export
 
 The instance, workflow, version and webhook IDs, the pinned sample data on 8 nodes, and the data table and project IDs. Node and condition IDs were regenerated. No credentials were attached, and no email address, person or company was in the node settings. `check_export.py` fails if any of these comes back.
-
-## In a real stack
-
-This is already in the tool it would run in. Around it sit the CRM (account fields, tasks and the fields a sequence reads), a signal source, a contact data provider, a web search API, the team's chat tool and a model. Revenue operations would own the rules and the fields, with sales leadership deciding who approves.
 
 ## Decisions a team would need to make
 

@@ -29,6 +29,10 @@ flowchart TD
   F --> M[Notes and tasks written and logged]
 ```
 
+The same play is also built as a workflow in n8n, in [n8n/](n8n/). It has run there only on pinned sample data.
+
+[![The play on the n8n canvas](n8n/screenshots/canvas.png)](n8n/)
+
 ## What it found
 
 - Full committee found at 15 of 60 accounts. The role missing most often is technical evaluator, at 27 of 60.
@@ -49,7 +53,7 @@ flowchart TD
 
 ## In a real stack
 
-The contact list, accounts, notes and tasks would live in the CRM, with a contact directory as the source and a signal feed for buying signals. Openers would wait in an approval queue before any outreach tool sends them. Sales development leadership would own the committee rules, with revenue operations running the build.
+The contact list, accounts, notes and tasks would live in the CRM, with a contact directory as the source and a signal feed for buying signals. Openers would wait in an approval queue before any outreach tool sends them. The orchestration would sit in a workflow automation tool, and [n8n/](n8n/) is this play built in one. Sales development leadership would own the committee rules, with revenue operations running the build.
 
 ## Run it
 
@@ -62,6 +66,7 @@ A run rebuilds every output.
 
 ## More
 
+- [n8n/](n8n/README.md): the same play as an n8n workflow, with its export and what has and has not run
 - [DESIGN.md](DESIGN.md): the thinking before the code
 - [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
 - [notes/VALIDATION.md](notes/VALIDATION.md), [notes/CHANGELOG.md](notes/CHANGELOG.md)

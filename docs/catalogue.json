@@ -226,7 +226,7 @@
       "theme": "Leads and pipeline",
       "path": "agents/outbound-org-maps",
       "question": "Who is on the buying committee at each target account, who is missing, and who should be contacted first?",
-      "summary": "Maps the buying committee of each target account from a messy contact list, lists the gaps, plans the first three contacts with reasons and drafts openers that wait for approval.",
+      "summary": "Maps the buying committee of each target account, plans the first three contacts and drafts openers that wait for approval. The same play is also built as an n8n workflow.",
       "headline_result": "Full buying committee found at 15 of 60 target accounts, technical evaluator missing at 27, and the rules baseline reaches 82.2% role accuracy against a bar of 85%.",
       "teams": [
         "Sales Development",
@@ -236,37 +236,12 @@
       "systems": [
         "CRM",
         "Contact directory",
-        "Signal feed"
+        "Signal feed",
+        "Workflow automation tool"
       ],
       "run": "python agents/outbound-org-maps/run.py",
       "test": "python -m pytest agents/outbound-org-maps -q",
       "has_ai_step": true
-    },
-    {
-      "name": "target-account-signal-play",
-      "title": "Target-account signal play (n8n)",
-      "group": "workflows",
-      "theme": "Leads and pipeline",
-      "path": "workflows/target-account-signal-play",
-      "question": "A target account shows a buying signal. Should a rep hear about it, who do they contact first, and what do they say?",
-      "summary": "An n8n workflow that takes account signals, drops the ones a rep should not see, researches the account, drafts a first message and writes to the CRM only after approval.",
-      "headline_result": "Built in n8n and run there 2 times on 16 December 2026: both runs succeeded on 1 invented signal, with every outside call replaced by pinned sample data. No live call to a CRM, data provider, chat tool or model has been made.",
-      "teams": [
-        "Sales",
-        "Marketing",
-        "Revenue Operations"
-      ],
-      "systems": [
-        "n8n",
-        "CRM",
-        "Contact data provider",
-        "Web search API",
-        "Chat tool",
-        "AI model"
-      ],
-      "run": "python workflows/target-account-signal-play/check_export.py",
-      "test": "python -m pytest workflows/target-account-signal-play -q",
-      "has_ai_step": false
     },
     {
       "name": "webinar-follow-up",

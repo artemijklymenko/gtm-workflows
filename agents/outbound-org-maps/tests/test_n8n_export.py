@@ -1,10 +1,10 @@
-"""The export is clean and connected, and the page says only what is true of it."""
+"""The n8n export is clean and connected, and its page says only what is true of it."""
 import json
 import re
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parents[1] / "n8n"
 sys.path.insert(0, str(HERE))
 
 import check_export  # noqa: E402
@@ -93,7 +93,7 @@ def test_the_screenshots_exist_and_the_first_one_is_near_the_top():
     assert sorted(set(shots)) == ["canvas.png", "draft-approval-write-back.png", "test-run.png"]
     for name in set(shots):
         assert (HERE / "screenshots" / name).stat().st_size > 50_000
-    assert README.index("screenshots/canvas.png") < README.index("## What this does for a revenue team")
+    assert README.index("screenshots/canvas.png") < README.index("## How it relates to the build above")
 
 
 def test_the_sample_signal_on_the_page_is_valid_and_invented():
