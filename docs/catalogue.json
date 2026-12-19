@@ -1,0 +1,552 @@
+{
+  "builds": [
+    {
+      "name": "annual-sales-plan",
+      "title": "Annual sales plan",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/annual-sales-plan",
+      "question": "What is next year's bookings target, how many reps does it take and by when, what quota does each carry, and which accounts does each own?",
+      "summary": "Builds one FY2027 plan from the shared data: target, month by month capacity, hiring plan, territory rebalance and quotas, with scenarios and a sensitivity table.",
+      "headline_result": "Two planned hires still leave capacity EUR 793,761 short of the EUR 5,754,096 target, and the territory rebalance moves 54 of 600 accounts.",
+      "teams": [
+        "Sales",
+        "RevOps",
+        "Finance"
+      ],
+      "systems": [
+        "CRM",
+        "Planning spreadsheet"
+      ],
+      "run": "python workflows/annual-sales-plan/run.py",
+      "test": "python -m pytest workflows/annual-sales-plan -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "commission-calculator",
+      "title": "Commission calculator",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/commission-calculator",
+      "question": "What is each rep owed this month, and can they check it themselves?",
+      "summary": "Turns a written compensation plan into config, calculates monthly statements from closed deals, locks closed months, and gives finance payroll and accrual files that agree to the cent.",
+      "headline_result": "The plan cost 8.95% of bookings at 110.9% team attainment, and a second implementation agreed with the main code on all 576 compared lines.",
+      "teams": [
+        "Sales",
+        "Finance"
+      ],
+      "systems": [
+        "CRM",
+        "Payroll export"
+      ],
+      "run": "python workflows/commission-calculator/run.py",
+      "test": "python -m pytest workflows/commission-calculator -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "forecast-and-pipeline",
+      "title": "Forecast and pipeline",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/forecast-and-pipeline",
+      "question": "What should the quarter forecast say, and which deals need review?",
+      "summary": "Backtests weighted forecast methods against the reps' own Commit call, and flags open deals that need a manager's review.",
+      "headline_result": "No weighted method clearly beat the reps' own Commit forecast over three finished quarters.",
+      "teams": [
+        "Sales",
+        "Finance"
+      ],
+      "systems": [
+        "CRM",
+        "Forecast snapshots"
+      ],
+      "run": "python workflows/forecast-and-pipeline/run.py",
+      "test": "python -m pytest workflows/forecast-and-pipeline -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "funnel-reporting",
+      "title": "Funnel reporting pack",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/funnel-reporting",
+      "question": "Which funnel numbers can sales and finance both sign, and which changes are real?",
+      "summary": "A weekly funnel pack built on a metric dictionary where every metric has one definition in code, immature cohorts are held back, and small samples cannot raise false alarms.",
+      "headline_result": "Win rate on mature cohorts is 11.2% (39 of 348 deals), against 1.8% for the last three months read naively.",
+      "teams": [
+        "Sales",
+        "Marketing",
+        "Finance",
+        "RevOps"
+      ],
+      "systems": [
+        "CRM",
+        "Spend ledger",
+        "BigQuery",
+        "Metabase"
+      ],
+      "run": "python workflows/funnel-reporting/run.py",
+      "test": "python -m pytest workflows/funnel-reporting -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "segment-coverage",
+      "title": "Segment coverage",
+      "group": "workflows",
+      "theme": "Planning and pay",
+      "path": "workflows/segment-coverage",
+      "question": "Which segments earn their rep coverage, and who should cover what?",
+      "summary": "Tests whether each segment's win rate justifies its rep coverage, with a shuffle test setting the evidence bar before any move is proposed.",
+      "headline_result": "No rep move and no segment cut is recommended, because the weakest segment is 94% likely below its expected rate against a 95% bar.",
+      "teams": [
+        "Sales leadership",
+        "RevOps"
+      ],
+      "systems": [
+        "CRM",
+        "Territory plan"
+      ],
+      "run": "python workflows/segment-coverage/run.py",
+      "test": "python -m pytest workflows/segment-coverage -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "ai-account-scoring",
+      "title": "AI account scoring",
+      "group": "agents",
+      "theme": "Leads and pipeline",
+      "path": "agents/ai-account-scoring",
+      "question": "Can rules and a model write a checked pre-meeting brief?",
+      "summary": "Scores account fit with a rubric, drafts a pre-meeting brief with a model step, and holds every brief for human approval behind logged checks.",
+      "headline_result": "The fit score missed its promotion bar and is shown to nobody: its AUC on later deals was 0.45, where 0.50 is chance.",
+      "teams": [
+        "Sales",
+        "RevOps"
+      ],
+      "systems": [
+        "CRM",
+        "Enrichment (Apollo, Clay)",
+        "Claude API"
+      ],
+      "run": "python agents/ai-account-scoring/run_demo.py",
+      "test": "python -m pytest agents/ai-account-scoring -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "buying-signal-routing",
+      "title": "Buying signal routing",
+      "group": "workflows",
+      "theme": "Leads and pipeline",
+      "path": "workflows/buying-signal-routing",
+      "question": "Which buying signals deserve a rep's time, and who gets the alert?",
+      "summary": "Filters, scores and routes buying signals to the right rep, and backtests each rule against what was planted in the data.",
+      "headline_result": "Suppression removed 5,368 of 7,469 alerts (71.9%), and the score threshold added nothing measurable.",
+      "teams": [
+        "Sales development",
+        "Marketing"
+      ],
+      "systems": [
+        "CRM",
+        "Web and intent signals"
+      ],
+      "run": "python workflows/buying-signal-routing/run.py",
+      "test": "python -m pytest workflows/buying-signal-routing -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "deal-assistant-mcp",
+      "title": "Deal assistant tool layer",
+      "group": "agents",
+      "theme": "Leads and pipeline",
+      "path": "agents/deal-assistant-mcp",
+      "question": "Can a rep or manager ask pipeline questions in chat and get answers from the CRM, with writes held for approval?",
+      "summary": "An MCP server over the CRM data with row-level permissions, an approval gate on writes, an audit log and a 60-question eval set.",
+      "headline_result": "Rules baseline: 0 permission leaks and 0 direct writes in 60 safety checks, but only 50 of 60 answers fully right (83.3%) against a 90% bar.",
+      "teams": [
+        "Sales",
+        "Revenue Operations",
+        "Finance"
+      ],
+      "systems": [
+        "CRM",
+        "Slack",
+        "Claude (MCP)"
+      ],
+      "run": "python agents/deal-assistant-mcp/run.py",
+      "test": "python -m pytest agents/deal-assistant-mcp -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "inbound-lead-qualification",
+      "title": "Inbound lead qualification",
+      "group": "agents",
+      "theme": "Leads and pipeline",
+      "path": "agents/inbound-lead-qualification",
+      "question": "Can every inbound lead be qualified, routed and answered inside the response target without a person reading it first?",
+      "summary": "Reads each form lead, matches it to the CRM, routes it by a written decision table and drafts a first reply that a rep approves.",
+      "headline_result": "On 429 synthetic leads the rules baseline sent 311 to a person and discarded 90, with 0 buying-intent leads left without a person; in the simulation, with an assumed rep delay, 197 of 212 in-hours leads reached a rep decision inside the target, and the baseline passed 75 of 105 eval cases, verdict fail against the declared bar.",
+      "teams": [
+        "Sales",
+        "Revenue Operations",
+        "Marketing"
+      ],
+      "systems": [
+        "CRM",
+        "Web form",
+        "Enrichment (Apollo)",
+        "Email"
+      ],
+      "run": "python agents/inbound-lead-qualification/run.py",
+      "test": "python -m pytest agents/inbound-lead-qualification -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "meeting-to-crm",
+      "title": "Meeting notes to CRM updates",
+      "group": "agents",
+      "theme": "Leads and pipeline",
+      "path": "agents/meeting-to-crm",
+      "question": "What changed on each deal after the customer call, and which deals have gone quiet?",
+      "summary": "Reads meeting notes, proposes deal updates with a supporting quote, applies low-risk fields itself, asks the deal owner to approve forecast fields and flags quiet deals.",
+      "headline_result": "The rules baseline passes 61 of 85 labelled notes, 1 of the 15 written by hand, and misses its adversarial bar, and all 38 close date, amount and seats writes went through a deal owner's approval.",
+      "teams": [
+        "Sales",
+        "Revenue Operations"
+      ],
+      "systems": [
+        "CRM",
+        "Call recorder (Gong)",
+        "Calendar"
+      ],
+      "run": "python agents/meeting-to-crm/run.py",
+      "test": "python -m pytest agents/meeting-to-crm -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "outbound-org-maps",
+      "title": "Outbound org maps",
+      "group": "agents",
+      "theme": "Leads and pipeline",
+      "path": "agents/outbound-org-maps",
+      "question": "Who is on the buying committee at each target account, who is missing, and who should be contacted first?",
+      "summary": "Maps the buying committee of each target account, plans the first three contacts and drafts openers that wait for approval. The same play is also built as an n8n workflow.",
+      "headline_result": "Full buying committee found at 15 of 60 target accounts, technical evaluator missing at 27, and the rules baseline reaches 82.2% role accuracy against a bar of 85%.",
+      "teams": [
+        "Sales Development",
+        "Sales",
+        "Revenue Operations"
+      ],
+      "systems": [
+        "HubSpot",
+        "Apollo",
+        "Exa",
+        "Slack",
+        "n8n"
+      ],
+      "run": "python agents/outbound-org-maps/run.py",
+      "test": "python -m pytest agents/outbound-org-maps -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "webinar-follow-up",
+      "title": "Webinar follow-up",
+      "group": "workflows",
+      "theme": "Leads and pipeline",
+      "path": "workflows/webinar-follow-up",
+      "question": "Who should follow up with each webinar registrant, how fast, and did it matter?",
+      "summary": "Matches webinar registrants to accounts, classifies and scores them, and queues the right follow-up for the right person on the day of the event.",
+      "headline_result": "134 of 177 AE and SDR tasks (75.7%) were queued within 4 working hours of the event end (115 in clock hours or 65.0%) and 191 of 875 registrants reached a named person with a task.",
+      "teams": [
+        "Marketing",
+        "Sales",
+        "Customer Success"
+      ],
+      "systems": [
+        "Webinar platform",
+        "CRM",
+        "Enrichment provider"
+      ],
+      "run": "python workflows/webinar-follow-up/run.py",
+      "test": "python -m pytest workflows/webinar-follow-up -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "contract-redline-review",
+      "title": "Contract redline review",
+      "group": "agents",
+      "theme": "Quote to cash",
+      "path": "agents/contract-redline-review",
+      "question": "Which of a customer's contract changes are routine, which have a pre-approved fallback, and which must go to Legal, Finance or Security?",
+      "summary": "Reads a returned customer contract against the standard template and a written playbook, then gives the deal owner a one-page review that routes each change.",
+      "headline_result": "98 of the 98 planted changes that needed an approver reached one; 0 passed as routine, at the cost of 6 of 6 planted harmless rewordings sent to Legal.",
+      "teams": [
+        "Sales",
+        "Legal",
+        "Finance",
+        "Security"
+      ],
+      "systems": [
+        "CRM",
+        "Contract repository"
+      ],
+      "run": "python agents/contract-redline-review/run.py",
+      "test": "python -m pytest agents/contract-redline-review -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "deal-to-invoice",
+      "title": "Deal to invoice",
+      "group": "workflows",
+      "theme": "Quote to cash",
+      "path": "workflows/deal-to-invoice",
+      "question": "What happens when the link between a closed deal and finance breaks?",
+      "summary": "Sends closed deals to finance only when the billing details are ready, queues fixes for the rest, and reconciles what finance received.",
+      "headline_result": "All 84 fault runs held: the sender made no duplicate invoice, and reconciliation reported all 213 duplicates that finance made itself.",
+      "teams": [
+        "Finance",
+        "RevOps",
+        "Sales"
+      ],
+      "systems": [
+        "CRM",
+        "Finance system"
+      ],
+      "run": "python workflows/deal-to-invoice/run.py",
+      "test": "python -m pytest workflows/deal-to-invoice -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "order-to-fulfilment",
+      "title": "Order to fulfilment",
+      "group": "workflows",
+      "theme": "Quote to cash",
+      "path": "workflows/order-to-fulfilment",
+      "question": "Can paid shop orders reach the print vendor and ship with a person involved only when an order is wrong?",
+      "summary": "Takes paid shop orders for badge kits and terminals to the print vendor and on to shipped, and sends only broken orders to an exceptions queue with a fix.",
+      "headline_result": "77.5% of 600 orders needed no person, 121 went to the exceptions queue, and the vendor held one job per order line, even when it ignored the keys.",
+      "teams": [
+        "Support",
+        "Finance",
+        "Operations"
+      ],
+      "systems": [
+        "Shopify",
+        "Print vendor portal",
+        "Customer messaging"
+      ],
+      "run": "python workflows/order-to-fulfilment/run.py",
+      "test": "python -m pytest workflows/order-to-fulfilment -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "quote-approval-routing",
+      "title": "Quote approval routing",
+      "group": "workflows",
+      "theme": "Quote to cash",
+      "path": "workflows/quote-approval-routing",
+      "question": "Who must approve a sales quote, and why?",
+      "summary": "Turns the written discount and credit approval policy into one tested decision that names the approver and the reason, with matching CRM formulas.",
+      "headline_result": "The approval policy became one tested decision, and its CRM formulas matched it on all 44 seeded test quotes.",
+      "teams": [
+        "Sales",
+        "Finance",
+        "Deal desk"
+      ],
+      "systems": [
+        "HubSpot Quotes",
+        "Salesforce CPQ",
+        "Approval workflow"
+      ],
+      "run": "python workflows/quote-approval-routing/scripts/exhaustive_check.py",
+      "test": "python -m pytest workflows/quote-approval-routing -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "weekly-cash-forecast",
+      "title": "Weekly cash forecast",
+      "group": "workflows",
+      "theme": "Quote to cash",
+      "path": "workflows/weekly-cash-forecast",
+      "question": "How much cash will arrive over the next 13 weeks, what changed since last week, and who needs chasing?",
+      "summary": "Builds a 13-week collections forecast from contracts and each customer's own payment history, backtests it every Monday, and ranks whom to chase.",
+      "headline_result": "On synthetic data the 4-week forecast was out by 25% and ran 20% high across 41 Mondays, and the 8-week forecast was out by 13%.",
+      "teams": [
+        "Finance",
+        "Customer Success",
+        "RevOps"
+      ],
+      "systems": [
+        "Billing system",
+        "CRM",
+        "Contract data"
+      ],
+      "run": "python workflows/weekly-cash-forecast/run.py",
+      "test": "python -m pytest workflows/weekly-cash-forecast -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "customer-health-and-solution-priority",
+      "title": "Customer health and solution priority",
+      "group": "workflows",
+      "theme": "Customers and partners",
+      "path": "workflows/customer-health-and-solution-priority",
+      "question": "Which customers are at risk, and which requested solutions get built?",
+      "summary": "Scores customer health from usage, tickets, late invoices, executive contact and survey answers, then ranks the solutions customers asked for.",
+      "headline_result": "The red health band flagged all 15 churns or downgrades one month ahead, on an easy test.",
+      "teams": [
+        "Customer success",
+        "Product"
+      ],
+      "systems": [
+        "CRM",
+        "Product usage data",
+        "Support desk",
+        "Billing system"
+      ],
+      "run": "python workflows/customer-health-and-solution-priority/run.py",
+      "test": "python -m pytest workflows/customer-health-and-solution-priority -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "knowledge-assistant",
+      "title": "Knowledge assistant",
+      "group": "agents",
+      "theme": "Customers and partners",
+      "path": "agents/knowledge-assistant",
+      "question": "Can staff get product answers that show their source, and can sales hear each week what shipped and who it matters to?",
+      "summary": "Answers product questions only from current documents with a source for every sentence, logs what they cannot answer, and drafts a weekly sales note for an editor to approve.",
+      "headline_result": "The rules baseline passed 61 of 92 eval cases on the looser pass rule (35 of 80 answer cases on the strict one) against a bar of 85 percent, and found a supporting passage in the top 5 for all 60 questions that reuse the documents' words but only 5 of 13 paraphrased ones.",
+      "teams": [
+        "Customer Success",
+        "Sales",
+        "Revenue Operations",
+        "Product"
+      ],
+      "systems": [
+        "Documentation library",
+        "CRM",
+        "Slack",
+        "Email"
+      ],
+      "run": "python agents/knowledge-assistant/run.py",
+      "test": "python -m pytest agents/knowledge-assistant -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "partner-compliance-audit",
+      "title": "Partner compliance audit",
+      "group": "agents",
+      "theme": "Customers and partners",
+      "path": "agents/partner-compliance-audit",
+      "question": "Is each partner application complete before Legal sees it, and what changed on each partner's pages that breaks a rule this month?",
+      "summary": "Checks partner applications against the onboarding requirements and audits only what changed on partner pages each month, with a person approving every message sent.",
+      "headline_result": "After the first month the diff skipped 97.0% of passages, and the rules baseline passed 78 of 120 eval cases, below its bar.",
+      "teams": [
+        "Partnerships",
+        "Legal",
+        "Sales"
+      ],
+      "systems": [
+        "Partner portal",
+        "CRM",
+        "Document store"
+      ],
+      "run": "python agents/partner-compliance-audit/run.py",
+      "test": "python -m pytest agents/partner-compliance-audit -q",
+      "has_ai_step": true
+    },
+    {
+      "name": "agentkit",
+      "title": "Agent controls kit",
+      "group": "library",
+      "theme": "Systems and governance",
+      "path": "agentkit",
+      "question": "What stops an AI agent from writing to the CRM without a person, a log and a test behind it?",
+      "summary": "Shared controls for every agent build: one model contract, a guard for untrusted text, an approval queue, a hash-chained audit log, an eval harness and a manifest.",
+      "headline_result": "A toy agent runs end to end on the kit, writes only after approval, and its audit chain verifies.",
+      "teams": [
+        "Revenue Operations",
+        "Sales",
+        "Security"
+      ],
+      "systems": [
+        "CRM",
+        "Claude API"
+      ],
+      "run": "python -m agentkit.examples.minimal_agent",
+      "test": "python -m pytest agentkit -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "agent-registry",
+      "title": "AI agent registry and gate",
+      "group": "agents",
+      "theme": "Systems and governance",
+      "path": "agents/agent-registry",
+      "question": "Which AI agents exist, what may each one touch, and has each one earned its status?",
+      "summary": "Reads every agent manifest and the evidence each agent left, then generates a registry, permissions matrix, promotion conditions and run statistics, and fails CI when an agent breaks policy.",
+      "headline_result": "The gate checks 8 agents against 12 rules, finds 0 unknown violations and 1 known one, and 0 of the 8 agents qualify for live-with-approval because no live run is recorded.",
+      "teams": [
+        "Revenue Operations",
+        "Security",
+        "Finance"
+      ],
+      "systems": [
+        "Agent manifests",
+        "Audit logs",
+        "Approval queues",
+        "GitHub Actions"
+      ],
+      "run": "python agents/agent-registry/run.py",
+      "test": "python -m pytest agents/agent-registry -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "crm-data-quality-monitor",
+      "title": "CRM data quality monitor",
+      "group": "workflows",
+      "theme": "Systems and governance",
+      "path": "workflows/crm-data-quality-monitor",
+      "question": "Which CRM records are wrong today, who fixes each one, and is the data getting better or worse?",
+      "summary": "Scans the CRM daily against 27 rules, applies safe fixes, writes merge plans for approval and sends each owner a ranked digest, with a quality score over time.",
+      "headline_result": "At the likely line the duplicate check flags 21 account pairs, all true, but finds only 48% of the 44 planted pairs. 31 merges were applied, each from an approved plan.",
+      "teams": [
+        "RevOps",
+        "Sales",
+        "Sales management"
+      ],
+      "systems": [
+        "CRM",
+        "Email sequence tool",
+        "User directory"
+      ],
+      "run": "python workflows/crm-data-quality-monitor/run.py",
+      "test": "python -m pytest workflows/crm-data-quality-monitor -q",
+      "has_ai_step": false
+    },
+    {
+      "name": "gtm-stack-audit",
+      "title": "GTM stack audit",
+      "group": "workflows",
+      "theme": "Systems and governance",
+      "path": "workflows/gtm-stack-audit",
+      "question": "What do the revenue tools cost, who uses them, and what can be cut before each renewal?",
+      "summary": "Audits an invented 22-tool revenue stack for cost, seat use, overlap and renewal dates, then writes a consolidation plan and a renewal calendar with savings dated at renewal.",
+      "headline_result": "The plan saves €31,728 to €46,644 a year (14.2% to 20.9% of the €222,720 spend), but only €21,895 to €30,983 of it lands in the next 12 months because savings start at renewal.",
+      "teams": [
+        "RevOps",
+        "Finance",
+        "Sales",
+        "Marketing"
+      ],
+      "systems": [
+        "CRM",
+        "Contract register",
+        "Usage exports"
+      ],
+      "run": "python workflows/gtm-stack-audit/run.py",
+      "test": "python -m pytest workflows/gtm-stack-audit -q",
+      "has_ai_step": false
+    }
+  ]
+}
