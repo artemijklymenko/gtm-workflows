@@ -5,40 +5,52 @@ import yaml
 from conftest import HERE
 
 README = (HERE / "README.md").read_text()
+DETAIL = (HERE / "notes/DETAIL.md").read_text()
+BOTH = README + "\n" + DETAIL   # the short page and the detail that used to be on it
+PAGE_HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 FIRST_PERSON = re.compile(r"\b(I|I'm|I've|my|me|we|we're|our|ours|us)\b", re.I)
 HEADINGS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data",
             "Where the model is used, and where it is not", "How the parts work", "Run it", "When it stops working",
             "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
 
 
-def section(name):
-    m = re.search(rf"^## {re.escape(name)}\n(.*?)(?=^## |\Z)", README, re.S | re.M)
+def section(name, text=None):
+    m = re.search(rf"^## {re.escape(name)}\n(.*?)(?=^## |\Z)", DETAIL if text == "detail" else README, re.S | re.M)
     assert m, name
     return m.group(1)
 
 
-def test_readme_length():
-    assert 120 <= len(README.strip().splitlines()) <= 160
-
-
-def test_readme_headings_in_order():
-    found = re.findall(r"^## (.+)$", README, re.M)
-    assert found == HEADINGS
+def test_page_has_at_most_900_words_and_the_nine_headings_in_order():
+    assert len(README.split()) <= 900
+    assert re.findall(r"^## (.+)$", README, re.M) == PAGE_HEADINGS
     assert README.startswith("# ")
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+
+
+def test_in_short_has_four_bullets_and_says_the_scores_are_a_rules_baseline():
+    s = section("In short")
+    assert re.findall(r"^- ([^:]+):", s, re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
+    assert "No live model run" in s and "rules baseline" in s
+
+
+def test_detail_headings_in_order():
+    found = re.findall(r"^## (.+)$", DETAIL, re.M)
+    assert found == HEADINGS
 
 
 def test_intro_is_short():
-    assert len(section(HEADINGS[0]).split()) <= 120
+    assert len(section(HEADINGS[0]).split()) <= 90
 
 
 def test_mermaid_has_8_to_16_nodes():
     block = re.search(r"```mermaid\n(.*?)```", README, re.S).group(1)
+    assert block == re.search(r"```mermaid\n(.*?)```", DETAIL, re.S).group(1)
     nodes = set(re.findall(r"\b([A-Z])(?:\[|\{)", block))
     assert 8 <= len(nodes) <= 16
 
 
 def test_pasted_lines_exist_in_the_generated_files():
-    block = re.search(r"```text\n(.*?)```", section("See it run"), re.S).group(1)
+    block = re.search(r"```text\n(.*?)```", section("See it run", "detail"), re.S).group(1)
     page = (HERE / "out" / "reviews" / "D00633.md").read_text()
     lines = [x for x in block.splitlines() if x.strip()]
     assert len(lines) >= 6
@@ -47,24 +59,29 @@ def test_pasted_lines_exist_in_the_generated_files():
 
 
 def test_chart_is_embedded_and_exists():
-    imgs = re.findall(r"!\[[^\]]*\]\((reports/charts/[^)]+\.png)\)", section("Results on the test data"))
+    imgs = re.findall(r"!\[[^\]]*\]\(\.\./(reports/charts/[^)]+\.png)\)", section("Results on the test data", "detail"))
     assert imgs
     for i in imgs:
         assert (HERE / i).is_file()
 
 
 def test_results_bullets_count_and_synthetic_note():
-    s = section("Results on the test data")
+    s = section("Results on the test data", "detail")
     bullets = [x for x in s.splitlines() if x.startswith("- ")]
     assert 4 <= len(bullets) <= 7
     assert "synthetic" in s
+    assert len([x for x in section("What it found").splitlines() if x.startswith("- ")]) <= 6
 
 
 def test_results_numbers_match_the_generated_files():
     summ = json.loads((HERE / "out" / "run_summary.json").read_text())
     val = json.loads((HERE / "reports" / "validation_summary.json").read_text())
     ev = json.loads((HERE / "reports" / "eval_summary.json").read_text())
-    s = section("Results on the test data")
+    s = section("Results on the test data", "detail")
+    page = section("What it found")
+    assert f"{summ['contracts_reviewed']} returned contracts" in page and f"gave {summ['changes']} changes" in page and f"{summ['cosmetic_edits_set_aside']} cosmetic edits" in page
+    assert f"{val['routine_handled_without_an_approver']} of {val['routine_planted']}" in page and f"the other {val['routine_escalated']}" in page
+    assert f"{ev['passed']} of {ev['cases']}" in section("In short") and f"({ev['pass_rate'] * 100:.1f}%)" in section("In short")
     assert f"{summ['contracts_reviewed']} returned contracts" in s
     assert f"gave {summ['changes']} changes" in s
     assert f"{summ['cosmetic_edits_set_aside']} cosmetic edits" in s
@@ -82,7 +99,8 @@ def test_results_numbers_match_the_generated_files():
 
 def test_step_to_cut_numbers_match():
     summ = json.loads((HERE / "out" / "run_summary.json").read_text())
-    s = section("The step to cut")
+    s = section("The step to cut", "detail")
+    assert f"{summ['changes_with_a_numeric_rule']} of {summ['changes']} changes" in section("What it found")
     assert f"{summ['changes_with_a_numeric_rule']} of {summ['changes']} changes" in s
     assert f"all {summ['changes_settled_by_numeric_rule_alone']}" in s
 
@@ -92,34 +110,33 @@ def test_limits_section():
     assert len([x for x in s.splitlines() if x.startswith("- ")]) <= 6
     for phrase in ("synthetic", "invented", "No live model run has been recorded", "Baseline scores are not model scores", "real-world"):
         assert phrase in s
-    assert README.count("Not legal advice") == 1
+    assert README.count("Not legal advice") == 1 and DETAIL.count("Not legal advice") == 1
 
 
 def test_model_table_covers_the_steps():
-    s = section("Where the model is used, and where it is not")
+    s = section("Where the model is used, and where it is not", "detail")
     assert "classify_change" in s and "Rules" in s and "Model" in s
 
 
 def test_live_run_stated_as_wired_and_not_run():
-    s = section("Run it")
-    assert "wired and has not been run" in s
+    assert "wired and has not been run" in section("Run it", "detail") and "wired and has not been run" in section("Limits")
 
 
 def test_what_broke_section_is_filled_in_after_the_review():
-    s = section("What broke while building it")
+    s = section("What broke while building it", "detail")
     bullets = [x for x in s.splitlines() if x.startswith("- ")]
     assert 3 <= len(bullets) <= 6 and "separate review" in s and "Filled in after" not in s
 
 
 def test_style_rules():
-    assert "—" not in README and "–" not in README
+    assert "—" not in BOTH and "–" not in BOTH
     for word in ("seamless", "robust", "leverage", "comprehensive", "ensures"):
-        assert word not in README.lower()
-    assert not FIRST_PERSON.search(re.sub(r"```.*?```", "", README, flags=re.S))
+        assert word not in BOTH.lower()
+    assert not FIRST_PERSON.search(re.sub(r"```.*?```", "", BOTH, flags=re.S))
 
 
 def test_decisions_list_is_numbered():
-    s = section("Decisions a team would need to make")
+    s = section("Decisions a team would need to make", "detail")
     assert len(re.findall(r"^\d+\. ", s, re.M)) >= 4
 
 
