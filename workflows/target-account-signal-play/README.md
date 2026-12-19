@@ -68,37 +68,26 @@ These come from reading the export, not from a live run.
 
 ## Try it
 
-1. In n8n, create a workflow and import [`workflow.json`](workflow.json).
-2. Create a data table named `play_runs` with six text columns: `account`, `domain`, `signal_type`, `source`, `outcome`, `reason`. Select it in both log nodes.
-3. To test without any account, pin sample data on the nodes that call outside systems and run it from the webhook. A signal looks like this:
+Import [`workflow.json`](workflow.json) into n8n, create a data table named `play_runs` with six text columns (`account`, `domain`, `signal_type`, `source`, `outcome`, `reason`) and select it in both log nodes. To test without any account, pin sample data on the nodes that call outside systems and send the webhook a signal like this:
 
 ```json
 { "domain": "clearwell-technical.example", "signal_type": "new_hire", "source": "breeze", "detail": "Joss Parrin joined as Head of Field Operations", "seen_at": "2026-12-15T09:12:00.000Z" }
 ```
 
-4. To run it live, add credentials for the CRM, the two data providers, the chat tool and the model, create the nine fields and the two chat channels, and fix the first limit above before turning on the daily sweep.
-
-Check the export and run the tests from the repo root:
+To run it live it needs credentials for the CRM, the two data providers, the chat tool and the model, the nine fields, two chat channels, and a fix for the first limit above.
 
 ```bash
-python workflows/target-account-signal-play/check_export.py
-python -m pytest workflows/target-account-signal-play -q
+python workflows/target-account-signal-play/check_export.py    # the export is clean and connected
+python -m pytest workflows/target-account-signal-play -q       # the code steps, run outside n8n (needs Node.js)
 ```
-
-The tests of the code steps need Node.js and are skipped without it.
 
 ## What was removed from the export
 
-The file here is the n8n export with these changes, and nothing else.
+The instance, workflow, version and webhook IDs, the pinned sample data on 8 nodes, and the data table and project IDs. Node and condition IDs were regenerated. No credentials were attached, and no email address, person or company was in the node settings. `check_export.py` fails if any of these comes back.
 
-- Removed: the instance ID, the workflow ID, the version ID and the three webhook IDs.
-- Removed: the pinned sample data on 8 nodes. No run data was in the export.
-- Replaced: the data table ID and the project ID in the two log nodes, with the table name only.
-- Regenerated: the ID of every node and of the three branch conditions.
-- Credentials: none were attached, so there was nothing to remove.
-- Kept: node names, the two data providers' public API addresses, the chat channel names and the model ID. No email address, person or company was in the node settings.
+## In a real stack
 
-`check_export.py` fails if any of the removed items comes back.
+This is already in the tool it would run in. Around it sit the CRM (account fields, tasks and the fields a sequence reads), a signal source, a contact data provider, a web search API, the team's chat tool and a model. Revenue operations would own the rules and the fields, with sales leadership deciding who approves.
 
 ## Decisions a team would need to make
 

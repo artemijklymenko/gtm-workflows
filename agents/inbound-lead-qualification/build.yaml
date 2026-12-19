@@ -2,7 +2,6 @@ name: inbound-lead-qualification
 title: Inbound lead qualification
 group: agents
 theme: Leads and pipeline
-featured: 4
 ai_step: true
 question: "Can every inbound lead be qualified, routed and answered inside the response target without a person reading it first?"
 summary: "Reads each form lead, matches it to the CRM, routes it by a written decision table and drafts a first reply that a rep approves."
