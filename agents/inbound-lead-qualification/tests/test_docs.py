@@ -7,7 +7,7 @@ from leadqual.common import BUILD
 
 README = (BUILD / "README.md").read_text(encoding="utf-8")
 DETAIL = (BUILD / "notes/DETAIL.md").read_text(encoding="utf-8")
-BOTH = README + "\n" + DETAIL   # the short page and the detail that used to be on it
+BOTH = README + "\n" + DETAIL   # the short page and the full write-up
 
 
 def section(title, text=None):
@@ -31,7 +31,7 @@ def test_the_page_has_at_most_900_words_and_the_nine_headings_in_order():
     assert len(README.split()) <= 900
     assert README.splitlines()[0].startswith("# ")
     assert re.findall(r"^## (.+)$", README, re.M) == ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
 
 
 def test_the_detail_has_the_twelve_sections_in_order_and_the_model_table():

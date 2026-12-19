@@ -18,7 +18,7 @@ def text(rel):
 
 
 def page_and_detail():
-    """The page and the notes file that holds what used to be on it."""
+    """The page and the full write-up in notes/DETAIL.md."""
     return text("README.md") + "\n" + text("notes/DETAIL.md")
 
 
@@ -56,7 +56,7 @@ def test_in_short_has_four_bullets():
 
 
 def test_detail_file_starts_with_the_fixed_line():
-    assert text("notes/DETAIL.md").startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert text("notes/DETAIL.md").startswith("The full write-up behind the build's page: method, worked examples and every result.\n")
 
 
 def test_detail_has_the_old_headings():

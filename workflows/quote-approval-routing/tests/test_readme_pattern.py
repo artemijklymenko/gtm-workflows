@@ -4,7 +4,7 @@ from pathlib import Path
 
 BUILD = Path(__file__).resolve().parent.parent
 PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
-# The sections that used to be on the page now live in notes/DETAIL.md under their old headings.
+# The full write-up in notes/DETAIL.md carries the page's sections under their own headings.
 README = (BUILD / "notes" / "DETAIL.md").read_text(encoding="utf-8")
 PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 
@@ -12,7 +12,7 @@ PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on 
 def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
     assert re.findall(r"^#{1,2} .+$", PAGE, flags=re.M)[1:] == ["## " + h for h in PAGE_HEADS]
     assert len(PAGE.split()) <= 900
-    assert README.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert README.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     assert re.findall(r"```mermaid\n.*?```", PAGE, flags=re.S) == re.findall(r"```mermaid\n.*?```", README, flags=re.S)
     short = PAGE.split("## In short")[1].split("## The workflow")[0]
     assert re.findall(r"^- ([A-Za-z ]+):", short, flags=re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]

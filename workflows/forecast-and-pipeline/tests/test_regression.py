@@ -150,7 +150,7 @@ def test_readme_carries_the_generated_early_warning_sentence_and_the_limits_bloc
     readme = (Path(run.__file__).parent / "README.md").read_text(encoding="utf-8")
     detail = (Path(run.__file__).parent / "notes/DETAIL.md").read_text(encoding="utf-8")
     findings = (Path(run.__file__).parent / "notes/FINDINGS.md").read_text(encoding="utf-8")
-    assert warning_sentence(result[0]) in readme + detail + findings     # the statistics moved from the README to notes/
+    assert warning_sentence(result[0]) in readme + detail + findings     # the statistics are in the full write-up and the findings note
     assert "Built with an AI coding assistant" not in readme     # stated once, in the top-level README
     limits = readme.split("## Limits\n")[1].split("\n## ")[0].lower()
     assert "synthetic" in limits and "not connected to a crm" in limits and "three finished quarters" in limits
@@ -162,7 +162,7 @@ def test_readme_carries_the_generated_early_warning_sentence_and_the_limits_bloc
     assert len(readme.split("## What this does for a revenue team\n")[1].split("\n## ")[0].split()) <= 90
     assert len([l for l in readme.split("## What it found\n")[1].split("\n## ")[0].splitlines() if l.startswith("- ")]) <= 6
     assert len([l for l in readme.split("## Limits\n")[1].split("\n## ")[0].splitlines() if l.startswith("- ")]) <= 6
-    assert detail.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert detail.startswith("The full write-up behind the build's page: method, worked examples and every result.\n")
     assert [l for l in detail.splitlines() if l.startswith("## ")][:2] == ["## What this does for a revenue team", "## Limits"]
     assert "[glossary](../../docs/GLOSSARY.md)" in readme and "[glossary](../../../docs/GLOSSARY.md)" in detail
     assert "on 20 deals" in readme.split("## What it found")[1] and "46 for all flags" in readme

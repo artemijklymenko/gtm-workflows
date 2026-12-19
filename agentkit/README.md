@@ -105,5 +105,5 @@ A live run needs a key in the environment, and the model id lives in each build'
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result
 - [notes/CHANGELOG.md](notes/CHANGELOG.md)

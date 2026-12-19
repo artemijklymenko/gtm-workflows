@@ -1,4 +1,4 @@
-Detail that used to be on the build's page. Nothing here is new.
+The full write-up behind the build's page: method, worked examples and every result.
 
 Nethbrook sells partly through about sixty resellers and implementation partners. This build checks a new partner's application against the onboarding requirements before Legal sees it. It then reads what partners publish about the product each month and reports rule breaks, with the quote as evidence, for a person to confirm. Nothing reaches a partner or an applicant until a named person approves the exact text.
 

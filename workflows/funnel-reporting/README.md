@@ -67,7 +67,7 @@ A run rebuilds every output. The last line runs one SQL definition against the s
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result
 - [notes/VALIDATION.md](notes/VALIDATION.md): the reconciliation and the planted-problem checks
 - [notes/CHANGELOG.md](notes/CHANGELOG.md): dated changes
 - [sql/](sql/): the metric definitions as SQL, one file per metric or small group

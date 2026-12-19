@@ -203,7 +203,7 @@ def _full_md(res, files):
     return "\n".join(L)
 
 
-INTRO = "Detail that used to be on the build's page. Nothing here is new."
+INTRO = "The full write-up behind the build's page: method, worked examples and every result."
 
 
 def _fix_links(text):
@@ -296,7 +296,7 @@ def readme_md(res, files):
     a("## More")
     a("")
     a("- [DESIGN.md](DESIGN.md): the thinking before the code.")
-    a("- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page.")
+    a("- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result.")
     a("- [notes/VALIDATION.md](notes/VALIDATION.md) and [notes/CHANGELOG.md](notes/CHANGELOG.md).")
     a("- [reports/PLAN_MEMO.md](reports/PLAN_MEMO.md), [reports/ASSUMPTIONS.md](reports/ASSUMPTIONS.md), [reports/CHECKS.md](reports/CHECKS.md).")
     a("")

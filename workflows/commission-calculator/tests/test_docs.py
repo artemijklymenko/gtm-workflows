@@ -8,7 +8,7 @@ from commcalc.common import BUILD
 
 PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
 DETAIL = (BUILD / "notes" / "DETAIL.md").read_text(encoding="utf-8")
-README = PAGE + "\n" + DETAIL  # the page and the notes file that holds what used to be on it
+README = PAGE + "\n" + DETAIL  # the page and the full write-up
 HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack",
             "Run it", "More"]
 DETAIL_HEADINGS = ["What this does for a revenue team", "See it run", "Results on the test data", "How the parts work", "Run it",
@@ -42,7 +42,7 @@ def test_readme_has_the_headings_in_order_and_the_right_length():
     assert PAGE.startswith("# ")
     assert len(PAGE.split()) <= 900, len(PAGE.split())
     assert re.findall(r"^## (.*)$", DETAIL, flags=re.M) == DETAIL_HEADINGS
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.\n")
     assert "separate review" in section("What broke while building it")
 
 

@@ -70,6 +70,6 @@ A run rebuilds every output.
 
 - [n8n/](n8n/README.md): the same play as an n8n workflow, with its export and what has and has not run
 - [DESIGN.md](DESIGN.md): the thinking before the code
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result
 - [notes/VALIDATION.md](notes/VALIDATION.md), [notes/CHANGELOG.md](notes/CHANGELOG.md)
 - [reports/COVERAGE.md](reports/COVERAGE.md), [reports/EVALS.md](reports/EVALS.md), [reports/CUT.md](reports/CUT.md)

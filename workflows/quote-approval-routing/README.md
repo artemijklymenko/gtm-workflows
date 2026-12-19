@@ -65,6 +65,6 @@ The check run prints totals and compares every generated quote with the second i
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result
 - [notes/CHANGELOG.md](notes/CHANGELOG.md)
 - [docs/policy.md](docs/policy.md), [hubspot/STATUS.md](hubspot/STATUS.md), [hubspot/BUILD_LOG.md](hubspot/BUILD_LOG.md)

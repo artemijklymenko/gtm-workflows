@@ -74,6 +74,6 @@ A run rebuilds every output. CI also runs `python workflows/segment-coverage/val
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result
 - [notes/VALIDATION.md](notes/VALIDATION.md), [notes/CHANGELOG.md](notes/CHANGELOG.md)
 - [reports/COVERAGE_MEMO.md](reports/COVERAGE_MEMO.md), [reports/PERFORMANCE_TABLES.md](reports/PERFORMANCE_TABLES.md)

@@ -67,6 +67,6 @@ A run rebuilds every output. CI also runs `python agents/agent-registry/check.py
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result
 - [notes/CHANGELOG.md](notes/CHANGELOG.md), [docs/INCIDENT_TEMPLATE.md](docs/INCIDENT_TEMPLATE.md)
 - [REGISTRY.md](REGISTRY.md), [reports/PROMOTION.md](reports/PROMOTION.md), [reports/PERMISSIONS.md](reports/PERMISSIONS.md)

@@ -8,7 +8,7 @@ from helpers import BUILD
 
 README = (BUILD / "README.md").read_text()
 DETAIL = (BUILD / "notes/DETAIL.md").read_text()
-BOTH = README + "\n" + DETAIL   # the short page and the detail that used to be on it
+BOTH = README + "\n" + DETAIL   # the short page and the full write-up
 PAGE_HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 RESULTS = json.loads((BUILD / "reports" / "eval_results.json").read_text())
 FACTS = json.loads((BUILD / "out" / "pipeline_results.json").read_text())
@@ -43,7 +43,7 @@ def test_page_has_at_most_900_words_and_the_nine_headings_in_order():
     assert len(README.split()) <= 900
     assert README.splitlines()[0] == "# Deal assistant tool layer"
     assert re.findall(r"^## (.+)$", README, flags=re.M) == PAGE_HEADINGS
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
 
 
 def test_in_short_has_four_bullets_and_says_the_scores_are_a_rules_baseline():

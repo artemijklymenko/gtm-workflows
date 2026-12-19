@@ -1,4 +1,4 @@
-"""The README is a short page. What used to be on it is in notes/DETAIL.md. Tests that look for a phrase read both."""
+"""The README is a short page. The full write-up is in notes/DETAIL.md. Tests that look for a phrase read both."""
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent

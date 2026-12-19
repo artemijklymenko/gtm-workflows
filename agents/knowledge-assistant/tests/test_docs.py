@@ -14,7 +14,7 @@ from agentkit.manifest import load_manifest
 
 README = (BUILD / "README.md").read_text()
 DETAIL = (BUILD / "notes/DETAIL.md").read_text()
-BOTH = README + "\n" + DETAIL   # the short page and the detail that used to be on it
+BOTH = README + "\n" + DETAIL   # the short page and the full write-up
 
 
 def section(name, text=None):
@@ -45,7 +45,7 @@ def rel(p):
 def test_page_has_at_most_900_words_and_the_nine_headings_in_order():
     assert len(README.split()) <= 900
     assert re.findall(r"^## (.+)$", README, re.M) == PAGE_SECTIONS
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     short = section("In short")
     assert re.findall(r"^- ([^:]+):", short, re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
     assert "No live model run" in short and "rules baseline" in short

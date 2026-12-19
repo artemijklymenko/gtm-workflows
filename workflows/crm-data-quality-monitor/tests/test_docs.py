@@ -9,7 +9,7 @@ import yaml
 BUILD = Path(__file__).resolve().parent.parent
 PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
 DETAIL = (BUILD / "notes" / "DETAIL.md").read_text(encoding="utf-8")
-README = PAGE + "\n" + DETAIL  # the page and the notes file that holds what used to be on it
+README = PAGE + "\n" + DETAIL  # the page and the full write-up
 SECTIONS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack",
             "Run it", "More"]
 DETAIL_SECTIONS = ["What this does for a revenue team", "See it run", "Results on the test data", "How the parts work",
@@ -35,7 +35,7 @@ def test_headings_are_in_the_required_order():
     assert heads == SECTIONS
     assert PAGE.startswith("# ")
     assert re.findall(r"^## (.+)$", DETAIL, re.M) == DETAIL_SECTIONS
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.\n")
 
 
 def test_page_is_at_most_900_words():

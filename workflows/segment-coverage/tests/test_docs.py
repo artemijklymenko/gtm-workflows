@@ -15,7 +15,7 @@ PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on 
 def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
     assert re.findall(r"^#{1,2} .+$", PAGE, flags=re.M)[1:] == ["## " + h for h in PAGE_HEADS]
     assert len(PAGE.split()) <= 900
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     assert mermaid_blocks(PAGE) == mermaid_blocks(DETAIL)
     short = PAGE.split("## In short")[1].split("## The workflow")[0]
     assert re.findall(r"^- ([A-Za-z ]+):", short, flags=re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]

@@ -7,7 +7,7 @@ from agentkit.manifest import load_manifest
 
 README = (HERE / "README.md").read_text()
 DETAIL = (HERE / "notes/DETAIL.md").read_text()
-BOTH = README + "\n" + DETAIL   # the page and the detail that used to be on it
+BOTH = README + "\n" + DETAIL   # the page and the full write-up
 THEMES = ["Planning and pay", "Leads and pipeline", "Quote to cash", "Customers and partners", "Systems and governance"]
 HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 DETAIL_HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not",
@@ -28,7 +28,7 @@ def test_readme_length_and_heading_order():
     assert heads == HEADINGS
     assert README.splitlines()[0].startswith("# ") and "agent" not in README.splitlines()[0].lower()
     assert re.findall(r"^## (.+)$", DETAIL, re.M) == DETAIL_HEADINGS
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     tail = DETAIL.split("## What broke while building it")[1].strip()
     assert "Filled in after" not in tail and 3 <= len([l for l in tail.splitlines() if l.startswith("- ")]) <= 6 and "A separate review" in tail
 

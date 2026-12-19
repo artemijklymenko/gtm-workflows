@@ -16,7 +16,7 @@ def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
     page, detail = text(ROOT / "README.md"), text(ROOT / "notes/DETAIL.md")
     assert re.findall(r"^#{1,2} .+$", page, flags=re.M)[1:] == ["## " + h for h in PAGE_HEADS]
     assert len(page.split()) <= 900
-    assert detail.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert detail.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     assert mermaid_blocks(page) == mermaid_blocks(detail)
     short = page.split("## In short")[1].split("## The workflow")[0]
     assert re.findall(r"^- ([A-Za-z ]+):", short, flags=re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]

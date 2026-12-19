@@ -30,7 +30,7 @@ PAGE_HEADINGS = ["What this does for a revenue team", "In short", "The workflow 
 
 
 def page_and_detail():
-    """The page and the notes file that holds what used to be on it."""
+    """The page and the full write-up in notes/DETAIL.md."""
     return (HERE / "README.md").read_text(encoding="utf-8") + "\n" + (HERE / "notes/DETAIL.md").read_text(encoding="utf-8")
 
 
@@ -50,7 +50,7 @@ def test_page_has_at_most_900_words_and_the_headings_in_order():
 
 def test_detail_file_holds_what_was_cut():
     detail = (HERE / "notes/DETAIL.md").read_text(encoding="utf-8")
-    assert detail.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert detail.startswith("The full write-up behind the build's page: method, worked examples and every result.\n")
     heads = re.findall(r"^## (.+)$", detail, re.M)
     assert heads == ["What this does for a revenue team", "Limits", "What it found", "How the parts work", "What breaks, and how it was found", "What was cut",
                      "What a real hand-off has that this does not", "Decisions a team would need to make", "Run it"]

@@ -10,7 +10,7 @@ from agentkit.guard import INSTRUCTION_PATTERNS, find_instruction_like
 KIT = ROOT / "agentkit"
 PAGE = (KIT / "README.md").read_text()
 DETAIL = (KIT / "notes" / "DETAIL.md").read_text()
-README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+README = DETAIL  # the full write-up in notes/DETAIL.md carries the page's sections under their own headings
 PAGE_HEADS = ["What this does for a revenue team", "The controls on one page", "What the tests show", "Limits", "How an agent uses it", "Run and test", "More"]
 SOURCE = sorted(p for p in KIT.rglob("*.py") if "__pycache__" not in p.parts and "tests" not in p.parts)
 WORKFLOW = ROOT / ".github" / "workflows" / "agents-live-run.yml"
@@ -26,7 +26,7 @@ def prose(path):
 
 
 def check_readme_length_and_section_order():
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     heads = re.findall(r"^## (.+)$", README, re.M)
     assert heads == ["What this does for a revenue team", "The workflow on one page", "Usage example", "What the tests prove",
                      "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits",

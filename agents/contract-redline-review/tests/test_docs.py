@@ -6,7 +6,7 @@ from conftest import HERE
 
 README = (HERE / "README.md").read_text()
 DETAIL = (HERE / "notes/DETAIL.md").read_text()
-BOTH = README + "\n" + DETAIL   # the short page and the detail that used to be on it
+BOTH = README + "\n" + DETAIL   # the short page and the full write-up
 PAGE_HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 FIRST_PERSON = re.compile(r"\b(I|I'm|I've|my|me|we|we're|our|ours|us)\b", re.I)
 HEADINGS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data",
@@ -24,7 +24,7 @@ def test_page_has_at_most_900_words_and_the_nine_headings_in_order():
     assert len(README.split()) <= 900
     assert re.findall(r"^## (.+)$", README, re.M) == PAGE_HEADINGS
     assert README.startswith("# ")
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
 
 
 def test_in_short_has_four_bullets_and_says_the_scores_are_a_rules_baseline():

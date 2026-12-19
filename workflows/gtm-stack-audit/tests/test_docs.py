@@ -6,7 +6,7 @@ from stackaudit.config import HERE
 
 PAGE = (HERE / "README.md").read_text(encoding="utf-8")
 DETAIL = (HERE / "notes/DETAIL.md").read_text(encoding="utf-8")
-README = PAGE + "\n" + DETAIL  # the page and the notes file that holds what used to be on it
+README = PAGE + "\n" + DETAIL  # the page and the full write-up
 MD_FILES = [HERE / "README.md", HERE / "notes/DETAIL.md", HERE / "DESIGN.md", HERE / "notes/CHANGELOG.md", *sorted((HERE / "reports").glob("*.md"))]
 SUMMARY = {r["key"]: r for r in csv.DictReader(open(HERE / "out" / "summary.csv", encoding="utf-8"))}
 ALLOWED = "".join(p.read_text(encoding="utf-8") for p in sorted((HERE / "reports").glob("*.md"))) + "".join(
@@ -23,7 +23,7 @@ def test_readme_follows_the_pattern_and_the_length():
     assert [l for l in DETAIL.split("\n") if l.startswith("## ")] == [
         "## What this does for a revenue team", "## See it run", "## Results on the test data", "## How the parts work", "## Run it",
         "## When it stops working", "## The step to cut", "## Limits", "## Decisions a team would need to make", "## What broke while building it"]
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.\n")
     broke = DETAIL.split("## What broke while building it")[1]
     assert "Filled in after" not in broke
     assert 3 <= len([l for l in broke.split("\n") if l.startswith("- ")]) <= 6

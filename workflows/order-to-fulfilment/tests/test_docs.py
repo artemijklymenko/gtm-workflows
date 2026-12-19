@@ -9,7 +9,7 @@ from conftest import GENERATED
 BUILD = Path(__file__).resolve().parent.parent
 PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
 DETAIL = (BUILD / "notes" / "DETAIL.md").read_text(encoding="utf-8")
-README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+README = DETAIL  # the full write-up in notes/DETAIL.md carries the page's sections under their own headings
 PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 SECTIONS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
 TEXT_FILES = [BUILD / n for n in ("README.md", "notes/DETAIL.md", "DESIGN.md", "notes/CHANGELOG.md", "notes/VALIDATION.md", "reports/FLOW.md", "reports/RUNBOOK.md", "config.yaml")]
@@ -32,7 +32,7 @@ def test_readme_sections_in_order():
     heads = re.findall(r"^## (.+)$", README, flags=re.M)
     assert heads == SECTIONS
     assert PAGE.startswith("# ") and "SQLite" not in PAGE.split("\n")[0]
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
 
 
 def test_page_has_the_nine_headings_in_order_and_at_most_900_words():

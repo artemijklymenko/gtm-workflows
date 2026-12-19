@@ -69,6 +69,6 @@ A run rebuilds every output.
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result
 - [notes/VALIDATION.md](notes/VALIDATION.md), [notes/CHANGELOG.md](notes/CHANGELOG.md)
 - [reports/FLOW.md](reports/FLOW.md), [reports/RUNBOOK.md](reports/RUNBOOK.md)

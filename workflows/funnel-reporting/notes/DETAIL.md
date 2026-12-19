@@ -1,4 +1,4 @@
-Detail that used to be on the build's page. Nothing here is new.
+The full write-up behind the build's page: method, worked examples and every result.
 
 # One set of funnel numbers, with one definition each
 

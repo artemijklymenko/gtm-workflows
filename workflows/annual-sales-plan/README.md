@@ -73,6 +73,6 @@ A run rebuilds every output.
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code.
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page.
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result.
 - [notes/VALIDATION.md](notes/VALIDATION.md) and [notes/CHANGELOG.md](notes/CHANGELOG.md).
 - [reports/PLAN_MEMO.md](reports/PLAN_MEMO.md), [reports/ASSUMPTIONS.md](reports/ASSUMPTIONS.md), [reports/CHECKS.md](reports/CHECKS.md).

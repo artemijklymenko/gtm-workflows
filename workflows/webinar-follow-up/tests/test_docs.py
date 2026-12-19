@@ -5,7 +5,7 @@ from webinarflow.common import BUILD_DIR, read_csv
 
 PAGE = (BUILD_DIR / "README.md").read_text(encoding="utf-8")
 DETAIL = (BUILD_DIR / "notes" / "DETAIL.md").read_text(encoding="utf-8")
-README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+README = DETAIL  # the full write-up in notes/DETAIL.md carries the page's sections under their own headings
 PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 NUM = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?%?")
 
@@ -32,7 +32,7 @@ def test_readme_follows_the_pattern_in_order():
     assert heads == ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it", "When it stops working",
                      "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
     assert PAGE.startswith("# ")
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     broke = section(README, "What broke while building it")
     assert "Filled in after" not in broke
     assert 3 <= len([l for l in broke.split("\n") if l.startswith("- ")]) <= 6

@@ -68,6 +68,6 @@ A run rebuilds every output. The tests take about 3 to 4.5 minutes.
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code.
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page.
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result.
 - [notes/ENGINEERING.md](notes/ENGINEERING.md), [notes/FINDINGS.md](notes/FINDINGS.md), [notes/VALIDATION.md](notes/VALIDATION.md), [notes/CHANGELOG.md](notes/CHANGELOG.md) and the [glossary](../../docs/GLOSSARY.md).
 - [reports/RUNBOOK.md](reports/RUNBOOK.md), [reports/SUMMARY.md](reports/SUMMARY.md).

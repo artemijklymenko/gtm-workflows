@@ -1,11 +1,11 @@
-"""The page keeps its fixed shape. What used to be on it lives in notes/DETAIL.md and is read together with it."""
+"""The page keeps its fixed shape. The full write-up lives in notes/DETAIL.md and is read together with it."""
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "README.md").read_text(encoding="utf-8")
 DETAIL = (ROOT / "notes" / "DETAIL.md").read_text(encoding="utf-8")
-BOTH = PAGE + "\n" + DETAIL  # the page and the notes file that holds what used to be on it
+BOTH = PAGE + "\n" + DETAIL  # the page and the full write-up
 HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 
 
@@ -17,7 +17,7 @@ def test_the_page_has_the_nine_headings_in_order_and_at_most_900_words():
     assert PAGE.startswith("# ")
     assert re.findall(r"^## (.+)$", PAGE, re.M) == HEADINGS
     assert len(PAGE.split()) <= 900, len(PAGE.split())
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.\n")
     assert "```mermaid" in PAGE and PAGE.index("```mermaid") > PAGE.index("## The workflow on one page")
 
 

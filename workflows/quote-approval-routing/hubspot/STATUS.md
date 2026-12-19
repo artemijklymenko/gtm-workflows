@@ -1,6 +1,6 @@
 # HubSpot status
 
-The detailed status of the HubSpot part of the quote approval build, moved from the README, with only the file paths adjusted. Everything ran in a HubSpot developer test account. A rollup is a quote field that totals, or takes the highest or lowest of, a value on the quote's line items.
+The detailed status of the HubSpot part of the quote approval build. Everything ran in a HubSpot developer test account. A rollup is a quote field that totals, or takes the highest or lowest of, a value on the quote's line items.
 
 - Done: the written policy, a Python reference engine, and the test suite (308 tests).
 - Done: HubSpot field definitions (56 properties) generated from the policy and checked in a small simulator. The formula grammar was corrected after probing the live developer test account (see [CHANGELOG.md](../notes/CHANGELOG.md), entries D1 to D4).

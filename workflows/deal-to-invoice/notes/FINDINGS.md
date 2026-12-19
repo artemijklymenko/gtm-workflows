@@ -1,6 +1,6 @@
 # Findings in full
 
-The long statistics from the README, unchanged. All data is synthetic, the finance system is a stand-in, and the faults and gaps were injected by the same build that detects them. Nothing here is a real-world result, and nothing claims time saved. The short version is in the README under "What it found". Limits of the checks are in `VALIDATION.md`.
+All data is synthetic, the finance system is a stand-in, and the faults and gaps were injected by the same build that detects them. Nothing here is a real-world result, and nothing claims time saved. The short version is in the README under "What it found". Limits of the checks are in `VALIDATION.md`.
 
 - **Scope.** 161 closed-won deals are in the shared data and 126 of them closed in the window. All 126 enter the pipeline. 35 have an accepted quote. The other 91 have no quote in the shared data, so they fail the gate with the reason `no_accepted_quote` (owner role: sales ops) and stay in the fix queue, because the simulation has no correction for them. Earlier versions cut those 91 deals silently and reported "13 ready of 35". The 35 is a small sample and every group number below rests on few deals.
 - **Ready at close.** 13 of the 126 deals pass the gate at close (10.3 percent). 113 go to the fix queue: 91 with no accepted quote, and 22 with an accepted quote and a fixable gap, which make 28 rows, one per failed check, each with an owner role. The 91 rows for a missing quote and the 28 rows for the others make 119 rows. The reasons are in `reports/READINESS.md`.

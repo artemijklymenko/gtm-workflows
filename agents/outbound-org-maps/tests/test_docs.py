@@ -42,7 +42,7 @@ def test_page_has_at_most_900_words_and_the_nine_headings_in_order():
     assert len(README.split()) <= 900
     assert re.findall(r"^## (.+)$", README, re.M) == PAGE_SECTIONS
     assert README.startswith("# ")
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
 
 
 def test_in_short_has_four_bullets_and_says_the_scores_are_a_rules_baseline():

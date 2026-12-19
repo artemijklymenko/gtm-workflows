@@ -6,7 +6,7 @@ from funnelpack import config, dictionary
 
 B = config.BUILD_DIR
 README = (B / "README.md").read_text()
-DETAIL = (B / "notes" / "DETAIL.md").read_text()  # what used to be on the page
+DETAIL = (B / "notes" / "DETAIL.md").read_text()  # the full write-up
 PACK = (B / "reports" / "FUNNEL_PACK_2026-11-30.md").read_text()
 
 
@@ -53,7 +53,7 @@ def test_readme_is_short_and_has_the_nine_headings_in_order():
 
 
 def test_detail_file_keeps_the_old_sections_in_order():
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     heads = [l[3:] for l in DETAIL.splitlines() if l.startswith("## ")]
     assert heads == [
         "What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data",

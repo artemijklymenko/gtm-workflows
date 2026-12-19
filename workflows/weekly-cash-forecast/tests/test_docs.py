@@ -8,7 +8,7 @@ from cashcast import util
 BUILD = util.BUILD
 PAGE = (BUILD / "README.md").read_text()
 DETAIL = (BUILD / "notes" / "DETAIL.md").read_text()
-README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+README = DETAIL  # the full write-up in notes/DETAIL.md carries the page's sections under their own headings
 PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 THEMES = {"Planning and pay", "Leads and pipeline", "Quote to cash", "Customers and partners", "Systems and governance"}
 HEADINGS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it",
@@ -47,7 +47,7 @@ def test_readme_length_and_heading_order():
     found = re.findall(r"^## (.*)$", README, re.M)
     assert found == HEADINGS
     assert PAGE.startswith("# ")
-    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert DETAIL.startswith("The full write-up behind the build's page: method, worked examples and every result.")
     bullets = [x for x in section("What broke while building it").splitlines() if x.startswith("- ")]
     assert 3 <= len(bullets) <= 6 and "Filled in after" not in README
 

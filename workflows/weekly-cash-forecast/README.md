@@ -67,6 +67,6 @@ A run rebuilds every output.
 ## More
 
 - [DESIGN.md](DESIGN.md): the thinking before the code
-- [notes/DETAIL.md](notes/DETAIL.md): everything that used to be on this page
+- [notes/DETAIL.md](notes/DETAIL.md): the full write-up: method, worked examples and every result
 - [notes/CHANGELOG.md](notes/CHANGELOG.md)
 - [reports/CASH_REPORT_2026-11-30.md](reports/CASH_REPORT_2026-11-30.md), [reports/SEED_CHECK.md](reports/SEED_CHECK.md), [reports/EARLY_WARNING.md](reports/EARLY_WARNING.md)

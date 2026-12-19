@@ -41,7 +41,7 @@ def test_each_part_of_the_page_keeps_its_limits():
 
 def test_the_detail_file_holds_what_was_cut():
     detail = (HERE / "notes/DETAIL.md").read_text(encoding="utf-8")
-    assert detail.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert detail.startswith("The full write-up behind the build's page: method, worked examples and every result.\n")
     assert re.findall(r"^## (.+)$", detail, re.M) == DETAIL_HEADINGS
     assert "[glossary](../../../docs/GLOSSARY.md)" in detail and "](../reports/charts/volume_by_stage.png)" in detail
     assert "## The one step to cut" in detail and (HERE / "notes/FINDINGS.md").exists() and "(FINDINGS.md)" in detail
