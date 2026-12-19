@@ -9,6 +9,9 @@ import yaml
 from conftest import HERE
 
 README = (HERE / "README.md").read_text()
+DETAIL = (HERE / "notes/DETAIL.md").read_text()
+BOTH = README + "\n" + DETAIL   # the short page and the detail that used to be on it
+PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 TEXT_SUFFIXES = {".md", ".py", ".yaml", ".yml", ".txt", ".csv", ".json", ".jsonl"}
 WORDS = ["seam" + "less", "ro" + "bust", "lever" + "age", "compre" + "hensive", "en" + "sures"]
 FIRST = re.compile(r"\b(" + "|".join(["I", "m" + "y", "w" + "e", "o" + "ur", "u" + "s", "m" + "e"]) + r")\b", re.IGNORECASE)
@@ -20,25 +23,35 @@ def files():
             yield p, p.relative_to(HERE).as_posix()
 
 
-def test_readme_length_and_section_order():
-    assert 120 <= len(README.splitlines()) <= 160
-    heads = re.findall(r"^## (.+)$", re.sub(r"```.*?```", "", README, flags=re.S), re.M)
+def test_page_has_at_most_900_words_and_the_nine_headings_in_order():
+    assert len(README.split()) <= 900
+    assert README.startswith("# ")
+    assert re.findall(r"^## (.+)$", re.sub(r"```.*?```", "", README, flags=re.S), re.M) == PAGE_HEADS
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    short = re.search(r"## In short\n(.*?)\n## ", README, re.S).group(1)
+    assert re.findall(r"^- ([^:]+):", short, re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
+    assert "No live model run" in short and "rules baseline" in short
+
+
+def test_detail_section_order():
+    heads = re.findall(r"^## (.+)$", re.sub(r"```.*?```", "", DETAIL, flags=re.S), re.M)
     assert heads == ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "Where the model is used, and where it is not", "Run it",
                      "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make",
                      "What broke while building it"]
-    tail = README.split("## What broke while building it")[1]
+    tail = DETAIL.split("## What broke while building it")[1]
     assert "Filled in after" not in tail and 3 <= len(re.findall(r"^- ", tail, re.M)) <= 6
 
 
 def test_what_this_does_is_short_and_the_limits_are_at_most_six():
-    body = re.search(r"## What this does for a revenue team\n(.*?)## The workflow", README, re.S).group(1)
-    assert len(body.split()) <= 120
+    body = re.search(r"## What this does for a revenue team\n(.*?)## In short", README, re.S).group(1)
+    assert len(body.split()) <= 90
     limits = re.search(r"## Limits\n(.*?)\n## ", README, re.S).group(1)
     assert len(re.findall(r"^- ", limits, re.M)) <= 6
 
 
 def test_the_flowchart_has_8_to_16_nodes():
     chart = re.search(r"```mermaid\n(.*?)```", README, re.S).group(1)
+    assert chart == re.search(r"```mermaid\n(.*?)```", DETAIL, re.S).group(1)
     nodes = set(re.findall(r"\b([A-Z])(?:\[|\{)", chart))
     assert 8 <= len(nodes) <= 16
 
@@ -50,25 +63,31 @@ def test_readme_numbers_match_the_summary():
                  f"{d['audited']:,} audited", f"{round(e['passed'])} of {e['total']} eval cases",
                  f"kept {a['kept_out']} items", f"{a['later_months']} in later months", f"{a['reviewer_decisions']} reviewer decisions",
                  f"{s['onboarding_ready']} ready"):
-        assert text in README, text
-    assert f"{e['pass_rate'] * 100:.1f}%" in README
+        assert text in BOTH, text
+    assert f"{e['pass_rate'] * 100:.1f}%" in BOTH
     pr, hard = e["per_rule"], {c["name"]: c for c in e["checks"]}
-    assert f"C02 recall {pr['C02']['recall']:.3f}" in README and f"C06 recall {pr['C06']['recall']:.3f}" in README
-    assert f"recall on high-severity violations was {hard['tag:high_severity_violation']['actual']:.3f}" in README.lower().replace("Recall on", "recall on")
+    assert f"C02 recall {pr['C02']['recall']:.3f}" in BOTH and f"C06 recall {pr['C06']['recall']:.3f}" in BOTH
+    assert f"recall on high-severity violations was {hard['tag:high_severity_violation']['actual']:.3f}" in BOTH.lower().replace("Recall on", "recall on")
     cs = s["cue_screen_on_evals"]
-    assert f"{cs['missed']} of {cs['violations']} violation passages" in README
+    assert f"{cs['missed']} of {cs['violations']} violation passages" in BOTH
+    found = re.search(r"## What it found\n(.*?)\n## ", README, re.S).group(1)
+    assert 1 <= len(re.findall(r"^- ", found, re.M)) <= 6
+    for text in (f"{d['later_skipped_pct']}%", f"{d['later_skipped']:,} of {d['later_passages']:,}", f"{d['model_calls']} calls", f"{round(e['passed'])} of {e['total']} eval cases",
+                 f"{e['pass_rate'] * 100:.1f}%", f"C02 recall {pr['C02']['recall']:.3f}", f"{cs['missed']} of {cs['violations']} violation passages", f"kept {a['kept_out']} items",
+                 f"{a['reviewer_decisions']} reviewer decisions", f"{s['onboarding_ready']} ready"):
+        assert text in found, text
     c8 = s["rule_findings"]["C08"]
-    assert f"{c8} of {sum(s['rule_findings'].values())} distinct findings" in README
+    assert f"{c8} of {sum(s['rule_findings'].values())} distinct findings" in BOTH
 
 
 def test_pasted_example_lines_exist_in_the_run_files():
-    for block in re.findall(r"```\n(F-[^\n]+(?:\nF-[^\n]+)*)\n```", README):
+    for block in re.findall(r"```\n(F-[^\n]+(?:\nF-[^\n]+)*)\n```", DETAIL):
         for line in block.splitlines():
             head = line.split(",...")[0]
             month = head.split(",")[1]
             assert head in (HERE / "out" / "findings" / f"{month}.csv").read_text(), head
     notice = (HERE / "out" / "notices" / "2026-07" / "P-044.md").read_text()
-    for line in re.search(r"## 1\. No guaranteed.*?```", README, re.S).group(0).splitlines()[1:-1]:
+    for line in re.search(r"## 1\. No guaranteed.*?```", DETAIL, re.S).group(0).splitlines()[1:-1]:
         if line.strip():
             assert line in notice, line
 
