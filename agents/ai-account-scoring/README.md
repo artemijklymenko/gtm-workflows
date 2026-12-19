@@ -48,7 +48,7 @@ A failing brief is never dropped or fixed silently. It goes to the queue with th
 - No live model has been run. There was no API key, so brief quality is unknown. A live client is built and switched off.
 - Data is synthetic (a fictional company, Nethbrook). The build claims no real-world result.
 - The automatic checks catch crude failures only. The person who approves is the real control.
-- Two design changes made after an independent review wait for the owner to confirm: keeping the score hidden until it passes the bar, and where the approval boundary sits.
+- Two design changes made after an independent review are open decisions: keeping the score hidden until it passes the bar, and where the approval boundary sits.
 - The audit log is append-only by convention only. Anyone with write access to the folders can forge an approved file and a matching audit line.
 
 ## In a real stack
