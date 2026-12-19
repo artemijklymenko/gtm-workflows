@@ -11,7 +11,8 @@ from agentkit.audit import verify
 from agentkit.examples.minimal_agent.agent import HERE, SCHEMA, baseline_classify, main
 from agentkit.manifest import load_manifest
 
-README = (ROOT / "agentkit" / "README.md").read_text()
+PAGE = (ROOT / "agentkit" / "README.md").read_text()
+README = (ROOT / "agentkit" / "notes" / "DETAIL.md").read_text()  # the old page, under its old headings
 
 
 def readme_block(heading, lang):
@@ -70,3 +71,8 @@ def test_readme_usage_example_runs_and_prints_what_it_says():
     with redirect_stdout(buf):
         exec(compile(code, "README usage example", "exec"), {"__name__": "readme"})
     assert buf.getvalue().strip() == readme_block("## Usage example", "text").strip()
+
+
+def test_the_short_page_shows_the_same_usage_example_and_output():
+    assert re.search(r"```python\n(.*?)```", PAGE, re.S).group(1) == readme_block("## Usage example", "python")
+    assert re.findall(r"```text\n(.*?)```", PAGE, re.S)[0].strip() == readme_block("## Usage example", "text").strip()

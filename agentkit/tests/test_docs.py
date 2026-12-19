@@ -8,10 +8,13 @@ from conftest import ROOT
 from agentkit.guard import INSTRUCTION_PATTERNS, find_instruction_like
 
 KIT = ROOT / "agentkit"
-README = (KIT / "README.md").read_text()
+PAGE = (KIT / "README.md").read_text()
+DETAIL = (KIT / "notes" / "DETAIL.md").read_text()
+README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+PAGE_HEADS = ["What this does for a revenue team", "The controls on one page", "What the tests show", "Limits", "How an agent uses it", "Run and test", "More"]
 SOURCE = sorted(p for p in KIT.rglob("*.py") if "__pycache__" not in p.parts and "tests" not in p.parts)
 WORKFLOW = ROOT / ".github" / "workflows" / "agents-live-run.yml"
-PROSE = [KIT / "README.md", KIT / "DESIGN.md", KIT / "notes/CHANGELOG.md"]
+PROSE = [KIT / "README.md", KIT / "notes/DETAIL.md", KIT / "DESIGN.md", KIT / "notes/CHANGELOG.md"]
 BANNED_WORDS = ("seamless", "robust", "leverage", "comprehensive", "ensures")
 DASHES = {"\u2014", "\u2013"}
 FIRST_PERSON = re.compile(r"\b(I|my|we|our|us|me)\b", re.I)
@@ -23,14 +26,24 @@ def prose(path):
 
 
 def check_readme_length_and_section_order():
-    n = len(README.splitlines())
-    assert 120 <= n <= 160
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
     heads = re.findall(r"^## (.+)$", README, re.M)
     assert heads == ["What this does for a revenue team", "The workflow on one page", "Usage example", "What the tests prove",
                      "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits",
                      "Decisions a team would need to make", "What broke while building it"]
     review = README.split("## What broke while building it")[1]
     assert "Filled in after" not in review and 3 <= len(re.findall(r"^- ", review, re.M)) <= 6
+
+
+def check_page_has_its_headings_in_order_and_at_most_900_words():
+    assert re.findall(r"^#{1,2} .+$", PAGE, re.M)[1:] == ["## " + h for h in PAGE_HEADS]
+    assert len(PAGE.split()) <= 900
+    assert len(PAGE.split("## What this does for a revenue team")[1].split("## ")[0].split()) <= 90
+    assert re.findall(r"```mermaid\n.*?```", PAGE, re.S) == re.findall(r"```mermaid\n.*?```", DETAIL, re.S)
+    assert re.findall(r"```python\n.*?```", PAGE, re.S) == re.findall(r"```python\n.*?```", DETAIL, re.S)
+    limits = PAGE.split("## Limits")[1].split("## ")[0]
+    assert len(re.findall(r"^- ", limits, re.M)) <= 6 and "synthetic" in limits and "invented" in limits and "real-world" in limits
+    assert f"matches {len(INSTRUCTION_PATTERNS)} listed patterns" in PAGE
 
 
 def check_readme_what_this_does_is_short_and_limits_has_six_or_fewer_bullets():
@@ -149,6 +162,7 @@ def check_existing_live_workflow_untouched():
 def test_readme_shape_and_numbers(tmp_path):
     """Readme shape and numbers."""
     for check in (
+            check_page_has_its_headings_in_order_and_at_most_900_words,
             check_readme_length_and_section_order,
             check_readme_what_this_does_is_short_and_limits_has_six_or_fewer_bullets,
             check_mermaid_node_count,
