@@ -148,16 +148,24 @@ def test_chart_titles_must_fit_on_one_line():
 def test_readme_carries_the_generated_early_warning_sentence_and_the_limits_block(result):
     from forecastlib.reports import warning_sentence
     readme = (Path(run.__file__).parent / "README.md").read_text(encoding="utf-8")
+    detail = (Path(run.__file__).parent / "notes/DETAIL.md").read_text(encoding="utf-8")
     findings = (Path(run.__file__).parent / "notes/FINDINGS.md").read_text(encoding="utf-8")
-    assert warning_sentence(result[0]) in readme + findings     # the statistics moved from the README to notes/FINDINGS.md
+    assert warning_sentence(result[0]) in readme + detail + findings     # the statistics moved from the README to notes/
     assert "Built with an AI coding assistant" not in readme     # stated once, in the top-level README
-    first = "\n".join(readme.splitlines()[:30]).lower()
-    assert "## limits" in first and "synthetic" in first and "not connected to a crm" in first and "three finished quarters" in first
-    order = ["## What this does for a revenue team", "## Limits", "## The workflow on one page", "## What it found", "## Definitions"]
-    positions = [readme.index(h) for h in order]
-    assert positions == sorted(positions) and readme.index("## Limits") < readme.index("```mermaid") < readme.index("## What it found")
-    assert "Limits in short" not in readme and "[glossary](../../docs/GLOSSARY.md)" in readme.split("```mermaid")[0]
-    assert "cannot be proven from the git history" in first and "on 20 deals" in readme.split("## What it found")[1] and "46 for all flags" in readme
+    limits = readme.split("## Limits\n")[1].split("\n## ")[0].lower()
+    assert "synthetic" in limits and "not connected to a crm" in limits and "three finished quarters" in limits
+    assert "cannot be proven from the git history" in limits
+    assert [l for l in readme.splitlines() if l.startswith("## ")] == [
+        "## What this does for a revenue team", "## In short", "## The workflow on one page", "## What it found", "## Limits",
+        "## In a real stack", "## Run it", "## More"]
+    assert len(readme.split()) <= 900
+    assert len(readme.split("## What this does for a revenue team\n")[1].split("\n## ")[0].split()) <= 90
+    assert len([l for l in readme.split("## What it found\n")[1].split("\n## ")[0].splitlines() if l.startswith("- ")]) <= 6
+    assert len([l for l in readme.split("## Limits\n")[1].split("\n## ")[0].splitlines() if l.startswith("- ")]) <= 6
+    assert detail.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    assert [l for l in detail.splitlines() if l.startswith("## ")][:2] == ["## What this does for a revenue team", "## Limits"]
+    assert "[glossary](../../docs/GLOSSARY.md)" in readme and "[glossary](../../../docs/GLOSSARY.md)" in detail
+    assert "on 20 deals" in readme.split("## What it found")[1] and "46 for all flags" in readme
     assert "Decisions for" not in readme and "—" not in readme
     assert len(readme.splitlines()) <= 160
     for block in re.findall(r"```mermaid(.*?)```", readme, re.S):
