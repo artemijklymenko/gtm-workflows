@@ -4,50 +4,67 @@ import re
 import yaml
 from stackaudit.config import HERE
 
-README = (HERE / "README.md").read_text(encoding="utf-8")
-MD_FILES = [HERE / "README.md", HERE / "DESIGN.md", HERE / "notes/CHANGELOG.md", *sorted((HERE / "reports").glob("*.md"))]
+PAGE = (HERE / "README.md").read_text(encoding="utf-8")
+DETAIL = (HERE / "notes/DETAIL.md").read_text(encoding="utf-8")
+README = PAGE + "\n" + DETAIL  # the page and the notes file that holds what used to be on it
+MD_FILES = [HERE / "README.md", HERE / "notes/DETAIL.md", HERE / "DESIGN.md", HERE / "notes/CHANGELOG.md", *sorted((HERE / "reports").glob("*.md"))]
 SUMMARY = {r["key"]: r for r in csv.DictReader(open(HERE / "out" / "summary.csv", encoding="utf-8"))}
 ALLOWED = "".join(p.read_text(encoding="utf-8") for p in sorted((HERE / "reports").glob("*.md"))) + "".join(
     p.read_text(encoding="utf-8") for p in sorted((HERE / "out").glob("*.csv")))
 
 
 def test_readme_follows_the_pattern_and_the_length():
-    lines = README.split("\n")
-    assert 120 <= len(lines) <= 160
+    lines = PAGE.split("\n")
+    assert len(PAGE.split()) <= 900
     heads = [l for l in lines if l.startswith("## ")]
-    assert heads == ["## What this does for a revenue team", "## The workflow on one page", "## See it run", "## Results on the test data", "## How the parts work", "## Run it",
-                     "## When it stops working", "## The step to cut", "## Limits", "## Decisions a team would need to make", "## What broke while building it"]
+    assert heads == ["## What this does for a revenue team", "## In short", "## The workflow on one page", "## What it found", "## Limits", "## In a real stack",
+                     "## Run it", "## More"]
     assert lines[0].startswith("# ")
-    broke = README.split("## What broke while building it")[1]
+    assert [l for l in DETAIL.split("\n") if l.startswith("## ")] == [
+        "## What this does for a revenue team", "## See it run", "## Results on the test data", "## How the parts work", "## Run it",
+        "## When it stops working", "## The step to cut", "## Limits", "## Decisions a team would need to make", "## What broke while building it"]
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    broke = DETAIL.split("## What broke while building it")[1]
     assert "Filled in after" not in broke
     assert 3 <= len([l for l in broke.split("\n") if l.startswith("- ")]) <= 6
 
 
-def test_what_this_does_is_at_most_120_words():
-    body = README.split("## What this does for a revenue team")[1].split("##")[0]
-    assert len(body.split()) <= 120
+def test_what_this_does_is_at_most_90_words():
+    body = PAGE.split("## What this does for a revenue team")[1].split("##")[0]
+    assert len(body.split()) <= 90
+
+
+def test_in_short_has_the_four_bullets_and_found_has_at_most_six():
+    short = PAGE.split("## In short")[1].split("## The workflow")[0]
+    assert [l.split(":")[0] for l in short.split("\n") if l.startswith("- ")] == ["- Rule", "- Boundary", "- Decision for a team", "- Result on the synthetic data"]
+    assert "€31,728 to €46,644" in short
+    found = PAGE.split("## What it found")[1].split("## Limits")[0]
+    assert len([l for l in found.split("\n") if l.startswith("- ")]) <= 6
 
 
 def test_limits_has_at_most_six_bullets_and_says_synthetic():
-    limits = README.split("## Limits")[1].split("## ")[0]
+    limits = PAGE.split("## Limits")[1].split("## ")[0]
     assert len([l for l in limits.split("\n") if l.startswith("- ")]) <= 6
     assert "synthetic" in limits and "invented" in limits and "real-world" in limits
 
 
 def test_mermaid_flowchart_has_8_to_16_nodes():
-    block = README.split("```mermaid")[1].split("```")[0]
+    block = PAGE.split("```mermaid")[1].split("```")[0]
     nodes = set(re.findall(r"^\s*([A-Z]+)(?:\[|\s*-->|\s*-\.)", block, flags=re.M)) | set(re.findall(r"-->\s*(?:\|[^|]*\|\s*)?([A-Z]+)\[", block))
     assert 8 <= len(nodes) <= 16, nodes
 
 
 def test_chart_files_exist_and_are_embedded():
-    for n in re.findall(r"!\[[^\]]*\]\((reports/charts/[^)]+)\)", README):
+    for n in re.findall(r"!\[[^\]]*\]\((reports/charts/[^)]+)\)", PAGE):
         assert (HERE / n).exists(), n
-    assert len(re.findall(r"!\[[^\]]*\]\(reports/charts/", README)) >= 1
+    for n in re.findall(r"!\[[^\]]*\]\(\.\./(reports/charts/[^)]+)\)", DETAIL):  # links in notes/ go one level up
+        assert (HERE / n).exists(), n
+    assert len(re.findall(r"!\[[^\]]*\]\(reports/charts/", PAGE)) >= 1
+    assert len(re.findall(r"!\[[^\]]*\]\(\.\./reports/charts/", DETAIL)) >= 3
 
 
 def test_worked_example_lines_are_pasted_from_the_files():
-    block = README.split("## See it run")[1].split("```")[1]
+    block = DETAIL.split("## See it run")[1].split("```")[1]
     corpus = {p: p.read_text(encoding="utf-8") for p in list((HERE / "inputs").glob("*.csv")) + list((HERE / "out").glob("*.csv")) + list((HERE / "reports").glob("*.md"))}
     lines = [l for l in block.split("\n") if l.strip()]
     assert len(lines) >= 4
