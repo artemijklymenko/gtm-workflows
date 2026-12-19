@@ -58,7 +58,7 @@ Modules: `schema`, `model`, `guard`, `approval`, `audit`, `evals`, `manifest`, `
 | Time | `FixedClock` passed in, never the wall clock | Runs are repeatable byte for byte. |
 | Manifest | every write tool needs approval `required` or `auto-logged`. High risk needs `required` on every write tool. | The registry can then trust a manifest without reading the code. |
 
-Choices made without anyone to ask (the brief left them open):
+Choices made without anyone to ask:
 
 - Result shape: a failed model step returns `ModelResult(data=None, failure=<code>, errors=[...])`. It does not raise, so one bad record does not stop a batch. Cap, auth and fatal errors do raise, because the whole run must stop.
 - A transient error that is still there after the one retry fails that step (`failure` is `unavailable`) and the run goes on, because the call cap bounds the cost. Auth errors and other non-transient errors stop the run.
