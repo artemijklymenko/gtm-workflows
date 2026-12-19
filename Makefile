@@ -21,7 +21,7 @@ test:  ## Test the shared data, the tools and every build (a few minutes)
 run:  ## Rebuild every build's reports with its run command (a few minutes)
 	$(PYTHON) tools/ci_matrix.py --commands run | sh -e
 
-check: lint  ## Repo checks, catalogue check and lint
+check: lint  ## Repo checks, catalogue check and lint. The names check runs only when GTM_NAMES_FILE is set
 	$(PYTHON) tools/check_repo.py
 	$(PYTHON) tools/catalogue.py --check
 

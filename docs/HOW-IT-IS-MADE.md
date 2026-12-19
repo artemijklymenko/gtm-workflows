@@ -88,9 +88,9 @@ They do not protect against:
 
 - **Synthetic data only.** The company, its customers, reps and prices are invented, and every name is generated. No customer data and no personal data.
 - **No keys in files.** A key is read from the environment, scrubbed from error text, and the build does nothing when it is missing. A repo check fails CI on a key-shaped string.
-- **No real company or product names**, apart from a short allow list with a reason for each entry. A repo check enforces it.
+- **No real company or product names**, apart from a short allow list with a reason for each entry. The check for this runs on the author's machine against a private word list that is not in the repository. CI does not have the list, so it prints one line and skips that check.
 - **Normal CI contacts no outside service and needs no secret.** Three other workflows can reach one. Two can call a live model: each starts only by hand or from a named branch, does nothing unless a request file says `run: true` and the key exists, sends synthetic cases only, and has a cap on calls and tokens. The third writes test records to a CRM developer test account and refuses any other kind of account.
 
 ## Checks
 
-`make check` runs what CI runs besides the tests: links, wording, key-shaped strings, real names, the layout of each build folder, the catalogue against the `build.yaml` files, and lint. `make test` runs every test set, and `make run` rebuilds every output. Commands for one build are in the [running guide](RUNNING.md).
+`make check` runs what CI runs besides the tests: links, wording, key-shaped strings, the layout of each build folder, the catalogue against the `build.yaml` files, and lint. `make test` runs every test set, and `make run` rebuilds every output. Commands for one build are in the [running guide](RUNNING.md).

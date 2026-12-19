@@ -23,7 +23,7 @@ The first test run checks the shared data. The next two lines run the quote appr
 | `make test` | Tests the shared data, the tools and every build. Takes a few minutes. |
 | `make run` | Runs every build's run command, including any extra steps, and so rebuilds their reports. Takes a few minutes. |
 | `make test-<name>` and `make run-<name>` | The same for one build, for example `make test-deal-to-invoice`. |
-| `make check` | Lint, the repo checks (links, wording, secrets, real names, layout) and the catalogue check. |
+| `make check` | Lint, the repo checks (links, wording, secrets, layout) and the catalogue check. The real-names check also runs when `GTM_NAMES_FILE` points to a word list kept outside the repo; without it that one check is skipped. |
 | `make lint` | Lint only. |
 | `make catalogue` | Rewrites `docs/CATALOGUE.md`, `docs/catalogue.json` and the front page tables from the `build.yaml` files. |
 

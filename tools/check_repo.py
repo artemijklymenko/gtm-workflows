@@ -3,14 +3,14 @@
     python tools/check_repo.py [--root PATH]
 
 Checks: links, first-person, dashes, secrets, names, structure, headline, size, junk, eol.
+The names check needs a private word list: set GTM_NAMES_FILE to its path, outside the repo. Without it that check is skipped.
 Justified exceptions go in tools/check_repo_allow.txt, one per line: `<check> <path-glob>  # reason`.
 """
 from __future__ import annotations
 
 import argparse
 import fnmatch
-import hashlib
-import json
+import os
 import re
 import subprocess
 import sys
@@ -172,34 +172,50 @@ def check_secrets(root: Path, files: list[str], report: Report) -> None:
                     break
 
 
-def name_hash(token: str, salt: str) -> str:
-    return hashlib.sha256(f"{salt}:{token}".encode()).hexdigest()[:16]
+NAMES_ENV = "GTM_NAMES_FILE"
+
+
+def load_names(path: Path) -> dict[str, str]:
+    """Read the private word list: a `[group]` line starts a group, every other line is one lowercase word, `#` starts a comment."""
+    lookup: dict[str, str] = {}
+    group = "blocked"
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.split("#", 1)[0].strip().lower()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            group = line[1:-1].strip() or "blocked"
+        elif re.fullmatch(r"[a-z0-9]{3,}", line):
+            lookup[line] = group
+    return lookup
 
 
 def check_names(root: Path, files: list[str], report: Report) -> None:
-    """No real company or product names. The list is stored as salted hashes so that the names themselves are not in the repo.
+    """No real company or product names. The word list is private and is never in the repo.
 
-    Groups: `blocked` (never), `integration` (the CRM one build ran in), `model` (the live model provider), `social`.
-    Each group has its own check name (`names-blocked`, `names-integration`, ...) so the allow list can be specific.
+    The path to it comes from the environment variable named in NAMES_ENV. Without it the check is skipped with one line,
+    which is what happens in CI. Groups in the list (`blocked`, `integration`, `model`, `social`) each get their own check
+    name (`names-blocked`, `names-integration`, ...) so the allow list can be specific.
     """
-    path = root / "tools" / "names_hashes.json"
-    if not path.is_file():
+    source = os.environ.get(NAMES_ENV, "").strip()
+    if not source:
+        print(f"names: skipped, {NAMES_ENV} is not set")
         return
-    data = json.loads(path.read_text(encoding="utf-8"))
-    lookup = {h: group for group, hashes in data["groups"].items() for h in hashes}
-    salt = data["salt"]
-    cache: dict[str, str | None] = {}
+    path = Path(source).expanduser().resolve()
+    if not path.is_file():
+        print(f"names: skipped, the file {NAMES_ENV} points to was not found")
+        return
+    if path.is_relative_to(root.resolve()):
+        report.add("names-list", "tools/check_repo.py", f"the file {NAMES_ENV} points to is inside the repository; keep it outside")
+        return
+    lookup = load_names(path)
     for name in files:
-        if not is_text(name) or name == "tools/names_hashes.json":
+        if not is_text(name):
             continue
         for number, line in enumerate((root / name).read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             for token in set(re.findall(r"[a-z0-9]+", line.lower())):
-                if len(token) < 3:
-                    continue
-                if token not in cache:
-                    cache[token] = lookup.get(name_hash(token, salt))
-                if cache[token]:
-                    report.add(f"names-{cache[token]}", name, f"real company or product name '{token}'", number)
+                if token in lookup:
+                    report.add(f"names-{lookup[token]}", name, f"real company or product name '{token}'", number)
 
 
 def check_structure(root: Path, report: Report) -> list[dict]:
