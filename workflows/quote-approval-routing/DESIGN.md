@@ -81,7 +81,7 @@ Still open:
 - How long do rollup fields take to fill after a line change? Upper bound only: every rollup was filled on the first read of compare, about one minute after the lines were associated. Not measured closer.
 - What does a sum, min or max rollup give for a quote with no lines? Answered on 2026-12-01: blank, for all 10 (4 quotes without lines).
 
-## 7. Open decisions (owner to confirm)
+## 7. Open decisions
 
 - The policy numbers in the YAML are a first draft. Please review them.
 - The approver roles: Sales Manager, VP Sales, Finance, Deal Desk.
@@ -124,7 +124,7 @@ its values (the `representable` rule the formula tests use, now kept in `hubspot
 
 | Category | What | Why |
 | --- | --- | --- |
-| example | The 9 files in `examples/quotes` | The reference quotes the owner knows. Each outcome and approver is covered. |
+| example | The 9 files in `examples/quotes` | The reference quotes. Each outcome and approver is covered. |
 | discount_band_edge | Annual list at the band limit and one cent over it (20,000 and 75,000), same discount | The band changes at the limit, so the approver changes. A rounding or comparison slip shows here. |
 | discount_tier_edge | In each band, the first tier limit and the last tier limit, each at the limit and 0.01 points over | The approver changes at each limit. Tests `<=` against `<` and the rounded discount. |
 | term_edge | Each edge of the term table: the first and last month of every row, and one month without auto-renew | The term rule picks a row by range. Covers the row that does not exist (1 month without auto-renew). |

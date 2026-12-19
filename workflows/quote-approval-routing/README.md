@@ -33,7 +33,7 @@ The approval workflow would read only the one field. This diagram is a design. T
 
 ## What it found
 
-- A negative one-time line hid a discount: a quote with a one-time credit auto-approved at "0% discount". It now goes to the deal desk. This rule change needs the owner's confirmation.
+- A negative one-time line hid a discount: a quote with a one-time credit auto-approved at "0% discount". It now goes to the deal desk. This rule change would need the deal desk to confirm it.
 - A wrong approver name in a reason passed all 164 tests that existed at the time until an independent review caught it. The tests now check the exact reason text.
 - Two implementations of the policy disagreed on absurdly large values (a quantity of 1e30), so sanity limits now apply in both and in the CRM formulas.
 - The live CRM test account treated blank inputs differently from the design. In the simulator, 31 of 63,954 grid quotes then gave a wrong answer. Every comparison now checks that a value is present first.
@@ -42,12 +42,12 @@ The approval workflow would read only the one field. This diagram is a design. T
 
 ## Limits
 
-- A reference build for review. It is not a finished CRM integration, and it is not a general pricing engine.
+- A reference build. It is not a finished CRM integration, and it is not a general pricing engine.
 - Every company, price and policy here is fictional.
 - The approval workflow is shown as a design and is not built, by decision. The calculated fields ran in a HubSpot developer test account, and credit lines could not be tested there.
 - The engine and the second implementation were written from the same reading of the policy. If both misread it the same way, they agree and are both wrong.
 - Deal splitting across band edges is not caught, because each quote is judged alone. List price must come from the product catalogue, and bands use annual list value, not total contract value.
-- There is one approval ladder and the highest approver replaces the others. The Sales Manager limit rises and then falls with deal size. Both are open decisions for the owner.
+- There is one approval ladder and the highest approver replaces the others. The Sales Manager limit rises and then falls with deal size. Both are open decisions.
 
 ## In a real stack
 

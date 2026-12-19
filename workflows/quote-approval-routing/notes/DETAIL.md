@@ -13,7 +13,7 @@ Quotes wait for approval because reps do not know who must approve them, and a w
 
 ## Limits
 
-- A reference build for review. It is not a finished CRM integration, and it is not a general pricing engine.
+- A reference build. It is not a finished CRM integration, and it is not a general pricing engine.
 - Every company, price and policy here is fictional.
 - The approval workflow is shown as a design and is not built, by decision. The calculated fields ran in a HubSpot developer test account, and credit lines could not be tested there (see Status).
 - Terms are explained in the [glossary](../../../docs/GLOSSARY.md).
@@ -40,11 +40,11 @@ The approval workflow would read only the one field. A policy change changes the
 
 ## What it found
 
-- A negative one-time line hid a discount: a quote with a one-time credit auto-approved at "0% discount". It now goes to the deal desk. This is a rule change that needs the owner's confirmation.
+- A negative one-time line hid a discount: a quote with a one-time credit auto-approved at "0% discount". It now goes to the deal desk. This is a rule change that would need the deal desk to confirm it.
 - A wrong approver name in a reason passed every test until an independent review caught it. The tests now check the exact reason text and the approver each reason names.
 - Two implementations of the policy disagreed on absurdly large values, so sanity limits now apply in both, in the test grid and in the HubSpot formulas.
 - The live HubSpot account treated blank inputs differently from what the design assumed. Every comparison now checks that a value is present before using it.
-- HubSpot refuses a negative line item price, so credits cannot be entered that way at all. This is a policy question for the owner.
+- HubSpot refuses a negative line item price, so credits cannot be entered that way at all. This is a policy question for the team.
 
 Details, in order: [What breaks, and how it was found](#what-breaks-and-how-it-was-found) and [CHANGELOG.md](../notes/CHANGELOG.md).
 
@@ -91,7 +91,7 @@ The change log has the details and the test numbers: [CHANGELOG.md](../notes/CHA
 - Float maths at exact edges. A quote with exactly a 10% discount works out as 10.000000000000007% in ordinary floats, which would tip it above the "up to 10%" line. Pinned by a hand-written test. Changed: the engine uses exact decimals and rounds before comparing.
 - A wrong approver label in a reason passed every test. An independent review changed the payment-terms reason to name the discount rule's approver. All 164 tests that existed at the time and the full grid still passed. Caught by the reviewer, not by the suite. Changed: exact-text reason tests and a check on every generated quote that each reason names its own rule's approver.
 - Huge values made the two implementations disagree. A quantity of 1e30 made the engine fail with an internal error while the independent second implementation approved the quote. Caught by the review. Changed: sanity limits in the policy file (quantity 1,000,000, price 10,000,000), applied in both implementations, the test grid and the HubSpot formulas.
-- A negative one-time line hid a discount. One-time lines were ignored, so a 40,000 quote with a one-time credit of 8,000 auto-approved with "discount 0%". Caught by the review. Changed: such a quote now goes to deal desk. This is a rule change that needs the owner's confirmation.
+- A negative one-time line hid a discount. One-time lines were ignored, so a 40,000 quote with a one-time credit of 8,000 auto-approved with "discount 0%". Caught by the review. Changed: such a quote now goes to deal desk. This is a rule change that would need the deal desk to confirm it.
 - A test filter, not a formula, caused the first simulator mismatch. In the first full run of the generated formulas against the engine, 1 quote differed. In Python, `1 == True`, so the test let an integer through as a checkbox value. Fixed in the test.
 - A deliberate bug that a thin sample missed. Changing `<= 10` to `< 10` in the generated discount formula was not caught by the sampled grid slice but was caught by the edge test, so both tests stay.
 - The first CRM runs failed on a missing dependency, then on a missing secret. Run 1 stopped with `ModuleNotFoundError: No module named 'requests'`. Run 2 stopped with `HUBSPOT_TOKEN is not set`. After the secret was added, ping succeeded. Details in [hubspot/BUILD_LOG.md](../hubspot/BUILD_LOG.md).
@@ -99,7 +99,7 @@ The change log has the details and the test numbers: [CHANGELOG.md](../notes/CHA
 - A blank input did not behave as designed. The design assumed a blank in a condition counts as false, so the else branch runs. The live account returned blank for the whole `if`. In the simulator, 31 of 63,954 grid quotes then gave a wrong answer, including a blank line kind that approved a quote the engine sends to deal desk. Changed: every comparison sits behind an `is_present` check (CHANGELOG D2).
 - The API refused the first formulas. `else ... endif` gave a `ParserException` (D1). A bare reference to a text calculation gave `String is not compatible with input type: BigDecimal` (D3). `is_present(x)` on a select or checkbox was false even when set (D2). Each was found in a live run, fixed in the generator and pinned by a test.
 - Rollups (quote fields that total up, or take the highest or lowest of, line item values) cannot be created through the API: `Invalid input JSON ... Enum type must be one of: [calculation_equation, checkbox, ...]`. They were created in the HubSpot UI. The API shows their type and group but not their aggregation or source property, so the sources were proven by values (`hubspot/results/ROLLUP_CHECK.md`).
-- HubSpot refuses a negative line item price. The first seed run failed 4 cases with `Price: '-15000' was not valid (must not be negative)`. A probe showed that updating a line to a negative price fails the same way. The credit cases cannot be seeded, so the credit rules are covered by the engine and the simulator only. A policy question follows for the owner: credits cannot be entered as a negative price in HubSpot at all.
+- HubSpot refuses a negative line item price. The first seed run failed 4 cases with `Price: '-15000' was not valid (must not be negative)`. A probe showed that updating a line to a negative price fails the same way. The credit cases cannot be seeded, so the credit rules are covered by the engine and the simulator only. A policy question follows for the team: credits cannot be entered as a negative price in HubSpot at all.
 - A check that looks complete was not. The first compare passed 43 of 43 but read only five quote values, so 8 of 10 rollups were checked only through their effect on the approver. A separate read-only check of all 10 rollups was added. It also showed that two rollups cannot be told from a wrong source with the seeded data.
 
 ## What was cut and why
@@ -116,7 +116,7 @@ Stated plainly in [docs/policy.md](../docs/policy.md#known-gaps), each marked ac
 - List price must come from the product catalogue. A rep who types list equal to price shows 0% discount (open).
 - Bands use annual list value, not total contract value, so a 36-month deal is sized like a 12-month one (open).
 - Payment terms look only at days, not billing frequency (open).
-- Month-to-month needs a lower approver than a 2 to 11 month pilot. This is a first-draft choice awaiting the owner (open).
+- Month-to-month needs a lower approver than a 2 to 11 month pilot. This is a first-draft choice awaiting a decision (open).
 - There is one approval ladder and the highest approver replaces the others: a 28% discount in band B (VP Sales) with Net 45 terms (Finance) goes to Finance alone (open).
 - The Sales Manager's discount limit is 20% in band A, 25% in band B and 15% in band C, so it rises and then falls with deal size (open).
 - A line priced above list offsets discounts on other lines, band edges are cliffs, a recurring credit counts for every year of the term, and there is no cap on discount above the top tier (accepted).

@@ -37,7 +37,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 
 ## Step 0 retry, 2026-12-01: ping
 
-- Changed: `run_request.yaml` set to `[ping]` after the owner reported the secret exists.
+- Changed: `run_request.yaml` set to `[ping]` after the secret was added.
 - Run 46661271728: SUCCESS. Log lines: `Account check: portalId=<account ID> accountType=DEVELOPER_TEST dataHostingLocation=eu1`, `ping ok: token present, portal check passed`. The step env showed `HUBSPOT_TOKEN: ***`.
 - Next: step 1, discover (read only).
 
