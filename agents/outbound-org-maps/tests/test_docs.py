@@ -6,6 +6,8 @@ import yaml
 
 BUILD = Path(__file__).resolve().parent.parent
 README = (BUILD / "README.md").read_text()
+DETAIL = (BUILD / "notes/DETAIL.md").read_text()
+PAGE_SECTIONS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 RESULTS = json.loads((BUILD / "reports" / "results.json").read_text())
 
 SECTIONS = [
@@ -36,12 +38,23 @@ def mermaid_blocks(text):
     return re.findall(r"^```mermaid\n(.*?)^```", text, re.S | re.M)
 
 
-def test_readme_length_and_section_order():
-    n = len(README.splitlines())
-    assert 120 <= n <= 160, n
-    heads = re.findall(r"^## (.+)$", README, re.M)
-    assert heads == SECTIONS
+def test_page_has_at_most_900_words_and_the_nine_headings_in_order():
+    assert len(README.split()) <= 900
+    assert re.findall(r"^## (.+)$", README, re.M) == PAGE_SECTIONS
     assert README.startswith("# ")
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+
+
+def test_in_short_has_four_bullets_and_says_the_scores_are_a_rules_baseline():
+    body = section(README, "In short")
+    bullets = re.findall(r"^- (\w[\w ]*?):", body, re.M)
+    assert bullets == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
+    assert "No live model run" in body and "rules baseline" in body
+
+
+def test_detail_section_order():
+    heads = re.findall(r"^## (.+)$", DETAIL, re.M)
+    assert heads == SECTIONS
 
 
 def test_first_paragraph_and_title_name_no_tools():
@@ -49,21 +62,23 @@ def test_first_paragraph_and_title_name_no_tools():
 
 
 def test_what_this_does_is_short():
-    assert len(section(README, SECTIONS[0]).split()) <= 120
+    assert len(section(README, SECTIONS[0]).split()) <= 90
 
 
 def test_workflow_chart_node_count():
     chart = mermaid_blocks(section(README, SECTIONS[1]))[0]
+    assert chart == mermaid_blocks(section(DETAIL, SECTIONS[1]))[0]
     nodes = set(re.findall(r"\b([A-Z])(?=[\[\{ ])", chart))
     assert 8 <= len(nodes) <= 16, len(nodes)
 
 
 def test_results_section_bullets_and_charts():
-    body = section(README, SECTIONS[3])
+    body = section(DETAIL, SECTIONS[3])
     assert 4 <= len(re.findall(r"^- ", body, re.M)) <= 7
     assert "synthetic" in body
-    for path in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", README):
-        assert (BUILD / path).is_file(), path
+    for path in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", DETAIL):
+        assert (BUILD / "notes" / path).is_file(), path
+    assert 1 <= len(re.findall(r"^- ", section(README, "What it found"), re.M)) <= 6
 
 
 def test_limits_has_at_most_six_bullets_and_required_points():
@@ -71,16 +86,17 @@ def test_limits_has_at_most_six_bullets_and_required_points():
     assert len(re.findall(r"^- ", body, re.M)) <= 6
     for needle in ("synthetic", "real-world", "No live model run", "not model scores", "live/live_config.yaml"):
         assert needle in body
+    assert len(re.findall(r"^- ", section(DETAIL, "Limits"), re.M)) <= 6
 
 
 def test_broke_section_lists_what_the_review_found():
-    body = section(README, SECTIONS[-1]).strip()
+    body = section(DETAIL, SECTIONS[-1]).strip()
     bullets = [x for x in body.splitlines() if x.startswith("- ")]
     assert 3 <= len(bullets) <= 6 and "separate review" in body and "Filled in after" not in body
 
 
 def test_pasted_example_lines_exist_in_files():
-    body = section(README, "See it run")
+    body = section(DETAIL, "See it run")
     corpus = written_text() + "\n" + (BUILD / "inputs" / "contacts.csv").read_text()
     blocks, cur, kind = [], None, None
     for line in body.splitlines():
@@ -106,7 +122,7 @@ def test_pasted_example_lines_exist_in_files():
 
 
 def test_example_chart_has_no_dangling_references():
-    chart = mermaid_blocks(section(README, "See it run"))[0]
+    chart = mermaid_blocks(section(DETAIL, "See it run"))[0]
     defined = set(re.findall(r"^\s*(K\d+)\[", chart, re.M))
     used = set(re.findall(r"\bK\d+\b", chart))
     assert used <= defined
@@ -114,7 +130,17 @@ def test_example_chart_has_no_dangling_references():
 
 def test_numbers_match_results_json():
     cov, ev, plans, val, cut = (RESULTS[k] for k in ("coverage", "evals", "plans", "validation", "cut"))
-    body = section(README, SECTIONS[3])
+    body = section(DETAIL, SECTIONS[3])
+    page = section(README, "What it found")
+    for needle in (f"{cov['full']} of {cov['accounts']} accounts", f"{ev['role_accuracy'] * 100:.1f}%", f"{val['lines']['given']['accuracy'] * 100:.1f}%",
+                   f"{val['lines']['inferred']['accuracy'] * 100:.1f}%", f"{plans['accounts_with_three']} accounts get a three-step plan and {plans['accounts_with_fewer']} get fewer",
+                   f"{plans['via_assistant']} plan steps go through an assistant", f"missing at {cov['roles'][0]['missing']} of {cov['accounts']}"):
+        assert needle in body
+    assert f"{cov['full']} of {cov['accounts']} accounts" in page and f"{ev['role_accuracy'] * 100:.1f}%" in page
+    assert f"{val['lines']['given']['accuracy'] * 100:.1f}%" in page and f"{val['lines']['inferred']['accuracy'] * 100:.1f}%" in page
+    assert f"{plans['accounts_with_three']} accounts get a three-step plan and {plans['accounts_with_fewer']} get fewer" in page
+    assert f"changed {cut['signals']['plans_changed']} of {cut['accounts']} entry plans" in page and f"changed {cut['inference']['plans_changed']} of {cut['accounts']} plans" in page
+    assert f"{RESULTS['run']['drafts']['drafted']} openers were drafted and {RESULTS['run']['proposals']['pending']} are still pending" in page
     assert f"{cov['full']} of {cov['accounts']} accounts" in body
     assert f"missing at {cov['roles'][0]['missing']} of {cov['accounts']}" in body
     assert f"{plans['accounts_with_three']} accounts get a three-step plan and {plans['accounts_with_fewer']} get fewer" in body
@@ -126,7 +152,7 @@ def test_numbers_match_results_json():
     drafts = RESULTS["run"]["drafts"]["drafted"]
     assert f"{drafts} openers were drafted" in body
     assert f"{RESULTS['run']['proposals']['pending']} are still pending" in body
-    cut_body = section(README, "The step to cut")
+    cut_body = section(DETAIL, "The step to cut")
     assert f"changed {cut['signals']['plans_changed']} of {cut['accounts']} entry plans" in cut_body
     assert f"added {cut['signals']['signal_touches']} touches" in cut_body
     assert f"into {cut['signals']['step1_drafts_changed']} first openers" in cut_body
@@ -147,7 +173,7 @@ def test_build_yaml_schema_and_headline_numbers():
 
 
 def test_prose_rules_in_docs():
-    files = [BUILD / "README.md", BUILD / "DESIGN.md", BUILD / "notes/CHANGELOG.md", BUILD / "notes/VALIDATION.md"]
+    files = [BUILD / "README.md", BUILD / "notes/DETAIL.md", BUILD / "DESIGN.md", BUILD / "notes/CHANGELOG.md", BUILD / "notes/VALIDATION.md"]
     files += sorted((BUILD / "reports").glob("*.md")) + sorted((BUILD / "prompts").glob("*"))
     filler = ("seamless", "robust", "leverage", "comprehensive", "ensures", "streamline", "cutting-edge", "passionate")
     for f in files:
