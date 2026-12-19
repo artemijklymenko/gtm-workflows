@@ -1,7 +1,30 @@
 """The README keeps the shared page pattern and the main limits stay near the top."""
 from pathlib import Path
 
-README = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+import re
+
+BUILD = Path(__file__).resolve().parent.parent
+PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
+# The sections that used to be on the page now live in notes/DETAIL.md under their old headings.
+README = (BUILD / "notes" / "DETAIL.md").read_text(encoding="utf-8")
+PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
+
+
+def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
+    assert re.findall(r"^#{1,2} .+$", PAGE, flags=re.M)[1:] == ["## " + h for h in PAGE_HEADS]
+    assert len(PAGE.split()) <= 900
+    assert README.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert re.findall(r"```mermaid\n.*?```", PAGE, flags=re.S) == re.findall(r"```mermaid\n.*?```", README, flags=re.S)
+    short = PAGE.split("## In short")[1].split("## The workflow")[0]
+    assert re.findall(r"^- ([A-Za-z ]+):", short, flags=re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
+
+
+def test_the_page_keeps_its_honest_claims():
+    assert "44 of 44" in PAGE
+    assert "not built, by decision" in PAGE.split("## The workflow")[1].split("## What it found")[0]
+    limits = PAGE.split("## Limits")[1].split("## In a real stack")[0]
+    assert "not built, by decision" in limits and "credit lines could not be tested" in limits
+    assert "fictional" in limits and "a design only" in PAGE
 
 
 def test_readme_follows_the_page_pattern():
@@ -10,7 +33,7 @@ def test_readme_follows_the_page_pattern():
     assert positions == sorted(positions)
     assert README.index("## Limits") < README.index("```mermaid")
     assert "Limits in short" not in README
-    assert "[glossary](../../docs/GLOSSARY.md)" in README.split("```mermaid")[0]
+    assert "[glossary](../../../docs/GLOSSARY.md)" in README.split("```mermaid")[0]
 
 
 def test_readme_limits_are_in_the_first_30_lines_and_the_opener_does_not_overclaim():
