@@ -367,7 +367,7 @@ def experiments_md(R, answer_dir, gcfg):
     bw = R["backtest"]["alerts"]["all"]
     out = ["# Experiments: one rule changed at a time", "", SYNTH, "",
            "Rebuilt by `python workflows/buying-signal-routing/run.py`.", "",
-           "Each experiment changes one switch in a copy of the config, runs the pipeline again on the same signals, and compares with the unchanged baseline. Each hypothesis, with the ranges that would make it hold, was written and committed before the experiment was run (`notes/CHANGELOG.md` entry 26, `routing/experiments.py`). Every result is in-sample, on synthetic data. Neither change is applied to `config.yaml`. Both are for the owner to decide. The planted-signal counts need the answer file, so this page is written by the validation step.", "",
+           "Each experiment changes one switch in a copy of the config, runs the pipeline again on the same signals, and compares with the unchanged baseline. Each hypothesis, with the ranges that would make it hold, was written and committed before the experiment was run (`notes/CHANGELOG.md` entry 26, `routing/experiments.py`). Every result is in-sample, on synthetic data. Neither change is applied to `config.yaml`. Both are for the team to decide. The planted-signal counts need the answer file, so this page is written by the validation step.", "",
            "A measure counts as worse when volume, digest items, repeat alerts or wrong-account alerts rise, or when fewer planted signals reach an alert or fewer alerts open a deal. The volume measures assume that fewer alerts are better, which this data cannot say. A hit rate that rises because the removed alerts were the noise type is circular.", ""]
     rows_by = [("Alerts", bv["alerts"], lambda e: e["volume"]["alerts"]),
                ("Alerts per rep per day (mean over 2,920 rep-days)", f"{bv['mean_per_rep_day']:.3f}", lambda e: f"{e['volume']['mean_per_rep_day']:.3f}"),
@@ -435,7 +435,7 @@ def experiments_md(R, answer_dir, gcfg):
                 f"Better than the baseline: {'; '.join(better) or 'nothing'}.", "",
                 f"Alerts on planted signals: {m['tied_lost']} lost against the baseline, {m['tied_gained']} gained. Alerts overall: {m['lost']} lost, {m['gained']} gained.", "",
                 f"To watch: {spec['worse_to_watch']}", "",
-                "In-sample, on synthetic data, not applied to `config.yaml`, and for the owner to decide.", ""]
+                "In-sample, on synthetic data, not applied to `config.yaml`, and for the team to decide.", ""]
     return "\n".join(out)
 
 

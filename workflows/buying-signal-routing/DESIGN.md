@@ -187,7 +187,7 @@ The backtest report shows one worked change as a demonstration of the steps. It 
 
 The stacking bonus. It is the rule with the most state (it needs memory of earlier signals per account), the least evidence, and a person can see the stack in the account note instead. It was kept because the problem names stacking, and it is the first rule to remove if the build must shrink. The reason is upkeep cost, not a result.
 
-Revised 2026-12-01 (CHANGELOG 15), as a recommendation for the owner to decide and not as a decision. After the backtest and an independent review, the evidence points at the scoring threshold and not at stacking. Account-days that scored below the threshold and were not alerted opened a new deal as often as the alerted ones (`reports/BACKTEST.md`, "Does the scoring threshold add anything?"). Without the threshold, volume after suppression is a ceiling that stays near one item per rep-day (`reports/VOLUME.md`). The cap binds on a handful of rep-days and is not the step to cut. Stacking is part of scoring and goes with it. One limit: the generator ties planted signals to deals by type only, so the data cannot show a gain from fit, freshness or stacking in either direction. The original paragraph above is kept as written.
+Revised 2026-12-01 (CHANGELOG 15), as a recommendation, not a decision. After the backtest and an independent review, the evidence points at the scoring threshold and not at stacking. Account-days that scored below the threshold and were not alerted opened a new deal as often as the alerted ones (`reports/BACKTEST.md`, "Does the scoring threshold add anything?"). Without the threshold, volume after suppression is a ceiling that stays near one item per rep-day (`reports/VOLUME.md`). The cap binds on a handful of rep-days and is not the step to cut. Stacking is part of scoring and goes with it. One limit: the generator ties planted signals to deals by type only, so the data cannot show a gain from fit, freshness or stacking in either direction. The original paragraph above is kept as written.
 
 ## 9. How this maps into the CRM later
 
@@ -200,7 +200,7 @@ Revised 2026-12-01 (CHANGELOG 15), as a recommendation for the owner to decide a
 
 Nothing here is connected. No CRM, chat tool, email or model is called.
 
-## 10. Open decisions (owner to confirm)
+## 10. Open decisions
 
 | Choice | Current value |
 |---|---|

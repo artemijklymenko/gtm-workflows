@@ -39,7 +39,7 @@ flowchart LR
 
 - Most signals never reach a rep. The year's signals become 1,256 alerts. In this simulation each rep gets 0.430 alerts a day against an assumed 2.899 items a day (the 2.899 is an assumption about the old process, not a measurement).
 - Suppression accounts for 74.5% of the reduction from matched items to alerts, mostly because the account already has an open deal or is a customer.
-- The scoring threshold adds nothing measurable here. Account-days scored below it opened a new deal 43.6% of the time, the alerted ones 42.8%. It is the step the build recommends cutting, for the owner to confirm.
+- The scoring threshold adds nothing measurable here. Account-days scored below it opened a new deal 43.6% of the time, the alerted ones 42.8%. It is the step the build recommends cutting, for the team to confirm.
 - Website visits are scored highest and look like noise. They make up 60% of the alerts and their lift is 1.04. 56 of the 89 tied rows suppressed as recently alerted sat behind an untied website visit.
 - The backtest recovers what was planted and little else. 141 of 997 alerts with a full window sit on a planted signal and all 141 hit by construction. The other 856 hit at a lift of 1.03.
 

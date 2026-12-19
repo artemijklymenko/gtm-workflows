@@ -3,7 +3,7 @@
 DESIGN.md section 7 gives the method. Each experiment here changes one switch in the config copy (never in `config.yaml`),
 re-runs the pipeline on the same signals and compares with the baseline. The hypotheses below, with the ranges that would
 make each one hold, were written and committed before any experiment was run (CHANGELOG 26). They are in-sample on
-synthetic data, not applied, and for the owner to decide.
+synthetic data, not applied, and for the team to decide.
 
 This module never reads the answer file. The planted-signal counts need it, so they are added by the validation step
 (`validation.experiments_md`), which writes `reports/EXPERIMENTS.md`.

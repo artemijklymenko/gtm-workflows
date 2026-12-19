@@ -18,7 +18,7 @@ The filtering rules are called suppression: the account is already a customer, a
 
 - **Most signals never reach a rep.** The year's signals become 1,256 alerts. The rest are rejected at intake, set aside for a person, removed as duplicates, suppressed, or scored below the threshold (845 of them). In this simulation each rep gets 0.430 alerts a day against an assumed 2.899 items a day (the 2.899 is an assumption about the old process, not a measurement).
 - **Suppression removes most of the volume.** It accounts for 74.5% of the reduction from matched items to alerts, mostly because the account already has an open deal or is a customer.
-- **On this synthetic data the scoring threshold adds nothing measurable.** Account-days scored below it opened a new deal 43.6% of the time, the alerted ones 42.8%. The data was built so that only signal type matters, so it could not show a gain from fit, freshness or stacking. It is the step the build recommends cutting, for the owner to confirm (see "The one step to cut" below).
+- **On this synthetic data the scoring threshold adds nothing measurable.** Account-days scored below it opened a new deal 43.6% of the time, the alerted ones 42.8%. The data was built so that only signal type matters, so it could not show a gain from fit, freshness or stacking. It is the step the build recommends cutting, for the team to confirm (see "The one step to cut" below).
 - **Website visits are scored highest and look like noise.** They make up 60% of the alerts. Their lift is 1.04, and chance gives that or more in 0.2584 of the shuffles. At account level the test gives 0.0465, which may be chance. They displaced some useful signals in this data: 89 of the 465 tied rows that passed intake were suppressed as recently alerted, and 56 of those 89 sat behind an untied website visit.
 - **The backtest recovers what was planted and little else.** The alert rule looks better than comparable accounts only because the generator planted that link. Without the planted alerts the gain is gone.
 
@@ -92,7 +92,7 @@ Full counts in [VALIDATION.md](VALIDATION.md).
 
 ## The one step to cut, as a recommendation
 
-This is a recommendation for the owner to decide. Nothing was changed.
+This is a recommendation for the team to decide. Nothing was changed.
 
 The design page first named the stacking bonus, for upkeep cost and not for evidence. The evidence now points at the scoring threshold. It removes 845 signals that open deals as often as the ones it keeps (43.6% against 42.8%). Without it, the volume after suppression is 2,101 items, 0.720 per rep-day, and 1.1% of rep-days are above 3. That is a ceiling, because more alerts would make more later signals count as recently alerted. The stacking bonus is part of the same scoring step and goes with it.
 
@@ -100,7 +100,7 @@ The cap is not the step to cut. It binds on 9 rep-days and costs almost nothing.
 
 ## Two single-rule experiments (in-sample, not applied)
 
-`reports/EXPERIMENTS.md` changes one rule at a time against the unchanged baseline. The hypotheses and their ranges were committed before either run, but the ranges were written with the baseline numbers in view, so they were not blind, and the hypotheses and results were committed minutes apart. Both changes are in-sample on synthetic data, are not applied to `config.yaml`, and are for the owner to decide.
+`reports/EXPERIMENTS.md` changes one rule at a time against the unchanged baseline. The hypotheses and their ranges were committed before either run, but the ranges were written with the baseline numbers in view, so they were not blind, and the hypotheses and results were committed minutes apart. Both changes are in-sample on synthetic data, are not applied to `config.yaml`, and are for the team to decide.
 
 - **A website visit cannot alert on its own.** Alerts fall from 1,256 to 907 (27.8%, less than the 35% to 65% hypothesised), and alerts per rep per day from 0.430 to 0.311. Wrong-account alerts fall from 67 to 33. Tied rows that passed intake and reach an alert (of 465) rise from 154 to 174. What got worse: 1 alert on a planted signal is gone, and the number of alerts in the window that opened a deal falls from 427 to 341. 2 of 5 checks held, and 1 of those 2 is circular (removing the noise type raises the hit rate of what is kept).
 - **A new hire or a job advert may break through the 14-day window.** Alerts rise to 1,442, alerts per rep per day to 0.494, digest items from 10 to 18, and repeat alerts (within 14 days of an earlier alert on the account) from 0 to 206. Tied rows that passed intake and reach an alert (of 465) rise from 154 to 222, more than the 10 to 40 hypothesised. The added alerts hit at 62.7%, and 68 of the 201 added alerts are planted signals. Wrong-account alerts stay at 67. 5 of 7 checks held.

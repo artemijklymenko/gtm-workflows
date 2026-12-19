@@ -112,4 +112,4 @@ def test_the_committed_page_exists_and_says_not_applied():
     from pathlib import Path
     text = (Path(__file__).resolve().parent.parent / "reports" / "EXPERIMENTS.md").read_text(encoding="utf-8")
     assert "not applied" in text.lower() or "Neither change is applied" in text
-    assert "for the owner to decide" in text
+    assert "for the team to decide" in text
