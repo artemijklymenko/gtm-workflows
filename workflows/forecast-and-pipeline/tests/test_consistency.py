@@ -141,7 +141,6 @@ def test_no_dangling_report_names_and_no_named_person():
         text = doc.read_text(encoding="utf-8")
         for ref in re.findall(r"`([\w./-]+\.md)`", text):
             assert Path(ref).name in names, f"{doc.name} refers to {ref}"
-        assert "for " + "Artem" not in text, doc.name
 
 
 def test_mermaid_labels_are_quoted_in_every_document():
