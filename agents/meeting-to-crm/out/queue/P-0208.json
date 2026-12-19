@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "6cdee592063d0a1ce2f21af5c008302372f191abcddf276c875b238338d5f0b8",
+  "created_at": "2026-11-19T09:00:00",
+  "decided_at": "2026-11-19T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-19T09:00:00",
+  "expires_at": "2026-11-26T09:00:00",
+  "fingerprint": "6cdee592063d0a1ce2f21af5c008302372f191abcddf276c875b238338d5f0b8",
+  "id": "P-0208",
+  "note": "",
+  "payload": {
+    "deal_id": "D00743",
+    "meeting_date": "2026-11-18",
+    "note_id": "N-082",
+    "summary": "Call with Kelderby Bay Installations on 2026-11-18. The notes mention: close date, new contact, next step."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00743",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00743"
+}

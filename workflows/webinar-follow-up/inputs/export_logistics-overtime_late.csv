@@ -1,0 +1,17 @@
+reg_id,webinar_id,email,name,company,job_title,registered_at,attended,minutes_watched,poll_current_tool,poll_replacing,poll_timeline,question,updated_at
+W1-0071,logistics-overtime,sasha.j@webmail-three.example,Sasha J.,,Graduate student,2026-02-11T18:38:52,yes,15,legacy_scheduling_software,not_sure,no_timeline,,LATE
+W1-0072,logistics-overtime,sanne.s@thornburyquaycargo.example,Sanne S.,Thornbury Quay Cargo,Customer Operations Lead,2026-02-14T02:13:12,yes,16,in_house_tool,not_sure,within_3_months,,LATE
+W1-0196,logistics-overtime,rune.i@u0071.example,Rune I.,u-0071,HR Business Partner,2026-02-16T21:51:54,yes,19,in_house_tool,not_sure,no_timeline,,LATE
+W1-0268,logistics-overtime,milo.m@u0105.example,Milo M.,Company U-0105,,2026-02-14T12:24:27,yes,2,spreadsheets,not_sure,six_to_twelve_months,,LATE
+W1-0291,logistics-overtime,greta.o@u0116.example,Greta O.,u-0116,HR Business Partner,2026-02-15T20:04:28,yes,11,,,,How do you cut overtime without leaving gaps in cover?,LATE
+W1-0303,logistics-overtime,xavi.j@u0120.example,Xavi J.,U-0120 Public Body,Depot Manager,2026-02-08T10:04:17,yes,49,,,,Can dispatch reassign a driver from the map?,LATE
+W1-0330,logistics-overtime,ilan.r@u0126.example,Ilan R.,U-0126 Warehouse Operator,,2026-02-15T09:24:56,yes,48,,,,,LATE
+W1-0338,logistics-overtime,nils.k@webmail-three.example,Nils K.,,Customer Operations Lead,2026-02-17T03:06:08,yes,25,competitor_tool,evaluating,three_to_six_months,,LATE
+W1-0357,logistics-overtime,timo.w@u0137.example,Timo W.,Company U-0137,Regional Manager,2026-02-12T08:14:08,yes,54,legacy_scheduling_software,evaluating,three_to_six_months,,LATE
+W1-0362,logistics-overtime,sanne.f@nethbrook.example,Sanne F.,Nethbrook,SDR,2026-02-17T06:14:06,yes,11,legacy_scheduling_software,evaluating,six_to_twelve_months,"Hi, Can staff see shifts on their phone?",LATE
+W1-0368,logistics-overtime,alma.v@northfoldlinefreight.example,Alma V.,northfold line freight,Operations Director,2026-02-17T10:14:00,yes,20,,,,,LATE
+W1-0369,logistics-overtime,nico.g@saltmarshfreight.example,Nico G.,Salmtarsh Freight,Site Manager,2026-02-17T10:03:00,yes,54,legacy_scheduling_software,not_sure,within_3_months,,LATE
+W1-0370,logistics-overtime,milo.n@redwaterlogistics-co.example,Milo N.,Redwater Logistics,head of ops,2026-02-17T10:25:00,yes,2,spreadsheets,no,no_timeline,,LATE
+W1-0371,logistics-overtime,eli.p@u0138.example,Eli P.,U-0138 Private Clinic Group,Regional Manager,2026-02-17T10:06:00,yes,15,,,,,LATE
+W1-0372,logistics-overtime,kai.d@brightwell-group.example,Kai D.,Brightwell Works Installations,Fleet Operations Lead,2026-02-17T10:06:00,yes,35,competitor_tool,evaluating,no_timeline,,LATE
+W1-0373,logistics-overtime,kai.s@clearwellworksfreight.example,Kai S.,Clearwell Works Freight,Regional Manager,2026-02-17T10:16:00,yes,2,competitor_tool,evaluating,no_timeline,,LATE

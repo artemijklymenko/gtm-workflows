@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "2119d18ca3c6f57a03600313eaf77382518d573ab8c8835c74dbce34112b09d7",
+  "created_at": "2026-11-19T09:00:00",
+  "decided_at": "2026-11-19T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "them: name a technical contact next Friday."
+  ],
+  "executed_at": "2026-11-19T09:00:00",
+  "expires_at": "2026-11-26T09:00:00",
+  "fingerprint": "2119d18ca3c6f57a03600313eaf77382518d573ab8c8835c74dbce34112b09d7",
+  "id": "P-0216",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-20",
+    "deal_id": "D00839",
+    "flagged_note": false,
+    "meeting_date": "2026-11-18",
+    "new": "name a technical contact 2026-11-20",
+    "note_id": "N-084",
+    "old": "So the next step: Nethbrook will set up a call with their legal counsel 2026-10-31",
+    "quote": "them: name a technical contact next Friday.",
+    "text": "name a technical contact"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00839",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00839"
+}

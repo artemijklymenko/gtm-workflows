@@ -1,0 +1,183 @@
+domain,company_name,employees,field_workers,vertical,country,source
+bellwether-transport.example,Bellwether Transport,316,202,Logistics,Germany,provider_a
+birchfield-technical-services.example,Birchfield Technical Services,76,39,Field Services,France,provider_a
+brackenridge-reach-freight.example,Brackenridge Reach Freight,4580,1950,Logistics,Spain,provider_a
+brightwell-home-care.example,Brightwell Home Care,940,548,Healthcare,Portugal,provider_a
+cairnholt-freight.example,Cairnholt Freight,1682,1061,Logistics,Italy,provider_a
+clearwell-point-installations.example,Clearwell Point Installations,22,16,Logistics,Germany,provider_a
+cobalt-health-services.example,Cobalt Health Services,476,255,Healthcare,Spain,provider_a
+copperfield-freight.example,Copperfield Freight,196,92,Logistics,Poland,provider_a
+copperfield-grocers.example,Copperfield Grocers,98,158,Retail,Portugal,provider_a
+farrowdale-line-care-group.example,Farrowdale Line Care Group,318,171,Healthcare,Italy,provider_a
+farrowdale-ridge-home-garden.example,Farrowdale Ridge Home & Garden,510,182,Retail,Belgium,provider_a
+fernhill-quay-freight.example,Fernhill Quay Freight,209,126,,Italy,provider_a
+gresham-point-retail.example,Gresham Point Retail,174,91,Retail,Sweden,provider_a
+greywater-cross-courier.example,Greywater Cross Courier,417,66,Logistics,France,provider_a
+greywater-vale-logistics.example,Greywater Vale Logistics,3965,1903,Logistics,United Kingdom,provider_a
+harbor-quay-home-garden.example,Harbor Quay Home & Garden,101,,Retail,Sweden,provider_a
+hollin-engineering-services.example,Hollin Engineering Services,40,29,,Spain,provider_a
+hollin-yard-transport.example,Hollin Yard Transport,213,131,Logistics,Sweden,provider_a
+kelderby-ridge-market.example,Kelderby Ridge Market,,111,Retail,Poland,provider_a
+kelderby-works-cargo.example,Kelderby Works Cargo,355,159,Logistics,France,provider_a
+kingsmead-cross-logistics.example,Kingsmead Cross Logistics,1541,716,Logistics,Italy,provider_a
+lowmoor-logistics.example,Lowmoor Logistics,128,77,Logistics,France,provider_a
+marlow-point-installations.example,Marlow Point Installations,472,359,Field Services,Portugal,provider_a
+northfold-home-care.example,Northfold Home Care,185,77,Healthcare,France,provider_a
+northfold-works-maintenance.example,Northfold Works Maintenance,631,355,Field Services,Germany,provider_a
+p0001-facilities-maintenance-firm.example,Prospect P-0001 (facilities maintenance firm),90,65,Field Services,Ireland,provider_a
+p0002-home-improvement-store-group.example,Prospect P-0002 (home-improvement store group),387,241,Retail,Italy,provider_a
+p0004-telecom-field-crew.example,Prospect P-0004 (telecom field crew),64,46,Field Services,Denmark,provider_a
+p0006-grocery-chain.example,Prospect P-0006 (grocery chain),542,377,Retail,Austria,provider_a
+p0007-hvac-contractor.example,Prospect P-0007 (HVAC contractor),537,109,Field Services,Netherlands,provider_a
+p0008-fashion-retailer.example,Prospect P-0008 (fashion retailer),444,247,Retail,United Kingdom,provider_a
+p0009-electrical-installer.example,Prospect P-0009 (electrical installer),728,416,Field Services,Poland,provider_a
+p0013-electrical-installer.example,Prospect P-0013 (electrical installer),649,355,Field Services,Germany,provider_a
+p0014-home-care-provider.example,Prospect P-0014 (home-care provider),,126,Healthcare,United Kingdom,provider_a
+p0015-courier-network.example,Prospect P-0015 (courier network),3496,2270,Logistics,France,provider_a
+p0017-grocery-chain.example,Prospect P-0017 (grocery chain),260,132,Retail,Belgium,provider_a
+p0020-grocery-chain.example,Prospect P-0020 (grocery chain),200,108,Retail,Spain,provider_a
+p0022-fashion-retailer.example,Prospect P-0022 (fashion retailer),620,431,Retail,Spain,provider_a
+p0025-telecom-field-crew.example,Prospect P-0025 (telecom field crew),863,593,Field Services,United Kingdom,provider_a
+p0029-parcel-carrier.example,Prospect P-0029 (parcel carrier),489,273,Logistics,United Kingdom,provider_a
+p0030-electrical-installer.example,Prospect P-0030 (electrical installer),870,453,Field Services,Belgium,provider_a
+p0031-freight-forwarder.example,Prospect P-0031 (freight forwarder),183,,Logistics,Spain,provider_a
+p0032-courier-network.example,Prospect P-0032 (courier network),405,256,Logistics,France,provider_a
+p0034-courier-network.example,Prospect P-0034 (courier network),602,328,Logistics,Ireland,provider_a
+p0035-cold-chain-haulier.example,Prospect P-0035 (cold-chain haulier),593,364,Logistics,Ireland,provider_a
+p0037-fashion-retailer.example,Prospect P-0037 (fashion retailer),194,133,Retail,Ireland,provider_a
+p0039-freight-forwarder.example,Prospect P-0039 (freight forwarder),633,469,Logistics,Denmark,provider_a
+p0041-hvac-contractor.example,Prospect P-0041 (HVAC contractor),546,311,Field Services,United Kingdom,provider_a
+p0044-private-clinic-group.example,Prospect P-0044 (private clinic group),836,542,Logistics,Denmark,provider_a
+p0045-facilities-maintenance-firm.example,Prospect P-0045 (facilities maintenance firm),37,22,Field Services,Ireland,provider_a
+p0046-freight-forwarder.example,Prospect P-0046 (freight forwarder),773,488,Logistics,Spain,provider_a
+p0048-fashion-retailer.example,Prospect P-0048 (fashion retailer),734,471,Retail,Ireland,provider_a
+p0051-courier-network.example,Prospect P-0051 (courier network),296,211,,Sweden,provider_a
+p0052-freight-forwarder.example,Prospect P-0052 (freight forwarder),,962,Logistics,Belgium,provider_a
+p0054-home-improvement-store-group.example,Prospect P-0054 (home-improvement store group),320,176,Retail,Poland,provider_a
+p0055-telecom-field-crew.example,Prospect P-0055 (telecom field crew),,510,Field Services,Belgium,provider_a
+p0056-care-home-operator.example,Prospect P-0056 (care-home operator),589,388,Healthcare,Netherlands,provider_a
+p0062-courier-network.example,Prospect P-0062 (courier network),310,176,Logistics,Ireland,provider_a
+p0063-freight-forwarder.example,Prospect P-0063 (freight forwarder),677,363,Logistics,France,provider_a
+p0064-electrical-installer.example,Prospect P-0064 (electrical installer),363,249,Field Services,United Kingdom,provider_a
+p0065-hvac-contractor.example,Prospect P-0065 (HVAC contractor),211,115,Field Services,France,provider_a
+p0067-courier-network.example,Prospect P-0067 (courier network),801,421,Logistics,Spain,provider_a
+p0068-courier-network.example,Prospect P-0068 (courier network),825,563,Logistics,Ireland,provider_a
+p0070-freight-forwarder.example,Prospect P-0070 (freight forwarder),4336,2482,Logistics,France,provider_a
+p0071-telecom-field-crew.example,Prospect P-0071 (telecom field crew),57,,Field Services,France,provider_a
+p0072-parcel-carrier.example,Prospect P-0072 (parcel carrier),851,607,Logistics,Netherlands,provider_a
+p0073-home-care-provider.example,Prospect P-0073 (home-care provider),670,388,Healthcare,United Kingdom,provider_a
+p0074-home-care-provider.example,Prospect P-0074 (home-care provider),658,383,Healthcare,Austria,provider_a
+p0075-home-improvement-store-group.example,Prospect P-0075 (home-improvement store group),262,167,Retail,Denmark,provider_a
+p0076-facilities-maintenance-firm.example,Prospect P-0076 (facilities maintenance firm),31,20,Field Services,Poland,provider_a
+p0077-hvac-contractor.example,Prospect P-0077 (HVAC contractor),84,61,Field Services,Italy,provider_a
+p0080-electrical-installer.example,Prospect P-0080 (electrical installer),641,349,Field Services,Ireland,provider_a
+p0082-hvac-contractor.example,Prospect P-0082 (HVAC contractor),191,357,Field Services,Germany,provider_a
+p0085-courier-network.example,Prospect P-0085 (courier network),214,153,Logistics,United Kingdom,provider_a
+p0086-facilities-maintenance-firm.example,Prospect P-0086 (facilities maintenance firm),44,28,Field Services,United Kingdom,provider_a
+p0087-grocery-chain.example,Prospect P-0087 (grocery chain),446,227,Retail,Spain,provider_a
+p0088-facilities-maintenance-firm.example,Prospect P-0088 (facilities maintenance firm),523,344,Field Services,Spain,provider_a
+p0089-care-home-operator.example,Prospect P-0089 (care-home operator),791,410,Logistics,Spain,provider_a
+p0092-facilities-maintenance-firm.example,Prospect P-0092 (facilities maintenance firm),67,38,Field Services,Netherlands,provider_a
+p0096-hvac-contractor.example,Prospect P-0096 (HVAC contractor),691,407,Field Services,Austria,provider_a
+p0097-care-home-operator.example,Prospect P-0097 (care-home operator),656,335,Healthcare,United Kingdom,provider_a
+p0098-home-care-provider.example,Prospect P-0098 (home-care provider),288,210,Healthcare,Sweden,provider_a
+p0099-home-improvement-store-group.example,Prospect P-0099 (home-improvement store group),702,494,Retail,United Kingdom,provider_a
+p0100-care-home-operator.example,Prospect P-0100 (care-home operator),741,412,Healthcare,Ireland,provider_a
+p0101-fashion-retailer.example,Prospect P-0101 (fashion retailer),544,364,Retail,France,provider_a
+p0102-home-improvement-store-group.example,Prospect P-0102 (home-improvement store group),555,321,Retail,Italy,provider_a
+p0103-telecom-field-crew.example,Prospect P-0103 (telecom field crew),434,273,Field Services,Poland,provider_a
+p0104-facilities-maintenance-firm.example,Prospect P-0104 (facilities maintenance firm),,27,Field Services,Poland,provider_a
+p0105-facilities-maintenance-firm.example,Prospect P-0105 (facilities maintenance firm),573,362,Field Services,Poland,provider_a
+p0106-freight-forwarder.example,Prospect P-0106 (freight forwarder),4387,2632,Logistics,Poland,provider_a
+p0110-electrical-installer.example,Prospect P-0110 (electrical installer),12,7,Field Services,Belgium,provider_a
+p0112-facilities-maintenance-firm.example,Prospect P-0112 (facilities maintenance firm),21,15,Field Services,Poland,provider_a
+p0113-cold-chain-haulier.example,Prospect P-0113 (cold-chain haulier),28,15,Logistics,Denmark,provider_a
+p0114-freight-forwarder.example,Prospect P-0114 (freight forwarder),29,16,Logistics,France,provider_a
+p0115-home-improvement-store-group.example,Prospect P-0115 (home-improvement store group),24,7,,United Kingdom,provider_a
+p0117-telecom-field-crew.example,Prospect P-0117 (telecom field crew),16,6,Logistics,Belgium,provider_a
+p0119-care-home-operator.example,Prospect P-0119 (care-home operator),,13,Healthcare,United Kingdom,provider_a
+p0120-grocery-chain.example,Prospect P-0120 (grocery chain),19,15,Retail,Belgium,provider_a
+p0124-electrical-installer.example,Prospect P-0124 (electrical installer),2500,1500,Field Services,Belgium,provider_a
+p0125-food-manufacturer.example,Prospect P-0125 (food manufacturer),334,200,Other,Spain,provider_a
+p0127-bank-branch-network.example,Prospect P-0127 (bank branch network),740,444,,Netherlands,provider_a
+p0129-hotel-group.example,Prospect P-0129 (hotel group),768,461,Other,France,provider_a
+p0130-cold-chain-haulier.example,Prospect P-0130 (cold-chain haulier),80,48,Logistics,Germany,provider_a
+p0131-food-manufacturer.example,Prospect P-0131 (food manufacturer),247,148,Other,Denmark,provider_a
+p0136-parcel-carrier.example,Prospect P-0136 (parcel carrier),744,521,Logistics,Denmark,provider_a
+p0138-freight-forwarder.example,Prospect P-0138 (freight forwarder),489,273,Logistics,United Kingdom,provider_a
+p0139-facilities-maintenance-firm.example,Prospect P-0139 (facilities maintenance firm),72,39,Field Services,Netherlands,provider_a
+p0141-facilities-maintenance-firm.example,Prospect P-0141 (facilities maintenance firm),373,191,Field Services,Netherlands,provider_a
+p0142-facilities-maintenance-firm.example,Prospect P-0142 (facilities maintenance firm),77,47,Field Services,Portugal,provider_a
+p0146-electrical-installer.example,Prospect P-0146 (electrical installer),10,,Field Services,United Kingdom,provider_a
+p0147-fashion-retailer.example,Prospect P-0147 (fashion retailer),28,6,Retail,Italy,provider_a
+p0148-parcel-carrier.example,Prospect P-0148 (parcel carrier),855,506,Logistics,Italy,provider_a
+p0152-hvac-contractor.example,Prospect P-0152 (HVAC contractor),440,328,Field Services,United Kingdom,provider_a
+p0154-care-home-operator.example,Prospect P-0154 (care-home operator),70,42,Healthcare,Sweden,provider_a
+p0155-hotel-group.example,Prospect P-0155 (hotel group),150,90,Other,United Kingdom,provider_a
+p0156-courier-network.example,Prospect P-0156 (courier network),80,48,Logistics,Austria,provider_a
+p0157-cold-chain-haulier.example,Prospect P-0157 (cold-chain haulier),529,355,Logistics,Ireland,provider_a
+p0159-private-clinic-group.example,Prospect P-0159 (private clinic group),9,5,Healthcare,Ireland,provider_a
+p0162-courier-network.example,Prospect P-0162 (courier network),745,460,Logistics,Belgium,provider_a
+p0163-cold-chain-haulier.example,Prospect P-0163 (cold-chain haulier),3499,2522,Retail,France,provider_a
+p0164-fashion-retailer.example,Prospect P-0164 (fashion retailer),60,36,Retail,Sweden,provider_a
+p0165-hvac-contractor.example,Prospect P-0165 (HVAC contractor),498,340,Field Services,Italy,provider_a
+p0166-private-clinic-group.example,Prospect P-0166 (private clinic group),,153,Healthcare,Portugal,provider_a
+p0167-telecom-field-crew.example,Prospect P-0167 (telecom field crew),243,127,Field Services,Spain,provider_a
+p0168-parcel-carrier.example,Prospect P-0168 (parcel carrier),726,495,Logistics,United Kingdom,provider_a
+p0170-home-improvement-store-group.example,Prospect P-0170 (home-improvement store group),735,425,Retail,Poland,provider_a
+p0172-food-manufacturer.example,Prospect P-0172 (food manufacturer),400,240,Other,Italy,provider_a
+p0173-courier-network.example,Prospect P-0173 (courier network),80,48,Logistics,Germany,provider_a
+p0174-grocery-chain.example,Prospect P-0174 (grocery chain),,8,Retail,Italy,provider_a
+p0176-grocery-chain.example,Prospect P-0176 (grocery chain),60,36,Retail,Sweden,provider_a
+p0177-grocery-chain.example,Prospect P-0177 (grocery chain),27,15,Retail,Belgium,provider_a
+p0178-private-clinic-group.example,Prospect P-0178 (private clinic group),70,42,Healthcare,Poland,provider_a
+p0179-food-manufacturer.example,Prospect P-0179 (food manufacturer),150,90,Other,Ireland,provider_a
+p0180-freight-forwarder.example,Prospect P-0180 (freight forwarder),19,17,Logistics,Portugal,provider_a
+p0182-telecom-field-crew.example,Prospect P-0182 (telecom field crew),1041,694,Field Services,Netherlands,provider_a
+p0183-parcel-carrier.example,Prospect P-0183 (parcel carrier),1342,895,Logistics,Belgium,provider_a
+p0184-fashion-retailer.example,Prospect P-0184 (fashion retailer),766,511,Retail,Portugal,provider_a
+p0185-facilities-maintenance-firm.example,Prospect P-0185 (facilities maintenance firm),1300,867,Field Services,Belgium,provider_a
+p0186-private-clinic-group.example,Prospect P-0186 (private clinic group),1188,792,Healthcare,Netherlands,provider_a
+p0188-facilities-maintenance-firm.example,Prospect P-0188 (facilities maintenance firm),862,575,Field Services,United Kingdom,provider_a
+p0189-home-care-provider.example,Prospect P-0189 (home-care provider),1005,670,Healthcare,United Kingdom,provider_a
+p0190-home-care-provider.example,Prospect P-0190 (home-care provider),579,386,Healthcare,Denmark,provider_a
+p0193-facilities-maintenance-firm.example,Prospect P-0193 (facilities maintenance firm),484,323,Field Services,Sweden,provider_a
+p0195-courier-network.example,Prospect P-0195 (courier network),4813,2748,Logistics,Portugal,provider_a
+p0196-electrical-installer.example,Prospect P-0196 (electrical installer),42,22,,Denmark,provider_a
+p0197-grocery-chain.example,Prospect P-0197 (grocery chain),301,216,Retail,United Kingdom,provider_a
+p0198-parcel-carrier.example,Prospect P-0198 (parcel carrier),803,405,Logistics,Denmark,provider_a
+p0200-grocery-chain.example,Prospect P-0200 (grocery chain),763,477,Retail,Netherlands,provider_a
+p0201-fashion-retailer.example,Prospect P-0201 (fashion retailer),667,417,Retail,Sweden,provider_a
+p0202-care-home-operator.example,Prospect P-0202 (care-home operator),532,333,Healthcare,Ireland,provider_a
+p0203-care-home-operator.example,Prospect P-0203 (care-home operator),952,,Healthcare,United Kingdom,provider_a
+p0204-home-care-provider.example,Prospect P-0204 (home-care provider),808,479,Healthcare,Portugal,provider_a
+p0205-grocery-chain.example,Prospect P-0205 (grocery chain),498,338,Retail,Netherlands,provider_a
+p0206-home-improvement-store-group.example,Prospect P-0206 (home-improvement store group),636,330,Retail,Ireland,provider_a
+p0208-care-home-operator.example,Prospect P-0208 (care-home operator),466,327,Healthcare,Sweden,provider_a
+p0209-electrical-installer.example,Prospect P-0209 (electrical installer),748,443,Field Services,Denmark,provider_a
+p0210-fashion-retailer.example,Prospect P-0210 (fashion retailer),378,191,Retail,United Kingdom,provider_a
+p0212-hvac-contractor.example,Prospect P-0212 (HVAC contractor),43,26,Field Services,Belgium,provider_a
+p0214-care-home-operator.example,Prospect P-0214 (care-home operator),359,213,Healthcare,Sweden,provider_a
+pendle-logistics.example,Pendle Logistics,295,180,Logistics,Germany,provider_a
+pendle-maintenance.example,Pendle Maintenance,79,65,Field Services,Spain,provider_a
+pinecrest-installations.example,Pinecrest Installations,37,26,Field Services,France,provider_a
+quillgate-logistics.example,Quillgate Logistics,436,200,Logistics,Denmark,provider_a
+ridgeway-field-services.example,Ridgeway Field Services,45,35,Field Services,Spain,provider_a
+rowanbank-point-installations.example,Rowanbank Point Installations,37,23,Field Services,Italy,provider_a
+rowanbank-stores.example,Rowanbank Stores,101,53,Retail,Italy,provider_a
+saltmarsh-cross-cargo.example,Saltmarsh Cross Cargo,540,384,Logistics,Spain,provider_a
+sandford-bay-maintenance.example,Sandford Bay Maintenance,478,323,Field Services,France,provider_a
+stonebrook-line-maintenance.example,Stonebrook Line Maintenance,1000,674,Field Services,United Kingdom,provider_a
+stonebrook-works-distribution.example,Stonebrook Works Distribution,624,357,Logistics,Germany,provider_a
+thornbury-cross-medical-transport.example,Thornbury Cross Medical Transport,562,251,Healthcare,Netherlands,provider_a
+tidewell-ridge-market.example,Tidewell Ridge Market,525,,Retail,Spain,provider_a
+umber-works-courier.example,Umber Works Courier,4371,2602,Logistics,France,provider_a
+wexcombe-line-technical-services.example,Wexcombe Line Technical Services,46,29,Field Services,Netherlands,provider_a
+whitlock-bay-logistics.example,Whitlock Bay Logistics,2195,1520,Field Services,Netherlands,provider_a
+whitlock-cross-technical-services.example,Whitlock Cross Technical Services,59,48,Field Services,Spain,provider_a
+whitlock-line-engineering-services.example,Whitlock Line Engineering Services,480,392,Field Services,France,provider_a
+willowmere-technical-services.example,Willowmere Technical Services,,14,Field Services,Sweden,provider_a
+willowmere-works-courier.example,Willowmere Works Courier,1623,760,Logistics,France,provider_a
+windrush-line-maintenance.example,Windrush Line Maintenance,172,142,Field Services,France,provider_a
+yarrow-logistics.example,Yarrow Logistics,322,148,Logistics,Netherlands,provider_a
+zephyr-point-distribution.example,Zephyr Point Distribution,1000,638,Logistics,Poland,provider_a

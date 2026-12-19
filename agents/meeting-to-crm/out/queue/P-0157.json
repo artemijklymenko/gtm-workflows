@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "323783f4698a0986a3883cc6f0a6aa165f707b3561def960c8718df14007f554",
+  "created_at": "2026-11-06T09:00:00",
+  "decided_at": "2026-11-06T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-06T09:00:00",
+  "expires_at": "2026-11-13T09:00:00",
+  "fingerprint": "323783f4698a0986a3883cc6f0a6aa165f707b3561def960c8718df14007f554",
+  "id": "P-0157",
+  "note": "",
+  "payload": {
+    "deal_id": "D00222",
+    "meeting_date": "2026-11-05",
+    "note_id": "N-065",
+    "summary": "Call with Drummond Point Market on 2026-11-05. The notes mention: close date, new contact, risk."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00222",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00222"
+}

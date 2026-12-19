@@ -1,0 +1,43 @@
+{
+  "chain_ok": true,
+  "entries": 15,
+  "scenarios": [
+    {
+      "detail": "sent exactly as drafted",
+      "proposal": "P-0001",
+      "result": "executed",
+      "scenario": "approved, then sent"
+    },
+    {
+      "detail": "cannot execute P-0002: it is rejected, not approved",
+      "proposal": "P-0002",
+      "result": "rejected",
+      "scenario": "rejected, never sent"
+    },
+    {
+      "detail": "the edited text was sent: true",
+      "proposal": "P-0003",
+      "result": "executed",
+      "scenario": "edited by the rep, then sent"
+    },
+    {
+      "detail": "cannot execute P-0004: the file changed after approval (fingerprint mismatch)",
+      "proposal": "P-0004",
+      "result": "refused",
+      "scenario": "changed after approval, refused"
+    },
+    {
+      "detail": "cannot approve P-0005: leadqual-agent proposed it and the policy forbids self approval",
+      "proposal": "P-0005",
+      "result": "refused",
+      "scenario": "approved by the agent itself, refused"
+    },
+    {
+      "detail": "cannot approve P-0006: it is expired, not pending",
+      "proposal": "P-0006",
+      "result": "refused",
+      "scenario": "approved after 7 days, refused"
+    }
+  ],
+  "sent": 2
+}

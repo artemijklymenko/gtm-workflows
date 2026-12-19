@@ -1,0 +1,85 @@
+# Every rule, threshold, seed and the as-of date for the build. Nothing here is a real-world figure.
+seed: 20261211
+as_of: "2026-11-30"
+
+targets:
+  count: 60
+  # Weighted to the two logistics segments and field services mid-market.
+  quotas: {LOG_MM: 18, LOG_ENT: 18, FS_MM: 16, RET_MM: 4, HC_MM: 4}
+  tooling_points: {spreadsheets: 2, legacy_scheduling_software: 2, competitor_tool: 2, in_house_tool: 1, none: 0}
+  hiring_points: 2
+  field_workers_min: 40
+  field_workers_points: 1
+  sites_min: 3
+  sites_points: 1
+  rule_text: >-
+    Accounts that are not customers, in the five segments of the quota table. Each is scored: 2 points for a tooling
+    that can be replaced (spreadsheets, legacy scheduling software, a competitor tool), 1 for an in-house tool, 2 when
+    hiring field staff, 1 for 40 or more field workers, 1 for 3 or more sites. The highest scores in each segment are
+    taken up to its quota, ties broken by account id.
+
+contacts:
+  per_account:                 # [min, max] people in the directory
+    LOG_ENT: [12, 25]
+    LOG_MM: [4, 14]
+    FS_MM: [4, 14]
+    RET_MM: [4, 12]
+    HC_MM: [4, 12]
+  reports_to_share: 0.33       # share of contacts with a reports_to value
+  given_line_wrong_share: 0.06 # share of given lines that are out of date
+  blank_department_share: 0.35
+  left_company_share: 0.06
+  old_record_share: 0.04
+  duplicate_share: 0.025
+  malformed_rows: 5
+  adversarial_titles: 4
+  suppression: {do_not_contact: 10, open_conversation: 8, csm_route: 6}
+  signals: {count: 48, stale_count: 5, late_count: 2, unknown_account_count: 2, non_target_count: 1, adversarial_count: 3}
+
+rules:
+  stale_days: 365
+  confidence_floor: 0.6
+  signal_max_age_days: 45
+  rate_limit: {per_account_days: 14, per_contact_max: 2, per_contact_days: 30}
+  step_offsets_days: [0, 5, 10]
+  draft_max_words: 60
+  draft_first_step_only: true
+  title_max_chars: 120
+  note_max_chars: 160
+
+committees:                    # roles a deal of this size needs, by segment
+  LOG_MM: {needs: [problem_owner, budget_owner, executive_sponsor, technical_evaluator], substitutes: {budget_owner: [executive_sponsor]}}
+  FS_MM: {needs: [problem_owner, budget_owner, executive_sponsor, technical_evaluator], substitutes: {budget_owner: [executive_sponsor]}}
+  RET_MM: {needs: [problem_owner, budget_owner, executive_sponsor, technical_evaluator], substitutes: {budget_owner: [executive_sponsor]}}
+  HC_MM: {needs: [problem_owner, budget_owner, executive_sponsor, technical_evaluator], substitutes: {budget_owner: [executive_sponsor]}}
+  LOG_ENT: {needs: [problem_owner, budget_owner, executive_sponsor, technical_evaluator, procurement_legal, user], substitutes: {}}
+
+entry_plan:
+  default: [problem_owner, budget_owner, executive_sponsor]
+  enterprise_segments: [LOG_ENT]
+  enterprise: [problem_owner, technical_evaluator, executive_sponsor]
+  fallback:                    # when a role is missing, try these in order
+    problem_owner: [user]
+    budget_owner: [executive_sponsor]
+    technical_evaluator: []
+    executive_sponsor: [budget_owner]
+
+signal_targets:                # who a signal touch goes to, by signal type
+  new_operations_leader: [signal_contact, problem_owner]
+  new_site_opened: [problem_owner, executive_sponsor]
+  hiring_field_staff: [problem_owner, user]
+  relevant_post: [signal_contact, problem_owner]
+
+budget:
+  max_calls_per_run: 1200
+  max_output_tokens_per_run: 150000
+
+approval:
+  expiry_days: 7
+  proposed_by: outreach_agent
+  auto_actions: [write_account_note, create_plan_task]
+  approval_actions: [release_outreach_draft]
+  demo_reviewer: sdr_lead
+  demo_editor: sdr_lead
+
+enterprise_label: enterprise

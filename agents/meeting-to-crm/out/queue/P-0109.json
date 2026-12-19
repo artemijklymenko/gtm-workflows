@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "c20176137ff93dfd1c3c5200986a972f24350f24d5ee24a617d0f7f927e189a5",
+  "created_at": "2026-10-21T09:00:00",
+  "decided_at": "2026-10-21T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "risk: reorg in ops."
+  ],
+  "executed_at": "2026-10-21T09:00:00",
+  "expires_at": "2026-10-28T09:00:00",
+  "fingerprint": "c20176137ff93dfd1c3c5200986a972f24350f24d5ee24a617d0f7f927e189a5",
+  "id": "P-0109",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "reorganisation",
+    "deal_id": "D00836",
+    "flagged_note": false,
+    "meeting_date": "2026-10-20",
+    "new": "reorganisation",
+    "note_id": "N-045",
+    "old": "",
+    "quote": "risk: reorg in ops."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00836",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00836"
+}

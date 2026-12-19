@@ -1,0 +1,16 @@
+note_id,deal_id,field,reason,quote
+N-007,D00793,seats,hypothetical,"What if it went to 800 seats instead, would the price per seat drop?"
+N-009,D00817,close_date,contradiction,Carys R said signature by 4 November.
+N-009,D00817,close_date,contradiction,"Later Fenn B said legal cannot finish before 3 February, so signature will be 3 February."
+N-019,D00428,seats,hypothetical,q: price at 300 seats? just asking.
+N-020,D00568,close_date,no_change,Signature is still 28 Sep.
+N-041,D00787,close_date,hypothetical,"If legal clears the contract on time, they could sign on 12 November."
+N-043,D00819,close_date,hypothetical,"If legal clears it by next week, signature could be 21 November."
+N-047,D00774,close_date,no_change,"Close date stays 19 Nov, nothing has moved."
+N-053,D00756,close_date,no_change,close still 12 April.
+N-063,D00768,close_date,contradiction,Anselm R said signature by 26 December.
+N-063,D00768,close_date,contradiction,"Later Imre H said legal cannot finish before April 9, so signature will be April 9."
+N-064,D00693,close_date,contradiction,Quinn M said signature by 21 Dec.
+N-064,D00693,close_date,contradiction,"Later Nuno G said legal cannot finish before 8 May, so signature will be 8 May."
+N-071,D00320,close_date,hypothetical,if legal ok then sign 24 December?? not agreed.
+N-080,D00435,seats,hypothetical,Asked what happens to the price per seat if they went up to 300 seats.

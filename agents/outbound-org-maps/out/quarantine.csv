@@ -1,0 +1,10 @@
+file,line,reason,ref
+suppression.csv,26,suppression for a contact that is not in the directory,K9998
+contacts.csv,2,account is not on the target list,K8003
+contacts.csv,3,no contact id,A0006
+contacts.csv,13,last_verified is not a date,K8002
+contacts.csv,14,no name,K8004
+contacts.csv,896,account is not on the target list,K8001
+signals.csv,34,account is not on the target list,G033
+signals.csv,38,account is not on the target list,G037
+signals.csv,39,account is not on the target list,G038

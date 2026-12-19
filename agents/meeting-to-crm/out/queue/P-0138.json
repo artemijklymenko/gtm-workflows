@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "6cdaba60b860b7eb3f26e70f2f3452766f5a55abd38dd3d5c054a74103e95108",
+  "created_at": "2026-10-30T09:00:00",
+  "decided_at": "2026-10-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "new: Yara H - operations manager."
+  ],
+  "executed_at": "2026-10-30T09:00:00",
+  "expires_at": "2026-11-06T09:00:00",
+  "fingerprint": "6cdaba60b860b7eb3f26e70f2f3452766f5a55abd38dd3d5c054a74103e95108",
+  "id": "P-0138",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00598",
+    "flagged_note": false,
+    "meeting_date": "2026-10-29",
+    "new": "Yara H (operations_lead)",
+    "note_id": "N-055",
+    "old": "",
+    "quote": "new: Yara H - operations manager.",
+    "role": "operations_lead",
+    "text": "Yara H"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00598",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00598"
+}

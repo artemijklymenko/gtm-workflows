@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "4baa6ebbb7e2fb75d2e8c27166c15b250f16ff228320d6ff41c1f89f0feb2d8e",
+  "created_at": "2026-11-07T09:00:00",
+  "decided_at": "2026-11-07T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "risk: security review open."
+  ],
+  "executed_at": "2026-11-07T09:00:00",
+  "expires_at": "2026-11-14T09:00:00",
+  "fingerprint": "4baa6ebbb7e2fb75d2e8c27166c15b250f16ff228320d6ff41c1f89f0feb2d8e",
+  "id": "P-0171",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "security_review",
+    "deal_id": "D00103",
+    "flagged_note": false,
+    "meeting_date": "2026-11-06",
+    "new": "security_review",
+    "note_id": "N-069",
+    "old": "",
+    "quote": "risk: security review open."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00103",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00103"
+}

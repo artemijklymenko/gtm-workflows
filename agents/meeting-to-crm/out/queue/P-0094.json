@@ -1,0 +1,36 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "a5df52c970eb3b5f580f0303e7cc213892dc91324e0324ec0d037fa1aabfb944",
+  "created_at": "2026-10-16T09:00:00",
+  "decided_at": "2026-10-17T10:00:00",
+  "decided_by": "Pieter van Dalen",
+  "edits": [],
+  "evidence": [
+    "Honestly the signature will be 20 March now, not earlier."
+  ],
+  "executed_at": "2026-10-17T10:00:00",
+  "expires_at": "2026-10-23T09:00:00",
+  "fingerprint": "a5df52c970eb3b5f580f0303e7cc213892dc91324e0324ec0d037fa1aabfb944",
+  "id": "P-0094",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00825",
+    "flagged_note": false,
+    "manager_notify": false,
+    "meeting_date": "2026-10-15",
+    "new": "2027-03-20",
+    "note_id": "N-039",
+    "old": "2027-01-28",
+    "quote": "Honestly the signature will be 20 March now, not earlier."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": {
+    "deal_id": "D00825",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00825"
+}

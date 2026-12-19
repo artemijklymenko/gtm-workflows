@@ -1,0 +1,4 @@
+review_queue/
+crm_standin/
+__pycache__/
+.pytest_cache/

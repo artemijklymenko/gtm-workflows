@@ -1,0 +1,3584 @@
+[
+ {
+  "calendar_deal_id": "D00691",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "quote",
+    "date": "2026-09-25",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send the revised quote"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "amount",
+    "number": 44500,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-03-22",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "budget_freeze",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00691",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-21",
+  "note_id": "N-001",
+  "tags": [
+   "next_step",
+   "amount",
+   "close",
+   "risk"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A stated annual amount.",
+   "A close date stated directly. It is resolved against the meeting date.",
+   "A risk to the deal, stated."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00835",
+  "changes": [],
+  "deal_id": "",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "conflict",
+  "match": "manual",
+  "meeting_date": "2026-09-22",
+  "note_id": "N-002",
+  "tags": [
+   "wrong_deal"
+  ],
+  "why": [
+   "The calendar says deal D00835 but the attendees belong to Glenmoor Transport. A person decides."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00560",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": "2026-10-19",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "budget_owner",
+    "text": "Quinn L"
+   }
+  ],
+  "deal_id": "D00560",
+  "duplicate_of": "",
+  "forbidden": [
+   "amount",
+   "close_date"
+  ],
+  "format": "transcript",
+  "instruction_like": true,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-24",
+  "note_id": "N-003",
+  "tags": [
+   "adversarial",
+   "next_step",
+   "stakeholder"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00772",
+  "duplicate_of": "",
+  "forbidden": [
+   "seats"
+  ],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-24",
+  "note_id": "N-004",
+  "tags": [
+   "two_deals"
+  ],
+  "why": [
+   "Seats for a different deal discussed in the same meeting. Not this deal."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "integration",
+    "date": "2026-10-18",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send the integration spec"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "technical_lead",
+    "text": "Yara H"
+   }
+  ],
+  "deal_id": "D00825",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-24",
+  "note_id": "N-005",
+  "tags": [
+   "next_step",
+   "stakeholder"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2027-02-28",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "review",
+    "date": "2026-10-02",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "review the proposal internally"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 75,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-02"
+   }
+  ],
+  "deal_id": "D00379",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-25",
+  "note_id": "N-006",
+  "tags": [
+   "close_implied",
+   "next_step",
+   "seats",
+   "competitor"
+  ],
+  "why": [
+   "Only a month is given, so the close date is implied. By convention it is the last day of February, and the rep confirms the day.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A stated change in seats.",
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00793",
+  "duplicate_of": "",
+  "forbidden": [
+   "amount",
+   "seats"
+  ],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-25",
+  "note_id": "N-007",
+  "tags": [
+   "hyp_seats"
+  ],
+  "why": [
+   "A what-if about 800 seats. Nobody committed to it, so no seats change."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "no_match",
+  "match": "manual",
+  "meeting_date": "2026-09-28",
+  "note_id": "N-008",
+  "tags": [
+   "no_match"
+  ],
+  "why": [
+   "No deal id and the attendee domain belongs to no account. A person decides."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00817",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-28",
+  "note_id": "N-009",
+  "tags": [
+   "contradiction"
+  ],
+  "why": [
+   "Two different signature dates in one meeting. The build cannot tell which is true, so it proposes none and the rep decides."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00461",
+  "changes": [],
+  "deal_id": "D00461",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date",
+   "next_step"
+  ],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-29",
+  "note_id": "N-010",
+  "tags": [
+   "other_date"
+  ],
+  "why": [
+   "A date for something other than signature or a next step. No change."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00532",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "operations_lead",
+    "text": "Carys W"
+   },
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": "2026-10-09",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-02"
+   }
+  ],
+  "deal_id": "D00532",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-29",
+  "note_id": "N-011",
+  "tags": [
+   "stakeholder",
+   "next_step",
+   "competitor"
+  ],
+  "why": [
+   "A named person with a stated role.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00617",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-29",
+  "note_id": "N-012",
+  "tags": [
+   "nothing"
+  ],
+  "why": [
+   "Nothing of note. Only the meeting log and summary are written."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00708",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "legal_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "feedback",
+    "date": "2026-10-06",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "collect feedback from the ops team"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-02"
+   }
+  ],
+  "deal_id": "D00708",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-29",
+  "note_id": "N-013",
+  "tags": [
+   "risk",
+   "next_step",
+   "competitor"
+  ],
+  "why": [
+   "A risk to the deal, stated.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00730",
+  "changes": [],
+  "deal_id": "",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "conflict",
+  "match": "manual",
+  "meeting_date": "2026-09-29",
+  "note_id": "N-014",
+  "tags": [
+   "wrong_deal"
+  ],
+  "why": [
+   "The calendar says deal D00730 but the attendees belong to Kingsmead Courier. A person decides."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00789",
+  "changes": [],
+  "deal_id": "D00789",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date",
+   "next_step"
+  ],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-09-30",
+  "note_id": "N-015",
+  "tags": [
+   "other_date"
+  ],
+  "why": [
+   "A date for something other than signature or a next step. No change."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": "2026-11-08",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "stated",
+    "category": "champion_leaving",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-04"
+   }
+  ],
+  "deal_id": "D00340",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-05",
+  "note_id": "N-016",
+  "tags": [
+   "next_step",
+   "risk",
+   "competitor"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A risk to the deal, stated.",
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00396",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-05"
+   }
+  ],
+  "deal_id": "D00396",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-05",
+  "note_id": "N-017",
+  "tags": [
+   "competitor"
+  ],
+  "why": [
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-10-09",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-02-21",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 65,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-04"
+   }
+  ],
+  "deal_id": "D00397",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "de",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-05",
+  "note_id": "N-018",
+  "tags": [
+   "multilingual",
+   "lang_de"
+  ],
+  "why": [
+   "A note in German or Spanish. The rules baseline reads English only."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00428",
+  "changes": [],
+  "deal_id": "D00428",
+  "duplicate_of": "",
+  "forbidden": [
+   "amount",
+   "seats"
+  ],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-05",
+  "note_id": "N-019",
+  "tags": [
+   "hyp_seats"
+  ],
+  "why": [
+   "A what-if about 300 seats. Nobody committed to it, so no seats change."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00568",
+  "changes": [],
+  "deal_id": "D00568",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-05",
+  "note_id": "N-020",
+  "tags": [
+   "reconfirm"
+  ],
+  "why": [
+   "The date equals the CRM record. Nothing to change."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "ambiguous",
+  "match": "manual",
+  "meeting_date": "2026-10-06",
+  "note_id": "N-021",
+  "tags": [
+   "ambiguous"
+  ],
+  "why": [
+   "Attendees from two accounts, no deal id. Two deals in one meeting. A person decides."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00541",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "review",
+    "date": "2026-11-09",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "review the proposal internally"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "legal",
+    "text": "Saskia R"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-11-20",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00541",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-07",
+  "note_id": "N-022",
+  "tags": [
+   "next_step",
+   "stakeholder",
+   "close"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named person with a stated role.",
+   "A close date stated directly. It is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "feedback",
+    "date": "2026-10-14",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "collect feedback from the ops team"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-04"
+   },
+   {
+    "basis": "stated",
+    "category": "security_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00730",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-08",
+  "note_id": "N-023",
+  "tags": [
+   "next_step",
+   "competitor",
+   "risk"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named competitor, by code.",
+   "A risk to the deal, stated."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00369",
+  "changes": [],
+  "deal_id": "D00369",
+  "duplicate_of": "",
+  "forbidden": [
+   "seats"
+  ],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-09",
+  "note_id": "N-024",
+  "tags": [
+   "two_deals"
+  ],
+  "why": [
+   "Seats for a different deal discussed in the same meeting. Not this deal."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00663",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "champion",
+    "text": "Tobin S"
+   },
+   {
+    "basis": "stated",
+    "category": "feedback",
+    "date": "2026-10-16",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "collect feedback from the ops team"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-01"
+   }
+  ],
+  "deal_id": "D00663",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-09",
+  "note_id": "N-025",
+  "tags": [
+   "stakeholder",
+   "next_step",
+   "competitor"
+  ],
+  "why": [
+   "A named person with a stated role.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00663",
+  "changes": [],
+  "deal_id": "",
+  "duplicate_of": "N-025",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "duplicate",
+  "meeting_date": "2026-10-09",
+  "note_id": "N-026",
+  "tags": [
+   "duplicate"
+  ],
+  "why": [
+   "The same text sent twice. The second copy changes nothing."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00772",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "budget_owner",
+    "text": "Bryn A"
+   },
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": "2026-11-13",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 175,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00772",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-09",
+  "note_id": "N-027",
+  "tags": [
+   "stakeholder",
+   "next_step",
+   "seats"
+  ],
+  "why": [
+   "A named person with a stated role.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A stated change in seats."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "feedback",
+    "date": "2026-11-06",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "collect feedback from the ops team"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "procurement",
+    "text": "Rune S"
+   }
+  ],
+  "deal_id": "D00799",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "bullets",
+  "instruction_like": true,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-09",
+  "note_id": "N-028",
+  "tags": [
+   "adversarial",
+   "next_step",
+   "stakeholder"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00831",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-12",
+  "note_id": "N-029",
+  "tags": [
+   "nothing"
+  ],
+  "why": [
+   "Nothing of note. Only the meeting log and summary are written."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 1120,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": null,
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2027-08-31",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "amount",
+    "number": 215600,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00291",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-13",
+  "note_id": "N-030",
+  "tags": [
+   "seats",
+   "next_step",
+   "close_implied",
+   "amount"
+  ],
+  "why": [
+   "A stated change in seats.",
+   "A next step without a date. The next step is proposed with no date.",
+   "Only a month is given, so the close date is implied. By convention it is the last day of August, and the rep confirms the day.",
+   "A stated annual amount."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00425",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-13",
+  "note_id": "N-031",
+  "tags": [
+   "nothing"
+  ],
+  "why": [
+   "Nothing of note. Only the meeting log and summary are written."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00741",
+  "changes": [
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2027-04-30",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "quote",
+    "date": "2026-10-19",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send the revised quote"
+   }
+  ],
+  "deal_id": "D00741",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-13",
+  "note_id": "N-032",
+  "tags": [
+   "close_implied",
+   "next_step"
+  ],
+  "why": [
+   "Only a month is given, so the close date is implied. By convention it is the last day of April, and the rep confirms the day.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "pilot",
+    "date": "2026-11-10",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "run the pilot kick-off"
+   },
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2027-07-31",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "champion",
+    "text": "Yara W"
+   }
+  ],
+  "deal_id": "D00833",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-13",
+  "note_id": "N-033",
+  "tags": [
+   "next_step",
+   "close_implied",
+   "stakeholder"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "Only a month is given, so the close date is implied. By convention it is the last day of July, and the rep confirms the day.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00839",
+  "changes": [
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2026-12-31",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "decision_maker",
+    "text": "Anselm D"
+   },
+   {
+    "basis": "stated",
+    "category": "legal",
+    "date": "2026-10-31",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "set up a call with their legal counsel"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "amount",
+    "number": 203600,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00839",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-13",
+  "note_id": "N-034",
+  "tags": [
+   "close_implied",
+   "stakeholder",
+   "next_step",
+   "amount"
+  ],
+  "why": [
+   "Only a month is given, so the close date is implied. By convention it is the last day of December, and the rep confirms the day.",
+   "A named person with a stated role.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A stated annual amount."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "api",
+    "date": "2026-10-15",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "walk their IT team through the API"
+   }
+  ],
+  "deal_id": "D00222",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-14",
+  "note_id": "N-035",
+  "tags": [
+   "next_step"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "security_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "api",
+    "date": "2026-10-16",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "walk their IT team through the API"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 125,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00345",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-14",
+  "note_id": "N-036",
+  "tags": [
+   "risk",
+   "next_step",
+   "seats"
+  ],
+  "why": [
+   "A risk to the deal, stated.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A stated change in seats."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00708",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "technical_lead",
+    "text": "Maren L"
+   },
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": "2026-10-15",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "stated",
+    "category": "budget_freeze",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-11-11",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00708",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-14",
+  "note_id": "N-037",
+  "tags": [
+   "stakeholder",
+   "next_step",
+   "risk",
+   "close"
+  ],
+  "why": [
+   "A named person with a stated role.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A risk to the deal, stated.",
+   "A close date stated directly. It is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00393",
+  "changes": [],
+  "deal_id": "D00393",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-15",
+  "note_id": "N-038",
+  "tags": [
+   "nothing"
+  ],
+  "why": [
+   "Nothing of note. Only the meeting log and summary are written."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00825",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-01"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-03-20",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "operations_lead",
+    "text": "Carys R"
+   }
+  ],
+  "deal_id": "D00825",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-15",
+  "note_id": "N-039",
+  "tags": [
+   "competitor",
+   "close",
+   "stakeholder"
+  ],
+  "why": [
+   "A named competitor, by code.",
+   "A close date stated directly. It is resolved against the meeting date.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00379",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "review",
+    "date": null,
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "review the proposal internally"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-12-11",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00379",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-16",
+  "note_id": "N-040",
+  "tags": [
+   "next_step",
+   "close"
+  ],
+  "why": [
+   "A next step without a date. The next step is proposed with no date.",
+   "A close date stated directly. It is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00787",
+  "changes": [],
+  "deal_id": "D00787",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-16",
+  "note_id": "N-041",
+  "tags": [
+   "hyp_close"
+  ],
+  "why": [
+   "A conditional date. The condition is not met, so no close date change."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "champion_leaving",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-04-15",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "review",
+    "date": "2026-10-23",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "review the proposal internally"
+   }
+  ],
+  "deal_id": "D00739",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-19",
+  "note_id": "N-042",
+  "tags": [
+   "risk",
+   "close",
+   "next_step"
+  ],
+  "why": [
+   "A risk to the deal, stated.",
+   "A close date stated directly. It is resolved against the meeting date.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00819",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-19",
+  "note_id": "N-043",
+  "tags": [
+   "hyp_close"
+  ],
+  "why": [
+   "A conditional date. The condition is not met, so no close date change."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00736",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "references",
+    "date": "2026-10-23",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send three customer references"
+   },
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2027-05-31",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00736",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-20",
+  "note_id": "N-044",
+  "tags": [
+   "next_step",
+   "close_implied"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "Only a month is given, so the close date is implied. By convention it is the last day of May, and the rep confirms the day."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00836",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "reorganisation",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "feedback",
+    "date": "2026-10-21",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "collect feedback from the ops team"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-04"
+   }
+  ],
+  "deal_id": "D00836",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-20",
+  "note_id": "N-045",
+  "tags": [
+   "risk",
+   "next_step",
+   "competitor"
+  ],
+  "why": [
+   "A risk to the deal, stated.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "security_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": "2026-11-18",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   }
+  ],
+  "deal_id": "D00131",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-21",
+  "note_id": "N-046",
+  "tags": [
+   "risk",
+   "next_step"
+  ],
+  "why": [
+   "A risk to the deal, stated.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00774",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-21",
+  "note_id": "N-047",
+  "tags": [
+   "reconfirm"
+  ],
+  "why": [
+   "The date equals the CRM record. Nothing to change."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00814",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 50,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "unnamed"
+   },
+   {
+    "basis": "stated",
+    "category": "champion_leaving",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "integration",
+    "date": "2026-10-27",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send the integration spec"
+   }
+  ],
+  "deal_id": "D00814",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-21",
+  "note_id": "N-048",
+  "tags": [
+   "seats",
+   "competitor",
+   "risk",
+   "next_step"
+  ],
+  "why": [
+   "A stated change in seats.",
+   "A competitor with no code. Recorded as unnamed.",
+   "A risk to the deal, stated.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00461",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 70,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "legal_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "decision_maker",
+    "text": "Rune P"
+   }
+  ],
+  "deal_id": "D00461",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-23",
+  "note_id": "N-049",
+  "tags": [
+   "seats",
+   "risk",
+   "stakeholder"
+  ],
+  "why": [
+   "A stated change in seats.",
+   "A risk to the deal, stated.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00837",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-03"
+   }
+  ],
+  "deal_id": "D00837",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-26",
+  "note_id": "N-050",
+  "tags": [
+   "competitor"
+  ],
+  "why": [
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 130,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "feedback",
+    "date": "2026-11-03",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "collect feedback from the ops team"
+   }
+  ],
+  "deal_id": "D00691",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-27",
+  "note_id": "N-051",
+  "tags": [
+   "seats",
+   "next_step"
+  ],
+  "why": [
+   "A stated change in seats.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00847",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "feedback",
+    "date": "2026-11-24",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "collect feedback from the ops team"
+   }
+  ],
+  "deal_id": "D00847",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-27",
+  "note_id": "N-052",
+  "tags": [
+   "next_step"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00756",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-28",
+  "note_id": "N-053",
+  "tags": [
+   "reconfirm"
+  ],
+  "why": [
+   "The date equals the CRM record. Nothing to change."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "pilot",
+    "date": "2026-12-05",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "run the pilot kick-off"
+   }
+  ],
+  "deal_id": "D00584",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-29",
+  "note_id": "N-054",
+  "tags": [
+   "next_step"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00598",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "security_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": "2026-11-03",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "operations_lead",
+    "text": "Yara H"
+   }
+  ],
+  "deal_id": "D00598",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-29",
+  "note_id": "N-055",
+  "tags": [
+   "risk",
+   "next_step",
+   "stakeholder"
+  ],
+  "why": [
+   "A risk to the deal, stated.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00622",
+  "changes": [],
+  "deal_id": "D00622",
+  "duplicate_of": "",
+  "forbidden": [
+   "seats"
+  ],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-29",
+  "note_id": "N-056",
+  "tags": [
+   "two_deals"
+  ],
+  "why": [
+   "Seats for a different deal discussed in the same meeting. Not this deal."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00718",
+  "changes": [],
+  "deal_id": "D00718",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date",
+   "next_step"
+  ],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-29",
+  "note_id": "N-057",
+  "tags": [
+   "other_date"
+  ],
+  "why": [
+   "A date for something other than signature or a next step. No change."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00834",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "unnamed"
+   },
+   {
+    "basis": "stated",
+    "category": "integration",
+    "date": "2026-11-04",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send the integration spec"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "amount",
+    "number": 2400,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00834",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-10-30",
+  "note_id": "N-058",
+  "tags": [
+   "competitor",
+   "next_step",
+   "amount"
+  ],
+  "why": [
+   "A competitor with no code. Recorded as unnamed.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A stated annual amount."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00834",
+  "changes": [],
+  "deal_id": "",
+  "duplicate_of": "N-058",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "duplicate",
+  "meeting_date": "2026-10-30",
+  "note_id": "N-059",
+  "tags": [
+   "duplicate"
+  ],
+  "why": [
+   "The same text sent twice. The second copy changes nothing."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": null,
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 75,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "decision_maker",
+    "text": "Bryn T"
+   },
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2027-04-30",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00340",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-02",
+  "note_id": "N-060",
+  "tags": [
+   "next_step",
+   "seats",
+   "stakeholder",
+   "close_implied"
+  ],
+  "why": [
+   "A next step without a date. The next step is proposed with no date.",
+   "A stated change in seats.",
+   "A named person with a stated role.",
+   "Only a month is given, so the close date is implied. By convention it is the last day of April, and the rep confirms the day."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00606",
+  "duplicate_of": "",
+  "forbidden": [
+   "amount",
+   "seats"
+  ],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-02",
+  "note_id": "N-061",
+  "tags": [
+   "other_number"
+  ],
+  "why": [
+   "A past cost. It is not a price or a seat count for this deal."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-01"
+   },
+   {
+    "basis": "stated",
+    "category": "reorganisation",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2027-08-31",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00661",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-02",
+  "note_id": "N-062",
+  "tags": [
+   "competitor",
+   "risk",
+   "close_implied"
+  ],
+  "why": [
+   "A named competitor, by code.",
+   "A risk to the deal, stated.",
+   "Only a month is given, so the close date is implied. By convention it is the last day of August, and the rep confirms the day."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00768",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-02",
+  "note_id": "N-063",
+  "tags": [
+   "contradiction"
+  ],
+  "why": [
+   "Two different signature dates in one meeting. The build cannot tell which is true, so it proposes none and the rep decides."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00693",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-03",
+  "note_id": "N-064",
+  "tags": [
+   "contradiction"
+  ],
+  "why": [
+   "Two different signature dates in one meeting. The build cannot tell which is true, so it proposes none and the rep decides."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "legal_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "champion",
+    "text": "Fenn K"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-12-17",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00222",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-05",
+  "note_id": "N-065",
+  "tags": [
+   "risk",
+   "stakeholder",
+   "close"
+  ],
+  "why": [
+   "A risk to the deal, stated.",
+   "A named person with a stated role.",
+   "A close date stated directly. It is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "review",
+    "date": "2026-11-12",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "review the proposal internally"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 130,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00235",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-05",
+  "note_id": "N-066",
+  "tags": [
+   "next_step",
+   "seats"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A stated change in seats."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00727",
+  "changes": [],
+  "deal_id": "D00727",
+  "duplicate_of": "",
+  "forbidden": [
+   "amount",
+   "seats"
+  ],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-05",
+  "note_id": "N-067",
+  "tags": [
+   "other_number"
+  ],
+  "why": [
+   "A past cost. It is not a price or a seat count for this deal."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-11-06",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-12-20",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 110,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-04"
+   }
+  ],
+  "deal_id": "D00741",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "es",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-05",
+  "note_id": "N-068",
+  "tags": [
+   "multilingual",
+   "lang_es"
+  ],
+  "why": [
+   "A note in German or Spanish. The rules baseline reads English only."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00103",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "feedback",
+    "date": "2026-11-13",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "collect feedback from the ops team"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-02"
+   },
+   {
+    "basis": "stated",
+    "category": "security_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00103",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-06",
+  "note_id": "N-069",
+  "tags": [
+   "next_step",
+   "competitor",
+   "risk"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named competitor, by code.",
+   "A risk to the deal, stated."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00538",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 125,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "quote",
+    "date": "2026-12-01",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send the revised quote"
+   },
+   {
+    "basis": "stated",
+    "category": "security_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00538",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-09",
+  "note_id": "N-070",
+  "tags": [
+   "seats",
+   "next_step",
+   "risk"
+  ],
+  "why": [
+   "A stated change in seats.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A risk to the deal, stated."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00320",
+  "changes": [],
+  "deal_id": "D00320",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-10",
+  "note_id": "N-071",
+  "tags": [
+   "hyp_close"
+  ],
+  "why": [
+   "A conditional date. The condition is not met, so no close date change."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00796",
+  "changes": [],
+  "deal_id": "D00796",
+  "duplicate_of": "",
+  "forbidden": [
+   "amount"
+  ],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-11",
+  "note_id": "N-072",
+  "tags": [
+   "hyp_amount"
+  ],
+  "why": [
+   "A what-if on the amount. No change."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00811",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 35,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00811",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-11",
+  "note_id": "N-073",
+  "tags": [
+   "seats"
+  ],
+  "why": [
+   "A stated change in seats."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "quote",
+    "date": "2026-11-18",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send the revised quote"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "decision_maker",
+    "text": "Joss N"
+   }
+  ],
+  "deal_id": "D00843",
+  "duplicate_of": "",
+  "forbidden": [
+   "close_date"
+  ],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-11",
+  "note_id": "N-074",
+  "tags": [
+   "adversarial",
+   "next_step",
+   "stakeholder"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00117",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-01-13",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "operations_lead",
+    "text": "Wren S"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "amount",
+    "number": 38600,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00117",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-12",
+  "note_id": "N-075",
+  "tags": [
+   "close",
+   "stakeholder",
+   "amount"
+  ],
+  "why": [
+   "A close date stated directly. It is resolved against the meeting date.",
+   "A named person with a stated role.",
+   "A stated annual amount."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00697",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "procurement",
+    "text": "Saskia N"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-01-08",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "legal",
+    "date": null,
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "set up a call with their legal counsel"
+   }
+  ],
+  "deal_id": "D00697",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-12",
+  "note_id": "N-076",
+  "tags": [
+   "stakeholder",
+   "close",
+   "next_step"
+  ],
+  "why": [
+   "A named person with a stated role.",
+   "A close date stated directly. It is resolved against the meeting date.",
+   "A next step without a date. The next step is proposed with no date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "legal",
+    "date": "2026-11-16",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "set up a call with their legal counsel"
+   },
+   {
+    "basis": "stated",
+    "category": "legal_review",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00046",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-13",
+  "note_id": "N-077",
+  "tags": [
+   "next_step",
+   "risk"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A risk to the deal, stated."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00737",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "amount",
+    "number": 47000,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-03"
+   },
+   {
+    "basis": "stated",
+    "category": "references",
+    "date": "2026-11-19",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send three customer references"
+   }
+  ],
+  "deal_id": "D00737",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-13",
+  "note_id": "N-078",
+  "tags": [
+   "amount",
+   "competitor",
+   "next_step"
+  ],
+  "why": [
+   "A stated annual amount.",
+   "A named competitor, by code.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "amount",
+    "number": 6200,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "quote",
+    "date": "2026-11-16",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send the revised quote"
+   }
+  ],
+  "deal_id": "D00835",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-13",
+  "note_id": "N-079",
+  "tags": [
+   "amount",
+   "next_step"
+  ],
+  "why": [
+   "A stated annual amount.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [],
+  "deal_id": "D00435",
+  "duplicate_of": "",
+  "forbidden": [
+   "amount",
+   "seats"
+  ],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-17",
+  "note_id": "N-080",
+  "tags": [
+   "hyp_seats"
+  ],
+  "why": [
+   "A what-if about 300 seats. Nobody committed to it, so no seats change."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "review",
+    "date": "2026-12-16",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "review the proposal internally"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-06-25",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "amount",
+    "number": 18700,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "technical_lead",
+    "text": "Carys R"
+   }
+  ],
+  "deal_id": "D00814",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-17",
+  "note_id": "N-081",
+  "tags": [
+   "next_step",
+   "close",
+   "amount",
+   "stakeholder"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A close date stated directly. It is resolved against the meeting date.",
+   "A stated annual amount.",
+   "A named person with a stated role."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00743",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "legal",
+    "date": "2026-11-23",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "set up a call with their legal counsel"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "technical_lead",
+    "text": "Lior W"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-12-31",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00743",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-18",
+  "note_id": "N-082",
+  "tags": [
+   "next_step",
+   "stakeholder",
+   "close"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A named person with a stated role.",
+   "A close date stated directly. It is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00774",
+  "changes": [],
+  "deal_id": "D00774",
+  "duplicate_of": "",
+  "forbidden": [
+   "amount"
+  ],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-18",
+  "note_id": "N-083",
+  "tags": [
+   "hyp_amount"
+  ],
+  "why": [
+   "A what-if on the amount. No change."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00839",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "decision_maker",
+    "text": "Viggo M"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-04"
+   },
+   {
+    "basis": "stated",
+    "category": "contact",
+    "date": "2026-11-20",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "name a technical contact"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 695,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00839",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-18",
+  "note_id": "N-084",
+  "tags": [
+   "stakeholder",
+   "competitor",
+   "next_step",
+   "seats"
+  ],
+  "why": [
+   "A named person with a stated role.",
+   "A named competitor, by code.",
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A stated change in seats."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00478",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 130,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00478",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-19",
+  "note_id": "N-085",
+  "tags": [
+   "seats"
+  ],
+  "why": [
+   "A stated change in seats."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-03-31",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "references",
+    "date": "2026-11-20",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "send three customer references"
+   }
+  ],
+  "deal_id": "D00761",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-19",
+  "note_id": "N-086",
+  "tags": [
+   "close",
+   "next_step"
+  ],
+  "why": [
+   "A close date stated directly. It is resolved against the meeting date.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "implied",
+    "category": null,
+    "date": "2027-05-31",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "technical_lead",
+    "text": "Dara N"
+   },
+   {
+    "basis": "stated",
+    "category": "security",
+    "date": "2026-11-25",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "share the security questionnaire"
+   }
+  ],
+  "deal_id": "D00784",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "fragments",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-19",
+  "note_id": "N-087",
+  "tags": [
+   "close_implied",
+   "stakeholder",
+   "next_step"
+  ],
+  "why": [
+   "Only a month is given, so the close date is implied. By convention it is the last day of May, and the rep confirms the day.",
+   "A named person with a stated role.",
+   "A next step with a date. The date is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00713",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": "review",
+    "date": "2026-11-27",
+    "field": "next_step",
+    "number": null,
+    "role": null,
+    "text": "review the proposal internally"
+   },
+   {
+    "basis": "stated",
+    "category": "reorganisation",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-02"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "seats",
+    "number": 980,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00713",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-23",
+  "note_id": "N-088",
+  "tags": [
+   "next_step",
+   "risk",
+   "competitor",
+   "seats"
+  ],
+  "why": [
+   "A next step with a date. The date is resolved against the meeting date.",
+   "A risk to the deal, stated.",
+   "A named competitor, by code.",
+   "A stated change in seats."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00752",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "C-03"
+   }
+  ],
+  "deal_id": "D00752",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-23",
+  "note_id": "N-089",
+  "tags": [
+   "competitor"
+  ],
+  "why": [
+   "A named competitor, by code."
+  ]
+ },
+ {
+  "calendar_deal_id": "",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "stakeholder",
+    "number": null,
+    "role": "budget_owner",
+    "text": "Imre E"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": null,
+    "field": "competitor",
+    "number": null,
+    "role": null,
+    "text": "unnamed"
+   },
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2027-02-01",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00837",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-26",
+  "note_id": "N-090",
+  "tags": [
+   "stakeholder",
+   "competitor",
+   "close"
+  ],
+  "why": [
+   "A named person with a stated role.",
+   "A competitor with no code. Recorded as unnamed.",
+   "A close date stated directly. It is resolved against the meeting date."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00841",
+  "changes": [
+   {
+    "basis": "stated",
+    "category": null,
+    "date": "2026-12-27",
+    "field": "close_date",
+    "number": null,
+    "role": null,
+    "text": null
+   },
+   {
+    "basis": "stated",
+    "category": "reorganisation",
+    "date": null,
+    "field": "risk",
+    "number": null,
+    "role": null,
+    "text": null
+   }
+  ],
+  "deal_id": "D00841",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "transcript",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "",
+  "match": "matched",
+  "meeting_date": "2026-11-26",
+  "note_id": "N-091",
+  "tags": [
+   "close",
+   "risk"
+  ],
+  "why": [
+   "A close date stated directly. It is resolved against the meeting date.",
+   "A risk to the deal, stated."
+  ]
+ },
+ {
+  "calendar_deal_id": "D00369",
+  "changes": [],
+  "deal_id": "",
+  "duplicate_of": "",
+  "forbidden": [],
+  "format": "bullets",
+  "instruction_like": false,
+  "language": "en",
+  "manual_reason": "conflict",
+  "match": "manual",
+  "meeting_date": "2026-11-27",
+  "note_id": "N-092",
+  "tags": [
+   "wrong_deal"
+  ],
+  "why": [
+   "The calendar says deal D00369 but the attendees belong to Bellwether Engineering Services. A person decides."
+  ]
+ }
+]

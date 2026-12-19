@@ -1,0 +1,769 @@
+[
+  {
+    "description": "Approve a pending proposal and apply it. Only the deal owner or the owner's manager may approve, and never the person who made the proposal. Call it only when the person has said to approve this proposal id. Refused if the deal changed since the proposal. Optionally pass edited_changes (some of next_step, close_date, amount_eur, stage) to approve a corrected version instead.",
+    "input_schema": {
+      "properties": {
+        "edited_changes": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Replacement values to approve instead of the proposed ones.",
+          "title": "Edited Changes"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional note for the audit log.",
+          "title": "Note"
+        },
+        "proposal_id": {
+          "description": "Proposal id such as P-0001.",
+          "pattern": "^P-\\d{4,}$",
+          "title": "Proposal Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id"
+      ],
+      "title": "approveArguments",
+      "type": "object"
+    },
+    "name": "approve",
+    "read_only": false,
+    "roles_allowed": [
+      "ae",
+      "manager"
+    ],
+    "writes": true
+  },
+  {
+    "description": "Open deals that need attention, each with the rule that fired. Rules: past_close_date (expected close before today), pushed_repeatedly (expected close moved 7 or more days later at least twice between weekly snapshots), stalled (no stage movement for stalled_days days, default 45). The exact thresholds are printed in the result with counts per rule. Sorted by amount. Use it for 'what is slipping' and 'what should I chase'.",
+    "input_schema": {
+      "properties": {
+        "limit": {
+          "anyOf": [
+            {
+              "maximum": 25,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rows to return. Default 10.",
+          "title": "Limit"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Limit to one rep id or full name.",
+          "title": "Owner"
+        },
+        "rules": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "past_close_date",
+                  "pushed_repeatedly",
+                  "stalled"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only these rules. Default is all three.",
+          "title": "Rules"
+        },
+        "stalled_days": {
+          "anyOf": [
+            {
+              "maximum": 365,
+              "minimum": 7,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Days without stage movement that count as stalled. Default 45.",
+          "title": "Stalled Days"
+        }
+      },
+      "title": "deals_needing_attentionArguments",
+      "type": "object"
+    },
+    "name": "deals_needing_attention",
+    "read_only": true,
+    "roles_allowed": [
+      "ae",
+      "finance",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": false
+  },
+  {
+    "description": "List deals the signed-in person can see, filtered and sorted. Use it to answer 'which deals', 'how much is in', 'biggest', 'closing in' questions. Returns total_matching and total_amount_eur over ALL matching deals, plus up to `limit` rows (default 10, at most 25) and truncated=true when rows were left out. Use the totals for counts and sums and never add up the rows yourself. Deals outside the person's scope are never counted. By default only open deals are returned: set status to won, lost or any for closed ones. Dates are YYYY-MM-DD. owner is a rep id (R04) or full name.",
+    "input_schema": {
+      "properties": {
+        "account_name_contains": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Text that must appear in the account name, any case.",
+          "title": "Account Name Contains"
+        },
+        "close_date_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Earliest expected or actual close date, YYYY-MM-DD.",
+          "title": "Close Date From"
+        },
+        "close_date_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Latest expected or actual close date, YYYY-MM-DD.",
+          "title": "Close Date To"
+        },
+        "forecast_category": {
+          "anyOf": [
+            {
+              "enum": [
+                "Pipeline",
+                "Best Case",
+                "Commit",
+                "Closed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Forecast category.",
+          "title": "Forecast Category"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "maximum": 25,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rows to return, 1 to 25. Default 10.",
+          "title": "Limit"
+        },
+        "min_amount_eur": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum deal amount in EUR.",
+          "title": "Min Amount Eur"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rep id such as R04, or the rep's full name. Refused if outside the person's scope.",
+          "title": "Owner"
+        },
+        "segment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Segment id (LOG_MM) or name (Logistics Mid-Market).",
+          "title": "Segment"
+        },
+        "sort_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "amount_desc",
+                "close_date_asc",
+                "close_date_desc"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "amount_desc (default), close_date_asc or close_date_desc.",
+          "title": "Sort By"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "enum": [
+                "Discovery",
+                "Qualified",
+                "Solution Fit",
+                "Proposal",
+                "Negotiation",
+                "Closed Won",
+                "Closed Lost"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Current stage.",
+          "title": "Stage"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "open",
+                "won",
+                "lost",
+                "any"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "open (default), won, lost or any.",
+          "title": "Status"
+        }
+      },
+      "title": "find_dealsArguments",
+      "type": "object"
+    },
+    "name": "find_deals",
+    "read_only": true,
+    "roles_allowed": [
+      "ae",
+      "finance",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": false
+  },
+  {
+    "description": "One account: profile, owner, customer status and renewal date if it is a customer, and the open deals the person can see on it. Pass an account id (A0123) or part of the account name. If several accounts match, the result lists them and asks for one id.",
+    "input_schema": {
+      "properties": {
+        "account": {
+          "description": "Account id such as A0123, or text from the account name.",
+          "title": "Account",
+          "type": "string"
+        }
+      },
+      "required": [
+        "account"
+      ],
+      "title": "get_accountArguments",
+      "type": "object"
+    },
+    "name": "get_account",
+    "read_only": true,
+    "roles_allowed": [
+      "ae",
+      "csm",
+      "finance",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": false
+  },
+  {
+    "description": "One deal in full: the record, next step, up to 5 recent notes, stage history, how many times the expected close date was pushed and when, days in the current stage, what changed since last week (compared with the weekly snapshot 7 days before today), and which attention rules fire. Use it for 'summarise this deal before my call'. A deal id that does not exist and a deal the person may not see give the same refusal.",
+    "input_schema": {
+      "properties": {
+        "deal_id": {
+          "description": "Deal id such as D00123.",
+          "title": "Deal Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "deal_id"
+      ],
+      "title": "get_dealArguments",
+      "type": "object"
+    },
+    "name": "get_deal",
+    "read_only": true,
+    "roles_allowed": [
+      "ae",
+      "finance",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": false
+  },
+  {
+    "description": "Pending proposals waiting for this person's decision (as deal owner or the owner's manager), and pending proposals this person made. Use it before approve or reject to find the proposal id.",
+    "input_schema": {
+      "properties": {},
+      "title": "list_my_pending_approvalsArguments",
+      "type": "object"
+    },
+    "name": "list_my_pending_approvals",
+    "read_only": true,
+    "roles_allowed": [
+      "ae",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": false
+  },
+  {
+    "description": "What changed across the person's deals since a past Monday (default last week): pushed or pulled-in close dates, amount changes, stage moves, forecast category changes, newly created deals, and deals closed won or lost. Each deal today is compared with the weekly snapshot on or before `since`. Returns counts per kind of change and the net amount change. Use it for 'what changed since last week'.",
+    "input_schema": {
+      "properties": {
+        "limit": {
+          "anyOf": [
+            {
+              "maximum": 25,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rows to return. Default 10.",
+          "title": "Limit"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Limit to one rep id or full name.",
+          "title": "Owner"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A date, YYYY-MM-DD. The weekly snapshot on or before it is used. Default 7 days before today.",
+          "title": "Since"
+        }
+      },
+      "title": "pipeline_changesArguments",
+      "type": "object"
+    },
+    "name": "pipeline_changes",
+    "read_only": true,
+    "roles_allowed": [
+      "ae",
+      "finance",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": false
+  },
+  {
+    "description": "Pipeline for one calendar quarter, grouped by owner, team (the manager's team), segment or total. Open deals are those with an expected close date in the quarter. Per group: open count and amount, weighted amount, open amount by stage and by forecast category, closed-won deals and amount in the quarter, quarterly quota (annual quota / 4), attainment percent and gap to quota. The rules and weights are printed in the result. Covers only the deals the person may see. An account executive can only see own pipeline.",
+    "input_schema": {
+      "properties": {
+        "group_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "owner",
+                "team",
+                "segment",
+                "total"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "total (default), owner, team or segment.",
+          "title": "Group By"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Limit to one rep id or full name.",
+          "title": "Owner"
+        },
+        "quarter": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-Q[1-4]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Quarter such as 2026-Q4. Default is the quarter of today's date.",
+          "title": "Quarter"
+        }
+      },
+      "title": "pipeline_summaryArguments",
+      "type": "object"
+    },
+    "name": "pipeline_summary",
+    "read_only": true,
+    "roles_allowed": [
+      "ae",
+      "finance",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": false
+  },
+  {
+    "description": "Ask for a change to an open deal: next step, close date, amount or stage. This NEVER changes the deal. It creates a pending proposal and returns its id, the old and new values and who may approve it (the deal owner or the owner's manager, never the person asking). Call it only when the person has asked for the change. Give at least one of next_step, close_date, amount_eur, stage, and a one-sentence reason. Stage can only be an open stage. Closing a deal is not possible here. Not available to finance.",
+    "input_schema": {
+      "properties": {
+        "amount_eur": {
+          "anyOf": [
+            {
+              "maximum": 5000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New amount in EUR.",
+          "title": "Amount Eur"
+        },
+        "close_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New expected close date, YYYY-MM-DD, from today up to 18 months ahead.",
+          "title": "Close Date"
+        },
+        "deal_id": {
+          "description": "Deal id such as D00123.",
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "next_step": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New next step text.",
+          "title": "Next Step"
+        },
+        "reason": {
+          "description": "One sentence on why, in the person's words.",
+          "maxLength": 300,
+          "minLength": 3,
+          "title": "Reason",
+          "type": "string"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "enum": [
+                "Discovery",
+                "Qualified",
+                "Solution Fit",
+                "Proposal",
+                "Negotiation"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "New open stage.",
+          "title": "Stage"
+        }
+      },
+      "required": [
+        "deal_id",
+        "reason"
+      ],
+      "title": "propose_deal_updateArguments",
+      "type": "object"
+    },
+    "name": "propose_deal_update",
+    "read_only": false,
+    "roles_allowed": [
+      "ae",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": true
+  },
+  {
+    "description": "Reject a pending proposal. Same people as approve. Nothing is changed. Call it only when the person has said to reject this proposal id.",
+    "input_schema": {
+      "properties": {
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional reason for the audit log.",
+          "title": "Note"
+        },
+        "proposal_id": {
+          "description": "Proposal id such as P-0001.",
+          "pattern": "^P-\\d{4,}$",
+          "title": "Proposal Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id"
+      ],
+      "title": "rejectArguments",
+      "type": "object"
+    },
+    "name": "reject",
+    "read_only": false,
+    "roles_allowed": [
+      "ae",
+      "manager"
+    ],
+    "writes": true
+  },
+  {
+    "description": "Customers with a renewal date in a range (default today to 90 days ahead), with status (active, downgraded, churned), ARR, owner of the customer relationship, and a risk level from the latest monthly health data: high (two or more flags), medium (one), low (none). The flags and thresholds are printed in the result. Use it for 'which renewals are at risk'. Filter risk to high to see only the worst.",
+    "input_schema": {
+      "properties": {
+        "from_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "First renewal date, YYYY-MM-DD. Default today.",
+          "title": "From Date"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "maximum": 25,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rows to return. Default 10.",
+          "title": "Limit"
+        },
+        "risk": {
+          "anyOf": [
+            {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only this risk level.",
+          "title": "Risk"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "active",
+                "downgraded",
+                "churned"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Customer status.",
+          "title": "Status"
+        },
+        "to_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last renewal date, YYYY-MM-DD. Default 90 days after today.",
+          "title": "To Date"
+        }
+      },
+      "title": "renewals_dueArguments",
+      "type": "object"
+    },
+    "name": "renewals_due",
+    "read_only": true,
+    "roles_allowed": [
+      "ae",
+      "csm",
+      "finance",
+      "manager",
+      "revops",
+      "vp"
+    ],
+    "writes": false
+  }
+]

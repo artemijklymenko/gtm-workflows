@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "0bbe31ec658f051753524590c6c00f75eca86a7fd8556757dfabf6f55e98135d",
+  "created_at": "2026-10-10T09:00:00",
+  "decided_at": "2026-10-10T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Bryn A (the budget owner) joined the call for the first time."
+  ],
+  "executed_at": "2026-10-10T09:00:00",
+  "expires_at": "2026-10-17T09:00:00",
+  "fingerprint": "0bbe31ec658f051753524590c6c00f75eca86a7fd8556757dfabf6f55e98135d",
+  "id": "P-0057",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00772",
+    "flagged_note": false,
+    "meeting_date": "2026-10-09",
+    "new": "Bryn A (budget_owner)",
+    "note_id": "N-027",
+    "old": "",
+    "quote": "Bryn A (the budget owner) joined the call for the first time.",
+    "role": "budget_owner",
+    "text": "Bryn A"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00772",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00772"
+}

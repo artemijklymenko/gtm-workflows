@@ -1,0 +1,49 @@
+signal_id,account_id,signal_type,signal_date,status,reason,flagged
+G001,A0110,new_site_opened,2026-08-23,ignored,older than 45 days,False
+G002,A0234,relevant_post,2026-08-24,ignored,older than 45 days,False
+G003,A0145,new_operations_leader,2026-09-22,ignored,older than 45 days,False
+G004,A0118,hiring_field_staff,2026-09-29,ignored,older than 45 days,False
+G005,A0178,relevant_post,2026-10-04,ignored,older than 45 days,False
+G006,A0154,new_operations_leader,2026-10-21,accepted,,False
+G007,A0445,hiring_field_staff,2026-10-27,accepted,,False
+G008,A0449,relevant_post,2026-11-02,accepted,,False
+G009,A0154,relevant_post,2026-11-04,accepted,,False
+G010,A0145,hiring_field_staff,2026-11-09,accepted,,False
+G011,A0154,hiring_field_staff,2026-11-09,accepted,,False
+G012,A0062,hiring_field_staff,2026-11-10,accepted,,False
+G013,A0447,hiring_field_staff,2026-11-10,accepted,,False
+G014,A0203,hiring_field_staff,2026-11-12,accepted,,False
+G015,A0118,new_site_opened,2026-11-14,accepted,,False
+G016,A0084,hiring_field_staff,2026-11-16,accepted,,False
+G017,A0014,new_site_opened,2026-11-17,accepted,,False
+G018,A0036,relevant_post,2026-11-18,accepted,,False
+G019,A0140,relevant_post,2026-11-18,accepted,,False
+G020,A0263,hiring_field_staff,2026-11-18,accepted,,False
+G021,A0266,relevant_post,2026-11-18,accepted,,False
+G022,A0191,relevant_post,2026-11-19,accepted,,False
+G023,A0014,relevant_post,2026-11-20,accepted,,False
+G024,A0007,new_operations_leader,2026-11-21,accepted,,False
+G025,A0313,relevant_post,2026-11-21,accepted,,False
+G026,A0221,relevant_post,2026-11-22,accepted,,False
+G027,A0515,new_operations_leader,2026-11-22,accepted,,False
+G028,A0036,hiring_field_staff,2026-11-23,accepted,,False
+G029,A0140,hiring_field_staff,2026-11-23,accepted,,False
+G030,A0140,new_operations_leader,2026-11-23,accepted,,False
+G031,A0266,hiring_field_staff,2026-11-23,accepted,,False
+G032,A0595,new_site_opened,2026-11-23,accepted,,False
+G033,A0002,hiring_field_staff,2026-11-24,quarantined,account is not on the target list,False
+G034,A0595,relevant_post,2026-11-24,accepted,,False
+G035,A0312,relevant_post,2026-11-25,accepted,,True
+G036,A0193,hiring_field_staff,2026-11-26,accepted,,True
+G037,A9990,new_site_opened,2026-11-26,quarantined,account is not on the target list,False
+G038,A9991,new_site_opened,2026-11-26,quarantined,account is not on the target list,False
+G039,A0068,new_site_opened,2026-11-27,accepted,,False
+G040,A0088,new_site_opened,2026-11-27,accepted,,True
+G041,A0036,new_site_opened,2026-11-28,accepted,,False
+G042,A0110,relevant_post,2026-11-28,accepted,,False
+G043,A0140,new_site_opened,2026-11-28,accepted,,False
+G044,A0191,hiring_field_staff,2026-11-28,accepted,,False
+G045,A0266,new_site_opened,2026-11-28,accepted,,False
+G046,A0427,hiring_field_staff,2026-11-29,accepted,,False
+G047,A0088,new_site_opened,2026-12-03,held,"dated after the as-of date, treated as late-arriving",False
+G048,A0437,new_operations_leader,2026-12-05,held,"dated after the as-of date, treated as late-arriving",False

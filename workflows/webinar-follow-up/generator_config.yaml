@@ -1,0 +1,40 @@
+# Planted values for the test inputs. Read only by the generator and the validation step. The pipeline never reads this file.
+webinars:
+  - {id: logistics-overtime, title: "Cutting dispatch overtime in logistics fleets", topic: logistics, date: "2026-02-17", start: "10:00", end: "11:00", registrations: 352, fit_segments: [LOG_MM, LOG_ENT]}
+  - {id: healthcare-compliance, title: "Shift rules and audit trails in healthcare rostering", topic: healthcare, date: "2026-06-10", start: "15:00", end: "16:00", registrations: 214, fit_segments: [HC_MM]}
+  - {id: product-launch, title: "Launch: route-aware scheduling", topic: launch, date: "2026-10-14", start: "16:00", end: "17:00", registrations: 334, fit_segments: [LOG_MM, LOG_ENT, FS_MM, FS_SMB, RET_MM, HC_MM]}
+# share of unique people by category, per webinar topic (internal staff and duplicates are added on top)
+mix:
+  logistics: {open_deal: 0.14, customer: 0.08, target_account: 0.17, new_company_in_profile: 0.20, outside_profile: 0.07, consultant: 0.04, competitor: 0.05, student_or_job_seeker: 0.06, unknown_personal: 0.07, unknown_gap: 0.04}
+  healthcare: {open_deal: 0.10, customer: 0.07, target_account: 0.16, new_company_in_profile: 0.20, outside_profile: 0.09, consultant: 0.07, competitor: 0.04, student_or_job_seeker: 0.09, unknown_personal: 0.08, unknown_gap: 0.05}
+  launch: {open_deal: 0.13, customer: 0.18, target_account: 0.15, new_company_in_profile: 0.17, outside_profile: 0.06, consultant: 0.04, competitor: 0.06, student_or_job_seeker: 0.05, unknown_personal: 0.07, unknown_gap: 0.04}
+internal_share: 0.025
+duplicate_same_email_share: 0.035
+duplicate_two_email_share: 0.02
+same_name_different_people: 5          # per webinar, pairs of different people with one name at one company
+personal_domain_share_known_accounts: 0.08
+alt_domain_share: 0.25                 # accounts whose people also use a sister domain unknown to the CRM
+shared_group_domain_pairs: 8
+typed_other_account: 0.12              # alt or group domain, and the typed company is the name of a look-alike account
+existing_contact_share: 0.55
+typed_company: {exact: 0.35, punctuation_suffix: 0.20, abbreviation: 0.15, dropped_word: 0.12, typo: 0.10, first_word_only: 0.06, blank: 0.02}
+enrichment_gaps: {missing_industry: 0.07, missing_employees: 0.07}
+competitor_hidden_personal: 0.18
+competitor_unknown_domain: 0.15
+malformed_rows: 14
+late_update: {attended_flip_share: 0.07, minutes_change_share: 0.04, new_late_rows: 6}
+recent_touch_share: 0.05
+do_not_contact_share: 0.012
+escalation_accounts: 9
+interest: {alpha: 2.0, beta: 3.0}
+category_interest_shift: {open_deal: 0.10, customer: 0.05, target_account: 0.05, new_company_in_profile: 0.0, outside_profile: -0.05, consultant: 0.0, competitor: 0.10, student_or_job_seeker: 0.10, unknown_personal: -0.05, unknown_gap: -0.03}
+attend: {base: 0.28, slope: 0.45}
+watch: {base: 0.30, slope: 0.35, noise: 0.28}   # slope is smaller than it could be: part of the watch time is unrelated to interest
+question: {base: 0.14, slope: 0.20}            # chatty people ask anyway
+poll_response: 0.62
+poll_noise: 0.35                               # share of poll answers drawn without regard to interest
+# Raised on 2026-12-11 after the first run produced 31 meetings from 875 people, too few for any cell. Chosen for sample size. The ranking results of that first run were visible when they were set, so they are not independent of it.
+meeting_base: {open_deal: 0.40, customer: 0.12, target_account: 0.16, new_company_in_profile: 0.13, outside_profile: 0.0, consultant: 0.0, competitor: 0.0, student_or_job_seeker: 0.0, unknown: 0.05, unknown_personal: 0.05, unknown_gap: 0.05}
+meeting_interest: {floor: 0.4, slope: 1.2}     # factor = floor + slope * interest
+meeting_noshow_factor: 0.25
+follow_up_uplift: {max: 0.5, decay_hours: 8, relevance_half: 0.5}   # engaged attendees, human follow-up

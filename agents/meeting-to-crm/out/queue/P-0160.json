@@ -1,0 +1,36 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "e022e8068fc1cdef28d91eba76e56d79c685e31344b5774f2736d74174da0fb4",
+  "created_at": "2026-11-06T09:00:00",
+  "decided_at": "2026-11-08T10:00:00",
+  "decided_by": "Pieter van Dalen",
+  "edits": [],
+  "evidence": [
+    "close - in 6 weeks."
+  ],
+  "executed_at": "2026-11-08T10:00:00",
+  "expires_at": "2026-11-13T09:00:00",
+  "fingerprint": "e022e8068fc1cdef28d91eba76e56d79c685e31344b5774f2736d74174da0fb4",
+  "id": "P-0160",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00222",
+    "flagged_note": false,
+    "manager_notify": false,
+    "meeting_date": "2026-11-05",
+    "new": "2026-12-17",
+    "note_id": "N-065",
+    "old": "2026-12-13",
+    "quote": "close - in 6 weeks."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": {
+    "deal_id": "D00222",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00222"
+}

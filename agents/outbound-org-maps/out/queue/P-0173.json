@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "dcac1799f00dbd5060ea7e7e68f0d19dd621fe80a7343a6e67a5f231086b5d97",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "dcac1799f00dbd5060ea7e7e68f0d19dd621fe80a7343a6e67a5f231086b5d97",
+  "id": "P-0173",
+  "note": "",
+  "payload": {
+    "account_id": "A0508",
+    "map_file": "out/maps/A0508.md",
+    "text": "Org map for Ridgeway Distribution: 20 contacts, 17 in a purchase role, missing budget owner. 3 planned touches. Details in out/maps/A0508.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0173"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0508/note"
+}

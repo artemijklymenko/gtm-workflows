@@ -1,0 +1,35 @@
+{
+  "action": "crm_update_seats",
+  "approved_fingerprint": "54f031908eaeb856689d66af673929b3ba3b2a9fe24f87fd9f2dfa0059c46204",
+  "created_at": "2026-10-28T09:00:00",
+  "decided_at": "2026-10-31T10:00:00",
+  "decided_by": "Hugo Lambert",
+  "edits": [],
+  "evidence": [
+    "130 seats now (was 170)."
+  ],
+  "executed_at": "2026-10-31T10:00:00",
+  "expires_at": "2026-11-04T09:00:00",
+  "fingerprint": "54f031908eaeb856689d66af673929b3ba3b2a9fe24f87fd9f2dfa0059c46204",
+  "id": "P-0128",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00691",
+    "flagged_note": false,
+    "meeting_date": "2026-10-27",
+    "new": 130,
+    "note_id": "N-051",
+    "old": 170,
+    "quote": "130 seats now (was 170)."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "seats moves the forecast or the price",
+  "result": {
+    "deal_id": "D00691",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00691"
+}

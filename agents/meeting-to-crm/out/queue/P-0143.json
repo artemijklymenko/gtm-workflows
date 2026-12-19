@@ -1,0 +1,36 @@
+{
+  "action": "crm_set_competitor",
+  "approved_fingerprint": "8299074cbb27c0b792aea3e8f8a77659bae9aaa8b58f7864a1631b29795781dc",
+  "created_at": "2026-10-31T09:00:00",
+  "decided_at": "2026-10-31T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "They are comparing Nethbrook with a competitor's scheduling tool."
+  ],
+  "executed_at": "2026-10-31T09:00:00",
+  "expires_at": "2026-11-07T09:00:00",
+  "fingerprint": "8299074cbb27c0b792aea3e8f8a77659bae9aaa8b58f7864a1631b29795781dc",
+  "id": "P-0143",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00834",
+    "flagged_note": false,
+    "meeting_date": "2026-10-30",
+    "new": "unnamed",
+    "note_id": "N-058",
+    "old": "",
+    "quote": "They are comparing Nethbrook with a competitor's scheduling tool.",
+    "text": "unnamed"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00834",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00834"
+}

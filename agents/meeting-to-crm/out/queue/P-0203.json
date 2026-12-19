@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "4f42477cf3e7d7eb87f2031b9cd9393da440099f64715eeba8b63702518328a4",
+  "created_at": "2026-11-18T09:00:00",
+  "decided_at": "2026-11-18T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-18T09:00:00",
+  "expires_at": "2026-11-25T09:00:00",
+  "fingerprint": "4f42477cf3e7d7eb87f2031b9cd9393da440099f64715eeba8b63702518328a4",
+  "id": "P-0203",
+  "note": "",
+  "payload": {
+    "deal_id": "D00814",
+    "meeting_date": "2026-11-17",
+    "note_id": "N-081",
+    "summary": "Call with Stonebrook Line Health Services on 2026-11-17. The notes mention: amount, close date, new contact, next step."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00814",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00814"
+}

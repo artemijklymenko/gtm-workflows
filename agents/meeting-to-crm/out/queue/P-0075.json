@@ -1,0 +1,36 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "d05cad8967d925b58a05cb2965a75ba128a3e53cb485a1d380c8c7c4221c8aac",
+  "created_at": "2026-10-14T09:00:00",
+  "decided_at": "2026-10-16T10:00:00",
+  "decided_by": "Niamh Gallagher",
+  "edits": [],
+  "evidence": [
+    "Yara H said the money is available from July."
+  ],
+  "executed_at": "2026-10-16T10:00:00",
+  "expires_at": "2026-10-21T09:00:00",
+  "fingerprint": "d05cad8967d925b58a05cb2965a75ba128a3e53cb485a1d380c8c7c4221c8aac",
+  "id": "P-0075",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "implied",
+    "deal_id": "D00833",
+    "flagged_note": false,
+    "manager_notify": false,
+    "meeting_date": "2026-10-13",
+    "new": "2027-07-31",
+    "note_id": "N-033",
+    "old": "2027-05-17",
+    "quote": "Yara H said the money is available from July."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": {
+    "deal_id": "D00833",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00833"
+}

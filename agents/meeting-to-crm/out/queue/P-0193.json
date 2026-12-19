@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "83e4a63ca52e98a80436ac4035808d1c3b86918db3130ba9021c36df6b2e9537",
+  "created_at": "2026-11-14T09:00:00",
+  "decided_at": "2026-11-14T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Next step: set up a call with their legal counsel next Monday."
+  ],
+  "executed_at": "2026-11-14T09:00:00",
+  "expires_at": "2026-11-21T09:00:00",
+  "fingerprint": "83e4a63ca52e98a80436ac4035808d1c3b86918db3130ba9021c36df6b2e9537",
+  "id": "P-0193",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-16",
+    "deal_id": "D00046",
+    "flagged_note": false,
+    "meeting_date": "2026-11-13",
+    "new": "set up a call with their legal counsel 2026-11-16",
+    "note_id": "N-077",
+    "old": "Follow-up call 2026-10-07",
+    "quote": "Next step: set up a call with their legal counsel next Monday.",
+    "text": "set up a call with their legal counsel"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00046",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00046"
+}

@@ -1,0 +1,3 @@
+# Two switches guard a live run: this file and a key in the environment. Both are off.
+run: false
+date: 2026-12-11

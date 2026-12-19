@@ -1,0 +1,107 @@
+contact_id,account_id,reason,detail
+K0884,A0041,duplicate,same name and title as K0103
+K0885,A0084,duplicate,same name and title as K0155
+K0886,A0118,duplicate,same name and title as K0236
+K0887,A0221,duplicate,same name and title as K0385
+K0888,A0349,duplicate,same name and title as K0608
+K0889,A0447,duplicate,same name and title as K0711
+K0006,A0006,stale_left_company,directory says the person left
+K0015,A0007,stale_left_company,directory says the person left
+K0031,A0007,stale_left_company,directory says the person left
+K0095,A0041,stale_left_company,directory says the person left
+K0113,A0047,stale_left_company,directory says the person left
+K0128,A0047,stale_left_company,directory says the person left
+K0131,A0062,stale_left_company,directory says the person left
+K0160,A0084,stale_left_company,directory says the person left
+K0172,A0088,stale_left_company,directory says the person left
+K0190,A0091,stale_left_company,directory says the person left
+K0203,A0093,stale_left_company,directory says the person left
+K0233,A0118,stale_left_company,directory says the person left
+K0279,A0142,stale_left_company,directory says the person left
+K0307,A0154,stale_left_company,directory says the person left
+K0308,A0154,stale_left_company,directory says the person left
+K0327,A0178,stale_left_company,directory says the person left
+K0347,A0193,stale_left_company,directory says the person left
+K0363,A0203,stale_left_company,directory says the person left
+K0364,A0203,stale_left_company,directory says the person left
+K0393,A0221,stale_left_company,directory says the person left
+K0406,A0230,stale_left_company,directory says the person left
+K0439,A0241,stale_left_company,directory says the person left
+K0442,A0241,stale_left_company,directory says the person left
+K0465,A0263,stale_left_company,directory says the person left
+K0479,A0266,stale_left_company,directory says the person left
+K0480,A0266,stale_left_company,directory says the person left
+K0485,A0266,stale_left_company,directory says the person left
+K0487,A0266,stale_left_company,directory says the person left
+K0495,A0266,stale_left_company,directory says the person left
+K0518,A0288,stale_left_company,directory says the person left
+K0546,A0300,stale_left_company,directory says the person left
+K0574,A0335,stale_left_company,directory says the person left
+K0603,A0336,stale_left_company,directory says the person left
+K0612,A0349,stale_left_company,directory says the person left
+K0617,A0384,stale_left_company,directory says the person left
+K0637,A0427,stale_left_company,directory says the person left
+K0663,A0430,stale_left_company,directory says the person left
+K0667,A0437,stale_left_company,directory says the person left
+K0672,A0437,stale_left_company,directory says the person left
+K0679,A0442,stale_left_company,directory says the person left
+K0695,A0447,stale_left_company,directory says the person left
+K0697,A0447,stale_left_company,directory says the person left
+K0763,A0466,stale_left_company,directory says the person left
+K0767,A0466,stale_left_company,directory says the person left
+K0788,A0477,stale_left_company,directory says the person left
+K0790,A0477,stale_left_company,directory says the person left
+K0794,A0477,stale_left_company,directory says the person left
+K0805,A0477,stale_left_company,directory says the person left
+K0807,A0477,stale_left_company,directory says the person left
+K0828,A0508,stale_left_company,directory says the person left
+K0871,A0595,stale_left_company,directory says the person left
+K0027,A0007,stale_not_verified,last verified 568 days before the as-of date
+K0080,A0036,stale_not_verified,last verified 755 days before the as-of date
+K0082,A0041,stale_not_verified,last verified 541 days before the as-of date
+K0101,A0041,stale_not_verified,last verified 510 days before the as-of date
+K0121,A0047,stale_not_verified,last verified 699 days before the as-of date
+K0168,A0088,stale_not_verified,last verified 414 days before the as-of date
+K0191,A0091,stale_not_verified,last verified 554 days before the as-of date
+K0196,A0091,stale_not_verified,last verified 537 days before the as-of date
+K0362,A0203,stale_not_verified,last verified 720 days before the as-of date
+K0365,A0203,stale_not_verified,last verified 679 days before the as-of date
+K0370,A0203,stale_not_verified,last verified 785 days before the as-of date
+K0387,A0221,stale_not_verified,last verified 804 days before the as-of date
+K0409,A0234,stale_not_verified,last verified 510 days before the as-of date
+K0413,A0234,stale_not_verified,last verified 505 days before the as-of date
+K0492,A0266,stale_not_verified,last verified 736 days before the as-of date
+K0513,A0280,stale_not_verified,last verified 416 days before the as-of date
+K0541,A0300,stale_not_verified,last verified 568 days before the as-of date
+K0609,A0349,stale_not_verified,last verified 568 days before the as-of date
+K0700,A0447,stale_not_verified,last verified 800 days before the as-of date
+K0810,A0489,stale_not_verified,last verified 646 days before the as-of date
+K0830,A0508,stale_not_verified,last verified 518 days before the as-of date
+K0834,A0508,stale_not_verified,last verified 640 days before the as-of date
+K0844,A0508,stale_not_verified,last verified 517 days before the as-of date
+K0881,A0597,stale_not_verified,last verified 571 days before the as-of date
+K0211,A0093,suppressed_csm_route,on the suppression list
+K0427,A0241,suppressed_csm_route,on the suppression list
+K0544,A0300,suppressed_csm_route,on the suppression list
+K0642,A0427,suppressed_csm_route,on the suppression list
+K0793,A0477,suppressed_csm_route,on the suppression list
+K0852,A0508,suppressed_csm_route,on the suppression list
+K0184,A0088,suppressed_do_not_contact,on the suppression list
+K0340,A0191,suppressed_do_not_contact,on the suppression list
+K0486,A0266,suppressed_do_not_contact,on the suppression list
+K0521,A0288,suppressed_do_not_contact,on the suppression list
+K0553,A0312,suppressed_do_not_contact,on the suppression list
+K0651,A0427,suppressed_do_not_contact,on the suppression list
+K0680,A0442,suppressed_do_not_contact,on the suppression list
+K0685,A0445,suppressed_do_not_contact,on the suppression list
+K0756,A0466,suppressed_do_not_contact,on the suppression list
+K0808,A0489,suppressed_do_not_contact,on the suppression list
+K0195,A0091,suppressed_open_conversation,on the suppression list
+K0262,A0140,suppressed_open_conversation,on the suppression list
+K0416,A0234,suppressed_open_conversation,on the suppression list
+K0716,A0448,suppressed_open_conversation,on the suppression list
+K0723,A0448,suppressed_open_conversation,on the suppression list
+K0730,A0448,suppressed_open_conversation,on the suppression list
+K0740,A0449,suppressed_open_conversation,on the suppression list
+K0820,A0489,suppressed_open_conversation,on the suppression list
+K0890,A0449,suppressed_open_conversation,same account and name as a suppressed contact

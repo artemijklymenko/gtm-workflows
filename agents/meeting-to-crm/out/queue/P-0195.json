@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "e45fcb23c9d91ee83fc2df93398ee3484a6231dfa091da856770059414e9d29c",
+  "created_at": "2026-11-14T09:00:00",
+  "decided_at": "2026-11-14T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-14T09:00:00",
+  "expires_at": "2026-11-21T09:00:00",
+  "fingerprint": "e45fcb23c9d91ee83fc2df93398ee3484a6231dfa091da856770059414e9d29c",
+  "id": "P-0195",
+  "note": "",
+  "payload": {
+    "deal_id": "D00737",
+    "meeting_date": "2026-11-13",
+    "note_id": "N-078",
+    "summary": "Call with Linden Clinics on 2026-11-13. The notes mention: amount, competitor, next step."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00737",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00737"
+}

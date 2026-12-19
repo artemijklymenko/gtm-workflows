@@ -1,0 +1,36 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "ea113e9aa5f031a9c54e7efd180e562b98555221023cf992b6d7031a8fd06290",
+  "created_at": "2026-10-08T09:00:00",
+  "decided_at": "2026-10-11T10:00:00",
+  "decided_by": "Alina Rusu",
+  "edits": [],
+  "evidence": [
+    "Lior B: signature November 20."
+  ],
+  "executed_at": "2026-10-11T10:00:00",
+  "expires_at": "2026-10-15T09:00:00",
+  "fingerprint": "ea113e9aa5f031a9c54e7efd180e562b98555221023cf992b6d7031a8fd06290",
+  "id": "P-0045",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00541",
+    "flagged_note": false,
+    "manager_notify": false,
+    "meeting_date": "2026-10-07",
+    "new": "2026-11-20",
+    "note_id": "N-022",
+    "old": "2027-08-21",
+    "quote": "Lior B: signature November 20."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": {
+    "deal_id": "D00541",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00541"
+}

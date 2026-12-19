@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "8c8797509e4f531da962fe866a17ae55f0e419a4216db60a9c150ebda18d6838",
+  "created_at": "2026-10-27T09:00:00",
+  "decided_at": "2026-10-27T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-10-27T09:00:00",
+  "expires_at": "2026-11-03T09:00:00",
+  "fingerprint": "8c8797509e4f531da962fe866a17ae55f0e419a4216db60a9c150ebda18d6838",
+  "id": "P-0125",
+  "note": "",
+  "payload": {
+    "deal_id": "D00837",
+    "meeting_date": "2026-10-26",
+    "note_id": "N-050",
+    "summary": "Call with Harbor Ridge Courier on 2026-10-26. The notes mention: competitor."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00837",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00837"
+}

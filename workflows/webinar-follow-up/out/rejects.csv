@@ -1,0 +1,16 @@
+reg_id,webinar_id,reason_code,email,detail
+BAD-0374,logistics-overtime,minutes_out_of_range,dara.x@blackthornfieldservices.example,minutes=100 attended=yes
+BAD-0375,logistics-overtime,attended_inconsistent,ari.x@drummondgatefieldservices.example,minutes=20 attended=no
+BAD-0376,logistics-overtime,attended_value_unknown,odile.x@elmsteadfieldservices.example,minutes=20 attended=maybe
+BAD-0377,logistics-overtime,email_missing,,minutes=20 attended=yes
+BAD-0378,logistics-overtime,email_malformed,mara@@broken.example,minutes=20 attended=yes
+BAD-0613,healthcare-compliance,minutes_out_of_range,luca.x@lindenlinedistribution.example,minutes=999 attended=yes
+BAD-0614,healthcare-compliance,attended_inconsistent,hedi.x@ridgewayinstallations.example,minutes=20 attended=no
+BAD-0615,healthcare-compliance,email_missing,,minutes=20 attended=yes
+BAD-0616,healthcare-compliance,email_malformed,hedi at nowhere,minutes=20 attended=yes
+BAD-0617,healthcare-compliance,registered_at_malformed,ren.x@dunmoretransport.example,minutes=20 attended=yes
+BAD-0967,product-launch,email_missing,,minutes=20 attended=yes
+BAD-0968,product-launch,email_malformed,not-an-email,minutes=20 attended=yes
+BAD-0970,product-launch,webinar_mismatch,quin.x@hazelwickmaintenance.example,minutes=20 attended=yes
+BAD-0971,product-launch,minutes_out_of_range,hedi.x@kestrelquayhaulage.example,minutes=100 attended=yes
+BAD-0969,product-launch,registered_at_malformed,emil.x@halcyonpointinstallations.example,minutes=20 attended=yes

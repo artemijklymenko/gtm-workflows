@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "64d3deab747b20c9bf614e689c3c890e78afae4362d99202998b506eef21a8c5",
+  "created_at": "2026-11-03T09:00:00",
+  "decided_at": "2026-11-03T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "new: Bryn T - person who makes final call."
+  ],
+  "executed_at": "2026-11-03T09:00:00",
+  "expires_at": "2026-11-10T09:00:00",
+  "fingerprint": "64d3deab747b20c9bf614e689c3c890e78afae4362d99202998b506eef21a8c5",
+  "id": "P-0148",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00340",
+    "flagged_note": false,
+    "meeting_date": "2026-11-02",
+    "new": "Bryn T (decision_maker)",
+    "note_id": "N-060",
+    "old": "",
+    "quote": "new: Bryn T - person who makes final call.",
+    "role": "decision_maker",
+    "text": "Bryn T"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00340",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00340"
+}

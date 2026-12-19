@@ -1,0 +1,175 @@
+# Derived rubric. A person reviews and may edit points. The scorer reads this file.
+status: DRAFT - not yet reviewed by a person
+reviewed_by: null
+derived_from:
+  deals: 200
+  wins: 23
+  last_close_date: '2026-06-30'
+segment_base_rates:
+  FS_MM: 0.12
+  FS_SMB: 0.16
+  HC_MM: 0.0833
+  LOG_ENT: 0.0
+  LOG_MM: 0.1111
+  RET_MM: 0.1212
+size_in_segment_cuts:
+  FS_SMB:
+  - 34
+  - 56
+  LOG_ENT:
+  - 1968
+  - 3965
+  FS_MM:
+  - 263
+  - 376
+  HC_MM:
+  - 261
+  - 504
+  RET_MM:
+  - 233
+  - 468
+  LOG_MM:
+  - 280
+  - 436
+attributes:
+  field_workers:
+    1000+:
+      points: 0
+      n: 17
+      wins: 0
+      expected_wins: 0.0
+      note: not enough data (n=17 < 25)
+    20-49:
+      points: 4
+      n: 27
+      wins: 6
+      expected_wins: 4.2
+      note: ''
+    200-999:
+      points: -4
+      n: 61
+      wins: 5
+      expected_wins: 6.76
+      note: ''
+    50-199:
+      points: 2
+      n: 79
+      wins: 11
+      expected_wins: 9.48
+      note: ''
+    <20:
+      points: 0
+      n: 16
+      wins: 1
+      expected_wins: 2.56
+      note: not enough data (n=16 < 25)
+  number_of_sites:
+    2-4:
+      points: 0
+      n: 71
+      wins: 9
+      expected_wins: 8.35
+      note: effect too small to count
+    20+:
+      points: 0
+      n: 15
+      wins: 0
+      expected_wins: 0.12
+      note: not enough data (n=15 < 25)
+    5-19:
+      points: -2
+      n: 63
+      wins: 6
+      expected_wins: 6.7
+      note: ''
+    <2:
+      points: 0
+      n: 51
+      wins: 8
+      expected_wins: 7.83
+      note: effect too small to count
+  field_worker_share:
+    0.3-0.6:
+      points: 2
+      n: 109
+      wins: 14
+      expected_wins: 12.19
+      note: ''
+    0.6-0.8:
+      points: -4
+      n: 78
+      wins: 7
+      expected_wins: 8.97
+      note: ''
+    0.8+:
+      points: 0
+      n: 13
+      wins: 2
+      expected_wins: 1.84
+      note: not enough data (n=13 < 25)
+  current_tooling:
+    competitor_tool:
+      points: -5
+      n: 43
+      wins: 3
+      expected_wins: 4.83
+      note: ''
+    in_house_tool:
+      points: 0
+      n: 18
+      wins: 6
+      expected_wins: 1.95
+      note: not enough data (n=18 < 25)
+    legacy_scheduling_software:
+      points: -11
+      n: 44
+      wins: 2
+      expected_wins: 5.45
+      note: ''
+    none:
+      points: 0
+      n: 48
+      wins: 5
+      expected_wins: 5.36
+      note: effect too small to count
+    spreadsheets:
+      points: 3
+      n: 47
+      wins: 7
+      expected_wins: 5.4
+      note: ''
+  hiring_field_staff:
+    'no':
+      points: 0
+      n: 134
+      wins: 15
+      expected_wins: 15.54
+      note: effect too small to count
+    'yes':
+      points: 0
+      n: 66
+      wins: 8
+      expected_wins: 7.46
+      note: effect too small to count
+  size_in_segment:
+    high:
+      points: 0
+      n: 69
+      wins: 8
+      expected_wins: 7.92
+      note: effect too small to count
+    low:
+      points: 2
+      n: 66
+      wins: 9
+      expected_wins: 7.6
+      note: ''
+    mid:
+      points: -3
+      n: 65
+      wins: 6
+      expected_wins: 7.48
+      note: ''
+tiers:
+  A_min: 1
+  C_max: -6

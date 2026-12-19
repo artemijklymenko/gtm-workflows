@@ -1,0 +1,205 @@
+row_number,reason,signal_id,feed,signal_type,company_name,domain,event_at,arrived_at,detail
+18,duplicate_signal_id,S000017,job_board_scan,job_advert,Birchfield Engineering Services,,2025-12-02T07:38:02,2025-12-02T10:55:07,Advert: Scheduling Analyst
+31,unknown_feed,S000030,legacy_export,job_advert,Cairnholt Cargo B.V.,cairnholtcargo.example,2025-11-16T12:03:44,2025-12-03T13:12:14,Advert: Workforce Planner
+104,unknown_feed,S000103,legacy_export,company_news,Willowmere Gate Grocers S.A.,,2025-12-06T16:56:53,2025-12-06T19:12:22,Company announces an acquisition
+125,duplicate_signal_id,S000123,site_analytics,web_visit,,thornburybaylogistics.example,2025-12-07T12:23:53,2025-12-08T07:05:13,"Visited the demo request page, 4 pages"
+289,unknown_type,S000287,hire_tracker,intent_spike,Dunmore Retail,dunmoreretail.example,2025-12-16T21:40:36,2025-12-17T08:41:54,Regional Dispatch Manager joined
+295,bad_timestamp,S000293,partner_social,partner_post,"Copperfield, Home Care",,2025-12-17T09:23:16,2026-02-30T25:61:00,Partner post tags the company in a customer story
+301,duplicate_signal_id,S000298,press_scan,company_news,Marlow Point Installations Inc.,,2025-12-16T15:57:16,2025-12-18T07:34:44,Company announces an acquisition
+309,duplicate_signal_id,S000305,site_analytics,web_visit,,stonebrookbridgehaulage.example,2025-12-18T03:27:07,2025-12-18T13:45:42,"Visited a case study, 1 page"
+440,missing_type,S000436,hire_tracker,,Willowmere Cross Cargo,willowmerecrosscargo.example,2025-12-25T06:57:08,2025-12-26T11:55:48,Regional Dispatch Manager joined
+473,missing_type,S000469,partner_social,,"Pendle, Haulage",pendlehaulage.example,2025-12-27T12:05:04,2025-12-28T07:13:46,Partner post thanks the company for a pilot
+515,unknown_type,S000511,news_wire,intent_spike,Marlow Point,,2025-12-30T00:10:26,2025-12-30T12:47:55,Company names a new regional manager
+590,unknown_feed,S000586,legacy_export,web_visit,,copperfieldfreight.example,2026-01-02T05:21:48,2026-01-02T14:11:29,"Visited pricing page, 3 pages"
+682,arrival_before_event,S000678,site_analytics,web_visit,,willowmerecrosscargo.example,2026-01-05T17:23:50,2026-01-05T05:09:55,"Visited the demo request page, 4 pages"
+719,missing_type,S000715,job_board_scan,,Birchfield Technical Services,,2026-01-06T14:33:27,2026-01-07T16:12:13,Advert: Dispatch Coordinator
+751,duplicate_signal_id,S000746,site_analytics,web_visit,,bellwethercourier.example,2026-01-09T00:46:49,2026-01-09T07:25:29,"Visited the demo request page, 4 pages"
+815,bad_timestamp,S000810,site_analytics,web_visit,,windrushmaintenance.example,2026-01-12T07:20:20,2026-02-30T25:61:00,"Visited pricing page, 3 pages"
+902,unknown_type,S000897,news_wire,intent_spike,Stonebrook Vale Distribution,stonebrookvaledistribution.example,2026-01-16T07:55:16,2026-01-17T10:42:46,Company opens a new depot
+1010,duplicate_signal_id,S001004,site_analytics,web_visit,Crest Vale Maintenance,,2026-01-20T23:02:46,2026-01-21T13:20:15,"Visited pricing page, 3 pages"
+1015,missing_type,S001009,partner_social,,Dunmere Crest Field Services,,2026-01-20T16:47:29,2026-01-21T14:32:54,Partner post tags the company in a customer story
+1016,arrival_before_event,S001010,site_analytics,web_visit,Sandford Bay Transport Inc.,,2026-01-21T14:59:14,2026-01-21T01:01:04,"Visited a case study, 1 page"
+1067,no_company_identifier,S001061,site_analytics,web_visit,,,2026-01-22T13:43:54,2026-01-23T19:16:14,"Visited a case study, 1 page"
+1137,unknown_feed,S001131,legacy_export,company_news,Copperfield Cross Distribution,,2026-01-26T06:31:50,2026-01-26T10:10:29,Company announces an acquisition
+1252,bad_timestamp,S001246,partner_social,partner_post,Tidewell Ridge,,2026-01-30T16:32:07,2026-02-30T25:61:00,Partner post thanks the company for a pilot
+1269,missing_type,S001263,hire_tracker,,Bellwether Bay Installations,,2026-01-30T16:17:40,2026-02-01T00:54:26,Advert: Workforce Planner
+1313,duplicate_signal_id,S001306,job_board_scan,job_advert,Tallow Grocers,silverlakeworksmaintenance.example,2026-02-02T09:53:26,2026-02-03T09:56:45,Advert: Workforce Planner
+1335,unknown_type,S001328,news_wire,intent_spike,Redwater Grocers,,2026-02-03T10:19:43,2026-02-04T08:46:44,Company names a new regional manager
+1387,duplicate_signal_id,S001379,partner_social,partner_post,Kestrel Gate Cargo,,2026-02-06T06:31:02,2026-02-06T16:46:17,Partner post tags the company in a customer story
+1389,duplicate_signal_id,S001380,job_board_scan,job_advert,Dunmore Cargo,,2026-02-06T07:30:45,2026-02-06T17:53:41,Advert: Workforce Planner
+1400,unknown_type,S001391,site_analytics,intent_spike,,inglenooktechnicalservices.example,2026-02-07T01:04:11,2026-02-07T08:26:27,"Visited product page, 2 pages"
+1427,no_company_identifier,S001418,news_wire,company_news,,,2026-02-07T14:29:28,2026-02-08T09:14:32,Company names a new regional manager
+1497,duplicate_signal_id,S001487,hire_tracker,new_hire,Greywater Maintenance,greywatermaintenance.example,2026-02-10T19:01:32,2026-02-11T12:06:25,Director of Field Services hired
+1530,bad_timestamp,S001520,partner_social,partner_post,Birchfield Cargo,,2026-02-11T20:13:50,2026-02-30T25:61:00,Partner post thanks the company for a pilot
+1535,duplicate_signal_id,S001524,site_analytics,web_visit,,marlowyardgrocers.example,2026-02-12T03:19:44,2026-02-13T07:08:51,"Visited a case study, 1 page"
+1644,no_company_identifier,S001633,job_board_scan,job_advert,,,2026-02-17T12:00:31,2026-02-17T13:27:24,Advert: Dispatch Coordinator
+1656,unknown_type,S001645,partner_social,intent_spike,Halcyon Piont Installations,,2026-01-22T00:25:25,2026-02-17T18:16:37,Partner post lists the company as an attendee
+1661,unknown_feed,S001650,legacy_export,new_hire,garnet point engineering services,,2026-02-17T12:50:41,2026-02-17T19:20:38,Workforce Planning Lead joined
+1682,arrival_before_event,S001671,site_analytics,web_visit,,stonebrookdistribution.example,2026-02-18T13:19:54,2026-02-17T21:00:52,"Visited product page, 2 pages"
+1749,arrival_before_event,S001738,partner_social,partner_post,Silverlake Works Maintenance,,2026-02-21T07:13:53,2026-02-21T05:38:41,Partner post thanks the company for a pilot
+1816,unknown_type,S001805,site_analytics,intent_spike,,tallowgrocers.example,2026-02-23T06:23:21,2026-02-23T14:52:22,"Visited a case study, 1 page"
+1831,missing_type,S001820,site_analytics,,,everleytechnicalservices.example,2026-02-24T03:33:51,2026-02-24T06:59:41,"Visited pricing page, 3 pages"
+1835,missing_type,S001824,site_analytics,,,whitlocklineengineeringservices.example,2026-02-23T20:19:44,2026-02-24T11:48:04,"Visited a case study, 1 page"
+1878,unknown_type,S001867,site_analytics,intent_spike,TALLOW INSTALLATIONS,,2026-02-25T15:31:48,2026-02-26T06:55:20,"Visited the demo request page, 4 pages"
+1895,no_company_identifier,S001884,hire_tracker,new_hire,,,2026-02-26T04:40:39,2026-02-26T12:51:45,VP Customer Operations appointed
+1917,bad_timestamp,S001906,site_analytics,web_visit,,whitlocklineengineeringservices.example,2026-02-26T10:23:16,2026-02-30T25:61:00,"Visited a case study, 1 page"
+1933,bad_timestamp,S001922,job_board_scan,job_advert,Maplecross Distribution,maplecrossdistribution.example,2026-02-27T12:19:23,2026-02-30T25:61:00,Advert: Field Operations Manager
+2095,missing_type,S002084,news_wire,,Zephyr Maintenance Limited,zephyrmaintenance.example,2026-03-06T06:22:31,2026-03-06T08:42:11,Company names a new regional manager
+2146,unknown_type,S002135,site_analytics,intent_spike,,ironbridgequaylogistics.example,2026-03-07T23:51:12,2026-03-08T15:10:55,"Visited pricing page, 3 pages"
+2163,arrival_before_event,S002152,site_analytics,web_visit,,tidewellcrossfieldservices.example,2026-03-09T11:01:05,2026-03-09T04:45:37,"Visited a case study, 1 page"
+2192,arrival_before_event,S002181,site_analytics,web_visit,,aldertechnicalservices.example,2026-03-11T07:31:37,2026-03-10T21:33:03,"Visited a case study, 1 page"
+2244,arrival_before_event,S002233,site_analytics,web_visit,,willowmerecrosscargo.example,2026-03-13T13:54:55,2026-03-12T13:05:53,"Visited product page, 2 pages"
+2254,duplicate_signal_id,S002242,site_analytics,web_visit,,silverlakelogistics.example,2026-03-14T01:38:32,2026-03-14T11:40:35,"Visited the demo request page, 4 pages"
+2364,unknown_type,S002352,news_wire,intent_spike,Ashgrove Home,,2026-03-18T13:08:53,2026-03-19T07:31:21,Company announces an acquisition
+2404,arrival_before_event,S002392,partner_social,partner_post,Alder Logistics,,2026-03-21T07:41:28,2026-03-20T14:44:05,Partner post thanks the company for a pilot
+2499,unknown_feed,S002487,legacy_export,job_advert,Yarrow Haulage,,2026-03-23T13:19:25,2026-03-24T15:13:50,Advert: Dispatch Coordinator
+2566,missing_type,S002554,site_analytics,,,northfoldengineeringservices.example,2026-03-26T14:00:59,2026-03-26T17:08:59,"Visited the demo request page, 4 pages"
+2586,arrival_before_event,S002574,press_scan,new_hire,Harbor Distribution,,2026-03-27T13:09:21,2026-03-26T19:36:49,Workforce Planning Lead joined
+2653,arrival_before_event,S002641,job_board_scan,job_advert,Fernhill Cross Home Care,fernhillcrosshomecare.example,2026-03-29T19:23:47,2026-03-28T14:34:06,Advert: Scheduling Analyst
+2662,missing_type,S002650,job_board_scan,,"Kestrel, Bridge Medical Transport",,2026-02-07T16:46:18,2026-03-30T08:22:46,Advert: Workforce Planner
+2762,arrival_before_event,S002750,hire_tracker,job_advert,Alder Logistics,alderlogistics.example,2026-04-02T21:45:39,2026-04-01T20:48:00,Advert: Workforce Planner
+2766,unknown_type,S002754,news_wire,intent_spike,Brightwell Works Installations,brightwellworksinstallations.example,2026-04-02T18:57:17,2026-04-03T07:05:44,Company announces a new contract
+2804,duplicate_signal_id,S002791,site_analytics,web_visit,,blackthornlogistics.example,2026-04-03T08:26:33,2026-04-04T13:28:08,"Visited a case study, 1 page"
+2883,bad_timestamp,S002870,press_scan,company_news,larchmoor retail,larchmoorretail.example,2026-04-06T19:22:09,2026-02-30T25:61:00,Company opens a new depot
+3174,duplicate_signal_id,S003160,site_analytics,web_visit,Pellham Crest Stores,,2026-04-18T21:56:30,2026-04-19T17:40:05,"Visited product page, 2 pages"
+3248,arrival_before_event,S003234,partner_social,partner_post,Willowmere Courier,,2026-04-22T12:48:10,2026-04-21T12:58:42,Partner post thanks the company for a pilot
+3306,missing_type,S003292,site_analytics,,Rookwood Delta Installations,,2026-04-24T13:57:04,2026-04-24T17:35:25,"Visited product page, 2 pages"
+3355,unknown_feed,S003341,legacy_export,web_visit,,orchardlogistics.example,2026-04-26T12:00:35,2026-04-26T13:48:46,"Visited pricing page, 3 pages"
+3380,missing_type,S003366,site_analytics,,,quillgategateengineeringservices.example,2026-04-27T02:06:34,2026-04-27T13:17:23,"Visited a case study, 1 page"
+3491,arrival_before_event,S003477,hire_tracker,new_hire,everley gate courier,everleygatecourier.example,2026-05-01T17:13:24,2026-04-30T23:36:28,Regional Dispatch Manager joined
+3560,duplicate_signal_id,S003545,news_wire,company_news,Copperfield Cross,copperfieldcrossdistribution.example,2026-05-03T12:45:46,2026-05-04T12:57:53,Company opens a new depot
+3618,arrival_before_event,S003603,job_board_scan,job_advert,Linden Ridge,lindenridgemaintenance.example,2026-05-07T08:13:42,2026-05-06T10:38:59,Advert: Workforce Planner
+3689,duplicate_signal_id,S003673,hire_tracker,new_hire,"Farrowdale, Quay Stores",farrowdalequaystores.example,2026-05-09T03:01:17,2026-05-09T14:14:51,VP Customer Operations appointed
+3720,no_company_identifier,S003704,news_wire,company_news,,,2026-05-10T14:04:42,2026-05-11T06:09:19,Company names a new regional manager
+3733,unknown_feed,S003717,legacy_export,web_visit,,ashgroveyardengineeringservices.example,2026-05-11T09:25:48,2026-05-11T11:43:55,"Visited the demo request page, 4 pages"
+3738,missing_type,S003722,hire_tracker,,Rowanbank Cross Home Care,,2026-05-10T19:11:18,2026-05-11T17:23:57,VP Customer Operations appointed
+3799,unknown_type,S003783,site_analytics,intent_spike,,thornburybaylogistics.example,2026-05-13T04:34:03,2026-05-13T18:10:31,"Visited the demo request page, 4 pages"
+3920,missing_type,S003904,site_analytics,,SILVERLAKE HEALTH SERVICES,,2026-05-18T03:58:25,2026-05-18T06:50:15,"Visited product page, 2 pages"
+3961,unknown_feed,S003945,legacy_export,company_news,Alder Bay Installations,alderbayinstallations.example,2026-05-18T18:41:33,2026-05-19T17:07:27,Company announces a new contract
+3991,duplicate_signal_id,S003974,site_analytics,web_visit,,tidewellcargo.example,2026-05-20T01:37:24,2026-05-21T06:01:26,"Visited product page, 2 pages"
+4010,unknown_type,S003993,news_wire,intent_spike,Millbrook Transport,stonebrooklinehealthservices.example,2026-05-21T10:43:20,2026-05-21T15:29:27,Company announces an acquisition
+4093,unknown_type,S004076,news_wire,intent_spike,Heronsgate Bay Health Services Ltd,,2026-05-24T00:29:51,2026-05-24T11:47:54,Company announces an acquisition
+4177,unknown_feed,S004160,legacy_export,web_visit,,eskdaletechnicalservices.example,2026-05-25T11:54:30,2026-05-26T15:54:56,"Visited the demo request page, 4 pages"
+4204,duplicate_signal_id,S004186,news_wire,company_news,Merrow Yard Logistics Limited,merrowyardlogistics.example,2026-05-26T14:48:15,2026-05-27T11:58:22,Company reports headcount growth
+4225,arrival_before_event,S004207,news_wire,company_news,Blackthorn Ridge Installations,,2026-05-28T07:40:12,2026-05-27T17:38:00,Company announces a new contract
+4311,unknown_feed,S004293,legacy_export,company_news,Ambergate Reach Courier,ambergatereachcourier.example,2026-05-30T15:41:25,2026-05-30T17:09:06,Company announces an acquisition
+4328,unknown_feed,S004310,legacy_export,web_visit,,drummondmaintenance.example,2026-05-31T05:53:42,2026-05-31T07:25:22,"Visited the demo request page, 4 pages"
+4360,missing_type,S004342,site_analytics,,,eastvalelinetransport.example,2026-05-30T09:55:25,2026-05-31T15:46:54,"Visited a case study, 1 page"
+4376,bad_timestamp,S004358,partner_social,partner_post,drummond haulage,,2026-05-31T23:03:48,2026-02-30T25:61:00,Partner post thanks the company for a pilot
+4428,unknown_type,S004410,news_wire,intent_spike,Elmstead Home & Garden,clearwellcargo.example,2026-06-02T19:02:20,2026-06-03T09:09:00,Company names a new regional manager
+4481,unknown_feed,S004463,legacy_export,company_news,Ridgeway Engineering,,2026-06-02T22:29:06,2026-06-05T00:50:43,Company reports headcount growth
+4553,unknown_feed,S004535,legacy_export,partner_post,Oakhurst Crest Stores,oakhurstcreststores.example,2026-05-15T19:11:37,2026-06-07T13:34:01,Partner post tags the company in a customer story
+4554,bad_timestamp,S004536,site_analytics,web_visit,,alderbridgehaulage.example,2026-06-07T10:56:20,2026-02-30T25:61:00,"Visited a case study, 1 page"
+4570,duplicate_signal_id,S004551,news_wire,company_news,Willowmere Yard Installations B.V.,,2026-06-07T06:05:31,2026-06-08T08:38:59,Company announces a new contract
+4643,unknown_type,S004624,job_board_scan,intent_spike,"Glenmoor, Home Care",,2026-06-09T20:23:48,2026-06-10T12:36:14,Advert: Operations Systems Lead
+4806,missing_type,S004787,job_board_scan,,Merrow Yard Field Services AG,merrowyardfieldservices.example,2026-06-17T03:47:22,2026-06-17T10:23:50,Advert: Field Operations Manager
+4820,unknown_type,S004801,job_board_scan,intent_spike,"Fallowmere, Clinics",fallowmereclinics.example,2026-06-16T13:16:51,2026-06-17T19:06:35,Advert: Workforce Planner
+4958,arrival_before_event,S004939,partner_social,partner_post,Halcyon Cross Field Services,,2026-06-22T18:41:09,2026-05-02T18:19:23,Partner post tags the company in a customer story
+5020,arrival_before_event,S005001,job_board_scan,job_advert,Kelderby Technical Services,kelderbytechnicalservices.example,2026-06-25T13:39:59,2026-06-24T23:55:51,Advert: Dispatch Coordinator
+5030,no_company_identifier,S005011,hire_tracker,new_hire,,,2026-06-25T10:55:25,2026-06-25T18:58:09,Regional Dispatch Manager joined
+5092,bad_timestamp,S005073,job_board_scan,job_advert,Summerfield Quay Health Services,,2026-06-27T23:51:14,2026-02-30T25:61:00,Advert: Scheduling Analyst
+5144,arrival_before_event,S005125,site_analytics,web_visit,LINDEN TRANSPORT,,2026-06-30T08:26:07,2026-06-30T06:32:46,"Visited a case study, 1 page"
+5193,duplicate_signal_id,S005173,site_analytics,web_visit,Dunmere Anchor Freight,,2026-07-01T02:55:36,2026-07-01T06:18:40,"Visited the demo request page, 4 pages"
+5196,arrival_before_event,S005176,job_board_scan,job_advert,Kelderby  Quay  Maintenance ,,2026-07-01T06:35:21,2026-07-01T05:00:20,Advert: Field Operations Manager
+5202,duplicate_signal_id,S005181,site_analytics,web_visit,Halcyon Grocers S.A.,,2026-06-30T03:06:08,2026-07-01T07:23:06,"Visited a case study, 1 page"
+5212,no_company_identifier,S005191,news_wire,company_news,,,2026-06-30T21:10:37,2026-07-01T15:55:16,Company announces a new contract
+5235,duplicate_signal_id,S005213,site_analytics,web_visit,,willowmereridgetransport.example,2026-07-02T01:51:56,2026-07-02T10:33:26,"Visited pricing page, 3 pages"
+5241,unknown_feed,S005219,legacy_export,web_visit,,juniperquaytechnicalservices.example,2026-07-01T14:53:57,2026-07-02T13:45:51,"Visited a case study, 1 page"
+5287,unknown_feed,S005265,legacy_export,company_news,Kingsmead Cross Logistics S.A.,kingsmeadcrosslogistics.example,2026-07-02T08:11:21,2026-07-04T11:49:07,Company announces an acquisition
+5298,unknown_feed,S005276,legacy_export,job_advert,Willowmere Cross,,2026-07-04T05:21:43,2026-07-04T16:31:34,Advert: Dispatch Coordinator
+5394,unknown_type,S005372,hire_tracker,intent_spike,Millbrook Medical Transport Inc.,,2026-07-07T15:30:14,2026-07-07T18:50:43,Regional Dispatch Manager joined
+5443,unknown_type,S005421,site_analytics,intent_spike,,maplecrossfieldservices.example,2026-07-08T17:12:27,2026-07-09T17:55:37,"Visited the demo request page, 4 pages"
+5444,missing_type,S005422,job_board_scan,,Redwater Stores,,2026-07-09T10:47:30,2026-07-09T18:08:49,Advert: Dispatch Coordinator
+5521,arrival_before_event,S005499,partner_social,partner_post,Umber Cross,,2026-07-12T14:01:19,2026-07-11T19:11:11,Partner post lists the company as an attendee
+5541,no_company_identifier,S005519,site_analytics,web_visit,,,2026-07-12T09:24:34,2026-07-13T09:47:17,"Visited the demo request page, 4 pages"
+5569,unknown_type,S005547,news_wire,intent_spike,Whitlock Vale Technical Services,whitlockvaletechnicalservices.example,2026-07-13T10:21:04,2026-07-14T06:19:47,Company names a new regional manager
+5608,unknown_type,S005586,site_analytics,intent_spike,,rowanbankpointinstallations.example,2026-07-14T13:16:20,2026-07-15T09:01:56,"Visited a case study, 1 page"
+5621,unknown_feed,S005599,legacy_export,company_news,Greywater Freight,greywaterfreight.example,2026-07-15T06:36:28,2026-07-15T17:46:12,Company names a new regional manager
+5628,arrival_before_event,S005606,press_scan,company_news,Tallow Field Services,fernhillcrosshomecare.example,2026-07-16T01:33:36,2026-07-16T00:33:36,Company names a new regional manager
+5652,bad_timestamp,S005630,hire_tracker,new_hire,Ridgeway Installations,ridgewayinstallations.example,2026-07-16T15:58:30,2026-02-30T25:61:00,Director of Field Services hired
+5653,arrival_before_event,S005631,site_analytics,web_visit,,silverlakeinstallations.example,2026-07-16T18:20:49,2026-07-16T00:26:17,"Visited a case study, 1 page"
+5655,duplicate_signal_id,S005632,press_scan,company_news,Northfold Cross Courier S.r.l.,,2026-07-16T04:32:09,2026-07-16T18:22:37,Company reports headcount growth
+5699,unknown_type,S005676,job_board_scan,intent_spike,Pinecrest Bay,pinecrestbaymarket.example,2026-07-18T11:20:19,2026-07-18T15:44:22,Advert: Dispatch Coordinator
+5708,arrival_before_event,S005685,job_board_scan,job_advert,Otterburn Field Services B.V.,otterburnfieldservices.example,2026-07-19T07:16:52,2026-07-01T04:20:08,Advert: Scheduling Analyst
+5711,missing_type,S005688,site_analytics,,,thornburybaycargo.example,2026-07-18T07:51:16,2026-07-19T08:15:33,"Visited pricing page, 3 pages"
+5747,arrival_before_event,S005724,site_analytics,web_visit,,cairnholtcargo.example,2026-07-20T08:31:43,2026-07-20T01:26:05,"Visited pricing page, 3 pages"
+5752,unknown_feed,S005729,legacy_export,partner_post,Kestrel  Quay  Haulage ,,2026-07-20T06:54:03,2026-07-20T11:29:15,Partner post lists the company as an attendee
+5769,unknown_type,S005746,site_analytics,intent_spike,,farrowdaleridgehomegarden.example,2026-07-21T05:01:07,2026-07-21T07:26:06,"Visited product page, 2 pages"
+5770,unknown_feed,S005747,legacy_export,new_hire,Copperfield Point Freight,copperfieldpointfreight.example,2026-07-20T14:33:30,2026-07-21T07:34:06,Workforce Planning Lead joined
+5772,unknown_feed,S005749,legacy_export,web_visit,Merrow Beacon Field Services,merrowbeaconfieldservices.example,2026-07-20T09:43:10,2026-07-21T07:56:43,"Visited a case study, 1 page"
+5833,no_company_identifier,S005810,site_analytics,web_visit,,,2026-07-22T13:49:43,2026-07-22T18:53:37,"Visited a case study, 1 page"
+5860,unknown_type,S005837,site_analytics,intent_spike,,pinecresttechnicalservices.example,2026-07-23T16:00:55,2026-07-24T07:19:49,"Visited a case study, 1 page"
+5886,missing_type,S005863,news_wire,,Ridgeway Medical Transport S.r.l.,,2026-07-24T06:24:08,2026-07-25T08:21:16,Company reports headcount growth
+5915,duplicate_signal_id,S005891,hire_tracker,new_hire,Northfold Line Feright,,2026-07-25T18:07:40,2026-07-26T11:32:37,VP Customer Operations appointed
+5986,arrival_before_event,S005962,news_wire,company_news,Stonebrook Care Group,,2026-07-28T16:00:56,2026-07-27T15:54:07,Company names a new regional manager
+6011,unknown_type,S005987,site_analytics,intent_spike,Tarnby Vector Installations,,2026-07-29T02:08:34,2026-07-29T13:01:16,"Visited product page, 2 pages"
+6043,arrival_before_event,S006019,site_analytics,web_visit,,pendlelogistics.example,2026-07-30T10:11:01,2026-07-29T22:48:58,"Visited product page, 2 pages"
+6054,bad_timestamp,S006030,site_analytics,web_visit,,ridgewaymedicaltransport.example,2026-07-29T11:52:32,2026-02-30T25:61:00,"Visited pricing page, 3 pages"
+6123,arrival_before_event,S006099,news_wire,company_news,Stonebrook Works Installations,,2026-08-02T09:14:55,2026-08-01T05:07:31,Company announces an acquisition
+6176,missing_type,S006152,press_scan,,Elmstead Distribution,oakhurstyardcaregroup.example,2026-08-02T08:05:09,2026-08-03T18:22:00,Company opens a new depot
+6248,arrival_before_event,S006224,site_analytics,web_visit,,lindenhomegarden.example,2026-08-06T15:51:41,2026-08-05T21:50:01,"Visited pricing page, 3 pages"
+6369,duplicate_signal_id,S006344,site_analytics,web_visit,,birchfieldfieldservices.example,2026-08-11T08:47:45,2026-08-11T10:32:17,"Visited pricing page, 3 pages"
+6511,bad_timestamp,S006486,site_analytics,web_visit,,summerfieldquayhealthservices.example,2026-08-15T10:07:50,2026-02-30T25:61:00,"Visited the demo request page, 4 pages"
+6576,no_company_identifier,S006551,job_board_scan,job_advert,,,2026-08-16T15:33:45,2026-08-17T18:19:48,Advert: Scheduling Analyst
+6640,no_company_identifier,S006615,news_wire,company_news,,,2026-08-19T08:33:34,2026-08-19T16:59:24,Company names a new regional manager
+6719,bad_timestamp,S006694,site_analytics,web_visit,,rowanbankpointinstallations.example,2026-08-21T03:43:47,2026-02-30T25:61:00,"Visited a case study, 1 page"
+6782,no_company_identifier,S006757,job_board_scan,job_advert,,,2026-08-23T21:02:41,2026-08-24T19:01:42,Advert: Workforce Planner
+6815,unknown_type,S006790,news_wire,intent_spike,Ashgrove Quay Stores,ashgrovequaystores.example,2026-08-25T14:03:54,2026-08-26T09:51:11,Company names a new regional manager
+6818,unknown_type,S006793,news_wire,intent_spike,DUNMORE DISTRIBUTION,dunmoredistribution.example,2026-08-25T23:55:12,2026-08-26T10:28:12,Company announces a new contract
+6967,unknown_type,S006942,site_analytics,intent_spike,,tidewellcrossfieldservices.example,2026-08-30T20:54:20,2026-08-31T17:19:30,"Visited pricing page, 3 pages"
+7088,bad_timestamp,S007063,site_analytics,web_visit,Dunmere Crest Installations,,2026-09-05T10:14:26,2026-02-30T25:61:00,"Visited the demo request page, 4 pages"
+7102,no_company_identifier,S007077,site_analytics,web_visit,,,2026-09-05T00:39:11,2026-09-05T19:27:03,"Visited pricing page, 3 pages"
+7245,duplicate_signal_id,S007219,news_wire,company_news,Merrow Ridge Cargo,,2026-09-10T23:23:22,2026-09-11T18:08:34,Company opens a new depot
+7339,arrival_before_event,S007313,site_analytics,web_visit,,cobaltmaintenance.example,2026-09-14T07:34:41,2026-09-14T03:16:02,"Visited a case study, 1 page"
+7366,unknown_feed,S007340,legacy_export,company_news,Bellwether Bay Installations GmbH,,2026-09-14T20:16:40,2026-09-14T21:16:40,Company announces a new contract
+7405,duplicate_signal_id,S007378,press_scan,new_hire,Juniper Quay Technical,juniperquaytechnicalservices.example,2026-09-15T21:16:58,2026-09-17T00:41:47,VP Customer Operations appointed
+7422,unknown_feed,S007395,legacy_export,company_news,Everley Field Services,everleyfieldservices.example,2026-09-16T18:04:17,2026-09-17T15:20:39,Company names a new regional manager
+7573,unknown_type,S007546,job_board_scan,intent_spike,Cairnholt Health Services AG,cairnholthealthservices.example,2026-09-22T08:55:23,2026-09-23T09:19:24,Advert: Operations Systems Lead
+7616,duplicate_signal_id,S007588,news_wire,company_news,Linden Reach Transport,lindenreachtransport.example,2026-09-23T14:36:56,2026-09-24T17:30:49,Company names a new regional manager
+7649,unknown_type,S007621,job_board_scan,intent_spike,Larchmoor Bridge Technical Services,larchmoorbridgetechnicalservices.example,2026-09-25T00:23:27,2026-09-25T14:56:19,Advert: Scheduling Analyst
+7791,no_company_identifier,S007763,hire_tracker,new_hire,,,2026-09-30T08:01:43,2026-09-30T16:33:24,Workforce Planning Lead joined
+7797,missing_type,S007769,news_wire,,Ambergate Freight,foxhollowcrosscargo.example,2026-09-30T00:04:48,2026-09-30T18:14:23,Company announces an acquisition
+7810,bad_timestamp,S007782,job_board_scan,job_advert,Pellham Anchor Field Services,pellhamanchorfieldservices.example,2026-09-30T21:32:44,2026-02-30T25:61:00,Advert: Operations Systems Lead
+7922,duplicate_signal_id,S007893,job_board_scan,job_advert,Thornbury Cargo B.V.,thornburycargo.example,2026-10-04T18:17:52,2026-10-05T16:02:05,Advert: Dispatch Coordinator
+7943,bad_timestamp,S007914,job_board_scan,job_advert,Clearwell  Yard  Installations ,clearwellyardinstallations.example,2026-10-05T11:19:16,2026-02-30T25:61:00,Advert: Workforce Planner
+7985,duplicate_signal_id,S007955,news_wire,company_news,Marlow Gate Technical Services Ltd,,2026-10-07T21:44:02,2026-10-08T07:21:26,Company announces an acquisition
+8023,no_company_identifier,S007993,job_board_scan,job_advert,,,2026-10-09T02:06:30,2026-10-09T12:32:24,Advert: Dispatch Coordinator
+8031,missing_type,S008001,job_board_scan,,Linden Ridge Maintenance AG,lindenridgemaintenance.example,2026-10-08T12:46:47,2026-10-09T18:00:15,Advert: Workforce Planner
+8036,missing_type,S008006,hire_tracker,,Linden Ridge Maintenance,lindenridgemaintenance.example,2026-10-08T11:54:32,2026-10-10T03:05:10,Advert: Scheduling Analyst
+8079,unknown_type,S008049,site_analytics,intent_spike,,yarrowlogistics.example,2026-10-11T00:20:49,2026-10-11T10:13:04,"Visited product page, 2 pages"
+8152,arrival_before_event,S008122,job_board_scan,job_advert,Copperfield Courier,copperfieldcourier.example,2026-10-14T06:14:03,2026-10-13T07:11:24,Advert: Dispatch Coordinator
+8219,bad_timestamp,S008189,site_analytics,web_visit,,cobaltbaytransport.example,2026-10-16T09:47:36,2026-02-30T25:61:00,"Visited a case study, 1 page"
+8222,bad_timestamp,S008192,partner_social,partner_post,Kelderby Bridge Engineering,,2026-10-16T00:18:08,2026-02-30T25:61:00,Partner post tags the company in a customer story
+8278,no_company_identifier,S008248,site_analytics,web_visit,,,2026-10-17T12:05:46,2026-10-18T17:09:22,"Visited product page, 2 pages"
+8311,bad_timestamp,S008281,hire_tracker,new_hire,Windrush Clinics S.A.,,2026-10-20T08:45:01,2026-02-30T25:61:00,Regional Dispatch Manager joined
+8401,bad_timestamp,S008371,news_wire,company_news,"Kingsmead, Haulage",,2026-10-22T06:10:41,2026-02-30T25:61:00,Company announces an acquisition
+8408,unknown_type,S008378,site_analytics,intent_spike,,cobaltbaytransport.example,2026-10-22T03:58:14,2026-10-23T09:29:30,"Visited pricing page, 3 pages"
+8444,unknown_feed,S008414,legacy_export,company_news,Rookwood Beacon Maintenance,,2026-10-24T03:55:45,2026-10-24T12:53:22,Company opens a new depot
+8719,arrival_before_event,S008689,site_analytics,web_visit,Tallow Reach Technical Services S.A.,,2026-11-02T13:39:16,2026-11-01T11:32:00,"Visited a case study, 1 page"
+8769,no_company_identifier,S008739,site_analytics,web_visit,,,2026-11-03T20:15:05,2026-11-04T09:48:11,"Visited product page, 2 pages"
+8829,missing_type,S008799,site_analytics,,Bellwether Point Distribution Inc.,,2026-11-05T08:56:20,2026-11-06T07:13:31,"Visited a case study, 1 page"
+8879,duplicate_signal_id,S008848,site_analytics,web_visit,Ashgrove Line Transport,ashgrovelinetransport.example,2026-11-07T16:27:24,2026-11-07T19:45:07,"Visited product page, 2 pages"
+8904,no_company_identifier,S008873,news_wire,company_news,,,2026-11-07T17:05:09,2026-11-08T17:04:19,Company reports headcount growth
+8949,duplicate_signal_id,S008917,site_analytics,web_visit,,thornburyyardfieldservices.example,2026-11-09T13:28:50,2026-11-09T14:52:15,"Visited the demo request page, 4 pages"
+9016,arrival_before_event,S008984,site_analytics,web_visit,,fallowmerehaulage.example,2026-11-11T14:09:20,2026-11-11T07:15:46,"Visited a case study, 1 page"
+9038,missing_type,S009006,site_analytics,,Tarnby Technical Services,tarnbytechnicalservices.example,2026-11-12T04:33:29,2026-11-12T08:48:09,"Visited pricing page, 3 pages"
+9046,duplicate_signal_id,S009013,site_analytics,web_visit,,summerfieldcrossfieldservices.example,2026-11-11T09:32:05,2026-11-12T12:20:06,"Visited a case study, 1 page"
+9092,unknown_feed,S009059,legacy_export,web_visit,,kingsmeadcrossfieldservices.example,2026-11-12T23:14:45,2026-11-13T11:38:28,"Visited pricing page, 3 pages"
+9149,unknown_feed,S009116,legacy_export,company_news,SANDFORD MARKET,sandfordmarket.example,2026-11-14T05:32:15,2026-11-14T08:41:43,Company opens a new depot
+9161,bad_timestamp,S009128,site_analytics,web_visit,,halcyondistribution.example,2026-11-13T11:44:26,2026-02-30T25:61:00,"Visited a case study, 1 page"
+9244,unknown_type,S009211,partner_social,intent_spike,Zephyr Works Medical Transport,,2026-10-26T06:13:34,2026-11-17T08:26:49,Partner post lists the company as an attendee
+9249,bad_timestamp,S009216,site_analytics,web_visit,Heronsgate Point Care Group B.V.,,2026-11-16T06:03:59,2026-02-30T25:61:00,"Visited product page, 2 pages"
+9262,unknown_feed,S009229,legacy_export,company_news,Northfold Vale Market,northfoldvalemarket.example,2026-11-17T11:11:40,2026-11-17T18:12:34,Company opens a new depot
+9292,bad_timestamp,S009259,news_wire,company_news,Alder Technical Services,,2026-11-17T23:02:23,2026-02-30T25:61:00,Company opens a new depot
+9302,bad_timestamp,S009269,site_analytics,web_visit,,brightwellquayengineeringservices.example,2026-11-18T00:36:41,2026-02-30T25:61:00,"Visited product page, 2 pages"
+9308,duplicate_signal_id,S009274,job_board_scan,job_advert,"Zephyr, Courier",zephyrcourier.example,2026-11-18T10:27:19,2026-11-19T06:57:24,Advert: Dispatch Coordinator
+9321,arrival_before_event,S009287,partner_social,partner_post,Lockwood Field Services,,2026-11-19T14:26:48,2026-11-18T18:35:11,Partner post tags the company in a customer story
+9336,missing_type,S009302,news_wire,,Greywater Cross Courier,,2026-11-20T04:32:11,2026-11-20T09:41:25,Company announces a new contract
+9349,unknown_type,S009315,site_analytics,intent_spike,,fernhillfieldservices.example,2026-11-19T20:28:29,2026-11-20T14:44:10,"Visited the demo request page, 4 pages"
+9354,duplicate_signal_id,S009319,job_board_scan,job_advert,Heronsgate Retail B.V.,heronsgateretail.example,2026-11-20T06:45:11,2026-11-20T15:56:21,Advert: Operations Systems Lead
+9356,bad_timestamp,S009321,partner_social,partner_post,FERNHILL CROSS HOME CARE,,2026-11-20T02:27:40,2026-02-30T25:61:00,Partner post thanks the company for a pilot
+9379,arrival_before_event,S009344,site_analytics,web_visit,,fernhillquayfreight.example,2026-11-21T14:03:36,2026-11-20T09:08:21,"Visited the demo request page, 4 pages"
+9478,no_company_identifier,S009443,news_wire,company_news,,,2026-11-24T08:20:49,2026-11-25T10:51:17,Company announces an acquisition
+9522,no_company_identifier,S009487,news_wire,company_news,,,2026-11-26T23:49:35,2026-11-27T06:06:39,Company names a new regional manager
+9628,no_company_identifier,S009593,news_wire,company_news,,,2026-11-30T08:57:35,2026-11-30T11:18:08,Company names a new regional manager
+9631,arrival_before_event,S009596,job_board_scan,job_advert,redwater cross clinics,,2026-11-30T12:54:29,2026-11-04T12:09:28,Advert: Operations Systems Lead

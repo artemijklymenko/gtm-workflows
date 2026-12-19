@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "2bb7ae9ac86057e5ec83f551491c93b63c401400d231045e67fde142e3106aa8",
+  "created_at": "2026-10-09T09:00:00",
+  "decided_at": "2026-10-09T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Their security team has not signed off the data processing terms."
+  ],
+  "executed_at": "2026-10-09T09:00:00",
+  "expires_at": "2026-10-16T09:00:00",
+  "fingerprint": "2bb7ae9ac86057e5ec83f551491c93b63c401400d231045e67fde142e3106aa8",
+  "id": "P-0049",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "security_review",
+    "deal_id": "D00730",
+    "flagged_note": false,
+    "meeting_date": "2026-10-08",
+    "new": "security_review",
+    "note_id": "N-023",
+    "old": "",
+    "quote": "Their security team has not signed off the data processing terms."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00730",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00730"
+}

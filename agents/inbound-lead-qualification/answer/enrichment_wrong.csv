@@ -1,0 +1,11 @@
+domain,field,enriched_value,true_value
+clearwell-point-installations.example,vertical,Logistics,Field Services
+copperfield-grocers.example,employees,98,294
+greywater-cross-courier.example,employees,417,139
+p0007-hvac-contractor.example,field_workers,109,327
+p0044-private-clinic-group.example,vertical,Logistics,Healthcare
+p0082-hvac-contractor.example,field_workers,357,119
+p0089-care-home-operator.example,vertical,Logistics,Healthcare
+p0117-telecom-field-crew.example,vertical,Logistics,Field Services
+p0163-cold-chain-haulier.example,vertical,Retail,Logistics
+whitlock-bay-logistics.example,vertical,Field Services,Logistics

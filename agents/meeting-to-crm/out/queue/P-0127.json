@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "43e148339dcb61175befb3ec4ae27dc33f1ccfebb68924e51b43267c4840e476",
+  "created_at": "2026-10-28T09:00:00",
+  "decided_at": "2026-10-28T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-10-28T09:00:00",
+  "expires_at": "2026-11-04T09:00:00",
+  "fingerprint": "43e148339dcb61175befb3ec4ae27dc33f1ccfebb68924e51b43267c4840e476",
+  "id": "P-0127",
+  "note": "",
+  "payload": {
+    "deal_id": "D00691",
+    "meeting_date": "2026-10-27",
+    "note_id": "N-051",
+    "summary": "Call with Juniper Clinics on 2026-10-27. The notes mention: next step, seats."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00691",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00691"
+}

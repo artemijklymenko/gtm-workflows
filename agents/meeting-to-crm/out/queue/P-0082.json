@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "dbc67f3cf05eed47242e5676fcacf38990545f5029b186f3f1b85c431d6fade7",
+  "created_at": "2026-10-15T09:00:00",
+  "decided_at": "2026-10-15T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "todo walk their IT team through the API next Thursday."
+  ],
+  "executed_at": "2026-10-15T09:00:00",
+  "expires_at": "2026-10-22T09:00:00",
+  "fingerprint": "dbc67f3cf05eed47242e5676fcacf38990545f5029b186f3f1b85c431d6fade7",
+  "id": "P-0082",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-10-15",
+    "deal_id": "D00222",
+    "flagged_note": false,
+    "meeting_date": "2026-10-14",
+    "new": "walk their IT team through the API 2026-10-15",
+    "note_id": "N-035",
+    "old": "",
+    "quote": "todo walk their IT team through the API next Thursday.",
+    "text": "walk their IT team through the API"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00222",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00222"
+}

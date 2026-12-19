@@ -1,0 +1,3 @@
+# Only for the live model run (live/run_live.py and the ai-live-run workflow). Normal tests and CI do not need it.
+-r requirements.txt
+anthropic>=0.40

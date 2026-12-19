@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "586c9fad3333e6c0f0cc123b46b610003e7f74f7e23f88a63f5de4faf131dc1e",
+  "created_at": "2026-11-14T09:00:00",
+  "decided_at": "2026-11-14T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Their legal review has not started and usually takes six weeks."
+  ],
+  "executed_at": "2026-11-14T09:00:00",
+  "expires_at": "2026-11-21T09:00:00",
+  "fingerprint": "586c9fad3333e6c0f0cc123b46b610003e7f74f7e23f88a63f5de4faf131dc1e",
+  "id": "P-0194",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "legal_review",
+    "deal_id": "D00046",
+    "flagged_note": false,
+    "meeting_date": "2026-11-13",
+    "new": "legal_review",
+    "note_id": "N-077",
+    "old": "",
+    "quote": "Their legal review has not started and usually takes six weeks."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00046",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00046"
+}

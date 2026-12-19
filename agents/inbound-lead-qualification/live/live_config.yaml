@@ -1,0 +1,8 @@
+# The live model for both steps. Used only when run_request.yaml says run: true and a key is in the environment.
+model: claude-sonnet-5-5
+max_calls: 260
+max_output_tokens_per_run: 60000
+timeout_seconds: 60
+transient_retries: 2
+entry_module: leadqual.live_entry
+entry_function: live_entry

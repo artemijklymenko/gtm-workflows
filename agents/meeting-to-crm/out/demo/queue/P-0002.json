@@ -1,0 +1,30 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "deal owner",
+  "edits": [],
+  "evidence": [
+    "They expect to sign by 29 January."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "80cc379b5e5f1f30c5f52a2e32f3dd866237bae64eb5f66f6da36f0f8b7baec5",
+  "id": "P-0002",
+  "note": "the buyer meant the budget date, not signature",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D90002",
+    "new": "2027-01-29",
+    "note_id": "N-92",
+    "old": "2026-12-15",
+    "quote": "They expect to sign by 29 January."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "demo",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "crm:deal/D90002"
+}

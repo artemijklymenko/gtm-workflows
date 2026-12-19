@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "6efd5987550753a56ede973ea33da0ce108379db3cc0772e675978379b2c76c2",
+  "created_at": "2026-10-01T09:00:00",
+  "decided_at": "2026-10-01T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-10-01T09:00:00",
+  "expires_at": "2026-10-08T09:00:00",
+  "fingerprint": "6efd5987550753a56ede973ea33da0ce108379db3cc0772e675978379b2c76c2",
+  "id": "P-0030",
+  "note": "",
+  "payload": {
+    "deal_id": "D00789",
+    "meeting_date": "2026-09-30",
+    "note_id": "N-015",
+    "summary": "Call with Willowmere Stores on 2026-09-30. The notes hold no change to the deal."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00789",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00789"
+}

@@ -1,0 +1,36 @@
+{
+  "action": "crm_set_competitor",
+  "approved_fingerprint": "a3ae8ba0ba78344b2fd11d82cd869c48dd47478beca6f8961be6216329cd65a7",
+  "created_at": "2026-10-21T09:00:00",
+  "decided_at": "2026-10-21T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "vs comp C-04."
+  ],
+  "executed_at": "2026-10-21T09:00:00",
+  "expires_at": "2026-10-28T09:00:00",
+  "fingerprint": "a3ae8ba0ba78344b2fd11d82cd869c48dd47478beca6f8961be6216329cd65a7",
+  "id": "P-0111",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00836",
+    "flagged_note": false,
+    "meeting_date": "2026-10-20",
+    "new": "C-04",
+    "note_id": "N-045",
+    "old": "",
+    "quote": "vs comp C-04.",
+    "text": "C-04"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00836",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00836"
+}

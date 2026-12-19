@@ -1,0 +1,35 @@
+{
+  "action": "crm_update_amount",
+  "approved_fingerprint": "023b717599519edfe4623c4f40b5fbfc38f4cf225ff0240dbdd4b9136f5381ef",
+  "created_at": "2026-10-14T09:00:00",
+  "decided_at": "2026-10-15T10:00:00",
+  "decided_by": "Pieter van Dalen",
+  "edits": [],
+  "evidence": [
+    "Revised price agreed at EUR 215,600 a year."
+  ],
+  "executed_at": "2026-10-15T10:00:00",
+  "expires_at": "2026-10-21T09:00:00",
+  "fingerprint": "023b717599519edfe4623c4f40b5fbfc38f4cf225ff0240dbdd4b9136f5381ef",
+  "id": "P-0068",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00291",
+    "flagged_note": false,
+    "meeting_date": "2026-10-13",
+    "new": 215600,
+    "note_id": "N-030",
+    "old": 245000,
+    "quote": "Revised price agreed at EUR 215,600 a year."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "amount moves the forecast or the price",
+  "result": {
+    "deal_id": "D00291",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00291"
+}

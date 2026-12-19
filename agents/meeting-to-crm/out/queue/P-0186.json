@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "170fa46a9477b825de4de4a493a94894c9fea72d9bbd79b944966e66a366baff",
+  "created_at": "2026-11-13T09:00:00",
+  "decided_at": "2026-11-13T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Wren S is the operations manager and will join the next call."
+  ],
+  "executed_at": "2026-11-13T09:00:00",
+  "expires_at": "2026-11-20T09:00:00",
+  "fingerprint": "170fa46a9477b825de4de4a493a94894c9fea72d9bbd79b944966e66a366baff",
+  "id": "P-0186",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00117",
+    "flagged_note": false,
+    "meeting_date": "2026-11-12",
+    "new": "Wren S (operations_lead)",
+    "note_id": "N-075",
+    "old": "",
+    "quote": "Wren S is the operations manager and will join the next call.",
+    "role": "operations_lead",
+    "text": "Wren S"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00117",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00117"
+}

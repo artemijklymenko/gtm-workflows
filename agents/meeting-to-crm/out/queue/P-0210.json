@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "b3d9dfa71db207202a408e6bd6dbc90e8911edbd0b4a07d9b8604c188412d7e3",
+  "created_at": "2026-11-19T09:00:00",
+  "decided_at": "2026-11-19T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "New contact: Lior W, the IT lead."
+  ],
+  "executed_at": "2026-11-19T09:00:00",
+  "expires_at": "2026-11-26T09:00:00",
+  "fingerprint": "b3d9dfa71db207202a408e6bd6dbc90e8911edbd0b4a07d9b8604c188412d7e3",
+  "id": "P-0210",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00743",
+    "flagged_note": false,
+    "meeting_date": "2026-11-18",
+    "new": "Lior W (technical_lead)",
+    "note_id": "N-082",
+    "old": "",
+    "quote": "New contact: Lior W, the IT lead.",
+    "role": "technical_lead",
+    "text": "Lior W"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00743",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00743"
+}

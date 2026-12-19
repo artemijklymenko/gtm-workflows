@@ -1,0 +1,122 @@
+# Every rule and threshold of the pipeline. The generator's planted values are NOT here (see generator_config.yaml).
+# Items marked ASSUMPTION are design-time choices, not learned from data. None was tuned on the backtest.
+
+data_dir: data/out                          # shared tables, relative to the repo root
+inputs_dir: workflows/buying-signal-routing/inputs    # files the pipeline reads
+out_dir: workflows/buying-signal-routing/out
+window: {start: 2025-12-01, end: 2026-11-30}
+
+# Which feed may carry which signal type. A row outside this map is rejected at intake.
+feeds:
+  hire_tracker:   [new_hire, job_advert]
+  news_wire:      [company_news]
+  press_scan:     [company_news, new_hire]
+  partner_social: [partner_post]
+  job_board_scan: [job_advert]
+  site_analytics: [web_visit]
+signal_types: [new_hire, job_advert, partner_post, company_news, web_visit]
+
+matching:
+  legal_suffixes: [ltd, limited, gmbh, bv, nv, sa, sl, srl, spa, sas, ag, ab, oy, inc, llc, plc, co, corp]
+  drop_leading_the: true
+  auto_threshold: 0.90          # best name score at or above this, with a clear gap: automatic match
+  ambiguous_floor: 0.75         # from here up to the auto threshold: queue for a person unless the domain agrees
+  min_gap: 0.08                 # best minus second best must be at least this for an automatic match
+  domain_confirm_confidence: 0.95   # name score in [floor, auto) and the domain points to the same account
+  domain_only_confidence: 0.92      # no name, domain points to exactly one account
+  generic_token_max_accounts: 40    # a token in more accounts than this does not generate candidates by itself
+
+dedupe:
+  window_hours: 48              # same account, same type, event times this close: the later arrival is a duplicate
+
+suppression:
+  order: [do_not_contact, existing_customer, open_deal, too_old, recently_alerted]   # first rule that fires wins
+  too_old_days: 14
+  recently_alerted_days: 14
+  breakthrough_types: []        # EXPERIMENT SWITCH, off. Signal types that may pass the recently-alerted rule. See reports/EXPERIMENTS.md. Not applied.
+
+scoring:
+  alert_threshold: 50           # ASSUMPTION
+  type_points:                  # ASSUMPTION, set before any backtest. web_visit is high on purpose (looks like the strongest intent).
+    new_hire: 40
+    job_advert: 30
+    partner_post: 25
+    company_news: 20
+    web_visit: 45
+  freshness:                    # age of the event at arrival, in days: multiplier. First band that holds.
+    - {max_days: 1, multiplier: 1.0}
+    - {max_days: 3, multiplier: 0.85}
+    - {max_days: 7, multiplier: 0.6}
+    - {max_days: 14, multiplier: 0.35}
+  fit:                          # account fields known at the time. hiring_field_staff is not used (no timestamp).
+    field_workers: [{min: 200, points: 12}, {min: 20, points: 8}]   # company brief: Qualified needs at least 20 field workers
+    tooling: {spreadsheets: 6, legacy_scheduling_software: 6, competitor_tool: 6, in_house_tool: 2, none: 0}
+    bands: [{name: low, max: 5}, {name: mid, max: 13}, {name: high, max: 99}]
+  solo_blocked_types: []        # EXPERIMENT SWITCH, off. Signal types that may not alert without another type on the account in the stacking window. Not applied.
+  stacking:
+    window_days: 30
+    points_per_other_type: 12
+    max_points: 24
+
+routing:
+  daily_cap: 3                  # ASSUMPTION. Individual alerts per receiving rep per calendar day.
+  fallback_order: [covering_ae_least_loaded, manager]
+  digest_delivery_hour: 8       # next weekday, 08:00
+  cap_sensitivity: [1, 2, 3, 5, 8]
+
+outcomes:
+  expire_after_hours: 72
+  task_due_days: 2
+  dismiss_reasons: [not_relevant, already_in_contact, wrong_account, bad_timing, duplicate_information]
+  states: [sent, acknowledged, acted, dismissed, expired, digested]
+  terminal: [acted, dismissed, expired]
+  transitions:
+    sent: [acknowledged, dismissed, expired]
+    digested: [acknowledged, dismissed, expired]
+    acknowledged: [acted, dismissed, expired]
+  simulation:                   # exercises the states only. No real rep saw an alert. Draw no conclusion from it.
+    seed: 7
+    p_acknowledge: 0.70
+    p_act_given_ack: 0.45
+    p_dismiss_given_ack: 0.35
+    p_dismiss_without_ack: 0.05
+    ack_hours: [1, 30]
+    act_hours: [1, 48]
+
+backtest:
+  outcome_window_days: 60
+  new_deal_excludes_sources: [expansion]
+  permutations: 2000
+  permutation_seed: 11
+  min_units_for_interval: 1     # report an interval whatever the size, and mark small samples
+  small_sample_units: 30
+  interval_z: 1.96
+
+monitor:
+  feed_stop_days: 2             # zero volume for this many days
+  feed_low_share: 0.20          # or under this share of the trailing median ...
+  feed_low_days: 3              # ... for this many days
+  feed_double_factor: 2.0       # daily volume above this multiple of the trailing median ...
+  doubled_sigma: 3.0            # ... and at least this many square-root-of-median above it (a quiet feed is noisy)
+  expected_events_to_flag_stop: 8   # zero days needed: enough that this many events were expected, never fewer than feed_stop_days
+  low_min_base: 5               # "running low" is only judged for feeds with a trailing median of at least this
+  trailing_days: 28
+  match_drop_points: 10         # weekly auto-match share falls this many points below the trailing mean
+  trailing_weeks: 8
+  cap_share_flag: 0.30          # share of rep-days at the cap
+  cap_flag_weeks: 2
+
+alert_templates:                # plain text. No model writes it.
+  what: "{detail}. Source: {feed}. Event {event_date}, arrived {arrival_date}."
+  why:
+    new_hire: "A new person in an operations role may reopen the tooling choice."
+    job_advert: "A job advert for a scheduling or dispatch role may mean the team is growing or changing how it works."
+    partner_post: "A partner mentioned the company in public."
+    company_news: "The company made news that may change its field operations."
+    web_visit: "Someone from the company looked at Nethbrook pages."
+  next_step:
+    new_hire: "Check the account for a named contact in the new role and send a short, specific intro."
+    job_advert: "Open the account and check whether a contact in operations is already known. If so, send a short note."
+    partner_post: "Ask the partner contact whether an intro is useful."
+    company_news: "Read the news item and decide whether it changes the account plan. No outreach needed unless it does."
+    web_visit: "Look at which pages were seen. Reach out only if a known contact is on the account."

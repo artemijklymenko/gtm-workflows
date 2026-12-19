@@ -1,0 +1,11 @@
+submission_id,kind,expected
+,truncated_json,quarantine
+,not_an_object,quarantine
+M-0003,missing_email,quarantine
+M-0004,invalid_email,quarantine
+M-0005,no_message_no_company,quarantine
+M-0006,bad_timestamp,quarantine
+M-0007,after_as_of,quarantine
+M-0008,message_wrong_type,quarantine
+M-0009,invalid_band,accepted_with_gap
+M-0010,oversize_message,accepted_with_gap

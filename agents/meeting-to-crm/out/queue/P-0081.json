@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "345ccfbcda339707562595b2e1753057c8c483f5756630aede095f3fbbb699f6",
+  "created_at": "2026-10-15T09:00:00",
+  "decided_at": "2026-10-15T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-10-15T09:00:00",
+  "expires_at": "2026-10-22T09:00:00",
+  "fingerprint": "345ccfbcda339707562595b2e1753057c8c483f5756630aede095f3fbbb699f6",
+  "id": "P-0081",
+  "note": "",
+  "payload": {
+    "deal_id": "D00222",
+    "meeting_date": "2026-10-14",
+    "note_id": "N-035",
+    "summary": "Call with Drummond Point Market on 2026-10-14. The notes mention: next step."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00222",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00222"
+}

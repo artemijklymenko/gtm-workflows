@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "5fb3cc26ef9ffeb40683e80d89fb3efe9ffe6fc55e9d3b6feee3babe5cfaa952",
+  "created_at": "2026-10-28T09:00:00",
+  "decided_at": "2026-10-28T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "them: collect feedback from the ops team next Tuesday."
+  ],
+  "executed_at": "2026-10-28T09:00:00",
+  "expires_at": "2026-11-04T09:00:00",
+  "fingerprint": "5fb3cc26ef9ffeb40683e80d89fb3efe9ffe6fc55e9d3b6feee3babe5cfaa952",
+  "id": "P-0129",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-03",
+    "deal_id": "D00691",
+    "flagged_note": false,
+    "meeting_date": "2026-10-27",
+    "new": "collect feedback from the ops team 2026-11-03",
+    "note_id": "N-051",
+    "old": "send the revised quote 2026-09-25",
+    "quote": "them: collect feedback from the ops team next Tuesday.",
+    "text": "collect feedback from the ops team"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00691",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00691"
+}

@@ -1,0 +1,40 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "36287daabf443b3779ecf9da2408be01b71e40967ac714e05586c13129b19d38",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "deal owner",
+  "edits": [
+    {
+      "at": "2026-11-30T09:00:00",
+      "by": "deal owner",
+      "new_fingerprint": "36287daabf443b3779ecf9da2408be01b71e40967ac714e05586c13129b19d38",
+      "old_fingerprint": "2cd9326a1d9c6d2fd365680027fd2ab32eeda23618f1f4d6e6e56aeabb8a9bc0"
+    }
+  ],
+  "evidence": [
+    "They expect to sign by 29 January."
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "36287daabf443b3779ecf9da2408be01b71e40967ac714e05586c13129b19d38",
+  "id": "P-0003",
+  "note": "the note says end of February",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D90003",
+    "new": "2027-02-26",
+    "note_id": "N-93",
+    "old": "2026-12-15",
+    "quote": "They expect to sign by 29 January."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "demo",
+  "result": {
+    "deal_id": "D90003",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D90003"
+}

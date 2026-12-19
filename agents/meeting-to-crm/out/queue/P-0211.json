@@ -1,0 +1,36 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "86d35cabf9b40483ae52ebf6c73c881e49972aa240123b44153a35990070410d",
+  "created_at": "2026-11-19T09:00:00",
+  "decided_at": "2026-11-21T10:00:00",
+  "decided_by": "Mateusz Krol",
+  "edits": [],
+  "evidence": [
+    "They expect to sign by end of next month."
+  ],
+  "executed_at": "2026-11-21T10:00:00",
+  "expires_at": "2026-11-26T09:00:00",
+  "fingerprint": "86d35cabf9b40483ae52ebf6c73c881e49972aa240123b44153a35990070410d",
+  "id": "P-0211",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00743",
+    "flagged_note": false,
+    "manager_notify": false,
+    "meeting_date": "2026-11-18",
+    "new": "2026-12-31",
+    "note_id": "N-082",
+    "old": "2026-10-21",
+    "quote": "They expect to sign by end of next month."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": {
+    "deal_id": "D00743",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00743"
+}

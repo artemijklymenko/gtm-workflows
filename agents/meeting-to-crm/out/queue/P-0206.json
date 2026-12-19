@@ -1,0 +1,35 @@
+{
+  "action": "crm_update_amount",
+  "approved_fingerprint": "5f71016096d6b1e3a3fafac6237f3a5ba44ab31d1f328346ab829a578d1b2d2d",
+  "created_at": "2026-11-18T09:00:00",
+  "decided_at": "2026-11-19T10:00:00",
+  "decided_by": "Hugo Lambert",
+  "edits": [],
+  "evidence": [
+    "Agreed to bring the annual amount to EUR 18,700."
+  ],
+  "executed_at": "2026-11-19T10:00:00",
+  "expires_at": "2026-11-25T09:00:00",
+  "fingerprint": "5f71016096d6b1e3a3fafac6237f3a5ba44ab31d1f328346ab829a578d1b2d2d",
+  "id": "P-0206",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00814",
+    "flagged_note": false,
+    "meeting_date": "2026-11-17",
+    "new": 18700,
+    "note_id": "N-081",
+    "old": 16300,
+    "quote": "Agreed to bring the annual amount to EUR 18,700."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "amount moves the forecast or the price",
+  "result": {
+    "deal_id": "D00814",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00814"
+}

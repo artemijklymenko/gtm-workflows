@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "6a3d2f432363a951be6da172757ecc0f42d020eaa9ba8dbe214756c1a383f19a",
+  "created_at": "2026-10-14T09:00:00",
+  "decided_at": "2026-10-14T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Agreed that Nethbrook will send the revised quote next Monday."
+  ],
+  "executed_at": "2026-10-14T09:00:00",
+  "expires_at": "2026-10-21T09:00:00",
+  "fingerprint": "6a3d2f432363a951be6da172757ecc0f42d020eaa9ba8dbe214756c1a383f19a",
+  "id": "P-0072",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-10-19",
+    "deal_id": "D00741",
+    "flagged_note": false,
+    "meeting_date": "2026-10-13",
+    "new": "Agreed that Nethbrook will send the revised quote 2026-10-19",
+    "note_id": "N-032",
+    "old": "Follow-up call 2026-10-12",
+    "quote": "Agreed that Nethbrook will send the revised quote next Monday.",
+    "text": "Agreed that Nethbrook will send the revised quote"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00741",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00741"
+}

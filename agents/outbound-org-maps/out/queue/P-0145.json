@@ -1,0 +1,34 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Ops Director",
+    "Job ads for 88 drivers across 3 sites"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "db549d8b104b7abdd555c8fbb210dae073b754bb1f8397965397f151b8c62bf0",
+  "id": "P-0145",
+  "note": "",
+  "payload": {
+    "account_id": "A0445",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
+    "contact_id": "K0684",
+    "opener": "Hiring for 88 drivers across 3 sites puts pressure on rosters. Who builds driver rosters and dispatch at the moment, and how much of it is still done by hand? Nethbrook builds scheduling software for logistics teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G007",
+    "target_role": "problem_owner",
+    "touch_id": "A0445-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (Ops Director). Starts here to learn how rosters are built today. Signal on 2026-10-27: hiring field staff.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0445/A0445-T1"
+}

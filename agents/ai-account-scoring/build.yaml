@@ -1,0 +1,11 @@
+name: ai-account-scoring
+title: AI account scoring
+group: agents
+theme: Leads and pipeline
+question: "Can rules and a model write a checked pre-meeting brief?"
+summary: "Scores account fit with a rubric, drafts a pre-meeting brief with a model step, and holds every brief for human approval behind logged checks."
+headline_result: "The fit score missed its promotion bar and is shown to nobody: its AUC on later deals was 0.45, where 0.50 is chance."
+teams: [Sales, RevOps]
+systems: ["CRM", "Enrichment (Apollo, Clay)", "Claude API"]
+run: python agents/ai-account-scoring/run_demo.py
+test: python -m pytest agents/ai-account-scoring -q

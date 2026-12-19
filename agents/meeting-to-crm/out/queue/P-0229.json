@@ -1,0 +1,35 @@
+{
+  "action": "crm_update_seats",
+  "approved_fingerprint": "074c1b9140adc8d17b6e60fe51b7509e3873a18d5ab6131000160ea54e279d94",
+  "created_at": "2026-11-24T09:00:00",
+  "decided_at": "2026-11-25T10:00:00",
+  "decided_by": "Pieter van Dalen",
+  "edits": [],
+  "evidence": [
+    "For the rollout it is 980 seats."
+  ],
+  "executed_at": "2026-11-25T10:00:00",
+  "expires_at": "2026-12-01T09:00:00",
+  "fingerprint": "074c1b9140adc8d17b6e60fe51b7509e3873a18d5ab6131000160ea54e279d94",
+  "id": "P-0229",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00713",
+    "flagged_note": false,
+    "meeting_date": "2026-11-23",
+    "new": 980,
+    "note_id": "N-088",
+    "old": 700,
+    "quote": "For the rollout it is 980 seats."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "seats moves the forecast or the price",
+  "result": {
+    "deal_id": "D00713",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00713"
+}

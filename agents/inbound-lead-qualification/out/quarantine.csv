@@ -1,0 +1,9 @@
+line_no,submission_id,reason,excerpt
+8,,line is not valid JSON,"{""submission_id"": ""M-0001"", ""email"": ""x"
+48,,line is JSON but not an object,"[""M-0002"", ""hello""]"
+88,M-0003,email is missing,"{""company"": ""Prospect P-0200 (grocery chain)"", ""country"": ""Netherlands"", ""email"""
+128,M-0004,email is not a valid address,"{""company"": ""Prospect P-0200 (grocery chain)"", ""country"": ""Netherlands"", ""email"""
+168,M-0005,no message and no company: nothing to answer,"{""company"": """", ""country"": ""Netherlands"", ""email"": ""marta.c@p0200-grocery-chain."
+208,M-0006,submitted_at is missing or not a timestamp,"{""company"": ""Prospect P-0200 (grocery chain)"", ""country"": ""Netherlands"", ""email"""
+248,M-0007,submitted_at is after the as-of date,"{""company"": ""Prospect P-0200 (grocery chain)"", ""country"": ""Netherlands"", ""email"""
+288,M-0008,message is not text,"{""company"": ""Prospect P-0200 (grocery chain)"", ""country"": ""Netherlands"", ""email"""

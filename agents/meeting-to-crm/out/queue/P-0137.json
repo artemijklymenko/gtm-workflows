@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "839dfb3535019e8c4a0ba6483e56701e3de12ee6c8172f0f922442a41297828e",
+  "created_at": "2026-10-30T09:00:00",
+  "decided_at": "2026-10-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "them: name a technical contact next Tuesday."
+  ],
+  "executed_at": "2026-10-30T09:00:00",
+  "expires_at": "2026-11-06T09:00:00",
+  "fingerprint": "839dfb3535019e8c4a0ba6483e56701e3de12ee6c8172f0f922442a41297828e",
+  "id": "P-0137",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-03",
+    "deal_id": "D00598",
+    "flagged_note": false,
+    "meeting_date": "2026-10-29",
+    "new": "name a technical contact 2026-11-03",
+    "note_id": "N-055",
+    "old": "",
+    "quote": "them: name a technical contact next Tuesday.",
+    "text": "name a technical contact"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00598",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00598"
+}

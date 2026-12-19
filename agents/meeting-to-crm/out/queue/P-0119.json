@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "ff33316c5a753e35c6ea5c47474435750ada82e789a38f8d17a4a875b949203d",
+  "created_at": "2026-10-22T09:00:00",
+  "decided_at": "2026-10-22T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Nuno R, who pushed for the project, has resigned and leaves soon."
+  ],
+  "executed_at": "2026-10-22T09:00:00",
+  "expires_at": "2026-10-29T09:00:00",
+  "fingerprint": "ff33316c5a753e35c6ea5c47474435750ada82e789a38f8d17a4a875b949203d",
+  "id": "P-0119",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "champion_leaving",
+    "deal_id": "D00814",
+    "flagged_note": false,
+    "meeting_date": "2026-10-21",
+    "new": "champion_leaving",
+    "note_id": "N-048",
+    "old": "",
+    "quote": "Nuno R, who pushed for the project, has resigned and leaves soon."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00814",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00814"
+}

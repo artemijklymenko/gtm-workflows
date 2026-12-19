@@ -1,0 +1,997 @@
+{
+  "name": "Target-account signal play",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "account-signal",
+        "options": {}
+      },
+      "id": "0dedf2d5-7142-5352-bc69-7f284214a45c",
+      "name": "Breeze signal",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -832,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "id": "cfd9b749-a8d9-5014-94f6-ec402aff7fc5",
+      "name": "Daily sweep",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -832,
+        -336
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "operation": "getAll",
+        "returnAll": true,
+        "options": {
+          "propertiesCollection": {
+            "propertiesValues": {
+              "properties": [
+                "name",
+                "domain",
+                "target_account"
+              ]
+            }
+          }
+        }
+      },
+      "id": "4588c0f7-d72b-5247-8218-726efce04216",
+      "name": "HubSpot: target accounts",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        -640,
+        -336
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.exa.ai/search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $json.properties.name + ' news hiring funding', category: 'news', numResults: 5, startPublishedDate: $now.minus({ days: 1 }).toISO() }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 10
+            }
+          }
+        }
+      },
+      "id": "9f2a50fe-5b5f-5a59-ba54-47fc114cc05c",
+      "name": "Exa: sweep for news",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -432,
+        -336
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One shape for every signal source. Rows without a domain or type are dropped.\nconst out = [];\nfor (const [i, item] of $input.all().entries()) {\n  const raw = item.json.body ?? item.json;\n  // Exa sweep: one news result becomes one signal for that target account\n  if (Array.isArray(raw.results)) {\n    const account = $('HubSpot: target accounts').itemMatching(i).json;\n    for (const r of raw.results) {\n      out.push({ json: {\n        domain: String(account.properties.domain || '').toLowerCase(),\n        signal_type: 'news',\n        source: 'exa',\n        detail: r.title,\n        seen_at: r.publishedDate,\n      }});\n    }\n    continue;\n  }\n  const domain = String(raw.domain || '').trim().toLowerCase();\n  const type = String(raw.signal_type || '').trim();\n  if (!domain || !type) continue;\n  out.push({ json: {\n    domain,\n    signal_type: type,              // new_hire | news | linkedin_post | web_visit\n    source: raw.source || 'breeze', // breeze | exa\n    detail: raw.detail || '',\n    seen_at: raw.seen_at || new Date().toISOString(),\n  }});\n}\nreturn out;"
+      },
+      "id": "e7c15ef9-306d-5f33-9181-7266a557b72d",
+      "name": "Normalise signal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "operation": "searchByDomain",
+        "domain": "={{ $json.domain }}",
+        "limit": 1,
+        "options": {
+          "properties": [
+            "name",
+            "domain",
+            "lifecyclestage",
+            "hs_num_open_deals",
+            "hubspot_owner_id",
+            "outbound_do_not_contact",
+            "last_signal_alert_at"
+          ]
+        }
+      },
+      "id": "df31d1fb-4748-5202-a816-2c2ea22815e8",
+      "name": "HubSpot: find account",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        -144
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Decide if a person should see this signal at all. First rule that hits wins.\nconst signal = $('Normalise signal').item.json;\nconst found = $json ?? {};\n// The domain search returns companyId and each property as { value }. Read both that shape and the plain one.\nconst plain = v => (v && typeof v === 'object' && 'value' in v) ? v.value : v;\nconst acct = Object.fromEntries(Object.entries(found.properties ?? {}).map(([k, v]) => [k, plain(v)]));\nconst id = found.id ?? found.companyId ?? null;\nconst daysSince = d => d ? (Date.now() - new Date(d).getTime()) / 864e5 : Infinity;\n\nlet reason = null;\nif (!id) reason = 'no_account';\nelse if (acct.lifecyclestage === 'customer') reason = 'customer';\nelse if (Number(acct.hs_num_open_deals || 0) > 0) reason = 'open_deal';\nelse if (acct.outbound_do_not_contact === 'true') reason = 'do_not_contact';\nelse if (daysSince(acct.last_signal_alert_at) < 14) reason = 'alerted_last_14_days';\nelse if (daysSince(signal.seen_at) > 30) reason = 'signal_too_old';\n\nreturn { json: {\n  ...signal,\n  account_id: id === null ? null : String(id),\n  account_name: acct.name ?? null,\n  owner_id: acct.hubspot_owner_id ?? null,\n  suppressed: reason !== null,\n  suppress_reason: reason,\n}};"
+      },
+      "id": "7e8a49dd-c3bb-5589-83d9-a8b681eab4bf",
+      "name": "Suppression rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        192,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "45c23dfb-efbd-555c-9f32-d47fc841f170",
+              "leftValue": "={{ $json.suppressed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a4c85624-c8ca-5d2c-b438-15a427c1ac24",
+      "name": "Suppressed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "play_runs"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "account": "={{ $json.account_name }}",
+            "domain": "={{ $json.domain }}",
+            "signal_type": "={{ $json.signal_type }}",
+            "source": "={{ $json.source }}",
+            "outcome": "suppressed",
+            "reason": "={{ $json.suppress_reason }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "account",
+              "displayName": "account",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "signal_type",
+              "displayName": "signal_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "6f21fec9-8e1d-539f-a9d4-481623dd348a",
+      "name": "Log: suppressed",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        608,
+        -336
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/api/v1/mixed_people/search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ q_organization_domains_list: [$json.domain], person_seniorities: ['c_suite', 'vp', 'head', 'director'], per_page: 15 }) }}",
+        "options": {}
+      },
+      "id": "16ea54b2-e5d2-5a3f-971b-26f024b30856",
+      "name": "Apollo: stakeholders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        832,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.exa.ai/search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $('Suppression rules').item.json.account_name + ' company news', numResults: 5, startPublishedDate: $now.minus({ days: 90 }).toISO(), contents: { highlights: true } }) }}",
+        "options": {}
+      },
+      "id": "09402b6d-535a-5d69-a3ed-b0c0b1c80685",
+      "name": "Exa: account research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1024,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Signal: {{ JSON.stringify($('Suppression rules').item.json) }}\n\nStakeholders from Apollo: {{ JSON.stringify($('Apollo: stakeholders').item.json.people) }}\n\nNews from Exa: {{ JSON.stringify($json.results) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You prepare outbound research for a sales rep. Use only the facts in the input. If a fact is missing, leave the field empty. Never invent people, numbers or news.\n\n1. Summarise the account in two sentences.\n2. Build the org map from the Apollo list: name, title, and role (decision maker, champion, influencer, entry point).\n3. Pick the first contact. Prefer the executive assistant of the most senior relevant stakeholder when one is listed, and say why.\n4. Draft a first message of 40 to 120 words built around the signal. No numbers unless they appear in the input."
+        }
+      },
+      "id": "906f4d31-8c2c-54ef-a14c-86b314f01485",
+      "name": "Research agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -768,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-sonnet-5-5"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "9decb946-c996-58aa-9251-a00653a2d5e0",
+      "name": "Claude",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        -752,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"account_summary\": \"\",\n  \"org_map\": [\n    {\n      \"name\": \"\",\n      \"title\": \"\",\n      \"role\": \"\"\n    }\n  ],\n  \"first_contact\": {\n    \"name\": \"\",\n    \"title\": \"\",\n    \"why\": \"\"\n  },\n  \"draft_message\": \"\"\n}"
+      },
+      "id": "00128b8d-86ab-51d7-aef3-80ab9ab2f649",
+      "name": "Brief schema",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -592,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// The draft may only use facts that were in the inputs. Anything else goes to a person.\nconst brief = $json.output;\nconst facts = JSON.stringify({\n  signal: $('Suppression rules').item.json,\n  people: $('Apollo: stakeholders').item.json,\n  news: $('Exa: account research').item.json,\n}).toLowerCase();\n\nconst fails = [];\nconst draft = brief.draft_message || '';\nconst words = draft.split(/\\s+/).filter(Boolean).length;\n\nif (words < 40 || words > 120) fails.push('length_' + words);\nfor (const n of draft.match(/\\d[\\d,.%]*/g) || []) {\n  if (!facts.includes(n.toLowerCase())) fails.push('number_not_in_inputs:' + n);\n}\nconst contact = String(brief.first_contact?.name || '').toLowerCase();\nif (!contact || !facts.includes(contact)) fails.push('first_contact_not_in_apollo');\nfor (const p of brief.org_map || []) {\n  if (!facts.includes(String(p.name).toLowerCase())) fails.push('invented_person:' + p.name);\n}\nif (/guarantee|best-in-class|hope this finds you well/i.test(draft)) fails.push('banned_phrase');\n\nreturn { json: { ...brief, qa_passed: fails.length === 0, qa_fails: fails } };"
+      },
+      "id": "7a8297b4-0b05-5812-9747-cc1691cac660",
+      "name": "QA check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -432,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "035ebbde-11ff-5290-851f-53aba388dfab",
+              "leftValue": "={{ $json.qa_passed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5979b54e-f28c-59a2-b748-b0e3b3220b16",
+      "name": "QA passed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -208,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#outbound-approvals"
+        },
+        "message": "=*{{ $('Suppression rules').item.json.account_name }}*: {{ $('Suppression rules').item.json.detail }}\n\n*Start with:* {{ $json.first_contact.name }}, {{ $json.first_contact.title }}. {{ $json.first_contact.why }}\n\n*Draft:*\n{{ $json.draft_message }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {}
+      },
+      "id": "7ce13628-f49e-5289-99e3-ca5436c86234",
+      "name": "Slack: owner approval",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        32,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "84e731af-d462-5dd1-9811-f9f89576503d",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0453ac77-896b-5b5f-ac74-75f6282d1e5f",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#outbound-qa"
+        },
+        "text": "=QA failed for {{ $('Suppression rules').item.json.account_name }}: {{ $json.qa_fails.join(', ') }}\n\nDraft held back:\n{{ $json.draft_message }}",
+        "otherOptions": {}
+      },
+      "id": "1bbf3f85-0cf0-5bb6-b89a-fc9898fdb03d",
+      "name": "Slack: human review",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        32,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "operation": "update",
+        "companyId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Suppression rules').item.json.account_id }}"
+        },
+        "updateFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "latest_signal",
+                "value": "={{ $('Suppression rules').item.json.detail }}"
+              },
+              {
+                "property": "latest_signal_source",
+                "value": "={{ $('Suppression rules').item.json.source }}"
+              },
+              {
+                "property": "account_summary",
+                "value": "={{ $('QA check').item.json.account_summary }}"
+              },
+              {
+                "property": "org_map",
+                "value": "={{ $('QA check').item.json.org_map.map(p => p.name + ', ' + p.title + ' (' + p.role + ')').join('\\n') }}"
+              },
+              {
+                "property": "first_contact",
+                "value": "={{ $('QA check').item.json.first_contact.name }}"
+              },
+              {
+                "property": "sequence_opening_line",
+                "value": "={{ $('QA check').item.json.draft_message }}"
+              },
+              {
+                "property": "last_signal_alert_at",
+                "value": "={{ $now.toISO() }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "f0098f05-e1f6-5be5-bb21-d81dab454730",
+      "name": "HubSpot: update highlights",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "engagement",
+        "type": "task",
+        "metadata": {
+          "body": "={{ $('QA check').item.json.draft_message }}",
+          "forObjectType": "COMPANY",
+          "status": "NOT_STARTED",
+          "subject": "=Signal follow-up: {{ $('Suppression rules').item.json.account_name }}"
+        },
+        "additionalFields": {
+          "associations": {
+            "companyIds": "={{ $('Suppression rules').item.json.account_id }}"
+          }
+        }
+      },
+      "id": "9fd87184-69da-519a-b01e-ebc5f91ee1fd",
+      "name": "HubSpot: task for owner",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        704,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "play_runs"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "account": "={{ $('Suppression rules').item.json.account_name }}",
+            "domain": "={{ $('Suppression rules').item.json.domain }}",
+            "signal_type": "={{ $('Suppression rules').item.json.signal_type }}",
+            "source": "={{ $('Suppression rules').item.json.source }}",
+            "outcome": "={{ $('QA check').item.json.qa_passed ? ($('Slack: owner approval').item.json.data.approved ? 'approved' : 'rejected') : 'qa_failed' }}",
+            "reason": "={{ $('QA check').item.json.qa_fails.join(', ') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "account",
+              "displayName": "account",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "signal_type",
+              "displayName": "signal_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "6c0d3125-de3b-5d0f-8112-05510ff7dec8",
+      "name": "Log: outcome",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Signal in and suppression\nBreeze signals by webhook, plus a daily Exa sweep of the target accounts. Rules decide if a person should see it: customer, open deal, do not contact, alerted in the last 14 days, stale signal.",
+        "height": 526,
+        "width": 1640,
+        "color": 7
+      },
+      "id": "b05d3377-e012-5e1a-b8d8-880e19585b42",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        -512
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Research\nApollo for stakeholders, Exa for recent news.",
+        "height": 526,
+        "width": 420,
+        "color": 7
+      },
+      "id": "f6d8ef70-34be-50b2-a4dc-de0e87e92b3f",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        768,
+        -512
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Draft and QA\nOrg map, who to approach first, drafted follow-up. The draft may only use facts from the inputs.",
+        "height": 600,
+        "width": 720,
+        "color": 7
+      },
+      "id": "33f61c32-3bfb-538f-a2d9-939cb947835f",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. A person decides\nThe owner approves or rejects in Slack. Failed QA goes to review.",
+        "height": 600,
+        "width": 440,
+        "color": 7
+      },
+      "id": "7800058f-a809-58dc-b3d6-4388545650e3",
+      "name": "Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Write back and measure\nHighlights on the account, a task for the owner, the fields the sequences read. Every run is logged.",
+        "height": 600,
+        "width": 780,
+        "color": 7
+      },
+      "id": "7e872533-26fe-57b7-9572-1676a232d8e1",
+      "name": "Note 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        64
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Breeze signal": {
+      "main": [
+        [
+          {
+            "node": "Normalise signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily sweep": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: target accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: target accounts": {
+      "main": [
+        [
+          {
+            "node": "Exa: sweep for news",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exa: sweep for news": {
+      "main": [
+        [
+          {
+            "node": "Normalise signal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise signal": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: find account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: find account": {
+      "main": [
+        [
+          {
+            "node": "Suppression rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suppression rules": {
+      "main": [
+        [
+          {
+            "node": "Suppressed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo: stakeholders": {
+      "main": [
+        [
+          {
+            "node": "Exa: account research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exa: account research": {
+      "main": [
+        [
+          {
+            "node": "Research agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Research agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Brief schema": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Research agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research agent": {
+      "main": [
+        [
+          {
+            "node": "QA check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QA check": {
+      "main": [
+        [
+          {
+            "node": "QA passed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QA passed?": {
+      "main": [
+        [
+          {
+            "node": "Slack: owner approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: human review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: owner approval": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: update highlights",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log: outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: update highlights": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: task for owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: task for owner": {
+      "main": [
+        [
+          {
+            "node": "Log: outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: human review": {
+      "main": [
+        [
+          {
+            "node": "Log: outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suppressed?": {
+      "main": [
+        [
+          {
+            "node": "Log: suppressed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Apollo: stakeholders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {},
+  "tags": []
+}

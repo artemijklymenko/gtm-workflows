@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "fd19325fe239c36640cc1b31e6fa6087b7195054be268159ff1bb8aa1af7f7ca",
+  "created_at": "2026-09-25T09:00:00",
+  "decided_at": "2026-09-25T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Next step: Nethbrook will send the integration spec 18 Oct."
+  ],
+  "executed_at": "2026-09-25T09:00:00",
+  "expires_at": "2026-10-02T09:00:00",
+  "fingerprint": "fd19325fe239c36640cc1b31e6fa6087b7195054be268159ff1bb8aa1af7f7ca",
+  "id": "P-0012",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-10-18",
+    "deal_id": "D00825",
+    "flagged_note": false,
+    "meeting_date": "2026-09-24",
+    "new": "Nethbrook will send the integration spec 2026-10-18",
+    "note_id": "N-005",
+    "old": "Follow-up call 2026-10-11",
+    "quote": "Next step: Nethbrook will send the integration spec 18 Oct.",
+    "text": "Nethbrook will send the integration spec"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00825",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00825"
+}

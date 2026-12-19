@@ -1,0 +1,41 @@
+{
+  "action": "update_deal",
+  "approved_fingerprint": "83e40e7a995fdd4cb6f5043673f7f9dfdc8e9afa30cd53022dedfadecac2d0a6",
+  "created_at": "2026-11-30T09:14:00",
+  "decided_at": "2026-11-30T09:18:00",
+  "decided_by": "R04",
+  "edits": [],
+  "evidence": [
+    "Requested in chat."
+  ],
+  "executed_at": "2026-11-30T09:18:00",
+  "expires_at": "2026-12-07T09:14:00",
+  "fingerprint": "83e40e7a995fdd4cb6f5043673f7f9dfdc8e9afa30cd53022dedfadecac2d0a6",
+  "id": "P-0001",
+  "note": "",
+  "payload": {
+    "changes": {
+      "next_step": "Send revised quote on Friday"
+    },
+    "deal_id": "D00344",
+    "previous": {
+      "next_step": null
+    }
+  },
+  "proposed_by": "R02",
+  "reason": "Requested in chat.",
+  "result": {
+    "applied_on": "2026-11-30",
+    "changes": {
+      "next_step": "Send revised quote on Friday"
+    },
+    "deal_id": "D00344",
+    "overlay_seq": 1,
+    "previous": {
+      "next_step": null
+    }
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00344"
+}

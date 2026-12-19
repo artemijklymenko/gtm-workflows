@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "3f490625681b1564904ca4520b86214e80037922b2ea4348b59ccb50533a7491",
+  "created_at": "2026-10-24T09:00:00",
+  "decided_at": "2026-10-24T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Rune P (the final decision maker) joined the call for the first time."
+  ],
+  "executed_at": "2026-10-24T09:00:00",
+  "expires_at": "2026-10-31T09:00:00",
+  "fingerprint": "3f490625681b1564904ca4520b86214e80037922b2ea4348b59ccb50533a7491",
+  "id": "P-0124",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00461",
+    "flagged_note": false,
+    "meeting_date": "2026-10-23",
+    "new": "Rune P (decision_maker)",
+    "note_id": "N-049",
+    "old": "",
+    "quote": "Rune P (the final decision maker) joined the call for the first time.",
+    "role": "decision_maker",
+    "text": "Rune P"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00461",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00461"
+}

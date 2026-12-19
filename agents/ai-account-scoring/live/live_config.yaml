@@ -1,0 +1,9 @@
+# Settings for the live model run. Read by live/run_live.py. The model name lives here, not in code.
+provider: anthropic
+model: claude-sonnet-5-5          # Claude API ID for Claude Sonnet 5.5, checked against the Anthropic models overview on 2026-12-01
+max_calls: 46                     # hard cap on requests per run: 23 accounts x 2 attempts. Every request counts, retries included.
+max_output_tokens: 3000           # per call. Thinking tokens count against it.
+timeout_seconds: 60               # per request
+transient_retries: 1              # one retry on HTTP 429, HTTP 5xx, a timeout or a connection error
+transient_wait_seconds: 5
+facts_as_of: "2026-11-30"         # same date as eval/run_eval.py

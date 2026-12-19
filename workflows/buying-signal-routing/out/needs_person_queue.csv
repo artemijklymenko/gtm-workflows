@@ -1,0 +1,549 @@
+row_number,signal_id,feed,company_name,domain,reason,domain_account,candidates
+92,S000091,partner_social,Raventhorpe Grocers,clearwellworksfreight.example,domain_name_conflict,A0562,A0302:1.0;A0398:0.8636
+122,S000121,job_board_scan,Pinecrest Cross Home &,,low_confidence,,A0459:0.8727
+145,S000143,partner_social,Rowanbank Engineering,,low_confidence,,A0467:0.8235
+158,S000156,partner_social,Willowmere Gate Grocers,heronsgatehomegarden.example,domain_name_conflict,A0401,A0209:1.0
+167,S000165,partner_social,Oakhurst Anchor Stores,,low_confidence,,A0036:0.8372;A0244:0.8108
+176,S000174,site_analytics,Tarnby Quay Logistics,,low_confidence,,A0286:0.8182
+179,S000177,site_analytics,Corvale Crest Installations,,low_confidence,,A0229:0.8085
+183,S000181,hire_tracker,Tallow Grocers,willowmeregategrocers.example,domain_name_conflict,A0209,A0171:1.0
+185,S000183,hire_tracker,Lowmoor Yard Market,greywaterreachlogistics.example,domain_name_conflict,A0099,A0390:1.0
+193,S000191,site_analytics,Brackenridge Oakhurst Freight,,low_confidence,,A0198:0.8364
+197,S000195,partner_social,Heronsgate Home &,,low_confidence,,A0401:0.8444
+208,S000206,partner_social,Maplecross Field,,low_confidence,,A0224:0.7805
+272,S000270,job_board_scan,Northfold Lindmoor Installations,,low_confidence,,A0275:0.8525
+274,S000272,site_analytics,Stonebridge Field Services,stonebridgefieldservices.example,low_confidence,,A0109:0.8627
+287,S000285,hire_tracker,Hazelwick Works Technical,,low_confidence,,A0103:0.8475
+302,S000299,news_wire,Rowanbank Bay Cargo,redwatergrocers.example,domain_name_conflict,A0370,A0279:1.0;A0202:0.7692
+317,S000313,partner_social,Ridgeway Engineering,,low_confidence,,A0114:0.8163
+364,S000360,press_scan,Eastvale Technical Services,blackthornridgeinstallations.example,domain_name_conflict,A0311,A0128:1.0;A0293:0.9057;A0452:0.8679
+376,S000372,news_wire,Hollin Rookwood Services,,low_confidence,,A0530:0.7556
+403,S000399,hire_tracker,Willowmere Stores,larchmoorworksmarket.example,domain_name_conflict,A0050,A0397:1.0
+409,S000405,site_analytics,Hollin Quay Delta Services,,low_confidence,,A0530:0.766
+458,S000454,news_wire,Bellwether Bay Installations,stonebrookstores.example,domain_name_conflict,A0251,A0227:1.0;A0134:0.8966;A0591:0.8772
+477,S000473,site_analytics,Tarnby Delta Logistics,,low_confidence,,A0286:0.7556
+546,S000542,hire_tracker,Juniper Anchor Market,,low_confidence,,A0105:0.8293
+552,S000548,news_wire,Kelderby Bridge Engineering Services,copperfieldcrossdistribution.example,domain_name_conflict,A0131,A0287:1.0;A0374:0.75
+568,S000564,job_board_scan,Kestrel Technical Services,ambergateridgefieldservices.example,domain_name_conflict,A0285,A0503:1.0;A0305:0.8302;A0032:0.7778
+574,S000570,job_board_scan,Eastvale Works Tarnby Services,,low_confidence,,A0214:0.8
+579,S000575,site_analytics,Corvale Summit Maintenance,,low_confidence,,A0378:0.7727
+594,S000590,site_analytics,Tarnby Crest Field Services,tarnbycrestfieldservices.example,low_confidence,,A0133:0.7857
+610,S000606,job_board_scan,Clearwell Point Installations,rowanbankpointhomegarden.example,domain_name_conflict,A0005,A0567:1.0;A0449:0.8846
+638,S000634,partner_social,Cairnholt Line Engineering,,low_confidence,,A0031:0.8525
+651,S000647,site_analytics,Dunmere Care Group,dunmerecaregroup.example,low_confidence,,A0145:0.7742
+720,S000716,partner_social,Garnet Engineering Services,greywaterfreight.example,domain_name_conflict,A0102,A0282:1.0;A0340:0.9153;A0217:0.9
+724,S000720,job_board_scan,Stonebrook Line,stonebrooklinemaintenance.example,domain_name_conflict,A0332,A0158:0.75;A0251:0.75
+734,S000730,job_board_scan,Halcyon Stores,bellwethercourier.example,domain_name_conflict,A0167,A0523:1.0
+745,S000741,job_board_scan,Whitlock Maintenance,ashgroveyardengineeringservices.example,domain_name_conflict,A0420,A0520:1.0
+752,S000747,partner_social,Stonebrook Harbourgate Maintenance,,low_confidence,,A0332:0.7869
+757,S000752,job_board_scan,Kingsmead Line,kingsmeadlinemaintenance.example,domain_name_conflict,A0570,A0203:0.7742
+786,S000781,job_board_scan,Juniper Bridge,juniperbridgefieldservices.example,domain_name_conflict,A0247,A0064:0.7778
+799,S000794,site_analytics,Ashgrove Ridge Stores,,low_confidence,,A0551:0.7805
+800,S000795,job_board_scan,Copperfield Oakhurst Retail,,low_confidence,,A0424:0.84;A0566:0.8235
+806,S000801,hire_tracker,Oakhurst Yard Anchor Group,,low_confidence,,A0413:0.88
+814,S000809,site_analytics,Oakhurst Crest Field Services,,low_confidence,,A0574:0.8846;A0288:0.8621
+824,S000819,news_wire,Ridge Home & Garden,,low_confidence,,A0243:0.8444
+842,S000837,job_board_scan,Merrow Gate Delta Services,merrowgatedeltaservices.example,low_confidence,,A0281:0.8846;A0469:0.7692;A0101:0.75
+845,S000840,site_analytics,Summerfield Lindmoor Grocers,,low_confidence,,A0304:0.7925
+848,S000843,partner_social,Blackthorn Field,,low_confidence,,A0078:0.7805
+917,S000912,partner_social,Kestrel Ridge,,low_confidence,,A0343:0.7879
+922,S000917,site_analytics,Stonebridge Delta Field Services,,low_confidence,,A0109:0.7719
+937,S000932,job_board_scan,Ambergate Ridge,ambergateridgetransport.example,domain_name_conflict,A0191,A0427:0.8125;A0191:0.75
+949,S000944,site_analytics,Ashgrove Works Stores,,low_confidence,,A0551:0.7805
+966,S000961,site_analytics,Dunmere Ridge Maintenance,dunmereridgemaintenance.example,low_confidence,,A0486:0.8235
+989,S000984,job_board_scan,Merrow Yard,merrowyardengineeringservices.example,domain_name_conflict,A0023,A0253:0.7826
+1009,S001004,site_analytics,Crest Vale Maintenance,,low_confidence,,A0164:0.8444;A0378:0.75
+1011,S001005,news_wire,Willowmere Gate,willowmeregategrocers.example,domain_name_conflict,A0209,A0397:0.8125;A0209:0.7895;A0256:0.7568
+1023,S001017,job_board_scan,Halcyon Technical,,low_confidence,,A0039:0.7907
+1048,S001042,news_wire,Halcyon Stores,garnetmedicaltransport.example,domain_name_conflict,A0107,A0523:1.0
+1063,S001057,news_wire,Halcyon Stores,farrowdalelinecaregroup.example,domain_name_conflict,A0580,A0523:1.0
+1110,S001104,news_wire,Lcokwood Field Services,,close_second,,A0067:0.9565;A0011:0.8889;A0104:0.8462
+1119,S001113,press_scan,Halcyon Stores,blackthornfieldservices.example,domain_name_conflict,A0078,A0523:1.0
+1124,S001118,news_wire,Ridgeway Delta Services,,low_confidence,,A0048:0.8696
+1131,S001125,news_wire,Corvale Technical Services,,low_confidence,,A0001:0.8148;A0396:0.8148
+1134,S001128,site_analytics,Corvale Crest Maintenance,,low_confidence,,A0378:0.7907;A0164:0.75
+1155,S001149,job_board_scan,Crest Vale Maintenance,,low_confidence,,A0164:0.8444;A0378:0.75
+1163,S001157,news_wire,Whitlock Line Technical Services,ridgewayengineeringservices.example,domain_name_conflict,A0114,A0192:1.0;A0008:0.9375;A0345:0.8615
+1164,S001158,partner_social,Raventhorpe Stores,silverlakecargo.example,domain_name_conflict,A0354,A0376:1.0;A0447:0.7692
+1175,S001169,press_scan,Millbrook Yard,,low_confidence,,A0200:0.7778
+1184,S001178,partner_social,Zephyr Engineering,,low_confidence,,A0595:0.8
+1185,S001179,job_board_scan,Foxhollow Gate,,low_confidence,,A0097:0.8
+1193,S001187,news_wire,Stonebrook Works,stonebrookworksdistribution.example,domain_name_conflict,A0328,A0251:0.8485
+1213,S001207,job_board_scan,Wexcombe Line Technical,,low_confidence,,A0094:0.8364
+1219,S001213,hire_tracker,Larchmoor Maintenance,silverlakeyardtechnicalservices.example,domain_name_conflict,A0550,A0216:1.0;A0549:0.8936
+1236,S001230,partner_social,Tallow Prime Installations,,low_confidence,,A0454:0.8846;A0021:0.8696
+1240,S001234,hire_tracker,Clearwell Quay Installations,kestrelmaintenance.example,domain_name_conflict,A0463,A0416:1.0;A0449:0.902;A0567:0.8421
+1246,S001240,news_wire,Gresham Field Services,summerfieldquayhealthservices.example,domain_name_conflict,A0084,A0118:1.0;A0166:0.7917;A0235:0.7755
+1253,S001247,news_wire,Yarrow Technical Services,junipertechnicalservices.example,domain_name_conflict,A0173,A0246:1.0
+1266,S001260,news_wire,Oakhurst Anchor Field Services,oakhurstanchorfieldservices.example,low_confidence,,A0574:0.8679;A0288:0.8475
+1274,S001268,news_wire,Kingsmead Cross Fenwick Services,kingsmeadcrossfenwickservices.example,low_confidence,,A0002:0.871;A0032:0.7667
+1277,S001271,partner_social,Kelderby Line Distribution,stonebrookretail.example,domain_name_conflict,A0158,A0079:1.0
+1306,S001300,hire_tracker,Stonebrook Works,stonebrookworksinstallations.example,domain_name_conflict,A0019,A0251:0.8485
+1312,S001306,job_board_scan,Tallow Grocers,silverlakeworksmaintenance.example,domain_name_conflict,A0408,A0171:1.0
+1329,S001322,site_analytics,Oakhurst Yard Dunmere Group,oakhurstyarddunmeregroup.example,low_confidence,,A0413:0.8627
+1340,S001333,partner_social,Oakhurst Delta Stores,,low_confidence,,A0244:0.8333;A0036:0.7619
+1349,S001342,partner_social,Birchfield Field,,low_confidence,,A0344:0.7805
+1420,S001411,press_scan,Rowanbank Line,rowanbanklinemaintenance.example,domain_name_conflict,A0348,
+1437,S001428,news_wire,Fernhill Gate,,low_confidence,,A0561:0.7879
+1460,S001451,site_analytics,Dunmore Oakhurst Installations,,low_confidence,,A0554:0.8421
+1472,S001463,news_wire,Willowmere Technical,,low_confidence,,A0123:0.8163
+1491,S001482,partner_social,Whitlock Yard Clinics,glenmoorvalefieldservices.example,domain_name_conflict,A0291,A0544:1.0
+1505,S001495,partner_social,Valewood Technical,,low_confidence,,A0301:0.8
+1506,S001496,news_wire,Quillgate Gate Engineering Services,hazelwickcourier.example,domain_name_conflict,A0179,A0485:1.0;A0519:0.9167;A0297:0.9014
+1509,S001499,news_wire,Rookwood Field Services,rookwoodfieldservices.example,low_confidence,,A0498:0.766
+1555,S001544,job_board_scan,Kingsmead Beacon Maintenance,,low_confidence,,A0361:0.8571;A0570:0.8519
+1611,S001600,site_analytics,Quillgate Beacon Services,,low_confidence,,A0150:0.8163
+1615,S001604,job_board_scan,Sandford Bay,sandfordbaymaintenance.example,domain_name_conflict,A0598,
+1617,S001606,site_analytics,Stonebridge Crest Installations,,low_confidence,,A0019:0.7869
+1622,S001611,job_board_scan,Tallow Care,,low_confidence,,A0188:0.7857
+1642,S001631,hire_tracker,Eskdale Delta Services,,low_confidence,,A0207:0.8636;A0293:0.7917;A0213:0.7556
+1650,S001639,job_board_scan,Kelderby Cargo,dunmorepointinstallations.example,domain_name_conflict,A0554,A0559:1.0;A0113:0.8235;A0290:0.8235
+1695,S001684,press_scan,Ashgrove Home,,low_confidence,,A0156:0.8387;A0352:0.7857
+1709,S001698,partner_social,Whitlock Yard,,low_confidence,,A0544:0.7647
+1716,S001705,hire_tracker,Sandford Gate Installations,farrowdalelinecaregroup.example,domain_name_conflict,A0580,A0199:1.0
+1743,S001732,partner_social,Fernhill Cross Home Care,glenmoorvalefieldservices.example,domain_name_conflict,A0291,A0126:1.0
+1761,S001750,news_wire,Rowanbank Point,rowanbankpointinstallations.example,domain_name_conflict,A0237,A0065:0.7647;A0415:0.75
+1780,S001769,news_wire,Wexcombe Line Technical,,low_confidence,,A0094:0.8364
+1851,S001840,partner_social,Maplecross Line,,low_confidence,,A0069:0.7895;A0082:0.75
+1940,S001929,partner_social,Halcyon Technical,,low_confidence,,A0039:0.7907
+1981,S001970,news_wire,Tidewell Ridge Market,fallowmerehaulage.example,domain_name_conflict,A0587,A0186:1.0
+2000,S001989,partner_social,Northfold Works Crest Services,northfoldworkscrestservices.example,low_confidence,,A0193:0.8667
+2029,S002018,news_wire,Blackthorn Haulage,willowmereridgetransport.example,domain_name_conflict,A0210,A0317:1.0
+2042,S002031,hire_tracker,Ambergate Vector Stores,,low_confidence,,A0190:0.8444
+2047,S002036,news_wire,Stonebrook Works,,low_confidence,,A0251:0.8485
+2081,S002070,partner_social,Clearwell Technical Services,umberyardhaulage.example,domain_name_conflict,A0047,A0001:1.0;A0396:0.75
+2105,S002094,partner_social,Larchmoor Works Market,fernhillcrosshomecare.example,domain_name_conflict,A0126,A0050:1.0
+2109,S002098,partner_social,Ridge Technical Services,ridgetechnicalservices.example,low_confidence,,A0313:0.7778
+2136,S002125,site_analytics,Harbourgate Summit Care Group,,low_confidence,,A0278:0.75
+2141,S002130,partner_social,Whitlock Maintenance,rowanbankpointhomegarden.example,domain_name_conflict,A0005,A0520:1.0
+2171,S002160,job_board_scan,Maplecross Line,,low_confidence,,A0069:0.7895;A0082:0.75
+2175,S002164,news_wire,Harbourgate Prime Care Group,,low_confidence,,A0278:0.7636
+2203,S002192,partner_social,Ironbridge Quay,ironbridgequaylogistics.example,domain_name_conflict,A0060,A0448:0.7742;A0060:0.75
+2226,S002215,news_wire,Copperfield Yard Beacon Services,,low_confidence,,A0299:0.8571
+2228,S002217,job_board_scan,Corvale Prime Maintenance,corvaleprimemaintenance.example,low_confidence,,A0164:0.75
+2269,S002257,partner_social,Windrush Ridge Technical,,low_confidence,,A0228:0.8421;A0303:0.75
+2291,S002279,partner_social,Redwater Logistics,brackenridgereachfreight.example,domain_name_conflict,A0198,A0404:1.0
+2313,S002301,job_board_scan,Ambergate Technical Services,farrowdaleyardhaulage.example,domain_name_conflict,A0445,A0516:1.0;A0518:0.918;A0491:0.9032
+2314,S002302,news_wire,Oakhurst Cargo,cairnholtcargo.example,domain_name_conflict,A0045,A0205:1.0
+2326,S002314,partner_social,Kingsmead Velmont Services,,low_confidence,,A0032:0.7778;A0002:0.75;A0575:0.75
+2341,S002329,partner_social,Rowanbank Care,,low_confidence,,A0202:0.8235;A0388:0.8;A0279:0.7879
+2350,S002338,news_wire,Merrow Bay Home & Garden,marlowstores.example,domain_name_conflict,A0170,A0028:1.0
+2376,S002364,partner_social,Copperfield Point Freight,lindenfreight.example,domain_name_conflict,A0017,A0271:1.0;A0215:0.8636
+2380,S002368,partner_social,Kestrel Ridge,,low_confidence,,A0343:0.7879
+2400,S002388,site_analytics,Northfold Anchor Installations,,low_confidence,,A0275:0.8814
+2448,S002436,partner_social,Rowanbank Point Home &,,low_confidence,,A0005:0.8727
+2451,S002439,job_board_scan,Willowmere Technical Services,valewoodquayengineeringservices.example,domain_name_conflict,A0014,A0123:1.0;A0367:0.9206;A0499:0.8214
+2461,S002449,press_scan,Hazelwick Point Engineering,,low_confidence,,A0204:0.8571
+2465,S002453,news_wire,Raventhorpe Grocers,willowmerecourier.example,domain_name_conflict,A0221,A0302:1.0;A0398:0.8636;A0376:0.8108
+2466,S002454,news_wire,Yarrow Fenwick Services,,low_confidence,,A0246:0.8333
+2507,S002495,news_wire,Willowmere Works,,low_confidence,,A0397:0.8485;A0379:0.8;A0221:0.7647
+2517,S002505,partner_social,Kelderby Health Services,hazelwickcourier.example,domain_name_conflict,A0179,A0331:1.0;A0305:0.8235
+2555,S002543,site_analytics,Windrush Works Home Summit Garden,,low_confidence,,A0315:0.8571
+2590,S002578,news_wire,Halcyon Point Installations,harborquayhomegarden.example,domain_name_conflict,A0180,A0259:1.0;A0122:0.8679;A0325:0.766
+2595,S002583,partner_social,Otterburn Field,,low_confidence,,A0263:0.7692
+2631,S002619,news_wire,Willowmere Stores,kestrelridgemarket.example,domain_name_conflict,A0343,A0397:1.0;A0256:0.8718;A0221:0.8
+2652,S002640,hire_tracker,Tarnby Field Services,,low_confidence,,A0478:0.8095;A0133:0.8
+2707,S002695,partner_social,Ambergate Cross,,low_confidence,,A0470:0.8667;A0190:0.8108
+2709,S002697,site_analytics,Dunmere Ridge Maintenance,,low_confidence,,A0486:0.8235
+2712,S002700,news_wire,Silverlake Vale,silverlakevalemaintenance.example,domain_name_conflict,A0409,A0354:0.7742
+2715,S002703,site_analytics,Foxhollow Corvale Retail,,low_confidence,,A0097:0.8444
+2739,S002727,partner_social,Oakhurst Works Stores,tidewellcrossfieldservices.example,domain_name_conflict,A0057,A0036:1.0;A0244:0.8333
+2744,S002732,news_wire,Yarrow Logistics,rowanbankcaregroup.example,domain_name_conflict,A0202,A0175:1.0;A0016:0.8
+2755,S002743,press_scan,Thornbury Bridge,,low_confidence,,A0187:0.7742;A0051:0.75
+2783,S002771,news_wire,Rowanbank Care,,low_confidence,,A0202:0.8235;A0388:0.8;A0279:0.7879
+2787,S002775,job_board_scan,Rowanbank Line Maintenance,kelderbytechnicalservices.example,domain_name_conflict,A0305,A0348:1.0
+2789,S002777,press_scan,Garnet Transport,greshamridgetechnicalservices.example,domain_name_conflict,A0276,A0157:1.0;A0107:0.8
+2812,S002799,job_board_scan,Stonebrook Vale,,low_confidence,,A0158:0.8125;A0251:0.75
+2819,S002806,partner_social,Marlow Works,,low_confidence,,A0170:0.8
+2836,S002823,news_wire,Wexcombe Technical,,low_confidence,,A0499:0.8
+2863,S002850,partner_social,Oakhurst Crest Stores,oakhurstcreststores.example,low_confidence,,A0036:0.8571;A0244:0.8333
+2869,S002856,site_analytics,Pellham Line Maintenance,,low_confidence,,A0380:0.7619
+2939,S002926,site_analytics,Stonebridge Point Installations,,low_confidence,,A0019:0.7541
+2953,S002940,hire_tracker,Stonebridge Anchor Care Group,,low_confidence,,A0197:0.76
+2984,S002971,press_scan,Silverlake Yard Technical Services,dunmoredistribution.example,domain_name_conflict,A0489,A0550:1.0;A0024:0.9206;A0512:0.7667
+3005,S002992,news_wire,Everley Field,everleyfieldservices.example,domain_name_conflict,A0483,
+3041,S003028,partner_social,Larchmoor Yard Home & Garden,juniperworkshomecare.example,domain_name_conflict,A0464,A0534:1.0
+3054,S003041,partner_social,Clearwell Oakhurst Installations,,low_confidence,,A0540:0.8667;A0567:0.8525;A0449:0.8364
+3056,S003043,press_scan,Linden Home & Garden,harbortransport.example,domain_name_conflict,A0049,A0264:1.0;A0383:0.8627
+3075,S003062,partner_social,Fallowmere Line Home & Garden,harbordistribution.example,domain_name_conflict,A0143,A0316:1.0;A0436:0.7619
+3141,S003128,news_wire,Harbor Quay Home &,,low_confidence,,A0180:0.8511
+3151,S003138,job_board_scan,Copperfield Point,,low_confidence,,A0271:0.8095;A0215:0.7778;A0407:0.7778
+3201,S003187,job_board_scan,Heronsgate Yard Courier,sandfordbayhealthservices.example,domain_name_conflict,A0500,A0527:1.0
+3202,S003188,press_scan,Windrush Line Maintenance,garnetlineengineeringservices.example,domain_name_conflict,A0340,A0432:1.0;A0366:0.8889;A0085:0.8627
+3210,S003196,partner_social,Blackthorn Field Services,willowmeretechnicalservices.example,domain_name_conflict,A0123,A0078:1.0;A0462:0.9259;A0178:0.7857
+3216,S003202,news_wire,Lindmoor Crest Freight,,low_confidence,,A0318:0.7619
+3279,S003265,site_analytics,Bellwether Ashgrove Distribution,,low_confidence,,A0324:0.8667
+3318,S003304,partner_social,Merrow Yard Engineering,,low_confidence,,A0023:0.8364
+3329,S003315,partner_social,Willowmere Cargo,eastvalelinetransport.example,domain_name_conflict,A0189,A0490:1.0;A0326:0.8421;A0221:0.7647
+3330,S003316,job_board_scan,Blackthron Bay Field Services,,close_second,,A0462:0.9655;A0078:0.8889
+3341,S003327,partner_social,Kelderby Health,,low_confidence,,A0331:0.7692
+3342,S003328,news_wire,Thronbury Quay Cargo,,close_second,,A0357:0.95;A0307:0.8718;A0187:0.8
+3345,S003331,partner_social,Pinecrest Cross Home &,,low_confidence,,A0459:0.8727
+3352,S003338,job_board_scan,Willowmere Gate Grocers,foxhollowreachhomecare.example,domain_name_conflict,A0206,A0209:1.0;A0256:0.7556
+3361,S003347,news_wire,Valewood Yard Clinics,maplecrossfieldservices.example,domain_name_conflict,A0224,A0369:1.0
+3410,S003396,news_wire,Tallow Beacon Group,,low_confidence,,A0188:0.7778
+3463,S003449,job_board_scan,Stonebridge Beacon Field Services,stonebridgebeaconfieldservices.example,low_confidence,,A0109:0.7931
+3465,S003451,news_wire,Silverlake Works Maintenance,maplecrosscaregroup.example,domain_name_conflict,A0306,A0408:1.0;A0409:0.8364
+3511,S003497,partner_social,Raventhorpe Stores,farrowdaleridgehomegarden.example,domain_name_conflict,A0436,A0376:1.0;A0447:0.7692
+3543,S003529,news_wire,Merrow Gate Field,,low_confidence,,A0281:0.7907
+3549,S003535,news_wire,Pendle Distribution,tidewellridgemarket.example,domain_name_conflict,A0186,A0568:1.0;A0542:0.7805
+3559,S003545,news_wire,Copperfield Cross,copperfieldcrossdistribution.example,domain_name_conflict,A0131,A0249:0.8824;A0025:0.8333;A0407:0.7778
+3576,S003561,site_analytics,Dunmere Vector Installations,,low_confidence,,A0554:0.8
+3596,S003581,news_wire,Linden Bridge Home &,,low_confidence,,A0383:0.8627
+3602,S003587,news_wire,Clearwell Crest Services,,low_confidence,,A0001:0.7692
+3607,S003592,partner_social,Ironbridge Quay Logistics,kingsmeadpointfieldservices.example,domain_name_conflict,A0575,A0060:1.0
+3633,S003618,news_wire,Clearwell Quay Installations,quillgateclinics.example,domain_name_conflict,A0337,A0416:1.0;A0449:0.902;A0540:0.8929
+3652,S003637,hire_tracker,Ashgrove Line,,low_confidence,,A0590:0.8125
+3654,S003639,news_wire,Harbourgate Crest Installations,harbourgatecrestinstallations.example,low_confidence,,A0020:0.7843;A0122:0.7719
+3658,S003643,site_analytics,Pellham Vale Maintenance,,low_confidence,,A0380:0.7619
+3662,S003647,news_wire,Merrow Gate Field Services,yarrowtechnicalservices.example,domain_name_conflict,A0246,A0281:1.0;A0469:0.8846;A0433:0.7843
+3665,S003650,partner_social,Fernhill Recah Engineering Services,,close_second,,A0268:0.9714;A0528:0.8986
+3666,S003651,partner_social,Saltmarsh Cross,,low_confidence,,A0440:0.8333
+3670,S003655,job_board_scan,Hollin Reach Installations,raventhorpetransport.example,domain_name_conflict,A0447,A0030:1.0;A0325:0.8696
+3680,S003665,job_board_scan,Merrow Harbourgate Field Services,merrowharbourgatefieldservices.example,low_confidence,,A0281:0.8814;A0469:0.8136
+3684,S003669,site_analytics,Fernhill Delta Services,,low_confidence,,A0465:0.8696
+3736,S003720,hire_tracker,Ironbridge Bridge,,low_confidence,,A0272:0.8293;A0240:0.8;A0448:0.7879
+3749,S003733,site_analytics,Windrush Dunmere Maintenance,windrushdunmeremaintenance.example,low_confidence,,A0432:0.8679;A0085:0.8519;A0366:0.8333
+3772,S003756,hire_tracker,Harbourgate Ridge Maintenance,,low_confidence,,A0267:0.8077
+3797,S003781,press_scan,Willowmere Courier,valewoodfreight.example,domain_name_conflict,A0182,A0221:1.0;A0379:0.8571;A0397:0.8
+3803,S003787,news_wire,Ironbridge Beacon Installations,,low_confidence,,A0098:0.8852;A0573:0.8525
+3808,S003792,partner_social,Pellham Vale Maintenance,,low_confidence,,A0380:0.7619
+3846,S003830,news_wire,Stonebrook Bridge Haulage,brightwellcourier.example,domain_name_conflict,A0089,A0336:1.0
+3863,S003847,news_wire,Valewood Pellham Stores,,low_confidence,,A0075:0.8182
+3869,S003853,news_wire,Oakhurst Point Distribution,oakhurstpointdistribution.example,low_confidence,,A0010:0.8364
+3899,S003883,partner_social,Stonebridge Health Services,stonebridgehealthservices.example,low_confidence,,A0334:0.8621;A0371:0.7778;A0512:0.7547
+3914,S003898,job_board_scan,Harbourgate Beacon Installations,,low_confidence,,A0020:0.7692
+3915,S003899,partner_social,Northfold Cross,,low_confidence,,A0153:0.7895;A0358:0.75
+3939,S003923,site_analytics,Raventhorpe Beacon Services,,low_confidence,,A0313:0.807
+3946,S003930,job_board_scan,Blackthorn Logistics,heronsgatepointcaregroup.example,domain_name_conflict,A0278,A0091:1.0
+3950,S003934,partner_social,Greywater Reach,,low_confidence,,A0102:0.8125;A0099:0.75
+3968,S003952,job_board_scan,Oakhurst Field Services,copperfieldmarket.example,domain_name_conflict,A0026,A0574:1.0;A0288:0.8846;A0414:0.7692
+3975,S003959,hire_tracker,Dunmore Point,dunmorepointinstallations.example,domain_name_conflict,A0554,
+3978,S003962,site_analytics,Stonebridge Prime Haulage,,low_confidence,,A0336:0.76
+3983,S003967,hire_tracker,Tarnby Crest Field Services,tarnbycrestfieldservices.example,low_confidence,,A0133:0.7857
+3986,S003970,news_wire,Pinecrest Technical,,low_confidence,,A0458:0.8085
+3988,S003972,partner_social,Hollin Quay Technical,,low_confidence,,A0129:0.8235
+3992,S003975,partner_social,Stonebrook Vale,,low_confidence,,A0158:0.8125;A0251:0.75
+4013,S003996,hire_tracker,Ironbridge Courier,copperfieldcrossdistribution.example,domain_name_conflict,A0131,A0240:1.0;A0448:0.7647
+4036,S004019,job_board_scan,Whitlock Line,whitlocklinetechnicalservices.example,domain_name_conflict,A0192,
+4037,S004020,news_wire,Hazelwick Bridge,,low_confidence,,A0517:0.8;A0179:0.7879;A0149:0.75
+4076,S004059,press_scan,Birchfield Clinics,glenmoorbaylogistics.example,domain_name_conflict,A0509,A0521:1.0
+4081,S004064,press_scan,Whitlock Cross Technical,,low_confidence,,A0345:0.8421
+4099,S004082,hire_tracker,Oakhurst Prime Stores,,low_confidence,,A0244:0.8333;A0036:0.8095
+4139,S004122,partner_social,Summerfield Reach,,low_confidence,,A0252:0.7647
+4141,S004124,news_wire,Rowanbank Field Services,lindenlinedistribution.example,domain_name_conflict,A0076,A0498:1.0;A0467:0.7778;A0048:0.766
+4147,S004130,job_board_scan,Dunmere Ridge Field Services,dunmereridgefieldservices.example,low_confidence,,A0533:0.75
+4151,S004134,news_wire,Drummond Yard Home &,,low_confidence,,A0062:0.8627
+4168,S004151,site_analytics,Stonebrook Prime Distribution,,low_confidence,,A0505:0.8846;A0120:0.8772;A0328:0.8621
+4191,S004174,press_scan,Rowanbank Point,,low_confidence,,A0065:0.7647;A0415:0.75
+4197,S004180,partner_social,Willowmere Ridge Transport,copperfieldhomecare.example,domain_name_conflict,A0161,A0210:1.0
+4222,S004204,news_wire,Stonebrook Field,,low_confidence,,A0158:0.7879;A0109:0.7805;A0130:0.7647
+4228,S004210,site_analytics,Stonebridge Vector Care Group,stonebridgevectorcaregroup.example,low_confidence,,A0197:0.76
+4258,S004240,press_scan,Juniper Bridge,,low_confidence,,A0064:0.7778
+4266,S004248,site_analytics,Stonebrook Beacon Health Services,,low_confidence,,A0334:0.875;A0109:0.7586
+4316,S004298,news_wire,Cairnholt Health,,low_confidence,,A0034:0.7805
+4348,S004330,job_board_scan,Merrow Bay Home &,,low_confidence,,A0028:0.8444
+4351,S004333,site_analytics,Harbourgate Works Distribution,,low_confidence,,A0143:0.7755
+4373,S004355,news_wire,Lindmoor Anchor Installations,,low_confidence,,A0283:0.76
+4395,S004377,job_board_scan,Raventhorpe Gate Haulage,silverlakevalemaintenance.example,domain_name_conflict,A0409,A0280:1.0
+4398,S004380,news_wire,Harbor Engineering Services,zephyrpointdistribution.example,domain_name_conflict,A0511,A0095:1.0;A0112:0.8519;A0204:0.7619
+4430,S004412,partner_social,Northfold Engineering,,low_confidence,,A0341:0.8235
+4443,S004425,news_wire,Sandford Corvale Health Services,,low_confidence,,A0500:0.8667
+4449,S004431,hire_tracker,Linden Cross Freight,silverlaketechnicalservices.example,domain_name_conflict,A0024,A0318:1.0;A0017:0.8235
+4463,S004445,job_board_scan,Stonebrook Works,stonebrookworksdistribution.example,domain_name_conflict,A0328,A0251:0.8485
+4471,S004453,news_wire,Eastvale Anchor Cargo,,low_confidence,,A0363:0.878
+4475,S004457,hire_tracker,Kelderby Quay Maintenance,garnetengineeringservices.example,domain_name_conflict,A0282,A0515:1.0
+4498,S004480,site_analytics,Summerfield Yard Rookwood Services,summerfieldyardrookwoodservices.example,low_confidence,,A0338:0.7606
+4526,S004508,partner_social,Hazelwick Care,,low_confidence,,A0179:0.8387;A0560:0.8235;A0149:0.8
+4545,S004527,news_wire,Rowanbank Prime Services,,low_confidence,,A0498:0.875;A0467:0.7778
+4577,S004558,news_wire,Corvale Summit Installations,,low_confidence,,A0229:0.7917
+4596,S004577,press_scan,Farrowdale Line Care Group,stonebrooklinemaintenance.example,domain_name_conflict,A0332,A0580:1.0
+4647,S004628,site_analytics,Ashgrove Prime Stores,,low_confidence,,A0551:0.7805
+4676,S004657,news_wire,Farrowdale Velmont Care Group,,low_confidence,,A0580:0.8364
+4693,S004674,partner_social,Oakhurst Bridge,,low_confidence,,A0205:0.7586
+4730,S004711,news_wire,Oakhurst Summit Stores,,low_confidence,,A0244:0.8108;A0036:0.7907
+4737,S004718,partner_social,Merrow Bay Home & Garden,clearwellyardinstallations.example,domain_name_conflict,A0540,A0028:1.0
+4757,S004738,partner_social,Tallow Reach Installations,drummondgatefieldservices.example,domain_name_conflict,A0533,A0454:1.0;A0021:0.8696
+4774,S004755,job_board_scan,Ashgrove Summit Stores,,low_confidence,,A0551:0.8095
+4796,S004777,partner_social,Kestrel Ridge,,low_confidence,,A0343:0.7879
+4825,S004806,news_wire,Kelderby Delta Installations,kelderbydeltainstallations.example,low_confidence,,A0220:0.8889;A0510:0.7755
+4844,S004825,partner_social,Dunmere Prime Installations,dunmereprimeinstallations.example,low_confidence,,A0554:0.8519
+4845,S004826,news_wire,Ambergate Technical,,low_confidence,,A0516:0.8085
+4863,S004844,job_board_scan,Valewood Technical Services,harborengineeringservices.example,domain_name_conflict,A0095,A0301:1.0
+4889,S004870,news_wire,Clearwell Yard,clearwellyardinstallations.example,domain_name_conflict,A0540,A0066:0.8276
+4918,S004899,partner_social,Silverlake Yard Technical Services,orchardmaintenance.example,domain_name_conflict,A0327,A0550:1.0;A0024:0.9206;A0512:0.7667
+4924,S004905,partner_social,Ironbridge Works,,low_confidence,,A0240:0.7647;A0448:0.75
+4933,S004914,news_wire,Fernhill Reahc Engineering Services,,close_second,,A0268:0.9714;A0528:0.8986
+4940,S004921,partner_social,Marlow Maintenance,fernhillfieldservices.example,domain_name_conflict,A0465,A0571:1.0;A0473:0.7692
+4941,S004922,partner_social,Marlow Works Distribution,millbrookyardfreight.example,domain_name_conflict,A0200,A0392:1.0;A0335:0.75
+4943,S004924,news_wire,Yarrow Technical Services,silverlakecargo.example,domain_name_conflict,A0354,A0246:1.0
+4956,S004937,partner_social,Kelderby Crest Cargo,,low_confidence,,A0113:0.85;A0290:0.85;A0559:0.8235
+4962,S004943,press_scan,Fernhill Reach Engineering Services,fernhillgatestores.example,domain_name_conflict,A0561,A0268:1.0;A0528:0.8986
+4968,S004949,news_wire,Kingsmead Maintenance,foxhollowreachhomecare.example,domain_name_conflict,A0206,A0361:1.0;A0570:0.8936;A0463:0.75
+4977,S004958,partner_social,Halcyon Technical Services,farrowdalequaystores.example,domain_name_conflict,A0257,A0039:1.0;A0212:0.8148;A0103:0.8
+4979,S004960,site_analytics,Stonebridge Delta Field Services,,low_confidence,,A0109:0.7719
+4985,S004966,job_board_scan,Yarrow Anchor Services,,low_confidence,,A0246:0.766
+5003,S004984,partner_social,Whitlock Works Technical,,low_confidence,,A0475:0.8421
+5028,S005009,news_wire,Heronsgate Point Care Group,kelderbypointcaregroup.example,domain_name_conflict,A0108,A0278:1.0
+5046,S005027,job_board_scan,Kestrel Ridge Market,silverlakecargo.example,domain_name_conflict,A0354,A0343:1.0;A0169:0.8235;A0238:0.7805
+5057,S005038,partner_social,Saltmarsh Line Clinics,everleypointcourier.example,domain_name_conflict,A0426,A0583:1.0
+5086,S005067,job_board_scan,Summit Field Services,,low_confidence,,A0538:0.7547;A0371:0.75
+5088,S005069,job_board_scan,Kelderby Quay,kelderbyquaymaintenance.example,domain_name_conflict,A0515,
+5138,S005119,news_wire,Kingsmead Maintenance,harbortransport.example,domain_name_conflict,A0049,A0361:1.0;A0570:0.8936;A0463:0.75
+5147,S005128,news_wire,Ironbridge Works,,low_confidence,,A0240:0.7647;A0448:0.75
+5188,S005169,news_wire,Tarnby Delta Logistics,,low_confidence,,A0286:0.7556
+5224,S005203,site_analytics,Umber Oakhurst Haulage,,low_confidence,,A0047:0.8
+5259,S005237,job_board_scan,Merrow Yard,merrowyardlogistics.example,domain_name_conflict,A0168,A0253:0.7826
+5278,S005256,partner_social,Ambergate Home &,,low_confidence,,A0403:0.8372
+5308,S005286,job_board_scan,Northfold Home,,low_confidence,,A0488:0.8485;A0358:0.7742
+5313,S005291,site_analytics,Ashgrove Ridge Stores,,low_confidence,,A0551:0.7805
+5315,S005293,news_wire,Oakhurst Bridge Distribution,valewoodcourier.example,domain_name_conflict,A0012,A0010:1.0
+5323,S005301,job_board_scan,Larchmoor Retail,halcyontechnicalservices.example,domain_name_conflict,A0039,A0419:1.0;A0038:0.7879
+5403,S005381,job_board_scan,Thornbury Cargo,lockwoodfieldservices.example,domain_name_conflict,A0067,A0187:1.0;A0307:0.8824;A0357:0.8571
+5413,S005391,news_wire,Yarrow Ridge Corvale Care,,low_confidence,,A0310:0.8511
+5461,S005439,news_wire,Ashgrove Vector Stores,,low_confidence,,A0551:0.7619
+5464,S005442,job_board_scan,Fernhill Field Services,bellwethergatedistribution.example,domain_name_conflict,A0324,A0465:1.0
+5493,S005471,partner_social,Stonebrook Vale Distribution,oakhurstyardcaregroup.example,domain_name_conflict,A0413,A0120:1.0;A0505:0.902;A0328:0.8421
+5526,S005504,partner_social,Glenmoor Vale Stores,rowanbankhaulage.example,domain_name_conflict,A0219,A0177:1.0;A0152:0.85;A0291:0.75
+5561,S005539,news_wire,Brackenridge Ridge Grocers,larchmoorbridgetechnicalservices.example,domain_name_conflict,A0364,A0497:1.0;A0185:0.7797;A0394:0.7692
+5567,S005545,hire_tracker,Eastvale Line,eastvalelinetransport.example,domain_name_conflict,A0189,A0347:0.8276
+5568,S005546,job_board_scan,Larchmoor Care Group,ambergatefreight.example,domain_name_conflict,A0427,A0468:1.0
+5582,S005560,press_scan,Gresham Bridge Logistics,fallowmerehaulage.example,domain_name_conflict,A0587,A0484:1.0
+5596,S005574,partner_social,Summerfield Cross,,low_confidence,,A0252:0.8824;A0304:0.8095;A0553:0.7778
+5597,S005575,job_board_scan,Linden Works Field,,low_confidence,,A0431:0.8
+5607,S005585,press_scan,Millbrook Home & Garden,bellwetherlineinstallations.example,domain_name_conflict,A0591,A0360:1.0
+5619,S005597,partner_social,Hollin Yard Transport,pinecrestmedicaltransport.example,domain_name_conflict,A0232,A0442:1.0
+5634,S005612,news_wire,Gresham Rookwood Technical Services,greshamrookwoodtechnicalservices.example,low_confidence,,A0276:0.8657;A0166:0.8525;A0350:0.7619
+5644,S005622,job_board_scan,Silverlake Vale,silverlakevalemaintenance.example,domain_name_conflict,A0409,A0354:0.7742
+5661,S005638,hire_tracker,Millbrook Maintenance,foxhollowreachhomecare.example,domain_name_conflict,A0206,A0473:1.0;A0571:0.7692
+5663,S005640,partner_social,Ambergate Ridge Field,,low_confidence,,A0285:0.8235
+5678,S005655,site_analytics,Harbourgate Prime Care Group,harbourgateprimecaregroup.example,low_confidence,,A0278:0.7636
+5685,S005662,news_wire,Northfold Beacon Freight,,low_confidence,,A0455:0.8261
+5693,S005670,partner_social,Tallow Home &,,low_confidence,,A0110:0.8108
+5767,S005744,news_wire,Greywater Delta Transport,,low_confidence,,A0127:0.8571
+5794,S005771,site_analytics,Copperfield Ridge Freight,,low_confidence,,A0215:0.8636;A0271:0.84;A0424:0.75
+5816,S005793,partner_social,Windrush Ridge,,low_confidence,,A0119:0.7857;A0356:0.7586;A0460:0.7586
+5823,S005800,partner_social,Juniper Bridge Field,,low_confidence,,A0247:0.8163;A0064:0.7619
+5895,S005872,news_wire,Gresham Ridge Technical,,low_confidence,,A0276:0.8364
+5900,S005877,press_scan,Rowanbank Bay,,low_confidence,,A0279:0.8125
+5925,S005901,partner_social,Stonebrook Ridge Distribution,stonebrookridgedistribution.example,low_confidence,,A0505:0.8846;A0120:0.8772;A0328:0.8621
+5956,S005932,news_wire,Tarnby Anchor Installations,tarnbyanchorinstallations.example,low_confidence,,A0400:0.76;A0454:0.7547
+5960,S005936,hire_tracker,Halcyon Reach Field,,low_confidence,,A0212:0.8085;A0239:0.7879
+5963,S005939,partner_social,Whitlock Line Engineering,,low_confidence,,A0230:0.8475
+5990,S005966,news_wire,Pellham Field Services,,low_confidence,,A0308:0.7917
+6005,S005981,news_wire,Eskdale Technical,,low_confidence,,A0293:0.7907;A0548:0.75
+6009,S005985,news_wire,Marlow Installations,kestrelbridgemedicaltransport.example,domain_name_conflict,A0456,A0375:1.0;A0437:0.8696
+6010,S005986,partner_social,Glenmoor Home,,low_confidence,,A0594:0.8387;A0346:0.7586
+6027,S006003,job_board_scan,Clearwell Distribution,glenmoorfieldservices.example,domain_name_conflict,A0233,A0261:1.0;A0368:0.7826;A0449:0.7556
+6032,S006008,press_scan,Fernhill Cross Home,,low_confidence,,A0126:0.8837
+6039,S006015,partner_social,Millbrook Reach Logistics,larchmoorfreight.example,domain_name_conflict,A0038,A0144:1.0
+6056,S006032,site_analytics,Rowanbank Cross Beacon Care,,low_confidence,,A0255:0.8462
+6067,S006043,hire_tracker,Bellwether Reach,,low_confidence,,A0167:0.7647
+6068,S006044,partner_social,Rowanbank Care,,low_confidence,,A0202:0.8235;A0388:0.8;A0279:0.7879
+6135,S006111,partner_social,Bellwether Gate Distribution,larchmoormaintenance.example,domain_name_conflict,A0216,A0324:1.0;A0172:0.8772
+6145,S006121,job_board_scan,Heronsgate Gate Medical Transport,ambergatecrossstores.example,domain_name_conflict,A0190,A0068:1.0
+6146,S006122,job_board_scan,Quillgate Bridge Engineering,,low_confidence,,A0519:0.8615;A0485:0.7619
+6156,S006132,news_wire,Lowmoor Installations,clearwelltechnicalservices.example,domain_name_conflict,A0001,A0283:1.0;A0029:0.7755
+6169,S006145,news_wire,Juniper Bridge Field Services,willowmerecrosscargo.example,domain_name_conflict,A0326,A0247:1.0
+6172,S006148,news_wire,Copperfield Cargo,copperfieldhaulage.example,domain_name_conflict,A0564,A0249:1.0;A0026:0.8;A0161:0.7895
+6175,S006151,site_analytics,Bellwether Ridge Installations,,close_second,,A0591:0.9153;A0134:0.9;A0227:0.8621
+6177,S006153,hire_tracker,Windrush Line,windrushlinemaintenance.example,domain_name_conflict,A0432,
+6198,S006174,partner_social,Ashgrove Home,,low_confidence,,A0156:0.8387;A0352:0.7857
+6200,S006176,hire_tracker,Bellwether Point Distribution,hollinvalegrocers.example,domain_name_conflict,A0387,A0172:1.0;A0324:0.8772
+6231,S006207,partner_social,Kelderby Technical,,low_confidence,,A0305:0.8
+6251,S006227,partner_social,Ambergate Home &,,low_confidence,,A0403:0.8372
+6252,S006228,partner_social,Brightwell Rookwood Maintenance,brightwellrookwoodmaintenance.example,low_confidence,,A0309:0.8136
+6254,S006230,job_board_scan,Northfold Logistics,maplecrosstechnicalservices.example,domain_name_conflict,A0236,A0589:1.0
+6297,S006273,press_scan,Ironbridge Point Installations,lindenmaintenance.example,domain_name_conflict,A0592,A0098:1.0;A0573:0.8667
+6309,S006285,news_wire,Heronsgate Yard Courier,windrushquayinstallations.example,domain_name_conflict,A0417,A0527:1.0
+6315,S006291,site_analytics,Fenwick Delta Maintenance,,low_confidence,,A0225:0.7556
+6317,S006293,news_wire,Millbrook Reach,,low_confidence,,A0162:0.8125;A0144:0.75;A0298:0.75
+6322,S006298,partner_social,Eastvale Works Engineering,,low_confidence,,A0214:0.8525
+6328,S006304,partner_social,Kelderby Ridge,,low_confidence,,A0113:0.8235;A0238:0.8;A0476:0.8
+6371,S006346,press_scan,Blackthorn Engineering Services,kestrelengineeringservices.example,domain_name_conflict,A0374,A0178:1.0;A0159:0.8387;A0078:0.75
+6375,S006350,partner_social,Ashgrove Works Home,,low_confidence,,A0365:0.8837
+6394,S006369,news_wire,Marlow Point,,low_confidence,,A0529:0.75
+6433,S006408,news_wire,Ashgrove Line Distribution,halcyonyarddistribution.example,domain_name_conflict,A0563,A0074:1.0
+6478,S006453,hire_tracker,Redwater Cross Clinics,eastvalefieldservices.example,domain_name_conflict,A0213,A0033:1.0
+6492,S006467,hire_tracker,Cobalt Bay Transport,tidewellcrossfieldservices.example,domain_name_conflict,A0057,A0402:1.0
+6498,S006473,news_wire,Thornbury Velmont Installations,,low_confidence,,A0400:0.8519;A0421:0.8197
+6542,S006517,partner_social,Windrush Works,,low_confidence,,A0584:0.8;A0356:0.7586
+6560,S006535,partner_social,Summerfield Cross,,low_confidence,,A0252:0.8824;A0304:0.8095;A0553:0.7778
+6607,S006582,site_analytics,Windrush Gate Stonebridge Services,,low_confidence,,A0303:0.7879
+6636,S006611,partner_social,Marlow Point Freight,northfoldlogistics.example,domain_name_conflict,A0589,A0529:1.0
+6639,S006614,partner_social,Ashgrove Line,,low_confidence,,A0590:0.8125
+6642,S006617,press_scan,Willowmere Gate,,low_confidence,,A0397:0.8125;A0209:0.7895;A0490:0.7742
+6648,S006623,hire_tracker,Tarnby Field Services,,low_confidence,,A0478:0.8095;A0133:0.8
+6656,S006631,news_wire,Ashgrove Summit Stores,ashgrovesummitstores.example,low_confidence,,A0551:0.8095
+6661,S006636,news_wire,Ridge Point Installations,ridgepointinstallations.example,low_confidence,,A0046:0.8085;A0237:0.7778;A0474:0.7692
+6685,S006660,partner_social,Windrush Gate Technical,,low_confidence,,A0303:0.8364;A0228:0.75
+6692,S006667,hire_tracker,Umber Cross Cargo,fernhillcrosshomecare.example,domain_name_conflict,A0126,A0063:1.0
+6713,S006688,partner_social,Valewood Yard,,low_confidence,,A0369:0.7647
+6733,S006708,job_board_scan,Birchfield Stores,redwateryardhealthservices.example,domain_name_conflict,A0577,A0054:1.0
+6734,S006709,partner_social,Brackenridge Ridge Field,,low_confidence,,A0185:0.8421;A0394:0.84;A0497:0.8
+6738,S006713,job_board_scan,Harbor Engineering Services,kingsmeadcourier.example,domain_name_conflict,A0201,A0095:1.0;A0112:0.8519;A0204:0.7619
+6743,S006718,news_wire,Hollin Yard Transport,halcyondistribution.example,domain_name_conflict,A0234,A0442:1.0
+6751,S006726,job_board_scan,Oakhurst Vector Field Services,oakhurstvectorfieldservices.example,low_confidence,,A0574:0.8679;A0288:0.8475
+6755,S006730,job_board_scan,Corvale Beacon Installations,,low_confidence,,A0229:0.75
+6776,S006751,news_wire,Tarnby Beacon Field Services,tarnbybeaconfieldservices.example,low_confidence,,A0133:0.7719
+6817,S006792,partner_social,Linden Maintenance,fernhillgateengineeringservices.example,domain_name_conflict,A0528,A0592:1.0;A0111:0.8571
+6827,S006802,job_board_scan,Stonebridge Anchor Field Services,,low_confidence,,A0109:0.7931
+6835,S006810,news_wire,Ironbridge Distribution,everleyfieldservices.example,domain_name_conflict,A0483,A0453:1.0
+6894,S006869,news_wire,Raventhorpe Tarnby Haulage,,low_confidence,,A0280:0.84
+6919,S006894,partner_social,Ambergate Ridge Transport,dunmoreretail.example,domain_name_conflict,A0444,A0191:1.0
+6938,S006913,partner_social,Alder Bay,alderbayinstallations.example,domain_name_conflict,A0136,
+6945,S006920,job_board_scan,Hazelwick Point Oakhurst Services,hazelwickpointoakhurstservices.example,low_confidence,,A0204:0.7536
+6953,S006928,partner_social,Birchfield Tehcnical Services,,close_second,,A0593:0.9655;A0160:0.9032;A0344:0.8148
+6959,S006934,partner_social,Summerfield Quay Health,,low_confidence,,A0084:0.8364
+6969,S006944,partner_social,Ambergate Yard Technical Services,oakhurstyardcaregroup.example,domain_name_conflict,A0413,A0518:1.0;A0516:0.918;A0491:0.8955
+6978,S006953,partner_social,Copperfield Gate,,low_confidence,,A0026:0.8235;A0424:0.8205;A0025:0.8
+7010,S006985,job_board_scan,Otterburn Prime Services,,low_confidence,,A0263:0.875;A0146:0.766
+7018,S006993,news_wire,Millbrook Cargo,eastvalereachcargo.example,domain_name_conflict,A0363,A0073:1.0;A0162:0.75;A0298:0.75
+7020,S006995,partner_social,Kelderby Ridge,,low_confidence,,A0113:0.8235;A0238:0.8;A0476:0.8
+7037,S007012,partner_social,Beacon Quay Technical Services,,low_confidence,,A0160:0.7619
+7074,S007049,news_wire,Yarrow Logistics,hollinyardtransport.example,domain_name_conflict,A0442,A0175:1.0;A0016:0.8
+7075,S007050,partner_social,Bellwether Bay,,low_confidence,,A0208:0.75
+7082,S007057,partner_social,Northfold Works Maintenance,larchmoorworksmarket.example,domain_name_conflict,A0050,A0586:1.0;A0132:0.875
+7106,S007081,site_analytics,Garnet Vector Field Services,,low_confidence,,A0235:0.8727
+7125,S007100,job_board_scan,Stonebridge Anchor Logistics,,low_confidence,,A0116:0.75
+7163,S007138,news_wire,Halcyon Grocers,pendletechnicalservices.example,domain_name_conflict,A0482,A0077:1.0;A0523:0.7586
+7167,S007142,partner_social,Blackthorn Bay Field,,low_confidence,,A0462:0.8163
+7236,S007211,news_wire,Thornbury Bridge Installations,merrowcargo.example,domain_name_conflict,A0253,A0421:1.0;A0400:0.8679
+7273,S007247,news_wire,Summerfield Harbourgate Services,,low_confidence,,A0371:0.8136;A0084:0.75;A0538:0.75
+7275,S007249,news_wire,Ridgeway Engineering,,low_confidence,,A0114:0.8163
+7283,S007257,press_scan,Hollin Installations,hazelwickpointengineeringservices.example,domain_name_conflict,A0204,A0325:1.0;A0030:0.8696;A0020:0.8
+7338,S007312,press_scan,Maplecross Technical Services,ridgewayworkstransport.example,domain_name_conflict,A0003,A0236:1.0;A0433:0.8519;A0224:0.8148
+7343,S007317,site_analytics,Harbourgate Prime Maintenance,,low_confidence,,A0267:0.8077
+7357,S007331,news_wire,Bellwether Bay,,low_confidence,,A0208:0.75
+7363,S007337,job_board_scan,Blackthorn Haulage,dunmoreretail.example,domain_name_conflict,A0444,A0317:1.0;A0124:0.7647
+7411,S007384,partner_social,Bellwether Bay,,low_confidence,,A0208:0.75
+7439,S007412,partner_social,Sandford Bay Dunmere Services,,low_confidence,,A0500:0.807
+7448,S007421,hire_tracker,Bellwether Crest Services,,low_confidence,,A0159:0.75
+7459,S007432,news_wire,Halcyon Reach Anchor Services,,low_confidence,,A0212:0.807;A0039:0.7636
+7470,S007443,job_board_scan,Silverlake Health Services,silverlakevalemaintenance.example,domain_name_conflict,A0409,A0512:1.0;A0492:0.8627;A0024:0.8364
+7475,S007448,site_analytics,Ashgrove Bay Installations,ashgrovebayinstallations.example,low_confidence,,A0136:0.8163
+7476,S007449,partner_social,Tidewell Bridge Health Services,drummondpointmarket.example,domain_name_conflict,A0525,A0514:1.0
+7485,S007458,partner_social,Merrow Cargo,northfoldvalemarket.example,domain_name_conflict,A0289,A0253:1.0;A0399:0.8333;A0501:0.8276
+7509,S007482,job_board_scan,Stonebrook Stores,redwatermaintenance.example,domain_name_conflict,A0333,A0251:1.0;A0158:0.7647;A0116:0.7568
+7528,S007501,news_wire,Redwater Transport,eastvaletechnicalservices.example,domain_name_conflict,A0128,A0496:1.0
+7543,S007516,news_wire,Marlow Works Distribution,northfoldvalemarket.example,domain_name_conflict,A0289,A0392:1.0;A0335:0.75
+7560,S007533,site_analytics,Corvale Bay Health Services,corvalebayhealthservices.example,low_confidence,,A0284:0.8163
+7583,S007556,site_analytics,Lindmoor Beacon Field Services,,low_confidence,,A0011:0.7692
+7598,S007571,news_wire,Marlow Stores,raventhorpegrocers.example,domain_name_conflict,A0302,A0170:1.0
+7607,S007580,job_board_scan,Gresham Ridge Technical,,low_confidence,,A0276:0.8364
+7630,S007602,site_analytics,Ridgeway Pellham Services,,low_confidence,,A0048:0.8333
+7636,S007608,site_analytics,Willowmere Stonebridge Grocers,,low_confidence,,A0209:0.7925
+7664,S007636,news_wire,Millbrook Yard Freight,wexcombelinetechnicalservices.example,domain_name_conflict,A0094,A0200:1.0;A0162:0.8718
+7675,S007647,news_wire,Orchard Maintenance,ashgrovelinecargo.example,domain_name_conflict,A0590,A0327:1.0;A0312:0.75
+7677,S007649,partner_social,Yarrow Quay Cargo,clearwelltechnicalservices.example,domain_name_conflict,A0001,A0226:1.0
+7697,S007669,site_analytics,Dunmere Anchor Installations,dunmereanchorinstallations.example,low_confidence,,A0554:0.8
+7731,S007703,site_analytics,Ashgrove Quay Logistics,,low_confidence,,A0551:0.7907
+7738,S007710,site_analytics,Maplecross Summit Grocers,,low_confidence,,A0069:0.8333
+7743,S007715,news_wire,Oakhurst Crest Stores,,low_confidence,,A0036:0.8571;A0244:0.8333
+7785,S007757,job_board_scan,Cairnholt Freight,inglenookcaregroup.example,domain_name_conflict,A0092,A0321:1.0;A0045:0.75
+7792,S007764,partner_social,Thorbnury Quay Cargo,,close_second,,A0357:0.95;A0307:0.8718;A0187:0.8
+7803,S007775,partner_social,Maplecross Technical,,low_confidence,,A0236:0.8163
+7818,S007790,job_board_scan,Ambergate Yard Technical,,low_confidence,,A0518:0.8421
+7856,S007828,partner_social,Brackenridge Cross,,low_confidence,,A0043:0.7826;A0504:0.75
+7868,S007840,news_wire,Stonebrook Ridge Distribution,,low_confidence,,A0505:0.8846;A0120:0.8772;A0328:0.8621
+7880,S007852,partner_social,Birchfield Bay Technical,,low_confidence,,A0160:0.8421;A0593:0.7547
+7890,S007862,partner_social,Zephyr Works Medical,,low_confidence,,A0330:0.8
+7915,S007887,news_wire,Fallowmere Logistics,silverlakebridgemedicaltransport.example,domain_name_conflict,A0428,A0260:1.0;A0125:0.8421
+7952,S007923,press_scan,Copperfield Gate,,low_confidence,,A0026:0.8235;A0424:0.8205;A0025:0.8
+7956,S007927,partner_social,Ashgrove Delta Stores,,low_confidence,,A0551:0.8293
+7957,S007928,news_wire,Sandford Stores,farrowdalequaystores.example,domain_name_conflict,A0257,A0139:1.0
+7964,S007935,news_wire,Birchfield Cargo,glenmoorfieldservices.example,domain_name_conflict,A0233,A0195:1.0
+7986,S007956,news_wire,Anchor Home & Garden,,low_confidence,,A0406:0.8261;A0403:0.766
+7995,S007965,news_wire,Beacon Works Installations,beaconworksinstallations.example,low_confidence,,A0053:0.7857;A0311:0.75
+7998,S007968,news_wire,Sandford Bay Maintenance,larchmoorfreight.example,domain_name_conflict,A0038,A0598:1.0
+8006,S007976,partner_social,Stonebrook Line,,low_confidence,,A0158:0.75;A0251:0.75
+8009,S007979,partner_social,Lowmoor Reach Home,,low_confidence,,A0480:0.878
+8024,S007994,news_wire,Ashgrove Works Home,,low_confidence,,A0365:0.8837
+8037,S008007,news_wire,Halcyon Dunmere Field Services,halcyondunmerefieldservices.example,low_confidence,,A0212:0.8621;A0353:0.8276
+8043,S008013,site_analytics,Tarnby Beacon Logistics,,low_confidence,,A0286:0.7826
+8060,S008030,news_wire,Rowanbank Stores,quillgateworkshomecare.example,domain_name_conflict,A0535,A0388:1.0
+8096,S008066,press_scan,Linden Ridge,,low_confidence,,A0017:0.7692
+8108,S008078,hire_tracker,Greywater Home Care,pendlemaintenance.example,domain_name_conflict,A0380,A0258:1.0
+8135,S008105,news_wire,Gresham Medical Transport,larchmoormaintenance.example,domain_name_conflict,A0216,A0027:1.0;A0107:0.8571
+8165,S008135,hire_tracker,Lindmoor Delta Maintenance,,low_confidence,,A0592:0.7727;A0111:0.76
+8168,S008138,partner_social,Rowanbank Care,,low_confidence,,A0202:0.8235;A0388:0.8;A0279:0.7879
+8170,S008140,news_wire,Oakhurst Vector Stores,,low_confidence,,A0036:0.8372;A0244:0.8108
+8184,S008154,press_scan,Clearwell Quay,,low_confidence,,A0066:0.7586
+8187,S008157,job_board_scan,Corvale Anchor Installations,corvaleanchorinstallations.example,low_confidence,,A0229:0.75
+8197,S008167,partner_social,Pendle Yard,,low_confidence,,A0015:0.7586
+8198,S008168,partner_social,Corvale Quay Maintenance,,low_confidence,,A0164:0.766;A0378:0.7619
+8231,S008201,site_analytics,Northfold Corvale Home Care,northfoldcorvalehomecare.example,low_confidence,,A0248:0.8627;A0488:0.8261;A0289:0.7917
+8267,S008237,hire_tracker,Stonebridge Beacon Logistics,stonebridgebeaconlogistics.example,low_confidence,,A0116:0.75
+8271,S008241,job_board_scan,Birchfield Field Services,pendlebridgelogistics.example,domain_name_conflict,A0597,A0344:1.0;A0593:0.8148;A0292:0.7857
+8309,S008279,news_wire,Halcyon Technical,,low_confidence,,A0039:0.7907
+8342,S008312,press_scan,Saltmarsh Cross Cargo,umberyardhaulage.example,domain_name_conflict,A0047,A0440:1.0
+8346,S008316,site_analytics,Windrush Prime Logistics,,low_confidence,,A0355:0.8511
+8412,S008382,news_wire,Whitlock Line Engineering Services,tidewellridgemarket.example,domain_name_conflict,A0186,A0230:1.0;A0250:0.9118;A0192:0.7879
+8429,S008399,partner_social,Kelderby Ridge,,low_confidence,,A0113:0.8235;A0238:0.8;A0476:0.8
+8435,S008405,press_scan,Silverlake Yard Technical Services,lowmoorreachhomecare.example,domain_name_conflict,A0480,A0550:1.0;A0024:0.9206;A0512:0.7667
+8438,S008408,news_wire,Tidewell Cross Rookwood Services,,low_confidence,,A0057:0.8197
+8476,S008446,job_board_scan,Drummond Rookwood Maintenance,,low_confidence,,A0486:0.8364;A0385:0.8163
+8482,S008452,hire_tracker,Marlow Vector Transport,,low_confidence,,A0042:0.8085
+8507,S008477,news_wire,Juniper Technical Services,kingsmeadhaulage.example,domain_name_conflict,A0203,A0173:1.0;A0546:0.9123
+8541,S008511,press_scan,Windrush Line Maintenance,stonebrookretail.example,domain_name_conflict,A0158,A0432:1.0;A0366:0.8889;A0085:0.8627
+8542,S008512,press_scan,Zephyr Courier,harborquayhomegarden.example,domain_name_conflict,A0180,A0061:1.0
+8556,S008526,news_wire,Bellwether Line Installations,ridgewaydistribution.example,domain_name_conflict,A0508,A0591:1.0;A0134:0.8814;A0227:0.8772
+8565,S008535,site_analytics,Harbourgate Health Services,,low_confidence,,A0006:0.807
+8568,S008538,site_analytics,Oakhurst Beacon Field Services,oakhurstbeaconfieldservices.example,low_confidence,,A0288:0.8814;A0574:0.8679
+8575,S008545,job_board_scan,Thornbury Bridge Installations,kelderbyfreight.example,domain_name_conflict,A0476,A0421:1.0;A0400:0.8679
+8592,S008562,news_wire,Tidewell Reach Care,,low_confidence,,A0090:0.8636;A0186:0.75
+8633,S008603,news_wire,Silverlake Vale,,low_confidence,,A0354:0.7742
+8645,S008615,partner_social,Northfold Line Freight,yarrowyardmarket.example,domain_name_conflict,A0389,A0455:1.0
+8672,S008642,press_scan,Gresham Medical,,low_confidence,,A0558:0.7586;A0027:0.75
+8688,S008658,partner_social,Foxhollow Cross Cargo,zephyrworksmedicaltransport.example,domain_name_conflict,A0330,A0138:1.0
+8698,S008668,press_scan,Eskdale Technical,,low_confidence,,A0293:0.7907;A0548:0.75
+8705,S008675,news_wire,Blackthorn Field Services,windrushlinemaintenance.example,domain_name_conflict,A0432,A0078:1.0;A0462:0.9259;A0178:0.7857
+8783,S008753,press_scan,Willowmere Vale,,low_confidence,,A0256:0.8108;A0490:0.7742;A0397:0.75
+8804,S008774,news_wire,Millbrook Yard Freight,silverlakeyardtechnicalservices.example,domain_name_conflict,A0550,A0200:1.0;A0162:0.8718
+8807,S008777,news_wire,Ambergate Ridge,ambergateridgetransport.example,domain_name_conflict,A0191,A0427:0.8125;A0470:0.8;A0191:0.75
+8819,S008789,partner_social,Glenmoor Vale,,low_confidence,,A0177:0.7879
+8842,S008812,site_analytics,Blackthorn Ashgrove Services,blackthornashgroveservices.example,low_confidence,,A0078:0.7925;A0462:0.7719
+8869,S008839,site_analytics,Prime Point Installations,,low_confidence,,A0537:0.75
+8878,S008848,site_analytics,Ashgrove Line Transport,ashgrovelinetransport.example,low_confidence,,A0590:0.7619
+8893,S008862,partner_social,Kelderby Health,,low_confidence,,A0331:0.7692
+8908,S008877,news_wire,Stonebridge Point Installations,,low_confidence,,A0019:0.7541
+8957,S008925,partner_social,Dunmore Ridge Logistics,pinecrestmedicaltransport.example,domain_name_conflict,A0232,A0007:1.0
+8982,S008950,news_wire,Bellwether Lindmoor Installations,,close_second,,A0591:0.9032;A0134:0.8254;A0227:0.8197
+9013,S008981,news_wire,Willowmere Works,,low_confidence,,A0397:0.8485;A0379:0.8;A0221:0.7647
+9030,S008998,press_scan,Harbor Engineering,,low_confidence,,A0095:0.8
+9048,S009015,partner_social,Stonebrook Bridge,,low_confidence,,A0336:0.8095;A0130:0.8;A0158:0.7647
+9071,S009038,job_board_scan,Rowanbank Haulage,cobaltvalemaintenance.example,domain_name_conflict,A0164,A0219:1.0
+9141,S009108,news_wire,Drummond Yard,drummondyardhomegarden.example,domain_name_conflict,A0062,A0319:0.7647
+9147,S009114,press_scan,Kingsmead Cross,,low_confidence,,A0294:0.8125;A0037:0.75;A0201:0.75
+9159,S009126,site_analytics,Windrush Ridge Crest Services,,low_confidence,,A0228:0.8065;A0100:0.7812
+9171,S009138,news_wire,Brackenridge Logistics,quillgateworkshomecare.example,domain_name_conflict,A0535,A0504:1.0
+9192,S009159,news_wire,Willowmere Stores,willowmereridgetransport.example,domain_name_conflict,A0210,A0397:1.0;A0256:0.8718;A0221:0.8
+9222,S009189,job_board_scan,Cairnholt Freight,yarrowclinics.example,domain_name_conflict,A0016,A0321:1.0;A0045:0.75
+9225,S009192,news_wire,Eskdale Technical Services,kestrelgatecargo.example,domain_name_conflict,A0058,A0293:1.0;A0128:0.9057;A0452:0.8462
+9236,S009203,news_wire,Ambergate Care Group,juniperworkshomecare.example,domain_name_conflict,A0464,A0443:1.0;A0470:0.8571
+9237,S009204,news_wire,Zephyr Beacon Distribution,,low_confidence,,A0511:0.8627;A0151:0.8444
+9257,S009224,news_wire,Eastvale Works Engineering Services,heronsgatebayhealthservices.example,domain_name_conflict,A0006,A0214:1.0;A0526:0.8406
+9286,S009253,job_board_scan,Corvale Beacon Installations,,low_confidence,,A0229:0.75
+9301,S009268,job_board_scan,Millbrook Yard,,low_confidence,,A0073:0.8276;A0200:0.7778
+9317,S009283,job_board_scan,Umber Health,umberhealthservices.example,domain_name_conflict,A0565,
+9337,S009303,news_wire,Millbrook Medical Transport,raventhorpetransport.example,domain_name_conflict,A0447,A0450:1.0;A0148:0.8261;A0042:0.8235
+9358,S009323,press_scan,Marlow Point,,low_confidence,,A0529:0.75
+9369,S009334,news_wire,Brightwell Works Installations,copperfieldfreight.example,domain_name_conflict,A0215,A0053:1.0
+9424,S009389,partner_social,Greywater Harbourgate Care,,low_confidence,,A0258:0.8
+9427,S009392,press_scan,Drummond Haulage,saltmarshfreight.example,domain_name_conflict,A0429,A0322:1.0
+9434,S009399,hire_tracker,Willowmere Cross Cargo,zephyrhealthservices.example,domain_name_conflict,A0165,A0326:1.0;A0490:0.8421
+9456,S009421,news_wire,Lindmoor Prime Maintenance,,low_confidence,,A0111:0.8;A0592:0.7727
+9474,S009439,news_wire,Rowanbank Point Home &,,low_confidence,,A0005:0.8727
+9477,S009442,job_board_scan,Oakhurst Cross Distribution,,low_confidence,,A0010:0.8364
+9485,S009450,job_board_scan,Juniper Technical Services,larchmoorvalemaintenance.example,domain_name_conflict,A0549,A0173:1.0;A0546:0.9123
+9487,S009452,partner_social,Greywater Quay Transport,blackthornlogistics.example,domain_name_conflict,A0091,A0127:1.0
+9501,S009466,site_analytics,Fenwick Delta Maintenance,,low_confidence,,A0225:0.7556
+9524,S009489,news_wire,Juniper Quay Ridge Services,juniperquayridgeservices.example,low_confidence,,A0546:0.7931;A0247:0.7857
+9532,S009497,job_board_scan,Oakhurst Delta Care Group,oakhurstdeltacaregroup.example,low_confidence,,A0413:0.8571
+9552,S009517,press_scan,Hazelwick Works Technical Services,quillgateclinics.example,domain_name_conflict,A0337,A0103:1.0;A0039:0.8
+9585,S009550,news_wire,Pendle Cross Installations,ironbridgeworksinstallations.example,domain_name_conflict,A0573,A0441:1.0;A0537:0.7755
+9592,S009557,partner_social,Zephyr Engineering,,low_confidence,,A0595:0.8
+9593,S009558,partner_social,Windrush Ridge Technical,,low_confidence,,A0228:0.8421;A0303:0.75
+9600,S009565,job_board_scan,Heronsgate Yard Courier,harborlinemaintenance.example,domain_name_conflict,A0267,A0527:1.0
+9602,S009567,job_board_scan,Summerfield Cross,,low_confidence,,A0252:0.8824;A0304:0.8095;A0553:0.7778
+9636,S009601,job_board_scan,Heronsgate Home &,,low_confidence,,A0401:0.8444

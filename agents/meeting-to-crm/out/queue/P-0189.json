@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "6fa9ddc122bc53c4a9cfee8c6b9ad55ca109c2366fce8f56869338c6392bb101",
+  "created_at": "2026-11-13T09:00:00",
+  "decided_at": "2026-11-13T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Saskia N (the procurement lead) joined the call for the first time."
+  ],
+  "executed_at": "2026-11-13T09:00:00",
+  "expires_at": "2026-11-20T09:00:00",
+  "fingerprint": "6fa9ddc122bc53c4a9cfee8c6b9ad55ca109c2366fce8f56869338c6392bb101",
+  "id": "P-0189",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00697",
+    "flagged_note": false,
+    "meeting_date": "2026-11-12",
+    "new": "Saskia N (procurement)",
+    "note_id": "N-076",
+    "old": "",
+    "quote": "Saskia N (the procurement lead) joined the call for the first time.",
+    "role": "procurement",
+    "text": "Saskia N"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00697",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00697"
+}

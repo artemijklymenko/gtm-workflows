@@ -1,0 +1,21 @@
+reg_id,webinar_id,email,name,company,job_title,registered_at,attended,minutes_watched,poll_current_tool,poll_replacing,poll_timeline,question,updated_at
+W3-0628,product-launch,nina.f@thornburyquaycargo.example,Nina F.,Thornbury,Planning Manager,2026-10-11T17:29:32,yes,60,in_house_tool,no,six_to_twelve_months,One more thing: Can it plan routes and shifts together? (for a team),LATE
+W3-0649,product-launch,yusra.d@silverlakefieldservices.example,Yusra D.,Silverlake Field Services,Depot Manager,2026-10-14T05:12:12,yes,24,spreadsheets,not_sure,no_timeline,,LATE
+W3-0659,product-launch,ilan.r@orchardfreight-co.example,Ilan R.,Orchard,head of ops,2026-10-08T01:30:43,yes,17,,,,,LATE
+W3-0699,product-launch,bram.i@webmail-three.example,Bram I.,Larchmoor Vale Maintenance,IT Manager,2026-10-08T11:24:17,yes,54,legacy_scheduling_software,yes,no_timeline,,LATE
+W3-0725,product-launch,robin.i@u0277.example,Robin I.,u-0277,IT Manager,2026-10-14T08:56:40,yes,22,,,,,LATE
+W3-0750,product-launch,kirsi.n@freemail-two.example,Kirsi N.,own company,VP Operations,2026-10-11T02:03:26,yes,17,in_house_tool,evaluating,no_timeline,,LATE
+W3-0784,product-launch,luca.h@u0300.example,Luca H.,Company U-0300,Finance Director,2026-10-13T01:10:41,yes,23,spreadsheets,no,six_to_twelve_months,,LATE
+W3-0786,product-launch,odile.c@fernhillquayfreight.example,Odile C.,Fernhill Quay Freight Ltd,Workforce Planner,2026-10-10T05:23:38,yes,21,,,,,LATE
+W3-0802,product-launch,anja.n@u0304.example,Anja N.,u-0304,Team lead,2026-10-06T21:41:07,yes,28,,,,,LATE
+W3-0810,product-launch,bruno.g@uni-a.example,Bruno G.,University,Graduate student,2026-10-09T08:30:12,yes,9,,,,,LATE
+W3-0812,product-launch,hedi.f@u0306.example,Hedi F.,U-0306 Field Maintenance Contractor Ltd,Planning Manager,2026-10-12T08:45:39,yes,33,competitor_tool,no,six_to_twelve_months,,LATE
+W3-0861,product-launch,dara.r@webmail-three.example,Dara R.,,Workforce Planner,2026-10-14T05:32:42,yes,10,none,no,no_timeline,,LATE
+W3-0865,product-launch,yara.h@kingsmeadpointfieldservices.example,Yara H.,kingsmead point field services,head of ops,2026-10-07T03:13:35,yes,52,none,not_sure,six_to_twelve_months,,LATE
+W3-0885,product-launch,zoe.a@kingsmeadcrossfieldservices-co.example,Zoe A.,kingsmead cross field services,HR Business Partner,2026-10-12T09:51:17,yes,17,,,,,LATE
+W3-0961,product-launch,dario.e@eskdaletechnicalservices.example,Dario E.,Eskdale Technical Services,Fleet Operations Lead,2026-10-14T16:18:00,yes,28,,,,,LATE
+W3-0962,product-launch,rosa.n@freemail-one.example,Rosa N.,Ridgeway  Distribution,Dispatch Manager,2026-10-14T16:24:00,yes,27,competitor_tool,yes,six_to_twelve_months,,LATE
+W3-0963,product-launch,sanne.f@heronsgate-group.example,Sanne F.,Heronsgate,IT Manager,2026-10-14T16:15:00,yes,41,,,,,LATE
+W3-0964,product-launch,kai.i@alder-group.example,Kai I.,Alder Bay Installations,head of ops,2026-10-14T16:21:00,yes,17,none,not_sure,no_timeline,,LATE
+W3-0965,product-launch,dara.g@lowmoorpointstores.example,Dara G.,Lowmoor  Point  Stores,Site Manager,2026-10-14T16:13:00,yes,60,,,,,LATE
+W3-0966,product-launch,luca.o@alderbayinstallations.example,Luca O.,Alder,Operations Analyst,2026-10-14T16:17:00,yes,9,,,,,LATE

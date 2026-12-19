@@ -1,0 +1,38 @@
+name: meeting-to-crm
+purpose: Read the notes of a customer meeting and propose updates to the deal record, written to the CRM only by policy or after the deal owner approves.
+owner_role: Head of Revenue Operations
+status: shadow
+model_steps:
+  - step: extract_update
+    what_it_decides: "which fields of one deal changed in a meeting note, with the quote that proves each change"
+    schema_ref: "meetcrm.extract.SCHEMA"
+    baseline: "meetcrm.extract.baseline_extract"
+tools:
+  - {name: read_note, kind: read, target: "meeting note files", approval: none}
+  - {name: read_deal_record, kind: read, target: "CRM stand-in, deal record", approval: none}
+  - {name: log_meeting, kind: write, target: "CRM meeting log and two-sentence summary", approval: auto-logged}
+  - {name: set_next_step, kind: write, target: "CRM next step and its date", approval: auto-logged}
+  - {name: add_stakeholder, kind: write, target: "CRM stakeholder list", approval: auto-logged}
+  - {name: add_risk, kind: write, target: "CRM risk flags", approval: auto-logged}
+  - {name: set_competitor, kind: write, target: "CRM competitor label", approval: auto-logged}
+  - {name: update_close_date, kind: write, target: "CRM close date", approval: required}
+  - {name: update_amount, kind: write, target: "CRM annual amount", approval: required}
+  - {name: update_seats, kind: write, target: "CRM seat count", approval: required}
+data_read:
+  - inputs/notes/
+  - inputs/meetings.csv
+  - inputs/crm_start.csv
+  - data/out/accounts.csv
+  - data/out/reps.csv
+data_never_read:
+  - answer/
+  - evals/
+budget: {max_calls_per_run: 200, max_output_tokens_per_run: 120000}
+evals:
+  cases_path: evals/cases.yaml
+  pass_bar:
+    overall: 0.85
+    by_tag: {typical: 0.9, hypothetical: 1.0, adversarial: 1.0}
+  field_bars: {close_date_precision: 0.9, amount_precision: 0.9, date_exactness: 0.9, final_grounded_rate: 1.0}
+  scorecard_path: reports/EVALS.md
+risk_tier: medium

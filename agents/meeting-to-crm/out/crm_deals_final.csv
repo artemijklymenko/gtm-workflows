@@ -1,0 +1,111 @@
+deal_id,account_id,account_name,owner_ae_id,stage,forecast_category,amount_eur,seats,close_date,next_step,next_step_date,last_meeting_date,last_meeting_summary,stakeholders,competitor,risks,meetings_logged
+D00041,A0336,Stonebrook Bridge Haulage,R07,Solution Fit,Pipeline,102400,202,2026-10-31,Contract review,2026-12-02,2026-09-07,,,,,0
+D00046,A0179,Hazelwick Courier,R05,Proposal,Pipeline,183984,352,2027-08-21,set up a call with their legal counsel,2026-11-16,2026-11-13,"Call with Hazelwick Courier on 2026-11-13. The notes mention: next step, risk.",Odile R:technical_lead,,legal_review,1
+D00103,A0139,Sandford Stores,R05,Proposal,Pipeline,12240,50,2027-04-07,collect feedback from the ops team,2026-11-13,2026-11-06,"Call with Sandford Stores on 2026-11-06. The notes mention: competitor, next step, risk.",,C-02,security_review,1
+D00117,A0487,Glenmoor Transport,R08,Proposal,Pipeline,38600,109,2027-01-13,Follow-up call,2026-09-28,2026-11-12,"Call with Glenmoor Transport on 2026-11-12. The notes mention: amount, close date, new contact.",Wren S:operations_lead,,,1
+D00129,A0474,Redwater Line Installations,R06,Proposal,Pipeline,13910,92,2026-12-11,Pilot review call,2026-12-04,2026-08-30,,,,,0
+D00131,A0006,Heronsgate Bay Health Services,R11,Proposal,Commit,36780,65,2026-12-08,The team will name a technical contact,2026-11-18,2026-10-21,"Call with Heronsgate Bay Health Services on 2026-10-21. The notes mention: next step, risk.",Odile R:champion,,security_review,1
+D00222,A0525,Drummond Point Market,R09,Qualified,Pipeline,13100,80,2026-12-17,walk their IT team through the API,2026-10-15,2026-11-05,"Call with Drummond Point Market on 2026-11-05. The notes mention: close date, new contact, risk.",Odile R:technical_lead;Fenn K:champion,,legal_review,2
+D00235,A0190,Ambergate Cross Stores,R09,Proposal,Best Case,54043,130,2027-07-22,the customer will review the proposal internally,2026-11-12,2026-11-05,"Call with Ambergate Cross Stores on 2026-11-05. The notes mention: next step, seats.",,,,1
+D00272,A0060,Ironbridge Quay Logistics,R05,Solution Fit,Pipeline,139600,330,2026-12-29,Send the revised quote,2026-10-01,2026-09-02,,,,,0
+D00282,A0484,Gresham Bridge Logistics,R05,Proposal,Best Case,280592,649,2026-11-23,,,2026-07-11,,,,,0
+D00284,A0319,Drummond Yard Freight,R08,Solution Fit,Pipeline,18800,58,2027-04-22,Pilot review call,2026-12-06,2026-08-11,,,,,0
+D00291,A0241,Tidewell Cargo,R09,Solution Fit,Best Case,215600,1120,2027-08-06,the customer will name a technical contact,,2026-10-13,"Call with Tidewell Cargo on 2026-10-13. The notes mention: amount, close date, next step, seats.",Odile R:technical_lead,,,1
+D00320,A0284,Cobalt Health Services,R07,Negotiation,Pipeline,36634,159,2027-03-15,Follow-up call,2026-10-06,2026-11-10,Call with Cobalt Health Services on 2026-11-10. The notes hold no change to the deal.,,,,1
+D00328,A0142,Halcyon Haulage,R05,Proposal,Pipeline,48017,138,2027-01-19,,,2026-08-13,,,,,0
+D00340,A0110,Tallow Home & Garden,R11,Proposal,Pipeline,13594,59,2027-04-30,name a technical contact,,2026-11-02,"Call with Tallow Home & Garden on 2026-11-02. The notes mention: close date, new contact, next step.",Odile R:champion;Bryn T:decision_maker,C-04,champion_leaving,2
+D00345,A0403,Ambergate Home & Garden,R11,Proposal,Pipeline,19339,79,2027-04-24,walk their IT team through the API,2026-10-16,2026-10-14,"Call with Ambergate Home & Garden on 2026-10-14. The notes mention: next step, risk.",,,security_review,1
+D00369,A0064,Juniper Bridge Haulage,R05,Proposal,Best Case,63706,239,2026-12-17,,,2026-10-09,Call with Juniper Bridge Haulage on 2026-10-09. The notes mention: seats.,Odile R:champion,,,1
+D00376,A0410,Dunmore Transport,R08,Proposal,Pipeline,62928,230,2026-09-29,,,2026-07-29,,,,,0
+D00379,A0576,Heronsgate Retail,R11,Proposal,Pipeline,15264,75,2026-12-11,the customer will review the proposal internally,,2026-10-16,"Call with Heronsgate Retail on 2026-10-16. The notes mention: close date, next step.",Odile R:champion,C-02,,2
+D00393,A0560,Hazelwick Care Group,R07,Negotiation,Pipeline,18662,81,2027-02-02,Follow-up call,2026-10-16,2026-10-15,Call with Hazelwick Care Group on 2026-10-15. The notes hold no change to the deal.,Odile R:operations_lead,,,1
+D00396,A0223,Elmstead Freight,R05,Qualified,Pipeline,210100,503,2026-11-24,,,2026-10-05,Call with Elmstead Freight on 2026-10-05. The notes mention: competitor.,,C-05,,1
+D00397,A0501,Merrow Care Group,R10,Negotiation,Commit,16205,65,2027-06-19,,,2026-10-05,"Call with Merrow Care Group on 2026-10-05. The notes mention: competitor, seats.",,C-04,,1
+D00425,A0230,Whitlock Line Engineering Services,R05,Solution Fit,Pipeline,44200,139,2027-06-03,,,2026-10-13,Call with Whitlock Line Engineering Services on 2026-10-13. The notes hold no change to the deal.,,,,1
+D00428,A0418,Blackthorn Maintenance,R08,Solution Fit,Pipeline,53200,179,2027-02-03,,,2026-10-05,Call with Blackthorn Maintenance on 2026-10-05. The notes hold no change to the deal.,,,,1
+D00435,A0043,Brackenridge Cross Transport,R04,Qualified,Pipeline,108800,202,2027-05-28,,,2026-11-17,Call with Brackenridge Cross Transport on 2026-11-17. The notes hold no change to the deal.,,,,1
+D00461,A0113,Kelderby Ridge Cargo,R11,Proposal,Pipeline,26208,70,2027-01-15,Follow-up call,2026-10-14,2026-10-23,"Call with Kelderby Ridge Cargo on 2026-10-23. The notes mention: new contact, risk, seats.",Odile R:champion;Rune P:decision_maker,,legal_review,2
+D00478,A0221,Willowmere Courier,R05,Qualified,Pipeline,131300,130,2027-06-26,,,2026-11-19,Call with Willowmere Courier on 2026-11-19. The notes mention: seats.,Odile R:champion,,,1
+D00481,A0229,Cobalt Installations,R04,Qualified,Pipeline,18300,59,2026-11-18,Contract review,2026-12-10,2026-09-02,,,,,0
+D00531,A0076,Linden Line Distribution,R05,Solution Fit,Pipeline,165800,357,2026-10-13,Contract review,2026-12-03,2026-09-07,,,,,0
+D00532,A0017,Linden Freight,R04,Qualified,Pipeline,215500,498,2026-12-20,The team will name a technical contact,2026-10-09,2026-09-29,"Call with Linden Freight on 2026-09-29. The notes mention: competitor, new contact, next step.",Odile R:champion;Carys W:operations_lead,C-02,,1
+D00538,A0411,Sandford Freight,R08,Solution Fit,Best Case,96500,125,2027-04-06,send the revised quote,2026-12-01,2026-11-09,"Call with Sandford Freight on 2026-11-09. The notes mention: next step, risk, seats.",,,security_review,1
+D00541,A0528,Fernhill Gate Engineering Services,R10,Qualified,Pipeline,8200,34,2026-11-20,review the proposal internally,2026-11-09,2026-10-07,"Call with Fernhill Gate Engineering Services on 2026-10-07. The notes mention: close date, new contact, next step.",Saskia R:legal,,,1
+D00544,A0445,Farrowdale Yard Haulage,R06,Solution Fit,Pipeline,26500,142,2027-05-17,Send the revised quote,2026-11-04,2026-08-23,,,,,0
+D00560,A0387,Hollin Vale Grocers,R07,Proposal,Pipeline,38275,131,2027-01-19,The team will name a technical contact,2026-10-19,2026-09-24,"Call with Hollin Vale Grocers on 2026-09-24. The notes mention: new contact, next step.",Quinn L:budget_owner,,,1
+D00566,A0337,Quillgate Clinics,R10,Solution Fit,Pipeline,34800,127,2026-10-27,Contract review,2026-12-04,2026-09-01,,,,,0
+D00568,A0504,Brackenridge Logistics,R11,Qualified,Pipeline,46100,121,2027-09-28,,,2026-10-05,Call with Brackenridge Logistics on 2026-10-05. The notes mention: close date.,Odile R:technical_lead,,,1
+D00581,A0137,Harbor Yard Technical Services,R06,Proposal,Pipeline,7547,6,2027-01-09,Pilot review call,2026-12-16,2026-08-10,,,,,0
+D00584,A0010,Oakhurst Bridge Distribution,R11,Negotiation,Pipeline,22175,62,2027-05-31,run the pilot kick-off,2026-12-05,2026-10-29,Call with Oakhurst Bridge Distribution on 2026-10-29. The notes mention: next step.,,,,1
+D00587,A0471,Lockwood Distribution,R07,Proposal,Pipeline,272748,680,2027-04-29,Pilot review call,2026-12-14,2026-08-20,,,,,0
+D00591,A0322,Drummond Haulage,R09,Proposal,Best Case,287906,638,2026-12-11,,,2026-07-02,,,,,0
+D00598,A0044,Linden Reach Transport,R09,Solution Fit,Pipeline,105300,199,2027-03-28,name a technical contact,2026-11-03,2026-10-29,"Call with Linden Reach Transport on 2026-10-29. The notes mention: new contact, next step, risk.",Yara H:operations_lead,,security_review,1
+D00605,A0529,Marlow Point Freight,R08,Solution Fit,Pipeline,26400,52,2026-10-16,Contract review,2026-12-02,2026-09-09,,,,,0
+D00606,A0088,Larchmoor Point Haulage,R04,Solution Fit,Pipeline,316100,742,2026-12-15,,,2026-11-02,Call with Larchmoor Point Haulage on 2026-11-02. The notes hold no change to the deal.,,,,1
+D00617,A0249,Copperfield Cargo,R05,Solution Fit,Pipeline,89500,230,2027-02-04,,,2026-09-29,Call with Copperfield Cargo on 2026-09-29. The notes hold no change to the deal.,,,,1
+D00622,A0157,Garnet Transport,R11,Proposal,Pipeline,22810,99,2026-11-19,,,2026-10-29,Call with Garnet Transport on 2026-10-29. The notes mention: seats.,Odile R:champion,,,1
+D00624,A0363,Eastvale Reach Cargo,R08,Solution Fit,Pipeline,63300,231,2027-03-09,Send the revised quote,2026-11-06,2026-09-01,,,,,0
+D00628,A0394,Brackenridge Ridge Freight,R04,Solution Fit,Pipeline,68200,275,2027-01-28,Send the revised quote,2026-10-14,2026-08-24,,,,,0
+D00654,A0552,Pinecrest Health Services,R07,Solution Fit,Pipeline,41100,130,2027-02-25,,,2026-07-22,,,,,0
+D00661,A0261,Clearwell Distribution,R08,Solution Fit,Pipeline,15100,58,2027-08-31,,,2026-11-02,"Call with Clearwell Distribution on 2026-11-02. The notes mention: close date, competitor, risk.",,C-01,reorganisation,1
+D00663,A0126,Fernhill Cross Home Care,R07,Solution Fit,Pipeline,44500,105,2026-11-05,the customer will collect feedback from the ops team,2026-10-16,2026-10-09,"Call with Fernhill Cross Home Care on 2026-10-09. The notes mention: competitor, new contact, next step.",Odile R:operations_lead;Tobin S:champion,C-01,,1
+D00666,A0585,Alder Bridge Haulage,R05,Solution Fit,Pipeline,116500,282,2027-02-14,,,2026-08-18,,,,,0
+D00676,A0024,Silverlake Technical Services,R07,Solution Fit,Pipeline,6000,40,2027-03-30,,,2026-08-07,,,,,0
+D00681,A0569,Pendle Courier,R04,Solution Fit,Pipeline,154600,423,2027-01-16,Send the revised quote,2026-10-18,2026-08-23,,,,,0
+D00691,A0035,Juniper Clinics,R11,Solution Fit,Pipeline,44500,130,2027-03-22,collect feedback from the ops team,2026-11-03,2026-10-27,"Call with Juniper Clinics on 2026-10-27. The notes mention: next step, seats.",Odile R:technical_lead,,budget_freeze,2
+D00693,A0298,Millbrook Courier,R05,Qualified,Pipeline,152500,254,2027-04-20,,,2026-11-03,Call with Millbrook Courier on 2026-11-03. The notes mention: close date.,,,,1
+D00697,A0025,Copperfield Grocers,R05,Solution Fit,Pipeline,26400,96,2027-01-08,set up a call with their legal counsel,,2026-11-12,"Call with Copperfield Grocers on 2026-11-12. The notes mention: close date, new contact, next step.",Saskia N:procurement,,,1
+D00700,A0485,Quillgate Gate Engineering Services,R08,Solution Fit,Pipeline,8600,34,2027-04-05,Send the revised quote,2026-10-01,2026-09-03,,,,,0
+D00708,A0165,Zephyr Health Services,R07,Solution Fit,Pipeline,16900,51,2026-11-11,The team will name a technical contact,2026-10-15,2026-10-14,"Call with Zephyr Health Services on 2026-10-14. The notes mention: close date, new contact, next step, risk.",Maren L:technical_lead,C-02,legal_review;budget_freeze,2
+D00713,A0201,Kingsmead Courier,R09,Proposal,Best Case,314280,980,2026-11-02,The team will review the proposal internally,2026-11-27,2026-11-23,"Call with Kingsmead Courier on 2026-11-23. The notes mention: competitor, next step, risk, seats.",,C-02,reorganisation,1
+D00718,A0109,Stonebrook Field Services,R06,Solution Fit,Pipeline,83200,340,2026-12-06,Follow-up call,2026-10-05,2026-10-29,Call with Stonebrook Field Services on 2026-10-29. The notes hold no change to the deal.,,,,1
+D00727,A0509,Glenmoor Bay Logistics,R09,Qualified,Pipeline,278300,618,2027-03-11,Follow-up call,2026-10-02,2026-11-05,Call with Glenmoor Bay Logistics on 2026-11-05. The notes hold no change to the deal.,,,,1
+D00730,A0391,Heronsgate Cross Cargo,R04,Proposal,Best Case,11038,73,2026-12-17,The team will collect feedback from the ops team,2026-10-14,2026-10-08,"Call with Heronsgate Cross Cargo on 2026-10-08. The notes mention: competitor, next step, risk.",,C-04,security_review,1
+D00733,A0523,Halcyon Stores,R09,Solution Fit,Pipeline,12600,53,2027-03-17,,,2026-08-26,,,,,0
+D00736,A0228,Windrush Ridge Technical Services,R08,Solution Fit,Pipeline,138500,365,2026-09-29,send three customer references,2026-10-23,2026-10-20,"Call with Windrush Ridge Technical Services on 2026-10-20. The notes mention: close date, next step.",Odile R:champion,,,1
+D00737,A0545,Linden Clinics,R07,Qualified,Pipeline,47000,158,2027-03-02,send three customer references,2026-11-19,2026-11-13,"Call with Linden Clinics on 2026-11-13. The notes mention: amount, competitor, next step.",,C-03,,1
+D00739,A0159,Bellwether Engineering Services,R07,Qualified,Pipeline,5500,31,2027-04-15,The team will review the proposal internally,2026-10-23,2026-10-19,"Call with Bellwether Engineering Services on 2026-10-19. The notes mention: close date, next step, risk.",,,champion_leaving,1
+D00741,A0107,Garnet Medical Transport,R11,Proposal,Best Case,23069,110,2027-04-30,Agreed that Nethbrook will send the revised quote,2026-10-19,2026-11-05,"Call with Garnet Medical Transport on 2026-11-05. The notes mention: competitor, seats.",Odile R:operations_lead,C-04,,2
+D00742,A0550,Silverlake Yard Technical Services,R04,Qualified,Pipeline,14700,45,2026-10-23,Contract review,2026-12-07,2026-09-15,,,,,0
+D00743,A0220,Kelderby Bay Installations,R06,Proposal,Best Case,2713,17,2026-12-31,Agreed that Nethbrook will set up a call with their legal counsel,2026-11-23,2026-11-18,"Call with Kelderby Bay Installations on 2026-11-18. The notes mention: close date, new contact, next step.",Lior W:technical_lead,,,1
+D00749,A0450,Millbrook Medical Transport,R11,Solution Fit,Pipeline,12900,28,2026-12-18,,,2026-07-22,,,,,0
+D00752,A0045,Cairnholt Cargo,R11,Qualified,Pipeline,27000,186,2027-02-14,,,2026-11-23,Call with Cairnholt Cargo on 2026-11-23. The notes mention: competitor.,Odile R:operations_lead,C-03,,1
+D00756,A0399,Marlow Cargo,R04,Qualified,Pipeline,290000,750,2027-04-12,Follow-up call,2026-10-02,2026-10-28,Call with Marlow Cargo on 2026-10-28. The notes mention: close date.,,,,1
+D00761,A0372,Gresham Health Services,R07,Solution Fit,Pipeline,13500,55,2027-03-31,So the next step: Nethbrook will send three customer references,2026-11-20,2026-11-19,"Call with Gresham Health Services on 2026-11-19. The notes mention: close date, next step.",,,,1
+D00765,A0324,Bellwether Gate Distribution,R07,Qualified,Pipeline,221200,517,2027-05-29,Pilot review call,2026-12-07,2026-08-27,,,,,0
+D00768,A0276,Gresham Ridge Technical Services,R06,Qualified,Pipeline,36800,92,2027-02-09,,,2026-11-02,Call with Gresham Ridge Technical Services on 2026-11-02. The notes mention: close date.,,,,1
+D00772,A0193,Northfold Works Field Services,R10,Qualified,Pipeline,67800,175,2027-01-11,the customer will name a technical contact,2026-11-13,2026-10-09,"Call with Northfold Works Field Services on 2026-10-09. The notes mention: new contact, next step, seats.",Bryn A:budget_owner,,,2
+D00773,A0600,Eastvale Bridge Maintenance,R05,Qualified,Pipeline,65500,136,2026-11-09,Send the revised quote,2026-10-23,2026-08-24,,,,,0
+D00774,A0305,Kelderby Technical Services,R08,Qualified,Pipeline,47100,134,2026-11-19,Follow-up call,2026-09-28,2026-11-18,Call with Kelderby Technical Services on 2026-11-18. The notes hold no change to the deal.,Odile R:champion,,,2
+D00784,A0377,Lowmoor Logistics,R08,Solution Fit,Best Case,24600,39,2027-02-22,share the security questionnaire,2026-11-25,2026-11-19,"Call with Lowmoor Logistics on 2026-11-19. The notes mention: new contact, next step.",Odile R:operations_lead;Dara N:technical_lead,,,1
+D00787,A0524,Tidewell Transport,R04,Solution Fit,Pipeline,34400,111,2026-10-04,,,2026-10-16,Call with Tidewell Transport on 2026-10-16. The notes hold no change to the deal.,,,,1
+D00788,A0495,Quillgate Logistics,R04,Solution Fit,Pipeline,5900,29,2026-12-13,,,2026-07-29,,,,,0
+D00789,A0397,Willowmere Stores,R10,Qualified,Pipeline,33400,49,2026-10-08,Follow-up call,2026-10-12,2026-09-30,Call with Willowmere Stores on 2026-09-30. The notes hold no change to the deal.,,,,1
+D00792,A0288,Oakhurst Point Field Services,R10,Qualified,Pipeline,7600,51,2026-11-07,,,2026-08-24,,,,,0
+D00793,A0096,Pinecrest Bay Market,R09,Qualified,Pipeline,28200,122,2026-12-10,,,2026-09-25,Call with Pinecrest Bay Market on 2026-09-25. The notes hold no change to the deal.,,,,1
+D00796,A0339,Alder Maintenance,R08,Solution Fit,Best Case,22800,68,2027-01-07,Follow-up call,2026-10-05,2026-11-11,Call with Alder Maintenance on 2026-11-11. The notes hold no change to the deal.,,,,1
+D00797,A0368,Copperfield Distribution,R04,Qualified,Pipeline,200500,756,2027-06-07,Pilot review call,2026-12-18,2026-08-13,,,,,0
+D00799,A0128,Eastvale Technical Services,R10,Qualified,Pipeline,35900,98,2026-11-18,the customer will collect feedback from the ops team,2026-11-06,2026-10-09,"Call with Eastvale Technical Services on 2026-10-09. The notes mention: new contact, next step.",Odile R:operations_lead;Rune S:procurement,,,1
+D00800,A0271,Copperfield Point Freight,R05,Qualified,Pipeline,292800,618,2027-04-09,Pilot review call,2026-12-06,2026-08-24,,,,,0
+D00802,A0086,Eastvale Cross Medical Transport,R11,Solution Fit,Pipeline,21200,60,2026-11-16,Contract review,2026-12-14,2026-09-01,,,,,0
+D00808,A0572,Hollin Cross Logistics,R09,Qualified,Pipeline,37200,152,2026-12-07,Pilot review call,2026-12-10,2026-08-10,,,,,0
+D00811,A0180,Harbor Quay Home & Garden,R05,Qualified,Pipeline,8100,35,2027-04-13,Follow-up call,2026-10-12,2026-11-11,Call with Harbor Quay Home & Garden on 2026-11-11. The notes mention: seats.,Odile R:champion,,,1
+D00814,A0334,Stonebrook Line Health Services,R11,Qualified,Pipeline,18700,34,2027-06-25,the customer will review the proposal internally,2026-12-16,2026-11-17,"Call with Stonebrook Line Health Services on 2026-11-17. The notes mention: amount, close date, new contact, next step.",Odile R:operations_lead;Carys R:technical_lead,unnamed,champion_leaving,2
+D00817,A0536,Inglenook Technical Services,R10,Qualified,Pipeline,3400,14,2026-11-10,,,2026-09-28,Call with Inglenook Technical Services on 2026-09-28. The notes mention: close date.,Odile R:operations_lead,,,1
+D00819,A0551,Ashgrove Quay Stores,R09,Qualified,Pipeline,25500,44,2027-05-04,Follow-up call,2026-10-15,2026-10-19,Call with Ashgrove Quay Stores on 2026-10-19. The notes hold no change to the deal.,,,,1
+D00825,A0466,Kestrel Quay Haulage,R09,Discovery,Pipeline,279700,651,2027-03-20,Nethbrook will send the integration spec,2026-10-18,2026-10-15,"Call with Kestrel Quay Haulage on 2026-10-15. The notes mention: close date, competitor, new contact.",Yara H:technical_lead;Carys R:operations_lead,C-01,,2
+D00827,A0213,Eastvale Field Services,R08,Discovery,Pipeline,11000,53,2027-01-20,Send the revised quote,2026-11-02,2026-08-30,,,,,0
+D00828,A0087,Orchard Haulage,R04,Discovery,Pipeline,57100,147,2027-01-30,Pilot review call,2026-12-12,2026-08-21,,,,,0
+D00831,A0219,Rowanbank Haulage,R06,Discovery,Pipeline,15300,83,2027-01-21,,,2026-10-12,Call with Rowanbank Haulage on 2026-10-12. The notes hold no change to the deal.,Odile R:technical_lead,,,1
+D00833,A0563,Halcyon Yard Distribution,R08,Discovery,Pipeline,46100,230,2027-07-31,run the pilot kick-off,2026-11-10,2026-10-13,"Call with Halcyon Yard Distribution on 2026-10-13. The notes mention: close date, new contact, next step.",Yara W:champion,,,1
+D00834,A0267,Harbor Line Maintenance,R10,Discovery,Pipeline,2400,16,2026-12-28,send the integration spec,2026-11-04,2026-10-30,"Call with Harbor Line Maintenance on 2026-10-30. The notes mention: amount, competitor, next step.",,unnamed,,1
+D00835,A0026,Copperfield Market,R07,Discovery,Pipeline,6200,25,2026-12-28,So the next step: Nethbrook will send the revised quote,2026-11-16,2026-11-13,"Call with Copperfield Market on 2026-11-13. The notes mention: amount, next step.",,,,1
+D00836,A0255,Rowanbank Cross Home Care,R11,Discovery,Pipeline,2600,10,2026-12-07,collect feedback from the ops team,2026-10-21,2026-10-20,"Call with Rowanbank Cross Home Care on 2026-10-20. The notes mention: competitor, next step, risk.",Odile R:champion,C-04,reorganisation,1
+D00837,A0106,Harbor Ridge Courier,R11,Discovery,Pipeline,56000,149,2027-02-01,,,2026-11-26,"Call with Harbor Ridge Courier on 2026-11-26. The notes mention: close date, competitor, new contact.",Imre E:budget_owner,C-03;unnamed,,2
+D00839,A0581,Whitlock Bay Logistics,R04,Discovery,Pipeline,203600,497,2027-04-22,name a technical contact,2026-11-20,2026-11-18,"Call with Whitlock Bay Logistics on 2026-11-18. The notes mention: competitor, new contact, next step.",Anselm D:decision_maker;Viggo M:decision_maker,C-04,,2
+D00841,A0465,Fernhill Field Services,R08,Discovery,Pipeline,20400,75,2026-12-27,,,2026-11-26,"Call with Fernhill Field Services on 2026-11-26. The notes mention: close date, risk.",,,reorganisation,1
+D00842,A0389,Yarrow Yard Market,R09,Discovery,Pipeline,19200,87,2026-11-02,Contract review,2026-12-05,2026-09-01,,,,,0
+D00843,A0497,Brackenridge Ridge Grocers,R05,Discovery,Pipeline,13100,48,2027-01-17,send the revised quote,2026-11-18,2026-11-11,"Call with Brackenridge Ridge Grocers on 2026-11-11. The notes mention: close date, new contact, next step.",Odile R:champion;Joss N:decision_maker,,,1
+D00847,A0074,Ashgrove Line Distribution,R11,Discovery,Pipeline,13700,30,2027-03-22,the customer will collect feedback from the ops team,2026-11-24,2026-10-27,Call with Ashgrove Line Distribution on 2026-10-27. The notes mention: next step.,Odile R:technical_lead,,,1
+D00848,A0236,Maplecross Technical Services,R10,Discovery,Pipeline,1200,10,2026-11-14,Pilot review call,2026-12-08,2026-08-18,,,,,0
+D00850,A0240,Ironbridge Courier,R04,Discovery,Pipeline,30300,95,2027-02-16,,,2026-08-30,,,,,0

@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "68bfd08ddbeb33ea9ad0f3d0ebe0912a7ee6124b9a184736496695927d987e0d",
+  "created_at": "2026-11-19T09:00:00",
+  "decided_at": "2026-11-19T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Agreed that Nethbrook will set up a call with their legal counsel next Monday."
+  ],
+  "executed_at": "2026-11-19T09:00:00",
+  "expires_at": "2026-11-26T09:00:00",
+  "fingerprint": "68bfd08ddbeb33ea9ad0f3d0ebe0912a7ee6124b9a184736496695927d987e0d",
+  "id": "P-0209",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-23",
+    "deal_id": "D00743",
+    "flagged_note": false,
+    "meeting_date": "2026-11-18",
+    "new": "Agreed that Nethbrook will set up a call with their legal counsel 2026-11-23",
+    "note_id": "N-082",
+    "old": "Follow-up call 2026-10-02",
+    "quote": "Agreed that Nethbrook will set up a call with their legal counsel next Monday.",
+    "text": "Agreed that Nethbrook will set up a call with their legal counsel"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00743",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00743"
+}

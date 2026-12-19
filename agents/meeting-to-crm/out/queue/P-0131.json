@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "6e75b4571cc13e63e09588f87bb501bf434b3f9a88b4e295ebbdc19e4bb7fda5",
+  "created_at": "2026-10-28T09:00:00",
+  "decided_at": "2026-10-28T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Next step: the customer will collect feedback from the ops team November 24."
+  ],
+  "executed_at": "2026-10-28T09:00:00",
+  "expires_at": "2026-11-04T09:00:00",
+  "fingerprint": "6e75b4571cc13e63e09588f87bb501bf434b3f9a88b4e295ebbdc19e4bb7fda5",
+  "id": "P-0131",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-24",
+    "deal_id": "D00847",
+    "flagged_note": false,
+    "meeting_date": "2026-10-27",
+    "new": "the customer will collect feedback from the ops team 2026-11-24",
+    "note_id": "N-052",
+    "old": "Follow-up call 2026-10-08",
+    "quote": "Next step: the customer will collect feedback from the ops team November 24.",
+    "text": "the customer will collect feedback from the ops team"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00847",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00847"
+}

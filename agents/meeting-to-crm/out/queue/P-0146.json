@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "32315d15f0d2fd8437d8f1ae59e043589f8b676ec55285a257486e58480824aa",
+  "created_at": "2026-11-03T09:00:00",
+  "decided_at": "2026-11-03T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-03T09:00:00",
+  "expires_at": "2026-11-10T09:00:00",
+  "fingerprint": "32315d15f0d2fd8437d8f1ae59e043589f8b676ec55285a257486e58480824aa",
+  "id": "P-0146",
+  "note": "",
+  "payload": {
+    "deal_id": "D00340",
+    "meeting_date": "2026-11-02",
+    "note_id": "N-060",
+    "summary": "Call with Tallow Home & Garden on 2026-11-02. The notes mention: close date, new contact, next step."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00340",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00340"
+}

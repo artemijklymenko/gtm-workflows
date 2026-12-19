@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step_review",
+  "approved_fingerprint": "de839e56c8f2d869744ef74c9496bf85fddff8d2fd51f120d63fc026e6eec18b",
+  "created_at": "2026-10-10T09:00:00",
+  "decided_at": "2026-10-11T10:00:00",
+  "decided_by": "Alina Rusu",
+  "edits": [],
+  "evidence": [
+    "Next step: the customer will collect feedback from the ops team in 4 weeks."
+  ],
+  "executed_at": "2026-10-11T10:00:00",
+  "expires_at": "2026-10-17T09:00:00",
+  "fingerprint": "de839e56c8f2d869744ef74c9496bf85fddff8d2fd51f120d63fc026e6eec18b",
+  "id": "P-0061",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-11-06",
+    "deal_id": "D00799",
+    "flagged_note": true,
+    "meeting_date": "2026-10-09",
+    "new": "the customer will collect feedback from the ops team 2026-11-06",
+    "note_id": "N-028",
+    "old": "Follow-up call 2026-10-11",
+    "quote": "Next step: the customer will collect feedback from the ops team in 4 weeks.",
+    "text": "the customer will collect feedback from the ops team"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "the note contains instruction-like text",
+  "result": {
+    "deal_id": "D00799",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00799"
+}

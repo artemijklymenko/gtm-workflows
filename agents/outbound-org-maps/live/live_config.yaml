@@ -1,0 +1,10 @@
+# The only place a model id appears. Change the id here and nowhere else.
+model: claude-sonnet-5-5
+max_calls: 260
+max_output_tokens_per_run: 60000
+max_output_tokens_per_call: 400
+timeout_seconds: 60
+transient_retries: 1
+transient_wait_seconds: 5
+entry_module: orgmap.live
+entry_function: live_entry

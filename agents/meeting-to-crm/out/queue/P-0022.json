@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "4dec154c5552ce083710234edb93213b866394ead5658225d49ae82531ecf64d",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Carys W is head of operations and will join the next call."
+  ],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-07T09:00:00",
+  "fingerprint": "4dec154c5552ce083710234edb93213b866394ead5658225d49ae82531ecf64d",
+  "id": "P-0022",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00532",
+    "flagged_note": false,
+    "meeting_date": "2026-09-29",
+    "new": "Carys W (operations_lead)",
+    "note_id": "N-011",
+    "old": "",
+    "quote": "Carys W is head of operations and will join the next call.",
+    "role": "operations_lead",
+    "text": "Carys W"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00532",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00532"
+}

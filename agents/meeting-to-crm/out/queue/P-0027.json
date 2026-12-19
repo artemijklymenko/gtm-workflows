@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "6cd77dff5cdb9c1483a13ff2b6015a4142a527f82dcf569eeddc89d53a972b65",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "risk: legal not started."
+  ],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-07T09:00:00",
+  "fingerprint": "6cd77dff5cdb9c1483a13ff2b6015a4142a527f82dcf569eeddc89d53a972b65",
+  "id": "P-0027",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "legal_review",
+    "deal_id": "D00708",
+    "flagged_note": false,
+    "meeting_date": "2026-09-29",
+    "new": "legal_review",
+    "note_id": "N-013",
+    "old": "",
+    "quote": "risk: legal not started."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00708",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00708"
+}

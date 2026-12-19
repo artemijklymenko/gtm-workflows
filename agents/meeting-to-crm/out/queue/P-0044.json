@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "ea004ba0f59cbf8ec4c3538f2ab14157ed4b80ab894004a8c3a38afdb0aa9760",
+  "created_at": "2026-10-08T09:00:00",
+  "decided_at": "2026-10-08T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "new: Saskia R - lawyer who reviews contracts."
+  ],
+  "executed_at": "2026-10-08T09:00:00",
+  "expires_at": "2026-10-15T09:00:00",
+  "fingerprint": "ea004ba0f59cbf8ec4c3538f2ab14157ed4b80ab894004a8c3a38afdb0aa9760",
+  "id": "P-0044",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00541",
+    "flagged_note": false,
+    "meeting_date": "2026-10-07",
+    "new": "Saskia R (legal)",
+    "note_id": "N-022",
+    "old": "",
+    "quote": "new: Saskia R - lawyer who reviews contracts.",
+    "role": "legal",
+    "text": "Saskia R"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00541",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00541"
+}
