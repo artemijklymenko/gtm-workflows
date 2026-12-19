@@ -7,9 +7,13 @@ from pathlib import Path
 import yaml
 
 BUILD = Path(__file__).resolve().parent.parent
-README = (BUILD / "README.md").read_text(encoding="utf-8")
-SECTIONS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work",
-            "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
+PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
+DETAIL = (BUILD / "notes" / "DETAIL.md").read_text(encoding="utf-8")
+README = PAGE + "\n" + DETAIL  # the page and the notes file that holds what used to be on it
+SECTIONS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack",
+            "Run it", "More"]
+DETAIL_SECTIONS = ["What this does for a revenue team", "See it run", "Results on the test data", "How the parts work",
+                   "Run it", "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
 
 
 def section(name):
@@ -27,21 +31,34 @@ def corpus():
 
 
 def test_headings_are_in_the_required_order():
-    heads = re.findall(r"^## (.+)$", README, re.M)
+    heads = re.findall(r"^## (.+)$", PAGE, re.M)
     assert heads == SECTIONS
-    assert README.startswith("# ")
+    assert PAGE.startswith("# ")
+    assert re.findall(r"^## (.+)$", DETAIL, re.M) == DETAIL_SECTIONS
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
 
 
-def test_readme_length_is_120_to_160_lines():
-    assert 120 <= len(README.splitlines()) <= 160
+def test_page_is_at_most_900_words():
+    assert len(PAGE.split()) <= 900
 
 
-def test_what_this_does_is_at_most_120_words():
-    assert len(section(SECTIONS[0]).split()) <= 120
+def test_in_short_has_the_four_bullets():
+    sec = re.search(r"^## In short\n(.*?)(?=^## )", PAGE, re.M | re.S).group(1)
+    assert [l.split(":")[0] for l in sec.splitlines() if l.startswith("- ")] == ["- Rule", "- Boundary", "- Decision for a team", "- Result on the synthetic data"]
+    assert "21 account pairs" in sec and "48%" in sec and "31 merges" in sec
+
+
+def test_what_this_does_is_at_most_90_words():
+    assert len(re.search(r"^## What this does for a revenue team\n(.*?)(?=^## )", PAGE, re.M | re.S).group(1).split()) <= 90
+
+
+def test_what_it_found_has_at_most_six_bullets():
+    sec = re.search(r"^## What it found\n(.*?)(?=^## )", PAGE, re.M | re.S).group(1)
+    assert len(re.findall(r"^- ", sec, re.M)) <= 6
 
 
 def test_mermaid_has_8_to_16_nodes():
-    m = re.search(r"```mermaid\n(.*?)```", README, re.S).group(1)
+    m = re.search(r"```mermaid\n(.*?)```", PAGE, re.S).group(1)
     nodes = set(re.findall(r"\b([A-Z])\[", m))
     assert 8 <= len(nodes) <= 16
 
@@ -50,7 +67,7 @@ def test_results_has_4_to_7_bullets_and_a_chart():
     res = section("Results on the test data")
     assert 4 <= len(re.findall(r"^- ", res, re.M)) <= 7
     for img in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", res):
-        assert (BUILD / img).exists()
+        assert (BUILD / "notes" / img).resolve().exists()  # images in the detail file are relative to notes/
     assert "synthetic" in res
 
 
@@ -67,7 +84,7 @@ def test_review_section_is_filled_in_with_three_to_six_bullets():
 
 
 def test_style_rules():
-    for f in ("README.md", "DESIGN.md", "notes/CHANGELOG.md"):
+    for f in ("README.md", "notes/DETAIL.md", "DESIGN.md", "notes/CHANGELOG.md"):
         t = (BUILD / f).read_text(encoding="utf-8")
         assert "—" not in t and "–" not in t, f
         assert not re.search(r"\b(I|my|we|our|us|me)\b", re.sub(r"```.*?```", "", t, flags=re.S), re.I), f
