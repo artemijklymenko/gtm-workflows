@@ -1,0 +1,70 @@
+name: agents-live-run
+
+# Runs the live model run for one agent build. Start it by hand and give the build folder, for example agents/meeting-to-crm.
+# Does nothing unless <build>/live/run_request.yaml says "run: true" and the repository secret ANTHROPIC_API_KEY exists.
+# Only on the integration or main branch. Sends synthetic inputs only. See agentkit/DESIGN.md.
+# Without "run: true" the job ends after the first step: nothing is installed and nothing is called.
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Build folder from the repository root, for example agents/meeting-to-crm"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agents-live-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: github.ref == 'refs/heads/integration' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      BUILD: ${{ inputs.build }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the build folder and read the run request
+        id: gate
+        run: |
+          if ! printf '%s' "$BUILD" | grep -Eq '^(agents|workflows)/[a-z0-9][a-z0-9-]*$'; then
+            echo "build must look like agents/<name>, got a different value"
+            exit 1
+          fi
+          if [ ! -f "$BUILD/live/run_request.yaml" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "$BUILD/live/run_request.yaml not found, nothing was run"
+          elif grep -Eq '^run:[[:space:]]*true[[:space:]]*(#.*)?$' "$BUILD/live/run_request.yaml"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "run_request.yaml does not say run: true, nothing was run"
+          fi
+      - uses: actions/setup-python@v6
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pip install -r agentkit/requirements-live.txt
+          if [ -f "$BUILD/requirements-live.txt" ]; then pip install -r "$BUILD/requirements-live.txt"; fi
+      - name: Run the live model run
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m agentkit.live "$BUILD"
+      - name: Commit result files back to the branch
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add "$BUILD/live/results" 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No result files to commit"; exit 0; fi
+          git commit -m "Live run results for $BUILD [skip ci]"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
