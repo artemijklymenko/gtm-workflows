@@ -1,0 +1,23 @@
+deal_id,account_id,owner_ae_id,segment_id,source,sourced_by_sdr_id,cohort,created_date,amount_eur,seats,tier,current_stage,forecast_category,close_date,close_date_type,outcome,loss_reason,contract_term_months,payment_terms_days,discount_pct
+X0001,A0001,R05,RET_MM,inbound,,in_window,2026-03-31,60000,40,Business,Closed Won,Closed,2026-03-31,actual,won,,12,30,10
+X0002,A0002,R05,RET_MM,inbound,,in_window,2026-04-01,45000,40,Business,Closed Won,Closed,2026-04-01,actual,won,,12,30,10
+X0003,A0003,R04,RET_MM,inbound,,in_window,2026-05-12,0,40,Business,Closed Won,Closed,2026-05-12,actual,won,,12,30,10
+X0004,A0004,R06,RET_MM,inbound,,in_window,2026-05-14,,40,Business,Closed Won,Closed,2026-05-14,actual,won,,12,30,10
+X0005,A0005,,RET_MM,inbound,,in_window,2026-05-20,30000,40,Business,Closed Won,Closed,2026-05-20,actual,won,,12,30,10
+X0006,A0006,R08,RET_MM,outbound_sdr,,in_window,2026-05-22,28000,40,Business,Closed Won,Closed,2026-05-22,actual,won,,12,30,10
+X0007,A0007,R92,RET_MM,inbound,,in_window,2026-04-15,35000,40,Business,Closed Won,Closed,2026-04-15,actual,won,,12,30,10
+X0008,A0008,R11,RET_MM,inbound,,in_window,2026-06-01,40000,40,Business,Closed Won,Closed,2026-06-30,actual,won,,12,30,10
+X0009,A0010,R11,RET_MM,inbound,,in_window,2026-06-10,40000,40,Business,Closed Won,Closed,2026-07-01,actual,won,,12,30,10
+X0010,A0012,R91,RET_MM,inbound,,in_window,2026-07-20,12000,20,Business,Closed Won,Closed,2026-07-20,actual,won,,12,30,10
+X0011,A0013,R91,RET_MM,inbound,,in_window,2026-08-18,52000,60,Business,Closed Won,Closed,2026-08-18,actual,won,,12,30,10
+X0012,A0014,R91,RET_MM,expansion,,in_window,2026-10-27,18000,25,Business,Closed Won,Closed,2026-10-27,actual,won,,12,30,10
+X0013,A0015,R08,RET_MM,outbound_sdr,R05,in_window,2026-08-05,22000,30,Business,Closed Won,Closed,2026-08-05,actual,won,,12,30,10
+X0015,A0016,R06,RET_MM,inbound,,in_window,2026-09-10,15000,40,Business,Closed Won,Closed,2026-09-10,actual,won,,12,30,10
+X0015,A0016,R06,RET_MM,inbound,,in_window,2026-09-10,16500,40,Business,Closed Won,Closed,2026-09-10,actual,won,,12,30,10
+X0016,A0017,R10,RET_MM,inbound,,in_window,2026-02-12,12k,40,Business,Closed Won,Closed,2026-02-12,actual,won,,12,30,10
+X0017,A0018,R10,RET_MM,inbound,,in_window,2026-02-30,20000,40,Business,Closed Won,Closed,2026-02-30,actual,won,,12,30,10
+X0022,A0019,R91,RET_MM,inbound,,in_window,2026-06-15,25000,40,Business,Closed Won,Closed,2026-06-15,actual,won,,12,30,10
+X0023,A0020,R04,RET_MM,inbound,,in_window,2026-12-15,25000,40,Business,Closed Won,Closed,2026-12-15,actual,won,,12,30,10
+X0024,A0021,R04,RET_MM,outbound_sdr,R13,in_window,2026-09-22,26000,35,Business,Closed Won,Closed,2026-09-22,actual,won,,12,30,10
+X0025,A0022,R06,RET_MM,inbound,,in_window,2026-09-29,9000,40,Business,Closed Won,Closed,2026-09-29,actual,won,,1,30,10
+D00490,A0436,R07,RET_MM,inbound,,in_window,2026-02-18,22433,99,Business,Closed Won,Closed,2026-05-16,actual,won,,12,30,35

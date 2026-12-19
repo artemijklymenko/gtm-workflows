@@ -1,0 +1,164 @@
+"""Runs every analysis once and returns plain dicts that the report writers format."""
+import copy
+from collections import defaultdict
+from datetime import timedelta
+from statistics import median
+
+from .backtest import run_backtest, snapshots_in_quarter, summarize
+from .coverage import quarterly_quota
+from .engine import Engine
+from .flags import DEAL_FLAGS, FLAG_NAMES, OWNER_FLAGS
+from .forecast import METHODS, deals_due_in_quarter
+from .loader import cutoff_ts
+from .outcomes import actual_bookings
+from .pullin import bias_components, pull_in_deals
+from .pushes import bulk_edit_snapshots, detect_pushes, push_rate_by_weeks
+from .quarters import weeks_to_quarter_end
+from .stages import completed_stays, stage_summary
+from .track import commit_accuracy
+from .warning import TARGETS, build_all_units, evaluate, miss_class_table, weeks_of_warning
+
+
+def missing_weeks(data):
+    """Mondays that fall between the first and last weekly snapshot but have no snapshot. The current-state snapshot is not a weekly one."""
+    real = [d for d in data.snapshot_dates if d != data.current_date]
+    missing = []
+    for a, b in zip(real, real[1:]):
+        day = a + timedelta(days=7)
+        while day < b:
+            missing.append(day)
+            day += timedelta(days=7)
+    return missing
+
+
+def data_checks(data, cfg):
+    """Checks on the input itself. Each entry: (what was checked, result, ok)."""
+    dates = data.snapshot_dates
+    real = [d for d in dates if d != data.current_date]
+    gaps = [(b - a).days for a, b in zip(real, real[1:]) if (b - a).days != 7]
+    absent = missing_weeks(data)
+    gap_note = f"; no snapshot for {', '.join(d.isoformat() for d in absent)}" if absent else ""
+    ids_by_snap = [set(data.snapshots[d]) for d in real]
+    reappear = 0
+    for deal_id in data.deals:
+        idx = [i for i, s in enumerate(ids_by_snap) if deal_id in s]
+        if idx and idx != list(range(idx[0], idx[-1] + 1)):
+            reappear += 1
+    mismatch = total = 0
+    for d in real:
+        cut = cutoff_ts(data, d)
+        for deal_id, row in data.snapshots[d].items():
+            total += 1
+            stage = [h for h in data.history[deal_id] if h[0] < cut][-1][2]
+            mismatch += stage != row["stage"]
+    short = sum(1 for rows in data.history.values() for a, b in zip(rows, rows[1:])
+                if (b[0] - a[0]).total_seconds() < 86400)
+    first_not_discovery = sum(1 for rows in data.history.values() if rows[0][2] != cfg["stage_order"][0])
+    amount_diff = sum(1 for k, d in data.deals.items() if data.history[k][-1][3] != d["amount"])
+    last = real[-1]
+    due, stale = deals_due_in_quarter(data, data.current_date or last)
+    overdue_all = sum(1 for s in data.snapshots[data.current_date or last].values()
+                      if s["expected_close"] < (data.current_date or last))
+    return [
+        ("Snapshot dates exactly 7 days apart", f"{len(gaps)} gaps in {len(real) - 1} intervals{gap_note}", not gaps),
+        ("Deals that vanish from the snapshots and reappear", f"{reappear} of {len(data.deals)}", reappear == 0),
+        ("Snapshot stage differs from stage history", f"{mismatch} of {total:,} rows", mismatch == 0),
+        ("Stage stays shorter than one day", f"{short}", short == 0),
+        ("Deals whose first recorded stage is not Discovery", f"{first_not_discovery}", first_not_discovery == 0),
+        ("Final deal amount differs from last history amount", f"{amount_diff}", amount_diff == 0),
+        ("Open deals with an expected close date already in the past (latest state)",
+         f"{overdue_all} of {len(data.snapshots[data.current_date or last])}", overdue_all == 0),
+        ("Open deals with an expected close before the current quarter began", f"{len(stale)}", len(stale) == 0),
+    ]
+
+
+def category_stickiness(data, min_snapshots=6):
+    """Share of long-lived deals whose forecast category never changed while open."""
+    cats = defaultdict(list)
+    for d in data.snapshot_dates:
+        if d == data.current_date:
+            continue
+        for k, r in data.snapshots[d].items():
+            cats[k].append(r["category"])
+    long = [v for v in cats.values() if len(v) >= min_snapshots]
+    return {"deals": len(long), "never_changed": sum(1 for v in long if len(set(v)) == 1)}
+
+
+def push_analysis(engine):
+    """Everything for the push section."""
+    data, cfg = engine.data, engine.cfg
+    real = {d: s for d, s in data.snapshots.items() if d != data.current_date}
+    pushes = detect_pushes(real, cfg["push"]["min_days"])
+    return {"pushes": pushes, "deals_pushed": len({p["deal_id"] for p in pushes}),
+            "median_days": median(p["days"] for p in pushes), "left_quarter": sum(p["left_quarter"] for p in pushes),
+            "by_weeks": push_rate_by_weeks(real, pushes),
+            "min_move": min(p["days"] for p in detect_pushes(real, 1)),
+            "bulk": [{**b, "last_week": weeks_to_quarter_end(b["snapshot_date"]) == 1}
+                     for b in bulk_edit_snapshots(real, pushes, cfg["bulk_edit"]["share_of_in_quarter_deals"])]}
+
+
+def stage_analysis(engine, as_of):
+    """Typical stage times per stage, from stays that ended before `as_of`."""
+    cut = cutoff_ts(engine.data, as_of)
+    return {"summary": stage_summary(completed_stays(engine.data, cut, engine.cfg["stage_order"]))}
+
+
+def backtest_analysis(engine, quarters):
+    """Backtest rows, summaries, and the bias decomposition."""
+    rows = run_backtest(engine, quarters, METHODS)
+    out = {"rows": rows, "all": summarize(rows), "by_quarter": {q: summarize(rows, {q}) for q in quarters},
+           "actuals": {q: actual_bookings(engine.data.deals, q) for q in quarters}}
+    out["components"] = bias_components(engine.data, engine, quarters, METHODS)
+    out["pull_in_deals"] = pull_in_deals(engine.data, quarters)
+    last = snapshots_in_quarter(engine.data, quarters[-1])[0]
+    out["pull_in_rates_last"] = engine.weights(last)["pull_in"]
+    out["quota"] = quarterly_quota(engine.data.reps, engine.cfg["quarters_per_year"])
+    return out
+
+
+def sensitivity(data, cfg, quarters):
+    """Re-run the backtest with one setting changed at a time. Headline numbers do not use these."""
+    variants = {
+        "as configured": lambda c: None,
+        "weeks-to-go buckets removed (one bucket)": lambda c: c["forecast"].update(horizon_buckets=[[13, 1]]),
+        "prior strength 3 (data counts more)": lambda c: c["forecast"].update(prior_strength=3),
+        "prior strength 30 (prior counts more)": lambda c: c["forecast"].update(prior_strength=30),
+        "push threshold 3 days": lambda c: c["push"].update(min_days=3),
+        "push threshold 14 days": lambda c: c["push"].update(min_days=14),
+        "stalled multiplier 2.0 (first build)": lambda c: c["stalled"].update(multiplier=2.0),
+    }
+    out = {}
+    for name, change in variants.items():
+        c = copy.deepcopy(cfg)
+        change(c)
+        e = Engine(data, c)
+        rows = run_backtest(e, quarters, ("team_cb", "team_all"))
+        s = summarize(rows)
+        out[name] = {m: (s[m]["mape"], s[m]["bias"]) for m in s}
+    return out
+
+
+def early_warning_analysis(engine, quarters):
+    """Miss classes, precision / recall / base rate / lift for deal-level and owner flags, and weeks of warning."""
+    units = build_all_units(engine, quarters)
+    lead = engine.cfg["flags"]["lead_weeks"]
+    sets = {"deal": DEAL_FLAGS, "owner": OWNER_FLAGS, "any": FLAG_NAMES}
+    table = {}
+    for scope, commit_only in (("all", False), ("commit", True)):
+        for name, flags in sets.items():
+            for target in TARGETS:
+                table[(scope, name, target)] = evaluate(units, lead, flags, target, commit_only)
+    return {"units": units, "lead": lead, "miss": miss_class_table(units), "table": table,
+            "naive": {t: evaluate(units, lead, (), t, naive_best_case=True) for t in TARGETS},
+            "per_flag": {f: evaluate(units, lead, (f,), "missed") for f in FLAG_NAMES},
+            "warning": weeks_of_warning(units, lead), "failed": sum(u["failed"] for u in units),
+            "by_quarter": {q: miss_class_table([u for u in units if u["quarter"] == q]) for q in quarters}}
+
+
+def track_analysis(engine, as_of):
+    """Category track record as of a date."""
+    w = engine.weights(as_of)
+    return {"weights": w, "team": commit_accuracy(w["obs"], by=None)["team"],
+            "by_rep": commit_accuracy(w["obs"]), "by_quarter": commit_accuracy(w["obs"], by="quarter"),
+            "best_case_by_rep": commit_accuracy(w["obs"], "Best Case"),
+            "best_case_team": commit_accuracy(w["obs"], "Best Case", by=None)["team"]}

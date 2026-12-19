@@ -1,0 +1,14 @@
+name: segment-coverage
+title: Segment coverage
+group: workflows
+theme: Planning and pay
+question: "Which segments earn their rep coverage, and who should cover what?"
+summary: "Tests whether each segment's win rate justifies its rep coverage, with a shuffle test setting the evidence bar before any move is proposed."
+headline_result: "No rep move and no segment cut is recommended, because the weakest segment is 94% likely below its expected rate against a 95% bar."
+teams: [Sales leadership, RevOps]
+systems: ["CRM", "Territory plan"]
+run: python workflows/segment-coverage/run.py
+test: python -m pytest workflows/segment-coverage -q
+ci:
+  extra_steps:
+    - python workflows/segment-coverage/validate.py

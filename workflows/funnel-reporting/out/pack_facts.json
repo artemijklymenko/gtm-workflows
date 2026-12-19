@@ -1,0 +1,567 @@
+[
+ {
+  "id": "all_created_naive",
+  "sections": [
+   "Cohorts"
+  ],
+  "text": "10.1%"
+ },
+ {
+  "id": "anomalies",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "0"
+ },
+ {
+  "id": "expansion_deals",
+  "sections": [
+   "Header"
+  ],
+  "text": "85"
+ },
+ {
+  "id": "f_adv_0",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "310"
+ },
+ {
+  "id": "f_adv_1",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "263"
+ },
+ {
+  "id": "f_adv_2",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "198"
+ },
+ {
+  "id": "f_adv_3",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "127"
+ },
+ {
+  "id": "f_adv_4",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "39"
+ },
+ {
+  "id": "f_lost_0",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "38"
+ },
+ {
+  "id": "f_lost_1",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "40"
+ },
+ {
+  "id": "f_lost_2",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "51"
+ },
+ {
+  "id": "f_lost_3",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "49"
+ },
+ {
+  "id": "f_lost_4",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "75"
+ },
+ {
+  "id": "f_open_0",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "0"
+ },
+ {
+  "id": "f_open_1",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "7"
+ },
+ {
+  "id": "f_open_2",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "14"
+ },
+ {
+  "id": "f_open_3",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "22"
+ },
+ {
+  "id": "f_open_4",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "13"
+ },
+ {
+  "id": "f_rate_0",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "89.1%"
+ },
+ {
+  "id": "f_rate_1",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "84.8%"
+ },
+ {
+  "id": "f_rate_2",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "75.3%"
+ },
+ {
+  "id": "f_rate_3",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "64.1%"
+ },
+ {
+  "id": "f_rate_4",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "30.7%"
+ },
+ {
+  "id": "f_reached_0",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "348"
+ },
+ {
+  "id": "f_reached_1",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "310"
+ },
+ {
+  "id": "f_reached_2",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "263"
+ },
+ {
+  "id": "f_reached_3",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "198"
+ },
+ {
+  "id": "f_reached_4",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "127"
+ },
+ {
+  "id": "h_avg_deal_cur",
+  "sections": [
+   "Headline"
+  ],
+  "text": "EUR 48,767"
+ },
+ {
+  "id": "h_avg_deal_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "EUR 24,341"
+ },
+ {
+  "id": "h_coverage_cur",
+  "sections": [
+   "Headline"
+  ],
+  "text": "4.0x"
+ },
+ {
+  "id": "h_coverage_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "6.7x"
+ },
+ {
+  "id": "h_cycle_cur",
+  "sections": [
+   "Headline"
+  ],
+  "text": "108 days"
+ },
+ {
+  "id": "h_cycle_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "133 days"
+ },
+ {
+  "id": "h_mix_inbound_cur",
+  "sections": [
+   "Headline",
+   "Sources"
+  ],
+  "text": "41.4%"
+ },
+ {
+  "id": "h_mix_inbound_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "54.0%"
+ },
+ {
+  "id": "h_mix_outbound_sdr_cur",
+  "sections": [
+   "Headline",
+   "Sources"
+  ],
+  "text": "38.7%"
+ },
+ {
+  "id": "h_mix_outbound_sdr_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "30.0%"
+ },
+ {
+  "id": "h_mix_partner_cur",
+  "sections": [
+   "Headline",
+   "Sources"
+  ],
+  "text": "19.8%"
+ },
+ {
+  "id": "h_mix_partner_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "16.0%"
+ },
+ {
+  "id": "h_opps_cur",
+  "sections": [
+   "Headline",
+   "Sources"
+  ],
+  "text": "111"
+ },
+ {
+  "id": "h_opps_prior",
+  "sections": [
+   "Headline",
+   "Sources"
+  ],
+  "text": "100"
+ },
+ {
+  "id": "h_pipeline_created_cur",
+  "sections": [
+   "Headline"
+  ],
+  "text": "EUR 5,222,400"
+ },
+ {
+  "id": "h_pipeline_created_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "EUR 5,082,400"
+ },
+ {
+  "id": "h_velocity_cur",
+  "sections": [
+   "Headline"
+  ],
+  "text": "EUR 62 per day"
+ },
+ {
+  "id": "h_velocity_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "EUR 22 per day"
+ },
+ {
+  "id": "h_win_rate_count_cur",
+  "sections": [
+   "Headline"
+  ],
+  "text": "12.0%"
+ },
+ {
+  "id": "h_win_rate_count_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "10.1%"
+ },
+ {
+  "id": "h_win_rate_value_cur",
+  "sections": [
+   "Headline"
+  ],
+  "text": "9.8%"
+ },
+ {
+  "id": "h_win_rate_value_prior",
+  "sections": [
+   "Headline"
+  ],
+  "text": "6.0%"
+ },
+ {
+  "id": "late_wins",
+  "sections": [
+   "Cohorts"
+  ],
+  "text": "3"
+ },
+ {
+  "id": "leak_tested",
+  "sections": [
+   "Leaks"
+  ],
+  "text": "82"
+ },
+ {
+  "id": "leak_thin",
+  "sections": [
+   "Leaks"
+  ],
+  "text": "80"
+ },
+ {
+  "id": "mature_deals",
+  "sections": [
+   "Header",
+   "Funnel",
+   "Funnel segment",
+   "Funnel source",
+   "Funnel rep",
+   "Cohorts"
+  ],
+  "text": "348"
+ },
+ {
+  "id": "mature_won",
+  "sections": [
+   "Funnel",
+   "Funnel segment",
+   "Funnel source",
+   "Funnel rep",
+   "Cohorts"
+  ],
+  "text": "39"
+ },
+ {
+  "id": "maturity_days",
+  "sections": [
+   "Header",
+   "Cohorts"
+  ],
+  "text": "207 days"
+ },
+ {
+  "id": "maturity_gap",
+  "sections": [
+   "Cohorts"
+  ],
+  "text": "9.4"
+ },
+ {
+  "id": "mix_cur_n_inbound",
+  "sections": [
+   "Sources"
+  ],
+  "text": "46"
+ },
+ {
+  "id": "mix_cur_n_outbound_sdr",
+  "sections": [
+   "Sources"
+  ],
+  "text": "43"
+ },
+ {
+  "id": "mix_cur_n_partner",
+  "sections": [
+   "Sources"
+  ],
+  "text": "22"
+ },
+ {
+  "id": "moves_backward",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "0"
+ },
+ {
+  "id": "moves_repeated",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "0"
+ },
+ {
+  "id": "moves_skipped",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "0"
+ },
+ {
+  "id": "nb_deals",
+  "sections": [
+   "Header"
+  ],
+  "text": "597"
+ },
+ {
+  "id": "open_mature",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "56"
+ },
+ {
+  "id": "quarantined",
+  "sections": [
+   "Data quality"
+  ],
+  "text": "4"
+ },
+ {
+  "id": "snapshots",
+  "sections": [
+   "Header"
+  ],
+  "text": "52"
+ },
+ {
+  "id": "snapshots_expected",
+  "sections": [
+   "Header"
+  ],
+  "text": "52"
+ },
+ {
+  "id": "stale_mature",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "37"
+ },
+ {
+  "id": "velocity_fold",
+  "sections": [
+   "Headline"
+  ],
+  "text": "2.8"
+ },
+ {
+  "id": "velocity_min_deals",
+  "sections": [
+   "Headline"
+  ],
+  "text": "20"
+ },
+ {
+  "id": "velocity_quiet_inputs",
+  "sections": [
+   "Headline"
+  ],
+  "text": "1"
+ },
+ {
+  "id": "velocity_untested_inputs",
+  "sections": [
+   "Headline"
+  ],
+  "text": "2"
+ },
+ {
+  "id": "win_rate_pooled",
+  "sections": [
+   "Funnel",
+   "Funnel segment",
+   "Funnel source",
+   "Funnel rep",
+   "Cohorts"
+  ],
+  "text": "11.2%"
+ },
+ {
+  "id": "win_rate_value_pooled",
+  "sections": [
+   "Funnel"
+  ],
+  "text": "7.6%"
+ },
+ {
+  "id": "young_deals",
+  "sections": [
+   "Cohorts"
+  ],
+  "text": "111"
+ },
+ {
+  "id": "young_naive",
+  "sections": [
+   "Cohorts"
+  ],
+  "text": "1.8%"
+ },
+ {
+  "id": "young_won",
+  "sections": [
+   "Cohorts"
+  ],
+  "text": "2"
+ }
+]
