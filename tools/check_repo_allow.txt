@@ -1,0 +1,6 @@
+# Justified exceptions to tools/check_repo.py. One per line: <check> <path-glob>  # reason
+secrets agents/ai-account-scoring/tests/test_live_run.py        # fake key strings that test the key scrubber
+secrets tools/tests/test_check_repo.py                          # fake keys that test the scanner
+secrets agentkit/tests/*.py                                     # fake key strings that test the key scrubber and the stub client
+secrets agents/*/tests/*.py                                     # fake key strings that test the key scrubber and the stub client
+secrets agents/inbound-lead-qualification/out/budget.json           # heads of the audit hash chains, not keys

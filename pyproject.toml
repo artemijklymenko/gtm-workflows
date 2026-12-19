@@ -1,0 +1,15 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 140
+extend-exclude = ["data/out"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "I", "B006", "B008", "UP"]
+# UP031 (percent formatting) is left alone: rewriting each call by hand would be style churn with no behaviour gain.
+ignore = ["UP031"]
+
+[tool.ruff.lint.isort]
+# Each build is imported as its own top-level package from inside its folder, so its package name is first party.
+known-first-party = [
+  "acctscore", "d2ilib", "forecastlib", "health_priority", "routing", "segcov", "buildmeta", "catalogue", "ci_matrix", "check_repo", "run", "helpers", "pipeline_fixture",
+]
