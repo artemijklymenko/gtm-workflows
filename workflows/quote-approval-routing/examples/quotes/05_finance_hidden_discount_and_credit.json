@@ -1,0 +1,29 @@
+{
+  "quote_id": "Q-1005",
+  "name": "No line discount entered: lowered unit price plus a credit",
+  "currency": "EUR",
+  "payment_terms_days": 30,
+  "quote_level_discount_pct": 0,
+  "line_items": [
+    {
+      "name": "Seats",
+      "kind": "recurring",
+      "list_unit_price": 100,
+      "unit_price": 80,
+      "quantity": 100,
+      "line_discount_pct": 0,
+      "billing_frequency": "monthly",
+      "term_months": 24,
+      "auto_renew": false
+    },
+    {
+      "name": "Migration credit",
+      "kind": "recurring",
+      "unit_price": -15000,
+      "quantity": 1,
+      "billing_frequency": "annually",
+      "term_months": 24,
+      "auto_renew": false
+    }
+  ]
+}

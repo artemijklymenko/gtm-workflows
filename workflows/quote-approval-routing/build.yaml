@@ -1,0 +1,19 @@
+name: quote-approval-routing
+title: Quote approval routing
+group: workflows
+theme: Quote to cash
+featured: 1
+sample:
+  label: "The approval policy"
+  path: "docs/policy.md"
+question: "Who must approve a sales quote, and why?"
+summary: "Turns the written discount and credit approval policy into one tested decision that names the approver and the reason, with matching CRM formulas."
+headline_result: "The approval policy became one tested decision, and its CRM formulas matched it on all 44 seeded test quotes."
+teams: [Sales, Finance, Deal desk]
+systems: ["HubSpot Quotes", "Salesforce CPQ", "Approval workflow"]
+run: python workflows/quote-approval-routing/scripts/exhaustive_check.py
+test: python -m pytest workflows/quote-approval-routing -q
+ci:
+  run_from_folder: true
+  extra_steps:
+    - python workflows/quote-approval-routing/hubspot/render_formulas.py --check

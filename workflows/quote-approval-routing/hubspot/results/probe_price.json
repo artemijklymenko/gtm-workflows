@@ -1,0 +1,124 @@
+[
+  {
+    "label": "create probe line with price 0",
+    "status": 201,
+    "reply": {
+      "id": "519807322347",
+      "properties": {
+        "amount": "0.00",
+        "createdate": "2026-12-01T15:46:32.260Z",
+        "hs_acv": "0.00",
+        "hs_arr": "0.00",
+        "hs_effective_unit_price": "0",
+        "hs_has_prorating_leading": "false",
+        "hs_has_prorating_trailing": "false",
+        "hs_lastmodifieddate": "2026-12-01T15:46:32.260Z",
+        "hs_locked": "false",
+        "hs_margin": "0.00",
+        "hs_margin_acv": "0.00",
+        "hs_margin_arr": "0.00",
+        "hs_margin_mrr": "0.00",
+        "hs_margin_tcv": "0.00",
+        "hs_mrr": "0.00",
+        "hs_num_child_line_items": "0",
+        "hs_object_id": "519807322347",
+        "hs_object_source": "INTEGRATION",
+        "hs_object_source_id": "64396676",
+        "hs_object_source_label": "INTEGRATION",
+        "hs_origin_key": "afe7a3ee-041a-4e48-b6bf-0a5b77881ed5",
+        "hs_position_on_quote": "0",
+        "hs_post_tax_amount": "0.00",
+        "hs_pre_discount_amount": "0.00",
+        "hs_pricing_model": "flat",
+        "hs_recurring_billing_number_of_payments": "1",
+        "hs_tax_assessed": "false",
+        "hs_tcv": "0.00",
+        "hs_total_discount": "0.00",
+        "hs_unscaled_amount": "0.00",
+        "hs_unscaled_pre_discount_amount": "0.00",
+        "hs_unscaled_total_discount": "0.00",
+        "name": "NB-TEST probe-negative-price",
+        "nb_line_annual_list": "0",
+        "nb_line_annual_net": "0",
+        "nb_line_bad": "1",
+        "nb_line_billings_per_year": "0",
+        "nb_line_discount_used": "0",
+        "nb_line_is_credit": "0",
+        "nb_line_is_recurring": "0",
+        "nb_line_missing_term": "0",
+        "nb_line_no_autorenew": "0",
+        "nb_line_no_list_price": "0",
+        "nb_line_one_time_credit": "0",
+        "nb_line_term_hi": "0",
+        "nb_line_term_lo": "1000000",
+        "price": "0",
+        "quantity": "1"
+      },
+      "createdAt": "2026-12-01T15:46:32.260Z",
+      "updatedAt": "2026-12-01T15:46:32.260Z",
+      "archived": false,
+      "url": ""
+    }
+  },
+  {
+    "label": "patch price to -5",
+    "status": 400,
+    "reply": {
+      "status": "error",
+      "message": "Price: '-5' was not valid (must not be negative): Price: '-5' was not valid (must not be negative)",
+      "correlationId": "01a23249-45c8-72a7-932a-c4e568b7e28b",
+      "errors": [
+        {
+          "subCategory": "INVALID_PRICE",
+          "message": "Price: '-5' was not valid (must not be negative)",
+          "context": {
+            "price": [
+              "-5"
+            ]
+          }
+        }
+      ],
+      "category": "VALIDATION_ERROR"
+    }
+  },
+  {
+    "label": "patch price to -0.5",
+    "status": 400,
+    "reply": {
+      "status": "error",
+      "message": "Price: '-0.5' was not valid (must not be negative): Price: '-0.5' was not valid (must not be negative)",
+      "correlationId": "01a23249-46a5-7e05-ad14-fc46bc7625fe",
+      "errors": [
+        {
+          "subCategory": "INVALID_PRICE",
+          "message": "Price: '-0.5' was not valid (must not be negative)",
+          "context": {
+            "price": [
+              "-0.5"
+            ]
+          }
+        }
+      ],
+      "category": "VALIDATION_ERROR"
+    }
+  },
+  {
+    "label": "read back",
+    "status": 200,
+    "reply": {
+      "id": "519807322347",
+      "properties": {
+        "createdate": "2026-12-01T15:46:32.260Z",
+        "hs_lastmodifieddate": "2026-12-01T15:46:32.260Z",
+        "hs_object_id": "519807322347",
+        "name": "NB-TEST probe-negative-price",
+        "price": "0",
+        "quantity": "1"
+      },
+      "createdAt": "2026-12-01T15:46:32.260Z",
+      "updatedAt": "2026-12-01T15:46:32.260Z",
+      "archived": false,
+      "url": ""
+    }
+  }
+]

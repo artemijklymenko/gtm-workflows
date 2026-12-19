@@ -1,0 +1,127 @@
+order_id,rule,field,before,after,applied,at
+SO-10379,title_case_name,lines.0.personalisation.28.name,mara ostsel,Mara Ostsel,yes,2026-09-01T19:30:00
+SO-10183,trim_whitespace,ship_to.line1, Depot Lane 69  ,Depot Lane 69,yes,2026-09-01T21:00:00
+SO-10201,trim_whitespace,ship_to.city, Namur  ,Namur,yes,2026-09-02T17:15:00
+SO-10360,trim_whitespace,lines.0.personalisation.2.photo_ref,  ,,yes,2026-09-02T19:45:00
+SO-10506,title_case_name,lines.0.personalisation.22.name,MARA LUNBRY,Mara Lunbry,yes,2026-09-03T10:15:00
+SO-10444,trim_whitespace,ship_to.line1, Park Avenue 38  ,Park Avenue 38,yes,2026-09-03T18:15:00
+SO-10478,title_case_name,lines.0.personalisation.29.name,hana kespel,Hana Kespel,yes,2026-09-05T17:15:00
+SO-10510,trim_whitespace,lines.0.personalisation.21.photo_ref,  ,,yes,2026-09-06T08:00:00
+SO-10033,title_case_name,lines.0.personalisation.19.name,uma junvekvek,Uma Junvekvek,yes,2026-09-06T13:00:00
+SO-10368,title_case_name,lines.0.personalisation.16.name,zoe pelul,Zoe Pelul,yes,2026-09-07T15:45:00
+SO-10105,title_case_name,lines.0.personalisation.27.name,YARA TORDUN,Yara Tordun,yes,2026-09-08T13:45:00
+SO-10209,normalise_country,ship_to.country,Sverige,Sweden,yes,2026-09-09T20:00:00
+SO-10359,title_case_name,lines.0.personalisation.16.name,gael jundun,Gael Jundun,yes,2026-09-13T13:15:00
+SO-10315,trim_whitespace,lines.0.personalisation.17.photo_ref,  ,,yes,2026-09-13T15:45:00
+SO-10064,trim_whitespace,lines.0.personalisation.0.name,   Isko Halfenulcalulfenulpel   ,Isko Halfenulcalulfenulpel,yes,2026-09-13T20:30:00
+SO-10442,normalise_country,ship_to.country,Osterreich,Austria,yes,2026-09-14T14:15:00
+SO-10280,trim_whitespace,ship_to.line1, Mill Road 20  ,Mill Road 20,yes,2026-09-14T22:00:00
+SO-10511,trim_whitespace,ship_to.line1, Station Road 20  ,Station Road 20,yes,2026-09-15T08:30:00
+SO-10160,title_case_name,lines.0.personalisation.1.name,ODILE RAVHAL,Odile Ravhal,yes,2026-09-16T12:45:00
+SO-10120,trim_whitespace,ship_to.line1, Harbour Street 29  ,Harbour Street 29,yes,2026-09-17T20:45:00
+SO-10384,trim_whitespace,lines.0.personalisation.0.name,  Anouk Torjun ,Anouk Torjun,yes,2026-09-18T16:30:00
+SO-10361,title_case_name,lines.0.personalisation.2.name,gael garrav,Gael Garrav,yes,2026-09-18T23:15:00
+SO-10009,title_case_name,lines.0.personalisation.37.name,anouk ravsel,Anouk Ravsel,yes,2026-09-20T08:15:00
+SO-10493,trim_whitespace,lines.0.personalisation.0.name,  Oren Morgarvekdunravbeldorca ,Oren Morgarvekdunravbeldorca,yes,2026-09-21T19:30:00
+SO-10508,trim_whitespace,ship_to.line1, Market Street 16  ,Market Street 16,yes,2026-09-21T20:15:00
+SO-10353,trim_whitespace,ship_to.line1, Harbour Street 88  ,Harbour Street 88,yes,2026-09-22T11:00:00
+SO-10128,trim_whitespace,lines.0.personalisation.0.name,  Lio Dortor ,Lio Dortor,yes,2026-09-22T21:00:00
+SO-10399,normalise_country,ship_to.country,Great Britain,United Kingdom,yes,2026-09-23T13:15:00
+SO-10352,trim_whitespace,lines.0.personalisation.0.name,  Fenna Kesgarzar ,Fenna Kesgarzar,yes,2026-09-24T08:30:00
+SO-10499,upper_postcode,ship_to.postcode,au5 3gp,AU5 3GP,yes,2026-09-24T09:00:00
+SO-10346,normalise_country,ship_to.country,Osterreich,Austria,yes,2026-09-24T11:00:00
+SO-10254,normalise_country,ship_to.country,ES,Spain,yes,2026-09-25T09:15:00
+SO-10409,title_case_name,lines.0.personalisation.5.name,KALI SELTOROST,Kali Seltorost,yes,2026-09-26T20:15:00
+SO-10537,normalise_country,ship_to.country,Italia,Italy,yes,2026-09-27T12:15:00
+SO-10458,normalise_country,ship_to.country,Deutschland,Germany,yes,2026-09-28T19:45:00
+SO-10363,title_case_name,lines.0.personalisation.35.name,MARA FENRAV,Mara Fenrav,yes,2026-09-29T09:45:00
+SO-10249,upper_postcode,ship_to.postcode,1739 ae,1739 AE,yes,2026-09-29T14:15:00
+SO-10238,trim_whitespace,ship_to.line1, Market Street 125  ,Market Street 125,yes,2026-09-30T17:45:00
+SO-10518,title_case_name,lines.0.personalisation.11.name,GAEL RAVUL,Gael Ravul,yes,2026-10-01T13:30:00
+SO-10294,upper_postcode,ship_to.postcode,n/a,N/A,yes,2026-10-03T13:00:00
+SO-10222,title_case_name,lines.0.personalisation.19.name,xan garpeltor,Xan Garpeltor,yes,2026-10-03T19:15:00
+SO-10302,normalise_country,ship_to.country,Great Britain,United Kingdom,yes,2026-10-05T08:15:00
+SO-10108,title_case_name,lines.0.personalisation.34.name,ILAN ZARCAL,Ilan Zarcal,yes,2026-10-05T20:45:00
+SO-10431,trim_whitespace,lines.0.personalisation.0.name,  Bram Fenbry ,Bram Fenbry,yes,2026-10-06T07:15:00
+SO-10149,upper_postcode,ship_to.postcode,xd9 2dv,XD9 2DV,yes,2026-10-06T08:15:00
+SO-10462,upper_postcode,ship_to.postcode,st3 6yx,ST3 6YX,yes,2026-10-06T15:45:00
+SO-10486,trim_whitespace,lines.0.personalisation.0.name,   Vik Ravmorlunlunnarlunostm   ,Vik Ravmorlunlunnarlunostm,yes,2026-10-07T11:00:00
+SO-10342,upper_postcode,ship_to.postcode,yn9 8yp,YN9 8YP,yes,2026-10-07T14:45:00
+SO-10388,normalise_country,ship_to.country,Italia,Italy,yes,2026-10-08T21:15:00
+SO-10185,upper_postcode,ship_to.postcode,4416 jg,4416 JG,yes,2026-10-09T13:45:00
+SO-10477,normalise_country,ship_to.country,Espana,Spain,yes,2026-10-10T17:45:00
+SO-10211,trim_whitespace,ship_to.postcode, ,,yes,2026-10-12T16:45:00
+SO-10229,trim_whitespace,lines.0.personalisation.0.name,   Fenna Ultormorjunkesseluld   ,Fenna Ultormorjunkesseluld,yes,2026-10-13T13:00:00
+SO-10161,trim_whitespace,ship_to.line1, Industrial Way 122  ,Industrial Way 122,yes,2026-10-16T19:15:00
+SO-10448,trim_whitespace,ship_to.city, Lugano  ,Lugano,yes,2026-10-18T13:00:00
+SO-10075,normalise_country,ship_to.country,Espana,Spain,yes,2026-10-18T15:45:00
+SO-10335,trim_whitespace,lines.0.personalisation.0.name,  Nida Halhal ,Nida Halhal,yes,2026-10-19T09:00:00
+SO-10220,title_case_name,lines.0.personalisation.4.name,xan wensel,Xan Wensel,yes,2026-10-19T12:15:00
+SO-10411,trim_whitespace,ship_to.city, Bilbao  ,Bilbao,yes,2026-10-19T12:30:00
+SO-10251,upper_postcode,ship_to.postcode,tv9 6wy,TV9 6WY,yes,2026-10-20T07:45:00
+SO-10467,upper_postcode,ship_to.postcode,2983 un,2983 UN,yes,2026-10-20T11:00:00
+SO-10021,trim_whitespace,ship_to.line1, Canal Side 1  ,Canal Side 1,yes,2026-10-21T09:45:00
+SO-10525,trim_whitespace,lines.0.personalisation.0.name,  Remy Bryselkes ,Remy Bryselkes,yes,2026-10-21T13:00:00
+SO-10498,title_case_name,lines.0.personalisation.36.name,gael ulul,Gael Ulul,yes,2026-10-21T13:00:00
+SO-10213,upper_postcode,ship_to.postcode,bd8 2wg,BD8 2WG,yes,2026-10-22T11:00:00
+SO-10290,title_case_name,lines.0.personalisation.32.name,nell calul,Nell Calul,yes,2026-10-22T12:30:00
+SO-10550,trim_whitespace,ship_to.city, Namur  ,Namur,yes,2026-10-22T13:15:00
+SO-10533,normalise_country,ship_to.country,NL,Netherlands,yes,2026-10-22T14:15:00
+SO-10097,trim_whitespace,ship_to.city, Verona  ,Verona,yes,2026-10-23T09:15:00
+SO-10408,trim_whitespace,ship_to.line1, Harbour Street 70  ,Harbour Street 70,yes,2026-10-23T16:15:00
+SO-10068,trim_whitespace,ship_to.city, Aarhus  ,Aarhus,yes,2026-10-24T10:45:00
+SO-10377,normalise_country,ship_to.country,ES,Spain,yes,2026-10-24T12:15:00
+SO-10338,title_case_name,lines.0.personalisation.0.name,MAEVE O'KESTER,MAEVE O'KESTER,skipped,2026-10-24T14:15:00
+SO-10597,trim_whitespace,ship_to.postcode, ,,yes,2026-10-25T08:30:00
+SO-10047,title_case_name,lines.0.personalisation.5.name,nida dorsel,Nida Dorsel,yes,2026-10-26T19:30:00
+SO-10122,normalise_country,ship_to.country,Osterreich,Austria,yes,2026-10-28T10:30:00
+SO-10042,title_case_name,lines.0.personalisation.1.name,hana wenjun,Hana Wenjun,yes,2026-10-28T12:00:00
+SO-10052,upper_postcode,ship_to.postcode,9471 dl,9471 DL,yes,2026-10-28T13:15:00
+SO-10131,trim_whitespace,ship_to.postcode, ,,yes,2026-10-29T14:30:00
+SO-10566,trim_whitespace,ship_to.line1, Station Road 32  ,Station Road 32,yes,2026-10-31T11:30:00
+SO-10243,normalise_country,ship_to.country,DE,Germany,yes,2026-10-31T15:45:00
+SO-10393,title_case_name,lines.0.personalisation.0.name,ANNA MACLORE,ANNA MACLORE,skipped,2026-10-31T20:15:00
+SO-10098,trim_whitespace,ship_to.city, Leuven  ,Leuven,yes,2026-11-01T13:00:00
+SO-10504,title_case_name,lines.0.personalisation.27.name,MARA CALVEK,Mara Calvek,yes,2026-11-02T12:45:00
+SO-10575,normalise_country,ship_to.country,NL,Netherlands,yes,2026-11-02T16:30:00
+SO-10013,upper_postcode,ship_to.postcode,su9 4mu,SU9 4MU,yes,2026-11-03T13:30:00
+SO-10569,normalise_country,ship_to.country,Deutschland,Germany,yes,2026-11-03T14:45:00
+SO-10153,title_case_name,lines.0.personalisation.32.name,jory kestor,Jory Kestor,yes,2026-11-04T11:30:00
+SO-10520,title_case_name,lines.0.personalisation.0.name,SEAN MCDORN,SEAN MCDORN,skipped,2026-11-04T11:45:00
+SO-10115,normalise_country,ship_to.country,Great Britain,United Kingdom,yes,2026-11-04T12:45:00
+SO-10512,trim_whitespace,ship_to.city, Hamburg  ,Hamburg,yes,2026-11-04T22:15:00
+SO-10534,trim_whitespace,ship_to.city, Zwolle  ,Zwolle,yes,2026-11-05T12:30:00
+SO-10382,trim_whitespace,ship_to.line1, Canal Side 57  ,Canal Side 57,yes,2026-11-05T12:45:00
+SO-10139,normalise_country,ship_to.country,Norge,Norway,yes,2026-11-05T19:30:00
+SO-10210,normalise_country,ship_to.country,ES,Spain,yes,2026-11-06T11:30:00
+SO-10018,trim_whitespace,ship_to.line1, Mill Road 52  ,Mill Road 52,yes,2026-11-06T18:00:00
+SO-10257,title_case_name,lines.0.personalisation.25.name,pia ulost,Pia Ulost,yes,2026-11-07T14:45:00
+SO-10136,trim_whitespace,ship_to.city, Namur  ,Namur,yes,2026-11-07T20:30:00
+SO-10383,trim_whitespace,ship_to.line1, Depot Lane 74  ,Depot Lane 74,yes,2026-11-08T16:00:00
+SO-10282,normalise_country,ship_to.country,Polska,Poland,yes,2026-11-10T14:00:00
+SO-10244,trim_whitespace,lines.0.personalisation.0.name,   Soren Garmorbryulbelcalbel   ,Soren Garmorbryulbelcalbel,yes,2026-11-12T10:15:00
+SO-10475,trim_whitespace,ship_to.city, Aarhus  ,Aarhus,yes,2026-11-12T23:00:00
+SO-10357,upper_postcode,ship_to.postcode,ab7 4bs,AB7 4BS,yes,2026-11-13T16:45:00
+SO-10339,normalise_country,ship_to.country,Italia,Italy,yes,2026-11-14T12:45:00
+SO-10279,title_case_name,lines.0.personalisation.1.name,rika ravjungar,Rika Ravjungar,yes,2026-11-14T14:00:00
+SO-10205,trim_whitespace,ship_to.city, Galway  ,Galway,yes,2026-11-14T18:30:00
+SO-10037,trim_whitespace,lines.0.personalisation.0.name,  Hana Pelfen ,Hana Pelfen,yes,2026-11-15T13:45:00
+SO-10215,upper_postcode,ship_to.postcode,ca5 6fh,CA5 6FH,yes,2026-11-16T09:15:00
+SO-10003,normalise_country,ship_to.country,Holland,Netherlands,yes,2026-11-16T14:30:00
+SO-10100,trim_whitespace,lines.0.personalisation.0.name,  Tilda Dunvek ,Tilda Dunvek,yes,2026-11-17T14:45:00
+SO-10350,title_case_name,lines.0.personalisation.18.name,yuri morzar,Yuri Morzar,yes,2026-11-17T15:00:00
+SO-10386,trim_whitespace,lines.0.personalisation.24.photo_ref,  ,,yes,2026-11-17T18:30:00
+SO-10173,normalise_country,ship_to.country,Espana,Spain,yes,2026-11-19T11:15:00
+SO-10515,title_case_name,lines.0.personalisation.0.name,SEAN MCDORN,SEAN MCDORN,skipped,2026-11-19T11:45:00
+SO-10298,title_case_name,lines.0.personalisation.13.name,lenz selwen,Lenz Selwen,yes,2026-11-19T16:15:00
+SO-10358,title_case_name,lines.0.personalisation.0.name,KIRSTEN MCVALE,KIRSTEN MCVALE,skipped,2026-11-20T13:00:00
+SO-10345,title_case_name,lines.0.personalisation.0.name,SEAN MCDORN,SEAN MCDORN,skipped,2026-11-22T12:45:00
+SO-10365,title_case_name,lines.0.personalisation.20.name,BRAM SELOST,Bram Selost,yes,2026-11-26T13:30:00
+SO-10055,title_case_name,lines.0.personalisation.14.name,ilan vekrav,Ilan Vekrav,yes,2026-11-26T18:00:00
+SO-10184,trim_whitespace,ship_to.city, Namur  ,Namur,yes,2026-11-27T07:30:00
+SO-10482,trim_whitespace,ship_to.line1, Park Avenue 7  ,Park Avenue 7,yes,2026-11-27T22:30:00
+SO-10067,trim_whitespace,lines.0.personalisation.0.name,   Wren Narpelzarmorselhalost   ,Wren Narpelzarmorselhalost,yes,2026-11-28T12:45:00
+SO-10559,upper_postcode,ship_to.postcode,d09 h281,D09 H281,yes,2026-11-28T19:30:00
+SO-10524,normalise_country,ship_to.country,The Netherlands,Netherlands,yes,2026-11-29T16:00:00
+SO-10548,trim_whitespace,lines.0.personalisation.0.name,  Kaia Ultor ,Kaia Ultor,yes,2026-11-29T17:15:00
+SO-10023,trim_whitespace,ship_to.line1, Depot Lane 83  ,Depot Lane 83,yes,2026-11-29T19:00:00

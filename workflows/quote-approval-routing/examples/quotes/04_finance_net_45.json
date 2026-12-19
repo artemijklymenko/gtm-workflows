@@ -1,0 +1,20 @@
+{
+  "quote_id": "Q-1004",
+  "name": "No discount, but the customer wants Net 45",
+  "currency": "EUR",
+  "payment_terms_days": 45,
+  "quote_level_discount_pct": 0,
+  "line_items": [
+    {
+      "name": "Seats",
+      "kind": "recurring",
+      "list_unit_price": 60,
+      "unit_price": 60,
+      "quantity": 15,
+      "line_discount_pct": 0,
+      "billing_frequency": "monthly",
+      "term_months": 12,
+      "auto_renew": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "action": "post_review_note",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:18:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Each invoice is payable within forty-five (45) days of the invoice date.",
+    "There is no limit on either party's liability under this Agreement."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:18:00",
+  "fingerprint": "ae4eaa63692d6e4e227f2b3105c6f28af4434aece9b5c9c8c201d2019ff6c9a2",
+  "id": "P-0019",
+  "note": "",
+  "payload": {
+    "changes": 2,
+    "deal_id": "D00633",
+    "review": "out/reviews/D00633.md"
+  },
+  "proposed_by": "redline-agent",
+  "reason": "Review page for the deal owner",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "crm:deal/D00633"
+}

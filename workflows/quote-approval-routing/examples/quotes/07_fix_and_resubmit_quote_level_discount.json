@@ -1,0 +1,29 @@
+{
+  "quote_id": "Q-1007",
+  "name": "Discount on the quote total and a line without a term",
+  "currency": "EUR",
+  "payment_terms_days": 30,
+  "quote_level_discount_pct": 10,
+  "line_items": [
+    {
+      "name": "Seats",
+      "kind": "recurring",
+      "list_unit_price": 75,
+      "unit_price": 75,
+      "quantity": 30,
+      "line_discount_pct": 0,
+      "billing_frequency": "monthly",
+      "term_months": 12,
+      "auto_renew": false
+    },
+    {
+      "name": "Premium support",
+      "kind": "recurring",
+      "list_unit_price": 4000,
+      "unit_price": 4000,
+      "quantity": 1,
+      "line_discount_pct": 0,
+      "billing_frequency": "annually"
+    }
+  ]
+}

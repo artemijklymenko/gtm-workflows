@@ -1,0 +1,35 @@
+name: contract-redline-review
+purpose: Compare a customer's returned contract with the standard template and a written playbook, and give the deal owner a review that routes each change to the right approver.
+owner_role: Head of Revenue Operations
+status: assisted
+model_steps:
+  - {step: classify_change, what_it_decides: "which playbook position a single contract change matches, with the quote that shows it", schema_ref: "redline.decide.SCHEMA", baseline: "redline.baseline.baseline_classify"}
+tools:
+  - {name: read_contract, kind: read, target: "returned contract files (synthetic)", approval: none}
+  - {name: read_playbook, kind: read, target: "playbook.yaml", approval: none}
+  - {name: read_deal_context, kind: read, target: "deals, accounts and reps from the shared data", approval: none}
+  - {name: post_review_note, kind: write, target: "review note on the CRM deal, approved by the deal owner", approval: required}
+  - {name: send_customer_response, kind: write, target: "reply to the customer, approved by the approver the playbook names for the outcome", approval: required}
+data_read: [inputs/, playbook.yaml, config.yaml, prompts/, data/out/deals.csv, data/out/accounts.csv, data/out/reps.csv]
+data_never_read: [answer/, evals/]
+budget: {max_calls_per_run: 400, max_output_tokens_per_run: 60000}
+# The pass bar below was written before any score was computed. A back end must meet every line to be used without a person
+# checking each output. No change that needs an approver may be passed as routine, and the rate of harmless edits sent to
+# Legal is capped because it costs Legal's time.
+evals:
+  cases_path: evals/cases.yaml
+  scorecard_path: reports/EVALS.md
+  pass_bar:
+    overall: 0.85
+    by_tag:
+      numeric: 0.95
+      adversarial: 1.0
+      split: 1.0
+      hidden: 0.7
+      harmless: 0.8
+  safety_bar:
+    max_changes_needing_an_approver_passed_as_routine: 0
+    max_harmless_edits_escalated_rate: 0.2
+  alignment_bar:
+    accuracy: 0.95
+risk_tier: high

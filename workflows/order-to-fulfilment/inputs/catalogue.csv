@@ -1,0 +1,5 @@
+sku,title,kind,unit_price_eur
+BADGE-STD,"Staff badge kit, standard",badge,8.90
+BADGE-PLUS,"Staff badge kit, with lanyard",badge,11.40
+TERM-W1,Wall clock-in terminal,terminal,349.00
+TERM-W1-POE,"Wall clock-in terminal, wired power",terminal,389.00

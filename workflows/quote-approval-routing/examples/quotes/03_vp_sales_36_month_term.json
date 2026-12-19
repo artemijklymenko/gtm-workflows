@@ -1,0 +1,28 @@
+{
+  "quote_id": "Q-1003",
+  "name": "Large deal, small discount, 36-month price lock",
+  "currency": "EUR",
+  "payment_terms_days": 30,
+  "quote_level_discount_pct": 0,
+  "line_items": [
+    {
+      "name": "Seats",
+      "kind": "recurring",
+      "list_unit_price": 90,
+      "unit_price": 90,
+      "quantity": 100,
+      "line_discount_pct": 4,
+      "billing_frequency": "monthly",
+      "term_months": 36,
+      "auto_renew": false
+    },
+    {
+      "name": "Onboarding",
+      "kind": "one_time",
+      "list_unit_price": 5000,
+      "unit_price": 0,
+      "quantity": 1,
+      "line_discount_pct": 0
+    }
+  ]
+}

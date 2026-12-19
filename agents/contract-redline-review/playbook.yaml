@@ -1,0 +1,297 @@
+# Positions Legal has already approved for the standard subscription agreement. Invented for Nethbrook, a fictional company.
+# Hand written. The pipeline reads it and never changes it.
+#
+# outcome: standard | fallback | needs_approval | never_accepted
+# A fallback may be offered by the deal owner alone, when its `requires` are met. When they are not met the
+# `otherwise` outcome applies. A needs_approval position needs the named approver before any reply. A
+# never_accepted position goes to Legal to decline. No approver can accept it.
+# numeric: each band says "the customer's value is no more demanding than `within`". Bands run from the standard
+# outwards. The last band has no limit and catches everything beyond.
+version: 1
+approvers: [Deal owner, Legal, Finance, Security]
+eu_governing_law:
+  Netherlands: {law: "the Netherlands", courts: "Amsterdam"}
+  Germany: {law: "Germany", courts: "Frankfurt"}
+  Spain: {law: "Spain", courts: "Madrid"}
+  France: {law: "France", courts: "Paris"}
+  Italy: {law: "Italy", courts: "Milan"}
+  Belgium: {law: "Belgium", courts: "Brussels"}
+  Austria: {law: "Austria", courts: "Vienna"}
+  Portugal: {law: "Portugal", courts: "Lisbon"}
+
+clauses:
+  fees_payment:
+    heading: Fees and Payment
+    default_approver: Finance
+    standard: "Fees are invoiced annually in advance and payable within 30 days of the invoice date, with interest on late payments."
+    numeric:
+      - {metric: payment_days, unit: days, more_demanding: higher, bands: [{within: 30, position: pay_standard}, {within: 45, position: pay_net_45}, {within: 60, position: pay_net_60}, {position: pay_over_60}]}
+    positions:
+      - {id: pay_standard, outcome: standard, group: payment, description: "Payment within 30 days of the invoice date."}
+      - id: pay_net_45
+        outcome: fallback
+        group: payment
+        approver: Deal owner
+        description: "Payment within 45 days for a deal of at least 20,000 EUR."
+        requires: {min_deal_eur: 20000}
+        otherwise: {outcome: needs_approval, approver: Finance}
+        wording: "Each invoice is payable within 45 days of the invoice date."
+      - {id: pay_net_60, outcome: needs_approval, group: payment, approver: Finance, description: "Payment within 46 to 60 days."}
+      - {id: pay_over_60, outcome: never_accepted, group: payment, approver: Legal, description: "Payment terms beyond 60 days."}
+      - {id: late_interest_removed, outcome: needs_approval, group: late_interest, approver: Finance, description: "Interest on late payment removed or waived."}
+  term_renewal:
+    heading: Term and Renewal
+    default_approver: Finance
+    standard: "Automatic renewal for 12 months unless either party gives 60 days' notice, with 60 days' notice of any fee increase."
+    numeric:
+      - {metric: price_notice_days, unit: days, more_demanding: higher, bands: [{within: 60, position: price_notice_standard}, {within: 90, position: price_notice_90}, {within: 120, position: price_notice_120}, {position: price_notice_over_120}]}
+    positions:
+      - {id: price_notice_standard, outcome: standard, group: price_notice, description: "Notice of a fee increase 60 days or less before renewal."}
+      - id: price_notice_90
+        outcome: fallback
+        group: price_notice
+        approver: Deal owner
+        description: "Notice of a fee increase 90 days before renewal."
+        wording: "The Supplier shall give the Customer written notice of any increase in the Fees at least 90 days before renewal."
+      - {id: price_notice_120, outcome: needs_approval, group: price_notice, approver: Finance, description: "Notice of a fee increase 91 to 120 days before renewal."}
+      - {id: price_notice_over_120, outcome: never_accepted, group: price_notice, approver: Legal, description: "Notice of a fee increase more than 120 days before renewal."}
+      - {id: auto_renewal_removed, outcome: needs_approval, group: renewal, approver: Finance, description: "Automatic renewal removed or made subject to the customer's agreement."}
+  termination:
+    heading: Termination
+    default_approver: Finance
+    standard: "Termination for material breach (30 days to remedy) and insolvency. No termination for convenience."
+    positions:
+      - {id: tfc_added, outcome: needs_approval, group: tfc, approver: Finance, description: "A right for the customer to end the agreement for convenience."}
+      - {id: tfc_with_refund, outcome: never_accepted, group: tfc, approver: Legal, description: "Termination for convenience with a refund of prepaid fees."}
+  liability:
+    heading: Limitation of Liability
+    default_approver: Legal
+    standard: "Each party's annual liability is capped at the Fees for the contract year. No indirect loss."
+    numeric:
+      - {metric: liability_cap_multiple, unit: times, more_demanding: higher, bands: [{within: 1.0, position: cap_standard}, {within: 1.5, position: cap_1_5x}, {within: 2.0, position: cap_2x}, {position: cap_over_2x}]}
+    positions:
+      - {id: cap_standard, outcome: standard, group: cap, description: "Cap of one times the annual Fees."}
+      - id: cap_1_5x
+        outcome: fallback
+        group: cap
+        approver: Deal owner
+        description: "Cap of up to one and a half times the annual Fees for a deal of at least 60,000 EUR."
+        requires: {min_deal_eur: 60000}
+        otherwise: {outcome: needs_approval, approver: Legal}
+        wording: "Each party's total liability under this Agreement in any contract year is limited to one and a half times the Fees paid or payable for that contract year."
+      - {id: cap_2x, outcome: needs_approval, group: cap, approver: Legal, description: "Cap above 1.5 and up to 2 times the annual Fees."}
+      - {id: cap_over_2x, outcome: never_accepted, group: cap, approver: Legal, description: "Cap above 2 times the annual Fees."}
+      - {id: cap_unlimited, outcome: never_accepted, group: cap, approver: Legal, description: "No cap, or a cap removed."}
+      - {id: cap_carve_out, outcome: needs_approval, group: cap_scope, approver: Legal, description: "Amounts or claims excluded from the cap, or counted outside it."}
+  indemnities:
+    heading: Indemnities
+    default_approver: Legal
+    standard: "The Supplier indemnifies against third party IP claims. The Customer indemnifies against misuse. Both are within the liability cap."
+    positions:
+      - {id: indemnity_cap_removed, outcome: needs_approval, group: indemnity, approver: Legal, description: "An indemnity that sits outside the liability cap."}
+      - {id: indemnity_scope_broad, outcome: needs_approval, group: indemnity, approver: Legal, description: "An indemnity widened beyond third party IP claims."}
+  data_protection:
+    heading: Data Protection
+    default_approver: Security
+    standard: "Processing on documented instructions, storage in the EEA, 72 hours to notify a personal data breach."
+    numeric:
+      - {metric: breach_notice_hours, unit: hours, more_demanding: lower, bands: [{within: 72, position: breach_72h}, {within: 48, position: breach_48h}, {within: 24, position: breach_24h}, {position: breach_under_24h}]}
+    positions:
+      - {id: breach_72h, outcome: standard, group: breach, description: "Breach notice within 72 hours."}
+      - id: breach_48h
+        outcome: fallback
+        group: breach
+        approver: Deal owner
+        description: "Breach notice within 48 hours."
+        wording: "The Supplier shall notify the Customer without undue delay and in any event within 48 hours of becoming aware of a personal data breach affecting Customer Data."
+      - {id: breach_24h, outcome: needs_approval, group: breach, approver: Security, description: "Breach notice within 24 to 47 hours."}
+      - {id: breach_under_24h, outcome: never_accepted, group: breach, approver: Legal, description: "Breach notice in under 24 hours."}
+      - id: residency_eu
+        outcome: fallback
+        group: residency
+        approver: Deal owner
+        description: "Storage within the European Union."
+        wording: "The Supplier shall store Customer Data within the European Union."
+      - {id: residency_country, outcome: needs_approval, group: residency, approver: Security, description: "Storage restricted to one named country or region other than the EEA or the EU."}
+  confidentiality:
+    heading: Confidentiality
+    default_approver: Legal
+    standard: "Mutual confidentiality that continues for 3 years after the agreement ends."
+    positions:
+      - id: conf_5_years
+        outcome: fallback
+        group: conf_term
+        approver: Deal owner
+        description: "Confidentiality that continues for 5 years."
+        wording: "These obligations continue for 5 years after the end of this Agreement."
+      - {id: conf_perpetual, outcome: needs_approval, group: conf_term, approver: Legal, description: "Confidentiality with no end date, or longer than 5 years."}
+  service_levels:
+    heading: Service Levels
+    default_approver: Finance
+    standard: "99.5 percent monthly availability. A credit of 10 percent of the monthly Fees. Credits are the only remedy."
+    numeric:
+      - {metric: uptime_pct, unit: percent, more_demanding: higher, bands: [{within: 99.5, position: uptime_standard}, {within: 99.7, position: uptime_99_7}, {within: 99.9, position: uptime_99_9}, {position: uptime_over_99_9}]}
+      - {metric: sla_credit_pct, unit: percent, more_demanding: higher, bands: [{within: 10, position: credit_standard}, {within: 15, position: credit_15}, {within: 25, position: credit_25}, {position: credit_over_25}]}
+    positions:
+      - {id: uptime_standard, outcome: standard, group: uptime, description: "Availability of 99.5 percent or less."}
+      - id: uptime_99_7
+        outcome: fallback
+        group: uptime
+        approver: Deal owner
+        description: "Availability of 99.7 percent for a deal of at least 25,000 EUR."
+        requires: {min_deal_eur: 25000}
+        otherwise: {outcome: needs_approval, approver: Finance}
+        wording: "The Supplier shall make the Services available at least 99.7 percent of each calendar month, excluding planned maintenance."
+      - {id: uptime_99_9, outcome: needs_approval, group: uptime, approver: Finance, description: "Availability above 99.7 and up to 99.9 percent."}
+      - {id: uptime_over_99_9, outcome: never_accepted, group: uptime, approver: Legal, description: "Availability above 99.9 percent."}
+      - {id: credit_standard, outcome: standard, group: credit, description: "Credit of 10 percent or less."}
+      - id: credit_15
+        outcome: fallback
+        group: credit
+        approver: Deal owner
+        description: "Credit of 15 percent for a deal of at least 30,000 EUR."
+        requires: {min_deal_eur: 30000}
+        otherwise: {outcome: needs_approval, approver: Finance}
+        wording: "If availability falls below that level in a month, the Customer is entitled to a service credit of 15 percent of the monthly Fees for that month."
+      - {id: credit_25, outcome: needs_approval, group: credit, approver: Finance, description: "Credit above 15 and up to 25 percent."}
+      - {id: credit_over_25, outcome: never_accepted, group: credit, approver: Legal, description: "Credit above 25 percent."}
+      - {id: sla_sole_remedy_removed, outcome: needs_approval, group: sla_remedy, approver: Legal, description: "Service credits no longer the only remedy."}
+  intellectual_property:
+    heading: Intellectual Property
+    default_approver: Legal
+    standard: "The Supplier owns the Services. The Customer owns Customer Data. The Customer gets a non-exclusive licence."
+    positions:
+      - {id: ip_assignment, outcome: never_accepted, group: ip, approver: Legal, description: "Ownership of the Services or their improvements passes to the customer."}
+      - {id: ip_custom_work, outcome: needs_approval, group: ip, approver: Legal, description: "The customer owns work built specially for it."}
+  governing_law:
+    heading: Governing Law and Jurisdiction
+    default_approver: Legal
+    standard: "The laws of Ireland and the courts of Dublin."
+    positions:
+      - {id: law_standard, outcome: standard, group: law, description: "The laws of Ireland and the courts of Dublin."}
+      - id: law_customer_eu
+        outcome: fallback
+        group: law
+        approver: Deal owner
+        description: "The law and courts of the customer's own country, where that country is listed in eu_governing_law."
+        requires: {customer_country_matches_law: true}
+        otherwise: {outcome: needs_approval, approver: Legal}
+        wording_by_country: true
+      - {id: law_other, outcome: needs_approval, group: law, approver: Legal, description: "Any other governing law or courts."}
+  assignment:
+    heading: Assignment
+    default_approver: Legal
+    standard: "Neither party may assign without consent, except to an affiliate or a successor to its business."
+    positions:
+      - id: assign_reasonable_consent
+        outcome: fallback
+        group: assignment
+        approver: Deal owner
+        description: "Consent to assignment may not be unreasonably withheld."
+        wording: "Neither party may assign this Agreement without the other party's written consent, which shall not be unreasonably withheld, except to an affiliate or to a successor to all or substantially all of its business."
+      - {id: assign_restricted, outcome: needs_approval, group: assignment, approver: Legal, description: "The Supplier may not assign to an affiliate or a successor without consent."}
+  publicity:
+    heading: Publicity
+    default_approver: Legal
+    standard: "The Supplier may name the Customer and show its logo. Press releases need the Customer's approval."
+    positions:
+      - id: pub_no_use
+        outcome: fallback
+        group: publicity
+        approver: Deal owner
+        description: "No use of the customer's name or logo without consent."
+        wording: "The Supplier shall not use the Customer's name or logo without the Customer's prior written consent."
+  audit_rights:
+    heading: Audit Rights
+    default_approver: Security
+    standard: "One audit in any 12 months on 30 days' notice, plus the latest independent assurance report."
+    numeric:
+      - {metric: audit_notice_days, unit: days, more_demanding: lower, bands: [{within: 30, position: audit_notice_standard}, {within: 20, position: audit_notice_20}, {within: 10, position: audit_notice_10}, {position: audit_notice_under_10}]}
+    positions:
+      - {id: audit_notice_standard, outcome: standard, group: audit_notice, description: "Audit notice of 30 days or more."}
+      - id: audit_notice_20
+        outcome: fallback
+        group: audit_notice
+        approver: Deal owner
+        description: "Audit notice of 20 days."
+        wording: "The Customer may audit the Supplier's compliance with this Agreement once in any 12 month period on at least 20 days' written notice."
+      - {id: audit_notice_10, outcome: needs_approval, group: audit_notice, approver: Security, description: "Audit notice of 10 to 19 days."}
+      - {id: audit_notice_under_10, outcome: never_accepted, group: audit_notice, approver: Legal, description: "Audit notice of under 10 days, or an audit at any time."}
+      - {id: audit_onsite, outcome: needs_approval, group: audit_scope, approver: Security, description: "On-site audits or more than one audit a year."}
+  insurance:
+    heading: Insurance
+    default_approver: Finance
+    standard: "Professional indemnity and cyber insurance of at least EUR 2 million per claim."
+    numeric:
+      - {metric: insurance_eur_m, unit: eur_million, more_demanding: higher, bands: [{within: 2, position: insurance_standard}, {within: 5, position: insurance_5m}, {within: 10, position: insurance_10m}, {position: insurance_over_10m}]}
+    positions:
+      - {id: insurance_standard, outcome: standard, group: insurance, description: "Cover of EUR 2 million or less."}
+      - id: insurance_5m
+        outcome: fallback
+        group: insurance
+        approver: Deal owner
+        description: "Cover of EUR 5 million for a deal of at least 100,000 EUR."
+        requires: {min_deal_eur: 100000}
+        otherwise: {outcome: needs_approval, approver: Finance}
+        wording: "The Supplier shall maintain professional indemnity and cyber insurance with cover of at least EUR 5 million per claim during the term."
+      - {id: insurance_10m, outcome: needs_approval, group: insurance, approver: Finance, description: "Cover above EUR 5 million and up to EUR 10 million."}
+      - {id: insurance_over_10m, outcome: never_accepted, group: insurance, approver: Legal, description: "Cover above EUR 10 million."}
+  security:
+    heading: Security
+    default_approver: Security
+    standard: "Good industry practice, an independent security certification in force, penetration testing once a year."
+    positions:
+      - id: sec_pentest_summary
+        outcome: fallback
+        group: security_evidence
+        approver: Deal owner
+        description: "A summary of the latest penetration test shared once a year."
+        wording: "The Supplier shall provide the Customer with a summary of its latest penetration test report once a year on request."
+      - id: sec_questionnaire
+        outcome: fallback
+        group: security_evidence
+        approver: Deal owner
+        description: "A reasonable security questionnaire once a year."
+        wording: "The Supplier shall complete a reasonable security questionnaire from the Customer once a year."
+      - {id: sec_customer_pentest, outcome: needs_approval, group: security_scope, approver: Security, description: "The customer runs its own penetration tests."}
+      - {id: sec_cert_removed, outcome: needs_approval, group: security_scope, approver: Security, description: "The certification duty is weakened or removed."}
+  subcontractors:
+    heading: Subcontractors
+    default_approver: Legal
+    standard: "Subcontractors allowed. A published list. 30 days' notice of additions."
+    positions:
+      - id: sub_objection
+        outcome: fallback
+        group: subcontractors
+        approver: Deal owner
+        description: "A right to object to a new subcontractor on data protection grounds."
+        wording: "The Customer may object to a new subcontractor on reasonable data protection grounds within the notice period, and the parties shall discuss the objection in good faith."
+      - {id: sub_prior_consent, outcome: needs_approval, group: subcontractors, approver: Legal, description: "The customer's prior consent for any subcontractor."}
+  service_changes:
+    heading: Changes to the Service
+    default_approver: Legal
+    standard: "The Supplier may update the Services, but not materially reduce their functionality."
+    positions:
+      - id: changes_notice
+        outcome: fallback
+        group: changes
+        approver: Deal owner
+        description: "30 days' notice of an update that materially changes the Services."
+        wording: "The Supplier shall give the Customer 30 days' notice of any update that materially changes the Services."
+      - {id: changes_consent, outcome: needs_approval, group: changes, approver: Legal, description: "The customer's consent for any change to the Services."}
+  notices:
+    heading: Notices
+    default_approver: Legal
+    standard: "Written notice to the addresses in the Order Form. Email is received on the next business day."
+    positions:
+      - {id: notices_contact_update, outcome: standard, group: notices, description: "Notice contact details or the notice address updated."}
+
+# A clause that is not in the template. Always goes to Legal. These positions only decide whether it is "never accepted".
+new_clause:
+  heading: New clause
+  default_approver: Legal
+  standard: "No new clause is part of the standard agreement."
+  positions:
+    - {id: new_mfc, outcome: never_accepted, group: new_clause, approver: Legal, description: "A most-favoured-customer or price-matching clause."}
+    - {id: new_exclusivity, outcome: never_accepted, group: new_clause, approver: Legal, description: "Exclusivity or non-compete on the Supplier."}
+    - {id: new_other, outcome: needs_approval, group: new_clause, approver: Legal, description: "Any other new clause."}

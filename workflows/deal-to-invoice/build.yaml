@@ -1,0 +1,17 @@
+name: deal-to-invoice
+title: Deal to invoice
+group: workflows
+theme: Quote to cash
+featured: 3
+sample:
+  label: "Runbook for a stopped sync"
+  path: "reports/RUNBOOK.md"
+question: "What happens when the link between a closed deal and finance breaks?"
+summary: "Sends closed deals to finance only when the billing details are ready, queues fixes for the rest, and reconciles what finance received."
+headline_result: "All 84 fault runs held: the sender made no duplicate invoice, and reconciliation reported all 213 duplicates that finance made itself."
+teams: [Finance, RevOps, Sales]
+systems: ["CRM", "Finance system"]
+run: python workflows/deal-to-invoice/run.py
+test: python -m pytest workflows/deal-to-invoice -q
+ci:
+  timeout_minutes: 20

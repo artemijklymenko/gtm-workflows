@@ -1,0 +1,4 @@
+# Two switches must be on for a live run: this file says run: true, and a key is in the environment.
+# The run sends only the synthetic eval cases. It never sends the generated contracts or any real text.
+run: false
+date: "2026-12-11"

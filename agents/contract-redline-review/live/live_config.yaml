@@ -1,0 +1,11 @@
+# Settings for the live model run. The run is wired and has not been run. The model id lives only in this file.
+# The key is read from the environment variable ANTHROPIC_API_KEY at run time and is never stored.
+model: claude-sonnet-5-5
+max_calls: 400
+max_output_tokens_per_run: 60000
+max_output_tokens_per_call: 400
+timeout_seconds: 60
+transient_retries: 1
+transient_wait_seconds: 5
+entry_module: redline.live_entry
+entry_function: live_entry

@@ -1,0 +1,22 @@
+{
+  "adopted_by_search": 0,
+  "associations_created": 2,
+  "associations_existing": 83,
+  "by_category": {
+    "discount_band_edge": 4,
+    "discount_tier_edge": 12,
+    "example": 7,
+    "payment_edge": 4,
+    "precheck_deal_desk": 2,
+    "precheck_fix": 2,
+    "rounding_probe": 1,
+    "term_edge": 12
+  },
+  "cases": 44,
+  "failures": [],
+  "lines_created": 2,
+  "lines_existing": 83,
+  "quotes_created": 1,
+  "quotes_existing": 43,
+  "skipped_cases": 4
+}

@@ -1,0 +1,29 @@
+{
+  "action": "post_review_note",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:04:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "The Supplier shall issue an invoice for the Fees once a year, in advance.",
+    "If availability falls below that level in a month, the Customer is entitled to a service credit of 15 percent of the mon",
+    "The Customer may audit the Supplier's compliance with this Agreement once in any 12 month period on at least 20 days' wr"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:04:00",
+  "fingerprint": "29702caa91e3e52e24c5418383a8bc88bc91e7aeadafffbfb852d64f9896ae43",
+  "id": "P-0005",
+  "note": "",
+  "payload": {
+    "changes": 3,
+    "deal_id": "D00168",
+    "review": "out/reviews/D00168.md"
+  },
+  "proposed_by": "redline-agent",
+  "reason": "Review page for the deal owner",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "crm:deal/D00168"
+}

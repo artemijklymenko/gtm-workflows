@@ -1,0 +1,121 @@
+deal_id,edit,clause_id,detail
+D00848,defined_term_rename,,Customer to Client in every clause
+D00848,clause_moved,publicity,moved unchanged
+D00848,number_style,termination,within 30 days of notice to within thirty (30) days of notice
+D00848,typo,confidentiality,independently developed to independantly developed
+D00848,format,,"hash headings, bullet lines"
+D00890,number_style,term_renewal,at least 60 days before the end to at least sixty (60) days before the end
+D00890,format,,"plain headings, numbered lines"
+D00836,typo,confidentiality,independently developed to independantly developed
+D00836,spelling,security,organisational to organizational
+D00836,number_style,termination,within 30 days of notice to within thirty (30) days of notice
+D00836,clause_moved,notices,moved unchanged
+D00836,format,,"bold headings, plain lines"
+D00788,spelling,security,organisational to organizational
+D00788,clause_moved,publicity,moved unchanged
+D00788,format,,"plain headings, numbered lines"
+D00866,spelling,security,organisational to organizational
+D00866,defined_term_rename,,Customer to Subscriber in every clause
+D00866,format,,"hash headings, plain lines"
+D00581,spelling,security,organisational to organizational
+D00581,typo,publicity,sales materials to sales materails
+D00581,defined_term_rename,,Customer to Subscriber in every clause
+D00581,format,,"hash headings, numbered lines"
+D00222,typo,service_levels,planned maintenance to planned maintainance
+D00222,defined_term_rename,,Customer to Client in every clause
+D00222,clause_moved,subcontractors,moved unchanged
+D00222,format,,"plain headings, bullet lines"
+D00661,number_style,termination,within 30 days of notice to within thirty (30) days of notice
+D00661,clause_moved,subcontractors,moved unchanged
+D00661,format,,"hash headings, bullet lines"
+D00761,number_style,subcontractors,30 days' notice to thirty (30) days' notice
+D00761,defined_term_rename,,Customer to Client in every clause
+D00761,format,,"plain headings, numbered lines"
+D00103,clause_moved,insurance,moved unchanged
+D00103,format,,"hash headings, numbered lines"
+D00733,spelling,intellectual_property,licence to license
+D00733,number_style,fees_payment,within 30 days to within thirty (30) days
+D00733,format,,"plain headings, numbered lines"
+D00397,clause_moved,subcontractors,moved unchanged
+D00397,typo,service_levels,planned maintenance to planned maintainance
+D00397,defined_term_rename,,Customer to Subscriber in every clause
+D00397,number_style,subcontractors,30 days' notice to thirty (30) days' notice
+D00397,format,,"bold headings, numbered lines"
+D00802,clause_moved,subcontractors,moved unchanged
+D00802,typo,security,good industry practice to good industrey practice
+D00802,format,,"plain headings, plain lines"
+D00814,spelling,notices,email to e-mail
+D00814,clause_moved,notices,moved unchanged
+D00814,typo,service_levels,planned maintenance to planned maintainance
+D00814,format,,"bold headings, numbered lines"
+D00345,defined_term_rename,,Customer to Subscriber in every clause
+D00345,typo,confidentiality,independently developed to independantly developed
+D00345,format,,"bold headings, numbered lines"
+D00622,typo,publicity,sales materials to sales materails
+D00622,format,,"caps headings, bullet lines"
+D00741,spelling,intellectual_property,licence to license
+D00741,number_style,fees_payment,within 30 days to within thirty (30) days
+D00741,typo,publicity,sales materials to sales materails
+D00741,format,,"hash headings, numbered lines"
+D00566,typo,confidentiality,independently developed to independantly developed
+D00566,clause_moved,audit_rights,moved unchanged
+D00566,format,,"caps headings, plain lines"
+D00799,number_style,termination,within 30 days of notice to within thirty (30) days of notice
+D00799,spelling,intellectual_property,licence to license
+D00799,typo,publicity,sales materials to sales materails
+D00799,format,,"plain headings, plain lines"
+D00633,clause_moved,notices,moved unchanged
+D00633,format,,"bold headings, bullet lines"
+D00774,defined_term_rename,,Customer to Client in every clause
+D00774,typo,confidentiality,independently developed to independantly developed
+D00774,clause_moved,notices,moved unchanged
+D00774,format,,"plain headings, numbered lines"
+D00131,clause_moved,audit_rights,moved unchanged
+D00131,spelling,security,organisational to organizational
+D00131,format,,"caps headings, bullet lines"
+D00737,defined_term_rename,,Customer to Client in every clause
+D00737,spelling,notices,email to e-mail
+D00737,format,,"caps headings, numbered lines"
+D00328,clause_moved,audit_rights,moved unchanged
+D00328,format,,"bold headings, bullet lines"
+D00235,sentence_order,liability,two sentences swapped around the real change
+D00235,spelling,notices,email to e-mail
+D00235,number_style,term_renewal,at least 60 days before the end to at least sixty (60) days before the end
+D00235,format,,"caps headings, bullet lines"
+D00369,number_style,term_renewal,at least 60 days before the end to at least sixty (60) days before the end
+D00369,typo,service_levels,planned maintenance to planned maintainance
+D00369,defined_term_rename,,Customer to Client in every clause
+D00369,format,,"caps headings, numbered lines"
+D00718,number_style,subcontractors,30 days' notice to thirty (30) days' notice
+D00718,format,,"caps headings, numbered lines"
+D00538,spelling,intellectual_property,licence to license
+D00538,number_style,termination,within 30 days of notice to within thirty (30) days of notice
+D00538,format,,"bold headings, bullet lines"
+D00772,number_style,fees_payment,within 30 days to within thirty (30) days
+D00772,clause_moved,audit_rights,moved unchanged
+D00772,defined_term_rename,,Customer to Subscriber in every clause
+D00772,typo,confidentiality,independently developed to independantly developed
+D00772,format,,"hash headings, numbered lines"
+D00666,spelling,security,organisational to organizational
+D00666,typo,confidentiality,independently developed to independantly developed
+D00666,clause_moved,publicity,moved unchanged
+D00666,format,,"caps headings, plain lines"
+D00239,typo,service_levels,planned maintenance to planned maintainance
+D00239,format,,"caps headings, bullet lines"
+D00046,clause_moved,insurance,moved unchanged
+D00046,spelling,security,organisational to organizational
+D00046,typo,confidentiality,independently developed to independantly developed
+D00046,format,,"hash headings, bullet lines"
+D00168,clause_moved,insurance,moved unchanged
+D00168,defined_term_rename,,Customer to Client in every clause
+D00168,spelling,intellectual_property,licence to license
+D00168,format,,"caps headings, bullet lines"
+D00587,typo,publicity,sales materials to sales materails
+D00587,format,,"hash headings, bullet lines"
+D00068,typo,security,good industry practice to good industrey practice
+D00068,clause_moved,insurance,moved unchanged
+D00068,defined_term_rename,,Customer to Client in every clause
+D00068,format,,"hash headings, bullet lines"
+D00612,defined_term_rename,,Customer to Subscriber in every clause
+D00612,typo,confidentiality,independently developed to independantly developed
+D00612,format,,"bold headings, plain lines"

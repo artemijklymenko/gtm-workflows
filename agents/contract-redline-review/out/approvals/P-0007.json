@@ -1,0 +1,29 @@
+{
+  "action": "post_review_note",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:06:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Each invoice is payable within two months of the invoice date.",
+    "Each party's total liability under this Agreement in any contract year is limited to the Fees paid or payable for that c",
+    "The Customer must give prior approval to any press release that names it."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:06:00",
+  "fingerprint": "9650252d7b70047610f13ef2c6187dea3878a39e399b9c9b0fe14cd86883de64",
+  "id": "P-0007",
+  "note": "",
+  "payload": {
+    "changes": 3,
+    "deal_id": "D00235",
+    "review": "out/reviews/D00235.md"
+  },
+  "proposed_by": "redline-agent",
+  "reason": "Review page for the deal owner",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "crm:deal/D00235"
+}

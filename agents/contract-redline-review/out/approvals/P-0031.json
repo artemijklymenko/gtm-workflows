@@ -1,0 +1,29 @@
+{
+  "action": "post_review_note",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:30:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Each party's total liability under this Agreement in any contract year is limited to three times the Fees paid or payabl",
+    "The Supplier shall make the Services available at least 99.95 percent of each calendar month, excluding planned maintena",
+    "Notices must be written and sent to the addresses listed in the Order Form."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:30:00",
+  "fingerprint": "1ff016342bf3f0d19f54f78a13e2f8ecd32b08382be26f3e92a5438c6a7880ac",
+  "id": "P-0031",
+  "note": "",
+  "payload": {
+    "changes": 4,
+    "deal_id": "D00802",
+    "review": "out/reviews/D00802.md"
+  },
+  "proposed_by": "redline-agent",
+  "reason": "Review page for the deal owner",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "crm:deal/D00802"
+}

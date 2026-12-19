@@ -1,0 +1,132 @@
+customer_id,account_id,country,legal_entity,billing_contact_name,billing_contact_email,vat_id,po_required,po_number,billing_frequency,payment_terms_days,billing_currency
+C0001,A0087,France,Orchard Haulage SAS,Tomas Hansen,tomas.hansen@orchardhaulage.example,FR502944106,false,,annually,30,EUR
+C0002,A0287,Spain,Kelderby Bridge Engineering Services S.L.,Tomas Hansen,tomas.hansen@kelderbybridgeengineeringservices.example,,true,PO-549005,annually,30,EUR
+C0003,A0373,France,Drummond Field Services SAS,Jonas Brandt,jonas.brandt@drummondfieldservices.example,FR958,true,PO-628603,annually,30,EUR
+C0004,A0494,France,Harbor Stores SAS,Sofie Vermeer,sofie.vermeer@harborstores.example,FR353381951,false,,annually,30,EUR
+C0005,A0079,Portugal,Kelderby Line Distribution Lda,Henrik Meyer,henrik.meyer@kelderbylinedistribution.example,,false,,quarterly,30,EUR
+C0006,A0105,Spain,,Henrik Dubois,henrik.dubois@junipercrossmarket.example,ES186707407,false,,monthly,30,EUR
+C0007,A0378,France,Cobalt Maintenance SAS,Mateo Dubois,mateo.dubois@cobaltmaintenance.example,FR215,false,,annually,30,EUR
+C0008,A0066,Spain,,Tomas Garcia,tomas.garcia@clearwellcargo.example,ES427992494,false,,annually,30,EUR
+C0009,A0286,Austria,Thornbury Bay Logistics GmbH,Pieter Dubois,pieter.dubois@thornburybaylogistics.example,AT617619472,true,PO-365673,annually,30,EUR
+C0010,A0186,Spain,Tidewell Ridge Market S.L.,Henrik Novak,henrik.novak@tidewellridgemarket.example,ES794581664,false,,annually,30,EUR
+C0011,A0420,Italy,Ashgrove Yard Engineering Services S.r.l.,Jonas Costa,jonas.costa@ashgroveyardengineeringservices.example,IT073010608,false,,annually,30,EUR
+C0012,A0138,Belgium,Foxhollow Cross Cargo BV,Anna Hansen,anna.hansen@foxhollowcrosscargo.example,BE496753189,false,,quarterly,30,EUR
+C0013,A0575,Spain,Kingsmead Point Field Services S.L.,Tomas Costa,accounts@kingsmeadpointfieldservices-old.example,ES374529930,false,,quarterly,30,EUR
+C0014,A0123,Sweden,Willowmere Technical Services AB,Jonas Costa,jonas.costa@willowmeretechnicalservices.example,,false,,quarterly,30,EUR
+C0015,A0011,Spain,Lowmoor Field Services S.L.,Mateo Rossi,mateo.rossi@lowmoorfieldservices.example,ES669256228,true,PO-717346,quarterly,30,EUR
+C0016,A0375,Poland,Marlow Installations Sp. z o.o.,Clara Hansen,clara.hansen@marlowinstallations.example,PL417234499,true,PO-101952,annually,30,EUR
+C0017,A0037,Italy,Kingsmead Cross Logistics S.r.l.,Elise Lindqvist,elise.lindqvist@kingsmeadcrosslogistics.example,IT215805983,true,,annually,30,EUR
+C0018,A0402,Germany,Cobalt Bay Transport GmbH,Marta Lindqvist,marta.lindqvist@cobaltbaytransport.example,DE191966699,false,,annually,30,EUR
+C0019,A0104,Germany,Lockwood Point Field Services GmbH,Luca Garcia,luca.garcia@lockwoodpointfieldservices.example,DE819532547,true,PO-415700,monthly,30,EUR
+C0020,A0052,Germany,Everley Courier GmbH,Henrik Hansen,henrik.hansen@everleycourier.example,DE008672940,true,PO-218190,annually,30,USD
+C0021,A0467,Denmark,,Henrik Lindqvist,accounts@rowanbankengineeringservices-old.example,DK457959214,false,,annually,30,EUR
+C0022,A0543,United Kingdom,Clearwell Maintenance Ltd,,,GB847037817,false,,annually,30,EUR
+C0023,A0331,Denmark,Kelderby Health Services A/S,Sofie Dubois,accounts@kelderbyhealthservices-old.example,DK402271260,false,,annually,45,EUR
+C0024,A0491,France,Ambergate Cross Technical Services SAS,Jonas Hansen,jonas.hansen@ambergatecrosstechnicalservices.example,FR534021857,false,,annually,30,EUR
+C0025,A0290,France,Kelderby Works Cargo SAS,Ines Hansen,ines.hansen@kelderbyworkscargo.example,FR920259815,true,PO-452117,monthly,30,EUR
+C0026,A0593,France,Birchfield Technical Services SAS,Ines Vermeer,ines.vermeer@birchfieldtechnicalservices.example,,false,,annually,30,EUR
+C0027,A0237,Italy,,Clara Costa,clara.costa@rowanbankpointinstallations.example,IT497608315,false,,quarterly,30,EUR
+C0028,A0285,Germany,Ambergate Ridge Field Services GmbH,Henrik Meyer,henrik.meyer@ambergateridgefieldservices.example,DE690614289,true,,annually,30,EUR
+C0029,A0458,Sweden,Pinecrest Technical Services AB,Elise Moreau,elise.moreau@pinecresttechnicalservices.example,SE013400177,false,,quarterly,30,EUR
+C0030,A0533,France,Drummond Gate Field Services SAS,Tomas Moreau,tomas.moreau@drummondgatefieldservices.example,FR486830938,false,,annually,30,EUR
+C0031,A0483,Netherlands,Everley Field Services B.V.,Tomas Dubois,tomas.dubois@everleyfieldservices.example,NL122856993,false,,annually,30,EUR
+C0032,A0530,Austria,Hollin Field Services GmbH,Elise Costa,elise.costa@hollinfieldservices.example,AT206820522,false,,quarterly,30,EUR
+C0033,A0211,France,Silverlake Bridge Engineering Services SAS,Tomas Moreau,tomas.moreau@silverlakebridgeengineeringservices.example,FR594,true,PO-385145,annually,30,EUR
+C0034,A0268,Italy,Fernhill Reach Engineering Services S.r.l.,Anna Rossi,anna.rossi@fernhillreachengineeringservices.example,IT544,false,,annually,30,EUR
+C0035,A0350,Spain,Greywater Technical Services S.L.,Clara Brandt,clara.brandt@greywatertechnicalservices.example,,false,,annually,30,EUR
+C0036,A0048,Spain,Ridgeway Field Services S.L.,Anna Hansen,anna.hansen@ridgewayfieldservices.example,ES003910977,false,,quarterly,30,EUR
+C0037,A0026,Portugal,Copperfield Market Lda,Clara Meyer,clara.meyer@copperfieldmarket.example,PT271238169,true,PO-782961,annually,30,EUR
+C0038,A0112,Spain,Hollin Engineering Services S.L.,Elise Kowal,elise.kowal@hollinengineeringservices.example,ES330068670,false,,annually,30,EUR
+C0039,A0227,United Kingdom,Bellwether Bay Installations Ltd,Luca Garcia,luca.garcia@bellwetherbayinstallations.example,GB254506971,false,,annually,45,EUR
+C0040,A0141,France,Farrowdale Engineering Services SAS,Ines Brandt,ines.brandt@farrowdaleengineeringservices.example,FR082935638,true,PO-441694,annually,30,EUR
+C0041,A0574,Austria,Oakhurst Field Services GmbH,Ines Moreau,ines.moreau@oakhurstfieldservices.example,,false,,annually,30,EUR
+C0042,A0054,Germany,Birchfield Stores GmbH,Marta Dubois,marta.dubois@birchfieldstores.example,DE944020163,false,,annually,30,USD
+C0043,A0160,Poland,Birchfield Bay Technical Services Sp. z o.o.,Sofie Brandt,sofie.brandt@birchfieldbaytechnicalservices.example,PL036679583,false,,annually,30,EUR
+C0044,A0380,Spain,Pendle Maintenance S.L.,Marta Kowal,accounts@pendlemaintenance-old.example,ES270989870,false,,annually,30,EUR
+C0045,A0429,Belgium,Saltmarsh Freight BV,Pieter Lindqvist,pieter.lindqvist@saltmarshfreight.example,BE021718795,false,,monthly,30,EUR
+C0046,A0345,Spain,,Marta Garcia,marta.garcia@whitlockcrosstechnicalservices.example,ES870804228,false,,quarterly,30,EUR
+C0047,A0455,United Kingdom,Northfold Line Freight Ltd,Elise Dubois,elise.dubois@northfoldlinefreight.example,GB948540712,false,,annually,30,EUR
+C0048,A0518,Belgium,Ambergate Yard Technical Services BV,Clara Meyer,clara.meyer@ambergateyardtechnicalservices.example,BE096487415,true,PO-669495,quarterly,30,EUR
+C0049,A0184,Netherlands,Greywater Maintenance B.V.,Ines Meyer,ines.meyer@greywatermaintenance.example,NL353083447,true,,annually,30,EUR
+C0050,A0131,Poland,,Sofie Lindqvist,sofie.lindqvist@copperfieldcrossdistribution.example,PL402989755,false,,annually,30,USD
+C0051,A0238,Poland,Kelderby Ridge Market Sp. z o.o.,Ines Rossi,ines.rossi@kelderbyridgemarket.example,PL462940763,false,,quarterly,30,EUR
+C0052,A0170,Spain,Marlow Stores S.L.,Pieter Vermeer,pieter.vermeer@marlowstores.example,ES427021829,false,,annually,30,EUR
+C0053,A0224,Germany,Maplecross Field Services GmbH,Mateo Novak,mateo.novak@maplecrossfieldservices.example,DE585184653,false,,annually,30,EUR
+C0054,A0358,Spain,Northfold Courier S.L.,Pieter Brandt,pieter.brandt@northfoldcourier.example,ES165006632,true,PO-528545,quarterly,30,USD
+C0055,A0173,Spain,,Marta Novak,marta.novak@junipertechnicalservices.example,ES251445687,false,,quarterly,30,EUR
+C0056,A0421,Ireland,Thornbury Bridge Installations Ltd,Tomas Lindqvist,tomas.lindqvist@thornburybridgeinstallations.example,,false,,annually,30,EUR
+C0057,A0289,France,Northfold Vale Market SAS,Jonas Lindqvist,jonas.lindqvist@northfoldvalemarket.example,,true,,annually,30,EUR
+C0058,A0215,Poland,Copperfield Freight Sp. z o.o.,Sofie Moreau,accounts@copperfieldfreight-old.example,PL277155200,true,,monthly,30,EUR
+C0059,A0282,Spain,Garnet Engineering Services S.L.,Anna Dubois,anna.dubois@garnetengineeringservices.example,ES166,false,,annually,30,EUR
+C0060,A0307,Netherlands,Thornbury Bay Cargo B.V.,Jonas Meyer,jonas.meyer@thornburybaycargo.example,NL253816702,true,,annually,30,USD
+C0061,A0392,Spain,Marlow Works Distribution S.L.,Anna Lindqvist,anna.lindqvist@marlowworksdistribution.example,ES094006627,false,,quarterly,30,EUR
+C0062,A0340,France,Garnet Line Engineering Services SAS,Jonas Lindqvist,jonas.lindqvist@garnetlineengineeringservices.example,,false,,annually,30,EUR
+C0063,A0134,Germany,Bellwether Reach Installations GmbH,Mateo Vermeer,mateo.vermeer@bellwetherreachinstallations.example,DE184671765,false,,annually,30,EUR
+C0064,A0174,France,Zephyr Maintenance SAS,Anna Lindqvist,anna.lindqvist@zephyrmaintenance.example,FR720469894,false,,quarterly,30,EUR
+C0065,A0283,Germany,Lowmoor Installations GmbH,,,DE352101764,false,,quarterly,30,EUR
+C0066,A0009,France,Lowmoor Point Stores SAS,Elise Vermeer,elise.vermeer@lowmoorpointstores.example,FR882,false,,annually,30,EUR
+C0067,A0432,France,Windrush Line Maintenance SAS,Henrik Hansen,henrik.hansen@windrushlinemaintenance.example,,true,PO-226052,annually,30,EUR
+C0068,A0222,Portugal,Umber Vale Distribution Lda,Ines Lindqvist,ines.lindqvist@umbervaledistribution.example,PT263411347,false,,annually,30,EUR
+C0069,A0317,Netherlands,Blackthorn Haulage B.V.,Sofie Kowal,sofie.kowal@blackthornhaulage.example,NL678,true,PO-582851,annually,60,EUR
+C0070,A0488,France,Northfold Home Care SAS,Elise Moreau,elise.moreau@northfoldhomecare.example,FR946900392,false,,annually,30,EUR
+C0071,A0216,France,Larchmoor Maintenance SAS,Luca Hansen,luca.hansen@larchmoormaintenance.example,FR086944431,false,,annually,30,EUR
+C0072,A0388,Italy,Rowanbank Stores S.r.l.,Henrik Dubois,henrik.dubois@rowanbankstores.example,,false,,quarterly,30,EUR
+C0073,A0111,Germany,,Clara Kowal,clara.kowal@lindenridgemaintenance.example,DE878316995,false,,annually,30,EUR
+C0074,A0029,France,Larchmoor Line Installations SAS,Anna Hansen,anna.hansen@larchmoorlineinstallations.example,FR151055904,false,,annually,30,EUR
+C0075,A0301,Italy,Valewood Technical Services S.r.l.,Pieter Lindqvist,pieter.lindqvist@valewoodtechnicalservices.example,IT872930039,false,,annually,30,USD
+C0076,A0436,Belgium,Farrowdale Ridge Home & Garden BV,Ines Garcia,ines.garcia@farrowdaleridgehomegarden.example,BE837521214,false,,annually,30,EUR
+C0077,A0094,Netherlands,Wexcombe Line Technical Services B.V.,,,NL116207955,false,,annually,30,EUR
+C0078,A0231,Italy,,Ines Lindqvist,ines.lindqvist@elmsteadhomegarden.example,IT334188298,true,PO-360452,annually,30,EUR
+C0079,A0255,France,Rowanbank Cross Home Care SAS,Mateo Meyer,mateo.meyer@rowanbankcrosshomecare.example,FR881562625,false,,quarterly,30,EUR
+C0080,A0132,Germany,Northfold Maintenance GmbH,Elise Rossi,accounts@northfoldmaintenance-old.example,DE123314625,false,,quarterly,30,EUR
+C0081,A0573,Germany,,Ines Dubois,ines.dubois@ironbridgeworksinstallations.example,DE972577456,true,,annually,30,EUR
+C0082,A0572,Austria,Hollin Cross Logistics GmbH,Ines Lindqvist,ines.lindqvist@hollincrosslogistics.example,AT524660624,false,,annually,45,EUR
+C0083,A0328,Germany,Stonebrook Works Distribution GmbH,,,DE800473204,true,PO-756041,annually,30,USD
+C0084,A0495,Denmark,Quillgate Logistics A/S,,,DK852020707,true,PO-420520,annually,30,EUR
+C0085,A0374,Germany,Kestrel Engineering Services GmbH,Luca Costa,luca.costa@kestrelengineeringservices.example,DE055012214,true,,annually,30,EUR
+C0086,A0274,France,Foxhollow Ridge Grocers SAS,,,FR627337432,true,PO-807056,quarterly,30,EUR
+C0087,A0299,Belgium,Copperfield Yard Field Services BV,Sofie Brandt,sofie.brandt@copperfieldyardfieldservices.example,BE986605943,false,,quarterly,30,EUR
+C0088,A0385,France,Drummond Maintenance SAS,Mateo Vermeer,mateo.vermeer@drummondmaintenance.example,FR473434866,false,,monthly,30,EUR
+C0089,A0588,Netherlands,,Henrik Brandt,henrik.brandt@ambergatelineinstallations.example,NL706472063,true,,annually,30,EUR
+C0090,A0463,Spain,Kestrel Maintenance S.L.,Marta Hansen,marta.hansen@kestrelmaintenance.example,ES369062229,false,,annually,30,EUR
+C0091,A0516,Germany,Ambergate Technical Services GmbH,Pieter Hansen,pieter.hansen@ambergatetechnicalservices.example,DE566396971,true,,annually,30,EUR
+C0092,A0040,Italy,Fernhill Quay Freight S.r.l.,Anna Lindqvist,anna.lindqvist@fernhillquayfreight.example,,false,,annually,30,EUR
+C0093,A0332,United Kingdom,Stonebrook Line Maintenance Ltd,Clara Hansen,clara.hansen@stonebrooklinemaintenance.example,GB250140069,false,,annually,30,EUR
+C0094,A0469,United Kingdom,Merrow Yard Field Services Ltd,Luca Moreau,luca.moreau@merrowyardfieldservices.example,GB728329609,true,PO-965744,annually,30,EUR
+C0095,A0451,Belgium,Brackenridge Point Technical Services BV,Marta Novak,marta.novak@brackenridgepointtechnicalservices.example,BE067538884,false,,annually,30,EUR
+C0096,A0592,France,Linden Maintenance SAS,,,FR221456663,false,,quarterly,30,USD
+C0097,A0058,Italy,Kestrel Gate Cargo S.r.l.,Tomas Dubois,tomas.dubois@kestrelgatecargo.example,IT457907004,false,,annually,30,EUR
+C0098,A0425,Ireland,Clearwell Grocers Ltd,Mateo Rossi,mateo.rossi@clearwellgrocers.example,IE599,false,,monthly,30,EUR
+C0099,A0124,Netherlands,Blackthorn Cargo B.V.,Tomas Garcia,tomas.garcia@blackthorncargo.example,,true,PO-296612,annually,30,EUR
+C0100,A0359,Germany,,Clara Dubois,clara.dubois@ambergatereachcourier.example,DE614272079,false,,annually,60,EUR
+C0101,A0589,Netherlands,Northfold Logistics B.V.,Pieter Hansen,pieter.hansen@northfoldlogistics.example,NL501801814,true,PO-800294,annually,30,EUR
+C0102,A0395,Germany,Pendle Ridge Courier GmbH,,,DE768616812,false,,monthly,30,EUR
+C0103,A0269,Germany,,Jonas Kowal,jonas.kowal@pendlelogistics.example,DE963510349,false,,annually,30,EUR
+C0104,A0277,Ireland,Brightwell Quay Engineering Services Ltd,Mateo Kowal,mateo.kowal@brightwellquayengineeringservices.example,IE994663875,false,,annually,30,USD
+C0105,A0200,France,Millbrook Yard Freight SAS,Tomas Vermeer,tomas.vermeer@millbrookyardfreight.example,,false,,quarterly,30,EUR
+C0106,A0279,Denmark,,Tomas Dubois,tomas.dubois@rowanbankbaycargo.example,DK305267712,false,,annually,30,EUR
+C0107,A0175,Netherlands,Yarrow Logistics B.V.,Tomas Meyer,accounts@yarrowlogistics-old.example,,false,,annually,30,EUR
+C0108,A0146,United Kingdom,Otterburn Bridge Stores Ltd,Tomas Moreau,tomas.moreau@otterburnbridgestores.example,GB932988728,false,,quarterly,30,EUR
+C0109,A0352,Netherlands,Ashgrove Market B.V.,Clara Kowal,clara.kowal@ashgrovemarket.example,NL019362458,true,PO-967468,annually,30,EUR
+C0110,A0441,France,Pendle Cross Installations SAS,Anna Meyer,anna.meyer@pendlecrossinstallations.example,FR816179602,false,,annually,30,EUR
+C0111,A0063,Netherlands,Umber Cross Cargo B.V.,Marta Moreau,marta.moreau@umbercrosscargo.example,NL116381727,true,,annually,30,EUR
+C0112,A0591,Netherlands,Bellwether Line Installations B.V.,Henrik Kowal,henrik.kowal@bellwetherlineinstallations.example,NL209871449,false,,annually,30,EUR
+C0113,A0226,Sweden,Yarrow Quay Cargo AB,Marta Novak,accounts@yarrowquaycargo-old.example,SE824894634,false,,monthly,30,EUR
+C0114,A0555,Sweden,Gresham Point Retail AB,Mateo Garcia,mateo.garcia@greshampointretail.example,SE709,false,,annually,30,EUR
+C0115,A0130,United Kingdom,Stonebrook Freight Ltd,Tomas Costa,tomas.costa@stonebrookfreight.example,GB733880631,false,,annually,30,EUR
+C0116,A0244,Ireland,,Tomas Rossi,tomas.rossi@oakhurststores.example,IE923402502,false,,annually,30,EUR
+C0117,A0210,Belgium,Willowmere Ridge Transport BV,Clara Hansen,clara.hansen@willowmereridgetransport.example,BE418,false,,monthly,30,EUR
+C0118,A0095,Germany,Harbor Engineering Services GmbH,Henrik Dubois,henrik.dubois@harborengineeringservices.example,DE571874061,true,PO-284219,annually,30,EUR
+C0119,A0519,Germany,Quillgate Bridge Engineering Services GmbH,Mateo Vermeer,mateo.vermeer@quillgatebridgeengineeringservices.example,DE347458527,false,,annually,30,EUR
+C0120,A0147,Germany,Lockwood Yard Stores GmbH,Jonas Rossi,jonas.rossi@lockwoodyardstores.example,DE226645392,false,,annually,30,EUR
+C0121,A0262,France,,Clara Vermeer,clara.vermeer@inglenooklogistics.example,FR541662908,false,,annually,30,EUR
+C0122,A0440,Spain,Saltmarsh Cross Cargo S.L.,Ines Meyer,ines.meyer@saltmarshcrosscargo.example,,false,,annually,30,EUR
+C0123,A0080,Spain,Greywater Distribution S.L.,Tomas Rossi,tomas.rossi@greywaterdistribution.example,ES407309901,false,,annually,45,EUR
+C0124,A0376,Austria,Raventhorpe Stores GmbH,Marta Brandt,marta.brandt@raventhorpestores.example,,false,,monthly,30,EUR
+C0125,A0537,France,Pinecrest Installations SAS,Anna Moreau,accounts@pinecrestinstallations-old.example,FR747216686,false,,annually,30,EUR
+C0126,A0556,France,Umber Works Courier SAS,Marta Costa,marta.costa@umberworkscourier.example,FR424950430,false,,monthly,30,EUR
+C0127,A0218,France,Summerfield Reach Installations SAS,Ines Kowal,ines.kowal@summerfieldreachinstallations.example,,false,,annually,30,EUR
+C0128,A0028,Germany,Merrow Bay Home & Garden GmbH,Sofie Garcia,sofie.garcia@merrowbayhomegarden.example,DE615104566,false,,annually,30,EUR
+C0129,A0225,Poland,,Jonas Kowal,jonas.kowal@fernhillmaintenance.example,PL500191845,false,,monthly,30,EUR
+C0130,A0164,Austria,Cobalt Vale Maintenance GmbH,Sofie Hansen,sofie.hansen@cobaltvalemaintenance.example,,false,,annually,30,EUR
+C0131,A0038,France,Larchmoor Freight SAS,Ines Meyer,ines.meyer@larchmoorfreight.example,FR791988188,false,,annually,30,EUR

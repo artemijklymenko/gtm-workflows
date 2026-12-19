@@ -1,0 +1,44 @@
+{
+  "action": "send_customer_response",
+  "approved_fingerprint": "340f170286b69209ff016939f67bb6b2b1b45fe73e847df39f6a9f545c55a82c",
+  "created_at": "2026-11-30T09:38:00",
+  "decided_at": "2026-11-30T09:39:00",
+  "decided_by": "Security approver S1",
+  "edits": [
+    {
+      "at": "2026-11-30T09:39:00",
+      "by": "Security approver S1",
+      "new_fingerprint": "340f170286b69209ff016939f67bb6b2b1b45fe73e847df39f6a9f545c55a82c",
+      "old_fingerprint": "107a3782540a3141e1b3f4770698208544d328d30d4ff262fefe33323d0b7ed5"
+    }
+  ],
+  "evidence": [
+    "The Supplier shall notify the Customer without undue delay and in any event within 48 hours of becoming aware of a perso"
+  ],
+  "executed_at": "2026-11-30T09:39:00",
+  "expires_at": "2026-12-07T09:38:00",
+  "fingerprint": "340f170286b69209ff016939f67bb6b2b1b45fe73e847df39f6a9f545c55a82c",
+  "id": "P-0039",
+  "note": "Restate the standard clause instead",
+  "payload": {
+    "approver_role": "Security",
+    "deal_id": "D00131",
+    "items": [
+      {
+        "approver": "Security",
+        "change_id": "D00131-C01",
+        "clause": "Data Protection",
+        "response": "restate the standard clause",
+        "wording": "The Supplier shall process Customer Data only on the Customer's documented instructions and in line with applicable data protection law."
+      }
+    ]
+  },
+  "proposed_by": "redline-agent",
+  "reason": "Counter-offer for a change that needs an approver",
+  "result": {
+    "written_to": "crm_writes.jsonl"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "crm:deal/D00131/customer-reply"
+}

@@ -1,0 +1,31 @@
+{
+  "quote_id": "Q-1008",
+  "name": "USD quote with a 12-month and a 24-month line",
+  "currency": "USD",
+  "payment_terms_days": 30,
+  "quote_level_discount_pct": 0,
+  "line_items": [
+    {
+      "name": "Seats",
+      "kind": "recurring",
+      "list_unit_price": 75,
+      "unit_price": 75,
+      "quantity": 30,
+      "line_discount_pct": 0,
+      "billing_frequency": "monthly",
+      "term_months": 12,
+      "auto_renew": false
+    },
+    {
+      "name": "Analytics add-on",
+      "kind": "recurring",
+      "list_unit_price": 9000,
+      "unit_price": 9000,
+      "quantity": 1,
+      "line_discount_pct": 0,
+      "billing_frequency": "annually",
+      "term_months": 24,
+      "auto_renew": false
+    }
+  ]
+}

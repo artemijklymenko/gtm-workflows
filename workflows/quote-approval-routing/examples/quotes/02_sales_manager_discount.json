@@ -1,0 +1,20 @@
+{
+  "quote_id": "Q-1002",
+  "name": "22% discount on a mid-size deal",
+  "currency": "EUR",
+  "payment_terms_days": 30,
+  "quote_level_discount_pct": 0,
+  "line_items": [
+    {
+      "name": "Platform",
+      "kind": "recurring",
+      "list_unit_price": 40000,
+      "unit_price": 40000,
+      "quantity": 1,
+      "line_discount_pct": 22,
+      "billing_frequency": "annually",
+      "term_months": 12,
+      "auto_renew": false
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+scope,key,line_number,field,value
+billing,C0002,,vat_id,ES262976603
+billing,C0003,,vat_id,FR958714384
+billing,C0005,,vat_id,PT502076930
+billing,C0006,,legal_entity,Juniper Cross Market S.L.
+billing,C0007,,vat_id,FR215806838
+billing,C0008,,legal_entity,Clearwell Cargo S.L.
+billing,C0013,,billing_contact_email,tomas.costa@kingsmeadpointfieldservices.example
+billing,C0013,,vat_id,ES452130812
+billing,C0014,,vat_id,SE396509153
+billing,C0017,,po_number,PO-350305
+billing,C0019,,billing_frequency,annually
+billing,C0020,,billing_currency,EUR
+billing,C0021,,legal_entity,Rowanbank Engineering Services A/S
+billing,C0021,,billing_contact_email,henrik.lindqvist@rowanbankengineeringservices.example
+billing,C0022,,billing_contact_name,Tomas Meyer
+billing,C0022,,billing_contact_email,tomas.meyer@clearwellmaintenance.example
+billing,C0023,,billing_contact_email,sofie.dubois@kelderbyhealthservices.example
+billing,C0023,,vat_id,DK506362534
+billing,C0026,,vat_id,FR682589203
+billing,C0027,,legal_entity,Rowanbank Point Installations S.r.l.
+billing,C0027,,vat_id,IT849946825
+billing,C0028,,po_number,PO-884137
+billing,C0033,,vat_id,FR594422393
+billing,C0034,,vat_id,IT544101369
+billing,C0035,,vat_id,ES114888811
+billing,C0036,,vat_id,ES280110984
+billing,C0041,,vat_id,AT685049145
+billing,C0042,,billing_currency,EUR
+billing,C0044,,billing_contact_email,marta.kowal@pendlemaintenance.example
+billing,C0046,,legal_entity,Whitlock Cross Technical Services S.L.
+billing,C0049,,po_number,PO-118414
+billing,C0050,,legal_entity,Copperfield Cross Distribution Sp. z o.o.
+billing,C0050,,billing_currency,EUR
+billing,C0054,,billing_currency,EUR
+billing,C0055,,legal_entity,Juniper Technical Services S.L.
+billing,C0056,,vat_id,IE164326423
+billing,C0057,,vat_id,FR897165755
+billing,C0057,,po_number,PO-375858
+billing,C0058,,billing_contact_email,sofie.moreau@copperfieldfreight.example
+billing,C0058,,po_number,PO-148065
+billing,C0059,,vat_id,ES166109897
+billing,C0060,,po_number,PO-739159
+billing,C0060,,billing_currency,EUR
+billing,C0062,,vat_id,FR834277689
+billing,C0065,,billing_contact_name,Luca Rossi
+billing,C0065,,billing_contact_email,luca.rossi@lowmoorinstallations.example
+billing,C0066,,vat_id,FR882174999
+billing,C0067,,vat_id,FR339405808
+billing,C0069,,vat_id,NL678851661
+billing,C0071,,vat_id,FR625843201
+billing,C0072,,vat_id,IT262819290
+billing,C0073,,legal_entity,Linden Ridge Maintenance GmbH
+billing,C0075,,billing_currency,EUR
+billing,C0077,,billing_contact_name,Ines Garcia
+billing,C0077,,billing_contact_email,ines.garcia@wexcombelinetechnicalservices.example
+billing,C0078,,legal_entity,Elmstead Home & Garden S.r.l.
+billing,C0080,,billing_contact_email,elise.rossi@northfoldmaintenance.example
+billing,C0081,,legal_entity,Ironbridge Works Installations GmbH
+billing,C0081,,po_number,PO-266248
+billing,C0083,,billing_contact_name,Anna Dubois
+billing,C0083,,billing_contact_email,anna.dubois@stonebrookworksdistribution.example
+billing,C0083,,billing_currency,EUR
+billing,C0084,,billing_contact_name,Mateo Lindqvist
+billing,C0084,,billing_contact_email,mateo.lindqvist@quillgatelogistics.example
+billing,C0085,,po_number,PO-915957
+billing,C0086,,billing_contact_name,Clara Costa
+billing,C0086,,billing_contact_email,clara.costa@foxhollowridgegrocers.example
+billing,C0089,,legal_entity,Ambergate Line Installations B.V.
+billing,C0089,,po_number,PO-825503
+billing,C0090,,vat_id,ES461005713
+billing,C0091,,po_number,PO-552770
+billing,C0092,,vat_id,IT717924474
+billing,C0096,,billing_contact_name,Henrik Meyer
+billing,C0096,,billing_contact_email,henrik.meyer@lindenmaintenance.example
+billing,C0096,,billing_currency,EUR
+billing,C0098,,vat_id,IE599279921
+billing,C0099,,vat_id,NL620523387
+billing,C0100,,legal_entity,Ambergate Reach Courier GmbH
+billing,C0101,,vat_id,NL832835389
+billing,C0102,,billing_contact_name,Ines Kowal
+billing,C0102,,billing_contact_email,ines.kowal@pendleridgecourier.example
+billing,C0103,,legal_entity,Pendle Logistics GmbH
+billing,C0104,,vat_id,IE102361149
+billing,C0104,,billing_currency,EUR
+billing,C0105,,vat_id,FR408194916
+billing,C0106,,legal_entity,Rowanbank Bay Cargo A/S
+billing,C0107,,billing_contact_email,tomas.meyer@yarrowlogistics.example
+billing,C0107,,vat_id,NL492414570
+billing,C0111,,po_number,PO-325380
+billing,C0113,,billing_contact_email,marta.novak@yarrowquaycargo.example
+billing,C0114,,vat_id,SE709815836
+billing,C0116,,legal_entity,Oakhurst Stores Ltd
+billing,C0117,,vat_id,BE418756917
+billing,C0121,,legal_entity,Inglenook Logistics SAS
+billing,C0122,,vat_id,ES041235925
+billing,C0124,,vat_id,AT505204420
+billing,C0125,,billing_contact_email,anna.moreau@pinecrestinstallations.example
+billing,C0127,,vat_id,FR694341335
+billing,C0129,,legal_entity,Fernhill Maintenance Sp. z o.o.
+billing,C0130,,vat_id,AT468664732
+crm,Q0029,1,unit_price,22.8
+crm,Q0070,1,term_months,12
+crm,Q0082,1,billing_frequency,quarterly
+crm,Q0113,1,unit_price,14.0
+crm,Q0121,1,term_months,12
+crm,Q0145,1,unit_price,13.3
+crm_quote,Q0111,,payment_terms_days,30
+crm_quote,Q0131,,payment_terms_days,30
