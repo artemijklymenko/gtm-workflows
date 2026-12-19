@@ -73,7 +73,7 @@ Every number is in `config.yaml`. None is tuned on the backtest.
 | Target or in-profile and engaged | Task for the SDR who covers the segment. 8 tasks per SDR per working day, the rest ranked by score and moved to the next working day | A rep can work a limited list. The cap is an assumption |
 | Low engagement or no-show | Nurture track, attended variant or no-show variant, queued by 09:00 on the next working day | Marketing batch |
 | Outside profile, competitor, student | No sales follow-up, reason recorded | Sales time is limited |
-| Suppression | Do-not-contact blocks everything. An open support escalation blocks sales and nurture, not the CSM note. A touch by the same team in the last 5 days turns that team's task into a note | The three cases named in the brief |
+| Suppression | Do-not-contact blocks everything. An open support escalation blocks sales and nurture, not the CSM note. A touch by the same team in the last 5 days turns that team's task into a note | The three cases the design sets out to cover |
 | Opening line | Built only from the question asked, the poll answers and the share watched | No invented context |
 | Clock | Working hours Monday to Friday 09:00 to 17:30. The export lands 20 minutes after the event end. The pipeline takes 6 minutes plus 0.01 minute per row. The reconciliation lands at 14:00 on the next working day | Simulated, no wall clock |
 | Timing target | Open-deal and engaged follow-ups queued within 4 working hours of the event end | Design target, not a measured result |
