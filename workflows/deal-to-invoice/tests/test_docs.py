@@ -6,7 +6,8 @@ HERE = Path(__file__).resolve().parent.parent
 
 def test_readme_quotes_only_numbers_the_code_produced(built):
     _, s, _ = built
-    readme = (HERE / "README.md").read_text(encoding="utf-8") + (HERE / "notes/FINDINGS.md").read_text(encoding="utf-8") + (HERE / "notes/ENGINEERING.md").read_text(encoding="utf-8")
+    readme = ((HERE / "README.md").read_text(encoding="utf-8") + (HERE / "notes/DETAIL.md").read_text(encoding="utf-8") + (HERE / "notes/FINDINGS.md").read_text(encoding="utf-8")
+              + (HERE / "notes/ENGINEERING.md").read_text(encoding="utf-8"))
     for key in ("closed-won deals in the window (all enter the pipeline)", "deals with an accepted quote", "deals with no accepted quote", "ready at close", "ready at close, percent of the window deals", "in the fix queue at close", "fix-queue rows",
                 "deal amount against quote total: differs by more than 1 EUR", "deal amount against quote total: differs by more than 10 percent",
                 "deal amount against quote annual recurring: differs by more than 1 EUR",
@@ -25,36 +26,55 @@ def test_readme_quotes_only_numbers_the_code_produced(built):
         assert str(s[key]) in readme, key
 
 
+PAGE_HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
+
+
+def page_and_detail():
+    """The page and the notes file that holds what used to be on it."""
+    return (HERE / "README.md").read_text(encoding="utf-8") + "\n" + (HERE / "notes/DETAIL.md").read_text(encoding="utf-8")
+
+
+def test_page_has_at_most_900_words_and_the_headings_in_order():
+    page = (HERE / "README.md").read_text(encoding="utf-8")
+    assert re.findall(r"^## (.+)$", page, re.M) == PAGE_HEADINGS
+    assert len(page.split()) <= 900, len(page.split())
+    sec = lambda name: page.split(f"## {name}\n")[1].split("\n## ")[0]
+    assert len(sec("What this does for a revenue team").split()) <= 90
+    assert len([l for l in sec("What it found").splitlines() if l.startswith("- ")]) <= 6
+    assert len([l for l in sec("Limits").splitlines() if l.startswith("- ")]) <= 6
+    limits = sec("Limits").lower()
+    assert "synthetic" in limits and "stand-in" in limits and "not tax advice" in limits and "injected by the same build that detects them" in limits
+    assert "ENGINEERING.md" in sec("More") and "notes/DETAIL.md" in sec("More")
+    assert "Built with an AI coding assistant" not in page
+
+
+def test_detail_file_holds_what_was_cut():
+    detail = (HERE / "notes/DETAIL.md").read_text(encoding="utf-8")
+    assert detail.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
+    heads = re.findall(r"^## (.+)$", detail, re.M)
+    assert heads == ["What this does for a revenue team", "Limits", "What it found", "How the parts work", "What breaks, and how it was found", "What was cut",
+                     "What a real hand-off has that this does not", "Decisions a team would need to make", "Run it"]
+    assert "reports/RUNBOOK.md" in detail and "[glossary](../../../docs/GLOSSARY.md)" in detail
+    assert (HERE / "reports/charts/detection_outage.png").exists() and "](../reports/charts/detection_outage.png)" in detail
+
+
 def test_readme_has_the_required_parts():
-    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    readme = page_and_detail()
     for h in ("## What breaks, and how it was found", "## What was cut", "## Decisions a team would need to make"):
         assert h in readme
-    head = "\n".join(readme.split("\n")[:30]).lower()
-    assert "synthetic" in head and "stand-in" in head and "not tax advice" in head and "## limits" in head
-    lines = readme.split("\n")
-    first30 = "\n".join(lines[:30])
-    assert "## What this does for a revenue team" in readme and "## The workflow on one page" in readme and "## What it found" in readme
-    assert "Limits in short" not in readme
-    assert readme.index("## What this does for a revenue team") < readme.index("## Limits") < readme.index("```mermaid") < readme.index("## What it found") < readme.index("## How the parts work")
-    assert "injected by the same build that detects them" in first30
-    assert "[glossary](../../docs/GLOSSARY.md)" in readme.split("```mermaid")[0]
-    assert "same-day alert" not in readme and "cannot make a second invoice" not in readme
     assert "honoring the keys" in readme.split("## What it found")[1].split("## How the parts work")[0]
-    assert "reports/RUNBOOK.md" in "\n".join(readme.split("\n")[:12]) and "notes/FINDINGS.md" in readme
-    assert readme.index("```mermaid") < readme.index("## What breaks")
-    assert "Built with an AI coding assistant" not in readme
-    assert "(notes/ENGINEERING.md" in readme and len(readme.split()) < 1500
-    assert "stand-in" in readme and "not tax advice" in readme.lower() and "synthetic" in readme.split("##")[0].lower() + readme[:1500].lower()
+    assert "same-day alert" not in readme and "cannot make a second invoice" not in readme
+    assert "notes/FINDINGS.md" in readme and "(ENGINEERING.md" in readme
 
 
 def test_no_first_person_in_the_documents():
-    for name in ("README.md", "notes/ENGINEERING.md", "DESIGN.md", "notes/VALIDATION.md", "notes/CHANGELOG.md"):
+    for name in ("README.md", "notes/DETAIL.md", "notes/ENGINEERING.md", "DESIGN.md", "notes/VALIDATION.md", "notes/CHANGELOG.md"):
         text = (HERE / name).read_text(encoding="utf-8")
         assert not re.search(r"\b(I|I'm|I've|my|me|we|our|us)\b", re.sub(r"`[^`]*`", "", text)), name
 
 
 def test_readme_has_the_hand_off_section_and_the_ci_note():
-    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    readme = page_and_detail()
     assert "## What a real hand-off has that this does not" in readme
     assert "has a job for this folder" in readme and "not in the repo's CI file yet" not in readme
     summary = (HERE / "reports" / "SUMMARY.md").read_text(encoding="utf-8")
@@ -71,3 +91,4 @@ def test_the_in_short_section_exists_and_is_at_most_ten_lines():
     low = m.group(1).lower()
     assert "rule:" in low and "boundary:" in low and "decision" in low and "result on the synthetic data" in low
     assert _readme.index("## What this does for a revenue team") < _readme.index("## In short") < _readme.index("## The workflow on one page")
+    assert [l.split(":")[0] for l in lines] == ["- Rule", "- Boundary", "- Decision for a team", "- Result on the synthetic data"]
