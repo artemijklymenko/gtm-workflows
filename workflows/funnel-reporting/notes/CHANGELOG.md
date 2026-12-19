@@ -13,3 +13,4 @@
 - 2026-12-11: Review: amounts above a limit and deals created after the as-of date are quarantined, a missing deals column in the spend generator ends in a plain message.
 - 2026-12-11: Review: headline win rate rows name their creation months and say open deals count as not won, velocity inputs described as untested, channel-only spend stated, planted-segment check described as not blind, replay of the guard at earlier month ends.
 - 2026-12-11: Review: leak finder ignores gaps under 5 points.
+- 2026-12-11: Added the metric definitions as SQL in sql/, a runner (run_sql.py) and tests that match the SQL to the Python on the committed data.

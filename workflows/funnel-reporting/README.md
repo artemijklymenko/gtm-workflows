@@ -83,7 +83,10 @@ The data is synthetic (an invented company, Nethbrook). Figures are from the run
 pip install -r workflows/funnel-reporting/requirements.txt
 python workflows/funnel-reporting/run.py
 python -m pytest workflows/funnel-reporting -q
+python workflows/funnel-reporting/run_sql.py 04_win_rate
 ```
+
+The metric definitions also exist as SQL in `sql/`, one file per metric or small group. `run_sql.py` runs one file against the same data. Without a file name it lists them.
 
 Terms are in the [glossary](../../docs/GLOSSARY.md). Setup notes are in [RUNNING.md](../../docs/RUNNING.md). The company is described in [company/README.md](../../company/README.md). The design is in [DESIGN.md](DESIGN.md).
 
