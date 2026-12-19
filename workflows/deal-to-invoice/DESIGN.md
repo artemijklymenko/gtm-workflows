@@ -191,12 +191,12 @@ The runbook (`reports/RUNBOOK.md`, generated with the config values) says what t
 
 ## 11. The one step to cut
 
-Calendar-aligned proration of the first period. It is the largest source of extra invoices (a stub at both ends) and of rounding rules, for amounts a customer sees once. Anniversary billing (periods that start on the service start date) needs none of it. Proration is built because the brief asks for it where config says so, with a tested all-off path. The default config turns it on for monthly and quarterly billing only, so that the path is exercised. Setting all three flags to false is the cut. The step recommended to cut is therefore on by default, and it is the source of the one-day stub invoice in open decision 13 (README). Whether it stays in is the owner's decision (section 12, item 2).
+Calendar-aligned proration of the first period. It is the largest source of extra invoices (a stub at both ends) and of rounding rules, for amounts a customer sees once. Anniversary billing (periods that start on the service start date) needs none of it. Proration is built because the brief asks for it where config says so, with a tested all-off path. The default config turns it on for monthly and quarterly billing only, so that the path is exercised. Setting all three flags to false is the cut. The step recommended to cut is therefore on by default, and it is the source of the one-day stub invoice in open decision 13 (README). Whether it stays in is a team decision (section 12, item 2).
 
-## 12. Open decisions (owner to confirm)
+## 12. Open decisions
 
 1. Seller country and the VAT table.
-2. Whether proration stays in at all (section 11). It is the step recommended to cut, the default config leaves it on, and it is the source of the one-day stub invoice in README open decision 13. The owner decides.
+2. Whether proration stays in at all (section 11). It is the step recommended to cut, the default config leaves it on, and it is the source of the one-day stub invoice in README open decision 13. The team decides.
 3. Which gate checks block invoicing and which only warn. All block in this build.
 4. Retry limit, backoff and the daily dead-letter redrive. With 6 attempts the waits are 15, 30, 60, 120 and 240 minutes. The 8-hour cap in `config.yaml` is never reached at this setting.
 5. Monitor thresholds and the reconciliation grace period.

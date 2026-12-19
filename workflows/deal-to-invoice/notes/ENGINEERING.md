@@ -50,7 +50,7 @@ One idempotency key per invoice (a label that lets finance recognise a repeat of
 - Writing the invoice number back to the CRM and routing alerts to people.
 - A fix that introduces a new gap. In the simulation every fix works.
 
-The one step to cut first, if scope has to shrink: calendar proration of the first period (`DESIGN.md` section 11). Setting its three flags to false is a tested path. The default config leaves proration on for monthly and quarterly billing, so the build recommends a cut that it does not make. Proration is also the source of the one-day first invoice in open decision 13. Whether it stays in is the owner's decision (open decision 2).
+The one step to cut first, if scope has to shrink: calendar proration of the first period (`DESIGN.md` section 11). Setting its three flags to false is a tested path. The default config leaves proration on for monthly and quarterly billing, so the build recommends a cut that it does not make. Proration is also the source of the one-day first invoice in open decision 13. Whether it stays in is a team decision (open decision 2).
 
 ## What a real hand-off has that this does not
 
