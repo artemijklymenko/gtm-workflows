@@ -191,7 +191,7 @@ The runbook (`reports/RUNBOOK.md`, generated with the config values) says what t
 
 ## 11. The one step to cut
 
-Calendar-aligned proration of the first period. It is the largest source of extra invoices (a stub at both ends) and of rounding rules, for amounts a customer sees once. Anniversary billing (periods that start on the service start date) needs none of it. Proration is built because the brief asks for it where config says so, with a tested all-off path. The default config turns it on for monthly and quarterly billing only, so that the path is exercised. Setting all three flags to false is the cut. The step recommended to cut is therefore on by default, and it is the source of the one-day stub invoice in open decision 13 (README). Whether it stays in is a team decision (section 12, item 2).
+Calendar-aligned proration of the first period. It is the largest source of extra invoices (a stub at both ends) and of rounding rules, for amounts a customer sees once. Anniversary billing (periods that start on the service start date) needs none of it. Proration is built, used where config says so, with a tested all-off path. The default config turns it on for monthly and quarterly billing only, so that the path is exercised. Setting all three flags to false is the cut. The step recommended to cut is therefore on by default, and it is the source of the one-day stub invoice in open decision 13 (README). Whether it stays in is a team decision (section 12, item 2).
 
 ## 12. Open decisions
 
