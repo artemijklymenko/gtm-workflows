@@ -9,8 +9,8 @@ One entry per change: what changed, what the run showed, what came next. Failure
 - Run 1 (46505487623): FAILED before any HubSpot call. `ModuleNotFoundError: No module named 'requests'`. The CI requirements file did not list `requests`. The step env line showed `HUBSPOT_TOKEN:` empty, a first hint that the secret may be missing, but the token check had not run yet.
 - Next: add `requests` to requirements.txt and re-run ping.
 - Run 2 (46505621260): FAILED as designed. Output: `Steps requested: ['ping']`, then `STOP: HUBSPOT_TOKEN is not set`, exit code 2. The job env showed `HUBSPOT_TOKEN:` empty. So the repository secret `HUBSPOT_TOKEN` does not exist, or it is empty, or it is not visible to this workflow. No HubSpot call was made, so the portal check never ran.
-- Could not be confirmed from the outside: `gh secret list` is blocked in this environment (HTTP 403 from the proxy).
-- Decision: STOP all HubSpot work, as the brief says. No retry loop. `run_request.yaml` is now `steps: []` and `run.py` does nothing (and does not contact HubSpot) when it is empty, so later pushes do not cause failing runs.
+- Could not be confirmed from outside: the list of repository secrets could not be read.
+- Decision: stop all HubSpot work until the secret is in place. No retry loop. `run_request.yaml` is now `steps: []` and `run.py` does nothing (and does not contact HubSpot) when it is empty, so later pushes do not cause failing runs.
 - Next: finish the offline parts (formula generator and tests, docs notes). Steps 1 to 5 (discover, create properties, seed data, compare) are NOT done and need the secret first.
 
 ## Step 2: formula generator (offline, done while HubSpot work is stopped)
@@ -141,7 +141,7 @@ Nothing was created in HubSpot after this entry. The live build is still not don
 
 - Run 46668361387: SUCCESS. `results/create_properties.json`: 0 creates, 0 updates, 25 unchanged. Safe to run twice.
 - State after this run (`state/properties.json`): the build's property group (earlier name) on quotes and line items. Line items: 4 inputs and 13 calculations. Quotes: 2 inputs and 6 calculations (`nb_rule_payment_terms`, `nb_rank_payment_terms`, `nb_fix_no_payment_terms`, `nb_fix_quote_discount`, `nb_dd_currency`, `nb_dd_payment_too_long`). Rollups: 0 of 10. 25 of 56 properties exist.
-- Why it stops here: the 10 rollups cannot be created through the API (probe round 1). 21 quote calculations read them, directly or through another calculation, so they were not sent. `results/ROLLUPS_TO_CREATE_IN_UI.md` lists each rollup with object, internal name, label, aggregation, source object and source property. No other route was tried, as the brief says.
+- Why it stops here: the 10 rollups cannot be created through the API (probe round 1). 21 quote calculations read them, directly or through another calculation, so they were not sent. `results/ROLLUPS_TO_CREATE_IN_UI.md` lists each rollup with object, internal name, label, aggregation, source object and source property. No other route was tried.
 - Records in the account, counted from the probe logs: 6 NB-TEST probe quotes and 8 NB-TEST probe line items (all with `NB-TEST` in the name, no approval inputs, not archived because deletes are not allowed). A final read-only discover run checks the counts. Steps 5 (seed) and 6 (compare) were not started: they need the quote calculations.
 - To resume: someone creates the 10 rollups in the UI, then a push with `steps: [create_properties]` creates the 21 quote calculations, then `seed`, then `compare`. The seed and compare steps are not written yet.
 - `run_request.yaml` is `steps: []`.

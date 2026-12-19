@@ -83,7 +83,7 @@ Still open:
 
 ## 7. Open decisions
 
-- The policy numbers in the YAML are a first draft. Please review them.
+- The policy numbers in the YAML are defaults. A deal desk would set its own.
 - The approver roles: Sales Manager, VP Sales, Finance, Deal Desk.
 - Should Finance be a second sequential step instead of "highest wins"? Today a quote that needs VP Sales and Finance goes to Finance only.
 - Discount limits by band: the Sales Manager approves up to 20% in band A, 25% in band B and 15% in band C. Is the rise from A to B, and the fall in C, intended? It was a first-draft choice.
@@ -92,7 +92,7 @@ Still open:
 - Deal splitting: quotes are judged one at a time, so a deal split into two quotes can stay below a band or tier edge. Is that acceptable, or should related quotes be added up?
 - List price source: the policy trusts the list price on the line. Should it be filled from the product catalogue and locked?
 - One-time credits: a one-time line with a negative price now sends the quote to deal desk (`one_time_credit`). Before, one-time lines were ignored completely, so a one-time credit hid a discount and the quote could auto-approve. Is deal desk the right place, or should the credit count as a discount for the bands? Positive one-time lines stay ignored.
-- Sanity limits on line values: a quantity above 1,000,000, or a unit price or list unit price above 10,000,000 (by size, for credits too), goes to deal desk as malformed input. The numbers are first-draft guesses and sit in the YAML. Please confirm or change them.
+- Sanity limits on line values: a quantity above 1,000,000, or a unit price or list unit price above 10,000,000 (by size, for credits too), goes to deal desk as malformed input. The numbers are first-draft guesses and sit in the YAML. A team would confirm or change them.
 
 ## 8. Amendments
 

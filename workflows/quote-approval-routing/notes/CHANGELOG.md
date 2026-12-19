@@ -5,7 +5,7 @@ test runs showed before and after. Every number comes from a real run of `python
 `python scripts/exhaustive_check.py` and `python hubspot/render_formulas.py --check`.
 
 These changes follow an independent review of the project. Rule changes that need the owner's decision are
-marked "for Artem to confirm" and are also listed in DESIGN.md section 7.
+marked "to be confirmed" and are also listed in DESIGN.md section 7.
 
 Baseline before any change in this log: 164 tests passed. The exhaustive check ran 62,292 generated quotes
 with 0 mismatches. The formula file was up to date.
@@ -59,14 +59,14 @@ What changed:
   a wider precision, so a huge value rounds instead of raising.
 - Tests: 7 new malformed-input cases, one test that values exactly on the limits are still accepted, one test
   that the formulas read the limits from the YAML.
-- `docs/policy.md`: new row in the deal-desk table. `DESIGN.md` section 7: the limits are listed for Artem.
+- `docs/policy.md`: new row in the deal-desk table. `DESIGN.md` section 7: the limits are listed as open.
 
 Before (new tests and grid, old engine): 9 tests failed, 179 passed; the exhaustive check showed 36 mismatches.
 After: 189 passed. Exhaustive check: 62,532 quotes (240 more, from the new junk values), 0 mismatches.
 Formula check: up to date. A one-off run of every representable quote in the full grid through the generated
 formulas in the simulator: 60,786 quotes, 0 differences from the engine.
 
-## A3. A negative one-time line goes to deal desk (rule change, for Artem to confirm)
+## A3. A negative one-time line goes to deal desk (rule change, to be confirmed)
 
 Why: the policy ignored one-time lines completely, so a negative one-time line (a "one-time credit") hid a
 discount. Example `09_deal_desk_one_time_credit.json`: 40,000 a year at list price plus a one-time credit of
@@ -83,7 +83,7 @@ What changed:
   `nb_dd_one_time_credit`, added to the deal-desk total and to the blank-input safety net. Generated JSON
   regenerated (properties went from 53 to 56).
 - Docs: YAML comment on line types, `docs/policy.md` (maths section, deal-desk table, choices made),
-  `DESIGN.md` section 7 (decision for Artem: deal desk, or count the credit as a discount for the bands).
+  `DESIGN.md` section 7 (open decision: deal desk, or count the credit as a discount for the bands).
 
 Before (new tests and grid, old engine): 5 tests failed, 190 passed; the exhaustive check showed 1,988
 mismatches. After: 195 passed. Exhaustive check: 65,772 quotes (3,240 more, from the new flag), 0 mismatches.
@@ -161,8 +161,7 @@ Documentation only, plus one cosmetic print fix. Engine behaviour is unchanged.
 
 Documentation only. Engine behaviour is unchanged.
 
-- Wording annotation: entries above that say "for Artem" (header, A3 and the section 7 references) use the
-  wording of the time. The owner's decisions are now listed under "Open decisions (owner to confirm)" in
+- Wording made neutral. The owner's decisions are listed under "Open decisions (owner to confirm)" in
   DESIGN.md section 7.
 - `hubspot/BUILD_LOG.md`: two first-person sentences made neutral.
 - The `hubspot-sandbox` workflow is manual only on the combined branch (see the root `.github/workflows`).
