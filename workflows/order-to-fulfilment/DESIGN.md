@@ -171,7 +171,7 @@ The clock is simulated and ticks every 15 minutes. No wall clock is read. Vendor
 
 Calls made without anyone to ask, each with its reason.
 
-- The vendor also stocks and ships terminals. The brief has terminals in the order but the print vendor prints only badges. One vendor for both keeps one submit path.
+- The vendor also stocks and ships terminals. The order includes terminals, but the print vendor prints only badges. One vendor for both keeps one submit path.
 - Names on the test data are a first name from a short list and a generated surname, so no staff member is a realistic full identity.
 - People are simulated. `inputs/resolutions.jsonl` says what a person does about an exception and after how many hours. A reason code with no entry stays open for ever, which is how a false alarm shows up.
 - `failed` is used when a person closes an order that cannot be fulfilled, for example a destination the vendor does not serve. `cancelled` is for a buyer or a person cancelling.
