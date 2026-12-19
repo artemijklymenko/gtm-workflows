@@ -13,7 +13,10 @@ import check_repo  # noqa: E402
 
 FIRST_PERSON = check_repo.FIRST_PERSON
 
-README = (HERE / "README.md").read_text()
+PAGE = (HERE / "README.md").read_text()
+DETAIL = (HERE / "notes" / "DETAIL.md").read_text()
+README = DETAIL  # the sections that used to be on the page now live in notes/DETAIL.md under their old headings
+PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
 REG = json.loads((HERE / "out" / "registry.json").read_text())
 TEXT_SUFFIXES = {".md", ".py", ".yaml", ".txt", ".json"}
 
@@ -26,9 +29,18 @@ def test_readme_follows_the_pattern_and_the_length():
     heads = re.findall(r"^## (.+)$", README, re.M)
     assert heads == ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it",
                      "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
-    assert 120 <= len(README.splitlines()) <= 160
-    assert README.startswith("# ")
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert PAGE.startswith("# ")
     assert len(README.split("## What this does")[1].split("##")[0].split()) <= 120
+
+
+def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
+    assert re.findall(r"^#{1,2} .+$", PAGE, re.M)[1:] == ["## " + h for h in PAGE_HEADS]
+    assert len(PAGE.split()) <= 900
+    assert re.findall(r"```mermaid\n.*?```", PAGE, re.S) == re.findall(r"```mermaid\n.*?```", DETAIL, re.S)
+    short = PAGE.split("## In short")[1].split("## The workflow")[0]
+    assert re.findall(r"^- ([A-Za-z ]+):", short, re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
+    assert "rules baseline" in short
 
 
 def test_the_registry_row_in_the_readme_is_the_line_in_the_registry():
@@ -132,9 +144,9 @@ def test_the_changelog_dates_every_line():
 
 
 def test_charts_exist_and_the_readme_embeds_them():
-    for name in re.findall(r"\]\((reports/charts/[\w.]+)\)", README):
+    for name in re.findall(r"\]\(\.\./(reports/charts/[\w.]+)\)", README):
         assert (HERE / name).stat().st_size > 5000
-    assert README.count("reports/charts/") == 3
+    assert README.count("../reports/charts/") == 3
 
 
 def test_generation_is_deterministic(policy):
