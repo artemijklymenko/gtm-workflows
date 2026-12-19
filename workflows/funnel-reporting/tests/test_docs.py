@@ -6,6 +6,7 @@ from funnelpack import config, dictionary
 
 B = config.BUILD_DIR
 README = (B / "README.md").read_text()
+DETAIL = (B / "notes" / "DETAIL.md").read_text()  # what used to be on the page
 PACK = (B / "reports" / "FUNNEL_PACK_2026-11-30.md").read_text()
 
 
@@ -41,19 +42,45 @@ def test_required_files_exist():
     assert (B / "requirements.txt").read_text().split() == ["pyyaml>=6.0", "pytest>=8.0", "matplotlib>=3.8"]
 
 
-def test_readme_length_and_order():
-    lines = README.splitlines()
-    assert 120 <= len(lines) <= 160, len(lines)
-    heads = [l for l in lines if l.startswith("#")]
+def test_readme_is_short_and_has_the_nine_headings_in_order():
+    assert len(README.split()) <= 900, len(README.split())
+    heads = [l for l in README.splitlines() if l.startswith("#")]
     assert heads[0].startswith("# ")
     assert [h[3:] for h in heads[1:]] == [
+        "What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits",
+        "In a real stack", "Run it", "More"]
+    assert len(heads) == 9
+
+
+def test_detail_file_keeps_the_old_sections_in_order():
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    heads = [l[3:] for l in DETAIL.splitlines() if l.startswith("## ")]
+    assert heads == [
         "What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data",
         "How the parts work", "Run it", "When it stops working", "The step to cut", "Limits",
         "Decisions a team would need to make", "What broke while building it"]
 
 
+def test_in_short_has_the_four_bullets():
+    bullets = [l for l in section(README, "In short").splitlines() if l.startswith("- ")]
+    assert [b.split(":")[0] for b in bullets] == ["- Rule", "- Boundary", "- Decision for a team", "- Result on the synthetic data"]
+
+
+def test_more_links_resolve():
+    for target in re.findall(r"\]\(([^)#]+)\)", section(README, "More")):
+        assert (B / target).exists(), target
+
+
+def test_sql_claim_matches_the_dictionary_and_the_sql_folder():
+    names = [m["name"] for m in yaml.safe_load((B / "metrics.yaml").read_text())["metrics"]]
+    found = section(README, "What it found")
+    assert "%d of %d metrics" % (len(names), len(names)) in found
+    assert (B / "sql").is_dir() and "`sql/`" in found
+    assert "run_sql.py" in section(README, "Run it")
+
+
 def test_what_this_does_is_short():
-    assert len(section(README, "What this does for a revenue team").split()) <= 120
+    assert len(section(README, "What this does for a revenue team").split()) <= 90
 
 
 def test_mermaid_node_count():
@@ -63,7 +90,7 @@ def test_mermaid_node_count():
 
 
 def test_see_it_run_lines_come_from_the_pack():
-    blocks = re.findall(r"```\n(.*?)```", section(README, "See it run"), re.S)
+    blocks = re.findall(r"```\n(.*?)```", section(DETAIL, "See it run"), re.S)
     assert len(blocks) >= 3
     pack_lines = set(PACK.splitlines())
     for b in blocks:
@@ -80,8 +107,10 @@ def test_charts_embedded_and_present():
 
 def test_numbers_in_the_readme_come_from_the_run_files():
     c = corpus()
-    for title in ("See it run", "Results on the test data", "The step to cut", "Limits"):
-        body = re.sub(r"```.*?```", "", section(README, title), flags=re.S)
+    pages = [(DETAIL, "See it run"), (DETAIL, "Results on the test data"), (DETAIL, "The step to cut"), (DETAIL, "Limits"),
+             (README, "In short"), (README, "What it found"), (README, "Limits")]
+    for page, title in pages:
+        body = re.sub(r"```.*?```", "", section(page, title), flags=re.S)
         for tok in re.findall(r"\d[\d,]*(?:\.\d+)?%?", body):
             t = tok.rstrip(",")
             if len(t.replace(",", "").replace(".", "").replace("%", "")) < 2 and "." not in t:
@@ -91,12 +120,12 @@ def test_numbers_in_the_readme_come_from_the_run_files():
 
 def test_small_counts_in_the_readme_match_the_run():
     facts = {e["id"]: e["text"] for e in json.loads((B / "out" / "pack_facts.json").read_text())}
-    res = section(README, "Results on the test data")
+    res = section(DETAIL, "Results on the test data")
     assert "Five creation months" in res and "2025-12 to 2026-04" in res
     assert "Of the 9 headline rows" in res and "8 moved" in res
     assert re.search(r"%s of the %s tested rows|%s of the %s rows" % ("8", "9", "8", "9"), PACK)
     assert facts["velocity_quiet_inputs"] == "1" and facts["velocity_untested_inputs"] == "2"
-    cut = section(README, "The step to cut")
+    cut = section(DETAIL, "The step to cut")
     assert "none of its four inputs shows a called change" in cut and "untested" in cut
     assert "All 5 planted spend problems" in res
     assert "5 of 5 planted problems found" in (B / "notes/VALIDATION.md").read_text()
@@ -122,7 +151,7 @@ def test_build_yaml_schema():
 
 
 def test_what_broke_section_is_filled_in():
-    body = section(README, "What broke while building it").strip()
+    body = section(DETAIL, "What broke while building it").strip()
     bullets = [l for l in body.splitlines() if l.startswith("- ")]
     assert 3 <= len(bullets) <= 6 and "Filled in after" not in body
     assert "separate review" in body

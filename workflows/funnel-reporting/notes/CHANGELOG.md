@@ -14,3 +14,4 @@
 - 2026-12-11: Review: headline win rate rows name their creation months and say open deals count as not won, velocity inputs described as untested, channel-only spend stated, planted-segment check described as not blind, replay of the guard at earlier month ends.
 - 2026-12-11: Review: leak finder ignores gaps under 5 points.
 - 2026-12-11: Added the metric definitions as SQL in sql/, a runner (run_sql.py) and tests that match the SQL to the Python on the committed data.
+- 2026-12-11: Short page of nine sections, the removed text moved to notes/DETAIL.md, page tests updated.
