@@ -6,9 +6,13 @@ from decimal import Decimal
 import yaml
 from commcalc.common import BUILD
 
-README = (BUILD / "README.md").read_text(encoding="utf-8")
-HEADINGS = ["What this does for a revenue team", "The workflow on one page", "See it run", "Results on the test data", "How the parts work", "Run it",
-            "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
+PAGE = (BUILD / "README.md").read_text(encoding="utf-8")
+DETAIL = (BUILD / "notes" / "DETAIL.md").read_text(encoding="utf-8")
+README = PAGE + "\n" + DETAIL  # the page and the notes file that holds what used to be on it
+HEADINGS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack",
+            "Run it", "More"]
+DETAIL_HEADINGS = ["What this does for a revenue team", "See it run", "Results on the test data", "How the parts work", "Run it",
+                   "When it stops working", "The step to cut", "Limits", "Decisions a team would need to make", "What broke while building it"]
 
 
 def summary():
@@ -33,20 +37,37 @@ def all_text_files():
 
 
 def test_readme_has_the_headings_in_order_and_the_right_length():
-    found = re.findall(r"^## (.*)$", README, flags=re.M)
+    found = re.findall(r"^## (.*)$", PAGE, flags=re.M)
     assert found == HEADINGS
-    assert README.startswith("# ")
-    assert 120 <= len(README.splitlines()) <= 160
+    assert PAGE.startswith("# ")
+    assert len(PAGE.split()) <= 900, len(PAGE.split())
+    assert re.findall(r"^## (.*)$", DETAIL, flags=re.M) == DETAIL_HEADINGS
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.\n")
     assert "separate review" in section("What broke while building it")
 
 
+def test_in_short_has_four_bullets():
+    sec = re.search(r"^## In short\n(.*?)(?=^## )", PAGE, flags=re.S | re.M).group(1)
+    assert [l.split(":")[0] for l in sec.splitlines() if l.startswith("- ")] == ["- Rule", "- Boundary", "- Decision for a team", "- Result on the synthetic data"]
+    assert "8.95%" in sec and "576" in sec
+
+
+def test_page_numbers_come_from_the_files():
+    s = summary()
+    found = re.search(r"^## What it found\n(.*?)(?=^## )", PAGE, flags=re.S | re.M).group(1)
+    assert len([l for l in found.splitlines() if l.startswith("- ")]) <= 6
+    for e in (fmt(s["commission_total_eur"]), s["cost_pct_of_bookings"], s["team_attainment_pct"], fmt(s["clawback_eur"]),
+              fmt(s["dispute_eur"]), fmt(s["accrual_at_as_of_eur"]), fmt(s["held_for_review_eur"]), fmt(s["adjustment_net_eur"])):
+        assert e.lstrip("-") in found, e
+
+
 def test_what_it_does_is_short():
-    words = re.findall(r"\b\w+\b", section("What this does for a revenue team").split("The plan is an invented")[0])
-    assert len(words) <= 120
+    words = re.findall(r"\b\w+\b", re.search(r"^## What this does for a revenue team\n(.*?)(?=^## )", PAGE, flags=re.S | re.M).group(1))
+    assert len(words) <= 90
 
 
 def test_workflow_diagram_has_8_to_16_nodes():
-    block = re.search(r"```mermaid\n(.*?)```", README, flags=re.S).group(1)
+    block = re.search(r"```mermaid\n(.*?)```", PAGE, flags=re.S).group(1)
     nodes = set(re.findall(r"^\s*(\w+)\[", block, flags=re.M)) | set(re.findall(r"-->\s*(?:\|[^|]*\|\s*)?(\w+)\[", block))
     assert 8 <= len(nodes) <= 16, nodes
 
@@ -93,7 +114,7 @@ def test_every_large_number_in_the_results_appears_in_a_written_file():
 def test_validation_numbers_match_the_readme():
     text = (BUILD / "notes/VALIDATION.md").read_text()
     m = re.search(r"Lines that agree to the cent: (\d+)", text)
-    assert f"all {m.group(1)} compared lines" in README
+    assert f"all {m.group(1)} compared lines" in PAGE
     assert "Lines that differ: 0." in text
 
 
@@ -115,7 +136,7 @@ def test_charts_exist_and_are_embedded():
     for name in ("attainment_and_payout", "cost_curve", "payout_by_component"):
         assert (BUILD / "reports" / "charts" / f"{name}.png").stat().st_size > 5000
     for name in ("attainment_and_payout", "cost_curve"):
-        assert f"reports/charts/{name}.png" in README
+        assert f"reports/charts/{name}.png" in README  # page and notes together
     assert "charts/payout_by_component.png" in (BUILD / "reports" / "PLAN_COST.md").read_text()
 
 
@@ -165,3 +186,9 @@ def test_readme_runbook_rows_each_have_a_test_behind_them():
     chaos = (BUILD / "tests" / "test_chaos.py").read_text() + (BUILD / "tests" / "test_ledger.py").read_text() + (BUILD / "tests" / "test_finance.py").read_text()
     for needle in ("missing_shared_file", "optional_files", "malformed_deal_rows", "malformed_change_rows", "edited_stops_the_run", "reports_the_closed_one", "reconciliation_catches"):
         assert needle in chaos, needle
+
+
+def test_limits_on_the_page_are_short_and_honest():
+    lim = re.search(r"^## Limits\n(.*?)(?=^## )", PAGE, flags=re.S | re.M).group(1)
+    assert len([l for l in lim.splitlines() if l.startswith("- ")]) <= 6
+    assert "synthetic" in lim and "invented" in lim and "real-world" in lim
