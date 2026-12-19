@@ -55,7 +55,7 @@ Outputs: `out/tool_costs.csv`, `out/seat_review.csv`, `out/seat_rightsizing.csv`
 | As-of date | 2026-11-30 | Same as the shared data. No clock is read. |
 | Active seat | A person holding the seat made at least 1 key action in the last 2 calendar months (October and November 2026, 61 days) | Logins alone do not show use. Usage is monthly, so 60 days becomes two whole months. |
 | Under-used seat | Active, but under 5 key actions in those two months | Kept in the base case, offered as an upside. |
-| Seat types | `admin` and `integration` seats are never called unused | A service account does not log in. An admin seat may be opened twice a year. They are listed for the owner to confirm. |
+| Seat types | `admin` and `integration` seats are never called unused | A service account does not log in. An admin seat may be opened twice a year. They are listed for the team to confirm. |
 | Grace | A seat assigned in the last 30 days is not called unused | A new joiner has had no time to use it. |
 | Leaver seat | Held by a user whose leave date is on or before the as-of date | Removed at renewal whatever the usage. |
 | Headroom | 10 percent above the seats still needed, rounded up, never above seats bought | Hiring is possible before the next renewal. |
@@ -152,5 +152,5 @@ Seats never used. Seats of people who left. Seats that lapsed (used earlier, non
 8. A usage month with no row is counted as zero actions and noted as a warning. It is not quarantined. A contract with more seats assigned than bought is kept and reported as a true-up risk.
 9. Two more false alarms were planted so the validation has something to report: three quarterly users (a seat that is needed but shows no action in two months) and, by chance, one light user with no action in either month.
 10. Tools without a valid contract are left out of costing, the calendar and the plan. A pair that includes one is not used to retire the other.
-11. Review amendment: a seat with no key action in the two-month window but one within the last four months is called quiet. It is not cut, not counted as active, and is listed for the owner. The first version called the three planted quarterly users unused and put their seats into the right-sizing and retire items. A user who returns less often than every four months still looks unused.
+11. Review amendment: a seat with no key action in the two-month window but one within the last four months is called quiet. It is not cut, not counted as active, and is listed for review. The first version called the three planted quarterly users unused and put their seats into the right-sizing and retire items. A user who returns less often than every four months still looks unused.
 12. Review amendment: the run stops when more than a quarter of the seats have no usage row in a month of the active window, because a cut-off export made every seat look unused and raised the saving. A contract price above 2,000 a seat a month (1,000,000 a year flat), more than 5,000 seats or a notice period over 365 days is quarantined. The limits are in `config.yaml`.

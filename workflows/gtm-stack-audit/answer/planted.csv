@@ -16,7 +16,7 @@ seat_never_used,T04,R14,no key action in the whole window
 seat_lapsed,T04,R15,"used until month index 3, none in the last two months"
 seat_of_leaver,T04,X03,user left before the as-of date
 admin_seat_not_unused,T04,R17,"admin seat, never called unused"
-integration_seat_idle_not_unused,T04,SVC04,"service account with no actions, must be listed for the owner, not as unused"
+integration_seat_idle_not_unused,T04,SVC04,"service account with no actions, must be listed for review, not as unused"
 seat_lapsed,T05,R19,"used until month index 6, none in the last two months"
 seat_in_grace_not_unused,T05,R20,"assigned 2026-11-12, must not be called unused"
 seat_lapsed,T05,R12,"used until month index 5, none in the last two months"

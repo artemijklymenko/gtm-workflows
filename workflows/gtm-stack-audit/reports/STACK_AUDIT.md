@@ -188,7 +188,7 @@ Seats can be cut only at renewal, and a contract floor or headroom of 10 percent
 
 A seat unused for two months is not always surplus. A seat used within the last four months is called quiet and is not cut, which protects a quarterly user. Someone who comes back less often than that still looks like someone who stopped. Each tool owner should confirm the seats in `out/seat_review.csv` before notice goes out.
 
-Admin and integration seats (19) are never called unused. They are listed in `out/seat_review.csv` for the owner to confirm. 3 seats were assigned inside the last 30 days and are not judged yet.
+Admin and integration seats (19) are never called unused. They are listed in `out/seat_review.csv` for the team to confirm. 3 seats were assigned inside the last 30 days and are not judged yet.
 
 ## 7. Overlap
 

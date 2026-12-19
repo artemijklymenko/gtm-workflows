@@ -189,7 +189,7 @@ def write_answer(cfg, answer_dir, behaviours, users, bad_usage):
         elif cls == "grace":
             planted.append(("seat_in_grace_not_unused", tid, uid, "assigned 2026-11-12, must not be called unused"))
         elif beh == "idle_integration":
-            planted.append(("integration_seat_idle_not_unused", tid, uid, "service account with no actions, must be listed for the owner, not as unused"))
+            planted.append(("integration_seat_idle_not_unused", tid, uid, "service account with no actions, must be listed for review, not as unused"))
         elif beh == "admin":
             planted.append(("admin_seat_not_unused", tid, uid, "admin seat, never called unused"))
     planted += [

@@ -139,7 +139,7 @@ def memo(res, cfg):
     L.append("A seat unused for two months is not always surplus. A seat used within the last four months is called quiet and is not cut, which protects a quarterly user. Someone who comes back less often than that still looks like someone who stopped. "
              "Each tool owner should confirm the seats in `out/seat_review.csv` before notice goes out.")
     L.append("")
-    L.append(f"Admin and integration seats ({cnt('protected')}) are never called unused. They are listed in `out/seat_review.csv` for the owner to confirm. "
+    L.append(f"Admin and integration seats ({cnt('protected')}) are never called unused. They are listed in `out/seat_review.csv` for the team to confirm. "
              f"{cnt('grace')} seats were assigned inside the last {cfg['usage']['grace_days']} days and are not judged yet.")
     L.append("")
     L.append("## 7. Overlap")
