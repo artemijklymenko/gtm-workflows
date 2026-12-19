@@ -2,6 +2,8 @@
 import copy
 from datetime import date
 
+from readme_text import both
+
 from routing import backtest, monitor, reports, volume, whatif
 from routing.common import REPO_ROOT
 from routing.pipeline import run_pipeline
@@ -85,7 +87,7 @@ def test_the_pipeline_and_the_reports_run_with_the_threshold_at_zero(cfg, full_r
 def test_the_readme_does_not_say_the_backtest_discovered_the_noise_type():
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    text = (root / "README.md").read_text(encoding="utf-8")
+    text = both(root)
     assert "later showed" not in text and "opposite order of value" not in text
     assert "recovered what was planted and did not discover it" in text
     assert "pure noise" in (root / "DESIGN.md").read_text(encoding="utf-8")
@@ -120,7 +122,7 @@ def test_the_validation_page_has_the_bases_table_and_the_readme_points_to_it():
     for label in ("All tied rows written by the generator", "Tied rows that passed intake", "Tied first reports that passed intake",
                   "Tied rows that became an alert", "Tied alerts with a full 60-day outcome window"):
         assert f"| {label} |" in val
-    readme = (root / "README.md").read_text(encoding="utf-8")
+    readme = both(root)
     assert "What 'tied' counts" in readme and "every sentence below names its base" in readme
 
 
@@ -141,14 +143,14 @@ def test_experiment_a_prose_matches_its_numbers_and_marks_the_circular_check():
     assert len(circular_rows) == 1 and circular_rows[0].rstrip().endswith("| held |")
     assert "Of those, 1 is circular" in block
     assert page.count("were not blind") == 2 and page.count("committed minutes apart") == 2
-    assert "not blind" in (root / "README.md").read_text(encoding="utf-8")
+    assert "not blind" in both(root)
 
 
 # ---- fix 6: run times as ranges
 
 def test_the_readme_gives_run_times_as_ranges():
     from pathlib import Path
-    text = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    text = both(Path(__file__).resolve().parent.parent)
     assert "about 40 seconds" not in text and "about two minutes" not in text
     assert "38 to 58 seconds" in text and "100 to 205 seconds" in text
 
@@ -158,7 +160,7 @@ def test_the_readme_gives_run_times_as_ranges():
 def test_the_readme_describes_the_reviewer_as_the_root_readme_does():
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    text = (root / "README.md").read_text(encoding="utf-8")
+    text = both(root)
     assert "A separate reviewer that had not seen the build being made" in text
     assert "A separate reviewer that had not seen the build being made" in (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "independent review of the finished build" not in text

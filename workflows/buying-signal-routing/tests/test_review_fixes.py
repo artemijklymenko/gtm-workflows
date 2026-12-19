@@ -1,5 +1,6 @@
 """Tests for the fixes made after the independent review (CHANGELOG 13 to 25)."""
 import pytest
+from readme_text import both
 
 from routing import backtest, validation
 from routing.generate import load_generator_config
@@ -133,7 +134,7 @@ def test_no_document_writes_the_floor_as_a_bare_number():
     import re
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    for path in [root / "README.md", root / "notes/VALIDATION.md"] + list((root / "reports").glob("*.md")):
+    for path in [root / "README.md", root / "notes/DETAIL.md", root / "notes/VALIDATION.md"] + list((root / "reports").glob("*.md")):
         for m in re.finditer(r"0\.0005", path.read_text(encoding="utf-8")):
             before = path.read_text(encoding="utf-8")[max(0, m.start() - 6):m.start()]
             assert before.lower().endswith("below "), f"{path.name}: bare 0.0005"
@@ -204,7 +205,7 @@ def test_the_misses_are_said_to_be_by_construction_and_the_demonstration_is_call
     root = Path(__file__).resolve().parent.parent
     assert "by construction" in (root / "notes/VALIDATION.md").read_text(encoding="utf-8").split("## 3. Duplicates")[1].split("## 4.")[0]
     assert "circular" in (root / "reports" / "BACKTEST.md").read_text(encoding="utf-8")
-    assert "circular" in (root / "README.md").read_text(encoding="utf-8")
+    assert "circular" in both(root)
 
 
 def test_changelog_entry_11_has_a_dated_correction_and_keeps_its_original_line():
@@ -219,7 +220,7 @@ def test_changelog_entry_11_has_a_dated_correction_and_keeps_its_original_line()
 
 def test_the_readme_lists_what_a_real_programme_has():
     from pathlib import Path
-    text = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    text = both(Path(__file__).resolve().parent.parent)
     sec = text.split("## What a real signal programme has that this does not")[1].split("\n## ")[0]
     for word in ("holdout", "circular", "buying group", "bots", "consent", "dispositions", "first touch", "vendor cost", "ownership history"):
         assert word.lower() in sec.lower().replace("time-to-first-touch", "first touch"), word
@@ -230,7 +231,7 @@ def test_the_readme_lists_what_a_real_programme_has():
 
 def test_what_breaks_tells_the_review_and_does_not_soften_it():
     from pathlib import Path
-    text = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    text = both(Path(__file__).resolve().parent.parent)
     sec = text.split("## What breaks, and how it was found")[1].split("\n## ")[0]
     assert "vacuous effect test" in sec and "separate reviewer that had not seen the build being made" in sec
     for word in ("measured the generator", "did not discriminate", "displaced some useful signals", "volume headline", "website feed",
