@@ -174,7 +174,7 @@ def drop_source_mix_table(text):
 
 def test_no_generated_report_prints_a_probability_as_100_or_0_percent(res):
     texts = {"memo": report.memo_md(res), "tables": drop_source_mix_table(report.tables_md(res)), "shrinkage": report.shrinkage_note_md(res)}
-    for name in ("notes/VALIDATION.md", "README.md", "DESIGN.md"):
+    for name in ("notes/VALIDATION.md", "README.md", "notes/DETAIL.md", "DESIGN.md"):
         with open(os.path.join(HERE, "..", name)) as f:
             texts[name] = f.read()
     for name, text in texts.items():

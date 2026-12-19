@@ -5,6 +5,22 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
+with open(os.path.join(ROOT, "README.md")) as _f:
+    PAGE = _f.read()
+with open(os.path.join(ROOT, "notes", "DETAIL.md")) as _f:
+    DETAIL = _f.read()
+PAGE_HEADS = ["What this does for a revenue team", "In short", "The workflow on one page", "What it found", "Limits", "In a real stack", "Run it", "More"]
+
+
+def test_page_has_the_nine_headings_in_order_and_at_most_900_words():
+    assert re.findall(r"^#{1,2} .+$", PAGE, flags=re.M)[1:] == ["## " + h for h in PAGE_HEADS]
+    assert len(PAGE.split()) <= 900
+    assert DETAIL.startswith("Detail that used to be on the build's page. Nothing here is new.")
+    assert mermaid_blocks(PAGE) == mermaid_blocks(DETAIL)
+    short = PAGE.split("## In short")[1].split("## The workflow")[0]
+    assert re.findall(r"^- ([A-Za-z ]+):", short, flags=re.M) == ["Rule", "Boundary", "Decision for a team", "Result on the synthetic data"]
+    limits = PAGE.split("## Limits\n")[1].split("\n## ")[0].lower()
+    assert "synthetic" in limits and "planning model" in limits and "cannot be proven from the git history" in limits and "written after the answer key was read" in limits
 
 
 def mermaid_blocks(text):
@@ -13,7 +29,7 @@ def mermaid_blocks(text):
 
 def test_every_mermaid_label_with_punctuation_is_quoted():
     found = 0
-    for name in ("README.md", "DESIGN.md"):
+    for name in ("README.md", "notes/DETAIL.md", "DESIGN.md"):
         with open(os.path.join(ROOT, name)) as f:
             for block in mermaid_blocks(f.read()):
                 for label in re.findall(r"\[(.*?)\]\s*(?:-->|$)", block, flags=re.M) + re.findall(r"\|(.*?)\|", block):
@@ -32,7 +48,7 @@ def test_the_two_workflow_diagrams_agree():
 
 
 def test_no_document_leaves_a_decision_to_a_named_person():
-    for path in glob.glob(os.path.join(ROOT, "*.md")) + glob.glob(os.path.join(ROOT, "reports", "*.md")):
+    for path in glob.glob(os.path.join(ROOT, "*.md")) + [os.path.join(ROOT, "notes", "DETAIL.md")] + glob.glob(os.path.join(ROOT, "reports", "*.md")):
         with open(path) as f:
             text = f.read()
         assert "for Artem" not in text, path
@@ -49,8 +65,7 @@ def test_design_body_does_not_describe_removed_machinery():
 
 
 def test_the_readme_puts_the_limits_on_the_first_screen_and_keeps_its_order():
-    with open(os.path.join(ROOT, "README.md")) as f:
-        text = f.read()
+    text = DETAIL
     lines = text.split("\n")
     first30 = "\n".join(lines[:30])
     low = first30.lower()
@@ -63,7 +78,7 @@ def test_the_readme_puts_the_limits_on_the_first_screen_and_keeps_its_order():
     assert positions == sorted(positions)
     limits = text.split("## Limits\n")[1].split("\n## ")[0]
     bullets = [l for l in limits.split("\n") if l.startswith("- ")]
-    assert 3 <= len(bullets) <= 5 and bullets[-1] == "- Terms are explained in the [glossary](../../docs/GLOSSARY.md)."
+    assert 3 <= len(bullets) <= 5 and bullets[-1] == "- Terms are explained in the [glossary](../../../docs/GLOSSARY.md)."
     assert "notes/VALIDATION.md" in limits
     opener = text.split("## What this does for a revenue team")[1].split("\n## ")[0]
     assert not re.search(r"\d", opener)
