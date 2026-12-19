@@ -283,7 +283,7 @@ def test_the_strict_count_is_never_above_the_loose_count_and_the_readme_gives_it
     assert ev["strict_answer"] < loose
     head = json.loads((BUILD / "reports" / "headline.json").read_text())
     assert head["answer_strict_passed"] == ev["strict_answer"]
-    readme = (BUILD / "README.md").read_text()
+    readme = (BUILD / "notes/DETAIL.md").read_text()
     assert f"{ev['strict_answer']} of 80 answer cases" in readme and f"passed {loose} of 80 answer cases" in readme
     assert readme.index(f"{ev['strict_answer']} of 80") < readme.index(f"passed {loose} of 80")
 
@@ -291,7 +291,7 @@ def test_the_strict_count_is_never_above_the_loose_count_and_the_readme_gives_it
 def test_the_review_numbers_in_the_readme_match_the_headline_file(rv):
     head = json.loads((BUILD / "reports" / "headline.json").read_text())["review"]
     assert head["para_passed"] == rv["para_passed"] and head["by_k"]["5"] == rv["by_k"][5]
-    readme = (BUILD / "README.md").read_text()
+    readme = (BUILD / "notes/DETAIL.md").read_text()
     assert f"{rv['by_k'][5]} of {len(rv['answerable'])} in the top 5" in readme
     assert f"passed {rv['para_passed']} of {len(rv['paraphrase'])}" in readme
     assert f"{rv['retrieval_miss']} failures were retrieval misses" in readme.replace("Eight", "8")
