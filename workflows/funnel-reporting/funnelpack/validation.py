@@ -55,12 +55,13 @@ def _bridge_section(ds, root):
     won_m = sum(1 for d in closed_m if d.outcome == "won")
     mine = metrics.win_rate_count(ctx, ctx.mature)
     out = ["## 2. Reconciliation with segment-coverage", ""]
-    path = _find(root, "segment-coverage", "README.md")
     theirs = None
-    if path:
-        m = re.search(r"(\d+) deals, (\d+) won", path.read_text(encoding="utf-8"))
+    for page in ("README.md", "notes/DETAIL.md"):  # the figure sits on the build's page or in its detail notes
+        path = _find(root, "segment-coverage", page)
+        m = re.search(r"(\d+) deals, (\d+) won", path.read_text(encoding="utf-8")) if path else None
         if m:
             theirs = (int(m.group(1)), int(m.group(2)))
+            break
     out += ["segment-coverage counts new-business deals created in the window and closed by the as-of date: won divided by closed. "
             "This build counts won divided by all deals created, mature creation months only. The bridge between the two figures:", "",
             "| Step | Won | Denominator | Rate |", "|---|---|---|---|",
@@ -69,10 +70,10 @@ def _bridge_section(ds, root):
             "| Add the open deals of those months to the denominator (this build) | %d | %d | %s |" % (mine.num, mine.den, pct1(mine.value)), ""]
     if theirs:
         same = theirs == (len(closed), won_all)
-        out += ["segment-coverage states %d closed deals, %d won in its README. Recomputed here: %d closed, %d won. %s"
+        out += ["segment-coverage states %d closed deals, %d won on its pages. Recomputed here: %d closed, %d won. %s"
                 % (theirs[0], theirs[1], len(closed), won_all, "Same figures." if same else "The figures DIFFER."), ""]
     else:
-        out += ["The segment-coverage README was not found, so its stated figure was not compared.", ""]
+        out += ["The segment-coverage pages were not found, so its stated figure was not compared.", ""]
     out += ["The two rates are both correct for their own rule. They answer different questions. segment-coverage asks how often a deal "
             "that has been decided is won, which flatters a segment with many stuck deals. This build asks how many of the deals "
             "created in a mature cohort ended up won, so a stuck deal counts against it. Both are right for their question. Only the second is "

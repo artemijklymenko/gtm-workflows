@@ -24,7 +24,7 @@ segment-coverage counts new-business deals created in the window and closed by t
 | Same rule, mature creation months only | 39 | 292 | 13.4% |
 | Add the open deals of those months to the denominator (this build) | 39 | 348 | 11.2% |
 
-segment-coverage states 401 closed deals, 60 won in its README. Recomputed here: 401 closed, 60 won. Same figures.
+segment-coverage states 401 closed deals, 60 won on its pages. Recomputed here: 401 closed, 60 won. Same figures.
 
 The two rates are both correct for their own rule. They answer different questions. segment-coverage asks how often a deal that has been decided is won, which flatters a segment with many stuck deals. This build asks how many of the deals created in a mature cohort ended up won, so a stuck deal counts against it. Both are right for their question. Only the second is used in the pack.
 
