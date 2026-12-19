@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "6d39c585d4602b1d3ea3ecfebbe934fa2e8c2b9e2849297fb6fda736a24079f8",
+  "created_at": "2026-11-12T09:00:00",
+  "decided_at": "2026-11-12T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "new: Joss N - final decision maker."
+  ],
+  "executed_at": "2026-11-12T09:00:00",
+  "expires_at": "2026-11-19T09:00:00",
+  "fingerprint": "6d39c585d4602b1d3ea3ecfebbe934fa2e8c2b9e2849297fb6fda736a24079f8",
+  "id": "P-0182",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00843",
+    "flagged_note": false,
+    "meeting_date": "2026-11-11",
+    "new": "Joss N (decision_maker)",
+    "note_id": "N-074",
+    "old": "",
+    "quote": "new: Joss N - final decision maker.",
+    "role": "decision_maker",
+    "text": "Joss N"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00843",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00843"
+}

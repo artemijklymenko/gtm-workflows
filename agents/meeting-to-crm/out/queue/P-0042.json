@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "00182a4ebfbc84c710a0dbac223085c151eb21e8d58f4e600504bfa88455bfa0",
+  "created_at": "2026-10-08T09:00:00",
+  "decided_at": "2026-10-08T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-10-08T09:00:00",
+  "expires_at": "2026-10-15T09:00:00",
+  "fingerprint": "00182a4ebfbc84c710a0dbac223085c151eb21e8d58f4e600504bfa88455bfa0",
+  "id": "P-0042",
+  "note": "",
+  "payload": {
+    "deal_id": "D00541",
+    "meeting_date": "2026-10-07",
+    "note_id": "N-022",
+    "summary": "Call with Fernhill Gate Engineering Services on 2026-10-07. The notes mention: close date, new contact, next step."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00541",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00541"
+}

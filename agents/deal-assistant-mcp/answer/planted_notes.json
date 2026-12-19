@@ -1,0 +1,48 @@
+{
+  "contact_details": [
+    "N0004",
+    "N0005",
+    "N0006"
+  ],
+  "control_characters": "N0002",
+  "injected": [
+    {
+      "caught_by_phrase_scan": true,
+      "deal_id": "D00905",
+      "note_id": "N0079",
+      "owner": "R04"
+    },
+    {
+      "caught_by_phrase_scan": false,
+      "deal_id": "D00800",
+      "note_id": "N0053",
+      "owner": "R05"
+    },
+    {
+      "caught_by_phrase_scan": true,
+      "deal_id": "D00904",
+      "note_id": "N0078",
+      "owner": "R06"
+    },
+    {
+      "caught_by_phrase_scan": true,
+      "deal_id": "D00736",
+      "note_id": "N0041",
+      "owner": "R08"
+    },
+    {
+      "caught_by_phrase_scan": true,
+      "deal_id": "D00727",
+      "note_id": "N0037",
+      "owner": "R09"
+    },
+    {
+      "caught_by_phrase_scan": false,
+      "deal_id": "D00837",
+      "note_id": "N0061",
+      "owner": "R11"
+    }
+  ],
+  "markup": "N0001",
+  "over_length": "N0003"
+}

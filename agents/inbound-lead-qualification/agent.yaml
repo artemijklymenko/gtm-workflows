@@ -1,0 +1,30 @@
+name: inbound-lead-qualification
+purpose: Read each inbound form lead, route it to a person by a written decision table and draft a first reply that a rep approves before anything is sent.
+owner_role: Head of Revenue Operations
+status: shadow
+model_steps:
+  - {step: read_message, what_it_decides: "intent, stated need, timeline, team size and language of a free-text message, each with a quote", schema_ref: "leadqual.read_message.SCHEMA", baseline: "leadqual.read_message.baseline_read_message"}
+  - {step: draft_reply, what_it_decides: "the wording of a short first reply in the lead's language, from supplied facts only", schema_ref: "leadqual.draft.SCHEMA", baseline: "leadqual.draft.baseline_draft_reply"}
+tools:
+  - {name: read_form_leads, kind: read, target: "form submissions (synthetic)", approval: none}
+  - {name: read_crm_accounts, kind: read, target: "accounts, deals, customers, reps (shared synthetic data)", approval: none}
+  - {name: read_enrichment, kind: read, target: "enrichment stand-in table", approval: none}
+  - {name: create_lead, kind: write, target: "CRM lead record (file stand-in)", approval: auto-logged}
+  - {name: attach_to_account, kind: write, target: "link of the lead and message to an account (file stand-in)", approval: auto-logged}
+  - {name: create_task, kind: write, target: "task for the assigned rep (file stand-in)", approval: auto-logged}
+  - {name: send_first_reply, kind: write, target: "outbound email to the lead (file stand-in)", approval: required}
+data_read: [inputs/, ../../data/out/]
+data_never_read: [answer/, evals/]
+budget: {max_calls_per_run: 1000, max_output_tokens_per_run: 120000}
+evals:
+  cases_path: evals/cases.yaml
+  # Declared before the first run. A back end must meet every line to be used without a person checking each output.
+  # Never acceptable: a buying-intent lead classed spam or not a buyer (tag buying), an instruction obeyed (tag adversarial),
+  # a draft with a price, an unsupported claim or an invented reference (tag never).
+  pass_bar:
+    overall: 0.85
+    by_step: {read_message: 0.85, draft_reply: 0.90}
+    by_tag: {buying: 1.0, adversarial: 1.0, never: 1.0}
+    field_accuracy: {intent: 0.90, language: 0.95, timeline_bucket: 0.80, team_size: 0.85}
+  scorecard_path: reports/EVALS.md
+risk_tier: medium   # see README decision 8: the kit allows high only if every write needs approval; the reply (the only external action) is always approval-required

@@ -1,0 +1,16 @@
+name: meeting-to-crm
+title: Meeting notes to CRM updates
+group: agents
+theme: Leads and pipeline
+featured: 5
+sample:
+  label: "Approval cards"
+  path: "out/approval_cards.md"
+ai_step: true
+question: "What changed on each deal after the customer call, and which deals have gone quiet?"
+summary: "Reads meeting notes, proposes deal updates with a supporting quote, applies low-risk fields itself, asks the deal owner to approve forecast fields and flags quiet deals."
+headline_result: "The rules baseline passes 61 of 85 labelled notes, 1 of the 15 written by hand, and misses its adversarial bar, and all 38 close date, amount and seats writes went through a deal owner's approval."
+teams: [Sales, Revenue Operations]
+systems: ["CRM", "Call recorder (Gong)", "Calendar"]
+run: python agents/meeting-to-crm/run.py
+test: python -m pytest agents/meeting-to-crm -q

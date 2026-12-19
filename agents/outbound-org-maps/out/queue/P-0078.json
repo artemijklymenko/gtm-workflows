@@ -1,0 +1,34 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "DIRETTORE DI FLOTTA",
+    "Job ads for 44 drivers across 5 sites"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "c6e779750bb42d1e81eb69e2182bb67e548e4dcddabc976ae4f813a45d93d313",
+  "id": "P-0078",
+  "note": "",
+  "payload": {
+    "account_id": "A0203",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
+    "contact_id": "K0360",
+    "opener": "Hiring for 44 drivers across 5 sites puts pressure on rosters. Who builds driver rosters and dispatch at the moment, and how much of it is still done by hand? Nethbrook builds scheduling software for logistics teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G014",
+    "target_role": "problem_owner",
+    "touch_id": "A0203-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (DIRETTORE DI FLOTTA). Starts here to learn how rosters are built today. Chosen from 3 owners as the one with the most people beneath in the map. Signal on 2026-11-12: hiring field staff.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0203/A0203-T1"
+}

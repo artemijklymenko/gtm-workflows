@@ -1,0 +1,33 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Schichtplaner - HQ"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "9c8eda180d4721e309d4e582cce7aac135aca461dec29b264311a12036162189",
+  "id": "P-0121",
+  "note": "",
+  "payload": {
+    "account_id": "A0335",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
+    "contact_id": "K0575",
+    "opener": "A quick question on how driver rosters and dispatch are built week to week. Is a spreadsheet still doing the work?",
+    "planned_date": "2026-11-30",
+    "signal_id": "",
+    "target_role": "user",
+    "touch_id": "A0335-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "No problem owner found, so user stands in. Uses the schedule every day (Schichtplaner - HQ). Starts here to learn how rosters are built today.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0335/A0335-T1"
+}

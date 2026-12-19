@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "371eda361e5536d8f4a7f129644ae22ac17187575073db34648804c95729aca2",
+  "created_at": "2026-10-06T09:00:00",
+  "decided_at": "2026-10-06T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "risk: Una B leaving."
+  ],
+  "executed_at": "2026-10-06T09:00:00",
+  "expires_at": "2026-10-13T09:00:00",
+  "fingerprint": "371eda361e5536d8f4a7f129644ae22ac17187575073db34648804c95729aca2",
+  "id": "P-0033",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "champion_leaving",
+    "deal_id": "D00340",
+    "flagged_note": false,
+    "meeting_date": "2026-10-05",
+    "new": "champion_leaving",
+    "note_id": "N-016",
+    "old": "",
+    "quote": "risk: Una B leaving."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00340",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00340"
+}

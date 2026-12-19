@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "d8c2b40e145d240eec4ccf8f16ab5f66d7f3b7e5e72128ff184583a2e0f055f5",
+  "created_at": "2026-11-10T09:00:00",
+  "decided_at": "2026-11-10T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "The security review is still open on their side."
+  ],
+  "executed_at": "2026-11-10T09:00:00",
+  "expires_at": "2026-11-17T09:00:00",
+  "fingerprint": "d8c2b40e145d240eec4ccf8f16ab5f66d7f3b7e5e72128ff184583a2e0f055f5",
+  "id": "P-0175",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "security_review",
+    "deal_id": "D00538",
+    "flagged_note": false,
+    "meeting_date": "2026-11-09",
+    "new": "security_review",
+    "note_id": "N-070",
+    "old": "",
+    "quote": "The security review is still open on their side."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00538",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00538"
+}

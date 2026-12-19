@@ -1,0 +1,33 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Director de Flota y Transporte"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "82f2a1d24246f9f2b7b8ab44fba7a32169e81cfc0757620f720c03cb3e7a9cb2",
+  "id": "P-0091",
+  "note": "",
+  "payload": {
+    "account_id": "A0241",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
+    "contact_id": "K0422",
+    "opener": "Who builds driver rosters and dispatch at the moment, and how much of it is still done by hand? Nethbrook builds scheduling software for logistics teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "",
+    "target_role": "problem_owner",
+    "touch_id": "A0241-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (Director de Flota y Transporte). Starts here to learn how rosters are built today. Chosen from 6 owners as the one with the most people beneath in the map. This step depends on an inferred line.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0241/A0241-T1"
+}

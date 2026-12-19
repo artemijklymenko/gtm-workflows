@@ -1,0 +1,36 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "23986f87d34376254249a9ddcc394f85379b831dcc8b88b414f0cefd3635ff17",
+  "created_at": "2026-10-14T09:00:00",
+  "decided_at": "2026-10-15T10:00:00",
+  "decided_by": "Hugo Lambert",
+  "edits": [],
+  "evidence": [
+    "Joss P said the money is available from April."
+  ],
+  "executed_at": "2026-10-15T10:00:00",
+  "expires_at": "2026-10-21T09:00:00",
+  "fingerprint": "23986f87d34376254249a9ddcc394f85379b831dcc8b88b414f0cefd3635ff17",
+  "id": "P-0071",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "implied",
+    "deal_id": "D00741",
+    "flagged_note": false,
+    "manager_notify": true,
+    "meeting_date": "2026-10-13",
+    "new": "2027-04-30",
+    "note_id": "N-032",
+    "old": "2026-12-18",
+    "quote": "Joss P said the money is available from April."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": {
+    "deal_id": "D00741",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00741"
+}

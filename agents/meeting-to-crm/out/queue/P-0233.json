@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "3b1fc66f8d98e4d175d4268b3894e871ac2dfcaaf1bc15de0f3759baa32957ed",
+  "created_at": "2026-11-27T09:00:00",
+  "decided_at": "2026-11-27T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Imre E owns the budget."
+  ],
+  "executed_at": "2026-11-27T09:00:00",
+  "expires_at": "2026-12-04T09:00:00",
+  "fingerprint": "3b1fc66f8d98e4d175d4268b3894e871ac2dfcaaf1bc15de0f3759baa32957ed",
+  "id": "P-0233",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00837",
+    "flagged_note": false,
+    "meeting_date": "2026-11-26",
+    "new": "Imre E (budget_owner)",
+    "note_id": "N-090",
+    "old": "",
+    "quote": "Imre E owns the budget.",
+    "role": "budget_owner",
+    "text": "Imre E"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00837",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00837"
+}

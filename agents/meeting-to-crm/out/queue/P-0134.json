@@ -1,0 +1,37 @@
+{
+  "action": "crm_set_next_step",
+  "approved_fingerprint": "635e4fd922fa51ad1ffa5ca9f434e82b3ce535844eec7732232c97fe540014bb",
+  "created_at": "2026-10-30T09:00:00",
+  "decided_at": "2026-10-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Action for the rep: run the pilot kick-off December 5."
+  ],
+  "executed_at": "2026-10-30T09:00:00",
+  "expires_at": "2026-11-06T09:00:00",
+  "fingerprint": "635e4fd922fa51ad1ffa5ca9f434e82b3ce535844eec7732232c97fe540014bb",
+  "id": "P-0134",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "date": "2026-12-05",
+    "deal_id": "D00584",
+    "flagged_note": false,
+    "meeting_date": "2026-10-29",
+    "new": "run the pilot kick-off 2026-12-05",
+    "note_id": "N-054",
+    "old": "Follow-up call 2026-10-03",
+    "quote": "Action for the rep: run the pilot kick-off December 5.",
+    "text": "run the pilot kick-off"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00584",
+    "fields_written": 2
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00584"
+}

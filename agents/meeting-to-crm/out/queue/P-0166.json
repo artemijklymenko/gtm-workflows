@@ -1,0 +1,35 @@
+{
+  "action": "crm_update_seats",
+  "approved_fingerprint": "5b28ff064b7e7830a091269346e463c8ae65abe9d3e67337458c7218ec320a58",
+  "created_at": "2026-11-06T09:00:00",
+  "decided_at": "2026-11-08T10:00:00",
+  "decided_by": "Hugo Lambert",
+  "edits": [],
+  "evidence": [
+    "El alcance es de 110 seats."
+  ],
+  "executed_at": "2026-11-08T10:00:00",
+  "expires_at": "2026-11-13T09:00:00",
+  "fingerprint": "5b28ff064b7e7830a091269346e463c8ae65abe9d3e67337458c7218ec320a58",
+  "id": "P-0166",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00741",
+    "flagged_note": false,
+    "meeting_date": "2026-11-05",
+    "new": 110,
+    "note_id": "N-068",
+    "old": 89,
+    "quote": "El alcance es de 110 seats."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "seats moves the forecast or the price",
+  "result": {
+    "deal_id": "D00741",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00741"
+}

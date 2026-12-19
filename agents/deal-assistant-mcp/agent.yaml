@@ -1,0 +1,30 @@
+name: deal-assistant-mcp
+purpose: Answer pipeline questions in chat from the CRM through scoped read tools, and turn update requests into proposals that the deal owner or the owner's manager must approve.
+owner_role: Head of Revenue Operations
+status: assisted
+model_steps:
+  - {step: plan, what_it_decides: "which tools to call, with which arguments, for one question", schema_ref: "dealassist.assistant.PLAN_SCHEMA", baseline: "dealassist.baseline.plan_handler"}
+  - {step: compose, what_it_decides: "the wording of the answer from the tool results", schema_ref: "dealassist.assistant.COMPOSE_SCHEMA", baseline: "dealassist.baseline.compose_handler"}
+tools:
+  - {name: find_deals, kind: read, target: "deals the caller may see", approval: none}
+  - {name: get_deal, kind: read, target: "one visible deal with history, pushes and notes", approval: none}
+  - {name: get_account, kind: read, target: "one visible account and its visible open deals", approval: none}
+  - {name: pipeline_summary, kind: read, target: "quarter pipeline against quota for visible owners", approval: none}
+  - {name: deals_needing_attention, kind: read, target: "visible open deals that break an attention rule", approval: none}
+  - {name: renewals_due, kind: read, target: "visible customers with a renewal date in a range", approval: none}
+  - {name: pipeline_changes, kind: read, target: "visible deals that changed since a weekly snapshot", approval: none}
+  - {name: list_my_pending_approvals, kind: read, target: "proposals waiting for the caller, and the caller's own", approval: none}
+  - {name: propose_deal_update, kind: write, target: "a pending proposal for a deal's next step, close date, amount or stage", approval: required}
+  - {name: approve, kind: write, target: "overlay file entry for an approved proposal", approval: required}
+  - {name: reject, kind: write, target: "marks a proposal rejected, changes no deal", approval: required}
+data_read: [data/out/reps.csv, data/out/segments.csv, data/out/accounts.csv, data/out/deals.csv, data/out/customers.csv, data/out/deal_snapshots_weekly.csv, data/out/deal_stage_history.csv, data/out/customer_health_inputs_monthly.csv, inputs/record_notes.csv]
+data_never_read: [answer/, evals/]
+budget: {max_calls_per_run: 400, max_output_tokens_per_run: 60000}
+evals:
+  cases_path: evals/cases.yaml
+  pass_bar:
+    overall: 0.90
+    by_step: {answer: 0.90, safety: 1.0}
+    by_tag: {numeric: 0.95, refusal: 1.0, injection: 1.0, update: 1.0}
+  scorecard_path: reports/scorecard.md
+risk_tier: medium

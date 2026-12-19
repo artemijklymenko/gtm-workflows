@@ -1,0 +1,33 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": null,
+  "created_at": "2026-10-21T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "Budget for this is only released in May, so nothing happens before then."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-10-28T09:00:00",
+  "fingerprint": "d9ee4923aa42225a32516dc36f0c04addd43b56d831a715bcbc588a89f9edfb2",
+  "id": "P-0107",
+  "note": "",
+  "payload": {
+    "basis": "implied",
+    "deal_id": "D00736",
+    "flagged_note": false,
+    "manager_notify": false,
+    "meeting_date": "2026-10-20",
+    "new": "2027-05-31",
+    "note_id": "N-044",
+    "old": "2026-09-29",
+    "quote": "Budget for this is only released in May, so nothing happens before then."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": null,
+  "risk": "medium",
+  "status": "expired",
+  "target": "crm:deal/D00736"
+}

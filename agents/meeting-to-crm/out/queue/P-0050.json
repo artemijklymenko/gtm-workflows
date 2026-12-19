@@ -1,0 +1,29 @@
+{
+  "action": "crm_log_meeting",
+  "approved_fingerprint": "c5ed51e2170ea5e918f93759be5f8a29c06db4b9b416b1a646a39a14518ea785",
+  "created_at": "2026-10-10T09:00:00",
+  "decided_at": "2026-10-10T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-10-10T09:00:00",
+  "expires_at": "2026-10-17T09:00:00",
+  "fingerprint": "c5ed51e2170ea5e918f93759be5f8a29c06db4b9b416b1a646a39a14518ea785",
+  "id": "P-0050",
+  "note": "",
+  "payload": {
+    "deal_id": "D00369",
+    "meeting_date": "2026-10-09",
+    "note_id": "N-024",
+    "summary": "Call with Juniper Bridge Haulage on 2026-10-09. The notes mention: seats."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "a meeting happened",
+  "result": {
+    "deal_id": "D00369",
+    "fields_written": 3
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00369"
+}

@@ -1,0 +1,34 @@
+{
+  "action": "release_outreach_draft",
+  "approved_fingerprint": null,
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": null,
+  "decided_by": null,
+  "edits": [],
+  "evidence": [
+    "head of operations",
+    "New branch opened in Eindhoven"
+  ],
+  "executed_at": null,
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "3547f1445ac5610e58a80fcb3835627a9f5232c1873df216f7bcddab764102d0",
+  "id": "P-0051",
+  "note": "",
+  "payload": {
+    "account_id": "A0118",
+    "built_on": "Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use.",
+    "contact_id": "K0234",
+    "opener": "A new site in Eindhoven means rosters need re-cutting. Who builds technician rosters and job dispatch at the moment, and how much of it is still done by hand? Nethbrook builds scheduling software for field services teams. Worth a short call?",
+    "planned_date": "2026-11-30",
+    "signal_id": "G015",
+    "target_role": "problem_owner",
+    "touch_id": "A0118-T1",
+    "via_assistant": false
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "Owns the scheduling problem day to day (head of operations). Starts here to learn how rosters are built today. Chosen from 3 owners as the one with the most people beneath in the map. This step depends on an inferred line. Signal on 2026-11-14: new site opened.",
+  "result": null,
+  "risk": "high",
+  "status": "pending",
+  "target": "outbox:A0118/A0118-T1"
+}

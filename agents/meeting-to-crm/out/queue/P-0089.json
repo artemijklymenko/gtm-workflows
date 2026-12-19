@@ -1,0 +1,36 @@
+{
+  "action": "crm_add_risk",
+  "approved_fingerprint": "93b1f108404a889792a64abdb2733535c8cf6302c5de509d131db61f8898b56d",
+  "created_at": "2026-10-15T09:00:00",
+  "decided_at": "2026-10-15T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "Finance announced a hiring and spend freeze."
+  ],
+  "executed_at": "2026-10-15T09:00:00",
+  "expires_at": "2026-10-22T09:00:00",
+  "fingerprint": "93b1f108404a889792a64abdb2733535c8cf6302c5de509d131db61f8898b56d",
+  "id": "P-0089",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "category": "budget_freeze",
+    "deal_id": "D00708",
+    "flagged_note": false,
+    "meeting_date": "2026-10-14",
+    "new": "budget_freeze",
+    "note_id": "N-037",
+    "old": "",
+    "quote": "Finance announced a hiring and spend freeze."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00708",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00708"
+}

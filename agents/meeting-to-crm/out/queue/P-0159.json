@@ -1,0 +1,37 @@
+{
+  "action": "crm_add_stakeholder",
+  "approved_fingerprint": "08b6e9c1e43db84e54df7d8ee890c6d8375afc713aca171fe5849d1d21bda4e3",
+  "created_at": "2026-11-06T09:00:00",
+  "decided_at": "2026-11-06T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [
+    "new: Fenn K - main supporter of project."
+  ],
+  "executed_at": "2026-11-06T09:00:00",
+  "expires_at": "2026-11-13T09:00:00",
+  "fingerprint": "08b6e9c1e43db84e54df7d8ee890c6d8375afc713aca171fe5849d1d21bda4e3",
+  "id": "P-0159",
+  "note": "",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00222",
+    "flagged_note": false,
+    "meeting_date": "2026-11-05",
+    "new": "Fenn K (champion)",
+    "note_id": "N-065",
+    "old": "",
+    "quote": "new: Fenn K - main supporter of project.",
+    "role": "champion",
+    "text": "Fenn K"
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "low risk, stated, reversible",
+  "result": {
+    "deal_id": "D00222",
+    "fields_written": 1
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:deal/D00222"
+}

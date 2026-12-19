@@ -1,0 +1,36 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "ab47b02364bfed53432ebeb6fa98b3b9a5f2453b2a481640105e7b76142529ce",
+  "created_at": "2026-10-17T09:00:00",
+  "decided_at": "2026-10-19T10:00:00",
+  "decided_by": "Hugo Lambert",
+  "edits": [],
+  "evidence": [
+    "Target signature moves to in 8 weeks."
+  ],
+  "executed_at": "2026-10-19T10:00:00",
+  "expires_at": "2026-10-24T09:00:00",
+  "fingerprint": "ab47b02364bfed53432ebeb6fa98b3b9a5f2453b2a481640105e7b76142529ce",
+  "id": "P-0098",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00379",
+    "flagged_note": false,
+    "manager_notify": false,
+    "meeting_date": "2026-10-16",
+    "new": "2026-12-11",
+    "note_id": "N-040",
+    "old": "2027-06-24",
+    "quote": "Target signature moves to in 8 weeks."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": {
+    "deal_id": "D00379",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00379"
+}

@@ -1,0 +1,36 @@
+{
+  "action": "crm_update_close_date",
+  "approved_fingerprint": "4287e114be7795700f6398d9120414960ad43413bf28b4812f3e912da118fb36",
+  "created_at": "2026-11-27T09:00:00",
+  "decided_at": "2026-11-28T10:00:00",
+  "decided_by": "Hugo Lambert",
+  "edits": [],
+  "evidence": [
+    "Bryn W confirmed the order form will be signed by 1 Feb."
+  ],
+  "executed_at": "2026-11-28T10:00:00",
+  "expires_at": "2026-12-04T09:00:00",
+  "fingerprint": "4287e114be7795700f6398d9120414960ad43413bf28b4812f3e912da118fb36",
+  "id": "P-0235",
+  "note": "checked against the note",
+  "payload": {
+    "basis": "stated",
+    "deal_id": "D00837",
+    "flagged_note": false,
+    "manager_notify": false,
+    "meeting_date": "2026-11-26",
+    "new": "2027-02-01",
+    "note_id": "N-090",
+    "old": "2027-01-17",
+    "quote": "Bryn W confirmed the order form will be signed by 1 Feb."
+  },
+  "proposed_by": "agent:meeting-to-crm",
+  "reason": "close_date moves the forecast or the price",
+  "result": {
+    "deal_id": "D00837",
+    "fields_written": 1
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "crm:deal/D00837"
+}

@@ -1,0 +1,27 @@
+{
+  "action": "write_account_note",
+  "approved_fingerprint": "8c3170e009b522d9ebbd4e872cd706615eb09525b4711f81449b9f4eb9a8d351",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "auto",
+  "edits": [],
+  "evidence": [],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-07T09:00:00",
+  "fingerprint": "8c3170e009b522d9ebbd4e872cd706615eb09525b4711f81449b9f4eb9a8d351",
+  "id": "P-0101",
+  "note": "",
+  "payload": {
+    "account_id": "A0263",
+    "map_file": "out/maps/A0263.md",
+    "text": "Org map for Otterburn Field Services: 13 contacts, 11 in a purchase role, no gap. 3 planned touches. Details in out/maps/A0263.md. Built on the rules baseline. It missed its declared bar for title classification (see reports/EVALS.md), so the roles, gaps and plans here are not validated and a person checks them before use."
+  },
+  "proposed_by": "outreach_agent",
+  "reason": "map and coverage written for the account",
+  "result": {
+    "note": "P-0101"
+  },
+  "risk": "low",
+  "status": "executed",
+  "target": "crm:account/A0263/note"
+}
