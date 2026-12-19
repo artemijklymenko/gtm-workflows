@@ -1,0 +1,117 @@
+# The partner programme rulebook. Plain wording is reused in notices and in applicant results.
+version: "2026.3"
+onboarding:
+  - id: O1
+    name: Company registration document
+    text: "A company registration document is present and dated within the last 12 months."
+    reason: "An old extract may not show the current legal state of the company."
+  - id: O2
+    name: Legal entity name
+    text: "The legal entity name is the same on every document. Legal suffix, spacing and punctuation may differ."
+    reason: "A contract must be signed by the entity that holds the insurance and the registration."
+  - id: O3
+    name: Liability insurance
+    text: "A liability insurance certificate is present, in date on the review date, and covers at least EUR 1,000,000 per claim."
+    reason: "A partner error at a customer site can cost more than a small policy covers."
+  - id: O4
+    name: Data protection contact
+    text: "A named person is given as data protection contact, with a work email address."
+    reason: "Customers and regulators need a person to write to, not a shared mailbox."
+  - id: O5
+    name: Code of conduct
+    text: "The partner code of conduct is signed and dated."
+    reason: "The code sets the conduct rules the programme can act on."
+  - id: O6
+    name: Certified consultant
+    text: "At least one consultant holds a Nethbrook certificate that is still valid on the review date."
+    reason: "The partner promises delivery skill that Nethbrook can stand behind."
+  - id: O7
+    name: References
+    text: "At least two customer references are given, each with a customer label, a role and a project year."
+    reason: "One reference cannot be told apart from a favour."
+
+content_rules:
+  - id: C01
+    name: Published prices only
+    severity: high
+    kind: rules
+    description: "A partner page must not state a price for a Nethbrook product, tier or add-on other than the published list price. A discount stated as a percentage off the published list is allowed."
+    reason: "A price on a partner page is read as an offer. A wrong one binds nobody but costs a sales conversation."
+    remedy: "Replace the figure with the published list price, or state a percentage off the published list."
+  - id: C02
+    name: No guaranteed results
+    severity: high
+    kind: model
+    description: "A partner page must not guarantee or promise savings, returns or results. Typical results are allowed when they are labelled as typical and not guaranteed."
+    reason: "A guarantee made in the product's name creates a claim that Nethbrook never agreed to."
+    remedy: "Remove the guarantee, or restate the figure as a typical result that varies by customer."
+  - id: C03
+    name: Certified wording only when certified
+    severity: high
+    kind: register
+    description: "The words certified partner may be used only while the partner is certified and the certification is in date on the register."
+    reason: "A false badge misleads customers about who is trained to deliver the product."
+    remedy: "Remove the wording until the certification is renewed, or renew the certification."
+  - id: C04
+    name: Correct product and tier names
+    severity: low
+    kind: rules
+    description: "Product, tier and add-on names must match the published names."
+    reason: "A wrong name makes customers ask for something that does not exist."
+    remedy: "Use the published name."
+  - id: C05
+    name: Data protection statement on contact forms
+    severity: medium
+    kind: rules
+    description: "Every page with a contact form must carry the required data protection statement in the page language."
+    reason: "A form collects personal data and the person filling it in must be told who handles it."
+    remedy: "Add the required statement next to the form."
+  - id: C06
+    name: No claims of features the product lacks
+    severity: medium
+    kind: model
+    description: "A partner page must not claim that the product has a feature it does not have. Connecting the product to another system through the API is not a claim of a built-in feature."
+    reason: "A customer who buys for a missing feature will ask for a refund."
+    remedy: "Remove the claim, or describe the integration accurately."
+  - id: C07
+    name: Customer names need permission
+    severity: medium
+    kind: register
+    description: "A customer may be named as a reference only while a permission for that partner and customer is listed and in date."
+    reason: "Naming a customer without permission breaks the customer's trust in the programme."
+    remedy: "Remove the name, or obtain and send the customer's permission."
+  - id: C08
+    name: Outdated screenshots and retired features
+    severity: low
+    kind: rules
+    description: "Pages must not show screenshots from a product version older than the minimum or describe a retired feature as current."
+    reason: "An old screenshot sets expectations the current product does not meet."
+    remedy: "Replace the screenshot or remove the description of the retired feature."
+  - id: C09
+    name: Disclaimer on return-on-investment calculators
+    severity: medium
+    kind: rules
+    description: "A page with a return-on-investment calculator must carry the required disclaimer in the page language."
+    reason: "A calculator output is read as a promise unless the page says it is an estimate."
+    remedy: "Add the required disclaimer next to the calculator result."
+
+parameters:
+  retired_terms: ["Classic Planner", "Shift Board v1"]
+  min_screenshot_major_version: 5
+  not_features:
+    - payroll calculation and payslips
+    - vehicle GPS tracking
+    - applicant tracking and hiring workflows
+    - automatic invoicing
+    - video calls
+  statements:
+    dp:
+      en: "Data sent through this form is processed by the partner and shared with Nethbrook only to answer the request. Details are in the privacy notice."
+      it: "Dati inviati tramite questo modulo sono trattati dal partner e condivisi con Nethbrook solo per rispondere alla richiesta. Maggiori dettagli sono nell'informativa sulla privacy."
+      de: "Über dieses Formular gesendete Daten werden vom Partner verarbeitet und nur zur Beantwortung der Anfrage an Nethbrook weitergegeben. Einzelheiten stehen in der Datenschutzerklärung."
+      es: "Los datos enviados mediante este formulario los trata el partner y solo se comparten con Nethbrook para responder a la solicitud. Los detalles figuran en el aviso de privacidad."
+    roi:
+      en: "The result is an estimate based on the inputs entered. It is not a promise of savings."
+      it: "Il risultato è una stima basata sui dati inseriti. Non costituisce una promessa di risparmio."
+      de: "Das Ergebnis ist eine Schätzung auf Basis der eingegebenen Werte. Es ist kein Sparversprechen."
+      es: "El resultado es una estimación basada en los datos introducidos. No es una promesa de ahorro."

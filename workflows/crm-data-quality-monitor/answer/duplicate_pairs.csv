@@ -1,0 +1,114 @@
+pair_id,object,id_a,id_b,kind,is_duplicate,arrives,hard_case
+DP001,account,A0029,A0601,suffix,true,2026-10-17,
+DP002,account,A0044,A0602,suffix,true,2026-10-17,do-not-contact set on A0602
+DP003,account,A0148,A0603,suffix,true,2026-10-17,
+DP004,account,A0189,A0604,suffix,true,2026-10-17,do-not-contact set on A0604
+DP005,account,A0286,A0605,suffix,true,2026-10-17,
+DP006,account,A0401,A0606,suffix,true,2026-10-17,
+DP007,account,A0458,A0607,suffix,true,2026-10-17,
+DP008,account,A0521,A0608,suffix,true,2026-10-17,do-not-contact set on A0521
+DP009,account,A0118,A0609,suffix,true,2026-11-29,
+DP010,account,A0227,A0610,suffix,true,2026-11-26,
+DP011,account,A0478,A0611,suffix,true,2026-11-14,
+DP012,account,A0006,A0612,spacing,true,2026-10-17,
+DP013,account,A0018,A0613,spacing,true,2026-10-17,
+DP014,account,A0032,A0614,spacing,true,2026-10-17,
+DP015,account,A0206,A0615,spacing,true,2026-10-17,do-not-contact set on A0615
+DP016,account,A0293,A0616,spacing,true,2026-10-17,
+DP017,account,A0216,A0617,spacing,true,2026-11-16,
+DP018,account,A0219,A0618,spacing,true,2026-10-26,
+DP019,account,A0059,A0619,typo,true,2026-10-17,
+DP020,account,A0067,A0620,typo,true,2026-10-17,
+DP021,account,A0102,A0621,typo,true,2026-10-17,
+DP022,account,A0474,A0622,typo,true,2026-10-17,
+DP023,account,A0492,A0623,typo,true,2026-10-17,
+DP024,account,A0532,A0624,typo,true,2026-10-17,
+DP025,account,A0084,A0625,typo,true,2026-11-23,
+DP026,account,A0128,A0626,typo,true,2026-11-11,
+DP027,account,A0339,A0627,typo,true,2026-11-15,
+DP028,account,A0089,A0628,same_domain,true,2026-10-17,
+DP029,account,A0110,A0629,same_domain,true,2026-10-17,
+DP030,account,A0143,A0630,same_domain,true,2026-10-17,
+DP031,account,A0359,A0631,same_domain,true,2026-10-17,
+DP032,account,A0399,A0632,same_domain,true,2026-10-17,
+DP033,account,A0242,A0633,same_domain,true,2026-11-27,
+DP034,account,A0416,A0634,same_domain,true,2026-11-30,
+DP035,account,A0131,A0635,same_name_city,true,2026-10-17,
+DP036,account,A0282,A0636,same_name_city,true,2026-10-17,
+DP037,account,A0328,A0637,same_name_city,true,2026-10-17,
+DP038,account,A0381,A0638,same_name_city,true,2026-10-17,
+DP039,account,A0580,A0639,same_name_city,true,2026-10-17,
+DP040,account,A0184,A0640,same_name_city,true,2026-10-25,
+DP041,account,A0409,A0641,same_name_city,true,2026-11-03,
+DP042,account,A0124,A0642,little_in_common_domain_city_phone,true,2026-10-17,"real duplicate, few signals agree"
+DP043,account,A0164,A0643,little_in_common_domain_only,true,2026-10-17,"real duplicate, only the domain agrees"
+DP044,account,A0428,A0644,little_in_common_phone_city,true,2026-10-17,"real duplicate, phone and city agree"
+DP045,account,A0236,A0645,lookalike_different_company,false,2026-10-17,two different companies with the same name in different countries
+DP046,account,A0592,A0646,lookalike_different_company,false,2026-10-17,two different companies with the same name in different countries
+DP047,account,A0597,A0647,lookalike_different_company,false,2026-10-24,two different companies with the same name in different countries
+DP048,account,A0008,A0192,natural_near_name,false,2026-10-17,"names alike, different company"
+DP049,account,A0024,A0550,natural_near_name,false,2026-10-17,"names alike, different company"
+DP050,account,A0078,A0462,natural_near_name,false,2026-10-17,"names alike, different company"
+DP051,account,A0084,A0371,natural_near_name,false,2026-10-17,"names alike, different company"
+DP052,account,A0094,A0499,natural_near_name,false,2026-10-17,"names alike, different company"
+DP053,account,A0120,A0505,natural_near_name,false,2026-10-17,"names alike, different company"
+DP054,account,A0123,A0367,natural_near_name,false,2026-10-17,"names alike, different company"
+DP055,account,A0160,A0593,natural_near_name,false,2026-10-17,"names alike, different company"
+DP056,account,A0173,A0546,natural_near_name,false,2026-10-17,"names alike, different company"
+DP057,account,A0217,A0282,natural_near_name,false,2026-10-17,"names alike, different company"
+DP058,account,A0217,A0340,natural_near_name,false,2026-10-17,"names alike, different company"
+DP059,account,A0228,A0303,natural_near_name,false,2026-10-17,"names alike, different company"
+DP060,account,A0230,A0250,natural_near_name,false,2026-10-17,"names alike, different company"
+DP061,account,A0233,A0291,natural_near_name,false,2026-10-17,"names alike, different company"
+DP062,account,A0282,A0340,natural_near_name,false,2026-10-17,"names alike, different company"
+DP063,account,A0297,A0485,natural_near_name,false,2026-10-17,"names alike, different company"
+DP064,account,A0307,A0357,natural_near_name,false,2026-10-17,"names alike, different company"
+DP065,account,A0345,A0475,natural_near_name,false,2026-10-17,"names alike, different company"
+DP066,account,A0373,A0533,natural_near_name,false,2026-10-17,"names alike, different company"
+DP067,account,A0416,A0449,natural_near_name,false,2026-10-17,"names alike, different company"
+DP068,account,A0449,A0540,natural_near_name,false,2026-10-17,"names alike, different company"
+DP069,account,A0485,A0519,natural_near_name,false,2026-10-17,"names alike, different company"
+DP070,account,A0491,A0516,natural_near_name,false,2026-10-17,"names alike, different company"
+DP071,account,A0516,A0518,natural_near_name,false,2026-10-17,"names alike, different company"
+DP072,contact,K00220,K01877,email_case,true,2026-10-17,
+DP073,contact,K00304,K01878,email_case,true,2026-10-17,
+DP074,contact,K00317,K01879,email_case,true,2026-10-17,
+DP075,contact,K01032,K01880,email_case,true,2026-10-17,
+DP076,contact,K01057,K01881,email_case,true,2026-10-17,
+DP077,contact,K01133,K01882,email_case,true,2026-10-17,
+DP078,contact,K01158,K01883,email_case,true,2026-10-17,
+DP079,contact,K01234,K01884,email_case,true,2026-10-17,
+DP080,contact,K01239,K01885,email_case,true,2026-10-17,
+DP081,contact,K01256,K01886,email_case,true,2026-10-17,
+DP082,contact,K01319,K01887,email_case,true,2026-10-17,
+DP083,contact,K01434,K01888,email_case,true,2026-10-17,
+DP084,contact,K01527,K01889,email_case,true,2026-10-17,
+DP085,contact,K01534,K01890,email_case,true,2026-10-17,
+DP086,contact,K01767,K01891,email_case,true,2026-10-17,
+DP087,contact,K00136,K01892,email_case,true,2026-10-31,
+DP088,contact,K00223,K01893,email_case,true,2026-11-23,
+DP089,contact,K00413,K01894,email_case,true,2026-11-22,
+DP090,contact,K01006,K01895,email_case,true,2026-10-22,
+DP091,contact,K01301,K01896,email_case,true,2026-11-12,
+DP092,contact,K01369,K01897,email_case,true,2026-11-09,
+DP093,contact,K00096,K01898,two_emails,true,2026-10-17,
+DP094,contact,K00260,K01899,two_emails,true,2026-10-17,
+DP095,contact,K00262,K01900,two_emails,true,2026-10-17,
+DP096,contact,K00287,K01901,two_emails,true,2026-10-17,
+DP097,contact,K00302,K01902,two_emails,true,2026-10-17,
+DP098,contact,K00529,K01903,two_emails,true,2026-10-17,
+DP099,contact,K00783,K01904,two_emails,true,2026-10-17,
+DP100,contact,K00878,K01905,two_emails,true,2026-10-17,
+DP101,contact,K01182,K01906,two_emails,true,2026-10-17,
+DP102,contact,K01224,K01907,two_emails,true,2026-10-17,
+DP103,contact,K01451,K01908,two_emails,true,2026-10-17,
+DP104,contact,K01532,K01909,two_emails,true,2026-10-17,
+DP105,contact,K01647,K01910,two_emails,true,2026-10-17,
+DP106,contact,K01837,K01911,two_emails,true,2026-10-17,
+DP107,contact,K01848,K01912,two_emails,true,2026-10-17,
+DP108,contact,K00271,K01913,two_emails,true,2026-11-29,
+DP109,contact,K00279,K01914,two_emails,true,2026-11-08,
+DP110,contact,K00812,K01915,two_emails,true,2026-11-05,
+DP111,contact,K01156,K01916,two_emails,true,2026-11-16,
+DP112,contact,K01286,K01917,two_emails,true,2026-10-19,
+DP113,contact,K01589,K01918,two_emails,true,2026-11-13,

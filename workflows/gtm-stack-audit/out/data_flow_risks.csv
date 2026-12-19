@@ -1,0 +1,9 @@
+tool_id,tool_name,risk,severity,detail,suggested_fix
+T13,Webinar platform,administrator_left,high,Administrator X03 left on 2026-07-31,Hand the admin role to a current employee
+T16,Chat widget,no_administrator,high,Nobody administers the tool,Name an administrator and review who has access
+T21,Data warehouse sync,no_administrator,high,Nobody administers the tool,Name an administrator and review who has access
+T19,Prospect video,personal_data_not_in_crm,high,Stores personal data in records it creates and has no link to the CRM,"Write the records back to the CRM, or hold them in the CRM instead"
+T17,Lead routing add-on,crm_writer_no_owner,medium,Writes to the CRM and no team owns the tool,Name an owner team and a budget holder
+T20,Survey tool,no_administrator,medium,Nobody administers the tool,Name an administrator and review who has access
+T13,Webinar platform,personal_data_not_in_crm,medium,Stores personal data in records it creates and reads the CRM but does not write back,"Write the records back to the CRM, or hold them in the CRM instead"
+T14,Customer success platform,personal_data_not_in_crm,medium,Stores personal data in records it creates and reads the CRM but does not write back,"Write the records back to the CRM, or hold them in the CRM instead"

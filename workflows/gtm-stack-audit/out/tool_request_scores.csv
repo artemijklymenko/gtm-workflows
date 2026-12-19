@@ -1,0 +1,4 @@
+request_id,title,capability,annual_cost_eur,capability_exists,pilot,first_term,requirements,support_reference,open_api,crm_mapping,total,outcome,reason
+RQ1,Call summary add-on,call_analysis,9000.00,0,1,2,1,1,1,1,7,decline,Blocked: capability exists (Conversation recording already holds it)
+RQ2,Partner portal,partner_portal,14000.00,2,2,2,2,2,2,2,14,approve,Every criterion scores at least 1 and the total reaches the approval mark
+RQ3,Revenue forecasting add-on,forecasting,16000.00,2,1,2,1,1,2,1,10,pilot first,Total 10 is under the approval mark of 12

@@ -1,0 +1,29 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": null,
+  "created_at": "2026-10-31T09:00:00",
+  "decided_at": "2026-10-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Der Starttermin ist im Projektplan garantiert."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-11-30T09:00:00",
+  "fingerprint": "48b396124d704da8a133e146454c9c11429a329453ca220130e3b4ad3745ff93",
+  "id": "P-0005",
+  "note": "reviewer found nothing wrong on reading the passage",
+  "payload": {
+    "finding": "F-cb7477dc1d",
+    "page": "news",
+    "partner": "P-008",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-008 news",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "finding:F-cb7477dc1d"
+}

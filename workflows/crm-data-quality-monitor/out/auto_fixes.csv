@@ -1,0 +1,189 @@
+day,rule_id,object,record,field,before,after
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0007,industry,Warehousing and Distribution ,Warehousing and Distribution
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0008,industry,FACILITIES MAINTENANCE,Facilities Maintenance
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0013,industry,consumer electronics retail,Consumer Electronics Retail
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0015,country, Germany ,Germany
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0020,country,GERMANY,Germany
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0021,country,nl,Netherlands
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0025,country,PORTUGAL,Portugal
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0026,country,PORTUGAL,Portugal
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0048,industry,Facilities Maintenance ,Facilities Maintenance
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0053,industry,utility maintenance,Utilities Maintenance
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0061,industry,last mile delivery,Last-mile Delivery
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0072,country,it,Italy
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0074,industry,freight and transport,Freight and Transport
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0085,country, Italy ,Italy
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0101,industry,hvac building services,HVAC and Building Services
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0104,industry,FACILITIES MAINTENANCE,Facilities Maintenance
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0106,country, Poland ,Poland
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0119,country,polska,Poland
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0136,country, Poland ,Poland
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0151,industry,warehousing and distribution,Warehousing and Distribution
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0159,industry,Utilities Maintenance ,Utilities Maintenance
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0181,country, United Kingdom ,United Kingdom
+2026-10-17,ACC-CITY-FORMAT,account,A0204,city,Rotterdam ,Rotterdam
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0220,country,fr,France
+2026-10-17,ACC-CITY-FORMAT,account,A0221,city,Lille ,Lille
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0223,country, France ,France
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0246,country,nederland,Netherlands
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0250,industry,HVAC AND BUILDING SERVICES,HVAC and Building Services
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0252,industry,courier services,Courier Services
+2026-10-17,ACC-CITY-FORMAT,account,A0253,city,cologne,Cologne
+2026-10-17,ACC-CITY-FORMAT,account,A0266,city,LONDON,London
+2026-10-17,ACC-CITY-FORMAT,account,A0268,city,ROME,Rome
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0270,country,germany,Germany
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0280,country,germany,Germany
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0290,country,fr,France
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0307,country, Netherlands ,Netherlands
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0309,country,portugal,Portugal
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0310,industry,PRIVATE CLINICS,Private Clinics
+2026-10-17,ACC-CITY-FORMAT,account,A0335,city,hamburg,Hamburg
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0341,country,belgium,Belgium
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0354,industry,WAREHOUSING AND DISTRIBUTION,Warehousing and Distribution
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0369,country, Germany ,Germany
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0375,industry,UTILITIES MAINTENANCE,Utilities Maintenance
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0391,industry,Warehousing & Distribution,Warehousing and Distribution
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0413,industry,patient transport,Medical Transport
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0415,country,polska,Poland
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0451,industry,Utilities Maintenance ,Utilities Maintenance
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0456,industry,diagnostic laboratories,Diagnostic Labs
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0460,industry,diy home improvement,DIY and Home Improvement
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0475,country,osterreich,Austria
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0484,country,belgium,Belgium
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0485,country, United Kingdom ,United Kingdom
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0486,country,de,Germany
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0529,country,DENMARK,Denmark
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0534,country, Italy ,Italy
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0545,industry,patient transport,Medical Transport
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0546,country, Netherlands ,Netherlands
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0549,industry,electrical contractor,Electrical Contracting
+2026-10-17,ACC-CITY-FORMAT,account,A0551,city,  London,London
+2026-10-17,ACC-COUNTRY-VARIANT,account,A0554,country,france,France
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0560,industry,diagnostic labs,Diagnostic Labs
+2026-10-17,ACC-CITY-FORMAT,account,A0562,city,BERLIN,Berlin
+2026-10-17,ACC-INDUSTRY-VARIANT,account,A0564,industry,last mile delivery,Last-mile Delivery
+2026-10-17,ACC-CITY-FORMAT,account,A0587,city,Milan ,Milan
+2026-10-17,ACC-CITY-FORMAT,account,A0593,city,LYON,Lyon
+2026-10-17,CON-EMAIL-FORMAT,contact,K00016,email,ENZO.I@HERONSGATE-BAY-HEALTH-SERVICES.EXAMPLE,enzo.i@heronsgate-bay-health-services.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00071,email,VERA.T@TALLOW-INSTALLATIONS.EXAMPLE,vera.t@tallow-installations.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00083,email, mira.e@larchmoor-line-installations.example,mira.e@larchmoor-line-installations.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00097,country,belgium,Belgium
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00139,country, Sweden ,Sweden
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00152,country,federal republic of germany,Germany
+2026-10-17,CON-EMAIL-FORMAT,contact,K00177,email,petra.h@ironbridge-quay-logistics.example ,petra.h@ironbridge-quay-logistics.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00181,country,polska,Poland
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00216,country,u k,United Kingdom
+2026-10-17,CON-EMAIL-FORMAT,contact,K00224,email,Noor.A@Maplecross-Line-Grocers.Example,noor.a@maplecross-line-grocers.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00248,country, Spain ,Spain
+2026-10-17,CON-EMAIL-FORMAT,contact,K00249,email,Hana.I@Greywater-Distribution.Example,hana.i@greywater-distribution.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00388,country, Poland ,Poland
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00452,country,GERMANY,Germany
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00455,country,GERMANY,Germany
+2026-10-17,CON-EMAIL-FORMAT,contact,K00478,email, karel.f@bellwether-engineering-services.example,karel.f@bellwether-engineering-services.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00491,email,RUI.O@QUILLGATE-YARD-LOGISTICS.EXAMPLE,rui.o@quillgate-yard-logistics.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00503,email,GUS.D@BELLWETHER-COURIER.EXAMPLE,gus.d@bellwether-courier.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00511,email,Milan.D@Marlow-Stores.Example,milan.d@marlow-stores.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00525,country,espana,Spain
+2026-10-17,CON-EMAIL-FORMAT,contact,K00532,email,EMIL.D@QUILLGATE-CARE-GROUP.EXAMPLE,emil.d@quillgate-care-group.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00537,email,enzo.r@glenmoor-vale-stores.example ,enzo.r@glenmoor-vale-stores.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00580,country,francia,France
+2026-10-17,CON-EMAIL-FORMAT,contact,K00591,email,rui.d@birchfield-cargo.example ,rui.d@birchfield-cargo.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00604,country,españa,Spain
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00630,country,italy,Italy
+2026-10-17,CON-EMAIL-FORMAT,contact,K00656,email,Lotte.G@Garnet-Point-Engineering-Services.Example,lotte.g@garnet-point-engineering-services.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00701,email,Marta.J@Garnet-Works-Field-Services.Example,marta.j@garnet-works-field-services.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00738,email,Freya.A@Whitlock-Gate-Engineering-Services.Example,freya.a@whitlock-gate-engineering-services.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00760,country,eire,Ireland
+2026-10-17,CON-EMAIL-FORMAT,contact,K00767,email, joris.p@farrowdale-quay-stores.example,joris.p@farrowdale-quay-stores.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00806,country, Germany ,Germany
+2026-10-17,CON-EMAIL-FORMAT,contact,K00809,email,CATO.D@COPPERFIELD-POINT-FREIGHT.EXAMPLE,cato.d@copperfield-point-freight.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00830,country,danmark,Denmark
+2026-10-17,CON-EMAIL-FORMAT,contact,K00835,email,MADS.S@RAVENTHORPE-GATE-HAULAGE.EXAMPLE,mads.s@raventhorpe-gate-haulage.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00906,email,Teo.Z@Thornbury-Bay-Cargo.Example,teo.z@thornbury-bay-cargo.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00938,email,SANA.N@BLACKTHORN-HAULAGE.EXAMPLE,sana.n@blackthorn-haulage.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K00957,email,Aino.L@Drummond-Haulage.Example,aino.l@drummond-haulage.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00966,country,se,Sweden
+2026-10-17,CON-COUNTRY-VARIANT,contact,K00997,country,holland,Netherlands
+2026-10-17,CON-EMAIL-FORMAT,contact,K01055,email,PIOTR.V@WINDRUSH-VALE-LOGISTICS.EXAMPLE,piotr.v@windrush-vale-logistics.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01176,email, dario.g@brightwell-home-care.example,dario.g@brightwell-home-care.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01229,email,Cato.T@Oakhurst-Engineering-Services.Example,cato.t@oakhurst-engineering-services.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01247,email,SELMA.T@ALDER-STORES.EXAMPLE,selma.t@alder-stores.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K01276,country,u k,United Kingdom
+2026-10-17,CON-EMAIL-FORMAT,contact,K01328,email,Dalia.T@Clearwell-Installations.Example,dalia.t@clearwell-installations.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K01331,country,republique francaise,France
+2026-10-17,CON-COUNTRY-VARIANT,contact,K01352,country, Italy ,Italy
+2026-10-17,CON-EMAIL-FORMAT,contact,K01569,email, freya.t@tidewell-transport.example,freya.t@tidewell-transport.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K01607,country,pt,Portugal
+2026-10-17,CON-COUNTRY-VARIANT,contact,K01611,country,republique francaise,France
+2026-10-17,CON-EMAIL-FORMAT,contact,K01623,email, pia.m@juniper-quay-technical-services.example,pia.m@juniper-quay-technical-services.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01717,email,MATTEO.Z@HOLLIN-CROSS-LOGISTICS.EXAMPLE,matteo.z@hollin-cross-logistics.example
+2026-10-17,CON-COUNTRY-VARIANT,contact,K01720,country,de,Germany
+2026-10-17,CON-COUNTRY-VARIANT,contact,K01781,country,fr,France
+2026-10-17,CON-EMAIL-FORMAT,contact,K01877,email,MATTEO.D@LOCKWOOD-FIELD-SERVICES.EXAMPLE,matteo.d@lockwood-field-services.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01878,email,Zora.H@Pinecrest-Bay-Market.Example,zora.h@pinecrest-bay-market.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01879,email,OSKAR.B@GREYWATER-FREIGHT.EXAMPLE,oskar.b@greywater-freight.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01880,email,Petra.N@Eastvale-Clinics.Example,petra.n@eastvale-clinics.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01881,email,VERA.W@WINDRUSH-VALE-LOGISTICS.EXAMPLE,vera.w@windrush-vale-logistics.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01882,email,Hedda.E@Marlow-Installations.Example,hedda.e@marlow-installations.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01883,email,HEDDA.H@INGLENOOK-RIDGE-FIELD-SERVICES.EXAMPLE,hedda.h@inglenook-ridge-field-services.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01884,email,Hedda.G@Rowanbank-Freight.Example,hedda.g@rowanbank-freight.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01885,email,Luca.V@Blackthorn-Maintenance.Example,luca.v@blackthorn-maintenance.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01886,email,Katja.T@Copperfield-Gate-Retail.Example,katja.t@copperfield-gate-retail.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01887,email,MARTA.M@RAVENTHORPE-TRANSPORT.EXAMPLE,marta.m@raventhorpe-transport.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01888,email,Lena.T@Alder-Logistics.Example,lena.t@alder-logistics.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01889,email,Noor.A@Glenmoor-Bay-Logistics.Example,noor.a@glenmoor-bay-logistics.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01890,email,ALMA.M@KESTREL-INSTALLATIONS.EXAMPLE,alma.m@kestrel-installations.example
+2026-10-17,CON-EMAIL-FORMAT,contact,K01891,email,NOOR.S@ASHGROVE-LINE-CARGO.EXAMPLE,noor.s@ashgrove-line-cargo.example
+2026-10-18,CON-COUNTRY-VARIANT,contact,K01564,country,deutschland,Germany
+2026-10-19,CON-EMAIL-FORMAT,contact,K01205,email,ANTON.R@COBALT-BAY-TRANSPORT.EXAMPLE,anton.r@cobalt-bay-transport.example
+2026-10-21,ACC-INDUSTRY-VARIANT,account,A0496,industry,LAST-MILE DELIVERY,Last-mile Delivery
+2026-10-22,CON-EMAIL-FORMAT,contact,K00564,email,Nika.D@Tidewell-Ridge-Market.Example,nika.d@tidewell-ridge-market.example
+2026-10-22,CON-EMAIL-FORMAT,contact,K00731,email,Anton.P@Copperfield-Cargo-Mail.Example,anton.p@copperfield-cargo-mail.example
+2026-10-22,CON-COUNTRY-VARIANT,contact,K01008,country,france,France
+2026-10-22,CON-EMAIL-FORMAT,contact,K01627,email,Livia.L@Eskdale-Clinics.Example,livia.l@eskdale-clinics.example
+2026-10-22,CON-EMAIL-FORMAT,contact,K01895,email,DALIA.Z@STONEBROOK-BRIDGE-HAULAGE.EXAMPLE,dalia.z@stonebrook-bridge-haulage.example
+2026-10-23,ACC-INDUSTRY-VARIANT,account,A0047,industry,WAREHOUSING AND DISTRIBUTION,Warehousing and Distribution
+2026-10-24,ACC-INDUSTRY-VARIANT,account,A0581,industry,last mile,Last-mile Delivery
+2026-10-24,CON-EMAIL-FORMAT,contact,K00512,email, vera.t@marlow-stores.example,vera.t@marlow-stores.example
+2026-10-25,ACC-INDUSTRY-VARIANT,account,A0186,industry,Consumer Electronics Retail ,Consumer Electronics Retail
+2026-10-25,ACC-INDUSTRY-VARIANT,account,A0509,industry,warehousing and distribution,Warehousing and Distribution
+2026-10-27,ACC-COUNTRY-VARIANT,account,A0224,country,federal republic of germany,Germany
+2026-10-27,CON-COUNTRY-VARIANT,contact,K01481,country, Denmark ,Denmark
+2026-10-28,CON-EMAIL-FORMAT,contact,K01464,email,MARTA.P@GLENMOOR-TRANSPORT.EXAMPLE,marta.p@glenmoor-transport.example
+2026-10-29,CON-EMAIL-FORMAT,contact,K01378,email,Ivo.S@Juniper-Works-Home-Care.Example,ivo.s@juniper-works-home-care.example
+2026-10-30,CON-COUNTRY-VARIANT,contact,K00184,country,ie,Ireland
+2026-10-30,CON-COUNTRY-VARIANT,contact,K01107,country,GERMANY,Germany
+2026-10-31,ACC-COUNTRY-VARIANT,account,A0388,country,ITALY,Italy
+2026-10-31,CON-EMAIL-FORMAT,contact,K01892,email,JORIS.K@RIDGEWAY-INSTALLATIONS.EXAMPLE,joris.k@ridgeway-installations.example
+2026-11-02,ACC-COUNTRY-VARIANT,account,A0162,country, Spain ,Spain
+2026-11-02,ACC-CITY-FORMAT,account,A0258,city,Lille ,Lille
+2026-11-02,ACC-COUNTRY-VARIANT,account,A0468,country,polska,Poland
+2026-11-02,CON-EMAIL-FORMAT,contact,K00918,email,jana.w@blackthorn-ridge-installations.example ,jana.w@blackthorn-ridge-installations.example
+2026-11-03,ACC-INDUSTRY-VARIANT,account,A0103,industry,Utilities Maintenance ,Utilities Maintenance
+2026-11-04,CON-EMAIL-FORMAT,contact,K00374,email,Nils.R@Fallowmere-Clinics.Example,nils.r@fallowmere-clinics.example
+2026-11-06,CON-EMAIL-FORMAT,contact,K00394,email,KIAN.Z@NORTHFOLD-MAINTENANCE.EXAMPLE,kian.z@northfold-maintenance.example
+2026-11-08,ACC-COUNTRY-VARIANT,account,A0248,country,it,Italy
+2026-11-08,ACC-COUNTRY-VARIANT,account,A0255,country,republique francaise,France
+2026-11-09,CON-EMAIL-FORMAT,contact,K01218,email,AINO.W@SILVERLAKE-VALE-MAINTENANCE.EXAMPLE,aino.w@silverlake-vale-maintenance.example
+2026-11-09,CON-EMAIL-FORMAT,contact,K01897,email,DALIA.Z@BLACKTHORN-BAY-FIELD-SERVICES.EXAMPLE,dalia.z@blackthorn-bay-field-services.example
+2026-11-10,ACC-CITY-FORMAT,account,A0316,city,  Gothenburg,Gothenburg
+2026-11-10,CON-EMAIL-FORMAT,contact,K00109,email, jana.o@larchmoor-freight-mail.example,jana.o@larchmoor-freight-mail.example
+2026-11-12,CON-EMAIL-FORMAT,contact,K01896,email,OSKAR.T@SALTMARSH-CROSS-CARGO.EXAMPLE,oskar.t@saltmarsh-cross-cargo.example
+2026-11-13,ACC-COUNTRY-VARIANT,account,A0348,country,es,Spain
+2026-11-13,CON-COUNTRY-VARIANT,contact,K01604,country,es,Spain
+2026-11-14,ACC-INDUSTRY-VARIANT,account,A0146,industry,GROCERY RETAIL,Grocery Retail
+2026-11-15,ACC-COUNTRY-VARIANT,account,A0031,country,great britain,United Kingdom
+2026-11-15,ACC-INDUSTRY-VARIANT,account,A0304,industry,fashion retail,Fashion Retail
+2026-11-15,ACC-INDUSTRY-VARIANT,account,A0557,industry,Warehousing & Distribution,Warehousing and Distribution
+2026-11-15,CON-EMAIL-FORMAT,contact,K01012,email,DALIA.T@ALDER-MAINTENANCE.EXAMPLE,dalia.t@alder-maintenance.example
+2026-11-18,ACC-INDUSTRY-VARIANT,account,A0575,industry,FACILITIES MAINTENANCE,Facilities Maintenance
+2026-11-19,ACC-CITY-FORMAT,account,A0418,city,  London,London
+2026-11-19,CON-COUNTRY-VARIANT,contact,K01453,country,belgique,Belgium
+2026-11-20,ACC-COUNTRY-VARIANT,account,A0125,country,the netherlands,Netherlands
+2026-11-21,CON-EMAIL-FORMAT,contact,K00507,email,anton.v@kestrel-market.example ,anton.v@kestrel-market.example
+2026-11-22,CON-EMAIL-FORMAT,contact,K01894,email,Olek.H@Foxhollow-Cross-Cargo.Example,olek.h@foxhollow-cross-cargo.example
+2026-11-23,CON-EMAIL-FORMAT,contact,K01893,email,Jana.N@Heronsgate-Gate-Medical-Transport.Example,jana.n@heronsgate-gate-medical-transport.example
+2026-11-24,ACC-CITY-FORMAT,account,A0139,city,LILLE,Lille
+2026-11-28,CON-COUNTRY-VARIANT,contact,K00464,country,fr,France
+2026-11-29,ACC-COUNTRY-VARIANT,account,A0504,country,germany,Germany
+2026-11-30,CON-EMAIL-FORMAT,contact,K00129,email, ines.z@linden-reach-transport.example,ines.z@linden-reach-transport.example

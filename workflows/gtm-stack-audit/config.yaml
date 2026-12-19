@@ -1,0 +1,89 @@
+# Every rule, threshold, seed and date of the build. ASSUMPTION marks a choice, not something learned from data.
+seed: 20261211
+as_of: 2026-11-30
+window_start: 2025-12-01
+window_end: 2026-11-30
+data_dir: data/out              # relative to the repo root
+
+usage:
+  active_months: 2              # the last 2 calendar months stand for "the last 60 days" (usage is monthly)
+  active_min_actions: 1         # a key action, not a login
+  underused_below: 5            # key actions in the active window; below this an active seat is under-used
+  quiet_lookback_months: 4      # a seat with no key action in the active window but one inside this many months is "quiet": kept and listed, never cut (covers a quarterly user)
+  max_missing_share: 0.25       # stop if more than this share of the seats due a row in a month of the active window have none (a late or cut-off export)
+  grace_days: 30                # a seat assigned this recently is not called unused
+  trend_months: 3               # trend: average monthly active users, last 3 months against first 3
+  trend_flat_pct: 10            # inside plus or minus this many percent the trend is "flat"
+  # in the generated inputs, the user ids that hold seats as people, and the ones that are accounts
+  protected_seat_types: [admin, integration]
+
+limits:                         # sanity bounds: a contract row outside them is quarantined as a probable typing or export error
+  max_seat_price_eur_month: 2000
+  max_flat_fee_eur_year: 1000000
+  max_seats: 5000
+  max_notice_days: 365
+
+seats:
+  headroom_pct: 10              # ASSUMPTION: spare seats kept above what is needed, rounded up
+
+renewal:
+  lead_days: 30                 # act-by = notice deadline minus this
+  upcoming_days: 90             # act-by inside this many days from the as-of date is "upcoming"
+  horizon_days: 365             # "next 12 months" for in-year savings
+
+overlap:
+  threshold: 0.70               # flag a pair at or above this cover, weighted and plain alike
+  close_call_ratio: 0.85        # active users of the weaker tool above this share of the stronger: usage is similar
+
+plan:
+  protected_categories: [CRM]   # never retired or replaced
+  low_use_max_active: 2         # a tool with this many active users or fewer, and little activity, is a low-use retire candidate
+  low_use_max_actions: 25       # key actions in the active window, all users; a tool kept alive by an integration seat is never low-use
+  replace_min_cover: 0.50       # ASSUMPTION: large rung, best cover by one other tool from here
+  replace_min_cost_eur: 10000   # ASSUMPTION: large rung, annual cost from here
+  replace_max_active_share: 0.65   # ASSUMPTION: large rung, a tool is a replace candidate only if fewer than this share of its standard seats are active
+  uplift_flag_pct: 10           # negotiate contracts with an uplift of at least this
+  uplift_negotiation_share: {low: 0.25, high: 0.75}   # ASSUMPTION: share of the uplift won back
+  leave_alone: {min_active_share: 0.85, min_cost_share: 0.10}   # heavily used (active share of seats held) and at least this share of total spend
+  effort:
+    base: {right_size: 1, auto_renew_off: 1, uplift_negotiation: 2, retire: 1, replace: 4}
+    users_per_point: 5
+    writes_to_crm: 1
+    personal_data: 1
+    uncovered_points: 2
+    uncovered_share: 0.10
+    low_max: 2
+    medium_max: 5
+  risk:                         # users = active users who must move or lose a tool; uncovered = share of the tool's use the keeper does not carry
+    high_users: 8
+    high_uncovered: 0.25
+    high_uncovered_users: 4
+    medium_users: 4
+    medium_uncovered: 0.10
+  owner_roles:                  # tool owner team to the role that acts
+    Sales: Head of Sales
+    RevOps: RevOps Lead
+    Marketing: Head of Marketing
+    Customer Success: Head of Customer Success
+    Finance: Head of Finance
+    Support: Support Lead
+  default_owner_role: RevOps Lead
+
+rubric:
+  approve_min: 12
+  pilot_min: 8
+  max_points: 14
+  blocking: [capability_exists, crm_mapping]   # a zero on these means decline
+
+generator:
+  months: 12
+  leavers:                      # role label, leave date
+    X01: [Former SDR, 2026-03-20]
+    X02: [Former account executive, 2026-05-15]
+    X03: [Former marketing manager, 2026-07-31]
+    X04: [Former support agent, 2026-09-10]
+    X05: [Former customer success manager, 2026-10-20]
+  usage_means:                  # key actions per month by seat behaviour
+    heavy: 140
+    regular: 45
+    light: 3

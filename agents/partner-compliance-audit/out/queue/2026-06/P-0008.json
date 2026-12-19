@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "52e8e7f0d15f7972991f577b0685f8edde7c264ce8c86d7bf4ac5c0c1070f3db",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The standard onboarding package is offered for EUR 2,500."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "52e8e7f0d15f7972991f577b0685f8edde7c264ce8c86d7bf4ac5c0c1070f3db",
+  "id": "P-0008",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-4b4959c03a",
+    "page": "home",
+    "partner": "P-051",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-051 home",
+  "result": {
+    "finding": "F-4b4959c03a",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-4b4959c03a"
+}

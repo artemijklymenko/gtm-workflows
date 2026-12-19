@@ -1,0 +1,5 @@
+proposal,action,target,week,status,decided_by,note,outcome
+P-0001,send_weekly_note,team:sales (internal send),2026-04-13,executed,revops_editor,"read the note, agree",sent
+P-0002,send_weekly_note,team:sales (internal send),2026-06-15,executed,revops_editor,trimmed the matched deals before sending,sent after edit
+P-0003,send_weekly_note,team:sales (internal send),2026-10-12,approved,revops_editor,approved as drafted,refused: the file changed after approval (fingerprint mismatch)
+P-0004,send_gap_digest,docs_owner (internal send),,rejected,docs_owner,gaps go into the monthly docs review instead of a separate send,not sent

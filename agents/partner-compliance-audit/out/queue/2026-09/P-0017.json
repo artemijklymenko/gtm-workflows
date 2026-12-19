@@ -1,0 +1,33 @@
+{
+  "action": "send_partner_notice",
+  "approved_fingerprint": "3c9bc3eee9e8d17870c5ba3dc9eed44cdcd34e710e91832a5821a79a3557ec4f",
+  "created_at": "2026-09-30T09:00:00",
+  "decided_at": "2026-09-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "GPS-Fahrzeugortung ist im Business-Tarif enthalten."
+  ],
+  "executed_at": "2026-09-30T09:00:00",
+  "expires_at": "2026-10-30T09:00:00",
+  "fingerprint": "3c9bc3eee9e8d17870c5ba3dc9eed44cdcd34e710e91832a5821a79a3557ec4f",
+  "id": "P-0017",
+  "note": "text read, relationship checked",
+  "payload": {
+    "finding_ids": [
+      "F-055caf5355"
+    ],
+    "month": "2026-09",
+    "partner": "P-047",
+    "text": "# Content review notice: P-047\n\nReview month: 2026-09\nPartner: Partner P-047, retail systems reseller, Germany\n\nNethbrook checks what partners publish about the product once a month. The check for 2026-09 found 1 item on the partner's pages that needs a change. Each item names the page, the rule, the wording found and the change asked for.\n\n## 1. No claims of features the product lacks (rule C06, severity medium)\n\nPage: home\nWording found: \"GPS-Fahrzeugortung ist im Business-Tarif enthalten.\"\n\nRule: A partner page must not claim that the product has a feature it does not have. Connecting the product to another system through the API is not a claim of a built-in feature.\n\nWhy the rule exists: A customer who buys for a missing feature will ask for a refund.\n\nRequested change: Remove the claim, or describe the integration accurately.\n\nThe partner is asked to make the changes and reply to the partner manager within 14 days. If the partner believes an item is wrong, the reply should say why and the item will be reviewed again.\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "1 confirmed finding(s) for P-047",
+  "result": {
+    "file": "P-047.md",
+    "sent_to": "partner:P-047"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "partner:P-047"
+}

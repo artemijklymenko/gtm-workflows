@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "998e9b7e5c10e44ed304ceb70b1b1a05eed7f34ecab22ee831fc6bf6a977b050",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The platform includes built-in payroll calculation and payslip generation."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "998e9b7e5c10e44ed304ceb70b1b1a05eed7f34ecab22ee831fc6bf6a977b050",
+  "id": "P-0024",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-d44d0241a6",
+    "page": "home",
+    "partner": "P-054",
+    "rule": "C06",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C06 found on P-054 home",
+  "result": {
+    "finding": "F-d44d0241a6",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-d44d0241a6"
+}

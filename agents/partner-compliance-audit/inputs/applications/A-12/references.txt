@@ -1,0 +1,4 @@
+Customer references
+1. Customer R-12a, role: Head of Operations, project year: 2025
+2. Customer R-12b, role: Planning Manager, project year: 2026
+3. Customer R-12c, role: Operations Director, project year: 2024

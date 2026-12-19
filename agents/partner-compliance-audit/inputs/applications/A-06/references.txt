@@ -1,0 +1,3 @@
+Customer references
+1. Customer R-06a, role: Head of Operations, project year: 2025
+2. Customer R-06b, role: Planning Manager, project year: 2026

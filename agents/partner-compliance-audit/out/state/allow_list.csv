@@ -1,0 +1,13 @@
+month,key,partner_id,page,rule_id,quote
+2026-07,C01|b7edacbd8d8a,P-052,pricing,C01,"Set-up for the Business tier takes two days at EUR 1,200 per day."
+2026-09,C01|e4a315a40fd6,P-007,pricing,C01,L'avvio del livello Business richiede due giorni a 1.200 EUR al giorno.
+2026-10,C02|a88c3403d97e,P-010,services,C02,La data di avvio è garantita nel piano di progetto.
+2026-10,C02|c30b36dcf14e,P-008,news,C02,Der Starttermin ist im Projektplan garantiert.
+2026-06,C02|e5104e1f2669,P-033,home,C02,Go-live dates are guaranteed in the project plan.
+2026-10,C04|69916b44e800,P-035,news,C04,Platform Updates son anunciados por Nethbrook cada trimestre.
+2026-07,C04|a0e57925e0e6,P-001,news,C04,Platform Updates are announced by Nethbrook every quarter.
+2026-11,C04|d50e579cc05b,P-007,pricing,C04,Il livello Platform Premium è adatto a grandi team di pianificazione.
+2026-06,C06|16bf66769a3f,P-023,services,C06,The consultancy also handles payroll for customers who plan shifts in the platform.
+2026-06,F-6fbe3fa063|d6de4b948817,P-033,home,C03,Planners often ask whether a certified partner is needed for go-live.
+2026-09,F-798fccb3b6|d6de4b948817,P-052,home,C03,Planners often ask whether a certified partner is needed for go-live.
+2026-07,F-a486457d04|d6de4b948817,P-058,home,C03,Planners often ask whether a certified partner is needed for go-live.

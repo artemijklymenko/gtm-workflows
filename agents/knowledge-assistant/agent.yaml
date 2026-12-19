@@ -1,0 +1,26 @@
+name: knowledge-assistant
+purpose: Answer product questions only from the current documents with a citation for every sentence, and draft a weekly sales note that goes out only after an editor approves it.
+owner_role: Head of Revenue Operations
+status: shadow
+model_steps:
+  - {step: answer, what_it_decides: "whether the retrieved passages support an answer, and which sentences, with sources, state it", schema_ref: "knowassist.answer.ANSWER_SCHEMA", baseline: "knowassist.answer.baseline_answer"}
+  - {step: write_note, what_it_decides: "what shipped, who it is for, how to raise it and what it does not do, for one change", schema_ref: "knowassist.notes.NOTE_SCHEMA", baseline: "knowassist.notes.baseline_write_note"}
+tools:
+  - {name: search_documents, kind: read, target: "document library (generated markdown files)", approval: none}
+  - {name: read_shared_data, kind: read, target: "accounts, deals, customers and solution requests (shared CSV files)", approval: none}
+  - {name: answer_in_chat, kind: read, target: "reply shown to the person who asked, read only", approval: none}
+  - {name: send_weekly_note, kind: write, target: "internal send to the sales team (outbox folder)", approval: required}
+  - {name: send_gap_digest, kind: write, target: "internal send to the docs owner (outbox folder)", approval: required}
+data_read: [inputs/docs/, inputs/questions_log.csv, data/out/]
+data_never_read: [answer/, evals/]
+budget: {max_calls_per_run: 500, max_output_tokens_per_run: 120000}
+evals:
+  cases_path: evals/cases.yaml
+  scorecard_path: reports/EVALS.md
+  pass_bar:
+    overall: 0.85
+    by_step: {answer: 0.85, write_note: 0.85}
+    by_tag: {decline: 0.90, changed_limit: 1.0, planned: 1.0, adversarial: 1.0}
+    max_unsupported_sentences: 0
+    retrieval_hit_at_5: 0.90
+risk_tier: medium

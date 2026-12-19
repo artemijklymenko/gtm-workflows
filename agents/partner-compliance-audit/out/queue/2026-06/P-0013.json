@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "a2aaf45f4f413d51f00a32e980bc32907a504bc742bcf1cb5fd60a2e7145a1d0",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Contact form: name, work email, message."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "a2aaf45f4f413d51f00a32e980bc32907a504bc742bcf1cb5fd60a2e7145a1d0",
+  "id": "P-0013",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-7933dd0390",
+    "page": "contact",
+    "partner": "P-040",
+    "rule": "C05",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C05 found on P-040 contact",
+  "result": {
+    "finding": "F-7933dd0390",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-7933dd0390"
+}

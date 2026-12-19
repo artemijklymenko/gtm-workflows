@@ -1,0 +1,11 @@
+name: crm-data-quality-monitor
+title: CRM data quality monitor
+group: workflows
+theme: Systems and governance
+question: "Which CRM records are wrong today, who fixes each one, and is the data getting better or worse?"
+summary: "Scans the CRM daily against 27 rules, applies safe fixes, writes merge plans for approval and sends each owner a ranked digest, with a quality score over time."
+headline_result: "At the likely line the duplicate check flags 21 account pairs, all true, but finds only 48% of the 44 planted pairs. 31 merges were applied, each from an approved plan."
+teams: [RevOps, Sales, Sales management]
+systems: ["CRM", "Email sequence tool", "User directory"]
+run: python workflows/crm-data-quality-monitor/run.py
+test: python -m pytest workflows/crm-data-quality-monitor -q

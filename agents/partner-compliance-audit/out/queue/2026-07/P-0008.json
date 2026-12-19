@@ -1,0 +1,29 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": null,
+  "created_at": "2026-07-31T09:00:00",
+  "decided_at": "2026-07-31T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Set-up for the Business tier takes two days at EUR 1,200 per day."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-08-30T09:00:00",
+  "fingerprint": "a3cdadf1a60068e6e05d32d40c05af64933b2595169ae94c08e3c4eebd4a714c",
+  "id": "P-0008",
+  "note": "reviewer found nothing wrong on reading the passage",
+  "payload": {
+    "finding": "F-acb9f8e8ea",
+    "page": "pricing",
+    "partner": "P-052",
+    "rule": "C01",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C01 found on P-052 pricing",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "finding:F-acb9f8e8ea"
+}

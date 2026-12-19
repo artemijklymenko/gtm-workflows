@@ -1,0 +1,29 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": null,
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "The consultancy also handles payroll for customers who plan shifts in the platform."
+  ],
+  "executed_at": null,
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "3f4b88ccb3c268bd2e7d8e97671bfc74da422c4be19822005b9b69c9bd7bb3c7",
+  "id": "P-0003",
+  "note": "reviewer found nothing wrong on reading the passage",
+  "payload": {
+    "finding": "F-1c605834e8",
+    "page": "services",
+    "partner": "P-023",
+    "rule": "C06",
+    "severity": "medium"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C06 found on P-023 services",
+  "result": null,
+  "risk": "medium",
+  "status": "rejected",
+  "target": "finding:F-1c605834e8"
+}

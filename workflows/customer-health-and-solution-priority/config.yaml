@@ -1,0 +1,63 @@
+# Every weight, threshold and band for the health score and the priority ranking.
+# Change a number here and run `python workflows/customer-health-and-solution-priority/run.py` again.
+
+as_of_month: "2026-11-01"      # latest month of health inputs
+as_of_date: "2026-11-30"
+
+health:
+  # Each component runs from bad (scores 0) to good (scores 100), straight line, capped.
+  components:
+    usage_share:   {weight: 0.25, bad: 0.35, good: 0.80}   # active seats / seats bought
+    usage_trend:   {weight: 0.20, bad: -15.0, good: 5.0}   # avg of last 3 monthly trend values, each capped
+    tickets:       {weight: 0.15, bad: 2.5,  good: 1.0}    # (recent avg + 1) / (earlier avg + 1)
+    invoice_late:  {weight: 0.10, bad: 20.0, good: 0.0}    # days late, latest month
+    exec_contact:  {weight: 0.15, bad: 180,  good: 30}     # days from last exec contact to month end
+    survey:        {weight: 0.15, bad: 4.0,  good: 9.0}    # 0-10, latest answer inside the age limit
+  trend_cap_pct: 15.0            # each monthly trend value is capped to +/- this before averaging
+  trend_months: 3
+  tickets_recent_months: 2
+  tickets_min_baseline_months: 3 # fewer earlier months than this: no ticket component
+  onboarding_months: 3           # first months after contract start: usage share and trend are left out
+  survey_max_age_months: 6       # an older answer is treated as missing
+  too_new:
+    min_weight_available: 0.5    # under this share of the total weight with data: too new to score, no band
+  bands:
+    green_min: 70                # score >= 70 is green
+    amber_min: 55                # 55 to under 70 is amber, under 55 is red
+  silent_decline:
+    top_share: 0.25              # large account = top quarter of customers under contract by current revenue, worked out each month
+    min_history_months: 6
+    recent_months: 3             # compared with the average of all earlier months
+    min_relative_drop: 0.12
+
+backtest:
+  event_lead_months: [1, 2, 3]
+  first_red_lookback_months: 6
+  sensitivity_cuts: [[60, 40], [65, 45], [70, 55], [75, 60]]   # (green_min, amber_min) pairs shown in the sensitivity table
+  bootstrap_rounds: 1000         # resamples of customers for the AUC interval
+  bootstrap_seed: 0
+  flagged_bands: [amber, red]    # looser test: amber or red counts as "flagged"
+
+priority:
+  live_stages: [Open, Qualified, Committed, Built]   # Declined and Sold are out of the ranking
+  min_built_requests: 2                              # a solution is released only with this many requests at stage Built; Sold never counts
+  have_it_stages: [Built, Sold]                      # a customer whose own request is here already has the solution
+  retention:
+    risk_weight: {red: 1.0, amber: 0.4, green: 0.0, too_new: 0.0}   # too new to score: no evidence of risk, so no retention weight
+    silent_decline_weight: 0.6   # silent decline counts at least this much
+  expansion:
+    healthy_weight: {green: 1.0, amber: 0.5, red: 0.0, too_new: 0.5}   # too new to score: not called healthy yet, so half weight like amber
+  effort_exponent: 1.0           # impact / effort ** exponent
+  mix_weights: {retention: 0.5, expansion: 0.5}
+  recommend:
+    priority_hurdle_mix: 0.15    # mix (best solution = 1) a solution must reach to be considered for build now
+    effort_budget: 12            # sum of effort points (1-5 each) that can be built in this round, taken in mix order
+    sensitivity_budgets: [8, 12, 15, 20]
+    decline_below_mix: 0.10
+    decline_large_customer_arr_eur: 100000   # a requesting customer at or above this: never auto-decline
+    decline_margin: 0.05         # mix within this of the decline line: never auto-decline
+    min_value_score: 2.5         # value hurdle, a deliberate second gate: ARR-weighted average of value to customer and value to the company
+
+heatmap:
+  top_by_arr: 20
+  max_rows: 45

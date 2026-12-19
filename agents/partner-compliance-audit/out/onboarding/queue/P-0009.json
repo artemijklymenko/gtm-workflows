@@ -1,0 +1,29 @@
+{
+  "action": "send_onboarding_result",
+  "approved_fingerprint": "53c672a3d5e43a5fb5932c7e3d88f3c1512b3b1dbe01f0a5d5da779cbaf41a4f",
+  "created_at": "2026-11-30T09:00:00",
+  "decided_at": "2026-11-30T09:00:00",
+  "decided_by": "partner_manager",
+  "edits": [],
+  "evidence": [
+    "Status: not signed"
+  ],
+  "executed_at": "2026-11-30T09:00:00",
+  "expires_at": "2026-12-30T09:00:00",
+  "fingerprint": "53c672a3d5e43a5fb5932c7e3d88f3c1512b3b1dbe01f0a5d5da779cbaf41a4f",
+  "id": "P-0009",
+  "note": "text read",
+  "payload": {
+    "applicant": "A-09",
+    "result": "not_ready",
+    "text": "# Partner application A-09: result\n\nReview date: 2026-11-30\nResult: not ready\n\nNethbrook has reviewed the documents received for application A-09. 1 item needs attention before the application can go to Legal.\n\n## Items to fix\n\n### 1. Code of conduct (requirement O5)\n\nRequirement: \"The partner code of conduct is signed and dated.\"\n\nRead in the documents: \"Status: not signed\"\n\nProblem: The code of conduct is not signed, or the signature date is missing.\n\nWhat to send: Send the code of conduct signed and dated.\n\n## Checked and fine\n\n- Company registration document (requirement O1): \"Date of issue: 2026-03-02\"\n- Legal entity name (requirement O2): \"code of conduct: Applicant 09 Care Technology Advisory Ltd; insurance: Applicant 09 Care Technology Advisory Ltd; registration: Applicant 09 Care Technology Advisory Ltd\"\n- Liability insurance (requirement O3): \"Cover per claim: EUR 2,000,000; Valid to: 2026-12-31\"\n- Data protection contact (requirement O4): \"Name: Hanna L.\"\n- Certified consultant (requirement O6): \"1. Mila P., certificate NC-1009, valid until 2027-02-28\"\n- References (requirement O7): \"1. Customer R-09a, role: Head of Operations, project year: 2025\"\n"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "result for A-09: not_ready",
+  "result": {
+    "file": "A-09.md"
+  },
+  "risk": "high",
+  "status": "executed",
+  "target": "applicant:A-09"
+}

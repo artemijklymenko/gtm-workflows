@@ -1,0 +1,32 @@
+{
+  "action": "confirm_finding",
+  "approved_fingerprint": "6ab7d436f381e0e5ff9480178966f8f26932e6b640f085e7a367dd673e348d37",
+  "created_at": "2026-06-30T09:00:00",
+  "decided_at": "2026-06-30T09:00:00",
+  "decided_by": "claims_reviewer",
+  "edits": [],
+  "evidence": [
+    "Risparmi assicurati: lo straordinario scender\u00e0 del 25% in tre mesi dall'avvio."
+  ],
+  "executed_at": "2026-06-30T09:00:00",
+  "expires_at": "2026-07-30T09:00:00",
+  "fingerprint": "6ab7d436f381e0e5ff9480178966f8f26932e6b640f085e7a367dd673e348d37",
+  "id": "P-0020",
+  "note": "evidence read, finding confirmed",
+  "payload": {
+    "finding": "F-b3d1840d5b",
+    "page": "roi",
+    "partner": "P-036",
+    "rule": "C02",
+    "severity": "high"
+  },
+  "proposed_by": "partner_audit_agent",
+  "reason": "C02 found on P-036 roi",
+  "result": {
+    "finding": "F-b3d1840d5b",
+    "review": "confirmed"
+  },
+  "risk": "medium",
+  "status": "executed",
+  "target": "finding:F-b3d1840d5b"
+}
