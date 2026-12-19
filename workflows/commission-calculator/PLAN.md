@@ -1,6 +1,6 @@
 # The Nethbrook sales compensation plan (invented example)
 
-This plan is made up for the Nethbrook portfolio. It is not advice on how to pay a sales team, and none of its numbers come from a real company. `plan.yaml` holds the same plan as config. The independent check in `tests/oracle.py` was written from this page, not from the calculation code.
+This plan is made up for Nethbrook, a fictional company. It is not advice on how to pay a sales team, and none of its numbers come from a real company. `plan.yaml` holds the same plan as config. The independent check in `tests/oracle.py` was written from this page, not from the calculation code.
 
 ## Who is paid
 
