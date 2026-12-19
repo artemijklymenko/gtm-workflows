@@ -1,0 +1,11 @@
+name: agentkit
+title: Agent controls kit
+group: library
+theme: Systems and governance
+question: "What stops an AI agent from writing to the CRM without a person, a log and a test behind it?"
+summary: "Shared controls for every agent build: one model contract, a guard for untrusted text, an approval queue, a hash-chained audit log, an eval harness and a manifest."
+headline_result: "A toy agent runs end to end on the kit, writes only after approval, and its audit chain verifies."
+teams: [Revenue Operations, Sales, Security]
+systems: ["CRM", "Claude API"]
+run: python -m agentkit.examples.minimal_agent
+test: python -m pytest agentkit -q

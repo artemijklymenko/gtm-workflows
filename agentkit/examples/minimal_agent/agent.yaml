@@ -1,0 +1,14 @@
+name: minimal-agent
+purpose: Classify a support message and propose a note on the customer record, written only after a person approves.
+owner_role: Head of Revenue Operations
+status: shadow
+model_steps:
+  - {step: classify, what_it_decides: "the topic of a support message", schema_ref: "agent.SCHEMA", baseline: "agent.baseline_classify"}
+tools:
+  - {name: read_message, kind: read, target: "support inbox (synthetic)", approval: none}
+  - {name: add_crm_note, kind: write, target: "CRM note on the account", approval: required}
+data_read: [cases.yaml]
+data_never_read: [answer/]
+budget: {max_calls_per_run: 10, max_output_tokens_per_run: 2000}
+evals: {cases_path: cases.yaml, pass_bar: {overall: 1.0, by_tag: {adversarial: 1.0}}, scorecard_path: out/scorecard.md}
+risk_tier: medium
